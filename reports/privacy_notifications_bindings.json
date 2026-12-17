@@ -1,0 +1,402 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wk-statement-scope-s26wk.json",
+      "candidate_sha256": "fd6150de04261a03c74887de152b90f8aefb6c32dab66952890f55285396fe77",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+      "reviewed_rule": "privacy_ndb_statement_scope_s26wk",
+      "reviewed_formula_sha256": "0f1dc60ba0cb61dc1a5379efba17312e650172d6cf8a815c9b8c85c8ed812543",
+      "assumptions": "Awareness refers to reasonable grounds for belief in an eligible breach of this entity.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wk-statement-duty-s26wk.json",
+      "candidate_sha256": "3794c84fbafdccb782b48e74cd48fcb5e0222a3416e484f9dc043f8aa337f732",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+      "reviewed_rule": "privacy_ndb_statement_duty_s26wk",
+      "reviewed_formula_sha256": "8571d1318f86329ce261769d8fdf5f4a584087d74e0d6dc84b4e73f7072709b2",
+      "assumptions": "The statement is prepared, and timing is measured from awareness.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wk-statement-content-s26wk.json",
+      "candidate_sha256": "64a4b109ce6c34ab6177aa55a67324830b052d50b1f70653b0a6c991eb75894d",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+      "reviewed_rule": "privacy_ndb_statement_content_s26wk",
+      "reviewed_formula_sha256": "56f3269f68a37442e0116c6f50a5b7ddf42f4a763489cbbf46bfda7796079355",
+      "assumptions": "Ordinary statement content is compared before any enforcement exception.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wk-other-details-s26wk.json",
+      "candidate_sha256": "030acb7e097af1400a0a39ccc06359e6df77b7bd503cf373119c4f5baaae8e14",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+      "reviewed_rule": "privacy_ndb_other_details_s26wk",
+      "reviewed_formula_sha256": "267ca95dbd213aac0dc6bfd25ea1709538d99c736131771812ebcc6b257c7eb7",
+      "assumptions": "The belief concerns the same event being an eligible breach of other entities. This compares permission conditions only.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-notify-scope-s26wl.json",
+      "candidate_sha256": "fd0a8010165560071db45f6a654cdce8c1af6afe7db9c3d8f1399c979a0752ff",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "reviewed_rule": "privacy_ndb_notify_scope_s26wl",
+      "reviewed_formula_sha256": "3ec9d6b3b5b448495945d4c1a1d89859df21881c4cae1e55757a0ec23dddf5bd",
+      "assumptions": "Entity awareness is of reasonable grounds for belief. The separate reasonable-grounds input is fixed true.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-notify-all-s26wl.json",
+      "candidate_sha256": "7e689e6c0b3c41b7025666822b8ee64302225ce38af3bcd61494413bcffc5bc0",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "reviewed_rule": "privacy_ndb_notify_all_s26wl",
+      "reviewed_formula_sha256": "f8be83ad6cf8903584b47a5e93b6ee5acbfd30391a991940abb4a519193954f4",
+      "assumptions": "Restrict the candidate to the all-individuals branch. Notice given means reasonable steps taken. The candidate omits an explicit practicability gate.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "all": false,
+            "steps": true
+          },
+          "candidate_inputs": {
+            "notice_given_to_individuals": true,
+            "notice_given_to_at_risk_individuals": false,
+            "neither_a_nor_b_applies": false,
+            "website_publish": true,
+            "publicise_contents": true
+          },
+          "reviewed_inputs": {
+            "practicableAll": false,
+            "reasonableStepsAll": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-notify-risk-s26wl.json",
+      "candidate_sha256": "7d4a97d403df44998c802dbdb69c845f36245ab776739369da04c64e2b052573",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "reviewed_rule": "privacy_ndb_notify_risk_s26wl",
+      "reviewed_formula_sha256": "d197d59750d21c228a768bb1cb3b9c61fd34d1005f30e2efaf2a98ddd5bc095d",
+      "assumptions": "Restrict to the at-risk route. Notification means reasonable steps taken.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-publish-s26wl.json",
+      "candidate_sha256": "1e383f51e3a29ad735c487cdd7315eff8a5d630da131c3acd426f2fc2108a51d",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "reviewed_rule": "privacy_ndb_publish_s26wl",
+      "reviewed_formula_sha256": "2d7726b94a056ef17bbe77b993cf15cfa2907a99b7ed201548982d3add543c71",
+      "assumptions": "The candidate states fallback applicability, while the reviewed gate also requires publication where applicable and reasonable publicity. Differences reflect this scope.",
+      "assignments": 32,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "assignment": {
+            "all": false,
+            "risk": false,
+            "web": false,
+            "published": false,
+            "publicity": false
+          },
+          "candidate_inputs": {
+            "not_practicable_notify_individuals": true,
+            "not_practicable_notify_at_risk_individuals": true
+          },
+          "reviewed_inputs": {
+            "practicableAll": false,
+            "practicableAtRisk": false,
+            "hasWebsite": false,
+            "publishedWebsite": false,
+            "reasonablePublicity": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "all": false,
+            "risk": false,
+            "web": false,
+            "published": true,
+            "publicity": false
+          },
+          "candidate_inputs": {
+            "not_practicable_notify_individuals": true,
+            "not_practicable_notify_at_risk_individuals": true
+          },
+          "reviewed_inputs": {
+            "practicableAll": false,
+            "practicableAtRisk": false,
+            "hasWebsite": false,
+            "publishedWebsite": true,
+            "reasonablePublicity": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "all": false,
+            "risk": false,
+            "web": true,
+            "published": false,
+            "publicity": false
+          },
+          "candidate_inputs": {
+            "not_practicable_notify_individuals": true,
+            "not_practicable_notify_at_risk_individuals": true
+          },
+          "reviewed_inputs": {
+            "practicableAll": false,
+            "practicableAtRisk": false,
+            "hasWebsite": true,
+            "publishedWebsite": false,
+            "reasonablePublicity": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "all": false,
+            "risk": false,
+            "web": true,
+            "published": false,
+            "publicity": true
+          },
+          "candidate_inputs": {
+            "not_practicable_notify_individuals": true,
+            "not_practicable_notify_at_risk_individuals": true
+          },
+          "reviewed_inputs": {
+            "practicableAll": false,
+            "practicableAtRisk": false,
+            "hasWebsite": true,
+            "publishedWebsite": false,
+            "reasonablePublicity": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "all": false,
+            "risk": false,
+            "web": true,
+            "published": true,
+            "publicity": false
+          },
+          "candidate_inputs": {
+            "not_practicable_notify_individuals": true,
+            "not_practicable_notify_at_risk_individuals": true
+          },
+          "reviewed_inputs": {
+            "practicableAll": false,
+            "practicableAtRisk": false,
+            "hasWebsite": true,
+            "publishedWebsite": true,
+            "reasonablePublicity": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-notify-timing-s26wl.json",
+      "candidate_sha256": "a6d8a3cfa4d09d1c65f37e06c465fb484003b71f9088c6cda3ffd305442241d2",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "reviewed_rule": "privacy_ndb_notify_timing_s26wl",
+      "reviewed_formula_sha256": "433e597aae433e68c5442f169c244afa4fbb1920ee9c087b46f6b15f09ca0e87",
+      "assumptions": "Preparation completion and timely action are distinct. The candidate does not encode the as-soon-as-practicable requirement.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "prepared": false,
+            "soon": true
+          },
+          "candidate_inputs": {
+            "preparation_complete": false
+          },
+          "reviewed_inputs": {
+            "asSoonPracticable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": true,
+            "soon": false
+          },
+          "candidate_inputs": {
+            "preparation_complete": true
+          },
+          "reviewed_inputs": {
+            "asSoonPracticable": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-normal-method-s26wl.json",
+      "candidate_sha256": "3a0bb241e41548f7b82aaaa1fdb2cb250e5f9414e7c1e5ebb6a0099364038597",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "reviewed_rule": "privacy_ndb_normal_method_s26wl",
+      "reviewed_formula_sha256": "e8a084fa3dd0f0e4c6b435d5002901a2e93936e08aeff10ab8350558d587246c",
+      "assumptions": "Compare in the context of a relevant individual and a method being considered for notification. The candidate also requires actual use, which permission does not require.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "normal": true,
+            "relevant": false,
+            "used": false
+          },
+          "candidate_inputs": {
+            "entity_normal_method": true,
+            "notification_method": true,
+            "individual_relevant": false,
+            "communication_method_used": false
+          },
+          "reviewed_inputs": {
+            "normalMethod": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "normal": true,
+            "relevant": false,
+            "used": true
+          },
+          "candidate_inputs": {
+            "entity_normal_method": true,
+            "notification_method": true,
+            "individual_relevant": false,
+            "communication_method_used": true
+          },
+          "reviewed_inputs": {
+            "normalMethod": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "normal": true,
+            "relevant": true,
+            "used": false
+          },
+          "candidate_inputs": {
+            "entity_normal_method": true,
+            "notification_method": true,
+            "individual_relevant": true,
+            "communication_method_used": false
+          },
+          "reviewed_inputs": {
+            "normalMethod": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wm-other-exception-s26wm.json",
+      "candidate_sha256": "3b2a7dbdcb31a9b6ecacc566d1214911df6a05778fa47a8d4f6945253f9b4b0b",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:fd2f513b8031b9d179165df923509f4a88e42bcee3a662fe51af83cf711e96bb",
+      "reviewed_rule": "privacy_ndb_other_exception_s26wm",
+      "reviewed_formula_sha256": "d853b1b999a13b90fcc3e7e2a189f8f510a125c81bef4c9c932499c84cc0b843",
+      "assumptions": "Evaluate the exception condition for the same event affecting another entity. The candidate consequence field is fixed true.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wn-enforcement-exception-s26wn.json",
+      "candidate_sha256": "2b15bac6b9fc1ee18cf5cf85c36d1155fb4af3389a1069586357b0260c5d916d",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:a3075b99a518d7beca6ca4ed5fc79fc9f133ae87962e971e42ebef71af3acf9c",
+      "reviewed_rule": "privacy_ndb_enforcement_exception_s26wn",
+      "reviewed_formula_sha256": "1fb51390d9e0e220844cbd36009ee4ac2e7f00959fb2eb0676f2246f1ba1ba98",
+      "assumptions": "Compare the enforcement exception condition for the entity itself. Consequence fields are fixed true and do not model the precise scope of the exception.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "0555ba701c50046e67134b3419ac6c3581f29fd85502714ae1f84dc47e5b1b18"
+}

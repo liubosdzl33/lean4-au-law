@@ -1,0 +1,67 @@
+{
+  "updated_at_utc": "2026-12-17T08:36:07.740799+00:00",
+  "jobs_sha256": "958f1890ffac7c5846a74be7d1365421d498fa0cbcd477c238b4a5dbe0dfed1b",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "privacy-26wk-statement-scope-s26wk",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fd6150de04261a03c74887de152b90f8aefb6c32dab66952890f55285396fe77"
+    },
+    {
+      "name": "privacy-26wk-statement-duty-s26wk",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3794c84fbafdccb782b48e74cd48fcb5e0222a3416e484f9dc043f8aa337f732"
+    },
+    {
+      "name": "privacy-26wk-statement-content-s26wk",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "64a4b109ce6c34ab6177aa55a67324830b052d50b1f70653b0a6c991eb75894d"
+    },
+    {
+      "name": "privacy-26wk-other-details-s26wk",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "030acb7e097af1400a0a39ccc06359e6df77b7bd503cf373119c4f5baaae8e14"
+    },
+    {
+      "name": "privacy-26wl-notify-scope-s26wl",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fd0a8010165560071db45f6a654cdce8c1af6afe7db9c3d8f1399c979a0752ff"
+    },
+    {
+      "name": "privacy-26wl-notify-all-s26wl",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7e689e6c0b3c41b7025666822b8ee64302225ce38af3bcd61494413bcffc5bc0"
+    },
+    {
+      "name": "privacy-26wl-notify-risk-s26wl",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7d4a97d403df44998c802dbdb69c845f36245ab776739369da04c64e2b052573"
+    },
+    {
+      "name": "privacy-26wl-publish-s26wl",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1e383f51e3a29ad735c487cdd7315eff8a5d630da131c3acd426f2fc2108a51d"
+    },
+    {
+      "name": "privacy-26wl-notify-timing-s26wl",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a6d8a3cfa4d09d1c65f37e06c465fb484003b71f9088c6cda3ffd305442241d2"
+    },
+    {
+      "name": "privacy-26wl-normal-method-s26wl",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3a0bb241e41548f7b82aaaa1fdb2cb250e5f9414e7c1e5ebb6a0099364038597"
+    },
+    {
+      "name": "privacy-26wm-other-exception-s26wm",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3b2a7dbdcb31a9b6ecacc566d1214911df6a05778fa47a8d4f6945253f9b4b0b"
+    },
+    {
+      "name": "privacy-26wn-enforcement-exception-s26wn",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2b15bac6b9fc1ee18cf5cf85c36d1155fb4af3389a1069586357b0260c5d916d"
+    }
+  ]
+}

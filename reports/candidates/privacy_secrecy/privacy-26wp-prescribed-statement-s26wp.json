@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:38:46.668596+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WP",
+  "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WP Exception—inconsistency with secrecy provisions",
+  "extractor_version": 5,
+  "provision_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
+  "focus": "6",
+  "focus_span": {
+    "start": 1266,
+    "end": 1510,
+    "sha256": "d9dacd8d43e3f423b3a69008f64b0a40c7b1c028e720413ebddf3a5c27048e46"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition for privacy_ndb_prescribed_statement_s26wp in section 26WP(6). Preserve the statutory conditions. Name the rule draft_privacy_ndb_prescribed_statement_s26wp.",
+  "usage": {
+    "elapsed_ms": 2133.24,
+    "prompt_sha256": "2316f832212bcda4935c151a5b5af3a928852aefc6b11b85f1c7ecae632cd864",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 392,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 200,
+    "load_duration_ns": 137588274
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2133.24,
+        "prompt_sha256": "2316f832212bcda4935c151a5b5af3a928852aefc6b11b85f1c7ecae632cd864",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 392,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 200,
+        "load_duration_ns": 137588274
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_privacy_ndb_prescribed_statement_s26wp",
+    "meaning": "true means compliance with 26WK(2)(a)(ii) would be inconsistent with a prescribed secrecy provision",
+    "inputs": [
+      "compliance_with_26wk_2_aii",
+      "inconsistency_with_prescribed_secrecy_provision"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "compliance_with_26wk_2_aii",
+          "value": true
+        },
+        {
+          "input": "inconsistency_with_prescribed_secrecy_provision",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of prescribed secrecy provisions",
+      "does not model the entity's obligations under 26WK(2)",
+      "does not model the legal consequences of inconsistency"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "compliance_with_26wk_2_aii"
+      },
+      {
+        "var": "inconsistency_with_prescribed_secrecy_provision"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1266,
+    "end": 1509,
+    "sha256": "02966b01ca69c76740e67f14302385745f53922baf554b4faf9d5a060f965218"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

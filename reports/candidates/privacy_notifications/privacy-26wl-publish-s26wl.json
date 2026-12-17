@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:35:41.699031+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WL",
+  "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WL Entity must notify eligible data breach",
+  "extractor_version": 5,
+  "provision_sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a",
+  "focus": "2",
+  "focus_span": {
+    "start": 417,
+    "end": 1346,
+    "sha256": "8b89f9476b6ae298a9c53cac034eaad53cbb3878ac7a45a7cb04bf827bbed7c6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition for privacy_ndb_publish_s26wl in section 26WL(2). Preserve the statutory conditions. Name the rule draft_privacy_ndb_publish_s26wl.",
+  "usage": {
+    "elapsed_ms": 2846.43,
+    "prompt_sha256": "fc22e61699153c622220ad5f57e1b685d30b844a77daa54f0468bd8ab5297e60",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 552,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 230,
+    "load_duration_ns": 133263121
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2846.43,
+        "prompt_sha256": "fc22e61699153c622220ad5f57e1b685d30b844a77daa54f0468bd8ab5297e60",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 552,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 230,
+        "load_duration_ns": 133263121
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_privacy_ndb_publish_s26wl",
+    "meaning": "true means the entity must publish the statement on its website and take reasonable steps to publicise the contents of the statement.",
+    "inputs": [
+      "not_practicable_notify_individuals",
+      "not_practicable_notify_at_risk_individuals"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "not_practicable_notify_individuals",
+          "value": true
+        },
+        {
+          "input": "not_practicable_notify_at_risk_individuals",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4, L5, L6",
+    "limitations": [
+      "the condition does not model the definition of 'eligible data breach' or 'statement' as defined in the Act",
+      "the condition does not model the definition of 'reasonable steps' or 'practicable' as defined in the Act",
+      "the condition does not model the requirement to notify the contents of the statement in subsections (a) and (b)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "not_practicable_notify_individuals"
+      },
+      {
+        "var": "not_practicable_notify_at_risk_individuals"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1078,
+    "end": 1268,
+    "sha256": "57b553b1bf63b3e0feb574ffa77044fa5239c7219ded4d03a60b66cda83c525f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

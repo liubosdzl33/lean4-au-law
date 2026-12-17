@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:34:21.794140+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WK",
+  "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WK Statement about eligible data breach",
+  "extractor_version": 5,
+  "provision_sha256": "5101d29c62b9e19dbba384cc88114ceac36d7a12b052b60d59ea96fe2b822dd6",
+  "focus": "1",
+  "focus_span": {
+    "start": 48,
+    "end": 209,
+    "sha256": "2ffbf929396ee935a04d7082509206a43df41ca5c51c6fa0f03de3a9d37f0134"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition for privacy_ndb_statement_scope_s26wk in section 26WK(1). Preserve the statutory conditions. Name the rule draft_privacy_ndb_statement_scope_s26wk.",
+  "usage": {
+    "elapsed_ms": 2083.47,
+    "prompt_sha256": "8f3d3f74443c5da5d1070d8744dabe94150facc886e10128fa579975dcadcb27",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 363,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 191,
+    "load_duration_ns": 133043641
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2083.47,
+        "prompt_sha256": "8f3d3f74443c5da5d1070d8744dabe94150facc886e10128fa579975dcadcb27",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 363,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 191,
+        "load_duration_ns": 133043641
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_privacy_ndb_statement_scope_s26wk",
+    "meaning": "true means the entity is required to make a statement about the eligible data breach.",
+    "inputs": [
+      "entity_aware_of_reasonable_grounds"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entity_aware_of_reasonable_grounds",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the statutory condition does not explicitly mention the content or form of the statement, only the obligation to make one",
+      "the term 'eligible data breach' is not defined in this subsection and may require reference to other sections",
+      "the obligation to make a statement is not conditional on the breach having occurred, only on the entity being aware of reasonable grounds to believe it has"
+    ]
+  },
+  "formula": {
+    "var": "entity_aware_of_reasonable_grounds"
+  },
+  "evidence_span": {
+    "start": 48,
+    "end": 198,
+    "sha256": "0de466491b29a029ddf6d38fdadb6b7c1e4b6ad6e1555304dde309e0ec54fae6"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

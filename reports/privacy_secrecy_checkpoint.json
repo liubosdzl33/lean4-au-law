@@ -1,0 +1,44 @@
+{
+  "updated_at_utc": "2026-12-17T08:38:53.901341+00:00",
+  "jobs_sha256": "eb37ee9027feeaed8f7a4fe0ea52f82b3b2fead018db04e5f74dc6fa9bb65d80",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "privacy-26wp-secrecy-definition-s26wp",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b42859569b91d55e2da48d0498ce75b5178a355910c2babaec5df637a4dcafc1"
+    },
+    {
+      "name": "privacy-26wp-secrecy-statement-s26wp",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "72c5a38d0241e3a2c970da7cb6e611c796fb739bd05d910df319bb09f7d977a8"
+    },
+    {
+      "name": "privacy-26wp-secrecy-notice-s26wp",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e673f41871c457d6023e057e966a596f147aa5f1992b3e2b4055b371064b7937"
+    },
+    {
+      "name": "privacy-26wp-prescribed-s26wp",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/privacy_secrecy/privacy-26wp-prescribed-s26wp.privacy_secrecy_checkpoint.eb37ee9027fe.failure.json",
+      "failure_report_sha256": "d80c09fb2220bc0e5fbb3e15ec0ead06cb8fb2fb9a66f3af3269525a0936626d"
+    },
+    {
+      "name": "privacy-26wp-no-authority-s26wp",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9c7488e97b01233f61f006301bf5a8b3d30779cbc9e945e7edfd05445d138a8d"
+    },
+    {
+      "name": "privacy-26wp-prescribed-statement-s26wp",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "28c62222bb1721d71970fafc711998ffb226ebbc2ffd5171d2d8a2747c123d76"
+    },
+    {
+      "name": "privacy-26wp-prescribed-notice-s26wp",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "56e3814d736c0874c362bbdbd00937bc833e4532f6beb631623cf17482a58494"
+    }
+  ]
+}

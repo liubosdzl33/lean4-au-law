@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "25a250a28c87ddec3441be1d79efbfa763327567ff4cc36d80cec59bc1818340",
+  "scenarios_sha256": "a63df2053f1a11cda2721a996a8867946a614fb59fcd3f734d32566699052195",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -14567,6 +14567,366 @@
           "source_key": "privacy-act-1988",
           "provision": "26WF",
           "sha256": "1f30c5158c37d2d9eb818a6811e9eacd0b1dae5cb662e37e65011c31b0553cf8"
+        }
+      ]
+    },
+    {
+      "id": "ndb-statement-copy-required",
+      "interpretation": "A compliant prepared statement alone cannot satisfy the Commissioner copy requirement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_statement_duty_s26wk",
+          "source_key": "privacy-act-1988",
+          "provision": "26WK",
+          "sha256": "1c3d7378a76a24d377144fc94034e279807934b92a7da0306520b7ff57328252"
+        }
+      ]
+    },
+    {
+      "id": "ndb-notification-needs-related-statement",
+      "interpretation": "A statement for a different breach does not trigger this notification scope.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_notify_scope_s26wl",
+          "source_key": "privacy-act-1988",
+          "provision": "26WL",
+          "sha256": "214335c28aedfc7fb232f10f3d2692377313af60c2fb1e899eca35fd5340a049"
+        }
+      ]
+    },
+    {
+      "id": "ndb-publication-no-direct-route",
+      "interpretation": "Publication is the fallback only when neither direct route is practicable.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 24,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_publish_s26wl",
+          "source_key": "privacy-act-1988",
+          "provision": "26WL",
+          "sha256": "275bb1699998b3598a530584392eb7c33961a359bba5c599d38aec95c5826606"
+        }
+      ]
+    },
+    {
+      "id": "ndb-publication-website-if-any",
+      "interpretation": "An existing website must carry the statement for the publication route.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_publish_s26wl",
+          "source_key": "privacy-act-1988",
+          "provision": "26WL",
+          "sha256": "275bb1699998b3598a530584392eb7c33961a359bba5c599d38aec95c5826606"
+        }
+      ]
+    },
+    {
+      "id": "ndb-publicity-without-website",
+      "interpretation": "Where no website exists, reasonable publicity remains possible.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "all": false,
+          "risk": false,
+          "web": false,
+          "published": false,
+          "publicity": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_publish_s26wl",
+          "source_key": "privacy-act-1988",
+          "provision": "26WL",
+          "sha256": "275bb1699998b3598a530584392eb7c33961a359bba5c599d38aec95c5826606"
+        }
+      ]
+    },
+    {
+      "id": "ndb-shared-exception-needs-both",
+      "interpretation": "The other-entity exception requires compliance with both duties and the same event.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 7,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_other_exception_s26wm",
+          "source_key": "privacy-act-1988",
+          "provision": "26WM",
+          "sha256": "f079a6e5691a8a47a85a029232c33639483b3fcdcef9912fc3fd4738b120a06f"
+        }
+      ]
+    },
+    {
+      "id": "ndb-enforcement-does-not-remove-statement",
+      "interpretation": "The enforcement exception can coexist with the statement duty. It removes recommendations and notification only.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "body": true,
+          "breach": true,
+          "prejudice": true,
+          "aware": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_enforcement_exception_s26wn",
+          "source_key": "privacy-act-1988",
+          "provision": "26WN",
+          "sha256": "a5a821acd4ca9e6f87b8c0560a6be2d2afb194fb3d6f5c0b3d3b588fcbe07db9"
+        },
+        {
+          "id": "privacy_ndb_statement_scope_s26wk",
+          "source_key": "privacy-act-1988",
+          "provision": "26WK",
+          "sha256": "c8047c88d960a0bb691ec6ecd1a2bfe69f8cef816732d54e3ec03e0f6f506b0d"
+        }
+      ]
+    },
+    {
+      "id": "ndb-direct-routes-can-coexist",
+      "interpretation": "Both direct routes can be practicable; the statute permits either.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "all": true,
+          "risk": true,
+          "stepsAll": true,
+          "stepsRisk": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_notify_all_s26wl",
+          "source_key": "privacy-act-1988",
+          "provision": "26WL",
+          "sha256": "d50c0c121d08e3ebe9ac2a1e0d4b69322aa71152bfb093b5ba1adbf60613c9f5"
+        },
+        {
+          "id": "privacy_ndb_notify_risk_s26wl",
+          "source_key": "privacy-act-1988",
+          "provision": "26WL",
+          "sha256": "fabda4c017c72324b7ea77ea77de13fb50b50604affdca4d91e1f6f99aacdd6d"
+        }
+      ]
+    },
+    {
+      "id": "ndb-prescribed-is-secrecy",
+      "interpretation": "A prescribed secrecy provision must first be a secrecy provision.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_prescribed_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "80c26a9a178fa3e83b7cb8b2735f8b6607f03bce5dd1ae79836fb4da02624101"
+        },
+        {
+          "id": "privacy_ndb_secrecy_definition_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "2c07f3e211325e990bd129466ee0c448ca34daff45cdd3032c6868bf2d4ec493"
+        }
+      ]
+    },
+    {
+      "id": "ndb-ordinary-versus-prescribed-copy",
+      "interpretation": "Ordinary and prescribed copy restrictions have different statutory consequences.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_prescribed_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "80c26a9a178fa3e83b7cb8b2735f8b6607f03bce5dd1ae79836fb4da02624101"
+        },
+        {
+          "id": "privacy_ndb_prescribed_statement_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "20094f8147a70d13f41978c6474e4d82c2cc8c2f0d4cc6a4b83e29a234c87f46"
+        },
+        {
+          "id": "privacy_ndb_secrecy_definition_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "2c07f3e211325e990bd129466ee0c448ca34daff45cdd3032c6868bf2d4ec493"
+        },
+        {
+          "id": "privacy_ndb_secrecy_statement_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "0897e283071b1ab6596781faf01ea21d627f3bd1967c4f1d9bfbc34ab3e2f0fc"
+        }
+      ]
+    },
+    {
+      "id": "ndb-ordinary-versus-prescribed-notice",
+      "interpretation": "Ordinary notice restriction is limited to the extent of inconsistency.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_prescribed_notice_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "b5c515f1d27487efc2a7abe1b8f71a217a17253f3bd17e18076b4d6125817a06"
+        },
+        {
+          "id": "privacy_ndb_prescribed_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "80c26a9a178fa3e83b7cb8b2735f8b6607f03bce5dd1ae79836fb4da02624101"
+        },
+        {
+          "id": "privacy_ndb_secrecy_definition_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "2c07f3e211325e990bd129466ee0c448ca34daff45cdd3032c6868bf2d4ec493"
+        },
+        {
+          "id": "privacy_ndb_secrecy_notice_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "e830a90101b7ac0a2c11516109f7142207bfddcba58d1e5c60f7c360bc228142"
+        }
+      ]
+    },
+    {
+      "id": "ndb-copy-notice-independent",
+      "interpretation": "A copy inconsistency can exist without a notification inconsistency.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "secrecy": true,
+          "prescribed": false,
+          "copy": true,
+          "notice": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_secrecy_statement_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "0897e283071b1ab6596781faf01ea21d627f3bd1967c4f1d9bfbc34ab3e2f0fc"
+        }
+      ]
+    },
+    {
+      "id": "ndb-prescribed-no-authority",
+      "interpretation": "Absence of authority and disapplication can coexist for a prescribed provision.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "prescribed": true,
+          "inconsistent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_no_authority_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "58ac1f3b40b90d1e45ff5c7acf6a2aaceccde949d16da9b32fb2b933f4a5d269"
+        },
+        {
+          "id": "privacy_ndb_prescribed_notice_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "b5c515f1d27487efc2a7abe1b8f71a217a17253f3bd17e18076b4d6125817a06"
+        }
+      ]
+    },
+    {
+      "id": "ndb-ordinary-needs-inconsistency",
+      "interpretation": "An ordinary secrecy restriction requires actual inconsistency.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_secrecy_notice_s26wp",
+          "source_key": "privacy-act-1988",
+          "provision": "26WP",
+          "sha256": "e830a90101b7ac0a2c11516109f7142207bfddcba58d1e5c60f7c360bc228142"
         }
       ]
     }

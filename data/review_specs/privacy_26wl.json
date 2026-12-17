@@ -1,0 +1,186 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "26WL",
+  "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+  "provision_sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "26WL": {
+      "start": 0,
+      "end": 1760,
+      "sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a"
+    },
+    "26WL(1)": {
+      "start": 51,
+      "end": 417,
+      "sha256": "344e80c9c9b3eab60591e0f9932e4ad5dc21a258dbebfda741739e0f2bdd2102"
+    },
+    "26WL(2)": {
+      "start": 417,
+      "end": 1346,
+      "sha256": "8b89f9476b6ae298a9c53cac034eaad53cbb3878ac7a45a7cb04bf827bbed7c6"
+    },
+    "26WL(3)": {
+      "start": 1346,
+      "end": 1523,
+      "sha256": "cc07138b9116cd7f7fdd63c77a62560aee94ed17e81d126b92201c11e3a8d572"
+    },
+    "26WL(4)": {
+      "start": 1523,
+      "end": 1760,
+      "sha256": "fcef1201764b8ea61aadacbe2f45bcf80395201f6faf349db31568978d746132"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_ndb_notify_scope_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "awareBelief",
+        "preparedCompliant",
+        "relatesToBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awareBelief"
+          },
+          {
+            "var": "preparedCompliant"
+          },
+          {
+            "var": "relatesToBreach"
+          }
+        ]
+      },
+      "review_note": "Notification applies when the entity is aware of reasonable grounds and has prepared a compliant statement relating to that breach.",
+      "passage_ids": [
+        "26WL(1)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_notify_all_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "practicableAll",
+        "reasonableStepsAll"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicableAll"
+          },
+          {
+            "var": "reasonableStepsAll"
+          }
+        ]
+      },
+      "review_note": "Paragraph (a) allows notification of all relevant individuals when practicable, by reasonable steps.",
+      "passage_ids": [
+        "26WL(2)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_notify_risk_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "practicableAtRisk",
+        "reasonableStepsAtRisk"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicableAtRisk"
+          },
+          {
+            "var": "reasonableStepsAtRisk"
+          }
+        ]
+      },
+      "review_note": "Paragraph (b) allows notification of at-risk individuals when practicable, by reasonable steps.",
+      "passage_ids": [
+        "26WL(2)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_publish_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "practicableAll",
+        "practicableAtRisk",
+        "hasWebsite",
+        "publishedWebsite",
+        "reasonablePublicity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "practicableAll"
+            }
+          },
+          {
+            "not": {
+              "var": "practicableAtRisk"
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasWebsite"
+                }
+              },
+              {
+                "var": "publishedWebsite"
+              }
+            ]
+          },
+          {
+            "var": "reasonablePublicity"
+          }
+        ]
+      },
+      "review_note": "Paragraph (c) applies only if neither direct route is practicable. Publish on the website if any and take reasonable steps to publicise.",
+      "passage_ids": [
+        "26WL(2)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_notify_timing_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "asSoonPracticable"
+      ],
+      "formula": {
+        "var": "asSoonPracticable"
+      },
+      "review_note": "Compliance with subsection (2) is due as soon as practicable after completion of statement preparation.",
+      "passage_ids": [
+        "26WL(3)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_normal_method_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "normalMethod"
+      ],
+      "formula": {
+        "var": "normalMethod"
+      },
+      "review_note": "A method normally used with the particular individual may be used for direct notification. This permission does not limit the direct routes.",
+      "passage_ids": [
+        "26WL(4)"
+      ]
+    }
+  ]
+}

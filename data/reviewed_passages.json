@@ -29946,6 +29946,136 @@
               "sha256": "72ee15efae98cb6af8d29653a43d3891567bdab489906acebea2b163d93cdf7c"
             }
           }
+        },
+        "26WK": {
+          "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+          "text_sha256": "5101d29c62b9e19dbba384cc88114ceac36d7a12b052b60d59ea96fe2b822dd6",
+          "passages": {
+            "26WK": {
+              "start": 0,
+              "end": 1230,
+              "sha256": "5101d29c62b9e19dbba384cc88114ceac36d7a12b052b60d59ea96fe2b822dd6"
+            },
+            "26WK(1)": {
+              "start": 48,
+              "end": 209,
+              "sha256": "2ffbf929396ee935a04d7082509206a43df41ca5c51c6fa0f03de3a9d37f0134"
+            },
+            "26WK(2)": {
+              "start": 209,
+              "end": 430,
+              "sha256": "a6d5d7216d49cdfe9b219de0ac4cff390601beb159b7ede04b52eba0ad7c704f"
+            },
+            "26WK(3)": {
+              "start": 430,
+              "end": 902,
+              "sha256": "da594c670c7c47def6e558f1aac6be4f02cad298fb0367e02505e1b8f3595718"
+            },
+            "26WK(4)": {
+              "start": 902,
+              "end": 1230,
+              "sha256": "28033098b5e3cc9e7a58dee4ebe2ca726da5368d917079ba458d07d9b25c7dc0"
+            }
+          }
+        },
+        "26WL": {
+          "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+          "text_sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a",
+          "passages": {
+            "26WL": {
+              "start": 0,
+              "end": 1760,
+              "sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a"
+            },
+            "26WL(1)": {
+              "start": 51,
+              "end": 417,
+              "sha256": "344e80c9c9b3eab60591e0f9932e4ad5dc21a258dbebfda741739e0f2bdd2102"
+            },
+            "26WL(2)": {
+              "start": 417,
+              "end": 1346,
+              "sha256": "8b89f9476b6ae298a9c53cac034eaad53cbb3878ac7a45a7cb04bf827bbed7c6"
+            },
+            "26WL(3)": {
+              "start": 1346,
+              "end": 1523,
+              "sha256": "cc07138b9116cd7f7fdd63c77a62560aee94ed17e81d126b92201c11e3a8d572"
+            },
+            "26WL(4)": {
+              "start": 1523,
+              "end": 1760,
+              "sha256": "fcef1201764b8ea61aadacbe2f45bcf80395201f6faf349db31568978d746132"
+            }
+          }
+        },
+        "26WM": {
+          "provision_key": "v3:fd2f513b8031b9d179165df923509f4a88e42bcee3a662fe51af83cf711e96bb",
+          "text_sha256": "e7b2c462d72aae425512bb2ec7329a0cb9b4e01a9d54f20dfa2ff6380d21096d",
+          "passages": {
+            "26WM": {
+              "start": 0,
+              "end": 414,
+              "sha256": "e7b2c462d72aae425512bb2ec7329a0cb9b4e01a9d54f20dfa2ff6380d21096d"
+            }
+          }
+        },
+        "26WN": {
+          "provision_key": "v3:a3075b99a518d7beca6ca4ed5fc79fc9f133ae87962e971e42ebef71af3acf9c",
+          "text_sha256": "2fb8fc04c3c5a2dadf9ed2452f585fd35bbecd3850b08b596cf515ef49fcc570",
+          "passages": {
+            "26WN": {
+              "start": 0,
+              "end": 847,
+              "sha256": "2fb8fc04c3c5a2dadf9ed2452f585fd35bbecd3850b08b596cf515ef49fcc570"
+            }
+          }
+        },
+        "26WP": {
+          "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+          "text_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
+          "passages": {
+            "26WP": {
+              "start": 0,
+              "end": 1732,
+              "sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a"
+            },
+            "26WP(1)": {
+              "start": 72,
+              "end": 292,
+              "sha256": "9ec7bead3781109266144aabfe635e367b360306b69fd0e8952e0dca604bf61e"
+            },
+            "26WP(2)": {
+              "start": 292,
+              "end": 606,
+              "sha256": "cbbc50a1de2c8caab66cdfeb0e1415b5a39945b8ff267594ec120504817953ec"
+            },
+            "26WP(3)": {
+              "start": 606,
+              "end": 929,
+              "sha256": "5640e5d3dfb3f6bbe0d6118f8db7a4251e8c976570b6a7afcbf751ecc7f10a93"
+            },
+            "26WP(4)": {
+              "start": 929,
+              "end": 1060,
+              "sha256": "820f5a7834fabd8763449fefad429356471ab08500e3b339051de2dc29590198"
+            },
+            "26WP(5)": {
+              "start": 1060,
+              "end": 1266,
+              "sha256": "b69ed137c89fa5ef4f2e4006914dd1c47264d9d7b4417cd861a611a896b839dc"
+            },
+            "26WP(6)": {
+              "start": 1266,
+              "end": 1510,
+              "sha256": "d9dacd8d43e3f423b3a69008f64b0a40c7b1c028e720413ebddf3a5c27048e46"
+            },
+            "26WP(7)": {
+              "start": 1510,
+              "end": 1732,
+              "sha256": "8516850677478e9371c66cb8ccf2ff95f8dc35fe6db3c1e5a02de3103a0c7a72"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -30002,6 +30132,63 @@
         ],
         "privacy_ndb_assessment_days_s26wh": [
           "26WH(2)"
+        ],
+        "privacy_ndb_statement_scope_s26wk": [
+          "26WK(1)"
+        ],
+        "privacy_ndb_statement_duty_s26wk": [
+          "26WK(2)"
+        ],
+        "privacy_ndb_statement_content_s26wk": [
+          "26WK(3)"
+        ],
+        "privacy_ndb_other_details_s26wk": [
+          "26WK(4)"
+        ],
+        "privacy_ndb_notify_scope_s26wl": [
+          "26WL(1)"
+        ],
+        "privacy_ndb_notify_all_s26wl": [
+          "26WL(2)"
+        ],
+        "privacy_ndb_notify_risk_s26wl": [
+          "26WL(2)"
+        ],
+        "privacy_ndb_publish_s26wl": [
+          "26WL(2)"
+        ],
+        "privacy_ndb_notify_timing_s26wl": [
+          "26WL(3)"
+        ],
+        "privacy_ndb_normal_method_s26wl": [
+          "26WL(4)"
+        ],
+        "privacy_ndb_other_exception_s26wm": [
+          "26WM"
+        ],
+        "privacy_ndb_enforcement_exception_s26wn": [
+          "26WN"
+        ],
+        "privacy_ndb_secrecy_definition_s26wp": [
+          "26WP(1)"
+        ],
+        "privacy_ndb_secrecy_statement_s26wp": [
+          "26WP(2)"
+        ],
+        "privacy_ndb_secrecy_notice_s26wp": [
+          "26WP(3)"
+        ],
+        "privacy_ndb_prescribed_s26wp": [
+          "26WP(4)"
+        ],
+        "privacy_ndb_no_authority_s26wp": [
+          "26WP(5)"
+        ],
+        "privacy_ndb_prescribed_statement_s26wp": [
+          "26WP(6)"
+        ],
+        "privacy_ndb_prescribed_notice_s26wp": [
+          "26WP(7)"
         ]
       }
     }

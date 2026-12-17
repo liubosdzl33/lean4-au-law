@@ -1,0 +1,220 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/privacy_secrecy/privacy-26wp-secrecy-definition-s26wp.json",
+      "reviewed_rule": "privacy_ndb_secrecy_definition_s26wp",
+      "variables": [
+        "law",
+        "other",
+        "regulates"
+      ],
+      "candidate_bindings": {
+        "is_commonwealth_law": {
+          "var": "law"
+        },
+        "prohibits_or_regulates_use_disclosure": {
+          "var": "regulates"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthOtherAct": {
+          "and": [
+            {
+              "var": "law"
+            },
+            {
+              "var": "other"
+            }
+          ]
+        },
+        "regulatesUseDisclosure": {
+          "var": "regulates"
+        }
+      },
+      "assumptions": "Other means a Commonwealth law other than the Privacy Act. The candidate does not explicitly exclude this Act."
+    },
+    {
+      "candidate": "reports/candidates/privacy_secrecy_retry/privacy-26wp-prescribed-s26wp.json",
+      "reviewed_rule": "privacy_ndb_prescribed_s26wp",
+      "variables": [
+        "secrecy",
+        "specified"
+      ],
+      "candidate_bindings": {
+        "secrecy": {
+          "var": "secrecy"
+        },
+        "specified": {
+          "var": "specified"
+        }
+      },
+      "reviewed_bindings": {
+        "secrecy": {
+          "var": "secrecy"
+        },
+        "specifiedInRegulations": {
+          "var": "specified"
+        }
+      },
+      "assumptions": "Specified means specified in the regulations."
+    },
+    {
+      "candidate": "reports/candidates/privacy_secrecy/privacy-26wp-secrecy-statement-s26wp.json",
+      "reviewed_rule": "privacy_ndb_secrecy_statement_s26wp",
+      "variables": [
+        "secrecy",
+        "prescribed",
+        "inconsistent"
+      ],
+      "candidate_bindings": {
+        "compliance_with_26wk_2_aii": true,
+        "inconsistency_with_secrecy_provision": {
+          "var": "inconsistent"
+        },
+        "not_prescribed_secrecy_provision": {
+          "and": [
+            {
+              "var": "secrecy"
+            },
+            {
+              "not": {
+                "var": "prescribed"
+              }
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "secrecy": {
+          "var": "secrecy"
+        },
+        "prescribed": {
+          "var": "prescribed"
+        },
+        "inconsistent": {
+          "var": "inconsistent"
+        }
+      },
+      "assumptions": "The relevant compliance action is being assessed. Non-prescribed secrecy means a secrecy provision not specified in regulations. The comparison concerns the trigger, not the extent of relief."
+    },
+    {
+      "candidate": "reports/candidates/privacy_secrecy/privacy-26wp-secrecy-notice-s26wp.json",
+      "reviewed_rule": "privacy_ndb_secrecy_notice_s26wp",
+      "variables": [
+        "secrecy",
+        "prescribed",
+        "inconsistent"
+      ],
+      "candidate_bindings": {
+        "compliance_with_26wl": true,
+        "inconsistency_with_secrecy_provision": {
+          "var": "inconsistent"
+        },
+        "not_prescribed_secrecy_provision": {
+          "and": [
+            {
+              "var": "secrecy"
+            },
+            {
+              "not": {
+                "var": "prescribed"
+              }
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "secrecy": {
+          "var": "secrecy"
+        },
+        "prescribed": {
+          "var": "prescribed"
+        },
+        "inconsistent": {
+          "var": "inconsistent"
+        }
+      },
+      "assumptions": "The relevant compliance action is being assessed. Non-prescribed secrecy means a secrecy provision not specified in regulations. The comparison concerns the trigger, not the extent of relief."
+    },
+    {
+      "candidate": "reports/candidates/privacy_secrecy/privacy-26wp-prescribed-statement-s26wp.json",
+      "reviewed_rule": "privacy_ndb_prescribed_statement_s26wp",
+      "variables": [
+        "prescribed",
+        "inconsistent"
+      ],
+      "candidate_bindings": {
+        "compliance_with_26wk_2_aii": true,
+        "inconsistency_with_prescribed_secrecy_provision": {
+          "and": [
+            {
+              "var": "prescribed"
+            },
+            {
+              "var": "inconsistent"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "prescribed": {
+          "var": "prescribed"
+        },
+        "inconsistent": {
+          "var": "inconsistent"
+        }
+      },
+      "assumptions": "The action is being assessed. Inconsistency with a prescribed provision implies prescribed status. This compares triggers, not consequences."
+    },
+    {
+      "candidate": "reports/candidates/privacy_secrecy/privacy-26wp-prescribed-notice-s26wp.json",
+      "reviewed_rule": "privacy_ndb_prescribed_notice_s26wp",
+      "variables": [
+        "prescribed",
+        "inconsistent"
+      ],
+      "candidate_bindings": {
+        "compliance_with_26wl": true,
+        "inconsistency_with_secrecy_provision": {
+          "and": [
+            {
+              "var": "prescribed"
+            },
+            {
+              "var": "inconsistent"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "prescribed": {
+          "var": "prescribed"
+        },
+        "inconsistent": {
+          "var": "inconsistent"
+        }
+      },
+      "assumptions": "The action is being assessed. Inconsistency with a prescribed provision implies prescribed status. This compares triggers, not consequences."
+    },
+    {
+      "candidate": "reports/candidates/privacy_secrecy/privacy-26wp-no-authority-s26wp.json",
+      "reviewed_rule": "privacy_ndb_no_authority_s26wp",
+      "variables": [
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "prescribed_secrecy_provision": {
+          "var": "prescribed"
+        },
+        "subparagraph_26wk_2_a_ii": true,
+        "section_26wl": true
+      },
+      "reviewed_bindings": {
+        "prescribed": {
+          "var": "prescribed"
+        }
+      },
+      "assumptions": "Restrict to the two provisions named in subsection (5). Their presence in the candidate is treated as scope, not a condition that both actions occur."
+    }
+  ]
+}

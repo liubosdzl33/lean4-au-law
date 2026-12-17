@@ -1,0 +1,367 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wk-statement-scope-s26wk.json",
+      "reviewed_rule": "privacy_ndb_statement_scope_s26wk",
+      "variables": [
+        "aware"
+      ],
+      "candidate_bindings": {
+        "entity_aware_of_reasonable_grounds": {
+          "var": "aware"
+        }
+      },
+      "reviewed_bindings": {
+        "awareBelief": {
+          "var": "aware"
+        }
+      },
+      "assumptions": "Awareness refers to reasonable grounds for belief in an eligible breach of this entity."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wk-statement-duty-s26wk.json",
+      "reviewed_rule": "privacy_ndb_statement_duty_s26wk",
+      "variables": [
+        "ready",
+        "given",
+        "soon"
+      ],
+      "candidate_bindings": {
+        "statement_complies_with_s26wk3": {
+          "var": "ready"
+        },
+        "copy_given_to_commissioner": {
+          "var": "given"
+        },
+        "action_taken_as_soon_as_practicable": {
+          "var": "soon"
+        }
+      },
+      "reviewed_bindings": {
+        "preparedCompliant": {
+          "var": "ready"
+        },
+        "copyGiven": {
+          "var": "given"
+        },
+        "asSoonPracticable": {
+          "var": "soon"
+        }
+      },
+      "assumptions": "The statement is prepared, and timing is measured from awareness."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wk-statement-content-s26wk.json",
+      "reviewed_rule": "privacy_ndb_statement_content_s26wk",
+      "variables": [
+        "identity",
+        "description",
+        "kinds",
+        "rec"
+      ],
+      "candidate_bindings": {
+        "identity_contact_details_provided": {
+          "var": "identity"
+        },
+        "eligible_data_breach_description_provided": {
+          "var": "description"
+        },
+        "kind_of_information_concerned_provided": {
+          "var": "kinds"
+        },
+        "recommendations_for_individuals_provided": {
+          "var": "rec"
+        }
+      },
+      "reviewed_bindings": {
+        "identityContact": {
+          "var": "identity"
+        },
+        "breachDescription": {
+          "var": "description"
+        },
+        "informationKinds": {
+          "var": "kinds"
+        },
+        "recommendations": {
+          "var": "rec"
+        }
+      },
+      "assumptions": "Ordinary statement content is compared before any enforcement exception."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wk-other-details-s26wk.json",
+      "reviewed_rule": "privacy_ndb_other_details_s26wk",
+      "variables": [
+        "belief"
+      ],
+      "candidate_bindings": {
+        "reasonable_grounds_to_believe": {
+          "var": "belief"
+        }
+      },
+      "reviewed_bindings": {
+        "reasonableBeliefOtherEntities": {
+          "var": "belief"
+        }
+      },
+      "assumptions": "The belief concerns the same event being an eligible breach of other entities. This compares permission conditions only."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-notify-scope-s26wl.json",
+      "reviewed_rule": "privacy_ndb_notify_scope_s26wl",
+      "variables": [
+        "aware",
+        "prepared",
+        "compliant",
+        "related"
+      ],
+      "candidate_bindings": {
+        "entity_aware": {
+          "var": "aware"
+        },
+        "reasonable_grounds": true,
+        "statement_prepared": {
+          "var": "prepared"
+        },
+        "statement_complies": {
+          "var": "compliant"
+        },
+        "statement_relates": {
+          "var": "related"
+        }
+      },
+      "reviewed_bindings": {
+        "awareBelief": {
+          "var": "aware"
+        },
+        "preparedCompliant": {
+          "and": [
+            {
+              "var": "prepared"
+            },
+            {
+              "var": "compliant"
+            }
+          ]
+        },
+        "relatesToBreach": {
+          "var": "related"
+        }
+      },
+      "assumptions": "Entity awareness is of reasonable grounds for belief. The separate reasonable-grounds input is fixed true."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-notify-all-s26wl.json",
+      "reviewed_rule": "privacy_ndb_notify_all_s26wl",
+      "variables": [
+        "all",
+        "steps"
+      ],
+      "candidate_bindings": {
+        "notice_given_to_individuals": {
+          "var": "steps"
+        },
+        "notice_given_to_at_risk_individuals": false,
+        "neither_a_nor_b_applies": false,
+        "website_publish": true,
+        "publicise_contents": true
+      },
+      "reviewed_bindings": {
+        "practicableAll": {
+          "var": "all"
+        },
+        "reasonableStepsAll": {
+          "var": "steps"
+        }
+      },
+      "assumptions": "Restrict the candidate to the all-individuals branch. Notice given means reasonable steps taken. The candidate omits an explicit practicability gate."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-notify-risk-s26wl.json",
+      "reviewed_rule": "privacy_ndb_notify_risk_s26wl",
+      "variables": [
+        "risk",
+        "steps"
+      ],
+      "candidate_bindings": {
+        "notify_practicable": {
+          "var": "risk"
+        },
+        "notify_individuals": false,
+        "notify_individuals_at_risk": {
+          "var": "steps"
+        },
+        "notify_website": false,
+        "notify_publicise": false
+      },
+      "reviewed_bindings": {
+        "practicableAtRisk": {
+          "var": "risk"
+        },
+        "reasonableStepsAtRisk": {
+          "var": "steps"
+        }
+      },
+      "assumptions": "Restrict to the at-risk route. Notification means reasonable steps taken."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-publish-s26wl.json",
+      "reviewed_rule": "privacy_ndb_publish_s26wl",
+      "variables": [
+        "all",
+        "risk",
+        "web",
+        "published",
+        "publicity"
+      ],
+      "candidate_bindings": {
+        "not_practicable_notify_individuals": {
+          "not": {
+            "var": "all"
+          }
+        },
+        "not_practicable_notify_at_risk_individuals": {
+          "not": {
+            "var": "risk"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "practicableAll": {
+          "var": "all"
+        },
+        "practicableAtRisk": {
+          "var": "risk"
+        },
+        "hasWebsite": {
+          "var": "web"
+        },
+        "publishedWebsite": {
+          "var": "published"
+        },
+        "reasonablePublicity": {
+          "var": "publicity"
+        }
+      },
+      "assumptions": "The candidate states fallback applicability, while the reviewed gate also requires publication where applicable and reasonable publicity. Differences reflect this scope."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-notify-timing-s26wl.json",
+      "reviewed_rule": "privacy_ndb_notify_timing_s26wl",
+      "variables": [
+        "prepared",
+        "soon"
+      ],
+      "candidate_bindings": {
+        "preparation_complete": {
+          "var": "prepared"
+        }
+      },
+      "reviewed_bindings": {
+        "asSoonPracticable": {
+          "var": "soon"
+        }
+      },
+      "assumptions": "Preparation completion and timely action are distinct. The candidate does not encode the as-soon-as-practicable requirement."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wl-normal-method-s26wl.json",
+      "reviewed_rule": "privacy_ndb_normal_method_s26wl",
+      "variables": [
+        "normal",
+        "relevant",
+        "used"
+      ],
+      "candidate_bindings": {
+        "entity_normal_method": {
+          "var": "normal"
+        },
+        "notification_method": true,
+        "individual_relevant": {
+          "var": "relevant"
+        },
+        "communication_method_used": {
+          "var": "used"
+        }
+      },
+      "reviewed_bindings": {
+        "normalMethod": {
+          "var": "normal"
+        }
+      },
+      "assumptions": "Compare in the context of a relevant individual and a method being considered for notification. The candidate also requires actual use, which permission does not require."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wm-other-exception-s26wm.json",
+      "reviewed_rule": "privacy_ndb_other_exception_s26wm",
+      "variables": [
+        "wk",
+        "wl",
+        "same"
+      ],
+      "candidate_bindings": {
+        "entity_complies_26wk_26wl": {
+          "and": [
+            {
+              "var": "wk"
+            },
+            {
+              "var": "wl"
+            }
+          ]
+        },
+        "eligible_data_breach_other_entities": {
+          "var": "same"
+        },
+        "sections_26wk_26wl_do_not_apply": true
+      },
+      "reviewed_bindings": {
+        "compliesWK": {
+          "var": "wk"
+        },
+        "compliesWL": {
+          "var": "wl"
+        },
+        "sameEventOtherBreach": {
+          "var": "same"
+        }
+      },
+      "assumptions": "Evaluate the exception condition for the same event affecting another entity. The candidate consequence field is fixed true."
+    },
+    {
+      "candidate": "reports/candidates/privacy_notifications/privacy-26wn-enforcement-exception-s26wn.json",
+      "reviewed_rule": "privacy_ndb_enforcement_exception_s26wn",
+      "variables": [
+        "body",
+        "breach",
+        "prejudice"
+      ],
+      "candidate_bindings": {
+        "enforcement_body": {
+          "var": "body"
+        },
+        "ceo_reasonable_grounds_eligible_breach": {
+          "var": "breach"
+        },
+        "ceo_reasonable_grounds_prejudice_enforcement": {
+          "var": "prejudice"
+        },
+        "section_26wl_does_not_apply_d": true,
+        "section_26wl_does_not_apply_e": true
+      },
+      "reviewed_bindings": {
+        "enforcementBody": {
+          "var": "body"
+        },
+        "ceoReasonableBeliefBreach": {
+          "var": "breach"
+        },
+        "ceoReasonableBeliefPrejudice": {
+          "var": "prejudice"
+        }
+      },
+      "assumptions": "Compare the enforcement exception condition for the entity itself. Consequence fields are fixed true and do not model the precise scope of the exception."
+    }
+  ]
+}

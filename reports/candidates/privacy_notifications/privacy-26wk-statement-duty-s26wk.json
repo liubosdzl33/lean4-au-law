@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:35:02.347738+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WK",
+  "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WK Statement about eligible data breach",
+  "extractor_version": 5,
+  "provision_sha256": "5101d29c62b9e19dbba384cc88114ceac36d7a12b052b60d59ea96fe2b822dd6",
+  "focus": "2",
+  "focus_span": {
+    "start": 209,
+    "end": 430,
+    "sha256": "a6d5d7216d49cdfe9b219de0ac4cff390601beb159b7ede04b52eba0ad7c704f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition for privacy_ndb_statement_duty_s26wk in section 26WK(2). Preserve the statutory conditions. Name the rule draft_privacy_ndb_statement_duty_s26wk.",
+  "usage": {
+    "elapsed_ms": 2547.88,
+    "prompt_sha256": "30b5c48053f334be8ad5727b172e5cf3f0c4dd40c46a7c1d0c3222bddc69c7de",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 402,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 245,
+    "load_duration_ns": 138162303
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2547.88,
+        "prompt_sha256": "30b5c48053f334be8ad5727b172e5cf3f0c4dd40c46a7c1d0c3222bddc69c7de",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 402,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 245,
+        "load_duration_ns": 138162303
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_privacy_ndb_statement_duty_s26wk",
+    "meaning": "true means the entity must prepare and give a compliant statement to the Commissioner as soon as practicable.",
+    "inputs": [
+      "statement_complies_with_s26wk3",
+      "copy_given_to_commissioner",
+      "action_taken_as_soon_as_practicable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "statement_complies_with_s26wk3",
+          "value": true
+        },
+        {
+          "input": "copy_given_to_commissioner",
+          "value": true
+        },
+        {
+          "input": "action_taken_as_soon_as_practicable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4, L5",
+    "limitations": [
+      "the statutory duty does not specify what constitutes 'as soon as practicable' and is left to reasonableness",
+      "the duty applies only to eligible data breaches, which are not defined in this subsection",
+      "the requirement to prepare a compliant statement is dependent on subsection (3), which is not provided here"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "statement_complies_with_s26wk3"
+      },
+      {
+        "var": "copy_given_to_commissioner"
+      },
+      {
+        "var": "action_taken_as_soon_as_practicable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 240,
+    "end": 429,
+    "sha256": "52256c975d3086ebf12a5d09f1943ef19c378fd0a21aaa394c250dd05940c823"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

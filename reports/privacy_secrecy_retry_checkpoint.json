@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-17T08:39:09.042619+00:00",
+  "jobs_sha256": "bb4f54b8ce50c9555287a63b58a6e6e91ba31378ce7b37fcd6669745f2670075",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "privacy-26wp-prescribed-s26wp",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "36f61b4890aceb5c217575d7bd0830b36ef58351f0ab4a4882f095984c15ec63"
+    }
+  ]
+}

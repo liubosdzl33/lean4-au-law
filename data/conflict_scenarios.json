@@ -24499,6 +24499,648 @@
       },
       "expect": "overlap",
       "interpretation": "Even when all-person protection implies protection of the selected individual, individual protection can be narrower."
+    },
+    {
+      "id": "ndb-statement-copy-required",
+      "variables": [
+        "ready",
+        "given",
+        "soon"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_statement_duty_s26wk",
+          "inputs": {
+            "preparedCompliant": {
+              "var": "ready"
+            },
+            "copyGiven": {
+              "var": "given"
+            },
+            "asSoonPracticable": {
+              "var": "soon"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "given"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A compliant prepared statement alone cannot satisfy the Commissioner copy requirement."
+    },
+    {
+      "id": "ndb-notification-needs-related-statement",
+      "variables": [
+        "aware",
+        "ready",
+        "related"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_notify_scope_s26wl",
+          "inputs": {
+            "awareBelief": {
+              "var": "aware"
+            },
+            "preparedCompliant": {
+              "var": "ready"
+            },
+            "relatesToBreach": {
+              "var": "related"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "related"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A statement for a different breach does not trigger this notification scope."
+    },
+    {
+      "id": "ndb-publication-no-direct-route",
+      "variables": [
+        "all",
+        "risk",
+        "web",
+        "published",
+        "publicity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_publish_s26wl",
+          "inputs": {
+            "practicableAll": {
+              "var": "all"
+            },
+            "practicableAtRisk": {
+              "var": "risk"
+            },
+            "hasWebsite": {
+              "var": "web"
+            },
+            "publishedWebsite": {
+              "var": "published"
+            },
+            "reasonablePublicity": {
+              "var": "publicity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "all"
+          },
+          {
+            "var": "risk"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Publication is the fallback only when neither direct route is practicable."
+    },
+    {
+      "id": "ndb-publication-website-if-any",
+      "variables": [
+        "all",
+        "risk",
+        "web",
+        "published",
+        "publicity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_publish_s26wl",
+          "inputs": {
+            "practicableAll": {
+              "var": "all"
+            },
+            "practicableAtRisk": {
+              "var": "risk"
+            },
+            "hasWebsite": {
+              "var": "web"
+            },
+            "publishedWebsite": {
+              "var": "published"
+            },
+            "reasonablePublicity": {
+              "var": "publicity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "web"
+          },
+          {
+            "not": {
+              "var": "published"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An existing website must carry the statement for the publication route."
+    },
+    {
+      "id": "ndb-publicity-without-website",
+      "variables": [
+        "all",
+        "risk",
+        "web",
+        "published",
+        "publicity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_publish_s26wl",
+          "inputs": {
+            "practicableAll": {
+              "var": "all"
+            },
+            "practicableAtRisk": {
+              "var": "risk"
+            },
+            "hasWebsite": {
+              "var": "web"
+            },
+            "publishedWebsite": {
+              "var": "published"
+            },
+            "reasonablePublicity": {
+              "var": "publicity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "web"
+            }
+          },
+          {
+            "not": {
+              "var": "published"
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "Where no website exists, reasonable publicity remains possible."
+    },
+    {
+      "id": "ndb-shared-exception-needs-both",
+      "variables": [
+        "wk",
+        "wl",
+        "same"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_other_exception_s26wm",
+          "inputs": {
+            "compliesWK": {
+              "var": "wk"
+            },
+            "compliesWL": {
+              "var": "wl"
+            },
+            "sameEventOtherBreach": {
+              "var": "same"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "not": {
+              "var": "wk"
+            }
+          },
+          {
+            "not": {
+              "var": "wl"
+            }
+          },
+          {
+            "not": {
+              "var": "same"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The other-entity exception requires compliance with both duties and the same event."
+    },
+    {
+      "id": "ndb-enforcement-does-not-remove-statement",
+      "variables": [
+        "body",
+        "breach",
+        "prejudice",
+        "aware"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_enforcement_exception_s26wn",
+          "inputs": {
+            "enforcementBody": {
+              "var": "body"
+            },
+            "ceoReasonableBeliefBreach": {
+              "var": "breach"
+            },
+            "ceoReasonableBeliefPrejudice": {
+              "var": "prejudice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_ndb_statement_scope_s26wk",
+          "inputs": {
+            "awareBelief": {
+              "var": "aware"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The enforcement exception can coexist with the statement duty. It removes recommendations and notification only."
+    },
+    {
+      "id": "ndb-direct-routes-can-coexist",
+      "variables": [
+        "all",
+        "risk",
+        "stepsAll",
+        "stepsRisk"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_notify_all_s26wl",
+          "inputs": {
+            "practicableAll": {
+              "var": "all"
+            },
+            "reasonableStepsAll": {
+              "var": "stepsAll"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_ndb_notify_risk_s26wl",
+          "inputs": {
+            "practicableAtRisk": {
+              "var": "risk"
+            },
+            "reasonableStepsAtRisk": {
+              "var": "stepsRisk"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Both direct routes can be practicable; the statute permits either."
+    },
+    {
+      "id": "ndb-prescribed-is-secrecy",
+      "variables": [
+        "law",
+        "regulates",
+        "specified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_prescribed_s26wp",
+          "inputs": {
+            "secrecy": {
+              "rule": {
+                "id": "privacy_ndb_secrecy_definition_s26wp",
+                "inputs": {
+                  "commonwealthOtherAct": {
+                    "var": "law"
+                  },
+                  "regulatesUseDisclosure": {
+                    "var": "regulates"
+                  }
+                }
+              }
+            },
+            "specifiedInRegulations": {
+              "var": "specified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "privacy_ndb_secrecy_definition_s26wp",
+            "inputs": {
+              "commonwealthOtherAct": {
+                "var": "law"
+              },
+              "regulatesUseDisclosure": {
+                "var": "regulates"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A prescribed secrecy provision must first be a secrecy provision."
+    },
+    {
+      "id": "ndb-ordinary-versus-prescribed-copy",
+      "variables": [
+        "law",
+        "regulates",
+        "specified",
+        "inconsistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_secrecy_statement_s26wp",
+          "inputs": {
+            "secrecy": {
+              "rule": {
+                "id": "privacy_ndb_secrecy_definition_s26wp",
+                "inputs": {
+                  "commonwealthOtherAct": {
+                    "var": "law"
+                  },
+                  "regulatesUseDisclosure": {
+                    "var": "regulates"
+                  }
+                }
+              }
+            },
+            "prescribed": {
+              "rule": {
+                "id": "privacy_ndb_prescribed_s26wp",
+                "inputs": {
+                  "secrecy": {
+                    "rule": {
+                      "id": "privacy_ndb_secrecy_definition_s26wp",
+                      "inputs": {
+                        "commonwealthOtherAct": {
+                          "var": "law"
+                        },
+                        "regulatesUseDisclosure": {
+                          "var": "regulates"
+                        }
+                      }
+                    }
+                  },
+                  "specifiedInRegulations": {
+                    "var": "specified"
+                  }
+                }
+              }
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_ndb_prescribed_statement_s26wp",
+          "inputs": {
+            "prescribed": {
+              "rule": {
+                "id": "privacy_ndb_prescribed_s26wp",
+                "inputs": {
+                  "secrecy": {
+                    "rule": {
+                      "id": "privacy_ndb_secrecy_definition_s26wp",
+                      "inputs": {
+                        "commonwealthOtherAct": {
+                          "var": "law"
+                        },
+                        "regulatesUseDisclosure": {
+                          "var": "regulates"
+                        }
+                      }
+                    }
+                  },
+                  "specifiedInRegulations": {
+                    "var": "specified"
+                  }
+                }
+              }
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Ordinary and prescribed copy restrictions have different statutory consequences."
+    },
+    {
+      "id": "ndb-ordinary-versus-prescribed-notice",
+      "variables": [
+        "law",
+        "regulates",
+        "specified",
+        "inconsistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_secrecy_notice_s26wp",
+          "inputs": {
+            "secrecy": {
+              "rule": {
+                "id": "privacy_ndb_secrecy_definition_s26wp",
+                "inputs": {
+                  "commonwealthOtherAct": {
+                    "var": "law"
+                  },
+                  "regulatesUseDisclosure": {
+                    "var": "regulates"
+                  }
+                }
+              }
+            },
+            "prescribed": {
+              "rule": {
+                "id": "privacy_ndb_prescribed_s26wp",
+                "inputs": {
+                  "secrecy": {
+                    "rule": {
+                      "id": "privacy_ndb_secrecy_definition_s26wp",
+                      "inputs": {
+                        "commonwealthOtherAct": {
+                          "var": "law"
+                        },
+                        "regulatesUseDisclosure": {
+                          "var": "regulates"
+                        }
+                      }
+                    }
+                  },
+                  "specifiedInRegulations": {
+                    "var": "specified"
+                  }
+                }
+              }
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_ndb_prescribed_notice_s26wp",
+          "inputs": {
+            "prescribed": {
+              "rule": {
+                "id": "privacy_ndb_prescribed_s26wp",
+                "inputs": {
+                  "secrecy": {
+                    "rule": {
+                      "id": "privacy_ndb_secrecy_definition_s26wp",
+                      "inputs": {
+                        "commonwealthOtherAct": {
+                          "var": "law"
+                        },
+                        "regulatesUseDisclosure": {
+                          "var": "regulates"
+                        }
+                      }
+                    }
+                  },
+                  "specifiedInRegulations": {
+                    "var": "specified"
+                  }
+                }
+              }
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Ordinary notice restriction is limited to the extent of inconsistency."
+    },
+    {
+      "id": "ndb-copy-notice-independent",
+      "variables": [
+        "secrecy",
+        "prescribed",
+        "copy",
+        "notice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_secrecy_statement_s26wp",
+          "inputs": {
+            "secrecy": {
+              "var": "secrecy"
+            },
+            "prescribed": {
+              "var": "prescribed"
+            },
+            "inconsistent": {
+              "var": "copy"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notice"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A copy inconsistency can exist without a notification inconsistency."
+    },
+    {
+      "id": "ndb-prescribed-no-authority",
+      "variables": [
+        "prescribed",
+        "inconsistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_no_authority_s26wp",
+          "inputs": {
+            "prescribed": {
+              "var": "prescribed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_ndb_prescribed_notice_s26wp",
+          "inputs": {
+            "prescribed": {
+              "var": "prescribed"
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Absence of authority and disapplication can coexist for a prescribed provision."
+    },
+    {
+      "id": "ndb-ordinary-needs-inconsistency",
+      "variables": [
+        "secrecy",
+        "prescribed",
+        "inconsistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_secrecy_notice_s26wp",
+          "inputs": {
+            "secrecy": {
+              "var": "secrecy"
+            },
+            "prescribed": {
+              "var": "prescribed"
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "inconsistent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An ordinary secrecy restriction requires actual inconsistency."
     }
   ]
 }

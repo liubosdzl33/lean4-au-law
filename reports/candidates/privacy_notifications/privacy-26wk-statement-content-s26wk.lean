@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_draft_privacy_ndb_statement_content_s26wk (arg_identity_contact_details_provided arg_eligible_data_breach_description_provided arg_kind_of_information_concerned_provided arg_recommendations_for_individuals_provided : Bool) : Bool :=
+  (arg_identity_contact_details_provided && arg_eligible_data_breach_description_provided && arg_kind_of_information_concerned_provided && arg_recommendations_for_individuals_provided)
+theorem candidate_draft_privacy_ndb_statement_content_s26wk_has_true_case : candidate_draft_privacy_ndb_statement_content_s26wk true true true true = true := by decide
+theorem candidate_draft_privacy_ndb_statement_content_s26wk_has_false_case : candidate_draft_privacy_ndb_statement_content_s26wk false false false false = false := by decide
+end LeanAuLawCandidate

@@ -1,0 +1,45 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "26WM",
+  "provision_key": "v3:fd2f513b8031b9d179165df923509f4a88e42bcee3a662fe51af83cf711e96bb",
+  "provision_sha256": "e7b2c462d72aae425512bb2ec7329a0cb9b4e01a9d54f20dfa2ff6380d21096d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "26WM": {
+      "start": 0,
+      "end": 414,
+      "sha256": "e7b2c462d72aae425512bb2ec7329a0cb9b4e01a9d54f20dfa2ff6380d21096d"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_ndb_other_exception_s26wm",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "compliesWK",
+        "compliesWL",
+        "sameEventOtherBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "compliesWK"
+          },
+          {
+            "var": "compliesWL"
+          },
+          {
+            "var": "sameEventOtherBreach"
+          }
+        ]
+      },
+      "review_note": "Compliance with both sections for the entity\u2019s breach disapplies those sections to other entities\u2019 breaches constituted by the same event.",
+      "passage_ids": [
+        "26WM"
+      ]
+    }
+  ]
+}

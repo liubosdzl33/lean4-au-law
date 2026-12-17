@@ -1,0 +1,45 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "26WN",
+  "provision_key": "v3:a3075b99a518d7beca6ca4ed5fc79fc9f133ae87962e971e42ebef71af3acf9c",
+  "provision_sha256": "2fb8fc04c3c5a2dadf9ed2452f585fd35bbecd3850b08b596cf515ef49fcc570",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "26WN": {
+      "start": 0,
+      "end": 847,
+      "sha256": "2fb8fc04c3c5a2dadf9ed2452f585fd35bbecd3850b08b596cf515ef49fcc570"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_ndb_enforcement_exception_s26wn",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "enforcementBody",
+        "ceoReasonableBeliefBreach",
+        "ceoReasonableBeliefPrejudice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enforcementBody"
+          },
+          {
+            "var": "ceoReasonableBeliefBreach"
+          },
+          {
+            "var": "ceoReasonableBeliefPrejudice"
+          }
+        ]
+      },
+      "review_note": "The CEO must reasonably believe an eligible breach occurred and compliance with 26WL would likely prejudice enforcement-related activities conducted by or on behalf of the enforcement body. The exception covers 26WK(3)(d) and 26WL, including qualifying other entities.",
+      "passage_ids": [
+        "26WN"
+      ]
+    }
+  ]
+}

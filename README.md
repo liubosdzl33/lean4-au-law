@@ -195,3 +195,6 @@ See the [unfair dismissal procedure model](docs/FAIR_WORK_UNFAIR_DISMISSAL_PROCE
 See the [Commonwealth Constitution model](docs/COMMONWEALTH_CONSTITUTION.md) for selected scheduled provisions and assumptions.
 
 See the [Fair Work and State law interaction model](docs/FAIR_WORK_STATE_INTERACTION.md) for sections 26–27 and Constitution section 109.
+
+For the Privacy Act notification sequence and secrecy exceptions, see the
+[Data breach notification guide](docs/DATA_BREACH_NOTIFICATION.md).

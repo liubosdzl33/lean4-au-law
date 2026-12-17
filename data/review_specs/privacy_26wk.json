@@ -1,0 +1,126 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "26WK",
+  "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+  "provision_sha256": "5101d29c62b9e19dbba384cc88114ceac36d7a12b052b60d59ea96fe2b822dd6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "26WK": {
+      "start": 0,
+      "end": 1230,
+      "sha256": "5101d29c62b9e19dbba384cc88114ceac36d7a12b052b60d59ea96fe2b822dd6"
+    },
+    "26WK(1)": {
+      "start": 48,
+      "end": 209,
+      "sha256": "2ffbf929396ee935a04d7082509206a43df41ca5c51c6fa0f03de3a9d37f0134"
+    },
+    "26WK(2)": {
+      "start": 209,
+      "end": 430,
+      "sha256": "a6d5d7216d49cdfe9b219de0ac4cff390601beb159b7ede04b52eba0ad7c704f"
+    },
+    "26WK(3)": {
+      "start": 430,
+      "end": 902,
+      "sha256": "da594c670c7c47def6e558f1aac6be4f02cad298fb0367e02505e1b8f3595718"
+    },
+    "26WK(4)": {
+      "start": 902,
+      "end": 1230,
+      "sha256": "28033098b5e3cc9e7a58dee4ebe2ca726da5368d917079ba458d07d9b25c7dc0"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_ndb_statement_scope_s26wk",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "awareBelief"
+      ],
+      "formula": {
+        "var": "awareBelief"
+      },
+      "review_note": "Applies when the entity is aware of reasonable grounds to believe an eligible breach of that entity occurred.",
+      "passage_ids": [
+        "26WK(1)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_statement_duty_s26wk",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "preparedCompliant",
+        "copyGiven",
+        "asSoonPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preparedCompliant"
+          },
+          {
+            "var": "copyGiven"
+          },
+          {
+            "var": "asSoonPracticable"
+          }
+        ]
+      },
+      "review_note": "The entity must prepare a compliant statement and give a copy to the Commissioner as soon as practicable after awareness.",
+      "passage_ids": [
+        "26WK(2)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_statement_content_s26wk",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "identityContact",
+        "breachDescription",
+        "informationKinds",
+        "recommendations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identityContact"
+          },
+          {
+            "var": "breachDescription"
+          },
+          {
+            "var": "informationKinds"
+          },
+          {
+            "var": "recommendations"
+          }
+        ]
+      },
+      "review_note": "All four required categories must be set out in the statement.",
+      "passage_ids": [
+        "26WK(3)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_other_details_s26wk",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "reasonableBeliefOtherEntities"
+      ],
+      "formula": {
+        "var": "reasonableBeliefOtherEntities"
+      },
+      "review_note": "Where reasonable grounds exist for belief that the same event is a breach of other entities, their identity and contact details may also be included.",
+      "passage_ids": [
+        "26WK(4)"
+      ]
+    }
+  ]
+}

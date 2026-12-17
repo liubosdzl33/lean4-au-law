@@ -133643,6 +133643,518 @@
       "excerpt_sha256": "8cdb47e30fc6fca11351eed07155ac81511ff4a3efb958b44ecfb39d1c1a1dd6",
       "reviewed_on": "2026-12-17",
       "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision A — Suspected eligible data breaches / section 26WH Assessment of suspected eligible data breach / subsection (2)"
+    },
+    {
+      "id": "privacy_ndb_statement_scope_s26wk",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Applies when the entity is aware of reasonable grounds to believe an eligible breach of that entity occurred.",
+      "boolean_inputs": [
+        "awareBelief"
+      ],
+      "formula": {
+        "var": "awareBelief"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WK",
+      "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5101d29c62b9e19dbba384cc88114ceac36d7a12b052b60d59ea96fe2b822dd6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WK Statement about eligible data breach / subsection (1)"
+    },
+    {
+      "id": "privacy_ndb_statement_duty_s26wk",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The entity must prepare a compliant statement and give a copy to the Commissioner as soon as practicable after awareness.",
+      "boolean_inputs": [
+        "preparedCompliant",
+        "copyGiven",
+        "asSoonPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preparedCompliant"
+          },
+          {
+            "var": "copyGiven"
+          },
+          {
+            "var": "asSoonPracticable"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WK",
+      "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5101d29c62b9e19dbba384cc88114ceac36d7a12b052b60d59ea96fe2b822dd6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WK Statement about eligible data breach / subsection (2)"
+    },
+    {
+      "id": "privacy_ndb_statement_content_s26wk",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All four required categories must be set out in the statement.",
+      "boolean_inputs": [
+        "identityContact",
+        "breachDescription",
+        "informationKinds",
+        "recommendations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identityContact"
+          },
+          {
+            "var": "breachDescription"
+          },
+          {
+            "var": "informationKinds"
+          },
+          {
+            "var": "recommendations"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WK",
+      "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5101d29c62b9e19dbba384cc88114ceac36d7a12b052b60d59ea96fe2b822dd6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WK Statement about eligible data breach / subsection (3)"
+    },
+    {
+      "id": "privacy_ndb_other_details_s26wk",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where reasonable grounds exist for belief that the same event is a breach of other entities, their identity and contact details may also be included.",
+      "boolean_inputs": [
+        "reasonableBeliefOtherEntities"
+      ],
+      "formula": {
+        "var": "reasonableBeliefOtherEntities"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WK",
+      "provision_key": "v3:2fd8f8dc278ac89341009fa29f4dffe8f86f07da30afcad8ee9d41db9a87882d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5101d29c62b9e19dbba384cc88114ceac36d7a12b052b60d59ea96fe2b822dd6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WK Statement about eligible data breach / subsection (4)"
+    },
+    {
+      "id": "privacy_ndb_notify_scope_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notification applies when the entity is aware of reasonable grounds and has prepared a compliant statement relating to that breach.",
+      "boolean_inputs": [
+        "awareBelief",
+        "preparedCompliant",
+        "relatesToBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awareBelief"
+          },
+          {
+            "var": "preparedCompliant"
+          },
+          {
+            "var": "relatesToBreach"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WL",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "extractor_version": 5,
+      "excerpt_sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WL Entity must notify eligible data breach / subsection (1)"
+    },
+    {
+      "id": "privacy_ndb_notify_all_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (a) allows notification of all relevant individuals when practicable, by reasonable steps.",
+      "boolean_inputs": [
+        "practicableAll",
+        "reasonableStepsAll"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicableAll"
+          },
+          {
+            "var": "reasonableStepsAll"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WL",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "extractor_version": 5,
+      "excerpt_sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WL Entity must notify eligible data breach / subsection (2)"
+    },
+    {
+      "id": "privacy_ndb_notify_risk_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (b) allows notification of at-risk individuals when practicable, by reasonable steps.",
+      "boolean_inputs": [
+        "practicableAtRisk",
+        "reasonableStepsAtRisk"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicableAtRisk"
+          },
+          {
+            "var": "reasonableStepsAtRisk"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WL",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "extractor_version": 5,
+      "excerpt_sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WL Entity must notify eligible data breach / subsection (2)"
+    },
+    {
+      "id": "privacy_ndb_publish_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (c) applies only if neither direct route is practicable. Publish on the website if any and take reasonable steps to publicise.",
+      "boolean_inputs": [
+        "practicableAll",
+        "practicableAtRisk",
+        "hasWebsite",
+        "publishedWebsite",
+        "reasonablePublicity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "practicableAll"
+            }
+          },
+          {
+            "not": {
+              "var": "practicableAtRisk"
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasWebsite"
+                }
+              },
+              {
+                "var": "publishedWebsite"
+              }
+            ]
+          },
+          {
+            "var": "reasonablePublicity"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WL",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "extractor_version": 5,
+      "excerpt_sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WL Entity must notify eligible data breach / subsection (2)"
+    },
+    {
+      "id": "privacy_ndb_notify_timing_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Compliance with subsection (2) is due as soon as practicable after completion of statement preparation.",
+      "boolean_inputs": [
+        "asSoonPracticable"
+      ],
+      "formula": {
+        "var": "asSoonPracticable"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WL",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "extractor_version": 5,
+      "excerpt_sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WL Entity must notify eligible data breach / subsection (3)"
+    },
+    {
+      "id": "privacy_ndb_normal_method_s26wl",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A method normally used with the particular individual may be used for direct notification. This permission does not limit the direct routes.",
+      "boolean_inputs": [
+        "normalMethod"
+      ],
+      "formula": {
+        "var": "normalMethod"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WL",
+      "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+      "extractor_version": 5,
+      "excerpt_sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WL Entity must notify eligible data breach / subsection (4)"
+    },
+    {
+      "id": "privacy_ndb_other_exception_s26wm",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Compliance with both sections for the entity’s breach disapplies those sections to other entities’ breaches constituted by the same event.",
+      "boolean_inputs": [
+        "compliesWK",
+        "compliesWL",
+        "sameEventOtherBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "compliesWK"
+          },
+          {
+            "var": "compliesWL"
+          },
+          {
+            "var": "sameEventOtherBreach"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WM",
+      "provision_key": "v3:fd2f513b8031b9d179165df923509f4a88e42bcee3a662fe51af83cf711e96bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7b2c462d72aae425512bb2ec7329a0cb9b4e01a9d54f20dfa2ff6380d21096d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WM Exception—eligible data breaches of other entities"
+    },
+    {
+      "id": "privacy_ndb_enforcement_exception_s26wn",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The CEO must reasonably believe an eligible breach occurred and compliance with 26WL would likely prejudice enforcement-related activities conducted by or on behalf of the enforcement body. The exception covers 26WK(3)(d) and 26WL, including qualifying other entities.",
+      "boolean_inputs": [
+        "enforcementBody",
+        "ceoReasonableBeliefBreach",
+        "ceoReasonableBeliefPrejudice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enforcementBody"
+          },
+          {
+            "var": "ceoReasonableBeliefBreach"
+          },
+          {
+            "var": "ceoReasonableBeliefPrejudice"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WN",
+      "provision_key": "v3:a3075b99a518d7beca6ca4ed5fc79fc9f133ae87962e971e42ebef71af3acf9c",
+      "extractor_version": 5,
+      "excerpt_sha256": "2fb8fc04c3c5a2dadf9ed2452f585fd35bbecd3850b08b596cf515ef49fcc570",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WN Exception—enforcement related activities"
+    },
+    {
+      "id": "privacy_ndb_secrecy_definition_s26wp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A secrecy provision is a Commonwealth law other than this Act that prohibits or regulates use or disclosure of information.",
+      "boolean_inputs": [
+        "commonwealthOtherAct",
+        "regulatesUseDisclosure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthOtherAct"
+          },
+          {
+            "var": "regulatesUseDisclosure"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WP",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "extractor_version": 5,
+      "excerpt_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WP Exception—inconsistency with secrecy provisions / subsection (1)"
+    },
+    {
+      "id": "privacy_ndb_secrecy_statement_s26wp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For non-prescribed secrecy provisions, subsection 26WK(2) is disapplied to the extent of inconsistency with giving the Commissioner a copy.",
+      "boolean_inputs": [
+        "secrecy",
+        "prescribed",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secrecy"
+          },
+          {
+            "not": {
+              "var": "prescribed"
+            }
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WP",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "extractor_version": 5,
+      "excerpt_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WP Exception—inconsistency with secrecy provisions / subsection (2)"
+    },
+    {
+      "id": "privacy_ndb_secrecy_notice_s26wp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For non-prescribed secrecy provisions, section 26WL is disapplied to the extent of inconsistency.",
+      "boolean_inputs": [
+        "secrecy",
+        "prescribed",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secrecy"
+          },
+          {
+            "not": {
+              "var": "prescribed"
+            }
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WP",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "extractor_version": 5,
+      "excerpt_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WP Exception—inconsistency with secrecy provisions / subsection (3)"
+    },
+    {
+      "id": "privacy_ndb_prescribed_s26wp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prescribed secrecy provision is a secrecy provision specified in the regulations.",
+      "boolean_inputs": [
+        "secrecy",
+        "specifiedInRegulations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secrecy"
+          },
+          {
+            "var": "specifiedInRegulations"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WP",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "extractor_version": 5,
+      "excerpt_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WP Exception—inconsistency with secrecy provisions / subsection (4)"
+    },
+    {
+      "id": "privacy_ndb_no_authority_s26wp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a prescribed provision, the copy and notification rules are not taken to require or authorise use or disclosure.",
+      "boolean_inputs": [
+        "prescribed"
+      ],
+      "formula": {
+        "var": "prescribed"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WP",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "extractor_version": 5,
+      "excerpt_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WP Exception—inconsistency with secrecy provisions / subsection (5)"
+    },
+    {
+      "id": "privacy_ndb_prescribed_statement_s26wp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If compliance with the Commissioner-copy requirement is inconsistent with a prescribed provision, subsection 26WK(2) does not apply in relation to the statement.",
+      "boolean_inputs": [
+        "prescribed",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribed"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WP",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "extractor_version": 5,
+      "excerpt_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WP Exception—inconsistency with secrecy provisions / subsection (6)"
+    },
+    {
+      "id": "privacy_ndb_prescribed_notice_s26wp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If compliance with section 26WL is inconsistent with a prescribed provision, section 26WL does not apply in relation to the statement.",
+      "boolean_inputs": [
+        "prescribed",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribed"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WP",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "extractor_version": 5,
+      "excerpt_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WP Exception—inconsistency with secrecy provisions / subsection (7)"
     }
   ]
 }

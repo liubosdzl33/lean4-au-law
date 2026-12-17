@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "privacy-26wp-secrecy-definition-s26wp",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "focus": "1",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_secrecy_definition_s26wp in section 26WP(1). Preserve the statutory conditions. Name the rule draft_privacy_ndb_secrecy_definition_s26wp."
+    },
+    {
+      "name": "privacy-26wp-secrecy-statement-s26wp",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "focus": "2",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_secrecy_statement_s26wp in section 26WP(2). Preserve the statutory conditions. Name the rule draft_privacy_ndb_secrecy_statement_s26wp."
+    },
+    {
+      "name": "privacy-26wp-secrecy-notice-s26wp",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "focus": "3",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_secrecy_notice_s26wp in section 26WP(3). Preserve the statutory conditions. Name the rule draft_privacy_ndb_secrecy_notice_s26wp."
+    },
+    {
+      "name": "privacy-26wp-prescribed-s26wp",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "focus": "4",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_prescribed_s26wp in section 26WP(4). Preserve the statutory conditions. Name the rule draft_privacy_ndb_prescribed_s26wp."
+    },
+    {
+      "name": "privacy-26wp-no-authority-s26wp",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "focus": "5",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_no_authority_s26wp in section 26WP(5). Preserve the statutory conditions. Name the rule draft_privacy_ndb_no_authority_s26wp."
+    },
+    {
+      "name": "privacy-26wp-prescribed-statement-s26wp",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "focus": "6",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_prescribed_statement_s26wp in section 26WP(6). Preserve the statutory conditions. Name the rule draft_privacy_ndb_prescribed_statement_s26wp."
+    },
+    {
+      "name": "privacy-26wp-prescribed-notice-s26wp",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+      "focus": "7",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_prescribed_notice_s26wp in section 26WP(7). Preserve the statutory conditions. Name the rule draft_privacy_ndb_prescribed_notice_s26wp."
+    }
+  ]
+}

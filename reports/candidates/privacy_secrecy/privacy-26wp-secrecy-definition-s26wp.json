@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:38:01.110068+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WP",
+  "provision_key": "v3:b3b2be6949811754125600bd380982d10e12210402ac08bcca3f317784c0e970",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WP Exception—inconsistency with secrecy provisions",
+  "extractor_version": 5,
+  "provision_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
+  "focus": "1",
+  "focus_span": {
+    "start": 72,
+    "end": 292,
+    "sha256": "9ec7bead3781109266144aabfe635e367b360306b69fd0e8952e0dca604bf61e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition for privacy_ndb_secrecy_definition_s26wp in section 26WP(1). Preserve the statutory conditions. Name the rule draft_privacy_ndb_secrecy_definition_s26wp.",
+  "usage": {
+    "elapsed_ms": 2573.58,
+    "prompt_sha256": "38d3ed3e7242424bc748a9993950d52decb9b5aa5c00ec0e014a7836a744ee95",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 390,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 204,
+    "load_duration_ns": 133165653
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2573.58,
+        "prompt_sha256": "38d3ed3e7242424bc748a9993950d52decb9b5aa5c00ec0e014a7836a744ee95",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 390,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 204,
+        "load_duration_ns": 133165653
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_privacy_ndb_secrecy_definition_s26wp",
+    "meaning": "true means the provision is a secrecy provision under section 26WP(1) of the Privacy Act 1988.",
+    "inputs": [
+      "is_commonwealth_law",
+      "prohibits_or_regulates_use_disclosure"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_commonwealth_law",
+          "value": true
+        },
+        {
+          "input": "prohibits_or_regulates_use_disclosure",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the exclusion of this Act",
+      "does not model the requirement that the provision must be of a law of the Commonwealth",
+      "does not model the requirement that the provision must prohibit or regulate the use or disclosure of information"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_commonwealth_law"
+      },
+      {
+        "var": "prohibits_or_regulates_use_disclosure"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 72,
+    "end": 291,
+    "sha256": "3133c283d8557c174f11f85305e332e200d3f3206b7a1d783f937bde20d79282"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,142 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:35:35.808680+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WL",
+  "provision_key": "v3:f659e67714143e8cd5a75dbf829ea3576e54e3805590162f297c86d1533ad525",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WL Entity must notify eligible data breach",
+  "extractor_version": 5,
+  "provision_sha256": "39b6e23e08f4576ae14bca1e2689d8780c6e4887de7321c5181bd28957c31a8a",
+  "focus": "2",
+  "focus_span": {
+    "start": 417,
+    "end": 1346,
+    "sha256": "8b89f9476b6ae298a9c53cac034eaad53cbb3878ac7a45a7cb04bf827bbed7c6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition for privacy_ndb_notify_risk_s26wl in section 26WL(2). Preserve the statutory conditions. Name the rule draft_privacy_ndb_notify_risk_s26wl.",
+  "usage": {
+    "elapsed_ms": 3323.38,
+    "prompt_sha256": "8d389fdc0c7067414272f21ea0ee82b512378bdf7ea2977ca81e300ae9d9d0eb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 556,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 273,
+    "load_duration_ns": 137156509
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3323.38,
+        "prompt_sha256": "8d389fdc0c7067414272f21ea0ee82b512378bdf7ea2977ca81e300ae9d9d0eb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 556,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 273,
+        "load_duration_ns": 137156509
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_privacy_ndb_notify_risk_s26wl",
+    "meaning": "true means the entity must notify the contents of the statement to individuals at risk from the eligible data breach",
+    "inputs": [
+      "notify_practicable",
+      "notify_individuals",
+      "notify_individuals_at_risk",
+      "notify_website",
+      "notify_publicise"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notify_practicable",
+          "value": true
+        },
+        {
+          "input": "notify_individuals",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notify_practicable",
+          "value": true
+        },
+        {
+          "input": "notify_individuals_at_risk",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notify_website",
+          "value": true
+        },
+        {
+          "input": "notify_publicise",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4, L5, L6",
+    "limitations": [
+      "the condition does not model the 'reasonableness' of steps taken",
+      "the condition does not model the 'practicability' of notification",
+      "the condition does not model the 'eligible data breach' itself"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notify_practicable"
+          },
+          {
+            "var": "notify_individuals"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notify_practicable"
+          },
+          {
+            "var": "notify_individuals_at_risk"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notify_website"
+          },
+          {
+            "var": "notify_publicise"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 438,
+    "end": 1268,
+    "sha256": "55b8ba8c25c1e828be3526515a03dc9bf69bce77da8556f2868031ca12bd195a"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 17,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

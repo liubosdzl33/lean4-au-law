@@ -18,8 +18,8 @@ Section 26WH applies to awareness of reasonable grounds for suspicion in the
 absence of awareness of reasonable grounds for belief. Its 30-day assessment
 target requires all reasonable steps. The caller supplies elapsed days from
 the relevant awareness date. A missed target alone does not establish a
-contravention. Sections 26WK and 26WL notification duties remain outside this
-model.
+contravention. The [notification model](DATA_BREACH_NOTIFICATION.md) covers sections 26WK and
+26WL separately.
 
 The [local comparison report](../reports/privacy_data_breaches_bindings.json)
 records eight restricted comparisons, including assumptions about actor

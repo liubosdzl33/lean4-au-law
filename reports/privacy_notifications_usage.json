@@ -1,0 +1,256 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/privacy_notifications_checkpoint.json",
+      "sha256": "b7c3839878fbefe9b27046c572980e413a72b418144dbc50b7d6c04ec6a5fce5",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "privacy-26wk-statement-scope-s26wk",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2083.47,
+                "prompt_sha256": "8f3d3f74443c5da5d1070d8744dabe94150facc886e10128fa579975dcadcb27",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 363,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 191,
+                "load_duration_ns": 133043641
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wk-statement-duty-s26wk",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2547.88,
+                "prompt_sha256": "30b5c48053f334be8ad5727b172e5cf3f0c4dd40c46a7c1d0c3222bddc69c7de",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 402,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 245,
+                "load_duration_ns": 138162303
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wk-statement-content-s26wk",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2735.34,
+                "prompt_sha256": "25c4b63febe8de984f16c62b42dfac8b8451de19decdec45f72df296cb35a416",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 440,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 255,
+                "load_duration_ns": 133175543
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wk-other-details-s26wk",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1813.65,
+                "prompt_sha256": "32d9f953ad76915ab1dcbb26ed289c2addd4c1da2abb17574e1ec3f15b0cdfe6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 394,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 165,
+                "load_duration_ns": 132987972
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wl-notify-scope-s26wl",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3108.14,
+                "prompt_sha256": "3a69f57520752d459a3ad4cf420bc3223a16518101e09fd6d5a4b51f06637f55",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 429,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 253,
+                "load_duration_ns": 133811424
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wl-notify-all-s26wl",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4253.36,
+                "prompt_sha256": "d3d47b7a50b674c74101c18cb8ae62fc207f9fd4e6ff9f62da89e02e543a33af",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 554,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 330,
+                "load_duration_ns": 137043487
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wl-notify-risk-s26wl",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3323.38,
+                "prompt_sha256": "8d389fdc0c7067414272f21ea0ee82b512378bdf7ea2977ca81e300ae9d9d0eb",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 556,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 273,
+                "load_duration_ns": 137156509
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wl-publish-s26wl",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2846.43,
+                "prompt_sha256": "fc22e61699153c622220ad5f57e1b685d30b844a77daa54f0468bd8ab5297e60",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 552,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 230,
+                "load_duration_ns": 133263121
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wl-notify-timing-s26wl",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1386.58,
+                "prompt_sha256": "fed853f0e87abe49a84bea100f3cebb81d0ca56e26125de0be2919f3bddf1076",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 368,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 127,
+                "load_duration_ns": 134590253
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wl-normal-method-s26wl",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2106.68,
+                "prompt_sha256": "d58d07df89b3f6f994f1341b04015b7b7c79a890d0acbf3696b9430f505a35d4",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 382,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 201,
+                "load_duration_ns": 129226601
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wm-other-exception-s26wm",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2728.42,
+                "prompt_sha256": "c6e6e3fb8ea339609bb04e39b7fe6a496c2a569140990899ee5bbe43f842afac",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 434,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 241,
+                "load_duration_ns": 127780418
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-26wn-enforcement-exception-s26wn",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4167.28,
+                "prompt_sha256": "50d649592809e39df8721abcb00f2feeaea68a6b03db6c09865ac06c34860c40",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 534,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 289,
+                "load_duration_ns": 136157807
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 12,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 5408,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 2800,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 33100.61,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

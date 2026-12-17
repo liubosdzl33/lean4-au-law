@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_draft_privacy_ndb_enforcement_exception_s26wn (arg_enforcement_body arg_ceo_reasonable_grounds_eligible_breach arg_ceo_reasonable_grounds_prejudice_enforcement arg_section_26wl_does_not_apply_d arg_section_26wl_does_not_apply_e : Bool) : Bool :=
+  (arg_enforcement_body && arg_ceo_reasonable_grounds_eligible_breach && arg_ceo_reasonable_grounds_prejudice_enforcement && arg_section_26wl_does_not_apply_d && arg_section_26wl_does_not_apply_e)
+theorem candidate_draft_privacy_ndb_enforcement_exception_s26wn_has_true_case : candidate_draft_privacy_ndb_enforcement_exception_s26wn true true true true true = true := by decide
+theorem candidate_draft_privacy_ndb_enforcement_exception_s26wn_has_false_case : candidate_draft_privacy_ndb_enforcement_exception_s26wn false false false false false = false := by decide
+end LeanAuLawCandidate

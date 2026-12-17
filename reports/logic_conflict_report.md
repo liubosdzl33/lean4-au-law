@@ -1,9 +1,23 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the company tax offset increment
+**Prepared:** 17 December 2026, after the data breach notification and secrecy increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Data breach notification and secrecy
+
+The [notification and secrecy model](../docs/DATA_BREACH_NOTIFICATION.md)
+adds 14 configured checks for sections 26WK–26WP. The notification checks
+distinguish direct routes, publication, timing and other-entity exceptions.
+The secrecy checks distinguish ordinary extent-limited restrictions from
+prescribed provisions. All 589 configured checks match their expectations.
+
+The [notification comparisons](privacy_notifications_bindings.json) show
+four differing candidates in 112 assignments. The [secrecy comparisons](privacy_secrecy_bindings.json)
+show one differing candidate in 38 assignments. These are differences in
+restricted draft encodings, not established conflicts in legislation.
+Section 26WQ declarations remain outside the model.
 
 ## Notifiable data breaches
 

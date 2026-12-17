@@ -435,9 +435,8 @@ where the draft lacks a date and qualifying actors and mental elements.
 [TenantNoticeAndRemedies.lean](../LeanAuLaw/Queensland/TenantNoticeAndRemedies.lean)
 covers selected rules in sections 300–308, including sections 307A–307E.
 It distinguishes applications, remedy notices, waiver, frustration, sale,
-condition, cotenant-death, student and repair-order routes. The source's
-domestic violence subdivision beginning at section 308A is a separate next
-increment. The caller supplies reasonable-belief and calendar findings.
+condition, cotenant-death, student and repair-order routes. Sections 308A–308I remain outside this model. The caller supplies
+reasonable-belief and calendar findings.
 
 Run `python3 tools/draft_queensland.py --source tenancies --tenant-remedies`
 to generate local drafts. Add `--check` to validate stored records.
@@ -449,3 +448,24 @@ and 46.37 seconds of model-call time. All 14 candidates passed schema and Lean
 checks. Thirteen support restricted comparisons. Section 307E lacks a
 timing input. Sections 305, 306, 307, 307A and 308 differ on some assignments.
 The comparisons assume the stated notice, timing and qualification findings.
+
+
+## Tenant termination applications
+
+[TenantTerminationApplications.lean](../LeanAuLaw/Queensland/TenantTerminationApplications.lean)
+covers selected grounds in sections 309–315, including section 312A. The
+model distinguishes tenant and cotenant applications, hardship, misrepresentation,
+incompatibility and repeated breaches. Findings about qualifying people,
+mental elements, listed provisions and calendar periods are supplied by the caller.
+An application does not establish that the tribunal will make an order.
+
+Run `python3 tools/draft_queensland.py --source tenancies --tenant-applications`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_tenant_applications --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_tenant_applications_comparisons.json).
+
+Qwen3 8B recorded 10 attempts, 6,421 prompt tokens, 3,025 generated
+tokens and 41.88 seconds of model-call time. Seven candidates support restricted
+comparisons. Section 312A failed candidate validation. Sections 311, 312 and
+313 differ on some assignments. The comparison assumes qualifying people,
+serious damage where applicable, and the stated timing and notice conditions.

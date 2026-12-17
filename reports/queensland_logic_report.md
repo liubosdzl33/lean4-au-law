@@ -391,3 +391,11 @@ differ on some assignments. Section 307E lacks a timing input. The
 [model](../LeanAuLaw/Queensland/TenantNoticeAndRemedies.lean) checks statutory
 conditions using supplied findings. Draft differences do not establish
 conflicts between provisions.
+
+
+## Tenant termination applications
+
+The [application comparisons](qld_tenant_applications_comparisons.json) cover
+seven drafts under supplied findings. Sections 311, 312 and 313 differ on some
+assignments. Section 312A failed candidate validation. The model assumes
+qualifying actors and people and does not decide whether an order should issue.

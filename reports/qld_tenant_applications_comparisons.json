@@ -1,0 +1,210 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "847d8901d71effadffe1d791eb0953f8777c884f8fc8257862fa4a4ecd0de781",
+  "lean_sha256": "9be643548a9a0a46e40d7459ba0994ae33f37108e1f3c6db3c38e9ad36ec52be",
+  "usage": {
+    "attempts": 10,
+    "missing_usage": 0,
+    "prompt_tokens": 6421,
+    "generated_tokens": 3025,
+    "model_elapsed_ms": 41878.96
+  },
+  "comparisons": [
+    {
+      "section": "309",
+      "status": "unreviewed",
+      "assumptions": "Notice is under section 301 and failure is measured within the allowed remedy period.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "310",
+      "status": "unreviewed",
+      "assumptions": "The right-to-apply finding denotes the person is the tenant. Hardship follows nontermination.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "311",
+      "status": "unreviewed",
+      "assumptions": "Damage is serious and the injury flags identify permitted people. Only caused harm is considered.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "lessor_intentionally_or_recklessly_caused_damage": true,
+            "lessor_intentionally_or_recklessly_caused_injury": false,
+            "injury_to_tenant": false,
+            "injury_to_other_occupant": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_intentionally_or_recklessly_caused_damage": true,
+            "lessor_intentionally_or_recklessly_caused_injury": true,
+            "injury_to_tenant": false,
+            "injury_to_other_occupant": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "312",
+      "status": "unreviewed",
+      "assumptions": "The actor is another cotenant, damage is serious damage to premises and injury concerns a permitted person.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "intentional_or_reckless_damage": false,
+            "intentional_or_reckless_injury": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "intentional_or_reckless_damage": true,
+            "intentional_or_reckless_injury": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "312A",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "313",
+      "status": "unreviewed",
+      "assumptions": "Other people are occupying or allowed on the premises; conduct is by the lessor.",
+      "assignments": 64,
+      "differences": 48,
+      "counterexamples": [
+        {
+          "findings": {
+            "lessor_harassed_tenant": false,
+            "lessor_intimidated_tenant": false,
+            "lessor_verbally_abused_tenant": false,
+            "lessor_harassed_other_person": false,
+            "lessor_intimidated_other_person": false,
+            "lessor_verbally_abused_other_person": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_harassed_tenant": false,
+            "lessor_intimidated_tenant": false,
+            "lessor_verbally_abused_tenant": false,
+            "lessor_harassed_other_person": false,
+            "lessor_intimidated_other_person": true,
+            "lessor_verbally_abused_other_person": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_harassed_tenant": false,
+            "lessor_intimidated_tenant": false,
+            "lessor_verbally_abused_tenant": false,
+            "lessor_harassed_other_person": false,
+            "lessor_intimidated_other_person": true,
+            "lessor_verbally_abused_other_person": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_harassed_tenant": false,
+            "lessor_intimidated_tenant": false,
+            "lessor_verbally_abused_tenant": false,
+            "lessor_harassed_other_person": true,
+            "lessor_intimidated_other_person": false,
+            "lessor_verbally_abused_other_person": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_harassed_tenant": false,
+            "lessor_intimidated_tenant": false,
+            "lessor_verbally_abused_tenant": false,
+            "lessor_harassed_other_person": true,
+            "lessor_intimidated_other_person": false,
+            "lessor_verbally_abused_other_person": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_harassed_tenant": false,
+            "lessor_intimidated_tenant": false,
+            "lessor_verbally_abused_tenant": false,
+            "lessor_harassed_other_person": true,
+            "lessor_intimidated_other_person": true,
+            "lessor_verbally_abused_other_person": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_harassed_tenant": false,
+            "lessor_intimidated_tenant": false,
+            "lessor_verbally_abused_tenant": true,
+            "lessor_harassed_other_person": false,
+            "lessor_intimidated_other_person": false,
+            "lessor_verbally_abused_other_person": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_harassed_tenant": false,
+            "lessor_intimidated_tenant": false,
+            "lessor_verbally_abused_tenant": true,
+            "lessor_harassed_other_person": false,
+            "lessor_intimidated_other_person": false,
+            "lessor_verbally_abused_other_person": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "314",
+      "status": "unreviewed",
+      "assumptions": "The agreement is a short moveable dwelling tenancy.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "315",
+      "status": "unreviewed",
+      "assumptions": "Two notices concern the same listed provision. Remedies are timely and the further breach follows both.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

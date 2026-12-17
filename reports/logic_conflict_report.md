@@ -3657,3 +3657,13 @@ checks selected rules in sections 300–308. Lean checks the waiver timing,
 prior sale disclosure, tenant-caused condition exclusion and short-tenancy
 notice boundaries. The [draft comparisons](qld_tenant_remedies_comparisons.json)
 use supplied findings and do not determine the validity of an individual notice.
+
+
+## Queensland tenant termination applications
+
+The [application model](../LeanAuLaw/Queensland/TenantTerminationApplications.lean)
+checks selected grounds in sections 309–315. Lean checks the mental element,
+misrepresentation time limit and repeated-breach requirements. The
+[restricted comparisons](qld_tenant_applications_comparisons.json) identify
+draft differences in sections 311, 312 and 313. Section 312A has no validated
+draft. These differences do not establish a conflict between statutory provisions.

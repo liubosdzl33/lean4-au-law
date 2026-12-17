@@ -142,3 +142,18 @@ in 20.72 seconds of model-call time. Section 68B's draft uses a notice as a
 proxy for record compliance. Section 69's draft combines the replacement
 trigger with rating compliance. The comparison assumptions are recorded in
 the draft report.
+
+## Rooming-house rent and disputes
+
+The [rent model](../LeanAuLaw/Victoria/RoomingHouseRent.lean) checks selected
+sections 99–107. The declaration and dismissal screens are disjoint on the
+supplied satisfaction finding. A required receipt excludes the substitute
+record duty. The rebate exclusion requires a qualifying provider. A capacity
+reduction may remove the ordinary order floor.
+
+The [finite checks](vic_rooming_rent_checks.json) also exercise timing and
+amount boundaries. The [draft comparisons](vic_rooming_rent_comparisons.json)
+find differences in seven of twelve drafts, including notice conditions,
+Tribunal findings, pending decisions and the rent-owing prohibition. These
+are differences in draft encodings under the supplied mappings. They do not
+establish contradictions in the legislation.

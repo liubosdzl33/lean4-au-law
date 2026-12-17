@@ -314,10 +314,26 @@ ROOMING_DISCLOSURE_JOBS = {
 }
 
 
+ROOMING_RENT_JOBS = {
+    "99": "When is a demand for advance rent prohibited?",
+    "99A": "When must a rent payment method incur no additional costs under subsection 99A(2)?",
+    "100": "When is a receipt required within five business days under paragraph 100(1)(b)?",
+    "101": "When is the notice exception for agreed additional services available under subsection 101(3) and (4)?",
+    "102": "When may a resident apply about excessive rent following a notice under subsection 102(1) and (2)?",
+    "102A": "When may the Director investigate without a resident application under subsection 102A(1)?",
+    "103": "When may a resident apply to the Tribunal under section 103?",
+    "104": "When must the Tribunal declare proposed rent excessive under subsection 104(3)?",
+    "105": "What rent is payable pending a decision about an increase under subsection 105(1)?",
+    "106": "When must rent be reduced because services cease under subsection 106(1)?",
+    "106A": "When must rent be reduced following an increase in room capacity?",
+    "107": "When does section 107 prohibit taking a resident's goods?",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges", "rooming", "rooming-terms", "rooming-disclosure"), default="interpretation")
+    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges", "rooming", "rooming-terms", "rooming-disclosure", "rooming-rent"), default="interpretation")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true", help="verify recorded candidates without model calls")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed drafts, retaining prior attempts")
@@ -325,16 +341,16 @@ def main() -> None:
     import shutil
     if not shutil.which("lean"):
         parser.error("lean is required on PATH; add ~/.elan/bin")
-    if args.source in ("tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges", "rooming", "rooming-terms", "rooming-disclosure"):
+    if args.source in ("tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges", "rooming", "rooming-terms", "rooming-disclosure", "rooming-rent"):
         from tools.verify_victoria_tenancies import KEY, PINS as TENANCY_PINS, evidence, section_texts as tenancy_texts
         source, payload = read_source(key=KEY)
         if evidence(source, payload) != json.loads(TENANCY_PINS.read_text()):
             raise ValueError("tenancy section fingerprints differ")
         sections = tenancy_texts(payload)
         jobs = {"tenancies": TENANCY_JOBS, "rent-orders": RENT_ORDER_JOBS, "utilities": UTILITY_JOBS,
-                "duties": DUTY_JOBS, "provision": PROVISION_JOBS, "maintenance": MAINTENANCE_JOBS, "safety-records": SAFETY_RECORD_JOBS, "locks": LOCK_JOBS, "pets": PET_JOBS, "repairs": REPAIR_JOBS, "rent-account": RENT_ACCOUNT_JOBS, "assignment": ASSIGNMENT_JOBS, "entry": ENTRY_JOBS, "entry-remedies": ENTRY_REMEDY_JOBS, "termination": TERMINATION_JOBS, "creation-protection": CREATION_PROTECTION_JOBS, "sda": SDA_JOBS, "vacating": VACATING_JOBS, "provider-notice": PROVIDER_NOTICE_JOBS, "housing-notice": HOUSING_NOTICE_JOBS, "notice-limits": NOTICE_LIMIT_JOBS, "notice-procedure": NOTICE_PROCEDURE_JOBS, "challenges": CHALLENGE_JOBS, "rooming": ROOMING_JOBS, "rooming-terms": ROOMING_TERMS_JOBS, "rooming-disclosure": ROOMING_DISCLOSURE_JOBS}[args.source]
+                "duties": DUTY_JOBS, "provision": PROVISION_JOBS, "maintenance": MAINTENANCE_JOBS, "safety-records": SAFETY_RECORD_JOBS, "locks": LOCK_JOBS, "pets": PET_JOBS, "repairs": REPAIR_JOBS, "rent-account": RENT_ACCOUNT_JOBS, "assignment": ASSIGNMENT_JOBS, "entry": ENTRY_JOBS, "entry-remedies": ENTRY_REMEDY_JOBS, "termination": TERMINATION_JOBS, "creation-protection": CREATION_PROTECTION_JOBS, "sda": SDA_JOBS, "vacating": VACATING_JOBS, "provider-notice": PROVIDER_NOTICE_JOBS, "housing-notice": HOUSING_NOTICE_JOBS, "notice-limits": NOTICE_LIMIT_JOBS, "notice-procedure": NOTICE_PROCEDURE_JOBS, "challenges": CHALLENGE_JOBS, "rooming": ROOMING_JOBS, "rooming-terms": ROOMING_TERMS_JOBS, "rooming-disclosure": ROOMING_DISCLOSURE_JOBS, "rooming-rent": ROOMING_RENT_JOBS}[args.source]
         default_report = {"tenancies": "vic_tenancies_drafts.json", "rent-orders": "vic_rent_orders_drafts.json",
-                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json", "provision": "vic_provision_drafts.json", "maintenance": "vic_maintenance_drafts.json", "safety-records": "vic_safety_records_drafts.json", "locks": "vic_locks_drafts.json", "pets": "vic_pets_drafts.json", "repairs": "vic_repairs_drafts.json", "rent-account": "vic_rent_account_drafts.json", "assignment": "vic_assignment_drafts.json", "entry": "vic_entry_drafts.json", "entry-remedies": "vic_entry_remedies_drafts.json", "termination": "vic_termination_drafts.json", "creation-protection": "vic_creation_protection_drafts.json", "sda": "vic_sda_drafts.json", "vacating": "vic_vacating_drafts.json", "provider-notice": "vic_provider_notice_drafts.json", "housing-notice": "vic_housing_notice_drafts.json", "notice-limits": "vic_notice_limits_drafts.json", "notice-procedure": "vic_notice_procedure_drafts.json", "challenges": "vic_challenge_drafts.json", "rooming": "vic_rooming_drafts.json", "rooming-terms": "vic_rooming_terms_drafts.json", "rooming-disclosure": "vic_rooming_disclosure_drafts.json"}[args.source]
+                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json", "provision": "vic_provision_drafts.json", "maintenance": "vic_maintenance_drafts.json", "safety-records": "vic_safety_records_drafts.json", "locks": "vic_locks_drafts.json", "pets": "vic_pets_drafts.json", "repairs": "vic_repairs_drafts.json", "rent-account": "vic_rent_account_drafts.json", "assignment": "vic_assignment_drafts.json", "entry": "vic_entry_drafts.json", "entry-remedies": "vic_entry_remedies_drafts.json", "termination": "vic_termination_drafts.json", "creation-protection": "vic_creation_protection_drafts.json", "sda": "vic_sda_drafts.json", "vacating": "vic_vacating_drafts.json", "provider-notice": "vic_provider_notice_drafts.json", "housing-notice": "vic_housing_notice_drafts.json", "notice-limits": "vic_notice_limits_drafts.json", "notice-procedure": "vic_notice_procedure_drafts.json", "challenges": "vic_challenge_drafts.json", "rooming": "vic_rooming_drafts.json", "rooming-terms": "vic_rooming_terms_drafts.json", "rooming-disclosure": "vic_rooming_disclosure_drafts.json", "rooming-rent": "vic_rooming_rent_drafts.json"}[args.source]
         args.output = args.output or ROOT / "reports" / default_report
     else:
         source, payload = read_source()
@@ -377,8 +393,8 @@ def main() -> None:
                 try:
                     candidate, usage = request_candidate(args.model, source,
                         {"label": section, "locator": f"{source['title']}, s {section}"},
-                        "", excerpt, task, feedback, refine=args.source in ("locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges", "rooming", "rooming-terms", "rooming-disclosure"),
-                        constrain_evidence=args.source in ("pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges", "rooming", "rooming-terms", "rooming-disclosure") or (args.source == "locks" and section == "70A"),
+                        "", excerpt, task, feedback, refine=args.source in ("locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges", "rooming", "rooming-terms", "rooming-disclosure", "rooming-rent"),
+                        constrain_evidence=args.source in ("pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges", "rooming", "rooming-terms", "rooming-disclosure", "rooming-rent") or (args.source == "locks" and section == "70A"),
                         input_vocabulary=("provider", "reasonably_believes_without_consent")
                         if args.source == "pets" and section == "71D" else None)
                 except Exception as exc:

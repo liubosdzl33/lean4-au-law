@@ -1,0 +1,347 @@
+{
+  "draft_sha256": "4ced711098eeac53b81168d2702bfd5148ec89c1417924b27135bf6530da1be9",
+  "model_sha256": "15576fd3bfe1b7b7e6cd77a2e861341e8e4d4999f230a2becab48bb61aea7fa2",
+  "scope_pins_sha256": "2daf205b235858b9e23ab216ac8f260a9ca071716b1608cc602849aee2cc8af6",
+  "limits": "Finite comparisons under supplied findings do not establish legal fidelity. Drafts remain unreviewed.",
+  "comparisons": [
+    {
+      "section": "99",
+      "status": "compared",
+      "assignments": 2,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "A required advance payment by a rooming-house operator is assumed."
+    },
+    {
+      "section": "99A",
+      "status": "compared",
+      "assignments": 32,
+      "differences": 1,
+      "examples": [
+        {
+          "findings": {
+            "available": true,
+            "free": true,
+            "cheque": false,
+            "other": true,
+            "otherPostdated": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Compare cost availability and the post-dated instrument prohibition. The draft excludes all other negotiable instruments."
+    },
+    {
+      "section": "100",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Compare the five-business-day route; in-person receipts are a separate immediate duty."
+    },
+    {
+      "section": "101",
+      "status": "compared",
+      "assignments": 256,
+      "differences": 1,
+      "examples": [
+        {
+          "findings": {
+            "requested": false,
+            "provided": true,
+            "written": true,
+            "resident": true,
+            "operator": true,
+            "services": true,
+            "amount": true,
+            "date": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "The resident must request the additional services. The draft omits that finding."
+    },
+    {
+      "section": "102",
+      "status": "compared",
+      "assignments": 16,
+      "differences": 3,
+      "examples": [
+        {
+          "findings": {
+            "notice": true,
+            "excessive": true,
+            "written": false,
+            "timely": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "excessive": true,
+            "written": false,
+            "timely": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "excessive": true,
+            "written": true,
+            "timely": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "Excessive denotes the resident's view. Written application and the 30-day limit are additional requirements."
+    },
+    {
+      "section": "102A",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Capacity denotes a rent reduction resulting from increased room capacity."
+    },
+    {
+      "section": "103",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "The report is one obtained under section 102."
+    },
+    {
+      "section": "104",
+      "status": "compared",
+      "assignments": 256,
+      "differences": 127,
+      "examples": [
+        {
+          "findings": {
+            "satisfied": true,
+            "factors": false,
+            "repair": false,
+            "cost": false,
+            "changes": false,
+            "count": false,
+            "amount": false,
+            "timing": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "satisfied": true,
+            "factors": false,
+            "repair": false,
+            "cost": false,
+            "changes": false,
+            "count": false,
+            "amount": false,
+            "timing": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "satisfied": true,
+            "factors": false,
+            "repair": false,
+            "cost": false,
+            "changes": false,
+            "count": false,
+            "amount": true,
+            "timing": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "satisfied": true,
+            "factors": false,
+            "repair": false,
+            "cost": false,
+            "changes": false,
+            "count": false,
+            "amount": true,
+            "timing": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "satisfied": true,
+            "factors": false,
+            "repair": false,
+            "cost": false,
+            "changes": false,
+            "count": true,
+            "amount": false,
+            "timing": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "satisfied": true,
+            "factors": false,
+            "repair": false,
+            "cost": false,
+            "changes": false,
+            "count": true,
+            "amount": false,
+            "timing": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "satisfied": true,
+            "factors": false,
+            "repair": false,
+            "cost": false,
+            "changes": false,
+            "count": true,
+            "amount": true,
+            "timing": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "satisfied": true,
+            "factors": false,
+            "repair": false,
+            "cost": false,
+            "changes": false,
+            "count": true,
+            "amount": true,
+            "timing": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "A section 103 application is assumed. Satisfaction includes the statutory considerations; individual factors need not all exist."
+    },
+    {
+      "section": "105",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 3,
+      "examples": [
+        {
+          "findings": {
+            "notice": true,
+            "increase": false,
+            "pending": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "increase": true,
+            "pending": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "increase": true,
+            "pending": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "The effective date is assumed reached and notice is under section 101. The amount is checked separately."
+    },
+    {
+      "section": "106",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "The supplied facts identify services ceasing for this resident of the rooming house."
+    },
+    {
+      "section": "106A",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 2,
+      "examples": [
+        {
+          "findings": {
+            "increased": true,
+            "notice": false,
+            "resident": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "increased": true,
+            "notice": true,
+            "resident": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "An increase means one under section 94B. The resident must be present when consent takes effect; the draft omits this finding."
+    },
+    {
+      "section": "107",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 3,
+      "examples": [
+        {
+          "findings": {
+            "owing": false,
+            "residentGoods": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "owing": false,
+            "residentGoods": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "owing": true,
+            "residentGoods": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "The action is taking or disposing of goods on account of rent. The draft omits the resident-goods finding."
+    }
+  ]
+}

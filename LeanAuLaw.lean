@@ -467,3 +467,5 @@ import LeanAuLaw.Commonwealth.ConsumerRemedyOrders
 import LeanAuLaw.Commonwealth.TaxDivision36
 
 import LeanAuLaw.Commonwealth.TaxLossCalculation
+
+import LeanAuLaw.Victoria.RoomingHouseRent

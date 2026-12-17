@@ -576,3 +576,31 @@ identified in section 97A(3).
 python3 tools/check_victoria_rooming_disclosure.py --check --verify-lean
 python3 -m tools.draft_victoria --source rooming-disclosure --check
 ```
+
+## Rooming-house rent and disputes
+
+[RoomingHouseRent](../LeanAuLaw/Victoria/RoomingHouseRent.lean) covers
+selected rules in sections 99–107, including 99A, 102A and 106A. It separates
+advance demands, payment methods, receipt and record duties, increase notices,
+the additional-services exception, and the rebate exclusion. It models the
+Director and Tribunal routes, the 30-day applications, the order floor and
+six-month limit, pending rent, service reductions and capacity changes.
+
+The caller supplies legal classifications, the relevant date and month counts,
+and the Director's and Tribunal's findings. The pending increase calculation
+uses exact rational amounts and does not prescribe rounding. A qualifying
+section 94B capacity increase requires reduction for residents present when
+consent takes effect. The model does not determine possession or liability.
+
+The [finite checks](../reports/vic_rooming_rent_checks.json) exercise the
+selected screens. The [local draft comparisons](../reports/vic_rooming_rent_comparisons.json)
+compare 12 unreviewed drafts under explicit assumptions. Five match and seven
+differ on at least one assignment. The [draft record](../reports/vic_rooming_rent_drafts.json)
+contains 13 Qwen3 8B attempts, 11,055 prompt tokens and 2,744 generated tokens.
+These comparisons do not approve the drafts.
+
+```sh
+python3 tools/check_victoria_rooming_rent.py --check --verify-lean
+python3 -m tools.compare_vic_rooming_rent_drafts --check --verify-lean
+python3 -m tools.draft_victoria --source rooming-rent --check
+```

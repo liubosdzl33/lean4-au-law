@@ -1,0 +1,1073 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "99": "When is a demand for advance rent prohibited?",
+      "99A": "When must a rent payment method incur no additional costs under subsection 99A(2)?",
+      "100": "When is a receipt required within five business days under paragraph 100(1)(b)?",
+      "101": "When is the notice exception for agreed additional services available under subsection 101(3) and (4)?",
+      "102": "When may a resident apply about excessive rent following a notice under subsection 102(1) and (2)?",
+      "102A": "When may the Director investigate without a resident application under subsection 102A(1)?",
+      "103": "When may a resident apply to the Tribunal under section 103?",
+      "104": "When must the Tribunal declare proposed rent excessive under subsection 104(3)?",
+      "105": "What rent is payable pending a decision about an increase under subsection 105(1)?",
+      "106": "When must rent be reduced because services cease under subsection 106(1)?",
+      "106A": "When must rent be reduced following an increase in room capacity?",
+      "107": "When does section 107 prohibit taking a resident's goods?"
+    }
+  },
+  "drafts": {
+    "99": {
+      "binding": {
+        "section": "99",
+        "text_sha256": "a123737d58d21b2ccd236ef230cc702d19bdfdb0b66d6eadd92edbedb69a8a9e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1875.32,
+            "prompt_sha256": "2fd09111a9aa059693122d48460d72d30ead879b892b9116bb52acc7fe1fed8b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 361,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 132828529
+          }
+        }
+      ],
+      "candidate": {
+        "name": "demand_for_advance_rent_prohibited",
+        "meaning": "true means the demand for advance rent is prohibited",
+        "inputs": [
+          "rent_period_exceeds_14_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rent_period_exceeds_14_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4",
+        "limitations": [
+          "does not model the definition of 'rooming house operator'",
+          "does not model the definition of 'resident'",
+          "does not model the penalty provision"
+        ]
+      },
+      "formula": {
+        "var": "rent_period_exceeds_14_days"
+      },
+      "evidence": {
+        "start": 58,
+        "end": 208,
+        "sha256": "8b34a9693051b281d56bfe2f01ce8dce04c07b1b694a57c69d4fb3a08ff84974",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_demand_for_advance_rent_prohibited (arg_rent_period_exceeds_14_days : Bool) : Bool :=\n  arg_rent_period_exceeds_14_days\ntheorem candidate_demand_for_advance_rent_prohibited_has_true_case : candidate_demand_for_advance_rent_prohibited true = true := by decide\ntheorem candidate_demand_for_advance_rent_prohibited_has_false_case : candidate_demand_for_advance_rent_prohibited false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "99A": {
+      "binding": {
+        "section": "99A",
+        "text_sha256": "1a86ea00e2695ce9d140a2c12a9df03b3eaa0868f07bcb5ee156dbea30206336"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2829.18,
+            "prompt_sha256": "75c80a3e51b11b7dee9264e5029ffe024d3b780d6bdd3d083ad611f7b274c0f3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 824,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 248,
+            "load_duration_ns": 136448902
+          }
+        }
+      ],
+      "candidate": {
+        "name": "rent_payment_method_incur_no_additional_costs",
+        "meaning": "true means the rent payment method does not incur additional costs beyond bank fees or account fees payable on the resident's bank account",
+        "inputs": [
+          "payment_method_reasonably_available",
+          "no_additional_costs_except_bank_fees",
+          "not_post_dated_cheque",
+          "not_negotiable_instrument"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "payment_method_reasonably_available",
+              "value": true
+            },
+            {
+              "input": "no_additional_costs_except_bank_fees",
+              "value": true
+            },
+            {
+              "input": "not_post_dated_cheque",
+              "value": true
+            },
+            {
+              "input": "not_negotiable_instrument",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15, L16, L17",
+        "limitations": [
+          "does not model the definition of 'reasonably available'",
+          "does not model the definition of 'prescribed payment method'",
+          "does not model the requirement to inform the resident of costs",
+          "does not model the penalty for non-compliance"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "payment_method_reasonably_available"
+          },
+          {
+            "var": "no_additional_costs_except_bank_fees"
+          },
+          {
+            "var": "not_post_dated_cheque"
+          },
+          {
+            "var": "not_negotiable_instrument"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 691,
+        "end": 860,
+        "sha256": "6836a748c680f275dc075824b0aa954479b8ca9b0887b12abed5b417b66805c7",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L15",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_rent_payment_method_incur_no_additional_costs (arg_payment_method_reasonably_available arg_no_additional_costs_except_bank_fees arg_not_post_dated_cheque arg_not_negotiable_instrument : Bool) : Bool :=\n  (arg_payment_method_reasonably_available && arg_no_additional_costs_except_bank_fees && arg_not_post_dated_cheque && arg_not_negotiable_instrument)\ntheorem candidate_rent_payment_method_incur_no_additional_costs_has_true_case : candidate_rent_payment_method_incur_no_additional_costs true true true true = true := by decide\ntheorem candidate_rent_payment_method_incur_no_additional_costs_has_false_case : candidate_rent_payment_method_incur_no_additional_costs false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "100": {
+      "binding": {
+        "section": "100",
+        "text_sha256": "ac40eeba4e7e036a374d2b118725a91f853c6de292deb890f6b2a7af4232c6f9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2219.26,
+            "prompt_sha256": "2c7c9303e56f92c90bdcc70b061cced3a976a7212fb4fcb417ef18a59c30e730",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1369,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 138480943
+          }
+        }
+      ],
+      "candidate": {
+        "name": "receipt_required_within_five_days",
+        "meaning": "true means a receipt is required within five business days",
+        "inputs": [
+          "payment_not_in_person",
+          "receipt_requested_at_time",
+          "payment_received"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "payment_not_in_person",
+              "value": true
+            },
+            {
+              "input": "receipt_requested_at_time",
+              "value": true
+            },
+            {
+              "input": "payment_received",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L17, L18",
+        "limitations": [
+          "does not model the definition of 'business days'",
+          "does not model the definition of 'payment received'",
+          "does not model the definition of 'receipt requested at the time of making the payment'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "payment_not_in_person"
+          },
+          {
+            "var": "receipt_requested_at_time"
+          },
+          {
+            "var": "payment_received"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 949,
+        "end": 1064,
+        "sha256": "450d504ec431fc4d915726ba0e503678b9e7d89a19bfd359f9b3c9391392a130",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L17",
+          "L18"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_receipt_required_within_five_days (arg_payment_not_in_person arg_receipt_requested_at_time arg_payment_received : Bool) : Bool :=\n  (arg_payment_not_in_person && arg_receipt_requested_at_time && arg_payment_received)\ntheorem candidate_receipt_required_within_five_days_has_true_case : candidate_receipt_required_within_five_days true true true = true := by decide\ntheorem candidate_receipt_required_within_five_days_has_false_case : candidate_receipt_required_within_five_days false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "101": {
+      "binding": {
+        "section": "101",
+        "text_sha256": "c3a949d97611461973e127cf0115cfb1e7fcfe8a8f6409904aea7b158a62ee21"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4745.43,
+            "prompt_sha256": "329e37d85bf5095e7b4a34e4efe374ec83116e2f3b6c5535f428d3d9eba790aa",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1386,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 336,
+            "load_duration_ns": 133119601
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_exception_available",
+        "meaning": "the notice exception for agreed additional services is available",
+        "inputs": [
+          "additional_services_provided",
+          "agreement_in_writing",
+          "signed_by_resident",
+          "signed_by_operator",
+          "specifies_additional_services",
+          "specifies_increase_amount",
+          "specifies_increase_start_date"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "additional_services_provided",
+              "value": true
+            },
+            {
+              "input": "agreement_in_writing",
+              "value": true
+            },
+            {
+              "input": "signed_by_resident",
+              "value": true
+            },
+            {
+              "input": "signed_by_operator",
+              "value": true
+            },
+            {
+              "input": "specifies_additional_services",
+              "value": true
+            },
+            {
+              "input": "specifies_increase_amount",
+              "value": true
+            },
+            {
+              "input": "specifies_increase_start_date",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L15, L16",
+        "limitations": [
+          "does not model the requirement for the additional services to be at the resident's request",
+          "does not model the requirement that the increase must be agreed between the operator and the resident",
+          "does not model the requirement that the increase must be from the time the additional services are provided",
+          "does not model the requirement that the agreement must be in writing and signed by both parties",
+          "does not model the requirement that the agreement must specify the additional services, the amount of the increase, and the start date"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "additional_services_provided"
+          },
+          {
+            "var": "agreement_in_writing"
+          },
+          {
+            "var": "signed_by_resident"
+          },
+          {
+            "var": "signed_by_operator"
+          },
+          {
+            "var": "specifies_additional_services"
+          },
+          {
+            "var": "specifies_increase_amount"
+          },
+          {
+            "var": "specifies_increase_start_date"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 891,
+        "end": 1102,
+        "sha256": "7bdb4884fa5790c5ca26f43b66565a17abbd3fad1998eddd1c579301397be551",
+        "truth_table_rows": 128,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L15",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_exception_available (arg_additional_services_provided arg_agreement_in_writing arg_signed_by_resident arg_signed_by_operator arg_specifies_additional_services arg_specifies_increase_amount arg_specifies_increase_start_date : Bool) : Bool :=\n  (arg_additional_services_provided && arg_agreement_in_writing && arg_signed_by_resident && arg_signed_by_operator && arg_specifies_additional_services && arg_specifies_increase_amount && arg_specifies_increase_start_date)\ntheorem candidate_notice_exception_available_has_true_case : candidate_notice_exception_available true true true true true true true = true := by decide\ntheorem candidate_notice_exception_available_has_false_case : candidate_notice_exception_available false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "102": {
+      "binding": {
+        "section": "102",
+        "text_sha256": "d0b5e6f6373263a65c6d5011cceb11e85cefec7cf289cff51d8247ad2820ce08"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2081.1,
+            "prompt_sha256": "61eb9c00280906af99784e52c0009aee142c9220193b3d0a742eaeb0bac146e6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1099,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 132897511
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_for_excessive_rent",
+        "meaning": "true means the resident may apply to the Director about excessive rent",
+        "inputs": [
+          "notice_given",
+          "rent_excessive"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "rent_excessive",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7",
+        "limitations": [
+          "does not model the 30-day time limit for applications",
+          "does not model the requirement for the application to be in writing",
+          "does not model the conditions under subsection (1A)",
+          "does not model the reference to section 94B for notice of room capacity increase"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "rent_excessive"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 301,
+        "end": 406,
+        "sha256": "70c7df786aa3bb60bcadcc52b394076d3704df87fe744ce4a428af422608ca3d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_for_excessive_rent (arg_notice_given arg_rent_excessive : Bool) : Bool :=\n  (arg_notice_given && arg_rent_excessive)\ntheorem candidate_can_apply_for_excessive_rent_has_true_case : candidate_can_apply_for_excessive_rent true true = true := by decide\ntheorem candidate_can_apply_for_excessive_rent_has_false_case : candidate_can_apply_for_excessive_rent false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "102A": {
+      "binding": {
+        "section": "102A",
+        "text_sha256": "9cf5bf9c8088990948a0ef99ffd5d872f3176d4b6bf902af47d99682b9c7ef0d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2750.12,
+            "prompt_sha256": "74cb4b56f0a72af9c31f58e072dd9d6807080f22e43bd144eb782bfadd05b4de",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 610,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 132030151
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3115.33,
+            "prompt_sha256": "b7591dcfd8a1502bb996c63e113265bb9993414d14fe58fb7d50321abc534a14",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 627,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 131997531
+          }
+        }
+      ],
+      "candidate": {
+        "name": "director_investigate_without_application",
+        "meaning": "true means the Director may investigate without a resident application",
+        "inputs": [
+          "director_considers_appropriate",
+          "resident_rent_increase_received",
+          "rent_reduction_due_to_capacity_increase"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "director_considers_appropriate",
+              "value": true
+            },
+            {
+              "input": "resident_rent_increase_received",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "director_considers_appropriate",
+              "value": true
+            },
+            {
+              "input": "rent_reduction_due_to_capacity_increase",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the effect of amendments in L14, L15",
+          "does not model the requirement to give a written report in L15, L16",
+          "does not model the applicability of section 102 in L20"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "director_considers_appropriate"
+              },
+              {
+                "var": "resident_rent_increase_received"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "director_considers_appropriate"
+              },
+              {
+                "var": "rent_reduction_due_to_capacity_increase"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 118,
+        "end": 334,
+        "sha256": "58ee46947a30f2e5536d846dbc7a6780cc1322e3d666089388c057c5a3413c4c",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_director_investigate_without_application (arg_director_considers_appropriate arg_resident_rent_increase_received arg_rent_reduction_due_to_capacity_increase : Bool) : Bool :=\n  ((arg_director_considers_appropriate && arg_resident_rent_increase_received) || (arg_director_considers_appropriate && arg_rent_reduction_due_to_capacity_increase))\ntheorem candidate_director_investigate_without_application_has_true_case : candidate_director_investigate_without_application true false true = true := by decide\ntheorem candidate_director_investigate_without_application_has_false_case : candidate_director_investigate_without_application false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "103": {
+      "binding": {
+        "section": "103",
+        "text_sha256": "f0631a68ca468180d6211c67adf9665fdb3747e69a78861a8856f1dc3dd47a7d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1905.43,
+            "prompt_sha256": "393d12c7453f84913cc0e2fb05a6554cef3972625869a6fc1f81b59dcf323673",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 443,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 134052003
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_to_tribunal",
+        "meaning": "true means the resident is allowed to apply to the Tribunal for an order declaring the proposed rent excessive",
+        "inputs": [
+          "report_received",
+          "within_30_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "report_received",
+              "value": true
+            },
+            {
+              "input": "within_30_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exact timing of report receipt",
+          "does not model the content of the report",
+          "does not model the Tribunal's discretion in determining excessive rent"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "report_received"
+          },
+          {
+            "var": "within_30_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 196,
+        "sha256": "81a44f9c59f52f30501b3c21bcf268efbcddc777d443160463217db7704ec1bb",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_to_tribunal (arg_report_received arg_within_30_days : Bool) : Bool :=\n  (arg_report_received && arg_within_30_days)\ntheorem candidate_may_apply_to_tribunal_has_true_case : candidate_may_apply_to_tribunal true true = true := by decide\ntheorem candidate_may_apply_to_tribunal_has_false_case : candidate_may_apply_to_tribunal false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "104": {
+      "binding": {
+        "section": "104",
+        "text_sha256": "531876613a7f7836d7daf8be3d6cb2fd9f55647cf04217b85e98d036a000a432"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4448.48,
+            "prompt_sha256": "ec5b29e3154598767cb8480f5b875fdc8b5dc0c7dabb6c23fa0b7fb474edf60f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1547,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 346,
+            "load_duration_ns": 132052877
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excessive_rent_declaration",
+        "meaning": "the Tribunal must declare proposed rent excessive",
+        "inputs": [
+          "proposed_rent_more_than_reasonable",
+          "consideration_of_rent_factors",
+          "state_of_repair_and_condition",
+          "variation_in_cost_of_facilities",
+          "changes_in_rent_and_condition",
+          "number_of_rent_increases_last_24_months",
+          "amount_of_each_rent_increase",
+          "timing_of_rent_increases"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "proposed_rent_more_than_reasonable",
+              "value": true
+            },
+            {
+              "input": "consideration_of_rent_factors",
+              "value": true
+            },
+            {
+              "input": "state_of_repair_and_condition",
+              "value": true
+            },
+            {
+              "input": "variation_in_cost_of_facilities",
+              "value": true
+            },
+            {
+              "input": "changes_in_rent_and_condition",
+              "value": true
+            },
+            {
+              "input": "number_of_rent_increases_last_24_months",
+              "value": true
+            },
+            {
+              "input": "amount_of_each_rent_increase",
+              "value": true
+            },
+            {
+              "input": "timing_of_rent_increases",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L20, L21, L22",
+        "limitations": [
+          "the Tribunal must have regard to the Director's report obtained under section 102",
+          "the Tribunal must make an order declaring the proposed rent excessive if it is satisfied that the proposed rent is more than that which should reasonably be paid by a resident having regard to the listed factors"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "proposed_rent_more_than_reasonable"
+          },
+          {
+            "var": "consideration_of_rent_factors"
+          },
+          {
+            "var": "state_of_repair_and_condition"
+          },
+          {
+            "var": "variation_in_cost_of_facilities"
+          },
+          {
+            "var": "changes_in_rent_and_condition"
+          },
+          {
+            "var": "number_of_rent_increases_last_24_months"
+          },
+          {
+            "var": "amount_of_each_rent_increase"
+          },
+          {
+            "var": "timing_of_rent_increases"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 894,
+        "end": 1049,
+        "sha256": "88b3d09e4d648bc2dd396a01ca83c9e525fbf4b5fd70788fa58fa6d9da5c4214",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L20",
+          "L21",
+          "L22"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excessive_rent_declaration (arg_proposed_rent_more_than_reasonable arg_consideration_of_rent_factors arg_state_of_repair_and_condition arg_variation_in_cost_of_facilities arg_changes_in_rent_and_condition arg_number_of_rent_increases_last_24_months arg_amount_of_each_rent_increase arg_timing_of_rent_increases : Bool) : Bool :=\n  (arg_proposed_rent_more_than_reasonable && arg_consideration_of_rent_factors && arg_state_of_repair_and_condition && arg_variation_in_cost_of_facilities && arg_changes_in_rent_and_condition && arg_number_of_rent_increases_last_24_months && arg_amount_of_each_rent_increase && arg_timing_of_rent_increases)\ntheorem candidate_excessive_rent_declaration_has_true_case : candidate_excessive_rent_declaration true true true true true true true true = true := by decide\ntheorem candidate_excessive_rent_declaration_has_false_case : candidate_excessive_rent_declaration false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "105": {
+      "binding": {
+        "section": "105",
+        "text_sha256": "7aed27585daa2395beb5ce24819302ee4a2d08feabbf31797f78b4be20119eb5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2987.04,
+            "prompt_sha256": "79949506dd125b6884249b906af9d28aeb09c6579a2b8a8093a6adf654ecd365",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1032,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 255,
+            "load_duration_ns": 130946684
+          }
+        }
+      ],
+      "candidate": {
+        "name": "rent_payable_pending_decision",
+        "meaning": "true means the resident must pay the increased rent as specified in the notice under section 101 or 110% of the rent immediately before the notice was given, whichever is less.",
+        "inputs": [
+          "notice_given",
+          "increase_in_rent",
+          "tribunal_decision_pending"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "increase_in_rent",
+              "value": true
+            },
+            {
+              "input": "tribunal_decision_pending",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "increase_in_rent",
+              "value": false
+            },
+            {
+              "input": "tribunal_decision_pending",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the calculation of which rent is less",
+          "does not model the refund process under subsection (2) and (2A)",
+          "does not model the Tribunal's order under section 104"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "increase_in_rent"
+              },
+              {
+                "not": {
+                  "var": "tribunal_decision_pending"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "not": {
+                  "var": "increase_in_rent"
+                }
+              },
+              {
+                "var": "tribunal_decision_pending"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 152,
+        "sha256": "1fa12883821f87a9fb8e9eb65904f25e88a36789bc794d592d93511db38bf00a",
+        "truth_table_rows": 8,
+        "true_rows": 2,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_rent_payable_pending_decision (arg_notice_given arg_increase_in_rent arg_tribunal_decision_pending : Bool) : Bool :=\n  ((arg_notice_given && arg_increase_in_rent && (!arg_tribunal_decision_pending)) || (arg_notice_given && (!arg_increase_in_rent) && arg_tribunal_decision_pending))\ntheorem candidate_rent_payable_pending_decision_has_true_case : candidate_rent_payable_pending_decision true false true = true := by decide\ntheorem candidate_rent_payable_pending_decision_has_false_case : candidate_rent_payable_pending_decision false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "106": {
+      "binding": {
+        "section": "106",
+        "text_sha256": "abf17bbdfe730c4ad36ac2134ae915eb126c650c8c72547ea543370e23e05c16"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2121.04,
+            "prompt_sha256": "c8bfc1dc3c20c0dbe6e6d6f7981e9ce963afea730eeef15bd85a3349e5d59ee6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 828,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 156,
+            "load_duration_ns": 131097696
+          }
+        }
+      ],
+      "candidate": {
+        "name": "rent_reduction_required",
+        "meaning": "true means rent must be reduced because services ceased",
+        "inputs": [
+          "services_cease",
+          "rooming_house_operator",
+          "resident"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "services_cease",
+              "value": true
+            },
+            {
+              "input": "rooming_house_operator",
+              "value": true
+            },
+            {
+              "input": "resident",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15, L16, L17",
+        "limitations": [
+          "no mention of agreement or tribunal involvement in the condition",
+          "no mention of time frame or refund conditions in the condition"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "services_cease"
+          },
+          {
+            "var": "rooming_house_operator"
+          },
+          {
+            "var": "resident"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 980,
+        "end": 1179,
+        "sha256": "4727f340a34ef72ae8dbf4901825e45f880a8dc0326ecac580c6fcfa88a7e63a",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L15",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_rent_reduction_required (arg_services_cease arg_rooming_house_operator arg_resident : Bool) : Bool :=\n  (arg_services_cease && arg_rooming_house_operator && arg_resident)\ntheorem candidate_rent_reduction_required_has_true_case : candidate_rent_reduction_required true true true = true := by decide\ntheorem candidate_rent_reduction_required_has_false_case : candidate_rent_reduction_required false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "106A": {
+      "binding": {
+        "section": "106A",
+        "text_sha256": "24e09f1a174aea14817c40cb3ed4b4c72d12c573dc701d118e6a9b4acc49a221"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2032.73,
+            "prompt_sha256": "291e617c68428769eb8686490b8e8763e3b8820882e60ee605a4e356c8960e34",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 454,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 133222338
+          }
+        }
+      ],
+      "candidate": {
+        "name": "rent_reduced_after_capacity_increase",
+        "meaning": "true means rent must be reduced following an increase in room capacity as required by law",
+        "inputs": [
+          "room_capacity_increased",
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "room_capacity_increased",
+              "value": true
+            },
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific rent reduction amount",
+          "does not model the legal process for increasing room capacity",
+          "does not model the timing of the rent reduction",
+          "does not model the definition of 'room capacity'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "room_capacity_increased"
+          },
+          {
+            "var": "notice_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 94,
+        "sha256": "2f9f9f7c6a2ce3ccf9e5bfa1ab49d36c8115f251ff3ea759e538c0f67b84de30",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_rent_reduced_after_capacity_increase (arg_room_capacity_increased arg_notice_given : Bool) : Bool :=\n  (arg_room_capacity_increased && arg_notice_given)\ntheorem candidate_rent_reduced_after_capacity_increase_has_true_case : candidate_rent_reduced_after_capacity_increase true true = true := by decide\ntheorem candidate_rent_reduced_after_capacity_increase_has_false_case : candidate_rent_reduced_after_capacity_increase false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "107": {
+      "binding": {
+        "section": "107",
+        "text_sha256": "6c110f0a6692f1b40d7e3a047b47c8c41c4bda0389a56c3b73731051f1c80a61"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1552.78,
+            "prompt_sha256": "45956659a0a306ef688be1a495ad00b6d22717e518290a617a7926d5adb94433",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 475,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 135,
+            "load_duration_ns": 130899008
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibit_taking_resident_goods",
+        "meaning": "true means the taking or disposal of a resident's goods is prohibited for the purpose of rent",
+        "inputs": [
+          "rent_owing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rent_owing",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "the section does not specify circumstances where rent is not owing",
+          "the section does not address the definition of 'goods'",
+          "the section does not address the definition of 'resident'"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "rent_owing"
+        }
+      },
+      "evidence": {
+        "start": 104,
+        "end": 182,
+        "sha256": "c61a25768bacfaf105afd139367d3b1344e4f207f7d361ab189cbbdf2404b297",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibit_taking_resident_goods (arg_rent_owing : Bool) : Bool :=\n  (!arg_rent_owing)\ntheorem candidate_prohibit_taking_resident_goods_has_true_case : candidate_prohibit_taking_resident_goods false = true := by decide\ntheorem candidate_prohibit_taking_resident_goods_has_false_case : candidate_prohibit_taking_resident_goods true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

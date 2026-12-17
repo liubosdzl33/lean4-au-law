@@ -1,0 +1,151 @@
+{
+  "model_sha256": "15576fd3bfe1b7b7e6cd77a2e861341e8e4d4999f230a2becab48bb61aea7fa2",
+  "scope_pins_sha256": "2daf205b235858b9e23ab216ac8f260a9ca071716b1608cc602849aee2cc8af6",
+  "scope": "Selected rooming-house rent rules; dates and legal findings are supplied.",
+  "checks": [
+    {
+      "scenario": "methods",
+      "assignments": 4
+    },
+    {
+      "scenario": "postdated",
+      "assignments": 4
+    },
+    {
+      "scenario": "cost-free",
+      "assignments": 4
+    },
+    {
+      "scenario": "cost-information",
+      "assignments": 4
+    },
+    {
+      "scenario": "receipt",
+      "assignments": 64
+    },
+    {
+      "scenario": "record",
+      "assignments": 32
+    },
+    {
+      "scenario": "exemption",
+      "assignments": 4
+    },
+    {
+      "scenario": "services-agreement",
+      "assignments": 256
+    },
+    {
+      "scenario": "rebate",
+      "assignments": 16
+    },
+    {
+      "scenario": "increase",
+      "assignments": 16
+    },
+    {
+      "scenario": "own-investigation",
+      "assignments": 8
+    },
+    {
+      "scenario": "investigation-report",
+      "assignments": 4
+    },
+    {
+      "scenario": "requested-report",
+      "assignments": 32
+    },
+    {
+      "scenario": "declare",
+      "assignments": 4
+    },
+    {
+      "scenario": "dismiss",
+      "assignments": 4
+    },
+    {
+      "scenario": "consider-report",
+      "assignments": 4
+    },
+    {
+      "scenario": "refund",
+      "assignments": 8
+    },
+    {
+      "scenario": "service-required",
+      "assignments": 2
+    },
+    {
+      "scenario": "pending-increase-scope",
+      "assignments": 8
+    },
+    {
+      "scenario": "capacity",
+      "assignments": 4
+    },
+    {
+      "scenario": "goods",
+      "assignments": 4
+    },
+    {
+      "scenario": "advance",
+      "assignments": 4
+    },
+    {
+      "scenario": "receipt-deadline",
+      "assignments": 4
+    },
+    {
+      "scenario": "record-required",
+      "assignments": 4
+    },
+    {
+      "scenario": "retention",
+      "assignments": 8
+    },
+    {
+      "scenario": "copy",
+      "assignments": 8
+    },
+    {
+      "scenario": "notice",
+      "assignments": 32
+    },
+    {
+      "scenario": "director-application",
+      "assignments": 32
+    },
+    {
+      "scenario": "capacity-application",
+      "assignments": 32
+    },
+    {
+      "scenario": "tribunal-application",
+      "assignments": 32
+    },
+    {
+      "scenario": "pending-increase",
+      "assignments": 16
+    },
+    {
+      "scenario": "order-floor",
+      "assignments": 32
+    },
+    {
+      "scenario": "order-period",
+      "assignments": 8
+    },
+    {
+      "scenario": "service-agreement",
+      "assignments": 32
+    },
+    {
+      "scenario": "capacity-rent",
+      "assignments": 16
+    },
+    {
+      "scenario": "pending-shared",
+      "assignments": 16
+    }
+  ]
+}

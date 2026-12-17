@@ -170,6 +170,17 @@ HEADINGS = {
     "95": "Payment of bond", "96": "What is the maximum bond?",
     "97": "Condition report", "97A": "Rooming house operator or resident may apply to",
     "98": "Condition report is evidence of state of repair", "99": "Limit on rent in advance",
+    "99A": "Rent payment", "100": "Receipts for rent",
+    "101": "How much notice of rent increase is required?",
+    "102": "Resident may complain to Director about excessive",
+    "102A": "Director may investigate rent without application by",
+    "103": "Application to Tribunal about excessive rent",
+    "104": "What can the Tribunal order?",
+    "105": "Payment of increased rent pending Tribunal",
+    "106": "Rent must be reduced if services are reduced",
+    "106A": "Rent must be reduced if room capacity increased",
+    "107": "Resident's goods not to be taken for rent",
+    "108": "Separately metered rooms",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -213,6 +224,9 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("94AE", "94AF"), ("94AF", "94B"), ("94B", "94C"), ("94C", "94D"), ("94D", "94E"),
     ("94E", "94F"), ("94F", "94G"), ("94G", "94H"), ("94H", "94I"), ("94I", "95"),
     ("95", "96"), ("96", "97"), ("97", "97A"), ("97A", "98"), ("98", "99"),
+    ("99", "99A"), ("99A", "100"), ("100", "101"), ("101", "102"),
+    ("102", "102A"), ("102A", "103"), ("103", "104"), ("104", "105"),
+    ("105", "106"), ("106", "106A"), ("106A", "107"), ("107", "108"),
 ]
 
 

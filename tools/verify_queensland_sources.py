@@ -577,6 +577,34 @@ _rooming["pairs"].extend(zip(
 ))
 
 
+_rooming["headings"].update({
+    "397": "Application of pt 1",
+    "398": "Conciliation process",
+    "399": "Some matters not suitable for conciliation",
+    "400": "Appointment of conciliators",
+    "401": "Functions of conciliators",
+    "402": "Making dispute resolution request",
+    "403": "Action to be taken on dispute resolution request",
+    "404": "Conciliation fee",
+    "405": "Limited right of representation",
+    "406": "Parties’ participation in conciliation process not",
+    "407": "Parties to conciliation process",
+    "408": "Conciliation agreements",
+    "409": "No record of conciliation process",
+    "410": "Withdrawal of disputes",
+    "411": "Conciliators to maintain secrecy",
+    "412": "Ordinary protection and immunity allowed",
+    "413": "Admissions made in conciliation process",
+    "414": "Application of pt 2",
+})
+_rooming["pairs"].extend(zip(
+    ["397", "398", "399", "400", "401", "402", "403", "404", "405", "406",
+     "407", "408", "409", "410", "411", "412", "413"],
+    ["398", "399", "400", "401", "402", "403", "404", "405", "406", "407",
+     "408", "409", "410", "411", "412", "413", "414"],
+))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])
@@ -646,7 +674,7 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "377": "term", "379": "of", "380A": "of", "380B": "of",
                         "380C": "student", "381E": "1", "381H": "residency",
                         "381J": "of", "382": "repeated", "383": "term", "386": "is",
-                        "396AA": "requiring", "396B": "after", "396C": "after"})
+                        "396AA": "requiring", "396B": "after", "396C": "after", "406": "not"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

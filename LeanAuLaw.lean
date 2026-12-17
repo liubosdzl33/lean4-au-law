@@ -275,3 +275,5 @@ import LeanAuLaw.Queensland.RoomingResidentAndProvider
 import LeanAuLaw.Queensland.RoomingTribunalAndMortgagee
 
 import LeanAuLaw.Queensland.RoomingLostPropertyAndCompensation
+
+import LeanAuLaw.Queensland.DisputeResolution

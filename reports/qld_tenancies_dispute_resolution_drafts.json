@@ -1,0 +1,1439 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "397": "When does part 1 apply to a rooming accommodation dispute?",
+      "398": "Which steps are included in a conciliation process?",
+      "399": "When may the authority refuse conciliation?",
+      "400": "When may the chief executive officer appoint a conciliator?",
+      "401": "What functions may a conciliator perform?",
+      "402": "Who may make a dispute resolution request for a rooming agreement?",
+      "403": "When may the authority give written notice instead of starting conciliation?",
+      "404": "When may the conciliator start if a fee is prescribed?",
+      "405": "When may a party be represented in conciliation?",
+      "406": "May a party withdraw from conciliation?",
+      "407": "When may a non-party participate in conciliation?",
+      "408": "What requirements apply to a conciliation agreement?",
+      "409": "When may a conciliator make notes?",
+      "410": "When may a person withdraw their dispute resolution request?",
+      "411": "When may a conciliator disclose information from conciliation?",
+      "412": "When does a conciliator have Supreme Court judge protection?",
+      "413": "When does the civil fraud exception to inadmissibility apply?"
+    }
+  },
+  "drafts": {
+    "397": {
+      "binding": {
+        "section": "397",
+        "text_sha256": "e71ea1dbc500a51b0c5f412e43b744055e568ccb12716e1e41267db3ada2db0f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3295.17,
+            "prompt_sha256": "910a24f7cf8551f7b43da9e5cc3b6e6823a4b153d555dab3a18a8238928df1a0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 454,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 127881691
+          }
+        }
+      ],
+      "candidate": {
+        "name": "part_1_applies_to_rooming_dispute",
+        "meaning": "true means the provider and resident have been unable to resolve the dispute through negotiation, or if there is a dispute resolution process operating for the rooming accommodation, by using that process",
+        "inputs": [
+          "dispute_resolution_process_operating",
+          "dispute_resolved_through_negotiation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "dispute_resolution_process_operating",
+              "value": false
+            },
+            {
+              "input": "dispute_resolved_through_negotiation",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12, L9, L8, L7, L6",
+        "limitations": [
+          "the absence of a dispute resolution process is not modeled",
+          "the nature of the dispute is not modeled",
+          "the existence of a rooming accommodation agreement is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "dispute_resolution_process_operating"
+            }
+          },
+          {
+            "not": {
+              "var": "dispute_resolved_through_negotiation"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 288,
+        "end": 741,
+        "sha256": "77a94ea97fb57cffdc5d8a36bc0cf4eb8b546de61da872c281b5ac05a6712d90",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7",
+          "L8",
+          "L9",
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_part_1_applies_to_rooming_dispute (arg_dispute_resolution_process_operating arg_dispute_resolved_through_negotiation : Bool) : Bool :=\n  ((!arg_dispute_resolution_process_operating) && (!arg_dispute_resolved_through_negotiation))\ntheorem candidate_part_1_applies_to_rooming_dispute_has_true_case : candidate_part_1_applies_to_rooming_dispute false false = true := by decide\ntheorem candidate_part_1_applies_to_rooming_dispute_has_false_case : candidate_part_1_applies_to_rooming_dispute false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "398": {
+      "binding": {
+        "section": "398",
+        "text_sha256": "e567e0ce6af18cbda9cb83be6c4f0d0cb8e4f3b37b1ffa14e6428707775069de"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2310.41,
+            "prompt_sha256": "60752ea34fe996d45c779a10879fe81a219c9b5408c31bda111e8c3847ef2170",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 491,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 137934920
+          }
+        }
+      ],
+      "candidate": {
+        "name": "conciliation_process_included",
+        "meaning": "true means the step is part of the conciliation process as defined in the Act",
+        "inputs": [
+          "telephone_conferencing",
+          "joint_sessions",
+          "private_sessions",
+          "another_step_prescribed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "telephone_conferencing",
+              "value": true
+            },
+            {
+              "input": "joint_sessions",
+              "value": true
+            },
+            {
+              "input": "private_sessions",
+              "value": true
+            },
+            {
+              "input": "another_step_prescribed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L7, L13, L14, L15, L16",
+        "limitations": [
+          "steps not explicitly listed in the examples are not modeled",
+          "steps prescribed under a regulation are not specified",
+          "the definition of 'conciliation process' is not fully modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "telephone_conferencing"
+          },
+          {
+            "var": "joint_sessions"
+          },
+          {
+            "var": "private_sessions"
+          },
+          {
+            "var": "another_step_prescribed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 218,
+        "end": 1002,
+        "sha256": "657a2a2f91dc9ddd56df3bc7ff32c8d3787ff093023ed010a1c6c8ef0c363dcc",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L7",
+          "L13",
+          "L14",
+          "L15",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_conciliation_process_included (arg_telephone_conferencing arg_joint_sessions arg_private_sessions arg_another_step_prescribed : Bool) : Bool :=\n  (arg_telephone_conferencing && arg_joint_sessions && arg_private_sessions && arg_another_step_prescribed)\ntheorem candidate_conciliation_process_included_has_true_case : candidate_conciliation_process_included true true true true = true := by decide\ntheorem candidate_conciliation_process_included_has_false_case : candidate_conciliation_process_included false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "399": {
+      "binding": {
+        "section": "399",
+        "text_sha256": "4c7b51c855ce75e7ede77f66c95e076163ec5a8786e2e27fe69c582441e57276"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1977.54,
+            "prompt_sha256": "5f28ddd5e5c8170a87ad9718643ae356bdce7ee2a6c62366ce89a3c2dc036359",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 420,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 131757761
+          }
+        }
+      ],
+      "candidate": {
+        "name": "authority_refuse_conciliation",
+        "meaning": "true means the authority considers the dispute is unsuitable for conciliation",
+        "inputs": [
+          "dispute_type",
+          "dispute_subject"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "dispute_type",
+              "value": true
+            },
+            {
+              "input": "dispute_subject",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L7, L8",
+        "limitations": [
+          "does not model the authority's discretion in determining unsuitability",
+          "does not model the content of the guidelines in subsection (2)",
+          "does not model the specific examples provided in the example clause"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "dispute_type"
+          },
+          {
+            "var": "dispute_subject"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 195,
+        "end": 540,
+        "sha256": "a467795fe9af9f89d8d61addaa4f609b12dbf9d591794cc698a78d7a86b522f3",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_authority_refuse_conciliation (arg_dispute_type arg_dispute_subject : Bool) : Bool :=\n  (arg_dispute_type && arg_dispute_subject)\ntheorem candidate_authority_refuse_conciliation_has_true_case : candidate_authority_refuse_conciliation true true = true := by decide\ntheorem candidate_authority_refuse_conciliation_has_false_case : candidate_authority_refuse_conciliation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "400": {
+      "binding": {
+        "section": "400",
+        "text_sha256": "b54354562e2283f07b4929c9d28d0cf56b2dba79e053860f75daaa00bcdaeb69"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2328.53,
+            "prompt_sha256": "581dacb308b620f6bbd3eb19a99635e60b6882836db029376104a06fbb14b9e2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 427,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 140358122
+          },
+          "candidate": {
+            "name": "may_appoint_conciliator",
+            "meaning": "true means the chief executive officer is authorized to appoint a conciliator under the conditions specified in the subsection.",
+            "inputs": [
+              "notice_given",
+              "qualification_meets",
+              "training_completed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "qualification_meets",
+                  "value": true
+                },
+                {
+                  "input": "training_completed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "the appointment is limited to the scope of the Act",
+              "the chief executive officer's discretion is not explicitly modeled",
+              "the definition of 'qualified' is not explicitly modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3181.84,
+            "prompt_sha256": "35942e253ffd6cb2330c20101e7e41ccda42018f0b3c216c4bf577cf54ddb14c",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 653,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 140759069
+          },
+          "candidate": {
+            "name": "may_appoint_conciliator",
+            "meaning": "true means the chief executive officer is authorized to appoint a conciliator under the conditions specified in subsection (2) and (11) of section 400.",
+            "inputs": [
+              "chief_satisfaction",
+              "expertise_experience",
+              "training_approved"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "chief_satisfaction",
+                  "value": true
+                },
+                {
+                  "input": "expertise_experience",
+                  "value": true
+                },
+                {
+                  "input": "training_approved",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "the chief executive officer's discretion is not explicitly modeled",
+              "the definition of 'qualified' is not explicitly modeled",
+              "the requirement for notice is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1952.4,
+            "prompt_sha256": "fdbb83cb327c2b4acf92a770ef68ce541785b58a54d6a9ac5a5892d8d44673a0",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 665,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 189,
+            "load_duration_ns": 132831224
+          },
+          "candidate": {
+            "name": "may_appoint_conciliator",
+            "meaning": "true means the chief executive officer is authorized to appoint a conciliator under subsection (1) and (2) of section 400.",
+            "inputs": [
+              "chief_satisfaction",
+              "expertise_experience",
+              "training_approved"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "chief_satisfaction",
+                  "value": true
+                },
+                {
+                  "input": "expert,ise_experience",
+                  "value": true
+                },
+                {
+                  "input": "training_approved",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "the chief executive officer's discretion is not explicitly modeled",
+              "the definition of 'qualified' is not explicitly modeled",
+              "the requirement for notice is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1817.01,
+            "prompt_sha256": "8f23ea54588ffc6d4fed3e8ab8b88179f2b58e8c66d5c0e1daa400ba5ef3dd63",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 685,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 129139959
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_appoint_conciliator",
+        "meaning": "true means the chief executive officer is authorized to appoint a conciliator under subsection (1) and (2) of section 400.",
+        "inputs": [
+          "notice_given",
+          "chief_satisfaction",
+          "expertise_experience",
+          "training_approved"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "chief_satisfaction",
+              "value": true
+            },
+            {
+              "input": "expertise_experience",
+              "value": true
+            },
+            {
+              "input": "training_approved",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the chief executive officer's discretion is not explicitly modeled",
+          "the definition of 'qualified' is not explicitly modeled",
+          "the requirement for notice is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "chief_satisfaction"
+          },
+          {
+            "var": "expertise_experience"
+          },
+          {
+            "var": "training_approved"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 127,
+        "sha256": "83f8a40d79788ecb470beda78d3070d33f7f0e28c9d7864304f9b37fc321f604",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_appoint_conciliator (arg_notice_given arg_chief_satisfaction arg_expertise_experience arg_training_approved : Bool) : Bool :=\n  (arg_notice_given && arg_chief_satisfaction && arg_expertise_experience && arg_training_approved)\ntheorem candidate_may_appoint_conciliator_has_true_case : candidate_may_appoint_conciliator true true true true = true := by decide\ntheorem candidate_may_appoint_conciliator_has_false_case : candidate_may_appoint_conciliator false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "401": {
+      "binding": {
+        "section": "401",
+        "text_sha256": "57c97d43109b4f7a14035a5e016796473e32061cae998c6136a9a927d705480b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1652.08,
+            "prompt_sha256": "a168ac73e8b7d8ebe64ff134b2babdff0fcb9919b9c6e4aa8293c3c79b93cf74",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 554,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 135,
+            "load_duration_ns": 129141102
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_conciliator_facilitate_negotiations",
+        "meaning": "true means the conciliator is authorized to facilitate and help conduct negotiations between parties to the dispute",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8",
+        "limitations": [
+          "the exact nature of the dispute is not modeled",
+          "the parties involved are not modeled",
+          "the method of facilitation is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 353,
+        "end": 431,
+        "sha256": "dc28e77b16b20840609dc03fa5a7c261c85585b79267c38336c587b373409f2c",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_conciliator_facilitate_negotiations (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_can_conciliator_facilitate_negotiations_has_true_case : candidate_can_conciliator_facilitate_negotiations true = true := by decide\ntheorem candidate_can_conciliator_facilitate_negotiations_has_false_case : candidate_can_conciliator_facilitate_negotiations false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "402": {
+      "binding": {
+        "section": "402",
+        "text_sha256": "ff6418c923199cefb7e4d3e0c10be79c9819fddd9d585d48d53427bfc619364d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1934.95,
+            "prompt_sha256": "4c595ae091ba2f0bd911c63f6007797cb3b94f116f36198b8dca6ae38b8984ab",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 385,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 131136791
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_make_dispute_resolution_request",
+        "meaning": "true means the party is entitled to make a dispute resolution request under the Act",
+        "inputs": [
+          "is_lessor_or_tenant",
+          "is_provider_or_resident"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_lessor_or_tenant",
+              "value": true
+            },
+            {
+              "input": "is_provider_or_resident",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L5",
+        "limitations": [
+          "does_not_model_who_is_lessor_or_tenant",
+          "does_not_model_who_is_provider_or_resident",
+          "does_not_model_form_of_request",
+          "does_not_model_dispute_type"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_lessor_or_tenant"
+          },
+          {
+            "var": "is_provider_or_resident"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 45,
+        "end": 289,
+        "sha256": "8d0572a9a7b6ef733b435741e152a1df747f687788da84314835968b9d8dde6f",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_make_dispute_resolution_request (arg_is_lessor_or_tenant arg_is_provider_or_resident : Bool) : Bool :=\n  (arg_is_lessor_or_tenant && arg_is_provider_or_resident)\ntheorem candidate_can_make_dispute_resolution_request_has_true_case : candidate_can_make_dispute_resolution_request true true = true := by decide\ntheorem candidate_can_make_dispute_resolution_request_has_false_case : candidate_can_make_dispute_resolution_request false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "403": {
+      "binding": {
+        "section": "403",
+        "text_sha256": "14c6dfa07ff3617f1018b332d6fe5b4150d5d467bccca14120b4e27260405047"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1848.27,
+            "prompt_sha256": "73389c8a76288950b45b214c5c5cce731e1ef6ddfd554315cae904d57f081097",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 461,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 163,
+            "load_duration_ns": 131607340
+          },
+          "input_renames": {
+            "authority_considers_dispute_not_suitable_for_conciliation": "authority_considers_dispute_not_suitabl_70144c53"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the authority has given written notice that the dispute is not suitable for conciliation",
+        "inputs": [
+          "authority_considers_dispute_not_suitabl_70144c53"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "authority_considers_dispute_not_suitabl_70144c53",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "the condition of the authority's consideration is not explicitly defined in the text",
+          "the process for determining suitability is not modeled",
+          "the definition of 'not suitable for conciliation' is not specified"
+        ]
+      },
+      "formula": {
+        "var": "authority_considers_dispute_not_suitabl_70144c53"
+      },
+      "evidence": {
+        "start": 251,
+        "end": 467,
+        "sha256": "b9fc1d99cf860d44f04ba43c34791d64c37ada6e612827c06cf22fc17d2a1c31",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_authority_considers_dispute_not_suitabl_70144c53 : Bool) : Bool :=\n  arg_authority_considers_dispute_not_suitabl_70144c53\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "404": {
+      "binding": {
+        "section": "404",
+        "text_sha256": "2dee0c164d0d1c3823b502dfb2f15025980e461ecc8eb188f74ccd05e1139f27"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1794.66,
+            "prompt_sha256": "63e2838fbbd03c54d873ace6d2dedddcfb3b497583de50ea72ecac769d7ab1fe",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 401,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 128828492
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_start_conciliation",
+        "meaning": "true means the conciliator may start the conciliation process",
+        "inputs": [
+          "fee_paid",
+          "waiver_granted"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "fee_paid",
+              "value": true
+            },
+            {
+              "input": "waiver_granted",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L8, L9, L10",
+        "limitations": [
+          "the fee must be prescribed under a regulation",
+          "the waiver must be granted by the authority based on reasonableness"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "fee_paid"
+          },
+          {
+            "var": "waiver_granted"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 200,
+        "end": 542,
+        "sha256": "0869c720de7294036cd84f0efcd3eabe518700ba3e8a1fb389ad39cfcaed8140",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_start_conciliation (arg_fee_paid arg_waiver_granted : Bool) : Bool :=\n  (arg_fee_paid && arg_waiver_granted)\ntheorem candidate_may_start_conciliation_has_true_case : candidate_may_start_conciliation true true = true := by decide\ntheorem candidate_may_start_conciliation_has_false_case : candidate_may_start_conciliation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "405": {
+      "binding": {
+        "section": "405",
+        "text_sha256": "de209b5edc98cf56236765531014e43fee10c075ec324ab62905b6d85eca5954"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2039.93,
+            "prompt_sha256": "a8473c19fa2bc9e1b161c629a871ca28a459fb7e1c9ffafe983197427656bf86",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 386,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 137106725
+          }
+        }
+      ],
+      "candidate": {
+        "name": "representation_allowed",
+        "meaning": "true means the party may be represented by a person under the conditions stated",
+        "inputs": [
+          "party_is_corporation",
+          "conciliator_satisfied",
+          "representative_approved"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "party_is_corporation",
+              "value": true
+            },
+            {
+              "input": "conciliator_satisfied",
+              "value": true
+            },
+            {
+              "input": "representative_approved",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L8",
+        "limitations": [
+          "does not model the duration of conciliator satisfaction",
+          "does not model the process of approval for the representative",
+          "does not model the nature of the dispute"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "party_is_corporation"
+          },
+          {
+            "var": "conciliator_satisfied"
+          },
+          {
+            "var": "representative_approved"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 223,
+        "end": 503,
+        "sha256": "317b8401e88109d37df1c91beaaadba2eb5f8163dd6c2c37479471bd3ee59241",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_representation_allowed (arg_party_is_corporation arg_conciliator_satisfied arg_representative_approved : Bool) : Bool :=\n  (arg_party_is_corporation && arg_conciliator_satisfied && arg_representative_approved)\ntheorem candidate_representation_allowed_has_true_case : candidate_representation_allowed true true true = true := by decide\ntheorem candidate_representation_allowed_has_false_case : candidate_representation_allowed false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "406": {
+      "binding": {
+        "section": "406",
+        "text_sha256": "b3d81493f456926030dac96d6a46f664544e18658e779158347695bb06fa3a37"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1960.1,
+            "prompt_sha256": "45307d07c0f9ee308fa19b5b41147b7b847af554679dddeb91621b9c76896a85",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 436,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 163,
+            "load_duration_ns": 134374546
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_withdraw_from_conciliation",
+        "meaning": "true means the party is allowed to leave the conciliation process at any time",
+        "inputs": [
+          "party_to_dispute",
+          "conciliation_process"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "party_to_dispute",
+              "value": true
+            },
+            {
+              "input": "conciliation_process",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model the conciliator's power to end the process",
+          "does not model the legal consequences of withdrawal",
+          "does not model the conditions under which withdrawal may be restricted"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "party_to_dispute"
+          },
+          {
+            "var": "conciliation_process"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 193,
+        "end": 262,
+        "sha256": "ce651d2344e8b3584c6e92967b1751e921fba554e965cbe708f7f804e0aa9fda",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_withdraw_from_conciliation (arg_party_to_dispute arg_conciliation_process : Bool) : Bool :=\n  (arg_party_to_dispute && arg_conciliation_process)\ntheorem candidate_may_withdraw_from_conciliation_has_true_case : candidate_may_withdraw_from_conciliation true true = true := by decide\ntheorem candidate_may_withdraw_from_conciliation_has_false_case : candidate_may_withdraw_from_conciliation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "407": {
+      "binding": {
+        "section": "407",
+        "text_sha256": "9609e67196c0fc7074f7141e2af36628d67bc092703c5881467bf28bbe386dda"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1824.52,
+            "prompt_sha256": "4e6d4d0a533542e72266852c30d7e30fa167ce2262ade75106252ad4ae299219",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 352,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 128196656
+          }
+        }
+      ],
+      "candidate": {
+        "name": "non_party_participate",
+        "meaning": "true means the non-party has a sufficient interest in the resolution of the dispute and the authority or conciliator is satisfied",
+        "inputs": [
+          "sufficient_interest",
+          "authority_satisfied"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "sufficient_interest",
+              "value": true
+            },
+            {
+              "input": "authority_satisfied",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "sufficient_interest",
+              "value": true
+            },
+            {
+              "input": "authority_satisfied",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4",
+        "limitations": [
+          "the person does not become a party to the dispute",
+          "the condition is subject to the discretion of the authority or conciliator"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "sufficient_interest"
+              },
+              {
+                "var": "authority_satisfied"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "sufficient_interest"
+              },
+              {
+                "var": "authority_satisfied"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 121,
+        "end": 276,
+        "sha256": "a27579d07d4d6594a8350d7b8e4f4aa03eaa412f78b7d3cb39f0cd825a72ceb0",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_non_party_participate (arg_sufficient_interest arg_authority_satisfied : Bool) : Bool :=\n  ((arg_sufficient_interest && arg_authority_satisfied) || (arg_sufficient_interest && arg_authority_satisfied))\ntheorem candidate_non_party_participate_has_true_case : candidate_non_party_participate true true = true := by decide\ntheorem candidate_non_party_participate_has_false_case : candidate_non_party_participate false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "408": {
+      "binding": {
+        "section": "408",
+        "text_sha256": "c0db607087345e9efe24b2cfc1eddcd1fe2a94e5d74406b87b9ad90d26418157"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2065.21,
+            "prompt_sha256": "5116cbf34cbe17a6cac05de6684373354f7f0ac8fadd6e3997c4e6412f313ea0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 395,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 130290538
+          }
+        }
+      ],
+      "candidate": {
+        "name": "conciliation_agreement_valid",
+        "meaning": "true means the agreement meets all legal requirements under s 408",
+        "inputs": [
+          "agreement_written",
+          "signature_parties",
+          "not_inconsistent_with_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_written",
+              "value": true
+            },
+            {
+              "input": "signature_parties",
+              "value": true
+            },
+            {
+              "input": "not_inconsistent_with_act",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L6",
+        "limitations": [
+          "does not model the note in L7 about inclusion in residential tenancy agreement",
+          "does not model the reference to s 52(4) in L8",
+          "does not model the nature of the dispute or the parties involved"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_written"
+          },
+          {
+            "var": "signature_parties"
+          },
+          {
+            "var": "not_inconsistent_with_act"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 35,
+        "end": 327,
+        "sha256": "934289e682947569269cdbc6f59997fdaa3a65c03855313b85c892cced8b63b4",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_conciliation_agreement_valid (arg_agreement_written arg_signature_parties arg_not_inconsistent_with_act : Bool) : Bool :=\n  (arg_agreement_written && arg_signature_parties && arg_not_inconsistent_with_act)\ntheorem candidate_conciliation_agreement_valid_has_true_case : candidate_conciliation_agreement_valid true true true = true := by decide\ntheorem candidate_conciliation_agreement_valid_has_false_case : candidate_conciliation_agreement_valid false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "409": {
+      "binding": {
+        "section": "409",
+        "text_sha256": "34a1aee4ea5b30a673078944fb98331e1cbd64d3b6665c895bd8fd57682098c0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2087.59,
+            "prompt_sha256": "7d98ff41896e6beb00328e01e25da3212eb07c02b810c5c0b3305739f653b590",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 382,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 134001760
+          }
+        }
+      ],
+      "candidate": {
+        "name": "conciliator_make_notes",
+        "meaning": "true means the conciliator is permitted to make notes of the conciliation process",
+        "inputs": [
+          "conciliator_considers_appropriate"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "conciliator_considers_appropriate",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "the conciliator must not make a record of anything said during the conciliation process (L2)",
+          "the conciliator may destroy the notes after the conciliation process ends (L7)",
+          "the penalty for making a record is 20 penalty units (L4)"
+        ]
+      },
+      "formula": {
+        "var": "conciliator_considers_appropriate"
+      },
+      "evidence": {
+        "start": 204,
+        "end": 277,
+        "sha256": "7da8c031895666a99a984d98ea98e60b414468f54d38499ecf77564bc5785d05",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_conciliator_make_notes (arg_conciliator_considers_appropriate : Bool) : Bool :=\n  arg_conciliator_considers_appropriate\ntheorem candidate_conciliator_make_notes_has_true_case : candidate_conciliator_make_notes true = true := by decide\ntheorem candidate_conciliator_make_notes_has_false_case : candidate_conciliator_make_notes false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "410": {
+      "binding": {
+        "section": "410",
+        "text_sha256": "7c6e8d6d87d3a341f577e2c8b5f4d8ce5c4311c0e8e7786bcf080aeda32bc6d3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1830.54,
+            "prompt_sha256": "6ef1e8c792d9a4f2d80f0f13fe2196a1396a924d0b5b62ecc366bd095e8ef784",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 431,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 136486341
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_withdraw_dispute_request",
+        "meaning": "true means the person has given written notice to the authority to withdraw the dispute resolution request",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "the timing of notice (before or after conciliation starts) is not modeled",
+          "the requirement for written notice is not explicitly modeled as a condition",
+          "the identity of the person making the request is not modeled",
+          "the existence of the dispute resolution request is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 34,
+        "end": 175,
+        "sha256": "04d807e6d741ca0b90646e0a63331ceab77c1f9d556e93943b1ed24bcd24b412",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_withdraw_dispute_request (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_may_withdraw_dispute_request_has_true_case : candidate_may_withdraw_dispute_request true = true := by decide\ntheorem candidate_may_withdraw_dispute_request_has_false_case : candidate_may_withdraw_dispute_request false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "411": {
+      "binding": {
+        "section": "411",
+        "text_sha256": "b2c913eeebffb1a6185e62db30c79c326941c8b5c1219d3979886b272aa06bb0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2921.46,
+            "prompt_sha256": "0edb430258829fdec3f9e29d91bd922218f3a720be0e27b958fff09ae1b61617",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 560,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 258,
+            "load_duration_ns": 131587620
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_disclose_information",
+        "meaning": "true means the conciliator is permitted to disclose information under one of the specified conditions",
+        "inputs": [
+          "agreement_all_parties",
+          "statistical_purpose_identity_hidden",
+          "inquiry_offence_misconduct",
+          "injury_or_threat_injury",
+          "requirement_under_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_all_parties",
+              "value": true
+            },
+            {
+              "input": "statistical_purpose_identity_hidden",
+              "value": true
+            },
+            {
+              "input": "inquiry_offence_misconduct",
+              "value": true
+            },
+            {
+              "input": "injury_or_threat_injury",
+              "value": true
+            },
+            {
+              "input": "requirement_under_act",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7, L8, L10, L13, L15",
+        "limitations": [
+          "the condition of a person requesting disclosure to an authorised person is not modeled",
+          "the penalty for breach is not modeled",
+          "the definition of 'conciliation process' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_all_parties"
+          },
+          {
+            "var": "statistical_purpose_identity_hidden"
+          },
+          {
+            "var": "inquiry_offence_misconduct"
+          },
+          {
+            "var": "injury_or_threat_injury"
+          },
+          {
+            "var": "requirement_under_act"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 276,
+        "end": 930,
+        "sha256": "327e377a1ce16daf4d6d9af0e36175ec78f2fa08db2e706e40b18dc8d13261f6",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7",
+          "L8",
+          "L10",
+          "L13",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_disclose_information (arg_agreement_all_parties arg_statistical_purpose_identity_hidden arg_inquiry_offence_misconduct arg_injury_or_threat_injury arg_requirement_under_act : Bool) : Bool :=\n  (arg_agreement_all_parties && arg_statistical_purpose_identity_hidden && arg_inquiry_offence_misconduct && arg_injury_or_threat_injury && arg_requirement_under_act)\ntheorem candidate_may_disclose_information_has_true_case : candidate_may_disclose_information true true true true true = true := by decide\ntheorem candidate_may_disclose_information_has_false_case : candidate_may_disclose_information false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "412": {
+      "binding": {
+        "section": "412",
+        "text_sha256": "b29240f4b3f3641b52e6b461b4e3429c96d6630f376ae81551009cd8b9705d52"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1838.01,
+            "prompt_sha256": "cc0bea50fb1260c72c6de53cd94997016f9bf6610d8ae4f621a5a26a6330864a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 509,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 145,
+            "load_duration_ns": 128941192
+          }
+        }
+      ],
+      "candidate": {
+        "name": "conciliator_has_supreme_court_protection",
+        "meaning": "true means the conciliator is performing the conciliator’s functions",
+        "inputs": [
+          "functions_performed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "functions_performed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "does not model the scope of the conciliator’s functions",
+          "does not model the nature of the dispute",
+          "does not model the context of the conciliation process"
+        ]
+      },
+      "formula": {
+        "var": "functions_performed"
+      },
+      "evidence": {
+        "start": 50,
+        "end": 242,
+        "sha256": "c6bce2d179b419df10d2cf99a56dbd0b39b41449c2cfd5043231a57adfcad245",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_conciliator_has_supreme_court_protection (arg_functions_performed : Bool) : Bool :=\n  arg_functions_performed\ntheorem candidate_conciliator_has_supreme_court_protection_has_true_case : candidate_conciliator_has_supreme_court_protection true = true := by decide\ntheorem candidate_conciliator_has_supreme_court_protection_has_false_case : candidate_conciliator_has_supreme_court_protection false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "413": {
+      "binding": {
+        "section": "413",
+        "text_sha256": "369f3cbcfbe81359256692dc62b4110a912379be1abfebcdfedd49a1af216bed"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2589.42,
+            "prompt_sha256": "c61bb0b1d03ac1e93b264fdbb9d6443aa81e97d081a23b0f11b9e3ae4972c0fe",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 443,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 134380143
+          }
+        }
+      ],
+      "candidate": {
+        "name": "civil_fraud_exception_applies",
+        "meaning": "true means the proceeding is a civil proceeding founded on fraud alleged to be connected with, or to have happened during, the conciliation process",
+        "inputs": [
+          "proceeding_type_is_civil",
+          "fraud_alleged_connected_with_conciliation",
+          "fraud_alleged_happened_during_conciliation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "proceeding_type_is_civil",
+              "value": true
+            },
+            {
+              "input": "fraud_alleged_connected_with_conciliation",
+              "value": true
+            },
+            {
+              "input": "fraud_alleged_happened_during_conciliation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "the specific nature of the fraud is not modeled",
+          "the connection between fraud and conciliation is not explicitly modeled",
+          "the legal threshold for 'founded on fraud' is not quantified"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "proceeding_type_is_civil"
+          },
+          {
+            "var": "fraud_alleged_connected_with_conciliation"
+          },
+          {
+            "var": "fraud_alleged_happened_during_conciliation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 527,
+        "end": 597,
+        "sha256": "3af6135d65b655cb7c073d14fb37533c7c7facb9abec85810b75827541db1d39",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_civil_fraud_exception_applies (arg_proceeding_type_is_civil arg_fraud_alleged_connected_with_conciliation arg_fraud_alleged_happened_during_conciliation : Bool) : Bool :=\n  (arg_proceeding_type_is_civil && arg_fraud_alleged_connected_with_conciliation && arg_fraud_alleged_happened_during_conciliation)\ntheorem candidate_civil_fraud_exception_applies_has_true_case : candidate_civil_fraud_exception_applies true true true = true := by decide\ntheorem candidate_civil_fraud_exception_applies_has_false_case : candidate_civil_fraud_exception_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

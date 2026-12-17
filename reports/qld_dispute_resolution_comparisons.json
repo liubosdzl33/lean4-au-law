@@ -1,0 +1,475 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "c317f87fd77fc84c4feef7f18fe02299ea3c1645d47ded97c65ed538fbb02873",
+  "lean_sha256": "c91d89fabbd67673d559381a299aea3f5b89adbb1cf2d9190ce75b2a334b2d2e",
+  "usage": {
+    "attempts": 20,
+    "missing_usage": 0,
+    "prompt_tokens": 9490,
+    "generated_tokens": 3654,
+    "model_elapsed_ms": 43249.64
+  },
+  "comparisons": [
+    {
+      "section": "397",
+      "status": "unreviewed",
+      "assumptions": "A negotiated resolution ends the issue. Any operating internal process has failed to resolve it.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "dispute_resolution_process_operating": true,
+            "dispute_resolved_through_negotiation": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "398",
+      "status": "unreviewed",
+      "assumptions": "The question is whether any listed step occurs in the process. No unlisted steps are considered.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "telephone_conferencing": false,
+            "joint_sessions": false,
+            "private_sessions": false,
+            "another_step_prescribed": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "telephone_conferencing": false,
+            "joint_sessions": false,
+            "private_sessions": true,
+            "another_step_prescribed": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "telephone_conferencing": false,
+            "joint_sessions": false,
+            "private_sessions": true,
+            "another_step_prescribed": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "telephone_conferencing": false,
+            "joint_sessions": true,
+            "private_sessions": false,
+            "another_step_prescribed": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "telephone_conferencing": false,
+            "joint_sessions": true,
+            "private_sessions": false,
+            "another_step_prescribed": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "telephone_conferencing": false,
+            "joint_sessions": true,
+            "private_sessions": true,
+            "another_step_prescribed": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "telephone_conferencing": false,
+            "joint_sessions": true,
+            "private_sessions": true,
+            "another_step_prescribed": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "telephone_conferencing": true,
+            "joint_sessions": false,
+            "private_sessions": false,
+            "another_step_prescribed": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "399",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "400",
+      "status": "unreviewed",
+      "assumptions": "Satisfaction means the CEO is satisfied of the necessary expertise or experience. Training and notice are not independent mandatory conditions.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": false,
+            "chief_satisfaction": true,
+            "expertise_experience": false,
+            "training_approved": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given": false,
+            "chief_satisfaction": true,
+            "expertise_experience": false,
+            "training_approved": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given": false,
+            "chief_satisfaction": true,
+            "expertise_experience": true,
+            "training_approved": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given": false,
+            "chief_satisfaction": true,
+            "expertise_experience": true,
+            "training_approved": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "chief_satisfaction": true,
+            "expertise_experience": false,
+            "training_approved": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "chief_satisfaction": true,
+            "expertise_experience": false,
+            "training_approved": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "chief_satisfaction": true,
+            "expertise_experience": true,
+            "training_approved": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "401",
+      "status": "unreviewed",
+      "assumptions": "The activity is facilitating negotiations. Notice does not determine this statutory function.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "402",
+      "status": "unreviewed",
+      "assumptions": "The request concerns rooming accommodation. Any tenancy role is independent of eligibility for this agreement.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_lessor_or_tenant": false,
+            "is_provider_or_resident": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "403",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "404",
+      "status": "unreviewed",
+      "assumptions": "A fee is prescribed and any waiver is valid.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "fee_paid": false,
+            "waiver_granted": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "fee_paid": true,
+            "waiver_granted": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "405",
+      "status": "unreviewed",
+      "assumptions": "Any required satisfaction continues throughout representation.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "party_is_corporation": false,
+            "conciliator_satisfied": true,
+            "representative_approved": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "party_is_corporation": true,
+            "conciliator_satisfied": false,
+            "representative_approved": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "406",
+      "status": "unreviewed",
+      "assumptions": "Compare a party's right to withdraw during conciliation.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "407",
+      "status": "unreviewed",
+      "assumptions": "The person is not a party. The authority's satisfaction is supplied independently of the underlying interest. The conciliator has not independently given approval.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "sufficient_interest": false,
+            "authority_satisfied": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "408",
+      "status": "unreviewed",
+      "assumptions": "The parties have reached an agreement. Signature by a representative is included.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "409",
+      "status": "unreviewed",
+      "assumptions": "The record consists of a conciliator's notes of the process.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "410",
+      "status": "unreviewed",
+      "assumptions": "The request was made by the person. Any notice is written and given to the authority.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "411",
+      "status": "unreviewed",
+      "assumptions": "Each ground meets the statutory qualification. No requested-document exception applies.",
+      "assignments": 32,
+      "differences": 30,
+      "counterexamples": [
+        {
+          "findings": {
+            "agreement_all_parties": false,
+            "statistical_purpose_identity_hidden": false,
+            "inquiry_offence_misconduct": false,
+            "injury_or_threat_injury": false,
+            "requirement_under_act": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_all_parties": false,
+            "statistical_purpose_identity_hidden": false,
+            "inquiry_offence_misconduct": false,
+            "injury_or_threat_injury": true,
+            "requirement_under_act": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_all_parties": false,
+            "statistical_purpose_identity_hidden": false,
+            "inquiry_offence_misconduct": false,
+            "injury_or_threat_injury": true,
+            "requirement_under_act": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_all_parties": false,
+            "statistical_purpose_identity_hidden": false,
+            "inquiry_offence_misconduct": true,
+            "injury_or_threat_injury": false,
+            "requirement_under_act": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_all_parties": false,
+            "statistical_purpose_identity_hidden": false,
+            "inquiry_offence_misconduct": true,
+            "injury_or_threat_injury": false,
+            "requirement_under_act": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_all_parties": false,
+            "statistical_purpose_identity_hidden": false,
+            "inquiry_offence_misconduct": true,
+            "injury_or_threat_injury": true,
+            "requirement_under_act": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_all_parties": false,
+            "statistical_purpose_identity_hidden": false,
+            "inquiry_offence_misconduct": true,
+            "injury_or_threat_injury": true,
+            "requirement_under_act": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_all_parties": false,
+            "statistical_purpose_identity_hidden": true,
+            "inquiry_offence_misconduct": false,
+            "injury_or_threat_injury": false,
+            "requirement_under_act": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "412",
+      "status": "unreviewed",
+      "assumptions": "The subject is a conciliator. Protection is compared only for the performance of functions.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "413",
+      "status": "unreviewed",
+      "assumptions": "The evidence concerns statements during conciliation. The forum is an other proceeding under subsection (1)(b).",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "proceeding_type_is_civil": true,
+            "fraud_alleged_connected_with_conciliation": false,
+            "fraud_alleged_happened_during_conciliation": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "proceeding_type_is_civil": true,
+            "fraud_alleged_connected_with_conciliation": true,
+            "fraud_alleged_happened_during_conciliation": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ]
+}

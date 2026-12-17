@@ -683,3 +683,22 @@ and [property comparisons](../reports/qld_rooming_property_comparisons.json) wit
 
 Qwen3 8B recorded 30 tribunal attempts and 15 property attempts.
 The comparison reports record token counts, assumptions and counterexamples.
+
+
+## Dispute resolution
+
+[DisputeResolution.lean](../LeanAuLaw/Queensland/DisputeResolution.lean)
+models selected rules in sections 397–413. It covers access to conciliation,
+requests, fees, representation, withdrawal, confidentiality and evidence.
+The model takes suitability, satisfaction, prescribed fees and factual
+findings as supplied. The statutory protections are represented by their
+scope, without determining the extent of immunity in a particular case.
+
+Run `python3 tools/draft_queensland.py --source tenancies --dispute-resolution`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_dispute_resolution --check --verify-lean`
+for the [restricted comparisons](../reports/qld_dispute_resolution_comparisons.json).
+
+Qwen3 8B recorded 20 attempts, 9,490 prompt tokens and 3,654 generated
+tokens. Sections 399 and 403 lack independent findings for meaningful
+comparison. The report records assumptions and counterexamples.

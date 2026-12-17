@@ -523,3 +523,15 @@ Some assignments are excluded where facts are inconsistent or insufficient.
 The differences concern draft encodings under the stated assumptions.
 They do not establish conflicts in the Act. Legal findings, calendar
 boundaries and tribunal discretion require separate assessment.
+
+
+## Queensland dispute resolution
+
+[DisputeResolution.lean](../LeanAuLaw/Queensland/DisputeResolution.lean)
+checks selected rules in sections 397–413. The
+[restricted comparisons](qld_dispute_resolution_comparisons.json) found
+61 draft differences in 116 assignments. Examples include treating
+alternative fee waivers and disclosure grounds as joint requirements.
+Sections 399 and 403 lack independent findings for a meaningful comparison.
+The differences concern draft encodings under supplied assumptions and
+do not establish conflicts in the Act.

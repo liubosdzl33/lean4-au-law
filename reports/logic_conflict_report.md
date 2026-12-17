@@ -4667,3 +4667,19 @@ Section 91ZZA was unbound because its draft describes who gives notice
 instead of who will occupy the premises. Eight local drafts used 9,743
 prompt tokens and 2,133 generated tokens. These differences concern draft
 encodings and supplied findings. They do not establish a legislative conflict.
+
+## Victorian notice procedure
+
+The [procedure checks](vic_notice_procedure_checks.json) cover 1,200 finite
+assignments for sections 91ZZF–91ZZH and 91ZZJ–91ZZQ. The model distinguishes
+ordinary signed withdrawal from the express deemed withdrawal routes in
+sections 91ZZEA and 91ZZEB. It also checks the section 91ZZO evidence list,
+the 91ZZH letting exceptions and the mortgagee consent bar.
+
+The [local draft comparisons](vic_draft_comparisons.json) found differences
+in sections 91ZZH, 91ZZJ, 91ZZK, 91ZZL, 91ZZO and 91ZZQ. Examples include
+reversed six-month timing, a reversed mortgage priority and missing
+written withdrawal. Section 91ZZP remains unbound because the draft treats
+the legal conclusion as an input. Eleven local drafts used 11,464 prompt
+and 3,944 generated tokens across 18 recorded attempts, including retries.
+These are encoding differences under supplied findings.

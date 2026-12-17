@@ -459,3 +459,25 @@ requirements and other notice rules separate.
 python3 tools/check_victoria_notice_limits.py --check --verify-lean
 python3 -m tools.draft_victoria --source notice-limits --check
 ```
+
+## Notice procedure and letting restrictions
+
+Sections 91ZZF–91ZZH and 91ZZJ–91ZZQ are modeled in
+[ResidentialTenancyNoticeProcedure](../LeanAuLaw/Victoria/ResidentialTenancyNoticeProcedure.lean).
+The screens cover transitional housing, pet orders, the six-month letting
+restriction, owner and mortgagee rights, rooming-house notices, notice form,
+documentary evidence and withdrawal.
+
+Section 91ZZO requires approved supporting evidence to accompany notices
+under its specified sections. Other notices still need the prescribed form,
+address, signature, reasons and termination date. The model distinguishes
+ordinary withdrawal under section 91ZZQ from the deemed withdrawal routes
+in sections 91ZZEA and 91ZZEB.
+
+Calendar boundaries, legal findings, prescribed forms and evidence approval
+are supplied. The checks do not establish service or possession rights.
+
+```sh
+python3 tools/check_victoria_notice_procedure.py --check --verify-lean
+python3 -m tools.draft_victoria --source notice-procedure --check
+```

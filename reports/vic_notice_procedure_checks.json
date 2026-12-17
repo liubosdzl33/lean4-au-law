@@ -1,0 +1,55 @@
+{
+  "model_sha256": "04ba977aed1eab8007babf4189a991649ca8975937eb3680b1041e7bf26fcf51",
+  "scope_pins_sha256": "205f55ec95dc63efe07aa3ae161da33263e08ea8dacd8ad2e9d284751e84881c",
+  "scope": "Sections 91ZZF\u201391ZZH and 91ZZJ\u201391ZZQ. Legal findings, orders, calendar boundaries and evidence are supplied.",
+  "checks": [
+    {
+      "scenario": "transitional-definition",
+      "assignments": 8
+    },
+    {
+      "scenario": "transitional-ground",
+      "assignments": 32
+    },
+    {
+      "scenario": "letting-prohibition",
+      "assignments": 64
+    },
+    {
+      "scenario": "mortgage",
+      "assignments": 8
+    },
+    {
+      "scenario": "rooming-order",
+      "assignments": 8
+    },
+    {
+      "scenario": "licence",
+      "assignments": 16
+    },
+    {
+      "scenario": "intention-form",
+      "assignments": 4
+    },
+    {
+      "scenario": "withdrawal",
+      "assignments": 16
+    },
+    {
+      "scenario": "independent-notices",
+      "assignments": 4
+    },
+    {
+      "scenario": "owner-rights",
+      "assignments": 24
+    },
+    {
+      "scenario": "vacate-form-and-evidence",
+      "assignments": 520
+    },
+    {
+      "scenario": "notice-dates-and-order-wait",
+      "assignments": 496
+    }
+  ]
+}

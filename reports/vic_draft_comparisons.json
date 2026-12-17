@@ -153,6 +153,13 @@
       "generated_tokens": 2133,
       "model_elapsed_ms": 28674.16,
       "missing_usage_attempts": 0
+    },
+    "notice_procedure": {
+      "recorded_attempts": 18,
+      "prompt_tokens": 11464,
+      "generated_tokens": 3944,
+      "model_elapsed_ms": 51579.83,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -175,6 +182,12 @@
       "source": "safety_records",
       "section": "68C",
       "status": "failed"
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZP",
+      "status": "unbound",
+      "reason": "The draft uses the legal conclusion about other notices as an input, rather than their validity."
     },
     {
       "source": "notice_limits",
@@ -219,7 +232,8 @@
     "vacating": "73b9b314323710d12ba5291f2653df5e47dc0052add9295502cd35e3e80f0a16",
     "provider_notice": "10e9d45f0343dfb733d3c304e99ab4c7aabd241eb70408211bbbdd8146c675a0",
     "housing_notice": "1579e8741652421e46c840dad4f1c8440994a7407d29cf607966f540ad0165d7",
-    "notice_limits": "8f0e1c531236d0eab70ef70d7bd6f95e60aebcf7e6662943a671b40ac2cb7de8"
+    "notice_limits": "8f0e1c531236d0eab70ef70d7bd6f95e60aebcf7e6662943a671b40ac2cb7de8",
+    "notice_procedure": "a08379af307576525b927635859c80863c7236d132e452f5d4c8c81648bf266c"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -244,7 +258,8 @@
     "ResidentialTenancyVacating": "eeeb81fab38d25827a1c4b59383e53e4a5ac06c014bbc28104b84960deb15eaf",
     "ResidentialTenancyProviderNotice": "f8b5382a75e7c6c332af832bfc6ef2075060b60e67847a385d80da3786d92b93",
     "ResidentialTenancyHousingNotice": "869aa9bd2a8cb34fac3fb52608029d1bd89f40d29bed1a14c2b94025ac679601",
-    "ResidentialTenancyNoticeLimits": "4184a5adf7c0ea8a5cb763f63fa85e2a912fe3c0b34ec434f5e78d514d03a38a"
+    "ResidentialTenancyNoticeLimits": "4184a5adf7c0ea8a5cb763f63fa85e2a912fe3c0b34ec434f5e78d514d03a38a",
+    "ResidentialTenancyNoticeProcedure": "04ba977aed1eab8007babf4189a991649ca8975937eb3680b1041e7bf26fcf51"
   },
   "comparisons": [
     {
@@ -4950,6 +4965,494 @@
       "assignments": 8,
       "differences": 0,
       "counterexamples": []
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZF",
+      "assumptions": "Assume Homes Victoria or its delegate. Refusals meet the statutory requirements.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZG",
+      "assumptions": "The elapsed period runs from the order taking effect.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZH",
+      "assumptions": "Listed means a notice under 91ZY\u201391ZZB; before means before the six-calendar-month end.",
+      "assignments": 64,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "findings": {
+            "listed": true,
+            "possession": false,
+            "residential": false,
+            "before": false,
+            "family": false,
+            "tribunal": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "listed": true,
+            "possession": false,
+            "residential": true,
+            "before": false,
+            "family": false,
+            "tribunal": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "listed": true,
+            "possession": true,
+            "residential": false,
+            "before": false,
+            "family": false,
+            "tribunal": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "listed": true,
+            "possession": true,
+            "residential": true,
+            "before": false,
+            "family": false,
+            "tribunal": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "listed": true,
+            "possession": true,
+            "residential": true,
+            "before": true,
+            "family": false,
+            "tribunal": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZJ",
+      "assumptions": "Compare the owner notice route only. The interest-end day itself is permitted.",
+      "assignments": 32,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "findings": {
+            "owner": true,
+            "underlying": false,
+            "zwa": false,
+            "after": true,
+            "equal": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "owner": true,
+            "underlying": false,
+            "zwa": false,
+            "after": true,
+            "equal": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "owner": true,
+            "underlying": false,
+            "zwa": true,
+            "after": true,
+            "equal": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "owner": true,
+            "underlying": false,
+            "zwa": true,
+            "after": true,
+            "equal": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "owner": true,
+            "underlying": true,
+            "zwa": false,
+            "after": false,
+            "equal": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "owner": true,
+            "underlying": true,
+            "zwa": true,
+            "after": true,
+            "equal": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "owner": true,
+            "underlying": true,
+            "zwa": true,
+            "after": true,
+            "equal": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZK",
+      "assumptions": "Compare authority to give notice under (1) and (4). Mortgage and agreement are ordered, and sale means a power of sale.",
+      "assignments": 64,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "possession": false,
+            "sale": true,
+            "specified": false,
+            "exercised": false,
+            "consent": false,
+            "mortgageFirst": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": false,
+            "sale": true,
+            "specified": false,
+            "exercised": true,
+            "consent": false,
+            "mortgageFirst": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": false,
+            "sale": true,
+            "specified": true,
+            "exercised": false,
+            "consent": false,
+            "mortgageFirst": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": false,
+            "sale": true,
+            "specified": true,
+            "exercised": true,
+            "consent": false,
+            "mortgageFirst": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": true,
+            "sale": false,
+            "specified": false,
+            "exercised": false,
+            "consent": false,
+            "mortgageFirst": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": true,
+            "sale": false,
+            "specified": false,
+            "exercised": true,
+            "consent": false,
+            "mortgageFirst": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": true,
+            "sale": false,
+            "specified": true,
+            "exercised": false,
+            "consent": false,
+            "mortgageFirst": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": true,
+            "sale": false,
+            "specified": true,
+            "exercised": true,
+            "consent": false,
+            "mortgageFirst": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZL",
+      "assumptions": "Assume a provider who is a rooming house operator and a resident who is a renter.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "order33": false,
+            "order34": false,
+            "order83": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "order33": false,
+            "order34": true,
+            "order83": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "order33": false,
+            "order34": true,
+            "order83": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "order33": true,
+            "order34": false,
+            "order83": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "order33": true,
+            "order34": false,
+            "order83": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "order33": true,
+            "order34": true,
+            "order83": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZM",
+      "assumptions": "Assume operator status and an agreement under section 94.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZN",
+      "assumptions": "Compare the form requirements only.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZO",
+      "assumptions": "Required means a listed section. Evidence must be approved, support the reason and accompany the notice.",
+      "assignments": 512,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "findings": {
+            "form": true,
+            "address": true,
+            "signed": true,
+            "reason": true,
+            "date": true,
+            "required": false,
+            "attached": false,
+            "approved": false,
+            "supports": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "form": true,
+            "address": true,
+            "signed": true,
+            "reason": true,
+            "date": true,
+            "required": false,
+            "attached": false,
+            "approved": false,
+            "supports": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "form": true,
+            "address": true,
+            "signed": true,
+            "reason": true,
+            "date": true,
+            "required": false,
+            "attached": false,
+            "approved": true,
+            "supports": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "form": true,
+            "address": true,
+            "signed": true,
+            "reason": true,
+            "date": true,
+            "required": false,
+            "attached": false,
+            "approved": true,
+            "supports": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "form": true,
+            "address": true,
+            "signed": true,
+            "reason": true,
+            "date": true,
+            "required": true,
+            "attached": true,
+            "approved": false,
+            "supports": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "form": true,
+            "address": true,
+            "signed": true,
+            "reason": true,
+            "date": true,
+            "required": true,
+            "attached": true,
+            "approved": false,
+            "supports": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "form": true,
+            "address": true,
+            "signed": true,
+            "reason": true,
+            "date": true,
+            "required": true,
+            "attached": true,
+            "approved": true,
+            "supports": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "notice_procedure",
+      "section": "91ZZQ",
+      "assumptions": "Compare ordinary withdrawal under section 91ZZQ. A written notice is required.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "given": true,
+            "written": false,
+            "sender": true,
+            "recipient": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
     }
   ]
 }

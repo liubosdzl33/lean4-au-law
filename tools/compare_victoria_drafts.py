@@ -37,6 +37,7 @@ MODELS = {
     "provider_notice": ROOT / "reports/vic_provider_notice_drafts.json",
     "housing_notice": ROOT / "reports/vic_housing_notice_drafts.json",
     "notice_limits": ROOT / "reports/vic_notice_limits_drafts.json",
+    "notice_procedure": ROOT / "reports/vic_notice_procedure_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -877,7 +878,73 @@ def cases():
            lambda x: f"retaliatoryBar .{'zzea' if x['covered'] else 'other'} {b(x['right'])} {b(x['report'])}",
            "Compare subsection (4); right includes proposed exercise, and report means section 72AA.")
 
+    yield ("notice_procedure", "91ZZF", ["transitional", "published", "refusedSeek", "refusedOffer"],
+           lambda x: {"transitional_housing_provided": x["transitional"], "requirements_published": x["published"],
+                      "renter_unreasonably_refused": x["refusedSeek"], "renter_refused_reasonable_offer": x["refusedOffer"]},
+           lambda x: x["transitional"] and x["published"] and (x["refusedSeek"] or x["refusedOffer"]),
+           lambda x: f"transitionalGround true {b(x['transitional'])} {b(x['published'])} {b(x['refusedSeek'])} {b(x['refusedOffer'])}",
+           "Assume Homes Victoria or its delegate. Refusals meet the statutory requirements.")
+    yield ("notice_procedure", "91ZZG", ["order", "elapsed", "noncompliance"],
+           lambda x: {"order_made_under_71e": x["order"], "order_effective_14_days": x["elapsed"],
+                      "renter_non_compliance": x["noncompliance"]},
+           lambda x: all(x.values()),
+           lambda x: f"petOrderGround {b(x['order'])} {b(x['noncompliance'])} {14 if x['elapsed'] else 13}",
+           "The elapsed period runs from the order taking effect.")
+
+    yield ("notice_procedure", "91ZZH", ["listed", "possession", "residential", "before", "family", "tribunal"],
+           lambda x: {"notice_given": x["listed"], "six_months_passed": not x["before"],
+                      "not_exempt_by_91zza": not x["family"], "tribunal_does_not_allow": not x["tribunal"]},
+           lambda x: all((x["listed"], x["possession"], x["residential"], x["before"])) and not (x["family"] or x["tribunal"]),
+           lambda x: f"lettingProhibited {b(x['possession'])} {b(x['listed'])} {b(x['residential'])} {b(x['before'])} {b(x['family'])} {b(x['tribunal'])}",
+           "Listed means a notice under 91ZY–91ZZB; before means before the six-calendar-month end.")
+    yield ("notice_procedure", "91ZZJ", ["owner", "underlying", "zwa", "after", "equal"],
+           lambda x: {"rental_provider_not_owner": x["owner"], "notice_to_vacate": True,
+                      "termination_date_after_interest_ends": x["after"], "notice_to_recover_possession": False,
+                      "breach_of_duty_notice": False},
+           lambda x: x["owner"] and x["underlying"] and not x["zwa"] and (x["after"] or x["equal"]),
+           lambda x: f"ownerNoticeEffective (ownerMayExercise {b(x['owner'])} {b(x['underlying'])} {b(x['zwa'])} .notice) 10 {11 if x['after'] else 10 if x['equal'] else 9}",
+           "Compare the owner notice route only. The interest-end day itself is permitted.")
+    yield ("notice_procedure", "91ZZK", ["possession", "sale", "specified", "exercised", "consent", "mortgageFirst"],
+           lambda x: {"mortgagee_entitled_to_possession": x["possession"], "notice_specifies_termination_date": x["specified"],
+                      "mortgagee_exercises_right": x["exercised"], "mortgagee_has_not_consented": not x["consent"],
+                      "rental_agreement_entered_before_mortgage": not x["mortgageFirst"]},
+           lambda x: x["mortgageFirst"] and (x["possession"] or x["sale"]) and not x["consent"],
+           lambda x: f"mortgageeGround {b(x['mortgageFirst'])} {b(x['possession'] or x['sale'])} {b(x['consent'])}",
+           "Compare authority to give notice under (1) and (4). Mortgage and agreement are ordered, and sale means a power of sale.")
+    yield ("notice_procedure", "91ZZL", ["order33", "order34", "order83"],
+           lambda x: {"tribunal_order_section_33_1_b": x["order33"], "tribunal_order_section_34_3_c_ii": x["order34"],
+                      "tribunal_order_section_83_3_c_iii": x["order83"]},
+           lambda x: any(x.values()),
+           lambda x: f"roomingOrderNoticeRequired true true {b(any(x.values()))}",
+           "Assume a provider who is a rooming house operator and a resident who is a renter.")
+    yield ("notice_procedure", "91ZZM", ["renewal", "s29", "licence", "s82"],
+           lambda x: {"licence_renewal_refused": x["renewal"], "section_29_applies": x["s29"],
+                      "licence_application_refused": x["licence"], "section_82_applies": x["s82"]},
+           lambda x: (x["renewal"] and x["s29"]) or (x["licence"] and x["s82"]),
+           lambda x: f"roomingLicenceGround true true {b(x['renewal'] and x['s29'])} {b(x['licence'] and x['s82'])}",
+           "Assume operator status and an agreement under section 94.")
+    yield ("notice_procedure", "91ZZN", ["written", "signed"],
+           lambda x: {"notice_in_writing": x["written"], "notice_signed_by_person_or_agent": x["signed"]},
+           lambda x: all(x.values()), lambda x: f"intentionNoticeFormValid {b(x['written'])} {b(x['signed'])}",
+           "Compare the form requirements only.")
+    yield ("notice_procedure", "91ZZO", ["form", "address", "signed", "reason", "date", "required", "attached", "approved", "supports"],
+           lambda x: {"relevant_prescribed_form": x["form"], "addressed_to_renter": x["address"],
+                      "signed_by_person_or_agent": x["signed"], "specifies_reasons": x["reason"],
+                      "accompanied_by_documentary_evidence": x["attached"], "specifies_termination_date": x["date"]},
+           lambda x: all((x["form"], x["address"], x["signed"], x["reason"], x["date"])) and
+                     (not x["required"] or (x["attached"] and x["approved"] and x["supports"])),
+           lambda x: f"vacateNoticeFormValid .{'zw' if x['required'] else 'other'} {b(x['form'])} {b(x['address'])} {b(x['signed'])} {b(x['reason'])} {b(x['date'])} {b(x['attached'] and x['approved'] and x['supports'])}",
+           "Required means a listed section. Evidence must be approved, support the reason and accompany the notice.")
+
+    yield ("notice_procedure", "91ZZQ", ["given", "written", "sender", "recipient"],
+           lambda x: {"notice_given": x["given"], "notice_signed_by_sender": x["sender"],
+                      "notice_signed_by_recipient": x["recipient"]},
+           lambda x: all(x.values()),
+           lambda x: f"ordinaryWithdrawal {b(x['given'])} {b(x['written'])} {b(x['sender'])} {b(x['recipient'])}",
+           "Compare ordinary withdrawal under section 91ZZQ. A written notice is required.")
+
 UNBOUND = {
+    ("notice_procedure", "91ZZP"): "The draft uses the legal conclusion about other notices as an input, rather than their validity.",
     ("notice_limits", "91ZZA"): "Draft inputs describe who gives notice rather than who will occupy the premises.",
     ("creation_protection", "91X"): "Draft inputs do not represent the making of a section 91W order, the statutory trigger.",
     ("termination", "91B"): "Draft inputs do not represent the statutory termination basis.",
@@ -915,7 +982,7 @@ def compare(verify_lean: bool) -> dict:
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
                          "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry",
                          "entry_remedies": "ResidentialTenancyEntryRemedies",
-                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda", "vacating": "ResidentialTenancyVacating", "provider_notice": "ResidentialTenancyProviderNotice", "housing_notice": "ResidentialTenancyHousingNotice", "notice_limits": "ResidentialTenancyNoticeLimits"}[source]
+                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda", "vacating": "ResidentialTenancyVacating", "provider_notice": "ResidentialTenancyProviderNotice", "housing_notice": "ResidentialTenancyHousingNotice", "notice_limits": "ResidentialTenancyNoticeLimits", "notice_procedure": "ResidentialTenancyNoticeProcedure"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -948,6 +1015,7 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyProviderNotice\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyHousingNotice\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyNoticeLimits\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyNoticeProcedure\n"
                   "open LeanAuLaw.Victoria.ResidentialTenancyCreation\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
@@ -974,7 +1042,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda", "ResidentialTenancyVacating", "ResidentialTenancyProviderNotice", "ResidentialTenancyHousingNotice", "ResidentialTenancyNoticeLimits")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda", "ResidentialTenancyVacating", "ResidentialTenancyProviderNotice", "ResidentialTenancyHousingNotice", "ResidentialTenancyNoticeLimits", "ResidentialTenancyNoticeProcedure")},
             "comparisons": rows}
 
 

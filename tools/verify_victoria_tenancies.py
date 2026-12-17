@@ -135,8 +135,18 @@ HEADINGS = {
     "91ZZEA": "Renter no longer meets NRAS eligibility criteria",
     "91ZZEB": "Renter no longer meets Victorian Affordable",
     "91ZZF": "Renter in transitional housing refuses alternative",
+    "91ZZG": "Notice to vacate when pet kept without consent",
+    "91ZZH": "Prohibition on letting premises after notice",
     "91ZZI": "Notice to have no effect in certain circumstances",
     "91ZZJ": "Notice by owner",
+    "91ZZK": "Notice by mortgagee",
+    "91ZZL": "Notice to vacate given by Tribunal order under",
+    "91ZZM": "Notice to vacate—refusal of licence under Rooming",
+    "91ZZN": "Form of notice of intention to vacate",
+    "91ZZO": "Form of notice to vacate",
+    "91ZZP": "What if 2 or more notices can be served?",
+    "91ZZQ": "How can a notice be withdrawn?",
+    "91ZZR": "Application of Subdivision",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -168,7 +178,10 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("91ZV", "91ZW"), ("91ZW", "91ZX"), ("91ZX", "91ZY"), ("91ZY", "91ZZ"), ("91ZZ", "91ZZA"),
     ("91ZZA", "91ZZB"), ("91ZZB", "91ZZC"), ("91ZZC", "91ZZE"),
     ("91ZZE", "91ZZEA"), ("91ZZEA", "91ZZEB"), ("91ZZEB", "91ZZF"),
-    ("91ZZI", "91ZZJ"),
+    ("91ZZF", "91ZZG"), ("91ZZG", "91ZZH"), ("91ZZH", "91ZZI"),
+    ("91ZZI", "91ZZJ"), ("91ZZJ", "91ZZK"), ("91ZZK", "91ZZL"),
+    ("91ZZL", "91ZZM"), ("91ZZM", "91ZZN"), ("91ZZN", "91ZZO"),
+    ("91ZZO", "91ZZP"), ("91ZZP", "91ZZQ"), ("91ZZQ", "91ZZR"),
 ]
 
 

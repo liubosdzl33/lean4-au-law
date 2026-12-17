@@ -29111,6 +29111,170 @@
       },
       "expect": "overlap",
       "interpretation": "The exceptions in subsections (2B) and (2C) apply to (2A). They do not exclude the separate time-of-offer intent screen in subsection (1)."
+    },
+    {
+      "id": "asic-12di-intent-grounds",
+      "variables": [
+        "trade",
+        "accepts",
+        "financial",
+        "none",
+        "different",
+        "grounds"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12di_intent",
+          "inputs": {
+            "tradeCommerce": {
+              "var": "trade"
+            },
+            "acceptsConsideration": {
+              "var": "accepts"
+            },
+            "financialServices": {
+              "var": "financial"
+            },
+            "intendsNoSupply": {
+              "var": "none"
+            },
+            "intendsMateriallyDifferent": {
+              "var": "different"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12di_grounds",
+          "inputs": {
+            "tradeCommerce": {
+              "var": "trade"
+            },
+            "acceptsConsideration": {
+              "var": "accepts"
+            },
+            "financialServices": {
+              "var": "financial"
+            },
+            "reasonableGroundsUnableInTime": {
+              "var": "grounds"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Intent at acceptance and reasonable grounds for believing timely supply unavailable are distinct tests and may both apply."
+    },
+    {
+      "id": "asic-12dm-assertion-exception",
+      "variables": [
+        "trade",
+        "asserts",
+        "unsolicited",
+        "causePayment"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12dm_assertion",
+              "inputs": {
+                "tradeCommerce": {
+                  "var": "trade"
+                },
+                "assertsPaymentRight": {
+                  "var": "asserts"
+                },
+                "unsolicitedFinancialServices": {
+                  "var": "unsolicited"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12dm_assertion_exception",
+                "inputs": {
+                  "reasonableCausePaymentRight": {
+                    "var": "causePayment"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12dm_assertion_exception",
+          "inputs": {
+            "reasonableCausePaymentRight": {
+              "var": "causePayment"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Reasonable cause to believe a payment right existed excludes the assertion screen."
+    },
+    {
+      "id": "asic-12dm-invoice-exception",
+      "variables": [
+        "trade",
+        "sends",
+        "charge",
+        "warning",
+        "causeCharge"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12dm_invoice",
+              "inputs": {
+                "tradeCommerce": {
+                  "var": "trade"
+                },
+                "sendsDocument": {
+                  "var": "sends"
+                },
+                "statesChargeUnsolicited": {
+                  "var": "charge"
+                },
+                "noCompliantWarning": {
+                  "var": "warning"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12dm_invoice_exception",
+                "inputs": {
+                  "reasonableCausePaymentOrChargeRight": {
+                    "var": "causeCharge"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12dm_invoice_exception",
+          "inputs": {
+            "reasonableCausePaymentOrChargeRight": {
+              "var": "causeCharge"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Reasonable cause to believe a payment or charge right existed excludes the invoice screen."
     }
   ]
 }

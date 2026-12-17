@@ -4958,3 +4958,11 @@ failure to provide it within the applicable time. The three new interaction
 checks show raw overlap with the subsection (2A) exceptions, disjointness
 after applying them, and possible overlap with the independent intent screen.
 These are properties of the supplied classifications.
+
+Sections 12DH–12DJ and 12DM add referral, acceptance, consumer conduct and
+unsolicited-payment screens. The [finite checks](financial_services_conduct_checks.json)
+separate intent at acceptance from reasonable grounds for believing timely
+supply unavailable. Both can apply. The three new interaction checks also
+confirm that the reasonable-cause exceptions exclude their respective
+assertion and invoice screens. The findings depend on supplied legal
+classifications and do not determine criminal guilt.

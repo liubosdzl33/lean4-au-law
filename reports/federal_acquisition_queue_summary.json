@@ -35,7 +35,7 @@
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51",
-    "data/reviewed_rules.json": "40f59266ae4910b857eae669cd0264386c124a17a9e4c7f1b475146d041c0dcb"
+    "data/reviewed_rules.json": "a4eaaf0b701997fe334ebda4e6137d780ad3b9e60ea6ec9ff2202cc34e0fa6cd"
   },
   "version_validation": {
     "records": 51724,
@@ -460,7 +460,7 @@
           "sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a"
         }
       ],
-      "reviewed_rule_count": 20
+      "reviewed_rule_count": 28
     },
     {
       "title_id": "C2004A04121",

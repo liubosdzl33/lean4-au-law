@@ -1,10 +1,10 @@
 # Financial services conduct
 
 The [Lean model](../LeanAuLaw/Commonwealth/FinancialServicesConduct.lean)
-covers selected conduct screens in sections 12DA–12DG of the
+covers selected conduct screens in sections 12DA–12DJ and 12DM of the
 [Australian Securities and Investments Commission Act 2001](https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub).
 The [review specifications](../data/review_specs/) and passage index bind
-twenty Boolean rules to compilation C2026C00504.
+twenty-eight Boolean rules to compilation C2026C00504.
 
 ## Scope
 
@@ -64,6 +64,31 @@ The qualifying-offer inputs include the applicable time, quantity and price
 conditions. A defence in a specified prosecution can coexist with failure
 of the general supply duty.
 
+Section 12DH requires inducement through a represented post-contract benefit
+for referrals or assistance, with receipt contingent on a later event.
+The provision does not require a separate finding that the promise was false.
+
+Section 12DI separates intent at acceptance to supply nothing or materially
+different services from reasonable grounds for believing timely supply
+unavailable at acceptance. The specified period controls when one exists.
+Section 12DJ requires the connection to supply to a consumer or payment by
+a consumer.
+
+The section 12DI strict-liability provisions distinguish paragraph (1)(a)
+from subsection (3). Section 12DJ applies strict liability to paragraph
+(1)(b). These classifications do not establish criminal guilt.
+
+Section 12DM distinguishes an asserted payment right for unsolicited
+financial services from sending an invoice or document without a compliant
+warning. The reasonable-cause exceptions apply to payment and payment or
+charge respectively. Subsections (1A) and (1AB) refer to an evidential
+burden in offence proceedings. Subsection (4) places the burden of proving
+reasonable cause to believe there was a right to payment on the person in
+the specified proceeding. The model takes the reasonable-cause findings as
+inputs.
+
+Sections 12DK, 12DL and 12DN remain to be modeled.
+
 The caller supplies legal classifications, reasonableness findings, financial
 services context and external statutory tests. The model does not determine
 criminal guilt, penalties, remedies or every provision in the subdivision.
@@ -71,7 +96,7 @@ Strict-liability notes and external offence provisions require separate
 assessment.
 
 The [local draft snapshot](../reports/financial_services_local_drafts.json)
-records seven Qwen proposals, their source hashes, token counts and elapsed
+records eleven Qwen proposals, their source hashes, token counts and elapsed
 times. The section 12DB and 12DE drafts received 3,000-character prefixes
 of longer provisions. Source and prefix hashes are recorded separately.
 Review notes identify omissions and compressed conditions. The
@@ -88,7 +113,7 @@ python3 tools/check_rule_conflicts.py --check
 ```
 
 The [finite checks](../reports/financial_services_conduct_checks.json)
-exercise 2,112 assignments. Ten configured interactions in the
+exercise 3,272 assignments. Thirteen configured interactions in the
 [conflict report](../reports/rule_conflict_checks.json) distinguish raw
 overlap, effective exclusions and a prosecution defence. These checks
 establish properties of the supplied encodings.

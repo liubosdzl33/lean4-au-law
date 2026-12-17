@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "7bf9b99f6e8ecc45039a97e7fa586b5dd7c5b2998203fa67678f4206b4073211",
+  "scenarios_sha256": "d9cdde994114b1d01d7924dcb286566ed45a9f674e80139de1a42ac118d881a5",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -17496,6 +17496,106 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12DE",
           "sha256": "7c691a10fd94f1a3b0dac0d1a5465f8437be15332ccd551dc5191209befd3711"
+        }
+      ]
+    },
+    {
+      "id": "asic-12di-intent-grounds",
+      "interpretation": "Intent at acceptance and reasonable grounds for believing timely supply unavailable are distinct tests and may both apply.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 6,
+      "barred": 4,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "trade": true,
+          "accepts": true,
+          "financial": true,
+          "none": false,
+          "different": true,
+          "grounds": true
+        },
+        {
+          "trade": true,
+          "accepts": true,
+          "financial": true,
+          "none": true,
+          "different": false,
+          "grounds": true
+        },
+        {
+          "trade": true,
+          "accepts": true,
+          "financial": true,
+          "none": true,
+          "different": true,
+          "grounds": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12di_grounds",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DI",
+          "sha256": "3b2a6d913db7916330a73cedd6ed0825b7902a6d6b78a95404459cf500eb07c9"
+        },
+        {
+          "id": "asic_12di_intent",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DI",
+          "sha256": "4780997df3c8bcc16de54e356459924070bee471265a353d7068c3eae1111217"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dm-assertion-exception",
+      "interpretation": "Reasonable cause to believe a payment right existed excludes the assertion screen.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dm_assertion",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DM",
+          "sha256": "fa1960d629246c26a18f67d14691a9e236476103df92ee4630f01d3ab8900377"
+        },
+        {
+          "id": "asic_12dm_assertion_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DM",
+          "sha256": "6203297bc700e65694a11447f64fc09f5872302df7eab54e6fbe0f529d170e44"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dm-invoice-exception",
+      "interpretation": "Reasonable cause to believe a payment or charge right existed excludes the invoice screen.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dm_invoice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DM",
+          "sha256": "df782e2fbce98ce64e088518dc4fa45b63e4bfbff18216756f344c60f940c6bc"
+        },
+        {
+          "id": "asic_12dm_invoice_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DM",
+          "sha256": "ff4aa3b5472a94c858f6e35d0a76c3b85de4bc0217ff9c81136ddcb10de87016"
         }
       ]
     }

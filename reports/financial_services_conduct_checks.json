@@ -1,5 +1,5 @@
 {
-  "model_sha256": "62d5f6be457bd0cb155a493798bd62dcda97ba5a46ef0ee88064e0578c9ea893",
+  "model_sha256": "0e1bc0f0f6334ef4f1188b08660a4e8600b483083b40232b95f76a66187a9d8e",
   "spec_sha256": {
     "12DA": "5c7750edf61d67f4ede55980de92f6e1e14aa4854be090efdaf12d5a275a00e1",
     "12DB": "b0a5f2c544a78ab65458ab8d9fa3a65e205bceb35e1b26fb5117c441181b38cb",
@@ -7,7 +7,11 @@
     "12DD": "c1f3ea853415a252a38ea71c526dee8ebd71cb3206dfebf3113300bbe9c2c30d",
     "12DE": "ee4a5c66250e54100faf1e431363a58242161efa2bc822cbc6b5b954cd59bda1",
     "12DF": "87203ef63d8528c7e8bbac7ce858a7a815ec5108e4ec4adbaeac24031b56c449",
-    "12DG": "d16546c4243f09c7fe84a307beaec8b770f52c599873a3547afc814234971a25"
+    "12DG": "d16546c4243f09c7fe84a307beaec8b770f52c599873a3547afc814234971a25",
+    "12DH": "1ef5c31c678c22ffde7b57e750f7fa380ac1aa74efd7c9b93eaf43a6a52db2ef",
+    "12DI": "daf6c9c8b6d9c4df9f5166ac7abf37d8ab7cbd256cc62d6753b6ff37c2fca4ed",
+    "12DJ": "b706e2dc4e40afd413830591826c16ed77dc48f3599c7d7f771eaf20edfe17c6",
+    "12DM": "4404f8408c6d62cd769fcb6a7f12c40bf2b526dc895f4311a8a112aa067caf0b"
   },
   "scope": "Selected ASIC Act conduct screens. Legal classifications and external tests are supplied.",
   "checks": [
@@ -74,6 +78,30 @@
     {
       "scenario": "intent-survives-exceptions",
       "assignments": 64
+    },
+    {
+      "scenario": "referral",
+      "assignments": 128
+    },
+    {
+      "scenario": "acceptance-intent",
+      "assignments": 256
+    },
+    {
+      "scenario": "acceptance-grounds",
+      "assignments": 256
+    },
+    {
+      "scenario": "consumer-coercion",
+      "assignments": 8
+    },
+    {
+      "scenario": "unsolicited-assertion",
+      "assignments": 256
+    },
+    {
+      "scenario": "unsolicited-invoice",
+      "assignments": 256
     }
   ]
 }

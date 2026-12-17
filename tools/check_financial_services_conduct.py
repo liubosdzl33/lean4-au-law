@@ -12,7 +12,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "LeanAuLaw/Commonwealth/FinancialServicesConduct.lean"
 OUT = ROOT / "reports/financial_services_conduct_checks.json"
-LABELS = ("12DA", "12DB", "12DC", "12DD", "12DE", "12DF", "12DG")
+LABELS = ("12DA", "12DB", "12DC", "12DD", "12DE", "12DF", "12DG",
+          "12DH", "12DI", "12DJ", "12DM")
 
 
 def main():
@@ -96,6 +97,28 @@ def main():
         exempt = ((other or beyond) and precautions and diligence) or (replacement and agreed)
         record("offer-exceptions", f"offerFailureScreen {r}", not exempt)
         record("intent-survives-exceptions", f"offerIntentScreen {r}", True)
+    for xs in product((False, True), repeat=7):
+        trade, induced, financial, benefit, names, assistance, contingent = xs
+        record("referral", f"referralScreen {fields(xs)}",
+               trade and induced and financial and benefit and (names or assistance) and contingent)
+    for xs in product((False, True), repeat=8):
+        trade, accepts, financial, noSupply, different, specified, groundsSpecified, groundsReasonable = xs
+        r = fields(xs)
+        record("acceptance-intent", f"acceptanceIntentScreen {r}",
+               trade and accepts and financial and (noSupply or different))
+        record("acceptance-grounds", f"acceptanceGroundsScreen {r}",
+               trade and accepts and financial and (groundsSpecified if specified else groundsReasonable))
+    for xs in product((False, True), repeat=3):
+        force, supply, payment = xs
+        record("consumer-coercion", "consumerCoercionScreen " + " ".join(map(b, xs)),
+               force and (supply or payment))
+    for xs in product((False, True), repeat=8):
+        trade, asserts, unsolicited, sends, charge, warningMissing, paymentCause, chargeCause = xs
+        r = fields(xs)
+        record("unsolicited-assertion", f"assertionScreen {r}",
+               trade and asserts and unsolicited and not paymentCause)
+        record("unsolicited-invoice", f"invoiceScreen {r}",
+               trade and sends and charge and warningMissing and not chargeCause)
     if args.verify_lean:
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean") as f:
             f.write("import LeanAuLaw.Commonwealth.FinancialServicesConduct\n"

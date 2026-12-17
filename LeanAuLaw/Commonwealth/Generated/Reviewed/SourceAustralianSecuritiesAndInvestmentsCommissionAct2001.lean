@@ -445,6 +445,180 @@ theorem asic_12de_replacement_exception_depends_on_otherPersonAgrees :
 theorem asic_12de_replacement_exception_rejecting_assignment :
     asic_12de_replacement_exception false false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection (1) prohibits inducing a consumer to acquire financial services by representing a post-contract benefit for referrals or assistance where receipt depends on a post-contract event.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DH Referral selling / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 7afa979c865694a1fcdf48ae73ce9de8d6db5856a741306b996fcc0aa3d69ad8. -/
+def asic_12dh_referral (tradeCommerce consumerInduced financialServices representedBenefitAfterContract referralOrAssistance contingentAfterContract : Bool) : Bool :=
+  (tradeCommerce && consumerInduced && financialServices && representedBenefitAfterContract && referralOrAssistance && contingentAfterContract)
+theorem asic_12dh_referral_satisfying_assignment :
+    asic_12dh_referral true true true true true true = true := rfl
+theorem asic_12dh_referral_depends_on_tradeCommerce :
+    (asic_12dh_referral false true true true true true = false) ∧
+      asic_12dh_referral true true true true true true = true := by constructor <;> rfl
+theorem asic_12dh_referral_depends_on_consumerInduced :
+    (asic_12dh_referral true false true true true true = false) ∧
+      asic_12dh_referral true true true true true true = true := by constructor <;> rfl
+theorem asic_12dh_referral_depends_on_financialServices :
+    (asic_12dh_referral true true false true true true = false) ∧
+      asic_12dh_referral true true true true true true = true := by constructor <;> rfl
+theorem asic_12dh_referral_depends_on_representedBenefitAfterContract :
+    (asic_12dh_referral true true true false true true = false) ∧
+      asic_12dh_referral true true true true true true = true := by constructor <;> rfl
+theorem asic_12dh_referral_depends_on_referralOrAssistance :
+    (asic_12dh_referral true true true true false true = false) ∧
+      asic_12dh_referral true true true true true true = true := by constructor <;> rfl
+theorem asic_12dh_referral_depends_on_contingentAfterContract :
+    (asic_12dh_referral true true true true true false = false) ∧
+      asic_12dh_referral true true true true true true = true := by constructor <;> rfl
+theorem asic_12dh_referral_rejecting_assignment :
+    asic_12dh_referral false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) assesses intent at acceptance of payment or other consideration for financial services.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DI Accepting payment without intending or being able to supply as ordered / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f63ed3fe2acb123fbf68cb550a5ec0e2a74dd85da4bff9257765d5c67a45ac36. -/
+def asic_12di_intent (tradeCommerce acceptsConsideration financialServices intendsNoSupply intendsMateriallyDifferent : Bool) : Bool :=
+  (tradeCommerce && acceptsConsideration && financialServices && (intendsNoSupply || intendsMateriallyDifferent))
+theorem asic_12di_intent_satisfying_assignment :
+    asic_12di_intent true true true false true = true := rfl
+theorem asic_12di_intent_depends_on_tradeCommerce :
+    (asic_12di_intent false true true false true = false) ∧
+      asic_12di_intent true true true false true = true := by constructor <;> rfl
+theorem asic_12di_intent_depends_on_acceptsConsideration :
+    (asic_12di_intent true false true false true = false) ∧
+      asic_12di_intent true true true false true = true := by constructor <;> rfl
+theorem asic_12di_intent_depends_on_financialServices :
+    (asic_12di_intent true true false false true = false) ∧
+      asic_12di_intent true true true false true = true := by constructor <;> rfl
+theorem asic_12di_intent_depends_on_intendsNoSupply :
+    (asic_12di_intent true true true false false = false) ∧
+      asic_12di_intent true true true true false = true := by constructor <;> rfl
+theorem asic_12di_intent_depends_on_intendsMateriallyDifferent :
+    (asic_12di_intent true true true false false = false) ∧
+      asic_12di_intent true true true false true = true := by constructor <;> rfl
+theorem asic_12di_intent_rejecting_assignment :
+    asic_12di_intent false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) assesses reasonable grounds for believing at acceptance that supply cannot be made within the specified period or, absent one, a reasonable time.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DI Accepting payment without intending or being able to supply as ordered / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f63ed3fe2acb123fbf68cb550a5ec0e2a74dd85da4bff9257765d5c67a45ac36. -/
+def asic_12di_grounds (tradeCommerce acceptsConsideration financialServices reasonableGroundsUnableInTime : Bool) : Bool :=
+  (tradeCommerce && acceptsConsideration && financialServices && reasonableGroundsUnableInTime)
+theorem asic_12di_grounds_satisfying_assignment :
+    asic_12di_grounds true true true true = true := rfl
+theorem asic_12di_grounds_depends_on_tradeCommerce :
+    (asic_12di_grounds false true true true = false) ∧
+      asic_12di_grounds true true true true = true := by constructor <;> rfl
+theorem asic_12di_grounds_depends_on_acceptsConsideration :
+    (asic_12di_grounds true false true true = false) ∧
+      asic_12di_grounds true true true true = true := by constructor <;> rfl
+theorem asic_12di_grounds_depends_on_financialServices :
+    (asic_12di_grounds true true false true = false) ∧
+      asic_12di_grounds true true true true = true := by constructor <;> rfl
+theorem asic_12di_grounds_depends_on_reasonableGroundsUnableInTime :
+    (asic_12di_grounds true true true false = false) ∧
+      asic_12di_grounds true true true true = true := by constructor <;> rfl
+theorem asic_12di_grounds_rejecting_assignment :
+    asic_12di_grounds false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) concerns physical force or undue harassment or coercion connected with supply, possible supply or payment for financial services by a consumer.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DJ Harassment and coercion / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 583db1a3b4b48dc389a09d34101d52f2160efe8faa246fce3b426549d0cc8765. -/
+def asic_12dj_conduct (forceHarassmentOrCoercion consumerFinancialServicesConnection : Bool) : Bool :=
+  (forceHarassmentOrCoercion && consumerFinancialServicesConnection)
+theorem asic_12dj_conduct_satisfying_assignment :
+    asic_12dj_conduct true true = true := rfl
+theorem asic_12dj_conduct_depends_on_forceHarassmentOrCoercion :
+    (asic_12dj_conduct false true = false) ∧
+      asic_12dj_conduct true true = true := by constructor <;> rfl
+theorem asic_12dj_conduct_depends_on_consumerFinancialServicesConnection :
+    (asic_12dj_conduct true false = false) ∧
+      asic_12dj_conduct true true = true := by constructor <;> rfl
+theorem asic_12dj_conduct_rejecting_assignment :
+    asic_12dj_conduct false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) prohibits asserting a right to payment for unsolicited financial services in trade or commerce, subject to (1A).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DM Assertion of right to payment for unsolicited financial services etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c17f6cf294321617728de6917f00acec8e6b2f1645da59522198e1f6a342bf78. -/
+def asic_12dm_assertion (tradeCommerce assertsPaymentRight unsolicitedFinancialServices : Bool) : Bool :=
+  (tradeCommerce && assertsPaymentRight && unsolicitedFinancialServices)
+theorem asic_12dm_assertion_satisfying_assignment :
+    asic_12dm_assertion true true true = true := rfl
+theorem asic_12dm_assertion_depends_on_tradeCommerce :
+    (asic_12dm_assertion false true true = false) ∧
+      asic_12dm_assertion true true true = true := by constructor <;> rfl
+theorem asic_12dm_assertion_depends_on_assertsPaymentRight :
+    (asic_12dm_assertion true false true = false) ∧
+      asic_12dm_assertion true true true = true := by constructor <;> rfl
+theorem asic_12dm_assertion_depends_on_unsolicitedFinancialServices :
+    (asic_12dm_assertion true true false = false) ∧
+      asic_12dm_assertion true true true = true := by constructor <;> rfl
+theorem asic_12dm_assertion_rejecting_assignment :
+    asic_12dm_assertion false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1A) excludes (1) where there was reasonable cause to believe a right to payment existed.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DM Assertion of right to payment for unsolicited financial services etc. / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c17f6cf294321617728de6917f00acec8e6b2f1645da59522198e1f6a342bf78. -/
+def asic_12dm_assertion_exception (reasonableCausePaymentRight : Bool) : Bool :=
+  reasonableCausePaymentRight
+theorem asic_12dm_assertion_exception_satisfying_assignment :
+    asic_12dm_assertion_exception true = true := rfl
+theorem asic_12dm_assertion_exception_depends_on_reasonableCausePaymentRight :
+    (asic_12dm_assertion_exception false = false) ∧
+      asic_12dm_assertion_exception true = true := by constructor <;> rfl
+theorem asic_12dm_assertion_exception_rejecting_assignment :
+    asic_12dm_assertion_exception false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1AA) covers sending an invoice or other document stating a charge for unsolicited financial services without the required warning.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DM Assertion of right to payment for unsolicited financial services etc. / subsection (1AA).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c17f6cf294321617728de6917f00acec8e6b2f1645da59522198e1f6a342bf78. -/
+def asic_12dm_invoice (tradeCommerce sendsDocument statesChargeUnsolicited noCompliantWarning : Bool) : Bool :=
+  (tradeCommerce && sendsDocument && statesChargeUnsolicited && noCompliantWarning)
+theorem asic_12dm_invoice_satisfying_assignment :
+    asic_12dm_invoice true true true true = true := rfl
+theorem asic_12dm_invoice_depends_on_tradeCommerce :
+    (asic_12dm_invoice false true true true = false) ∧
+      asic_12dm_invoice true true true true = true := by constructor <;> rfl
+theorem asic_12dm_invoice_depends_on_sendsDocument :
+    (asic_12dm_invoice true false true true = false) ∧
+      asic_12dm_invoice true true true true = true := by constructor <;> rfl
+theorem asic_12dm_invoice_depends_on_statesChargeUnsolicited :
+    (asic_12dm_invoice true true false true = false) ∧
+      asic_12dm_invoice true true true true = true := by constructor <;> rfl
+theorem asic_12dm_invoice_depends_on_noCompliantWarning :
+    (asic_12dm_invoice true true true false = false) ∧
+      asic_12dm_invoice true true true true = true := by constructor <;> rfl
+theorem asic_12dm_invoice_rejecting_assignment :
+    asic_12dm_invoice false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1AB) excludes (1AA) where there was reasonable cause to believe a right to the payment or charge existed.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DM Assertion of right to payment for unsolicited financial services etc. / subsection (1AB).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c17f6cf294321617728de6917f00acec8e6b2f1645da59522198e1f6a342bf78. -/
+def asic_12dm_invoice_exception (reasonableCausePaymentOrChargeRight : Bool) : Bool :=
+  reasonableCausePaymentOrChargeRight
+theorem asic_12dm_invoice_exception_satisfying_assignment :
+    asic_12dm_invoice_exception true = true := rfl
+theorem asic_12dm_invoice_exception_depends_on_reasonableCausePaymentOrChargeRight :
+    (asic_12dm_invoice_exception false = false) ∧
+      asic_12dm_invoice_exception true = true := by constructor <;> rfl
+theorem asic_12dm_invoice_exception_rejecting_assignment :
+    asic_12dm_invoice_exception false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -684,5 +858,101 @@ theorem asic_12de_replacement_exception_input_assignments_are_distinct : (boolea
 theorem asic_12de_replacement_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_12de_replacement_exception_truth_table_true_count : booleanTrueCount asic_12de_replacement_exception_truth_table = 1 := by decide
 theorem asic_12de_replacement_exception_truth_table_false_count : booleanFalseCount asic_12de_replacement_exception_truth_table = 3 := by decide
+
+def asic_12dh_referral_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [tradeCommerce, consumerInduced, financialServices, representedBenefitAfterContract, referralOrAssistance, contingentAfterContract] =>
+        asic_12dh_referral tradeCommerce consumerInduced financialServices representedBenefitAfterContract referralOrAssistance contingentAfterContract
+    | _ => false)
+theorem asic_12dh_referral_truth_table_row_count : asic_12dh_referral_truth_table.length = 64 := by simp [asic_12dh_referral_truth_table, booleanAssignments_length]
+theorem asic_12dh_referral_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12dh_referral_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12dh_referral_truth_table_true_count : booleanTrueCount asic_12dh_referral_truth_table = 1 := by decide
+theorem asic_12dh_referral_truth_table_false_count : booleanFalseCount asic_12dh_referral_truth_table = 63 := by decide
+
+def asic_12di_intent_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [tradeCommerce, acceptsConsideration, financialServices, intendsNoSupply, intendsMateriallyDifferent] =>
+        asic_12di_intent tradeCommerce acceptsConsideration financialServices intendsNoSupply intendsMateriallyDifferent
+    | _ => false)
+theorem asic_12di_intent_truth_table_row_count : asic_12di_intent_truth_table.length = 32 := by simp [asic_12di_intent_truth_table, booleanAssignments_length]
+theorem asic_12di_intent_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12di_intent_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12di_intent_truth_table_true_count : booleanTrueCount asic_12di_intent_truth_table = 3 := by decide
+theorem asic_12di_intent_truth_table_false_count : booleanFalseCount asic_12di_intent_truth_table = 29 := by decide
+
+def asic_12di_grounds_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [tradeCommerce, acceptsConsideration, financialServices, reasonableGroundsUnableInTime] =>
+        asic_12di_grounds tradeCommerce acceptsConsideration financialServices reasonableGroundsUnableInTime
+    | _ => false)
+theorem asic_12di_grounds_truth_table_row_count : asic_12di_grounds_truth_table.length = 16 := by simp [asic_12di_grounds_truth_table, booleanAssignments_length]
+theorem asic_12di_grounds_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12di_grounds_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12di_grounds_truth_table_true_count : booleanTrueCount asic_12di_grounds_truth_table = 1 := by decide
+theorem asic_12di_grounds_truth_table_false_count : booleanFalseCount asic_12di_grounds_truth_table = 15 := by decide
+
+def asic_12dj_conduct_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [forceHarassmentOrCoercion, consumerFinancialServicesConnection] =>
+        asic_12dj_conduct forceHarassmentOrCoercion consumerFinancialServicesConnection
+    | _ => false)
+theorem asic_12dj_conduct_truth_table_row_count : asic_12dj_conduct_truth_table.length = 4 := by simp [asic_12dj_conduct_truth_table, booleanAssignments_length]
+theorem asic_12dj_conduct_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dj_conduct_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dj_conduct_truth_table_true_count : booleanTrueCount asic_12dj_conduct_truth_table = 1 := by decide
+theorem asic_12dj_conduct_truth_table_false_count : booleanFalseCount asic_12dj_conduct_truth_table = 3 := by decide
+
+def asic_12dm_assertion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeCommerce, assertsPaymentRight, unsolicitedFinancialServices] =>
+        asic_12dm_assertion tradeCommerce assertsPaymentRight unsolicitedFinancialServices
+    | _ => false)
+theorem asic_12dm_assertion_truth_table_row_count : asic_12dm_assertion_truth_table.length = 8 := by simp [asic_12dm_assertion_truth_table, booleanAssignments_length]
+theorem asic_12dm_assertion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dm_assertion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dm_assertion_truth_table_true_count : booleanTrueCount asic_12dm_assertion_truth_table = 1 := by decide
+theorem asic_12dm_assertion_truth_table_false_count : booleanFalseCount asic_12dm_assertion_truth_table = 7 := by decide
+
+def asic_12dm_assertion_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonableCausePaymentRight] =>
+        asic_12dm_assertion_exception reasonableCausePaymentRight
+    | _ => false)
+theorem asic_12dm_assertion_exception_truth_table_row_count : asic_12dm_assertion_exception_truth_table.length = 2 := by simp [asic_12dm_assertion_exception_truth_table, booleanAssignments_length]
+theorem asic_12dm_assertion_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12dm_assertion_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12dm_assertion_exception_truth_table_true_count : booleanTrueCount asic_12dm_assertion_exception_truth_table = 1 := by decide
+theorem asic_12dm_assertion_exception_truth_table_false_count : booleanFalseCount asic_12dm_assertion_exception_truth_table = 1 := by decide
+
+def asic_12dm_invoice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [tradeCommerce, sendsDocument, statesChargeUnsolicited, noCompliantWarning] =>
+        asic_12dm_invoice tradeCommerce sendsDocument statesChargeUnsolicited noCompliantWarning
+    | _ => false)
+theorem asic_12dm_invoice_truth_table_row_count : asic_12dm_invoice_truth_table.length = 16 := by simp [asic_12dm_invoice_truth_table, booleanAssignments_length]
+theorem asic_12dm_invoice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dm_invoice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dm_invoice_truth_table_true_count : booleanTrueCount asic_12dm_invoice_truth_table = 1 := by decide
+theorem asic_12dm_invoice_truth_table_false_count : booleanFalseCount asic_12dm_invoice_truth_table = 15 := by decide
+
+def asic_12dm_invoice_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonableCausePaymentOrChargeRight] =>
+        asic_12dm_invoice_exception reasonableCausePaymentOrChargeRight
+    | _ => false)
+theorem asic_12dm_invoice_exception_truth_table_row_count : asic_12dm_invoice_exception_truth_table.length = 2 := by simp [asic_12dm_invoice_exception_truth_table, booleanAssignments_length]
+theorem asic_12dm_invoice_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12dm_invoice_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12dm_invoice_exception_truth_table_true_count : booleanTrueCount asic_12dm_invoice_exception_truth_table = 1 := by decide
+theorem asic_12dm_invoice_exception_truth_table_false_count : booleanFalseCount asic_12dm_invoice_exception_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

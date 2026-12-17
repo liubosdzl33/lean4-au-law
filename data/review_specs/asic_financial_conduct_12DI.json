@@ -1,0 +1,109 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DI",
+  "provision_key": "v3:b670fa282272495a07493e936f2a58c94731b981b86a2181605580d4031a0f10",
+  "provision_sha256": "f63ed3fe2acb123fbf68cb550a5ec0e2a74dd85da4bff9257765d5c67a45ac36",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DI": {
+      "start": 0,
+      "end": 1448,
+      "sha256": "f63ed3fe2acb123fbf68cb550a5ec0e2a74dd85da4bff9257765d5c67a45ac36"
+    },
+    "12DI(1)": {
+      "start": 76,
+      "end": 551,
+      "sha256": "29036063723e2f86af0f92313956a217745b21c5bd2c97213df292e381b82b50"
+    },
+    "12DI(2)": {
+      "start": 552,
+      "end": 794,
+      "sha256": "3334b5f8ae17b58e5e114f339d9f73f08b1d0434a45495f8704b2a269a29cb29"
+    },
+    "12DI(3)": {
+      "start": 795,
+      "end": 1262,
+      "sha256": "9b23693ae19a585d4ec3f91a56697341d37ab60ef7f0707188bb29a87dff41dc"
+    },
+    "12DI(4)": {
+      "start": 1263,
+      "end": 1448,
+      "sha256": "b7dc9a57c1460ba7707f92c21cf3e1d15b56c5ac50325ce645a53d61a73fe178"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12di_intent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "acceptsConsideration",
+        "financialServices",
+        "intendsNoSupply",
+        "intendsMateriallyDifferent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "acceptsConsideration"
+          },
+          {
+            "var": "financialServices"
+          },
+          {
+            "or": [
+              {
+                "var": "intendsNoSupply"
+              },
+              {
+                "var": "intendsMateriallyDifferent"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) assesses intent at acceptance of payment or other consideration for financial services.",
+      "passage_ids": [
+        "12DI(1)"
+      ]
+    },
+    {
+      "id": "asic_12di_grounds",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "acceptsConsideration",
+        "financialServices",
+        "reasonableGroundsUnableInTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "acceptsConsideration"
+          },
+          {
+            "var": "financialServices"
+          },
+          {
+            "var": "reasonableGroundsUnableInTime"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) assesses reasonable grounds for believing at acceptance that supply cannot be made within the specified period or, absent one, a reasonable time.",
+      "passage_ids": [
+        "12DI(3)"
+      ]
+    }
+  ]
+}

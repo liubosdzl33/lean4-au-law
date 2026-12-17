@@ -229,4 +229,76 @@ theorem specified_time_controls (o : FreeItemOffer) (h : o.timeSpecified = true)
     offerFailureInTime o = !o.providedAsOfferedWithinSpecifiedTime := by
   simp [offerFailureInTime, h]
 
+structure ReferralOffer where
+  tradeCommerce : Bool
+  inducesConsumerToAcquire : Bool
+  financialServices : Bool
+  representsBenefitAfterContract : Bool
+  givesNamesOfProspectiveCustomers : Bool
+  otherwiseAssistsSupplyToOtherConsumers : Bool
+  receiptContingentOnLaterEvent : Bool
+  deriving DecidableEq, Repr
+
+def referralScreen (r : ReferralOffer) : Bool :=
+  asic_12dh_referral r.tradeCommerce r.inducesConsumerToAcquire r.financialServices
+    r.representsBenefitAfterContract
+    (r.givesNamesOfProspectiveCustomers || r.otherwiseAssistsSupplyToOtherConsumers)
+    r.receiptContingentOnLaterEvent
+
+structure PaymentAcceptance where
+  tradeCommerce : Bool
+  acceptsPaymentOrConsideration : Bool
+  financialServices : Bool
+  intendsNoSupply : Bool
+  intendsMateriallyDifferent : Bool
+  periodSpecified : Bool
+  groundsUnableWithinSpecified : Bool
+  groundsUnableWithinReasonable : Bool
+  deriving DecidableEq, Repr
+
+def acceptanceIntentScreen (a : PaymentAcceptance) : Bool :=
+  asic_12di_intent a.tradeCommerce a.acceptsPaymentOrConsideration a.financialServices
+    a.intendsNoSupply a.intendsMateriallyDifferent
+
+def acceptanceGroundsScreen (a : PaymentAcceptance) : Bool :=
+  asic_12di_grounds a.tradeCommerce a.acceptsPaymentOrConsideration a.financialServices
+    (if a.periodSpecified then a.groundsUnableWithinSpecified else a.groundsUnableWithinReasonable)
+
+def consumerCoercionScreen (forceHarassmentOrCoercion supplyToConsumer
+    paymentByConsumer : Bool) : Bool :=
+  asic_12dj_conduct forceHarassmentOrCoercion (supplyToConsumer || paymentByConsumer)
+
+structure UnsolicitedPayment where
+  tradeCommerce : Bool
+  assertsPaymentRight : Bool
+  unsolicitedFinancialServices : Bool
+  sendsInvoiceOrDocument : Bool
+  statesChargeUnsolicited : Bool
+  noCompliantWarning : Bool
+  reasonableCausePaymentRight : Bool
+  reasonableCausePaymentOrChargeRight : Bool
+  deriving DecidableEq, Repr
+
+def assertionScreen (u : UnsolicitedPayment) : Bool :=
+  asic_12dm_assertion u.tradeCommerce u.assertsPaymentRight u.unsolicitedFinancialServices &&
+    !asic_12dm_assertion_exception u.reasonableCausePaymentRight
+
+def invoiceScreen (u : UnsolicitedPayment) : Bool :=
+  asic_12dm_invoice u.tradeCommerce u.sendsInvoiceOrDocument u.statesChargeUnsolicited u.noCompliantWarning &&
+    !asic_12dm_invoice_exception u.reasonableCausePaymentOrChargeRight
+
+theorem assertion_exception_excludes (u : UnsolicitedPayment)
+    (h : u.reasonableCausePaymentRight = true) : assertionScreen u = false := by
+  simp [assertionScreen, asic_12dm_assertion_exception, h]
+
+theorem invoice_exception_excludes (u : UnsolicitedPayment)
+    (h : u.reasonableCausePaymentOrChargeRight = true) : invoiceScreen u = false := by
+  simp [invoiceScreen, asic_12dm_invoice_exception, h]
+
+theorem specified_period_controls_grounds (a : PaymentAcceptance)
+    (h : a.periodSpecified = true) : acceptanceGroundsScreen a =
+      asic_12di_grounds a.tradeCommerce a.acceptsPaymentOrConsideration a.financialServices
+        a.groundsUnableWithinSpecified := by
+  simp [acceptanceGroundsScreen, h]
+
 end LeanAuLaw.Commonwealth.FinancialServicesConduct

@@ -1,0 +1,52 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DJ",
+  "provision_key": "v3:14737e021a697bcd70cef61d6d3c71fdc6be77966535ddbcf85e035f5b704724",
+  "provision_sha256": "583db1a3b4b48dc389a09d34101d52f2160efe8faa246fce3b426549d0cc8765",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DJ": {
+      "start": 0,
+      "end": 536,
+      "sha256": "583db1a3b4b48dc389a09d34101d52f2160efe8faa246fce3b426549d0cc8765"
+    },
+    "12DJ(1)": {
+      "start": 29,
+      "end": 418,
+      "sha256": "2c52d7a30d8be8c2bb2453a568743b7a991342385710eb325c47ab556f79ac17"
+    },
+    "12DJ(2)": {
+      "start": 419,
+      "end": 536,
+      "sha256": "22a8be5b5a56279b5f15820615c37a43a5938f15b89aaa9d356503f75bf6de43"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dj_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "forceHarassmentOrCoercion",
+        "consumerFinancialServicesConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "forceHarassmentOrCoercion"
+          },
+          {
+            "var": "consumerFinancialServicesConnection"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) concerns physical force or undue harassment or coercion connected with supply, possible supply or payment for financial services by a consumer.",
+      "passage_ids": [
+        "12DJ(1)"
+      ]
+    }
+  ]
+}

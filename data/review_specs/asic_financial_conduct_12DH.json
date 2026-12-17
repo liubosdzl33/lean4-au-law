@@ -1,0 +1,68 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DH",
+  "provision_key": "v3:b965f1f6cd8291fa545f9432cafb5f0a7cceef0844b0253a998d60d12cf2e304",
+  "provision_sha256": "7afa979c865694a1fcdf48ae73ce9de8d6db5856a741306b996fcc0aa3d69ad8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DH": {
+      "start": 0,
+      "end": 796,
+      "sha256": "7afa979c865694a1fcdf48ae73ce9de8d6db5856a741306b996fcc0aa3d69ad8"
+    },
+    "12DH(1)": {
+      "start": 22,
+      "end": 610,
+      "sha256": "fe13925ab37bba7c3515b7737bca60a0270a93fb8ed4271633471375941634f7"
+    },
+    "12DH(2)": {
+      "start": 611,
+      "end": 796,
+      "sha256": "42d7d861dc07bbb13803bae34e783011df20b7388623a4482a2731df02fd17e3"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dh_referral",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "consumerInduced",
+        "financialServices",
+        "representedBenefitAfterContract",
+        "referralOrAssistance",
+        "contingentAfterContract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "consumerInduced"
+          },
+          {
+            "var": "financialServices"
+          },
+          {
+            "var": "representedBenefitAfterContract"
+          },
+          {
+            "var": "referralOrAssistance"
+          },
+          {
+            "var": "contingentAfterContract"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) prohibits inducing a consumer to acquire financial services by representing a post-contract benefit for referrals or assistance where receipt depends on a post-contract event.",
+      "passage_ids": [
+        "12DH(1)"
+      ]
+    }
+  ]
+}

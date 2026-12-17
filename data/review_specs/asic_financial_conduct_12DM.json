@@ -1,0 +1,137 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DM",
+  "provision_key": "v3:ade0459c8fd7c371ca30f104a2f1047803ea7a6516c37beaa9c3e378538e68fe",
+  "provision_sha256": "c17f6cf294321617728de6917f00acec8e6b2f1645da59522198e1f6a342bf78",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DM": {
+      "start": 0,
+      "end": 1607,
+      "sha256": "c17f6cf294321617728de6917f00acec8e6b2f1645da59522198e1f6a342bf78"
+    },
+    "12DM(1)": {
+      "start": 75,
+      "end": 280,
+      "sha256": "a563a5b043cb636792bea6cea23ebcb4e62fe0fe794c1db7ab2508b1df4961bc"
+    },
+    "12DM(1A)": {
+      "start": 281,
+      "end": 533,
+      "sha256": "63f849a6307a1f822a9edcd1a7eea4f29c56f94e79dc44a568211478e22fd276"
+    },
+    "12DM(1AA)": {
+      "start": 534,
+      "end": 932,
+      "sha256": "0a42b96b98cd86dea7f2bb7d832903f7a20477cef8e78ef5daf133d68f1ebe29"
+    },
+    "12DM(1AB)": {
+      "start": 933,
+      "end": 1203,
+      "sha256": "69f0ea94e75653d5e9fb256dc8fad0e017209feb8aa2de819b73ce2f6cb702fa"
+    },
+    "12DM(1B)": {
+      "start": 1204,
+      "end": 1399,
+      "sha256": "7a0d7d2aa076035bf7993bf4b48da714a532faa8feb81af9ef6e7016594e8195"
+    },
+    "12DM(4)": {
+      "start": 1400,
+      "end": 1607,
+      "sha256": "b32f835c0d357ed4a4e6929f8a9375024a7f3b6aa1a1287a040f0633405f29bd"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dm_assertion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "assertsPaymentRight",
+        "unsolicitedFinancialServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "assertsPaymentRight"
+          },
+          {
+            "var": "unsolicitedFinancialServices"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) prohibits asserting a right to payment for unsolicited financial services in trade or commerce, subject to (1A).",
+      "passage_ids": [
+        "12DM(1)"
+      ]
+    },
+    {
+      "id": "asic_12dm_assertion_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "reasonableCausePaymentRight"
+      ],
+      "formula": {
+        "var": "reasonableCausePaymentRight"
+      },
+      "review_note": "Subsection (1A) excludes (1) where there was reasonable cause to believe a right to payment existed.",
+      "passage_ids": [
+        "12DM(1A)"
+      ]
+    },
+    {
+      "id": "asic_12dm_invoice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1AA",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "sendsDocument",
+        "statesChargeUnsolicited",
+        "noCompliantWarning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "sendsDocument"
+          },
+          {
+            "var": "statesChargeUnsolicited"
+          },
+          {
+            "var": "noCompliantWarning"
+          }
+        ]
+      },
+      "review_note": "Subsection (1AA) covers sending an invoice or other document stating a charge for unsolicited financial services without the required warning.",
+      "passage_ids": [
+        "12DM(1AA)"
+      ]
+    },
+    {
+      "id": "asic_12dm_invoice_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1AB",
+      "boolean_inputs": [
+        "reasonableCausePaymentOrChargeRight"
+      ],
+      "formula": {
+        "var": "reasonableCausePaymentOrChargeRight"
+      },
+      "review_note": "Subsection (1AB) excludes (1AA) where there was reasonable cause to believe a right to the payment or charge existed.",
+      "passage_ids": [
+        "12DM(1AB)"
+      ]
+    }
+  ]
+}

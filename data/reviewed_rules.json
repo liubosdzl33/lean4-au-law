@@ -159838,6 +159838,250 @@
       "excerpt_sha256": "0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DE Offering rebates, gifts, prizes etc. / subsection (2C)"
+    },
+    {
+      "id": "asic_12dh_referral",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) prohibits inducing a consumer to acquire financial services by representing a post-contract benefit for referrals or assistance where receipt depends on a post-contract event.",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "consumerInduced",
+        "financialServices",
+        "representedBenefitAfterContract",
+        "referralOrAssistance",
+        "contingentAfterContract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "consumerInduced"
+          },
+          {
+            "var": "financialServices"
+          },
+          {
+            "var": "representedBenefitAfterContract"
+          },
+          {
+            "var": "referralOrAssistance"
+          },
+          {
+            "var": "contingentAfterContract"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DH",
+      "provision_key": "v3:b965f1f6cd8291fa545f9432cafb5f0a7cceef0844b0253a998d60d12cf2e304",
+      "extractor_version": 5,
+      "excerpt_sha256": "7afa979c865694a1fcdf48ae73ce9de8d6db5856a741306b996fcc0aa3d69ad8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DH Referral selling / subsection (1)"
+    },
+    {
+      "id": "asic_12di_intent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) assesses intent at acceptance of payment or other consideration for financial services.",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "acceptsConsideration",
+        "financialServices",
+        "intendsNoSupply",
+        "intendsMateriallyDifferent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "acceptsConsideration"
+          },
+          {
+            "var": "financialServices"
+          },
+          {
+            "or": [
+              {
+                "var": "intendsNoSupply"
+              },
+              {
+                "var": "intendsMateriallyDifferent"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DI",
+      "provision_key": "v3:b670fa282272495a07493e936f2a58c94731b981b86a2181605580d4031a0f10",
+      "extractor_version": 5,
+      "excerpt_sha256": "f63ed3fe2acb123fbf68cb550a5ec0e2a74dd85da4bff9257765d5c67a45ac36",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DI Accepting payment without intending or being able to supply as ordered / subsection (1)"
+    },
+    {
+      "id": "asic_12di_grounds",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) assesses reasonable grounds for believing at acceptance that supply cannot be made within the specified period or, absent one, a reasonable time.",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "acceptsConsideration",
+        "financialServices",
+        "reasonableGroundsUnableInTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "acceptsConsideration"
+          },
+          {
+            "var": "financialServices"
+          },
+          {
+            "var": "reasonableGroundsUnableInTime"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DI",
+      "provision_key": "v3:b670fa282272495a07493e936f2a58c94731b981b86a2181605580d4031a0f10",
+      "extractor_version": 5,
+      "excerpt_sha256": "f63ed3fe2acb123fbf68cb550a5ec0e2a74dd85da4bff9257765d5c67a45ac36",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DI Accepting payment without intending or being able to supply as ordered / subsection (3)"
+    },
+    {
+      "id": "asic_12dj_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) concerns physical force or undue harassment or coercion connected with supply, possible supply or payment for financial services by a consumer.",
+      "boolean_inputs": [
+        "forceHarassmentOrCoercion",
+        "consumerFinancialServicesConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "forceHarassmentOrCoercion"
+          },
+          {
+            "var": "consumerFinancialServicesConnection"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DJ",
+      "provision_key": "v3:14737e021a697bcd70cef61d6d3c71fdc6be77966535ddbcf85e035f5b704724",
+      "extractor_version": 5,
+      "excerpt_sha256": "583db1a3b4b48dc389a09d34101d52f2160efe8faa246fce3b426549d0cc8765",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DJ Harassment and coercion / subsection (1)"
+    },
+    {
+      "id": "asic_12dm_assertion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) prohibits asserting a right to payment for unsolicited financial services in trade or commerce, subject to (1A).",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "assertsPaymentRight",
+        "unsolicitedFinancialServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "assertsPaymentRight"
+          },
+          {
+            "var": "unsolicitedFinancialServices"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DM",
+      "provision_key": "v3:ade0459c8fd7c371ca30f104a2f1047803ea7a6516c37beaa9c3e378538e68fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17f6cf294321617728de6917f00acec8e6b2f1645da59522198e1f6a342bf78",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DM Assertion of right to payment for unsolicited financial services etc. / subsection (1)"
+    },
+    {
+      "id": "asic_12dm_assertion_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1A) excludes (1) where there was reasonable cause to believe a right to payment existed.",
+      "boolean_inputs": [
+        "reasonableCausePaymentRight"
+      ],
+      "formula": {
+        "var": "reasonableCausePaymentRight"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DM",
+      "provision_key": "v3:ade0459c8fd7c371ca30f104a2f1047803ea7a6516c37beaa9c3e378538e68fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17f6cf294321617728de6917f00acec8e6b2f1645da59522198e1f6a342bf78",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DM Assertion of right to payment for unsolicited financial services etc. / subsection (1A)"
+    },
+    {
+      "id": "asic_12dm_invoice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1AA) covers sending an invoice or other document stating a charge for unsolicited financial services without the required warning.",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "sendsDocument",
+        "statesChargeUnsolicited",
+        "noCompliantWarning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "sendsDocument"
+          },
+          {
+            "var": "statesChargeUnsolicited"
+          },
+          {
+            "var": "noCompliantWarning"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DM",
+      "provision_key": "v3:ade0459c8fd7c371ca30f104a2f1047803ea7a6516c37beaa9c3e378538e68fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17f6cf294321617728de6917f00acec8e6b2f1645da59522198e1f6a342bf78",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DM Assertion of right to payment for unsolicited financial services etc. / subsection (1AA)"
+    },
+    {
+      "id": "asic_12dm_invoice_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1AB) excludes (1AA) where there was reasonable cause to believe a right to the payment or charge existed.",
+      "boolean_inputs": [
+        "reasonableCausePaymentOrChargeRight"
+      ],
+      "formula": {
+        "var": "reasonableCausePaymentOrChargeRight"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DM",
+      "provision_key": "v3:ade0459c8fd7c371ca30f104a2f1047803ea7a6516c37beaa9c3e378538e68fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17f6cf294321617728de6917f00acec8e6b2f1645da59522198e1f6a342bf78",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DM Assertion of right to payment for unsolicited financial services etc. / subsection (1AB)"
     }
   ]
 }

@@ -24,6 +24,7 @@ MODELS = {
     "maintenance": ROOT / "reports/vic_maintenance_drafts.json",
     "safety_records": ROOT / "reports/vic_safety_records_drafts.json",
     "locks": ROOT / "reports/vic_locks_drafts.json",
+    "pets": ROOT / "reports/vic_pets_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -334,6 +335,39 @@ def cases():
            "Assume the applicant is a renter. A belief supports application only.")
 
 
+    yield ("pets", "71A", ["written", "tribunal", "given", "elapsed", "applied", "timely"],
+           lambda x: {"consent_given": x["written"], "tribunal_order": x["tribunal"],
+                      "request_made": x["given"], "application_made": x["applied"]},
+           lambda x: x["written"] or x["tribunal"] or
+                     (x["given"] and x["elapsed"] and not (x["applied"] and x["timely"])),
+           lambda x: f"petKeepingPermitted {b(x['written'])} {b(x['tribunal'])} "
+                     f"(consentDeemed {b(x['given'])} {b(x['elapsed'])} {b(x['applied'] and x['timely'])})",
+           "Consent given means written consent. Timeliness and elapsed time are separate findings.")
+    yield ("pets", "71B", ["form", "given"],
+           lambda x: {"form_approved": x["form"], "delivery_made": x["given"]},
+           lambda x: all(x.values()),
+           lambda x: f"requestCompliant {b(x['form'])} {b(x['given'])}",
+           "Delivery means giving the request to the provider.")
+    yield ("pets", "71C", ["given", "elapsed", "applied", "timely"],
+           lambda x: {"notice_given": x["given"], "application_submitted": x["applied"]},
+           lambda x: x["given"] and x["elapsed"] and not (x["applied"] and x["timely"]),
+           lambda x: f"consentDeemed {b(x['given'])} {b(x['elapsed'])} {b(x['applied'] and x['timely'])}",
+           "Notice means the request was given. Only a timely section 71D application prevents deeming after the period.")
+    yield ("pets", "71D", ["belief"],
+           lambda x: {"reasonably_believes_without_consent": x["belief"]},
+           lambda x: x["belief"],
+           lambda x: f"exclusionApplicationPermitted true {b(x['belief'])}",
+           "Assume the applicant is the provider. Belief concerns keeping the pet without consent.")
+    yield ("pets", "71E", ["reasonable", "petType", "premises", "appliances", "act", "prescribed", "other"],
+           lambda x: {"reasonableness_refusal": x["reasonable"], "renter_proposes_pet_type": x["petType"],
+                      "premises_character": x["premises"], "appliances_fixtures": x["appliances"],
+                      "refusing_permitted_by_act": x["act"], "prescribed_matters": x["prescribed"],
+                      "relevant_matters": x["other"]},
+           lambda x: x["reasonable"],
+           lambda x: f"orderPermitted true {b(x['reasonable'])} .refuseAndExclude",
+           "Assume an application under section 71D. The listed factors are permissive and do not all need to hold.")
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -362,7 +396,7 @@ def compare(verify_lean: bool) -> dict:
                          "provision": "ResidentialTenancyProvision",
                          "maintenance": "ResidentialTenancyMaintenance",
                          "safety_records": "ResidentialTenancySafetyRecords",
-                         "locks": "ResidentialTenancyLocks"}[source]
+                         "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -381,7 +415,8 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyProvision\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyMaintenance\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancySafetyRecords\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyLocks\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyLocks\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyPets\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -404,7 +439,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets")},
             "comparisons": rows}
 
 

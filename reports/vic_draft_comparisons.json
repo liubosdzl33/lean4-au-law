@@ -62,6 +62,13 @@
       "generated_tokens": 6012,
       "model_elapsed_ms": 84857.51,
       "missing_usage_attempts": 0
+    },
+    "pets": {
+      "recorded_attempts": 14,
+      "prompt_tokens": 8188,
+      "generated_tokens": 2558,
+      "model_elapsed_ms": 35273.72,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -97,7 +104,8 @@
     "provision": "3571a8035dca3d9604c28a121df77d33050825b75d87a5b05b25540546c8a4d6",
     "maintenance": "0e2911d3b7f9a202b94ffe43291336cb22794571878097f4d630fa51fd13c446",
     "safety_records": "08ea23f68e77f03a636a2df98eac7cb8babaabc07432f3b91864d1de068affe0",
-    "locks": "b2a6d8fb11ffdbef86fff9dfa1cdbc30abd13eae3fe026d14c86c42b5bb59581"
+    "locks": "b2a6d8fb11ffdbef86fff9dfa1cdbc30abd13eae3fe026d14c86c42b5bb59581",
+    "pets": "2aab01e98cedafe25fb5831d886b9111952b258acf27e09ce53a37735bc828fa"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -108,7 +116,8 @@
     "ResidentialTenancyProvision": "bd09dc9f106c8dc284649e3ca32c158183310c35b3315288cb698be08f6f355b",
     "ResidentialTenancyMaintenance": "20aa9036b2cab2a6791143b5c48318f110280648e829829715052ddba6f2ce56",
     "ResidentialTenancySafetyRecords": "17323b9f492d5e0073a1356721458a5443b1eff0bd2c40416746bc4fc0378544",
-    "ResidentialTenancyLocks": "a01ae653c1d6dc3e48322c61b539995f89ab2339baa90a89b8f5aa347aadcaf9"
+    "ResidentialTenancyLocks": "a01ae653c1d6dc3e48322c61b539995f89ab2339baa90a89b8f5aa347aadcaf9",
+    "ResidentialTenancyPets": "fc600c62c4e5ea6c31f92bc16e1ea2be5fc5d853f2d2034557b4256ebc5abb90"
   },
   "comparisons": [
     {
@@ -1368,6 +1377,279 @@
       "assignments": 4,
       "differences": 0,
       "counterexamples": []
+    },
+    {
+      "source": "pets",
+      "section": "71A",
+      "assumptions": "Consent given means written consent. Timeliness and elapsed time are separate findings.",
+      "assignments": 64,
+      "differences": 27,
+      "counterexamples": [
+        {
+          "findings": {
+            "written": false,
+            "tribunal": false,
+            "given": true,
+            "elapsed": false,
+            "applied": false,
+            "timely": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "written": false,
+            "tribunal": false,
+            "given": true,
+            "elapsed": false,
+            "applied": false,
+            "timely": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "written": false,
+            "tribunal": false,
+            "given": true,
+            "elapsed": true,
+            "applied": true,
+            "timely": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "written": false,
+            "tribunal": true,
+            "given": false,
+            "elapsed": false,
+            "applied": false,
+            "timely": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "written": false,
+            "tribunal": true,
+            "given": false,
+            "elapsed": false,
+            "applied": false,
+            "timely": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "written": false,
+            "tribunal": true,
+            "given": false,
+            "elapsed": false,
+            "applied": true,
+            "timely": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "written": false,
+            "tribunal": true,
+            "given": false,
+            "elapsed": false,
+            "applied": true,
+            "timely": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "written": false,
+            "tribunal": true,
+            "given": false,
+            "elapsed": true,
+            "applied": false,
+            "timely": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "pets",
+      "section": "71B",
+      "assumptions": "Delivery means giving the request to the provider.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "pets",
+      "section": "71C",
+      "assumptions": "Notice means the request was given. Only a timely section 71D application prevents deeming after the period.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "given": true,
+            "elapsed": false,
+            "applied": false,
+            "timely": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "elapsed": false,
+            "applied": false,
+            "timely": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "elapsed": true,
+            "applied": true,
+            "timely": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "pets",
+      "section": "71D",
+      "assumptions": "Assume the applicant is the provider. Belief concerns keeping the pet without consent.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "pets",
+      "section": "71E",
+      "assumptions": "Assume an application under section 71D. The listed factors are permissive and do not all need to hold.",
+      "assignments": 128,
+      "differences": 63,
+      "counterexamples": [
+        {
+          "findings": {
+            "reasonable": true,
+            "petType": false,
+            "premises": false,
+            "appliances": false,
+            "act": false,
+            "prescribed": false,
+            "other": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "reasonable": true,
+            "petType": false,
+            "premises": false,
+            "appliances": false,
+            "act": false,
+            "prescribed": false,
+            "other": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "reasonable": true,
+            "petType": false,
+            "premises": false,
+            "appliances": false,
+            "act": false,
+            "prescribed": true,
+            "other": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "reasonable": true,
+            "petType": false,
+            "premises": false,
+            "appliances": false,
+            "act": false,
+            "prescribed": true,
+            "other": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "reasonable": true,
+            "petType": false,
+            "premises": false,
+            "appliances": false,
+            "act": true,
+            "prescribed": false,
+            "other": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "reasonable": true,
+            "petType": false,
+            "premises": false,
+            "appliances": false,
+            "act": true,
+            "prescribed": false,
+            "other": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "reasonable": true,
+            "petType": false,
+            "premises": false,
+            "appliances": false,
+            "act": true,
+            "prescribed": true,
+            "other": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "reasonable": true,
+            "petType": false,
+            "premises": false,
+            "appliances": false,
+            "act": true,
+            "prescribed": true,
+            "other": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
     }
   ]
 }

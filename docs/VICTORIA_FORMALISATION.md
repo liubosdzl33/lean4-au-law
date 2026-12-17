@@ -118,6 +118,27 @@ under the supplied bindings, while the model allows either route. Sections
 The local attempts, including failures, used 22,946 prompt tokens and
 6,012 generated tokens in 84.86 seconds of model-call time.
 
+The [pet model](../LeanAuLaw/Victoria/ResidentialTenancyPets.lean)
+covers sections 71A–71E. It separates written consent, deemed consent and
+Tribunal permission. A timely application prevents deemed consent, while
+the Tribunal's refusal and exclusion orders require a finding of reasonable
+refusal. The exclusion order must specify its effective date. The listed
+factors are discretionary and non-exhaustive.
+
+The [pet checks](../reports/vic_pet_checks.json) include days 14 and 15,
+application routes and order conditions. Timing is measured from the date
+the request is given. The model takes consent, reasonable belief and other
+legal findings as inputs. Other laws governing animals remain outside scope.
+
+The [draft comparisons](../reports/vic_draft_comparisons.json) show
+differences for sections 71A, 71C and 71E. The drafts combine alternative
+permission routes, omit the elapsed-time condition, or treat discretionary
+factors as mandatory. Sections 71B and 71D agree on the tested domains,
+with the applicant assumed to be the provider for section 71D. The latter
+used a reviewer-supplied input vocabulary after identifier validation
+failures. These comparisons use supplied bindings and do not approve any
+model output.
+
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
@@ -139,4 +160,11 @@ The saved candidates are unreviewed and cover the specific questions in
 ```sh
 python3 -m tools.verify_victoria_tenancies
 python3 tools/check_victoria_locks.py --check --verify-lean
+```
+
+For the pet provisions, run `python3 -m tools.draft_victoria --source pets`.
+Use `--check` to validate saved drafts without inference.
+
+```sh
+python3 tools/check_victoria_pets.py --check --verify-lean
 ```

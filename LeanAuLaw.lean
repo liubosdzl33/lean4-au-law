@@ -424,3 +424,4 @@ import LeanAuLaw.Commonwealth.FairWorkWageDeductions
 import LeanAuLaw.Commonwealth.CriminalHearsay
 
 import LeanAuLaw.Victoria.ResidentialTenancyLocks
+import LeanAuLaw.Victoria.ResidentialTenancyPets

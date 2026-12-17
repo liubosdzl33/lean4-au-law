@@ -5,7 +5,9 @@ from unittest.mock import patch
 import json
 from hashlib import sha256
 
-from tools.propose_boolean_rule import focused_span, focus_lines, lean_candidate, main, validate_candidate
+from tools.propose_boolean_rule import (
+    SCHEMA, focused_span, focus_lines, lean_candidate, main, validate_candidate, vocabulary_schema,
+)
 from tools.run_candidate_batch import verify_record
 
 
@@ -25,6 +27,17 @@ def candidate():
 
 
 class BooleanCandidateTests(unittest.TestCase):
+    def test_vocabulary_restricts_inputs_and_literals_without_mutating_schema(self):
+        names = ("provider", "reasonable_belief")
+        schema = vocabulary_schema(SCHEMA, names)
+        self.assertEqual(schema["properties"]["inputs"]["items"]["enum"], list(names))
+        literal = schema["properties"]["any_of"]["items"]["items"]["properties"]["input"]
+        self.assertEqual(literal["enum"], list(names))
+        self.assertNotIn("enum", SCHEMA["properties"]["inputs"]["items"])
+        for invalid in ((), ("provider", "provider"), ("BadName",)):
+            with self.assertRaises(ValueError):
+                vocabulary_schema(SCHEMA, invalid)
+
     def test_exhausted_attempts_preserve_usage(self):
         source = {"key": "test-source", "sha256": "a" * 64}
         provision = {"label": "1", "provision_key": "v3:test", "text": TEXT}

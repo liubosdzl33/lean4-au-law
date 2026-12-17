@@ -4443,3 +4443,15 @@ The [local draft comparisons](vic_draft_comparisons.json) found one
 difference in 32 assignments for section 70 and two in 64 for section
 70A. The differences concern door capability and alternative eligibility
 routes. They are draft encoding errors under the supplied bindings.
+
+## Victorian tenancy pets
+
+The [pet checks](vic_pet_checks.json) cover 64 assignments and boundary
+cases for the 14-day period. A timely application prevents deemed consent.
+A refusal and exclusion order requires a finding of reasonable refusal
+and an exclusion order must specify its effective date.
+
+The [local draft comparisons](vic_draft_comparisons.json) show discrepancies
+in sections 71A, 71C and 71E under the supplied bindings. The draft errors
+concern alternative consent routes, timing and discretionary factors.
+These findings concern the encodings and do not establish statutory conflicts.

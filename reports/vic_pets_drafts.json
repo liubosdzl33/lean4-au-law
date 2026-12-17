@@ -1,0 +1,552 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "71A": "When may a renter keep a pet under section 71A? Focus on express permission routes.",
+      "71B": "What form and delivery does a request under section 71B require?",
+      "71C": "When is a provider taken to have consented under section 71C(2)?",
+      "71D": "When may a provider apply to exclude a pet under section 71D(2)?",
+      "71E": "When may the Tribunal make the refusal and exclusion orders in section 71E(1)(b)?"
+    }
+  },
+  "drafts": {
+    "71A": {
+      "binding": {
+        "section": "71A",
+        "text_sha256": "8dcfa52ba33daa16c87fa2ba00913b7177b61d8765ae2687281426e6a2d2bd18"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2318.01,
+            "prompt_sha256": "5f336f8e9d788c981088b2b8c7fce7a071fa6e546e85dcd2780fb48c483924e3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 629,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 136999064
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_renter_keep_pet",
+        "meaning": "true means the renter is permitted to keep a pet under section 71A",
+        "inputs": [
+          "consent_given",
+          "tribunal_order",
+          "request_made",
+          "application_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consent_given",
+              "value": true
+            },
+            {
+              "input": "tribunal_order",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "request_made",
+              "value": true
+            },
+            {
+              "input": "application_made",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "consent_default",
+          "timeframe_for_response"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "consent_given"
+              },
+              {
+                "var": "tribunal_order"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "request_made"
+              },
+              {
+                "not": {
+                  "var": "application_made"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 579,
+        "end": 733,
+        "sha256": "5d1de6c9f05d8785a52e2ae4d23c58243a9d3c687638865fe8e3f8d2ea4b7677",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_renter_keep_pet (arg_consent_given arg_tribunal_order arg_request_made arg_application_made : Bool) : Bool :=\n  ((arg_consent_given && arg_tribunal_order) || (arg_request_made && (!arg_application_made)))\ntheorem candidate_can_renter_keep_pet_has_true_case : candidate_can_renter_keep_pet false false true false = true := by decide\ntheorem candidate_can_renter_keep_pet_has_false_case : candidate_can_renter_keep_pet false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "71B": {
+      "binding": {
+        "section": "71B",
+        "text_sha256": "371b37b571f16ae8324c07b8ceaf56a530c5690d550c202eb399d0bad2f616f5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2483.71,
+            "prompt_sha256": "0fe623566e7babf4de40de59a07d926967ce86fcfa31e3871464249ee647509a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 439,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 131891803
+          }
+        }
+      ],
+      "candidate": {
+        "name": "request_form_delivery",
+        "meaning": "true means the request is in the form approved by the Director and delivered to the residential rental provider",
+        "inputs": [
+          "form_approved",
+          "delivery_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "form_approved",
+              "value": true
+            },
+            {
+              "input": "delivery_made",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "does not model the content of the approved form",
+          "does not model the method of delivery",
+          "does not model the timing of the request"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "form_approved"
+          },
+          {
+            "var": "delivery_made"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 271,
+        "end": 444,
+        "sha256": "380512837ecf9078c687290f77bd9d78693336c63e10929fdf37d42a67f7ed2c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_request_form_delivery (arg_form_approved arg_delivery_made : Bool) : Bool :=\n  (arg_form_approved && arg_delivery_made)\ntheorem candidate_request_form_delivery_has_true_case : candidate_request_form_delivery true true = true := by decide\ntheorem candidate_request_form_delivery_has_false_case : candidate_request_form_delivery false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "71C": {
+      "binding": {
+        "section": "71C",
+        "text_sha256": "e21129a8da5f9a245f1dc4f7c2de7ef5aad629a833862bc10a4dfe9aa9876986"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2412.09,
+            "prompt_sha256": "4ce6d68bc98ee6b48d5380608729facb6abcfc81ba34d2fc6fb673b095621828",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 492,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 133054117
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provider_consent_taken",
+        "meaning": "true means the provider is taken to have consented to the keeping of a pet",
+        "inputs": [
+          "notice_given",
+          "application_submitted"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "application_submitted",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "the 14-day period is not modeled",
+          "definition of 'unreasonable refusal' is not modeled",
+          "the Tribunal's role is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "not": {
+              "var": "application_submitted"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 391,
+        "end": 619,
+        "sha256": "4ccf2d9c5eeebb490c4def0e150c19501e9ad3cae025cd1d845e5622bbcb2beb",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provider_consent_taken (arg_notice_given arg_application_submitted : Bool) : Bool :=\n  (arg_notice_given && (!arg_application_submitted))\ntheorem candidate_provider_consent_taken_has_true_case : candidate_provider_consent_taken true false = true := by decide\ntheorem candidate_provider_consent_taken_has_false_case : candidate_provider_consent_taken false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "71D": {
+      "binding": {
+        "section": "71D",
+        "text_sha256": "afed610988e01d50f97e001ce33cec04a86e62c3d893ec685f8a372acabd8932"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2229.76,
+            "prompt_sha256": "14bd89e4c5f27a8ddf74ea7c22c4d39f49bf3b17e0e7b0b2c1a6c0fe72aad826",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 567,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 133192218
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2451.56,
+            "prompt_sha256": "2b56e93a75a1a9d087416eb380c9075591cda5651ea204b4f2b56e217200719f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 584,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 130764102
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2603.77,
+            "prompt_sha256": "2b56e93a75a1a9d087416eb380c9075591cda5651ea204b4f2b56e217200719f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 584,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 131592959
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2235.26,
+            "prompt_sha256": "14bd89e4c5f27a8ddf74ea7c22c4d39f49bf3b17e0e7b0b2c1a6c0fe72aad826",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 567,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 129767592
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2457.08,
+            "prompt_sha256": "2b56e93a75a1a9d087416eb380c9075591cda5651ea204b4f2b56e217200719f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 584,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 137585182
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2483.0,
+            "prompt_sha256": "2b56e93a75a1a9d087416eb380c9075591cda5651ea204b4f2b56e217200719f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 584,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 129828135
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1942.05,
+            "prompt_sha256": "14bd89e4c5f27a8ddf74ea7c22c4d39f49bf3b17e0e7b0b2c1a6c0fe72aad826",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 567,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 135982669
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2356.1,
+            "prompt_sha256": "2b56e93a75a1a9d087416eb380c9075591cda5651ea204b4f2b56e217200719f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 584,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 132056534
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2497.06,
+            "prompt_sha256": "2b56e93a75a1a9d087416eb380c9075591cda5651ea204b4f2b56e217200719f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 584,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 126109062
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2258.0,
+            "prompt_sha256": "5029b25d64e599144302f5c940dce03cbc9e2f1ecd7d4a50b5a373a25a8abf91",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 582,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 129690676,
+            "input_vocabulary": [
+              "provider",
+              "reasonably_believes_without_consent"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provider_can_apply_to_exclude_pet",
+        "meaning": "true means the provider may apply to exclude a pet under section 71D(2) of the Residential Tenancies Act 1997",
+        "inputs": [
+          "reasonably_believes_without_consent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonably_believes_without_consent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14",
+        "limitations": [
+          "the provider must apply to the Tribunal",
+          "the provider must have reasonable belief without consent",
+          "the application is under section 71D(2)",
+          "the Tribunal must determine reasonableness"
+        ]
+      },
+      "formula": {
+        "var": "reasonably_believes_without_consent"
+      },
+      "evidence": {
+        "start": 553,
+        "end": 783,
+        "sha256": "cdf169f906bce7ecc36c174760fe38bcef0cee13f24e934f3fe4ea0efc032598",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provider_can_apply_to_exclude_pet (arg_reasonably_believes_without_consent : Bool) : Bool :=\n  arg_reasonably_believes_without_consent\ntheorem candidate_provider_can_apply_to_exclude_pet_has_true_case : candidate_provider_can_apply_to_exclude_pet true = true := by decide\ntheorem candidate_provider_can_apply_to_exclude_pet_has_false_case : candidate_provider_can_apply_to_exclude_pet false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "71E": {
+      "binding": {
+        "section": "71E",
+        "text_sha256": "fd87c805b2ae9c81fc105a871804ddd6b8cc38e2bbdb1aa3f0c6111355f1fa10"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4546.27,
+            "prompt_sha256": "ea42a2ad4ccb74f652d3319d8015fae9e6ca777b9ef5f113310598d59faa1c09",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 841,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 299,
+            "load_duration_ns": 139749529
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_refuse_and_exclude_pet",
+        "meaning": "true means the Tribunal may make the refusal and exclusion orders in section 71E(1)(b) when it is reasonable to refuse consent to the keeping of the pet on the rented premises",
+        "inputs": [
+          "reasonableness_refusal",
+          "renter_proposes_pet_type",
+          "premises_character",
+          "appliances_fixtures",
+          "refusing_permitted_by_act",
+          "prescribed_matters",
+          "relevant_matters"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonableness_refusal",
+              "value": true
+            },
+            {
+              "input": "renter_proposes_pet_type",
+              "value": true
+            },
+            {
+              "input": "premises_character",
+              "value": true
+            },
+            {
+              "input": "appliances_fixtures",
+              "value": true
+            },
+            {
+              "input": "refusing_permitted_by_act",
+              "value": true
+            },
+            {
+              "input": "prescribed_matters",
+              "value": true
+            },
+            {
+              "input": "relevant_matters",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10, L11",
+        "limitations": [
+          "the Tribunal's discretion is not explicitly modeled",
+          "the definition of 'reasonable' is not quantified",
+          "the interaction between factors is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableness_refusal"
+          },
+          {
+            "var": "renter_proposes_pet_type"
+          },
+          {
+            "var": "premises_character"
+          },
+          {
+            "var": "appliances_fixtures"
+          },
+          {
+            "var": "refusing_permitted_by_act"
+          },
+          {
+            "var": "prescribed_matters"
+          },
+          {
+            "var": "relevant_matters"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 595,
+        "end": 760,
+        "sha256": "5b225656a5bf2950b22902e1398cd4e5167d617fcae4c54ce851fde18cdbdab8",
+        "truth_table_rows": 128,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_refuse_and_exclude_pet (arg_reasonableness_refusal arg_renter_proposes_pet_type arg_premises_character arg_appliances_fixtures arg_refusing_permitted_by_act arg_prescribed_matters arg_relevant_matters : Bool) : Bool :=\n  (arg_reasonableness_refusal && arg_renter_proposes_pet_type && arg_premises_character && arg_appliances_fixtures && arg_refusing_permitted_by_act && arg_prescribed_matters && arg_relevant_matters)\ntheorem candidate_can_refuse_and_exclude_pet_has_true_case : candidate_can_refuse_and_exclude_pet true true true true true true true = true := by decide\ntheorem candidate_can_refuse_and_exclude_pet_has_false_case : candidate_can_refuse_and_exclude_pet false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

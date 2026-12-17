@@ -1,0 +1,178 @@
+{
+  "source_key": "sa-freedom-of-information-act-1991",
+  "version_id": "21.10.2021",
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf",
+  "extractor_version": 1,
+  "sections": {
+    "12": {
+      "title": "Right of access to agencies' documents",
+      "text_sha256": "8725d7406ae81cfe1f95586c95d78238d0ce2442388fed860bb62428ceecfc5c",
+      "subsections": {}
+    },
+    "13": {
+      "title": "Applications for access to agencies' documents",
+      "text_sha256": "fe71852218a7c6dc900871ced65690eb7946862b74efd8b88ff20f37a53da607",
+      "subsections": {}
+    },
+    "14": {
+      "title": "Applications to be dealt with by certain persons and within certain time",
+      "text_sha256": "708eeba600c89aa5eaa57bff2d3276ad292f6ecc41f4ab0db2b5372048868b18",
+      "subsections": {
+        "1": "f65f0748c201d9b40afc4a28b7771500514b9a98c4a304610d8f5f76fb1f56d3",
+        "2": "0a5f1ca38d7a93206588ff9bba0583193cb43ed3f998f92cb44f195c4d7ca527"
+      }
+    },
+    "14A": {
+      "title": "Extension of time limit",
+      "text_sha256": "bca38067d6b8d3e85b4ebad32158486ae38ebc4a0080b9c612000a79965e64be",
+      "subsections": {
+        "1": "c20a14e23cbc92669a19e697ced916eb580c24184a79b3eb9b4313d16620a121",
+        "2": "5a5cddf00623c6d53114b43d3ba526149347a723e4714bf833d7a8bd32f729c9",
+        "3": "b6712d62678506e812caaedfc69aa3e0e71ceefb6b5d3bdf1f399c3457c76297",
+        "4": "48579ecb1583ad6cb668bd8f2157ceab45ebe4f4a8d2a91a1bf66c5fca4e93a9",
+        "5": "c7f17d0667686f54540f8feda68a7b95e89954bf2737444e341a69ee800c6c51"
+      }
+    },
+    "15": {
+      "title": "Incomplete and wrongly directed applications",
+      "text_sha256": "8e5b30cc3389be12578026680625d2d6c0bfff74232d25d8e9c877d21e03c3a5",
+      "subsections": {}
+    },
+    "16": {
+      "title": "Transfer of applications",
+      "text_sha256": "3c3d2ba7560e239c6ba293e01b0388127c2f6590cbe78ca2b1353412cacf7987",
+      "subsections": {
+        "1": "b0ddd0ecc03dd59b9f2f957dd13d89ccd4fa20d7b6f584a1366380259f3fc6cb",
+        "2": "e99e98b01da674e600b321b097cde00e77e398b00f972318c5b1134ae7ef6e06",
+        "3": "80953f7dce05094ea5eca26fce76c028918444bdef686c43c74691accad00a70",
+        "4": "dd6356b34f14a095101a034564aec319a434c1e55391a2467f03722ef85febca",
+        "5": "643a2c088cdf44a84490172d4f9c2b171de1a9170e60864aabc7efa735c35cd5",
+        "6": "cd9d7c7f6f2cc0c6baa3fa23b4e56ab0c37408da34b9ab8052812e754c10177e"
+      }
+    },
+    "18": {
+      "title": "Agencies may refuse to deal with certain applications",
+      "text_sha256": "7aa4e8bd63802f7b91b9819a9d05e10a34279fd5beddb3520b45a4c7a2befcc4",
+      "subsections": {
+        "1": "ed8d299a6ddd52e1042b04276b3430a2f789a5ad134180a17e20ce46a5168965",
+        "2": "daa320da0195194694206e2258af13d50fad936233fcbbe8083e3d6633479315",
+        "2a": "982f3a7373cc6a1ff745a0c109805c357bb8c06cb3be42e6731c0f98431b4577",
+        "3": "496669f9712d036a8220a4aac7a5064a8f377fb35096a8e689683d8564186508",
+        "4": "5409c23da5c75ab744ba7fa6e81b99db4525a3637e33ffbe12da1bc50beb3730",
+        "5": "b3eda2c392f7e78536436e24ea6d98ecbdfdf6550b0575273129c1ed9a079c46",
+        "6": "b044407687d46deb088e91d4f77fde77f6da3094ed8558fbac66dbb0297ece53",
+        "7": "c9db315ac74e50325c1c4ccf27c47dbd0c8bdaa496ae57ec685bc7dfe2bf226f",
+        "8": "e94d4dd302520d7f8c83745e0983eea9d43c80371fbacbb3d3cbe87927c22b6b"
+      }
+    },
+    "19": {
+      "title": "Determination of applications",
+      "text_sha256": "d849448de79a428b273a959e06b0e3cfd497b187d59593e6d98699049c415da1",
+      "subsections": {
+        "1": "e779b2f089ed06eb39f479331a0c2c3d824e9c68614e733082bcc6e815465ba8",
+        "2": "a72614f746f4af204b5ca73bafcbc02cef889fa4a4a89d0c802abedfb3f1d954",
+        "2a": "04c70d80e530aa3db4db9ed90592fc4c318b9ba18819dfe3273c062d9eef379e",
+        "3": "ebd3ae0d16262aaecbfa8802a655337448b76bb91e09d1dfcf511af132496803"
+      }
+    },
+    "20": {
+      "title": "Refusal of access",
+      "text_sha256": "1168d0cfe403fd4edd4701f0cda647a7da5608ad27ebe28960a6fc5c251dc508",
+      "subsections": {
+        "1": "f8fdcba05019d84070deae7c6f7315ecb95a4ca73c5c20886f81eca25ba297c8",
+        "2": "a8977778297250dd4ca2b4fed5acf0a385589c26628e6394f997ec12e9f122ee",
+        "4": "3f19bb7ee76ffc28118581ce34e737cf6774efb2c35882b434c754b2ca517b2b"
+      }
+    },
+    "21": {
+      "title": "Deferral of access",
+      "text_sha256": "3e055e0a8edd890926e29a040b7d9e8f37b344f0a797f168c7f527e5e4dc4a0a",
+      "subsections": {
+        "1": "ddf3b8d412e542415a12b790e1980cecd2dad38cc2a844cd30fe0991b42b00da",
+        "1a": "62bdcaff18a10c5ae31f34d18bd05a9a1710c0a3297612aea3b8ad1fdf0aa91c",
+        "2": "29e6035967b9f94d31dee15c0d1dade1e1df385b9705b9f5c3e663d4e2834c87",
+        "3": "456a5af07bc59e511686e603632d320030c496bdca7885de3c3e89ed22e8fcd9"
+      }
+    },
+    "29": {
+      "title": "Internal review",
+      "text_sha256": "a9f9fd845376de4e03472ca5a07d9069e548d25ace6c60cf450168fe9801914b",
+      "subsections": {
+        "1": "cb4b6f841dabfdc94dd132a0c1014c236d84009fe7ae3d91492901dc8107c15c",
+        "2": "c09b8b11ed89b7d6b9b88bd9220881d505dfe95c1831618ddc6e09875d0c7323",
+        "3": "48e7ff99a2cbd0fe7589ee3b3096221f9518efea8db6e1cae07cdaec473fb76d",
+        "4": "99a399be9ee295e206b9cc8096c4252110e5984810b78c572ce0a2319b09cb1a",
+        "5": "fd289c7f436266fb552edc7e219f2746e467f0af4f68177db2a05c5413f90013",
+        "6": "095150a0fc6b1dd0681aad6e5f84e62c1ffed0e86456caef2df976498e0e6a1d"
+      }
+    },
+    "30": {
+      "title": "Right to apply for amendment of agencies' records",
+      "text_sha256": "a4fc6367539c14cf8ec4c54251d2ace635cd1f8c5a07b5066a47f0a2bd533525",
+      "subsections": {}
+    },
+    "31": {
+      "title": "Applications for amendment of agencies' records",
+      "text_sha256": "eac41d848790185bf8b868c200ad12661926451c94254f878ddb0939f10fdf27",
+      "subsections": {}
+    },
+    "32": {
+      "title": "Persons by whom applications to be dealt with etc",
+      "text_sha256": "0c5e8dfc3da49624fca701e4c509cf1a0a25dfb808df8d447d76d4b58d60c618",
+      "subsections": {
+        "1": "f65f0748c201d9b40afc4a28b7771500514b9a98c4a304610d8f5f76fb1f56d3",
+        "2": "0a5f1ca38d7a93206588ff9bba0583193cb43ed3f998f92cb44f195c4d7ca527"
+      }
+    },
+    "33": {
+      "title": "Incomplete applications",
+      "text_sha256": "4b672fd8959923ebbff1b28071eeb10ca6b0ce6d8fc9a0a74d61b56b24f15190",
+      "subsections": {}
+    },
+    "34": {
+      "title": "Determination of applications",
+      "text_sha256": "0c5b3cca0fe0f68b0900ff331e9ebed0e059623d695cc5ee957f5777894b1e07",
+      "subsections": {
+        "1": "00b57ca2d7e8468d6e7d0c04d02f7ce11eaeb6af088372dee87631b15dae6948",
+        "2": "75267572f5981a2fbe2ffdcd2fddf1f46e520391b5548f6382826bfa1fe2d067"
+      }
+    },
+    "35": {
+      "title": "Refusal to amend records",
+      "text_sha256": "40a30036aff29990376a03b06bb4fe134f514876109dc24a429d7cf9924bf22c",
+      "subsections": {}
+    },
+    "37": {
+      "title": "Notations to be added to records",
+      "text_sha256": "516d0c47c5d5eb9b6db37aae128cccc29786289d4bdbbd0acd9dd45a668955ed",
+      "subsections": {
+        "1": "d180d44766babd8a642d04234ff7cfeec7fb6620b97db519c4dcf2f6388357f8",
+        "2": "6befa6cc01f471b0587cbc7be733f55cd5b866ed8af97bcbe22b21ef5010eb3d",
+        "3": "d84423673453a85d9e37819d74c18ff80f68c35a8684c3aac6197f06d60a2c2e",
+        "4": "087dcfe5702aa95aa9cf0e9cd10fa237894c58717d3f7dc7bcf04142a9a91be0"
+      }
+    },
+    "38": {
+      "title": "Internal review",
+      "text_sha256": "9d91e1aafbadd4fd02665168a222b82e70c3719c99dc052744a5aa2d94b532f8",
+      "subsections": {
+        "1": "4b42f0cbe1179d32935745d91a15e2f11a5e06c2f25a0eb2f725757ab50ca3a5",
+        "2": "4506f1991b238122c8cfe39b70fec0a7ae11f9eb79147e3eb7788bf0aa2a6343",
+        "3": "14f207affa22d2f1901d779ad20aa993097921e28a7a199cfd0d6ea561f5e008",
+        "4": "8b09abb47c74ad4194fe793ed9bcf9201b838f9bb92b150fb17570967022a7f6",
+        "5": "a997d15fe599949a341fee6efffe2cee6db809903991c75f5c741758eca46a6f"
+      }
+    },
+    "48": {
+      "title": "Burden of proof",
+      "text_sha256": "4b836a5c1fa31680d5e1b50960bcc084b3434416e13f07410a1b566f3d06bf35",
+      "subsections": {}
+    },
+    "49": {
+      "title": "Agency taken to have made determinations",
+      "text_sha256": "561da4fb465d600f34f76810675fb27c79dcea5338ee9795fb83ce6e7e28c56c",
+      "subsections": {}
+    }
+  }
+}

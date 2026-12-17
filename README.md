@@ -208,3 +208,5 @@ For the Privacy Act notification sequence and secrecy exceptions, see the
 See the [Commissioner declaration guide](docs/DATA_BREACH_COMMISSIONER.md) for section 26WQ.
 
 For selected South Australian interpretation rules and reproduction steps, see [Legislation Interpretation Act 2021](docs/SA_LEGISLATION_INTERPRETATION.md).
+
+See the [South Australian freedom of information model](docs/SA_FREEDOM_OF_INFORMATION.md) for coverage and reproduction steps.

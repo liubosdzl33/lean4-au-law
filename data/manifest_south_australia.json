@@ -54,6 +54,23 @@
         "pdf_snapshot_date": "2026-11-20",
         "listed_version_date": "2025-11-20"
       }
+    },
+    {
+      "key": "sa-freedom-of-information-act-1991",
+      "title": "Freedom of Information Act 1991",
+      "official_item_path": "/C/A/freedom-of-information-act-1991",
+      "version_id": "21.10.2021",
+      "version_date": "2021-10-21",
+      "status": "Current (Authorised)",
+      "status_as_at": "2026-12-17",
+      "format": "pdf",
+      "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf",
+      "sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+      "source_bytes": 475828,
+      "page_count": 50,
+      "local_cache_path": "~/.cache/lean-au-law/sources/south-australia/freedom-of-information-act-1991/current-auth.pdf",
+      "cached_outside_repository": true,
+      "source_notice": "The official authorised PDF states publication under the Legislation Revision and Publication Act 2002."
     }
   ]
 }

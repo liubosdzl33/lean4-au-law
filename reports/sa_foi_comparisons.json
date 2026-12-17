@@ -1,0 +1,260 @@
+{
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "model_sha256": "284d268ad43d0396cd3210519323187a402b8c172accf9239523ca9b2c56710d",
+  "pins_sha256": "f536fa9259188a18a54c2aac7235963fc45ae93737dfa6623bae21140dd6a0d6",
+  "drafts_sha256": "d5d2684e752060888d35d30b2dc68a6e08a09fbc1fd764b5d94b4f09fca9fc9a",
+  "comparisons": [
+    {
+      "clause": "13",
+      "assignments": 64,
+      "differences": 0,
+      "assumptions": "This is an access request. The fee finding means the prescribed fee requirement is met.",
+      "counterexamples": []
+    },
+    {
+      "clause": "14A(1)",
+      "assignments": 32,
+      "differences": 6,
+      "assumptions": "The principal officer is satisfied of the findings. This compares the grounds only.",
+      "counterexamples": [
+        {
+          "findings": {
+            "application_for_large_number_of_documents": false,
+            "search_large_quantity_of_information": true,
+            "unreasonably_divert_resources": true,
+            "consultation_required_division_2": false,
+            "not_reasonably_practicable_division_2": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "application_for_large_number_of_documents": false,
+            "search_large_quantity_of_information": true,
+            "unreasonably_divert_resources": true,
+            "consultation_required_division_2": false,
+            "not_reasonably_practicable_division_2": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "application_for_large_number_of_documents": false,
+            "search_large_quantity_of_information": true,
+            "unreasonably_divert_resources": true,
+            "consultation_required_division_2": true,
+            "not_reasonably_practicable_division_2": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "application_for_large_number_of_documents": true,
+            "search_large_quantity_of_information": false,
+            "unreasonably_divert_resources": true,
+            "consultation_required_division_2": false,
+            "not_reasonably_practicable_division_2": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "application_for_large_number_of_documents": true,
+            "search_large_quantity_of_information": false,
+            "unreasonably_divert_resources": true,
+            "consultation_required_division_2": false,
+            "not_reasonably_practicable_division_2": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "14A(3)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "If given, written notice is on day zero. All other extension and notice requirements are met.",
+      "counterexamples": []
+    },
+    {
+      "clause": "14A(4)",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "The extension and notice are otherwise valid and timely.",
+      "counterexamples": []
+    },
+    {
+      "clause": "16(1)",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "If not held, the other agency is known to hold it. Relatedness is to that other agency.",
+      "counterexamples": [
+        {
+          "findings": {
+            "document_not_held": false,
+            "document_more_closely_related": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "document_not_held": true,
+            "document_more_closely_related": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "18(2a)",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "Both findings represent the agency's opinion under subsection 2a.",
+      "counterexamples": [
+        {
+          "findings": {
+            "pattern_of_abuse": false,
+            "purpose_other_than_access": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "pattern_of_abuse": true,
+            "purpose_other_than_access": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "19(2)",
+      "assignments": 8,
+      "differences": 1,
+      "assumptions": "The deadline has passed and no determination was made within the applicable period.",
+      "counterexamples": [
+        {
+          "findings": {
+            "period_extended_by_14a": true,
+            "failed_to_determine_within_extended_period": false,
+            "failed_to_determine_within_30_days": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "20(2)",
+      "assignments": 8,
+      "differences": 6,
+      "assumptions": "The document predates 1987. Necessity means understanding another document already accessed. Age is measured from the end of its calendar year.",
+      "counterexamples": [
+        {
+          "findings": {
+            "document_personal_affairs": false,
+            "document_reasonably_necessary": false,
+            "document_age_20_years": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "document_personal_affairs": false,
+            "document_reasonably_necessary": true,
+            "document_age_20_years": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "document_personal_affairs": false,
+            "document_reasonably_necessary": true,
+            "document_age_20_years": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "document_personal_affairs": true,
+            "document_reasonably_necessary": false,
+            "document_age_20_years": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "document_personal_affairs": true,
+            "document_reasonably_necessary": false,
+            "document_age_20_years": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "20(4)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Access is to an edited copy with exempt matter deleted. The agency has the required indication of the applicant's wishes.",
+      "counterexamples": []
+    },
+    {
+      "clause": "29(6)",
+      "assignments": 8,
+      "differences": 2,
+      "assumptions": "The determination otherwise qualifies for internal review. The responsible body is one to which the principal officer is responsible.",
+      "counterexamples": [
+        {
+          "findings": {
+            "principal_officer_made": false,
+            "direction_of_principal_officer": true,
+            "direction_of_responsible_body": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "principal_officer_made": true,
+            "direction_of_principal_officer": false,
+            "direction_of_responsible_body": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "30",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "Access was given to the person. The final finding represents the person's opinion, and only incomplete or incorrect information is compared.",
+      "counterexamples": []
+    }
+  ],
+  "skipped": {},
+  "other_clauses": "Other clauses lack a sufficiently precise mapping to the model.",
+  "usage": {
+    "attempts": 26,
+    "missing_usage": 0,
+    "prompt_tokens": 10049,
+    "generated_tokens": 4374,
+    "elapsed_ms": 54212.56
+  },
+  "limits": "Differences concern unreviewed drafts under supplied bindings. They do not establish conflicts in the Act."
+}

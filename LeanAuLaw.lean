@@ -337,3 +337,5 @@ import LeanAuLaw.Commonwealth.ASICFinancialConduct
 import LeanAuLaw.Commonwealth.ASICRepresentations
 
 import LeanAuLaw.SouthAustralia.LegislationInterpretation
+
+import LeanAuLaw.SouthAustralia.FreedomOfInformation

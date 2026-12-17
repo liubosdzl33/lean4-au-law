@@ -4015,3 +4015,18 @@ The [local draft comparisons](sa_interpretation_comparisons.json) find
 differences in three of five comparable drafts. Ten drafts passed structural
 and Lean checks, while two failed validation. These differences concern draft
 encodings and do not establish conflicts in the Act.
+
+## South Australian freedom of information
+
+The [FOI model](../docs/SA_FREEDOM_OF_INFORMATION.md) adds 29 check groups
+for selected access, refusal, review and amendment conditions. The
+[finite checks](sa_foi_checks.json) include the interaction between a refusal
+ground and the obligation to provide an edited copy where required. The model
+uses supplied classifications and deadlines. These checks do not resolve
+whether a particular document is exempt or establish conflicts across the Act.
+
+The [local draft comparisons](sa_foi_comparisons.json) find differences in six
+of 11 comparable drafts, under their recorded assumptions. Eighteen of 20
+drafts passed structural and Lean checks. The two failures and remaining
+uncompared drafts are recorded in the [draft report](sa_foi_targeted_drafts.json).
+These are candidate encoding differences and do not establish conflicts in the Act.

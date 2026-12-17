@@ -1,0 +1,1616 @@
+{
+  "config": {
+    "source_key": "sa-freedom-of-information-act-1991",
+    "version_id": "21.10.2021",
+    "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+    "model": "qwen3:8b",
+    "jobs": {
+      "13": "What conditions must an access application meet?",
+      "14(2)": "What is the ordinary deadline and timing standard for dealing with an access application?",
+      "14A(1)": "When may the principal officer extend the access application period?",
+      "14A(3)": "When must written notice of an extension be given?",
+      "14A(4)": "What must the extension notice specify?",
+      "15": "When is refusal solely for insufficient identification prohibited?",
+      "16(1)": "When may an application be transferred to another agency?",
+      "16(6)": "When is a transferred application taken to have been received?",
+      "18(1)": "When may an agency refuse to deal on resource grounds?",
+      "18(2a)": "When may an agency refuse to deal for abuse or another purpose?",
+      "19(2)": "When is an access refusal deemed for review purposes?",
+      "19(2a)": "May the agency grant access after the deadline?",
+      "20(2)": "When does the pre-1987 refusal ground not apply?",
+      "20(4)": "When must an agency provide an edited copy to the limited extent?",
+      "29(5)": "When is an access review determination deemed confirmed?",
+      "29(6)": "Which determinations are excluded from internal review?",
+      "30": "When may a person apply to amend records?",
+      "34(2)": "When is refusal to amend deemed?",
+      "38(4)": "When is an amendment review deemed confirmed?",
+      "48": "Who bears the burden of justifying an agency determination in proceedings?"
+    }
+  },
+  "drafts": {
+    "13": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-13",
+        "clause_sha256": "fe71852218a7c6dc900871ced65690eb7946862b74efd8b88ff20f37a53da607"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2778.27,
+            "prompt_sha256": "f6cc3a73db963b6ad9fc7ca01454583608d9d34bb6141bbe1125e95eefad45b9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 397,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 256,
+            "load_duration_ns": 126714409
+          }
+        }
+      ],
+      "candidate": {
+        "name": "application_meets_conditions",
+        "meaning": "true means the application satisfies all required conditions for access under subsection 13",
+        "inputs": [
+          "written_form",
+          "specifies_act",
+          "application_fee",
+          "identifying_info",
+          "australian_address",
+          "lodged_office",
+          "access_request"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_form",
+              "value": true
+            },
+            {
+              "input": "specifies_act",
+              "value": true
+            },
+            {
+              "input": "application_fee",
+              "value": true
+            },
+            {
+              "input": "identifying_info",
+              "value": true
+            },
+            {
+              "input": "australian_address",
+              "value": true
+            },
+            {
+              "input": "lodged_office",
+              "value": true
+            },
+            {
+              "input": "access_request",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the content of the document being requested",
+          "does not model the agency's response or processing time",
+          "does not model the fee amount or prescription method",
+          "does not model the method of access requested"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "written_form"
+          },
+          {
+            "var": "specifies_act"
+          },
+          {
+            "var": "application_fee"
+          },
+          {
+            "var": "identifying_info"
+          },
+          {
+            "var": "australian_address"
+          },
+          {
+            "var": "lodged_office"
+          },
+          {
+            "var": "access_request"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 575,
+        "sha256": "fe71852218a7c6dc900871ced65690eb7946862b74efd8b88ff20f37a53da607",
+        "truth_table_rows": 128,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_application_meets_conditions (arg_written_form arg_specifies_act arg_application_fee arg_identifying_info arg_australian_address arg_lodged_office arg_access_request : Bool) : Bool :=\n  (arg_written_form && arg_specifies_act && arg_application_fee && arg_identifying_info && arg_australian_address && arg_lodged_office && arg_access_request)\ntheorem candidate_application_meets_conditions_has_true_case : candidate_application_meets_conditions true true true true true true true = true := by decide\ntheorem candidate_application_meets_conditions_has_false_case : candidate_application_meets_conditions false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-14",
+        "clause_sha256": "0a5f1ca38d7a93206588ff9bba0583193cb43ed3f998f92cb44f195c4d7ca527"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1893.04,
+            "prompt_sha256": "0d7889208687bb0c716f34c358401081a4274d34676f22866eff2e41e2b97bf5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 315,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 135,
+            "load_duration_ns": 132575751
+          }
+        }
+      ],
+      "candidate": {
+        "name": "deadline_met",
+        "meaning": "the application was processed within 30 days of receipt",
+        "inputs": [
+          "application_received",
+          "processing_complete"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_received",
+              "value": true
+            },
+            {
+              "input": "processing_complete",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "application_received",
+              "value": true
+            },
+            {
+              "input": "processing_complete",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the definition of 'as soon as practicable' beyond the 30-day deadline",
+          "does not model the procedural steps or exceptions to the deadline"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "application_received"
+              },
+              {
+                "var": "processing_complete"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "application_received"
+              },
+              {
+                "var": "processing_complete"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 117,
+        "sha256": "0a5f1ca38d7a93206588ff9bba0583193cb43ed3f998f92cb44f195c4d7ca527",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_deadline_met (arg_application_received arg_processing_complete : Bool) : Bool :=\n  ((arg_application_received && arg_processing_complete) || (arg_application_received && arg_processing_complete))\ntheorem candidate_deadline_met_has_true_case : candidate_deadline_met true true = true := by decide\ntheorem candidate_deadline_met_has_false_case : candidate_deadline_met false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14A(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-14A",
+        "clause_sha256": "c20a14e23cbc92669a19e697ced916eb580c24184a79b3eb9b4313d16620a121"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3674.01,
+            "prompt_sha256": "87a15ddf7bc207cc89009b7f185fb4673e09c8d5d6e3ced744ab5f7bee7e5730",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 409,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 244,
+            "load_duration_ns": 130260024
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_extend_period",
+        "meaning": "true means the principal officer may extend the access application period",
+        "inputs": [
+          "application_for_large_number_of_documents",
+          "search_large_quantity_of_information",
+          "unreasonably_divert_resources",
+          "consultation_required_division_2",
+          "not_reasonably_practicable_division_2"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_for_large_number_of_documents",
+              "value": true
+            },
+            {
+              "input": "search_large_quantity_of_information",
+              "value": true
+            },
+            {
+              "input": "unreasonably_divert_resources",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "consultation_required_division_2",
+              "value": true
+            },
+            {
+              "input": "not_reasonably_practicable_division_2",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the agency's resources or functions",
+          "does not model the nature of the documents or information",
+          "does not model the consultation process under Division 2"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "application_for_large_number_of_documents"
+              },
+              {
+                "var": "search_large_quantity_of_information"
+              },
+              {
+                "var": "unreasonably_divert_resources"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "consultation_required_division_2"
+              },
+              {
+                "var": "not_reasonably_practicable_division_2"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 695,
+        "sha256": "c20a14e23cbc92669a19e697ced916eb580c24184a79b3eb9b4313d16620a121",
+        "truth_table_rows": 32,
+        "true_rows": 11
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_extend_period (arg_application_for_large_number_of_documents arg_search_large_quantity_of_information arg_unreasonably_divert_resources arg_consultation_required_division_2 arg_not_reasonably_practicable_division_2 : Bool) : Bool :=\n  ((arg_application_for_large_number_of_documents && arg_search_large_quantity_of_information && arg_unreasonably_divert_resources) || (arg_consultation_required_division_2 && arg_not_reasonably_practicable_division_2))\ntheorem candidate_may_extend_period_has_true_case : candidate_may_extend_period false false false true true = true := by decide\ntheorem candidate_may_extend_period_has_false_case : candidate_may_extend_period false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14A(3)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-14A",
+        "clause_sha256": "b6712d62678506e812caaedfc69aa3e0e71ceefb6b5d3bdf1f399c3457c76297"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1248.13,
+            "prompt_sha256": "2711ae3da213d0f686ff0227ffca66c03bcfc27ed839c4f9c1db0d3edc198f3f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 302,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 99,
+            "load_duration_ns": 126492787
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means written notice of the extension was given to the applicant within 20 days after the application is received",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the timing of notice is strictly within 20 days",
+          "the notice must be written",
+          "the recipient must be the applicant"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 143,
+        "sha256": "b6712d62678506e812caaedfc69aa3e0e71ceefb6b5d3bdf1f399c3457c76297",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14A(4)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-14A",
+        "clause_sha256": "48579ecb1583ad6cb668bd8f2157ceab45ebe4f4a8d2a91a1bf66c5fca4e93a9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1408.38,
+            "prompt_sha256": "2a673ef7ccff46c85046757ed14f41e26312f6480bfd8165fbb889fc0b296248",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 311,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 118,
+            "load_duration_ns": 132938939
+          }
+        }
+      ],
+      "candidate": {
+        "name": "extension_notice_specify",
+        "meaning": "true means the extension notice contains all required elements",
+        "inputs": [
+          "period_extension",
+          "reason_extension",
+          "rights_review"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "period_extension",
+              "value": true
+            },
+            {
+              "input": "reason_extension",
+              "value": true
+            },
+            {
+              "input": "rights_review",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the content or validity of the reasons provided",
+          "does not model the form or method of specification"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "period_extension"
+          },
+          {
+            "var": "reason_extension"
+          },
+          {
+            "var": "rights_review"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 155,
+        "sha256": "48579ecb1583ad6cb668bd8f2157ceab45ebe4f4a8d2a91a1bf66c5fca4e93a9",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_extension_notice_specify (arg_period_extension arg_reason_extension arg_rights_review : Bool) : Bool :=\n  (arg_period_extension && arg_reason_extension && arg_rights_review)\ntheorem candidate_extension_notice_specify_has_true_case : candidate_extension_notice_specify true true true = true := by decide\ntheorem candidate_extension_notice_specify_has_false_case : candidate_extension_notice_specify false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "15": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-15",
+        "clause_sha256": "8e5b30cc3389be12578026680625d2d6c0bfff74232d25d8e9c877d21e03c3a5"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1137.13,
+            "prompt_sha256": "4d990c1423e9337a0217aa26fb6b1cbc476ad7a9f7f779b7d85aca5a8a518033",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 325,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 95,
+            "load_duration_ns": 137706485
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1589.89,
+            "prompt_sha256": "f14595e6dd5d9fef2faa16c6b2fa00f9981b5a6dba67a98eefd3c0ef8ffac29e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 441,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 129403684
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2259.21,
+            "prompt_sha256": "7f76642288fd0a72f27e15a4d819f27270500556fa67362b685adec6e4efa749",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 497,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 127491706
+          },
+          "error": "name must be a short lowercase identifier"
+        }
+      ]
+    },
+    "16(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-16",
+        "clause_sha256": "b0ddd0ecc03dd59b9f2f957dd13d89ccd4fa20d7b6f584a1366380259f3fc6cb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1525.52,
+            "prompt_sha256": "fb91ae50174a899ea0dec9d0a8436e60c81e56d50fd3d891025dd38e81b5333b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 343,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 136,
+            "load_duration_ns": 136994143
+          }
+        }
+      ],
+      "candidate": {
+        "name": "transfer_allowed",
+        "meaning": "true means the application may be transferred to another agency",
+        "inputs": [
+          "document_not_held",
+          "document_more_closely_related"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "document_not_held",
+              "value": true
+            },
+            {
+              "input": "document_more_closely_related",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "document_not_held",
+              "value": true
+            },
+            {
+              "input": "document_more_closely_related",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "intent of the agency is not modeled",
+          "reasonableness of knowledge is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "document_not_held"
+              },
+              {
+                "var": "document_more_closely_related"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "document_not_held"
+              },
+              {
+                "var": "document_more_closely_related"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 326,
+        "sha256": "b0ddd0ecc03dd59b9f2f957dd13d89ccd4fa20d7b6f584a1366380259f3fc6cb",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_transfer_allowed (arg_document_not_held arg_document_more_closely_related : Bool) : Bool :=\n  ((arg_document_not_held && arg_document_more_closely_related) || (arg_document_not_held && arg_document_more_closely_related))\ntheorem candidate_transfer_allowed_has_true_case : candidate_transfer_allowed true true = true := by decide\ntheorem candidate_transfer_allowed_has_false_case : candidate_transfer_allowed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "16(6)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-16",
+        "clause_sha256": "cd9d7c7f6f2cc0c6baa3fa23b4e56ab0c37408da34b9ab8052812e754c10177e"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4368.07,
+            "prompt_sha256": "477bd9bd407489088051663ad6cf8c623362b71ac70d094a53bc6abe4e6e9a0c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 339,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 333,
+            "load_duration_ns": 127118870
+          },
+          "error": "input does not affect the predicate: day_of_original_receipt"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4284.22,
+            "prompt_sha256": "08e6c08c73fa06757e8cd65670f1ff45cc40ddd9ae55c8fa1b8854b8a8bd8f11",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 697,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 333,
+            "load_duration_ns": 129160143
+          },
+          "error": "input does not affect the predicate: day_of_original_receipt"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4222.08,
+            "prompt_sha256": "08e6c08c73fa06757e8cd65670f1ff45cc40ddd9ae55c8fa1b8854b8a8bd8f11",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 697,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 333,
+            "load_duration_ns": 131261896
+          },
+          "error": "input does not affect the predicate: day_of_original_receipt"
+        }
+      ]
+    },
+    "18(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-18",
+        "clause_sha256": "ed8d299a6ddd52e1042b04276b3430a2f789a5ad134180a17e20ce46a5168965"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1520.7,
+            "prompt_sha256": "06191fee2e5b59bfd05319393a8ae0b5a7c06c4aea170fb2858dca4ed5924210",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 363,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 136,
+            "load_duration_ns": 131483954
+          }
+        }
+      ],
+      "candidate": {
+        "name": "resource_diversion_refusal",
+        "meaning": "true means the application's nature would substantially and unreasonably divert agency resources",
+        "inputs": [
+          "nature_diverts_resources",
+          "resources_diverted_unreasonably"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "nature_diverts_resources",
+              "value": true
+            },
+            {
+              "input": "resources_diverted_unreasonably",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the period allowed under section 14 or its extension under section 14A is not modeled",
+          "the agency's use of resources in the exercise of its functions is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "nature_diverts_resources"
+          },
+          {
+            "var": "resources_diverted_unreasonably"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 425,
+        "sha256": "ed8d299a6ddd52e1042b04276b3430a2f789a5ad134180a17e20ce46a5168965",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_resource_diversion_refusal (arg_nature_diverts_resources arg_resources_diverted_unreasonably : Bool) : Bool :=\n  (arg_nature_diverts_resources && arg_resources_diverted_unreasonably)\ntheorem candidate_resource_diversion_refusal_has_true_case : candidate_resource_diversion_refusal true true = true := by decide\ntheorem candidate_resource_diversion_refusal_has_false_case : candidate_resource_diversion_refusal false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "18(2a)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-18",
+        "clause_sha256": "982f3a7373cc6a1ff745a0c109805c357bb8c06cb3be42e6731c0f98431b4577"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1745.25,
+            "prompt_sha256": "69075d001f3c8e9eaba27b9c630040ff84525fe9216a25bd03c418fe47a2d846",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 333,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 130571260
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_refuse_for_abuse_or_other_purpose",
+        "meaning": "true means the application is part of a pattern of conduct that amounts to an abuse of the right of access or is made for a purpose other than to obtain access to information",
+        "inputs": [
+          "pattern_of_abuse",
+          "purpose_other_than_access"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "pattern_of_abuse",
+              "value": true
+            },
+            {
+              "input": "purpose_other_than_access",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "pattern_of_abuse",
+              "value": true
+            },
+            {
+              "input": "purpose_other_than_access",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "intent of the applicant is not modeled",
+          "agency's opinion is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "pattern_of_abuse"
+              },
+              {
+                "var": "purpose_other_than_access"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "pattern_of_abuse"
+              },
+              {
+                "var": "purpose_other_than_access"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 252,
+        "sha256": "982f3a7373cc6a1ff745a0c109805c357bb8c06cb3be42e6731c0f98431b4577",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_refuse_for_abuse_or_other_purpose (arg_pattern_of_abuse arg_purpose_other_than_access : Bool) : Bool :=\n  ((arg_pattern_of_abuse && arg_purpose_other_than_access) || (arg_pattern_of_abuse && arg_purpose_other_than_access))\ntheorem candidate_may_refuse_for_abuse_or_other_purpose_has_true_case : candidate_may_refuse_for_abuse_or_other_purpose true true = true := by decide\ntheorem candidate_may_refuse_for_abuse_or_other_purpose_has_false_case : candidate_may_refuse_for_abuse_or_other_purpose false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "19(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-19",
+        "clause_sha256": "a72614f746f4af204b5ca73bafcbc02cef889fa4a4a89d0c802abedfb3f1d954"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1866.92,
+            "prompt_sha256": "f2e9d232feff3752924abee4501b05b1d6b7d7b2b5481ca36116349691f5f417",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 391,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 132719346
+          }
+        }
+      ],
+      "candidate": {
+        "name": "access_refusal_deemed_for_review",
+        "meaning": "true means the agency is to be taken to have determined the application by refusing access to the document for review purposes",
+        "inputs": [
+          "period_extended_by_14a",
+          "failed_to_determine_within_extended_period",
+          "failed_to_determine_within_30_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "period_extended_by_14a",
+              "value": true
+            },
+            {
+              "input": "failed_to_determine_within_extended_period",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "failed_to_determine_within_30_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the specific conditions of section 14A are not modeled",
+          "the definition of 'application' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "period_extended_by_14a"
+              },
+              {
+                "var": "failed_to_determine_within_extended_period"
+              }
+            ]
+          },
+          {
+            "var": "failed_to_determine_within_30_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 541,
+        "sha256": "a72614f746f4af204b5ca73bafcbc02cef889fa4a4a89d0c802abedfb3f1d954",
+        "truth_table_rows": 8,
+        "true_rows": 5
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_access_refusal_deemed_for_review (arg_period_extended_by_14a arg_failed_to_determine_within_extended_period arg_failed_to_determine_within_30_days : Bool) : Bool :=\n  ((arg_period_extended_by_14a && arg_failed_to_determine_within_extended_period) || arg_failed_to_determine_within_30_days)\ntheorem candidate_access_refusal_deemed_for_review_has_true_case : candidate_access_refusal_deemed_for_review false false true = true := by decide\ntheorem candidate_access_refusal_deemed_for_review_has_false_case : candidate_access_refusal_deemed_for_review false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "19(2a)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-19",
+        "clause_sha256": "04c70d80e530aa3db4db9ed90592fc4c318b9ba18819dfe3273c062d9eef379e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1480.55,
+            "prompt_sha256": "93e54768a489ba99d5ebee6368a9ac9e13533c9d5835547cf3558a87de822eb8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 323,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 133,
+            "load_duration_ns": 128809991
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_the_agency_grant_access_after_deadline",
+        "meaning": "true means the agency may grant access to a document on an application after the period within which it was required to deal with the application",
+        "inputs": [
+          "agency_may_make_determination_after_deadline"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agency_may_make_determination_after_deadline",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the text does not specify conditions under which the agency may make such a determination",
+          "the text does not specify whether the agency must or may provide reasons for such a determination"
+        ]
+      },
+      "formula": {
+        "var": "agency_may_make_determination_after_deadline"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 268,
+        "sha256": "04c70d80e530aa3db4db9ed90592fc4c318b9ba18819dfe3273c062d9eef379e",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_the_agency_grant_access_after_deadline (arg_agency_may_make_determination_after_deadline : Bool) : Bool :=\n  arg_agency_may_make_determination_after_deadline\ntheorem candidate_may_the_agency_grant_access_after_deadline_has_true_case : candidate_may_the_agency_grant_access_after_deadline true = true := by decide\ntheorem candidate_may_the_agency_grant_access_after_deadline_has_false_case : candidate_may_the_agency_grant_access_after_deadline false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "20(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-20",
+        "clause_sha256": "a8977778297250dd4ca2b4fed5acf0a385589c26628e6394f997ec12e9f122ee"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4422.9,
+            "prompt_sha256": "3d7c5f8e77339cdac0c0e08a58f37ba7d91a53b206013a16512011bb0a3a496a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 372,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 281,
+            "load_duration_ns": 134438079
+          }
+        }
+      ],
+      "candidate": {
+        "name": "pre_1987_refusal_ground_does_not_apply",
+        "meaning": "true means the refusal ground under pre-1987 law is not applicable",
+        "inputs": [
+          "document_personal_affairs",
+          "document_reasonably_necessary",
+          "document_age_20_years"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "document_personal_affairs",
+              "value": true
+            },
+            {
+              "input": "document_reasonably_necessary",
+              "value": true
+            },
+            {
+              "input": "document_age_20_years",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "document_personal_affairs",
+              "value": true
+            },
+            {
+              "input": "document_reasonably_necessary",
+              "value": true
+            },
+            {
+              "input": "document_age_20_years",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "document_personal_affairs",
+              "value": true
+            },
+            {
+              "input": "document_reasonably_necessary",
+              "value": true
+            },
+            {
+              "input": "document_age_20_years",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "document_personal_affairs",
+              "value": true
+            },
+            {
+              "input": "document_reasonably_necessary",
+              "value": true
+            },
+            {
+              "input": "document_age_20_years",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "pre-1987 legal context not modeled",
+          "specific statutory interpretation not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "document_personal_affairs"
+              },
+              {
+                "var": "document_reasonably_necessary"
+              },
+              {
+                "var": "document_age_20_years"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "document_personal_affairs"
+              },
+              {
+                "var": "document_reasonably_necessary"
+              },
+              {
+                "var": "document_age_20_years"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "document_personal_affairs"
+              },
+              {
+                "var": "document_reasonably_necessary"
+              },
+              {
+                "var": "document_age_20_years"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "document_personal_affairs"
+              },
+              {
+                "var": "document_reasonably_necessary"
+              },
+              {
+                "var": "document_age_20_years"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 445,
+        "sha256": "a8977778297250dd4ca2b4fed5acf0a385589c26628e6394f997ec12e9f122ee",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_pre_1987_refusal_ground_does_not_apply (arg_document_personal_affairs arg_document_reasonably_necessary arg_document_age_20_years : Bool) : Bool :=\n  ((arg_document_personal_affairs && arg_document_reasonably_necessary && arg_document_age_20_years) || (arg_document_personal_affairs && arg_document_reasonably_necessary && arg_document_age_20_years) || (arg_document_personal_affairs && arg_document_reasonably_necessary && arg_document_age_20_years) || (arg_document_personal_affairs && arg_document_reasonably_necessary && arg_document_age_20_years))\ntheorem candidate_pre_1987_refusal_ground_does_not_apply_has_true_case : candidate_pre_1987_refusal_ground_does_not_apply true true true = true := by decide\ntheorem candidate_pre_1987_refusal_ground_does_not_apply_has_false_case : candidate_pre_1987_refusal_ground_does_not_apply false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "20(4)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-20",
+        "clause_sha256": "3f19bb7ee76ffc28118581ce34e737cf6774efb2c35882b434c754b2ca517b2b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1522.85,
+            "prompt_sha256": "d0bfce3d1782f2a769dd5d42ca85c56635ea722738c755d845320513f16be700",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 358,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 138,
+            "load_duration_ns": 130477774
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_provide_edited_copy",
+        "meaning": "true means the agency is required to provide an edited copy to the applicant to the limited extent",
+        "inputs": [
+          "practicable_to_give_access",
+          "applicant_wishes_for_access"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "practicable_to_give_access",
+              "value": true
+            },
+            {
+              "input": "applicant_wishes_for_access",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the agency must not refuse to give access to the document to that limited extent",
+          "the edited copy must be from a document from which the exempt matter has been deleted"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "practicable_to_give_access"
+          },
+          {
+            "var": "applicant_wishes_for_access"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 388,
+        "sha256": "3f19bb7ee76ffc28118581ce34e737cf6774efb2c35882b434c754b2ca517b2b",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_provide_edited_copy (arg_practicable_to_give_access arg_applicant_wishes_for_access : Bool) : Bool :=\n  (arg_practicable_to_give_access && arg_applicant_wishes_for_access)\ntheorem candidate_must_provide_edited_copy_has_true_case : candidate_must_provide_edited_copy true true = true := by decide\ntheorem candidate_must_provide_edited_copy_has_false_case : candidate_must_provide_edited_copy false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "29(5)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-29",
+        "clause_sha256": "fd289c7f436266fb552edc7e219f2746e467f0af4f68177db2a05c5413f90013"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1122.94,
+            "prompt_sha256": "52ace168e94105c11220cba6b9c7aa9ea870dc14ae7a16c0a7c6d63df21862f2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 320,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 96,
+            "load_duration_ns": 131724336
+          }
+        }
+      ],
+      "candidate": {
+        "name": "access_review_determination_confirmed",
+        "meaning": "true means the agency has confirmed the determination in respect of which a review is sought",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the time period of 14 days is not modeled",
+          "the condition of failing to determine is not explicitly modeled"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 248,
+        "sha256": "fd289c7f436266fb552edc7e219f2746e467f0af4f68177db2a05c5413f90013",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_access_review_determination_confirmed (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_access_review_determination_confirmed_has_true_case : candidate_access_review_determination_confirmed true = true := by decide\ntheorem candidate_access_review_determination_confirmed_has_false_case : candidate_access_review_determination_confirmed false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "29(6)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-29",
+        "clause_sha256": "095150a0fc6b1dd0681aad6e5f84e62c1ffed0e86456caef2df976498e0e6a1d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1754.88,
+            "prompt_sha256": "24a60dc9f5eb434f4961cabdd7b5513c7c7ef19ec46722b0266b1735fe8f3f51",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 313,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 132898497
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excluded_from_review",
+        "meaning": "true means the determination is made by or at the direction of the principal officer of the agency or at the direction of a person or body to which the principal officer is responsible",
+        "inputs": [
+          "principal_officer_made",
+          "direction_of_principal_officer",
+          "direction_of_responsible_body"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "principal_officer_made",
+              "value": true
+            },
+            {
+              "input": "direction_of_principal_officer",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "direction_of_responsible_body",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific agency or determination type",
+          "does not model the legal definition of 'principal officer' or 'responsible body'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "principal_officer_made"
+              },
+              {
+                "var": "direction_of_principal_officer"
+              }
+            ]
+          },
+          {
+            "var": "direction_of_responsible_body"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 226,
+        "sha256": "095150a0fc6b1dd0681aad6e5f84e62c1ffed0e86456caef2df976498e0e6a1d",
+        "truth_table_rows": 8,
+        "true_rows": 5
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excluded_from_review (arg_principal_officer_made arg_direction_of_principal_officer arg_direction_of_responsible_body : Bool) : Bool :=\n  ((arg_principal_officer_made && arg_direction_of_principal_officer) || arg_direction_of_responsible_body)\ntheorem candidate_excluded_from_review_has_true_case : candidate_excluded_from_review false false true = true := by decide\ntheorem candidate_excluded_from_review_has_false_case : candidate_excluded_from_review false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "30": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-30",
+        "clause_sha256": "a4fc6367539c14cf8ec4c54251d2ace635cd1f8c5a07b5066a47f0a2bd533525"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1783.78,
+            "prompt_sha256": "37e95253036ed651e77954bcf4c046ce03e392a38ab36735030491643074ec77",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 368,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 138432036
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_to_amend",
+        "meaning": "true means the person has a legal basis to request amendment of the agency's records under subsection 30",
+        "inputs": [
+          "info_concerns_personal_affairs",
+          "info_available_for_admin_functions",
+          "info_incomplete_or_incorrect"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "info_concerns_personal_affairs",
+              "value": true
+            },
+            {
+              "input": "info_available_for_admin_functions",
+              "value": true
+            },
+            {
+              "input": "info_incomplete_or_incorrect",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the legal interpretation of 'personal affairs' and 'administrative functions' is not modeled",
+          "the subjective opinion of the person is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "info_concerns_personal_affairs"
+          },
+          {
+            "var": "info_available_for_admin_functions"
+          },
+          {
+            "var": "info_incomplete_or_incorrect"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 463,
+        "sha256": "a4fc6367539c14cf8ec4c54251d2ace635cd1f8c5a07b5066a47f0a2bd533525",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_to_amend (arg_info_concerns_personal_affairs arg_info_available_for_admin_functions arg_info_incomplete_or_incorrect : Bool) : Bool :=\n  (arg_info_concerns_personal_affairs && arg_info_available_for_admin_functions && arg_info_incomplete_or_incorrect)\ntheorem candidate_can_apply_to_amend_has_true_case : candidate_can_apply_to_amend true true true = true := by decide\ntheorem candidate_can_apply_to_amend_has_false_case : candidate_can_apply_to_amend false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "34(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-34",
+        "clause_sha256": "75267572f5981a2fbe2ffdcd2fddf1f46e520391b5548f6382826bfa1fe2d067"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1287.11,
+            "prompt_sha256": "013b5ecc6a793c4899fe645a4d691de3e9e3057187ae89dfced3d2733c8b205d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 320,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 102,
+            "load_duration_ns": 137731138
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1394.96,
+            "prompt_sha256": "38bb8dde7eb0750a172bd47f70120ec62aa250c6ea34e587bce9fafd9910763b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 446,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 106,
+            "load_duration_ns": 133382694
+          }
+        }
+      ],
+      "candidate": {
+        "name": "refusal_to_amend_deemed",
+        "meaning": "true means the agency has failed to determine the application within 30 days",
+        "inputs": [
+          "notice_received",
+          "days_passed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_received",
+              "value": true
+            },
+            {
+              "input": "days_passed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the exact date of receipt is not modeled",
+          "the mechanism of failure to determine is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_received"
+          },
+          {
+            "var": "days_passed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 265,
+        "sha256": "75267572f5981a2fbe2ffdcd2fddf1f46e520391b5548f6382826bfa1fe2d067",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_refusal_to_amend_deemed (arg_notice_received arg_days_passed : Bool) : Bool :=\n  (arg_notice_received && arg_days_passed)\ntheorem candidate_refusal_to_amend_deemed_has_true_case : candidate_refusal_to_amend_deemed true true = true := by decide\ntheorem candidate_refusal_to_amend_deemed_has_false_case : candidate_refusal_to_amend_deemed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "38(4)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-38",
+        "clause_sha256": "8b09abb47c74ad4194fe793ed9bcf9201b838f9bb92b150fb17570967022a7f6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1332.45,
+            "prompt_sha256": "0703878ec35cf0eaa2b6487a0fb11c5805f4a6aa2cdc631bd85ce98ecf68177d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 318,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 104,
+            "load_duration_ns": 139536741
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1589.54,
+            "prompt_sha256": "7b477b24b597797d421fbee90c2d7aa87afa87ed8f4c92bd578b6a37b29b8bf5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 444,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 133912017
+          }
+        }
+      ],
+      "candidate": {
+        "name": "amendment_review_confirmed",
+        "meaning": "the agency is deemed to have confirmed the determination for the purposes of the Act",
+        "inputs": [
+          "notice_given",
+          "time_elapsed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "time_elapsed",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "time_elapsed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the 14-day period is not explicitly modeled",
+          "the definition of 'application' is not modeled",
+          "the condition of 'failing to determine' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "time_elapsed"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "time_elapsed"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 246,
+        "sha256": "8b09abb47c74ad4194fe793ed9bcf9201b838f9bb92b150fb17570967022a7f6",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_amendment_review_confirmed (arg_notice_given arg_time_elapsed : Bool) : Bool :=\n  ((arg_notice_given && arg_time_elapsed) || (arg_notice_given && arg_time_elapsed))\ntheorem candidate_amendment_review_confirmed_has_true_case : candidate_amendment_review_confirmed true true = true := by decide\ntheorem candidate_amendment_review_confirmed_has_false_case : candidate_amendment_review_confirmed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "48": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:section-48",
+        "clause_sha256": "4b836a5c1fa31680d5e1b50960bcc084b3434416e13f07410a1b566f3d06bf35"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 999.78,
+            "prompt_sha256": "9cf8ee76da475b88e3edb3aa2633ebc26d13ebf4558cd2fc771411d69face090",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 307,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 85,
+            "load_duration_ns": 129837696
+          }
+        }
+      ],
+      "candidate": {
+        "name": "burden_on_agency",
+        "meaning": "true means the agency must justify its determination",
+        "inputs": [
+          "burden_on_agency"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "burden_on_agency",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "legal justification standards not modeled",
+          "definition of 'justified' not modeled"
+        ]
+      },
+      "formula": {
+        "var": "burden_on_agency"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 181,
+        "sha256": "4b836a5c1fa31680d5e1b50960bcc084b3434416e13f07410a1b566f3d06bf35",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_burden_on_agency (arg_burden_on_agency : Bool) : Bool :=\n  arg_burden_on_agency\ntheorem candidate_burden_on_agency_has_true_case : candidate_burden_on_agency true = true := by decide\ntheorem candidate_burden_on_agency_has_false_case : candidate_burden_on_agency false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

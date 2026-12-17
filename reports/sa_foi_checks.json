@@ -1,0 +1,124 @@
+{
+  "model_sha256": "284d268ad43d0396cd3210519323187a402b8c172accf9239523ca9b2c56710d",
+  "pins_sha256": "f536fa9259188a18a54c2aac7235963fc45ae93737dfa6623bae21140dd6a0d6",
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "checks": [
+    {
+      "name": "access right",
+      "assignments": 8
+    },
+    {
+      "name": "access application",
+      "assignments": 64
+    },
+    {
+      "name": "access handling",
+      "assignments": 8
+    },
+    {
+      "name": "extension grounds",
+      "assignments": 16
+    },
+    {
+      "name": "extension power",
+      "assignments": 4
+    },
+    {
+      "name": "extension notice contents and deadline",
+      "assignments": 256
+    },
+    {
+      "name": "identification assistance bar",
+      "assignments": 4
+    },
+    {
+      "name": "transfer grounds",
+      "assignments": 16
+    },
+    {
+      "name": "resource refusal with assistance",
+      "assignments": 8
+    },
+    {
+      "name": "abuse or other purpose",
+      "assignments": 4
+    },
+    {
+      "name": "unpaid deposit",
+      "assignments": 4
+    },
+    {
+      "name": "deemed access refusal",
+      "assignments": 16
+    },
+    {
+      "name": "determination duty exceptions",
+      "assignments": 4
+    },
+    {
+      "name": "refusal grounds and age exceptions",
+      "assignments": 512
+    },
+    {
+      "name": "edited access",
+      "assignments": 4
+    },
+    {
+      "name": "edited access limits full refusal",
+      "assignments": 8
+    },
+    {
+      "name": "deferral grounds",
+      "assignments": 32
+    },
+    {
+      "name": "deferral limits by selected ground",
+      "assignments": 16
+    },
+    {
+      "name": "internal review eligibility",
+      "assignments": 16
+    },
+    {
+      "name": "review fee refund",
+      "assignments": 8
+    },
+    {
+      "name": "amendment entitlement",
+      "assignments": 16
+    },
+    {
+      "name": "amendment refusal grounds",
+      "assignments": 8
+    },
+    {
+      "name": "amendment application",
+      "assignments": 256
+    },
+    {
+      "name": "notation request",
+      "assignments": 8
+    },
+    {
+      "name": "disclosure statement",
+      "assignments": 2
+    },
+    {
+      "name": "burden",
+      "assignments": 2
+    },
+    {
+      "name": "agency attribution",
+      "assignments": 4
+    },
+    {
+      "name": "time boundaries",
+      "assignments": 99
+    },
+    {
+      "name": "transfer receipt and late grant",
+      "assignments": 6
+    }
+  ],
+  "limits": "Checks compare encoded conditions with supplied reference predicates. Legal classifications, effective deadlines, prescribed fees, other statutory provisions and factual findings remain external."
+}

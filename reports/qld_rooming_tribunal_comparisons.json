@@ -1,0 +1,161 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "ae1fae5a0cd9eac1edb124a571bfcefb3ce57d6058786e5e8c7270601998e827",
+  "lean_sha256": "a9ccdd742a7c3732d07f75c067ba8a3e08b10597f1e850233af859867ea19db3",
+  "usage": {
+    "attempts": 30,
+    "missing_usage": 0,
+    "prompt_tokens": 24109,
+    "generated_tokens": 7529,
+    "model_elapsed_ms": 101201.22
+  },
+  "comparisons": [
+    {
+      "section": "381F",
+      "status": "unreviewed",
+      "assumptions": "A shortfall exists. The causal finding refers to an ending under section 381E(2).",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "381G",
+      "status": "unreviewed",
+      "assumptions": "The cost is reletting the resident's room.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "rooming_accommodation_agreement_ends_under_381d2": false,
+            "resident_interest_ends_under_381e2": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "rooming_accommodation_agreement_ends_under_381d2": true,
+            "resident_interest_ends_under_381e2": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "381H",
+      "status": "unreviewed",
+      "assumptions": "A given notice is received and the application is on day seven after receipt.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "381I",
+      "status": "unreviewed",
+      "assumptions": "The person is a covered provider. The disclosure either has no exception or is required by law.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "381J",
+      "status": "unreviewed",
+      "assumptions": "The information was given by the provider or agent. Each topic meets its statutory qualification.",
+      "assignments": 128,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "382",
+      "status": "unreviewed",
+      "assumptions": "The provision is in scope. Notice means two valid notices, both remedies are timely, and the further breach is of the same provision and occurs later.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "383",
+      "status": "unreviewed",
+      "assumptions": "Hardship is assessed on the basis that the agreement is not terminated.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "384",
+      "status": "unreviewed",
+      "assumptions": "Possession is being obtained and no compliant notice has been given. Compare whether section 384 requires notice.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "385",
+      "status": "unreviewed",
+      "assumptions": "Section 385 applies. None of these rent actions itself constitutes consent.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "rent_demand": true,
+            "rent_recovery_proceeding": true,
+            "rent_acceptance": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "386",
+      "status": "unreviewed",
+      "assumptions": "The notice is under section 384 and the question is liability merely for leaving.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "387",
+      "status": "unreviewed",
+      "assumptions": "A given notice is written and from the mortgagee. The resident pays the mortgagee.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "387A",
+      "status": "unreviewed",
+      "assumptions": "A sole resident dies on day 10. Any notice is valid on day 10, any agreement sets day 20, and any application yields day 21.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "388",
+      "status": "unreviewed",
+      "assumptions": "Compare the misrepresentation notice exemption only. A non-resident applicant is the provider.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "389",
+      "status": "unreviewed",
+      "assumptions": "A fixed-term termination application for repeated breaches has been made. The two noticed breaches are in issue.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "389A",
+      "status": "unreviewed",
+      "assumptions": "An application for a misrepresentation order has been made.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

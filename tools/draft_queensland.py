@@ -330,6 +330,38 @@ TERMINATION_APPLICATION_JOBS = {
     "299": "When may a lessor apply for repeated breaches?",
 }
 
+ROOMING_PROPERTY_JOBS = {
+    "390": "When does division 6 apply to property left behind?",
+    "391": "When is dealing with lost property prohibited?",
+    "392": "When must a personal document be given to the public trustee?",
+    "393": "When may the provider dispose of an item early?",
+    "394": "When may the public trustee deal with an unclaimed personal document?",
+    "395": "When may the public trustee pay the provider from the fund?",
+    "396": "When may a person apply about lost property?",
+    "396A": "When is a reletting costs term void?",
+    "396AA": "When does the exception for correcting information apply?",
+    "396B": "When is the sale defence to the letting prohibition established?",
+    "396C": "When is the change of use defence established?",
+}
+
+ROOMING_TRIBUNAL_JOBS = {
+    "381F": "When must remaining residents top up the rental bond?",
+    "381G": "When is the resident not liable for costs of reletting the room?",
+    "381H": "When may the provider apply to set aside the notice?",
+    "381I": "When is disclosure of relevant information prohibited?",
+    "381J": "When may a resident apply for termination for misrepresentation?",
+    "382": "When may a resident apply for termination for repeated breaches?",
+    "383": "When may a resident apply for termination for excessive hardship?",
+    "384": "When is notice required before a mortgagee obtains possession?",
+    "385": "Does accepting rent operate as consent under section 385?",
+    "386": "When does the resident have no liability merely for leaving?",
+    "387": "When does paying rent to the mortgagee not create liability?",
+    "387A": "When does the agreement end if no notice, agreement or application is made after a sole resident dies?",
+    "388": "When may a resident apply for misrepresentation without giving notice?",
+    "389": "When may the tribunal make an order for repeated breaches?",
+    "389A": "When may the tribunal make an order for misrepresentation?",
+}
+
 ROOMING_RESIDENT_JOBS = {
     "372": "When may a provider give notice for the end of a fixed term?",
     "374": "When may a provider give notice because employment ends?",
@@ -515,6 +547,8 @@ def main() -> None:
     batch.add_argument("--relocation", action="store_true", help="use the moveable dwelling relocation batch")
     batch.add_argument("--park-rules", action="store_true", help="use the park-rule proposal batch")
     batch.add_argument("--transfers", action="store_true", help="use the transfer and subletting batch")
+    batch.add_argument("--rooming-property", action="store_true", help="use rooming lost property and compensation rules")
+    batch.add_argument("--rooming-tribunal", action="store_true", help="use rooming tribunal and mortgagee rules")
     batch.add_argument("--rooming-resident", action="store_true", help="use rooming provider and resident termination rules")
     batch.add_argument("--rooming-ending", action="store_true", help="use rooming termination rules")
     batch.add_argument("--left-property", action="store_true", help="use left property and notice rules")
@@ -548,9 +582,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.rooming_resident or args.rooming_ending or args.left_property or args.compensation or args.possession or args.tribunal_considerations or args.termination_orders or args.notice_procedure or args.mortgagees or args.tenant_applications or args.tenant_remedies or args.termination_applications or args.notice_grounds or args.tenancy_ending or args.house_rules or args.room_entry or args.rooming_pets or args.rooming_obligations or args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers or args.replacement) and args.source != "tenancies":
+    if (args.rooming_property or args.rooming_tribunal or args.rooming_resident or args.rooming_ending or args.left_property or args.compensation or args.possession or args.tribunal_considerations or args.termination_orders or args.notice_procedure or args.mortgagees or args.tenant_applications or args.tenant_remedies or args.termination_applications or args.notice_grounds or args.tenancy_ending or args.house_rules or args.room_entry or args.rooming_pets or args.rooming_obligations or args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers or args.replacement) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.rooming_resident, ROOMING_RESIDENT_JOBS, "_rooming_resident"), (args.rooming_ending, ROOMING_ENDING_JOBS, "_rooming_ending"), (args.left_property, LEFT_PROPERTY_JOBS, "_left_property"), (args.compensation, COMPENSATION_JOBS, "_compensation"), (args.possession, POSSESSION_JOBS, "_possession"), (args.tribunal_considerations, TRIBUNAL_JOBS, "_tribunal_considerations"), (args.termination_orders, ORDER_JOBS, "_termination_orders"), (args.notice_procedure, PROCEDURE_JOBS, "_notice_procedure"), (args.mortgagees, MORTGAGEE_JOBS, "_mortgagees"), (args.tenant_applications, TENANT_APPLICATION_JOBS, "_tenant_applications"), (args.tenant_remedies, TENANT_REMEDY_JOBS, "_tenant_remedies"), (args.termination_applications, TERMINATION_APPLICATION_JOBS, "_termination_applications"), (args.notice_grounds, NOTICE_GROUNDS_JOBS, "_notice_grounds"), (args.tenancy_ending, TENANCY_ENDING_JOBS, "_tenancy_ending"), (args.house_rules, ROOMING_HOUSE_RULE_JOBS, "_house_rules"), (args.room_entry, ROOM_ENTRY_JOBS, "_room_entry"), (args.rooming_pets, ROOMING_PET_JOBS, "_rooming_pets"), (args.rooming_obligations, ROOMING_OBLIGATIONS_JOBS, "_rooming_obligations"), (args.replacement, REPLACEMENT_JOBS, "_replacement"), (args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.rooming_property, ROOMING_PROPERTY_JOBS, "_rooming_property"), (args.rooming_tribunal, ROOMING_TRIBUNAL_JOBS, "_rooming_tribunal"), (args.rooming_resident, ROOMING_RESIDENT_JOBS, "_rooming_resident"), (args.rooming_ending, ROOMING_ENDING_JOBS, "_rooming_ending"), (args.left_property, LEFT_PROPERTY_JOBS, "_left_property"), (args.compensation, COMPENSATION_JOBS, "_compensation"), (args.possession, POSSESSION_JOBS, "_possession"), (args.tribunal_considerations, TRIBUNAL_JOBS, "_tribunal_considerations"), (args.termination_orders, ORDER_JOBS, "_termination_orders"), (args.notice_procedure, PROCEDURE_JOBS, "_notice_procedure"), (args.mortgagees, MORTGAGEE_JOBS, "_mortgagees"), (args.tenant_applications, TENANT_APPLICATION_JOBS, "_tenant_applications"), (args.tenant_remedies, TENANT_REMEDY_JOBS, "_tenant_remedies"), (args.termination_applications, TERMINATION_APPLICATION_JOBS, "_termination_applications"), (args.notice_grounds, NOTICE_GROUNDS_JOBS, "_notice_grounds"), (args.tenancy_ending, TENANCY_ENDING_JOBS, "_tenancy_ending"), (args.house_rules, ROOMING_HOUSE_RULE_JOBS, "_house_rules"), (args.room_entry, ROOM_ENTRY_JOBS, "_room_entry"), (args.rooming_pets, ROOMING_PET_JOBS, "_rooming_pets"), (args.rooming_obligations, ROOMING_OBLIGATIONS_JOBS, "_rooming_obligations"), (args.replacement, REPLACEMENT_JOBS, "_replacement"), (args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],

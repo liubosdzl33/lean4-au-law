@@ -271,3 +271,7 @@ import LeanAuLaw.Queensland.LeftPropertyAndNotices
 import LeanAuLaw.Queensland.RoomingTermination
 
 import LeanAuLaw.Queensland.RoomingResidentAndProvider
+
+import LeanAuLaw.Queensland.RoomingTribunalAndMortgagee
+
+import LeanAuLaw.Queensland.RoomingLostPropertyAndCompensation

@@ -1,0 +1,1167 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "390": "When does division 6 apply to property left behind?",
+      "391": "When is dealing with lost property prohibited?",
+      "392": "When must a personal document be given to the public trustee?",
+      "393": "When may the provider dispose of an item early?",
+      "394": "When may the public trustee deal with an unclaimed personal document?",
+      "395": "When may the public trustee pay the provider from the fund?",
+      "396": "When may a person apply about lost property?",
+      "396A": "When is a reletting costs term void?",
+      "396AA": "When does the exception for correcting information apply?",
+      "396B": "When is the sale defence to the letting prohibition established?",
+      "396C": "When is the change of use defence established?"
+    }
+  },
+  "drafts": {
+    "390": {
+      "binding": {
+        "section": "390",
+        "text_sha256": "942faed6b616d7b5cf28b1dfea4a00a3dec08fbf891431ac3de0fb65e0a687c1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2448.1,
+            "prompt_sha256": "a423acfdab2e1197e4fe26194ece71ed3f5745a8228494c2fc9420574b4a2549",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 345,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 133711389
+          }
+        }
+      ],
+      "candidate": {
+        "name": "division_6_applies",
+        "meaning": "true means division 6 applies when the conditions in subsection 390(2) are met",
+        "inputs": [
+          "rooming_accommodation_agreement_ends",
+          "money_or_document_or_item_left",
+          "property_belongs_to_former_resident"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rooming_accommodation_agreement_ends",
+              "value": true
+            },
+            {
+              "input": "money_or_document_or_item_left",
+              "value": true
+            },
+            {
+              "input": "property_belongs_to_former_resident",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5, L6",
+        "limitations": [
+          "the nature of the lost property is not modeled",
+          "the intent of the former resident is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rooming_accommodation_agreement_ends"
+          },
+          {
+            "var": "money_or_document_or_item_left"
+          },
+          {
+            "var": "property_belongs_to_former_resident"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 73,
+        "end": 354,
+        "sha256": "9d3f75e1dd5950ef9d5ae0b1e2f43e935da658bdd0b440b54b9cf02fe65ac979",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_division_6_applies (arg_rooming_accommodation_agreement_ends arg_money_or_document_or_item_left arg_property_belongs_to_former_resident : Bool) : Bool :=\n  (arg_rooming_accommodation_agreement_ends && arg_money_or_document_or_item_left && arg_property_belongs_to_former_resident)\ntheorem candidate_division_6_applies_has_true_case : candidate_division_6_applies true true true = true := by decide\ntheorem candidate_division_6_applies_has_false_case : candidate_division_6_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "391": {
+      "binding": {
+        "section": "391",
+        "text_sha256": "39868855d3930c758fdfa49ca656f81549e436792f60e8cb81561e2512f484c0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2338.94,
+            "prompt_sha256": "82e63446d7955eda397c44fb1beb57073984d9a641f474ebca33aff74363fc41",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 331,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 144668603
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_dealing_with_lost_property_prohibited",
+        "meaning": "true means the provider or agent is not allowed to deal with the lost property under any circumstances except when they have a reasonable excuse",
+        "inputs": [
+          "provider_or_agent_has_reasonable_excuse",
+          "is_dealing_with_lost_property"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provider_or_agent_has_reasonable_excuse",
+              "value": false
+            },
+            {
+              "input": "is_dealing_with_lost_property",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "the definition of 'reasonable excuse' is not modeled",
+          "the nature of 'dealing with lost property' is not fully specified"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "provider_or_agent_has_reasonable_excuse"
+            }
+          },
+          {
+            "var": "is_dealing_with_lost_property"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 51,
+        "end": 277,
+        "sha256": "3203f8230d0ed2b2827c9a5709abeb5efd625cae2f5d8c34e1d241e475f27e50",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_dealing_with_lost_property_prohibited (arg_provider_or_agent_has_reasonable_excuse arg_is_dealing_with_lost_property : Bool) : Bool :=\n  ((!arg_provider_or_agent_has_reasonable_excuse) && arg_is_dealing_with_lost_property)\ntheorem candidate_is_dealing_with_lost_property_prohibited_has_true_case : candidate_is_dealing_with_lost_property_prohibited false true = true := by decide\ntheorem candidate_is_dealing_with_lost_property_prohibited_has_false_case : candidate_is_dealing_with_lost_property_prohibited false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "392": {
+      "binding": {
+        "section": "392",
+        "text_sha256": "a17d88190549a71f8bab15264a4add827a1342e3a1e8142c67ad1b752502b7c1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2038.54,
+            "prompt_sha256": "c1c8acd796d3ebd36ba4644688c89e6c75f41816465c58def74a318799c17ac1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 566,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 135141133
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_give_personal_document_to_public_trustee",
+        "meaning": "true means the provider must give the personal document to the public trustee",
+        "inputs": [
+          "property_not_reclaimed",
+          "property_is_personal_document"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "property_not_reclaimed",
+              "value": true
+            },
+            {
+              "input": "property_is_personal_document",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L15",
+        "limitations": [
+          "the condition does not account for exceptions where the property is money",
+          "the condition does not account for the provider's ability to deduct amounts owed",
+          "the condition does not account for the provider's obligation to make reasonable efforts to contact the former resident"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "property_not_reclaimed"
+          },
+          {
+            "var": "property_is_personal_document"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 840,
+        "end": 976,
+        "sha256": "d0d8f360c0d7b7bbc4e2b651117dd8661aaade589e0d690ebcd8784618316ada",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_give_personal_document_to_public_trustee (arg_property_not_reclaimed arg_property_is_personal_document : Bool) : Bool :=\n  (arg_property_not_reclaimed && arg_property_is_personal_document)\ntheorem candidate_must_give_personal_document_to_public_trustee_has_true_case : candidate_must_give_personal_document_to_public_trustee true true = true := by decide\ntheorem candidate_must_give_personal_document_to_public_trustee_has_false_case : candidate_must_give_personal_document_to_public_trustee false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "393": {
+      "binding": {
+        "section": "393",
+        "text_sha256": "94bcdea90a2943801a1101d12cd7cdd2ab964f703c00a81ccc9fc7df5b842ae4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1838.78,
+            "prompt_sha256": "fded7550db1eba490965215f07fb7726065a505c29f81a60b700345251282761",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1082,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 139852215
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_dispose_early",
+        "meaning": "true means the provider may dispose of the item early",
+        "inputs": [
+          "perishable",
+          "market_value_less_than_prescribed",
+          "storage_unhealthy_or_unsafe"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "perishable",
+              "value": true
+            },
+            {
+              "input": "market_value_less_than_prescribed",
+              "value": true
+            },
+            {
+              "input": "storage_unhealthy_or_unsafe",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7, L9",
+        "limitations": [
+          "must reasonably believe",
+          "must apply to item other than personal document or money"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "perishable"
+          },
+          {
+            "var": "market_value_less_than_prescribed"
+          },
+          {
+            "var": "storage_unhealthy_or_unsafe"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 285,
+        "end": 535,
+        "sha256": "fded2e08a23a4e19ef0f9fb2dca4007cb63fd3ab9068ed145334af56814feaaa",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_dispose_early (arg_perishable arg_market_value_less_than_prescribed arg_storage_unhealthy_or_unsafe : Bool) : Bool :=\n  (arg_perishable && arg_market_value_less_than_prescribed && arg_storage_unhealthy_or_unsafe)\ntheorem candidate_may_dispose_early_has_true_case : candidate_may_dispose_early true true true = true := by decide\ntheorem candidate_may_dispose_early_has_false_case : candidate_may_dispose_early false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "394": {
+      "binding": {
+        "section": "394",
+        "text_sha256": "5e5fa8ad7292eb2a2698f720166f61c3016b5fc7e9e048dbc2183ac4d51ea3ca"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2112.1,
+            "prompt_sha256": "a7e68054b08b070986762f7e166a3db8cb9ee3f8e89cf9c9a7d3cd2a85433c2b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 470,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 133270356
+          },
+          "original_name": "public_trustee_deal_with_unclaimed_personal_document",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_394",
+        "meaning": "true means the public trustee may deal with the document in any way it considers appropriate",
+        "inputs": [
+          "document_not_reclaimed",
+          "six_months_passed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "document_not_reclaimed",
+              "value": true
+            },
+            {
+              "input": "six_months_passed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7",
+        "limitations": [
+          "the document must have been given to the public trustee under section 392",
+          "the public trustee must have kept the document for at least 6 months",
+          "the condition of the document is not modeled",
+          "the definition of 'personal document' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "document_not_reclaimed"
+          },
+          {
+            "var": "six_months_passed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 317,
+        "end": 464,
+        "sha256": "7d3aa966f699da325f35ef9103ce2b9120c1eb0b3d183221dade3168e7ec2092",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_394 (arg_document_not_reclaimed arg_six_months_passed : Bool) : Bool :=\n  (arg_document_not_reclaimed && arg_six_months_passed)\ntheorem candidate_qld_section_394_has_true_case : candidate_qld_section_394 true true = true := by decide\ntheorem candidate_qld_section_394_has_false_case : candidate_qld_section_394 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "395": {
+      "binding": {
+        "section": "395",
+        "text_sha256": "8a91a28338e31b122b7b7258acb2831dfe8618d8af57b6d2348671c7ef289a4f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3201.89,
+            "prompt_sha256": "4d624051996e7aab681034526c7326ce770a41a430fbd88b39432ba06059fbf8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 606,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 224,
+            "load_duration_ns": 133074670
+          }
+        }
+      ],
+      "candidate": {
+        "name": "public_trustee_may_pay_from_fund",
+        "meaning": "true means the public trustee is permitted to pay the provider from the fund",
+        "inputs": [
+          "application_by_provider",
+          "amount_not_exceeding_given",
+          "reason_for_payment"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_by_provider",
+              "value": true
+            },
+            {
+              "input": "amount_not_exceeding_given",
+              "value": true
+            },
+            {
+              "input": "reason_for_payment",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L10, L11, L16, L20, L21",
+        "limitations": [
+          "the reason for payment must be explicitly stated in subsection (3)(a) or (3)(b)",
+          "the amount paid must not exceed the amount given to the public trustee",
+          "the provider must make an application"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_by_provider"
+          },
+          {
+            "var": "amount_not_exceeding_given"
+          },
+          {
+            "var": "reason_for_payment"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 296,
+        "end": 1271,
+        "sha256": "61b31957093e2e28efe67ea619d034f26fea16000212d1be9f6aee2351c30d7f",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L10",
+          "L11",
+          "L16",
+          "L20",
+          "L21"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_public_trustee_may_pay_from_fund (arg_application_by_provider arg_amount_not_exceeding_given arg_reason_for_payment : Bool) : Bool :=\n  (arg_application_by_provider && arg_amount_not_exceeding_given && arg_reason_for_payment)\ntheorem candidate_public_trustee_may_pay_from_fund_has_true_case : candidate_public_trustee_may_pay_from_fund true true true = true := by decide\ntheorem candidate_public_trustee_may_pay_from_fund_has_false_case : candidate_public_trustee_may_pay_from_fund false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "396": {
+      "binding": {
+        "section": "396",
+        "text_sha256": "98441a48626cd6784121c78bf38e0859568f8ae548b20ec419c4d68e4a0cb58b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1985.22,
+            "prompt_sha256": "2876903ec87aad4ff4e1666da53f3d18e90bb4c4fce0b33e7b6848ac68f70f1b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 537,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 128766198
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_compensation",
+        "meaning": "true means the person is entitled to the lost property and is dissatisfied with how the provider has dealt with it",
+        "inputs": [
+          "entitled_to_lost_property",
+          "dissatisfied_with_dealing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "entitled_to_lost_property",
+              "value": true
+            },
+            {
+              "input": "dissatisfied_with_dealing",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "entitled_to_lost_property",
+              "value": true
+            },
+            {
+              "input": "dissatisfied_with_dealing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "the application must be made to a tribunal",
+          "the tribunal may make an order under this section",
+          "the provider's actions must have caused loss or expense"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "entitled_to_lost_property"
+              },
+              {
+                "var": "dissatisfied_with_dealing"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "entitled_to_lost_property"
+              },
+              {
+                "var": "dissatisfied_with_dealing"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 53,
+        "end": 207,
+        "sha256": "3248a1ac0cfb583cc1e6f6c538ba21f1f11fb0f2cf7658b2c9b09eb115347bbb",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_compensation (arg_entitled_to_lost_property arg_dissatisfied_with_dealing : Bool) : Bool :=\n  ((arg_entitled_to_lost_property && arg_dissatisfied_with_dealing) || (arg_entitled_to_lost_property && arg_dissatisfied_with_dealing))\ntheorem candidate_may_apply_for_compensation_has_true_case : candidate_may_apply_for_compensation true true = true := by decide\ntheorem candidate_may_apply_for_compensation_has_false_case : candidate_may_apply_for_compensation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "396A": {
+      "binding": {
+        "section": "396A",
+        "text_sha256": "60ae80d5518996b970884fa08e1e85fd1225f105d0fd7af6230a0efe720ce342"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3303.95,
+            "prompt_sha256": "4187aca728ecafa084cf03a39c7ff04b98ce1105d978dd3e0c56664986cc1640",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1194,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 246,
+            "load_duration_ns": 132712863
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reletting_costs_term_void",
+        "meaning": "true means the term is void under subsection (1)(a), (1)(b), and (1)(c) of the Act",
+        "inputs": [
+          "agreement_fixed_term",
+          "resident_liability_only_if_ended_unlawfully",
+          "liability_limited_to_reletting_costs"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_fixed_term",
+              "value": true
+            },
+            {
+              "input": "resident_liability_only_if_ended_unlawfully",
+              "value": true
+            },
+            {
+              "input": "liability_limited_to_reletting_costs",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L15",
+        "limitations": [
+          "does not model the exceptions in subsection (1)(b) and (1)(c) for domestic violence",
+          "does not model the calculation of reletting costs in subsection (3)",
+          "does not model the specific conditions in subsection (4)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_fixed_term"
+          },
+          {
+            "var": "resident_liability_only_if_ended_unlawfully"
+          },
+          {
+            "var": "liability_limited_to_reletting_costs"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 797,
+        "end": 901,
+        "sha256": "a37883c2d6b2ded823d4633bc8d957ba22ee402f54bdf0776c1cfcbac5a9efce",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reletting_costs_term_void (arg_agreement_fixed_term arg_resident_liability_only_if_ended_unlawfully arg_liability_limited_to_reletting_costs : Bool) : Bool :=\n  (arg_agreement_fixed_term && arg_resident_liability_only_if_ended_unlawfully && arg_liability_limited_to_reletting_costs)\ntheorem candidate_reletting_costs_term_void_has_true_case : candidate_reletting_costs_term_void true true true = true := by decide\ntheorem candidate_reletting_costs_term_void_has_false_case : candidate_reletting_costs_term_void false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "396AA": {
+      "binding": {
+        "section": "396AA",
+        "text_sha256": "b4ddfcdb601f5ecd9268a4befa8a0ddf6929d642195852a6658c46e7d88edcd1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2175.13,
+            "prompt_sha256": "463e52f84f84c13171ef81989adf6680be63df935c62d2d911770a9cb6f4f817",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 689,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 126931797
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exception_for_correcting_information",
+        "meaning": "true means the provider or agent has corrected the false or misleading information in a document",
+        "inputs": [
+          "tells_resident_false_or_misleading",
+          "correct_information_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tells_resident_false_or_misleading",
+              "value": true
+            },
+            {
+              "input": "correct_information_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L22, L23, L24, L25, L26, L27",
+        "limitations": [
+          "does not model the definition of 'material particular'",
+          "does not model the definition of 'correct information'",
+          "does not model the context of 'document'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tells_resident_false_or_misleading"
+          },
+          {
+            "var": "correct_information_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1259,
+        "end": 1666,
+        "sha256": "a53fdade8ff62e974ba44050c517a5dd54360b6c6399aa4d9ede2ca6b1ec2a17",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L22",
+          "L23",
+          "L24",
+          "L25",
+          "L26",
+          "L27"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exception_for_correcting_information (arg_tells_resident_false_or_misleading arg_correct_information_given : Bool) : Bool :=\n  (arg_tells_resident_false_or_misleading && arg_correct_information_given)\ntheorem candidate_exception_for_correcting_information_has_true_case : candidate_exception_for_correcting_information true true = true := by decide\ntheorem candidate_exception_for_correcting_information_has_false_case : candidate_exception_for_correcting_information false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "396B": {
+      "binding": {
+        "section": "396B",
+        "text_sha256": "d256c73aee05222f2aef29e641234bbf3e47de948f17ac1a405239f16e4e7e5b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5088.0,
+            "prompt_sha256": "f23987c592d302a180e0dcc88139f0862f02793200d082ab3928d6a628041187",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 666,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 323,
+            "load_duration_ns": 130291336
+          },
+          "candidate": {
+            "name": "sale_defence_established",
+            "meaning": "true means the provider has successfully proven the defence under subsection (2)(a) or (2)(b) as defined in the source text",
+            "inputs": [
+              "notice_given",
+              "agreement_ended",
+              "premises_sold",
+              "contract_signed",
+              "contract_ended",
+              "no_offers_received",
+              "offers_below_expected_price",
+              "contract_terminated_by_buyer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "no_offers_received",
+                  "value": true
+                },
+                {
+                  "input": "offers_below_expected_price",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "contract_signed",
+                  "value": true
+                },
+                {
+                  "input": "contract_ended",
+                  "value": true
+                },
+                {
+                  "input": "premises_sold",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12, L13, L14, L15, L16, L22, L23, L24, L25, L26, L27",
+            "limitations": [
+              "the exact timing of the notice and agreement end is not modeled",
+              "the definition of 'acceptable offers' is not modeled",
+              "the legal threshold for 'genuinely made available for sale' is not modeled",
+              "the effect of statutory rights on contract termination is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3121.26,
+            "prompt_sha256": "9f3802afc3b94445e79386b352744f21cdf01464fe2da2e6e1bf73177fbd8b35",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 994,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 275,
+            "load_duration_ns": 129817532
+          },
+          "candidate": {
+            "name": "sale_defence_established",
+            "meaning": "true means the provider has successfully proven the defence under subsection (2)(a) or (2)(b) as defined in the source text",
+            "inputs": [
+              "agreement_ended",
+              "contract_signed",
+              "contract_ended",
+              "no_offers_received",
+              "offers_below_expected_price",
+              "contract_terminated_by_buyer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "no_offers_received",
+                  "value": true
+                },
+                {
+                  "input": "offers_below_expected_price",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "contract_signed",
+                  "value": true
+                },
+                {
+                  "input": "contract_ended",
+                  "value": true
+                },
+                {
+                  "input": "contract_terminated_by_buyer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12, L13, L14, L15, L16, L22, L23, L24, L25, L26, L27",
+            "limitations": [
+              "the exact timing of the notice and agreement end is not modeled",
+              "the definition of 'acceptable offers' is not modeled",
+              "the legal threshold for 'genuinely made available for sale' is not modeled",
+              "the effect of statutory rights on contract termination is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3884.59,
+            "prompt_sha256": "ba761ee4a99b083ecf774ab9535352bb2011f5e7c6204871a4205c6884a83d8f",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 986,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 275,
+            "load_duration_ns": 130125149
+          },
+          "candidate": {
+            "name": "sale_defence_established",
+            "meaning": "true means the provider has successfully proven the defence under subsection (2)(a) or (2)(b) as defined in the source text",
+            "inputs": [
+              "agreement_ended",
+              "contract_signed",
+              "contract_ended",
+              "no_offers_received",
+              "offers_below_expected_price",
+              "contract_terminated_by_buyer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "no_offers_received",
+                  "value": true
+                },
+                {
+                  "input": "offers_below_expected_price",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "contract_signed",
+                  "value": true
+                },
+                {
+                  "input": "contract_ended",
+                  "value": true
+                },
+                {
+                  "input": "contract_terminated_by_buyer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12, L13, L14, L15, L16, L22, L23, L24, L25, L26, L27",
+            "limitations": [
+              "the exact timing of the notice and agreement end is not modeled",
+              "the definition of 'acceptable offers' is not modeled",
+              "the legal threshold for 'genuinely made available for sale' is not modeled",
+              "the effect of statutory rights on contract termination is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2534.06,
+            "prompt_sha256": "b6764fc7a352553ec143b9c82582073e625b4665b5db34d4d374c331393729b4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1010,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 234,
+            "load_duration_ns": 128102715
+          },
+          "candidate": {
+            "name": "sale_defence_established",
+            "meaning": "true means the provider has proven the defence under subsection (2)(a) or (2)(b) as defined in the source text",
+            "inputs": [
+              "agreement_ended",
+              "contract_signed",
+              "contract_ended",
+              "no_offers_received",
+              "offers_below_expected_price",
+              "contract_terminated_by_buyer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "no_offers_received",
+                  "value": true
+                },
+                {
+                  "input": "offers_below_expected_price",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "contract_signed",
+                  "value": true
+                },
+                {
+                  "input": "contract_ended",
+                  "value": true
+                },
+                {
+                  "input": "contract_terminated_by_buyer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12",
+            "limitations": [
+              "the exact timing of the notice and agreement end is not modeled",
+              "the definition of 'acceptable offers' is not modeled",
+              "the legal threshold for 'genuinely made available for sale' is not modeled",
+              "the effect of statutory rights on contract termination is not modeled"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['agreement_ended']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2872.09,
+            "prompt_sha256": "a41918b1099f19345cddad8ba9db3c75e20c607e61ba6f051c5962ecb541b4db",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 954,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 228,
+            "load_duration_ns": 127226254
+          }
+        }
+      ],
+      "candidate": {
+        "name": "sale_defence_established",
+        "meaning": "true means the provider has proven the defence under subsection (2)(a) or (2)(b) as defined in the source text",
+        "inputs": [
+          "contract_signed",
+          "contract_ended",
+          "contract_terminated_by_buyer",
+          "no_offers_received",
+          "offers_below_expected_price"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "no_offers_received",
+              "value": true
+            },
+            {
+              "input": "offers_below_expected_price",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "contract_signed",
+              "value": true
+            },
+            {
+              "input": "contract_ended",
+              "value": true
+            },
+            {
+              "input": "contract_terminated_by_buyer",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "the exact timing of the notice and agreement end is not modeled",
+          "the definition of 'acceptable offers' is not modeled",
+          "the legal threshold for 'genuinely made available for sale' is not modeled",
+          "the effect of statutory rights on contract termination is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "no_offers_received"
+              },
+              {
+                "var": "offers_below_expected_price"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "contract_signed"
+              },
+              {
+                "var": "contract_ended"
+              },
+              {
+                "var": "contract_terminated_by_buyer"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 599,
+        "end": 797,
+        "sha256": "6bce9e8826d07a638bca0863449ad8e8788dcf23134e1dcfb0a2f7ea94bba1ae",
+        "truth_table_rows": 32,
+        "true_rows": 11,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_sale_defence_established (arg_contract_signed arg_contract_ended arg_contract_terminated_by_buyer arg_no_offers_received arg_offers_below_expected_price : Bool) : Bool :=\n  ((arg_no_offers_received && arg_offers_below_expected_price) || (arg_contract_signed && arg_contract_ended && arg_contract_terminated_by_buyer))\ntheorem candidate_sale_defence_established_has_true_case : candidate_sale_defence_established false false false true true = true := by decide\ntheorem candidate_sale_defence_established_has_false_case : candidate_sale_defence_established false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "396C": {
+      "binding": {
+        "section": "396C",
+        "text_sha256": "a7f1b597320c925995ab94181f320dc241ee0b520a7ee429cd2f3931e923f1e7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2686.64,
+            "prompt_sha256": "b3a175a10b1f51690287ebac97e7d7921453c1d014eb5fb955ed12ef2cc04c93",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 576,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 131219787
+          }
+        }
+      ],
+      "candidate": {
+        "name": "change_of_use_defence_established",
+        "meaning": "true means the provider proves the change of use did not happen for reasons beyond their control",
+        "inputs": [
+          "notice_given",
+          "agreement_ended",
+          "use_changed",
+          "control_over_change"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "agreement_ended",
+              "value": true
+            },
+            {
+              "input": "use_changed",
+              "value": true
+            },
+            {
+              "input": "control_over_change",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11",
+        "limitations": [
+          "the exact nature of the provider's control is not modeled",
+          "the definition of 'reasons beyond the provider’s control' is not fully captured",
+          "the context of the change of use is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "agreement_ended"
+          },
+          {
+            "var": "use_changed"
+          },
+          {
+            "var": "control_over_change"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 573,
+        "end": 711,
+        "sha256": "8a892f89bd0fc49391842ca226cc500c881c118ce2928f05a7136cf4a55fd386",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_change_of_use_defence_established (arg_notice_given arg_agreement_ended arg_use_changed arg_control_over_change : Bool) : Bool :=\n  (arg_notice_given && arg_agreement_ended && arg_use_changed && arg_control_over_change)\ntheorem candidate_change_of_use_defence_established_has_true_case : candidate_change_of_use_defence_established true true true true = true := by decide\ntheorem candidate_change_of_use_defence_established_has_false_case : candidate_change_of_use_defence_established false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

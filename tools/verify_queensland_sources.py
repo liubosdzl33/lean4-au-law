@@ -533,6 +533,50 @@ _rooming["pairs"].extend(zip(
 ))
 
 
+_rooming["headings"].update({
+    "381G": "Particular costs not recoverable",
+    "381H": "Application to tribunal about notice ending residency",
+    "381I": "Confidentiality",
+    "381J": "Application by resident for termination because of",
+    "382": "Application by resident for termination for repeated",
+    "383": "Application by resident to terminate fixed term",
+    "384": "Notice about proposed action of mortgagee",
+    "385": "Acceptance of rent does not operate as consent",
+    "386": "Resident not liable for loss if resident vacates or is",
+    "387": "Resident not liable for loss if rent paid to mortgagee",
+    "387A": "Death of sole resident",
+    "388": "Applications for termination orders",
+    "389": "Orders relating to repeated breaches",
+    "389A": "Orders relating to misrepresentation",
+    "390": "Application of div 6",
+})
+_rooming["pairs"].extend(zip(
+    ["381F", "381G", "381H", "381I", "381J", "382", "383", "384", "385", "386", "387",
+     "387A", "388", "389", "389A"],
+    ["381G", "381H", "381I", "381J", "382", "383", "384", "385", "386", "387",
+     "387A", "388", "389", "389A", "390"],
+))
+
+
+_rooming["headings"].update({
+    "391": "Unauthorised dealing with lost property",
+    "392": "Personal document or money",
+    "393": "Item other than personal document or money",
+    "394": "Personal document given to public trustee",
+    "395": "Money given to public trustee",
+    "396": "Application to tribunal about lost property",
+    "396A": "Reletting costs",
+    "396AA": "False or misleading information in notice requiring",
+    "396B": "Provider must not let rental premises for 6 months after",
+    "396C": "Provider must not let rental premises for 6 months after",
+    "397": "Application of pt 1",
+})
+_rooming["pairs"].extend(zip(
+    ["390", "391", "392", "393", "394", "395", "396", "396A", "396AA", "396B", "396C"],
+    ["391", "392", "393", "394", "395", "396", "396A", "396AA", "396B", "396C", "397"],
+))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])
@@ -600,7 +644,9 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "319": "removed", "321": "for", "339": "moveable dwelling", "345": "or",
                         "353": "from", "355": "premises", "371C": "or", "371E": "accommodation", "374": "or", "376": "repeated",
                         "377": "term", "379": "of", "380A": "of", "380B": "of",
-                        "380C": "student", "381E": "1"})
+                        "380C": "student", "381E": "1", "381H": "residency",
+                        "381J": "of", "382": "repeated", "383": "term", "386": "is",
+                        "396AA": "requiring", "396B": "after", "396C": "after"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

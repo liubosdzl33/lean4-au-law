@@ -1,0 +1,2183 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "381F": "When must remaining residents top up the rental bond?",
+      "381G": "When is the resident not liable for costs of reletting the room?",
+      "381H": "When may the provider apply to set aside the notice?",
+      "381I": "When is disclosure of relevant information prohibited?",
+      "381J": "When may a resident apply for termination for misrepresentation?",
+      "382": "When may a resident apply for termination for repeated breaches?",
+      "383": "When may a resident apply for termination for excessive hardship?",
+      "384": "When is notice required before a mortgagee obtains possession?",
+      "385": "Does accepting rent operate as consent under section 385?",
+      "386": "When does the resident have no liability merely for leaving?",
+      "387": "When does paying rent to the mortgagee not create liability?",
+      "387A": "When does the agreement end if no notice, agreement or application is made after a sole resident dies?",
+      "388": "When may a resident apply for misrepresentation without giving notice?",
+      "389": "When may the tribunal make an order for repeated breaches?",
+      "389A": "When may the tribunal make an order for misrepresentation?"
+    }
+  },
+  "drafts": {
+    "381F": {
+      "binding": {
+        "section": "381F",
+        "text_sha256": "adbbfc95030c684760ec45402df04f09075d8e20631dd1d2c93ab9a8e0499e34"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2355.82,
+            "prompt_sha256": "0b0c1725b22477241b8c0ad246df25dd0e0d533f9fa791bd5f5afbba76669b9c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 625,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 131948752
+          },
+          "input_renames": {
+            "continuing_interest_notice_given_to_all_remaining": "continuing_interest_notice_given_to_all_a506a133"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_top_up_rental_bond",
+        "meaning": "true means the remaining residents are required to top up the rental bond",
+        "inputs": [
+          "shortfall_due_to_ended_interest",
+          "continuing_interest_notice_given_to_all_a506a133"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "shortfall_due_to_ended_interest",
+              "value": true
+            },
+            {
+              "input": "continuing_interest_notice_given_to_all_a506a133",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L12, L15, L16, L17",
+        "limitations": [
+          "does not model the exact timing of when the shortfall occurred",
+          "does not model the exact method of payment for the top up",
+          "does not model the definition of 'remaining residents'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "shortfall_due_to_ended_interest"
+          },
+          {
+            "var": "continuing_interest_notice_given_to_all_a506a133"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 1144,
+        "sha256": "14c024721bfbaeb92c2bceb28eeae8a0d6344c55393dccf3186c54dd8b0a949d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L12",
+          "L15",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_top_up_rental_bond (arg_shortfall_due_to_ended_interest arg_continuing_interest_notice_given_to_all_a506a133 : Bool) : Bool :=\n  (arg_shortfall_due_to_ended_interest && arg_continuing_interest_notice_given_to_all_a506a133)\ntheorem candidate_must_top_up_rental_bond_has_true_case : candidate_must_top_up_rental_bond true true = true := by decide\ntheorem candidate_must_top_up_rental_bond_has_false_case : candidate_must_top_up_rental_bond false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "381G": {
+      "binding": {
+        "section": "381G",
+        "text_sha256": "0e0ce6c8f186c9dbb9e4ca399d03c3ee8f3111867d93964102e0422346f4f09a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2302.84,
+            "prompt_sha256": "b72697cc6f496672c34b0c2a68a2748ff6cb0f2aea6f79226b3a3bf4930f9a40",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 574,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 133669101
+          }
+        }
+      ],
+      "candidate": {
+        "name": "resident_not_liable_for_costs_of_reletting",
+        "meaning": "true means the resident is not liable for costs relating to reletting the resident’s room",
+        "inputs": [
+          "rooming_accommodation_agreement_ends_under_381d2",
+          "resident_interest_ends_under_381e2"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rooming_accommodation_agreement_ends_under_381d2",
+              "value": true
+            },
+            {
+              "input": "resident_interest_ends_under_381e2",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L12",
+        "limitations": [
+          "the section applies despite any contrary provision",
+          "the costs must specifically relate to reletting the resident’s room"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rooming_accommodation_agreement_ends_under_381d2"
+          },
+          {
+            "var": "resident_interest_ends_under_381e2"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 311,
+        "end": 703,
+        "sha256": "62090daf65eab2baff6cc81be9b3141494db573732c196a9540310c1a405744c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_resident_not_liable_for_costs_of_reletting (arg_rooming_accommodation_agreement_ends_under_381d2 arg_resident_interest_ends_under_381e2 : Bool) : Bool :=\n  (arg_rooming_accommodation_agreement_ends_under_381d2 && arg_resident_interest_ends_under_381e2)\ntheorem candidate_resident_not_liable_for_costs_of_reletting_has_true_case : candidate_resident_not_liable_for_costs_of_reletting true true = true := by decide\ntheorem candidate_resident_not_liable_for_costs_of_reletting_has_false_case : candidate_resident_not_liable_for_costs_of_reletting false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "381H": {
+      "binding": {
+        "section": "381H",
+        "text_sha256": "7cb247cb40568da5484d0ecef50bceb197e289709a5def9106a65dd7c80fa48f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2060.58,
+            "prompt_sha256": "528bc7b1ca96802d91eadc67bd0b93977da86c4a4b68d5148911fb3073d7ede4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 553,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 136606799
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_set_aside_eligible",
+        "meaning": "true means the provider may apply to set aside the notice",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L5, L6",
+        "limitations": [
+          "the notice must not comply with section 381B",
+          "the tribunal must be satisfied the notice does not comply with section 381B",
+          "the tribunal must have regard to the evidence required under section 381B(1)(b)",
+          "the tribunal must not examine whether the resident experienced domestic violence or the resident’s belief about safety"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 73,
+        "end": 364,
+        "sha256": "8c0ab7e98ea10e794de37feb1d4b6691fba5bff77982475387848798884d7c60",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_set_aside_eligible (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_notice_set_aside_eligible_has_true_case : candidate_notice_set_aside_eligible true = true := by decide\ntheorem candidate_notice_set_aside_eligible_has_false_case : candidate_notice_set_aside_eligible false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "381I": {
+      "binding": {
+        "section": "381I",
+        "text_sha256": "91b5f5c943eaa2f212c7a1dcd165ce3b5f011bae45b0269700ddf17cec0683d4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2990.01,
+            "prompt_sha256": "6281420c560b66ce8a3ee3d9cbf18f646d5b3087d33f2288e9bd0086a1eea2e8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 805,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 245,
+            "load_duration_ns": 131221918
+          }
+        }
+      ],
+      "candidate": {
+        "name": "disclosure_prohibited",
+        "meaning": "true means the person is prohibited from disclosing relevant information under s 381I(2) of the Residential Tenancies and Rooming Accommodation Act 2008",
+        "inputs": [
+          "person_has_access_to_relevant_information",
+          "not_in_allowed_circumstances"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "person_has_access_to_relevant_information",
+              "value": true
+            },
+            {
+              "input": "not_in_allowed_circumstances",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L12, L19, L24, L27, L29, L30",
+        "limitations": [
+          "does not model the definition of 'relevant information' in s 381I(3)",
+          "does not model the specific roles of 'provider', 'provider’s agent', and 'employee'",
+          "does not model the exact conditions of allowed disclosure in s 381I(2)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "person_has_access_to_relevant_information"
+          },
+          {
+            "var": "not_in_allowed_circumstances"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 514,
+        "end": 1891,
+        "sha256": "a5253b5ca00df95b3127a0e15365a119d77cf0015ede514e1c2d13c65531fba9",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L12",
+          "L19",
+          "L24",
+          "L27",
+          "L29",
+          "L30"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_disclosure_prohibited (arg_person_has_access_to_relevant_information arg_not_in_allowed_circumstances : Bool) : Bool :=\n  (arg_person_has_access_to_relevant_information && arg_not_in_allowed_circumstances)\ntheorem candidate_disclosure_prohibited_has_true_case : candidate_disclosure_prohibited true true = true := by decide\ntheorem candidate_disclosure_prohibited_has_false_case : candidate_disclosure_prohibited false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "381J": {
+      "binding": {
+        "section": "381J",
+        "text_sha256": "72e1a931b3d1e6ea34fddb74dd8a49dd91357f32790f83acb161faaf4537abdf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 9399.09,
+            "prompt_sha256": "8c21c493261771f2b585ce10d18d868590402eec5760eab61c745bfd07067f02",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 659,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 640,
+            "load_duration_ns": 134725665
+          },
+          "original_name": "may_apply_for_termination_due_to_misrepresentation",
+          "name_normalized": true,
+          "candidate": {
+            "name": "qld_section_381j",
+            "meaning": "true means the resident has applied to the tribunal for a termination order because the provider or provider’s agent gave the resident false or misleading information about the condition of the rental premises, the resident’s room or inclusions, the services provided, a matter relating to the rental premises or the resident’s room that is likely to affect the resident’s quiet enjoyment of the room, the agreement or any other document the provider must give the resident under this Act, or the rights and obligations of the resident or provider under this Act",
+            "inputs": [
+              "notice_given",
+              "within_first_3_months",
+              "false_or_misleading_information",
+              "about_condition_of_rental_premises",
+              "about_services_provided",
+              "about_matter_affecting_quiet_enjoyment",
+              "about_agreement_or_document",
+              "about_rights_and_obligations"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_condition_of_rental_premises",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_services_provided",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_matter_affecting_quiet_enjoyment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_agreement_or_document",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_rights_and_obligations",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26",
+            "limitations": [
+              "the resident must have applied to the tribunal for a termination order",
+              "the application must be made within the first 3 months of occupation",
+              "the information must be false or misleading",
+              "the information must relate to the specified matters",
+              "the resident must be the one who provided the false or misleading information"
+            ]
+          },
+          "error": "meaning must be a short statement of the predicate"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 6837.31,
+            "prompt_sha256": "3aede35e4536034baa58aed8da75c0aab732f4945f8b437e2d37622a5a4938cc",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1282,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 502,
+            "load_duration_ns": 132451415
+          },
+          "original_name": "may_apply_for_termination_due_to_misrepresentation",
+          "name_normalized": true,
+          "candidate": {
+            "name": "qld_section_381j",
+            "meaning": "true means the resident may apply to the tribunal for a termination order because the provider or provider’s agent gave the resident false or misleading information about the specified matters",
+            "inputs": [
+              "within_first_3_months",
+              "false_or_misleading_information",
+              "about_condition_of_rental_premises",
+              "about_services_provided",
+              "about_matter_affecting_quiet_enjoyment",
+              "about_agreement_or_document",
+              "about_rights_and_obligations"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_condition_of_rental_premises",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_services_provided",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_matter_affecting_quiet_enjoyment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_agreement_or_document",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_rights_and_obligations",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26",
+            "limitations": [
+              "the resident must have applied to the tribunal for a termination order",
+              "the application must be made within the first 3 months of occupation",
+              "the information must be false or misleading",
+              "the information must relate to the specified matters",
+              "the resident must be the one who provided the false or misleading information"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 7754.14,
+            "prompt_sha256": "481afe96cdc413f460b60e3c6f441f413585a5082d51f5a7d16b58e3ff606f4d",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1204,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 546,
+            "load_duration_ns": 132789301
+          },
+          "original_name": "may_apply_for_termination_due_to_misrepresentation",
+          "name_normalized": true,
+          "candidate": {
+            "name": "qld_section_381j",
+            "meaning": "true means the resident may apply to the tribunal for a termination order",
+            "inputs": [
+              "within_first_3_months",
+              "false_or_misleading_information",
+              "about_condition_of_rental_premises",
+              "about_services_provided",
+              "about_matter_affecting_quiet_enjoyment",
+              "about_agreement_or_document",
+              "about_rights_and_obligations"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_condition_of_rental_premises",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_services_provided",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_matter_affecting_quiet_enjoyment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_agreement_or_document",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_first_3_months",
+                  "value": true
+                },
+                {
+                  "input": "false_or_misleading_information",
+                  "value": true
+                },
+                {
+                  "input": "about_rights_and_obligations",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26",
+            "limitations": [
+              "the resident must have applied to the tribunal for a termination order",
+              "the application must be made within the first 3 months of occupation",
+              "the information must be false or misleading",
+              "the information must relate to the specified matters",
+              "the resident must be the one who provided the false or misleading information"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 6795.14,
+            "prompt_sha256": "93cc1b53140ff8eb65044a34cf32f45fd188b161972e26fbdfedbca2a563f53f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1210,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 481,
+            "load_duration_ns": 135287131
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_381j",
+        "meaning": "true means the resident may apply to the tribunal for a termination order",
+        "inputs": [
+          "within_first_3_months",
+          "false_or_misleading_information",
+          "about_condition_of_rental_premises",
+          "about_services_provided",
+          "about_matter_affecting_quiet_enjoyment",
+          "about_agreement_or_document",
+          "about_rights_and_obligations"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "within_first_3_months",
+              "value": true
+            },
+            {
+              "input": "false_or_misleading_information",
+              "value": true
+            },
+            {
+              "input": "about_condition_of_rental_premises",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "within_first_3_months",
+              "value": true
+            },
+            {
+              "input": "false_or_misleading_information",
+              "value": true
+            },
+            {
+              "input": "about_services_provided",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "within_first_3_months",
+              "value": true
+            },
+            {
+              "input": "false_or_misleading_information",
+              "value": true
+            },
+            {
+              "input": "about_matter_affecting_quiet_enjoyment",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "within_first_3_months",
+              "value": true
+            },
+            {
+              "input": "false_or_misleading_information",
+              "value": true
+            },
+            {
+              "input": "about_agreement_or_document",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "within_first_3_months",
+              "value": true
+            },
+            {
+              "input": "false_or_misleading_information",
+              "value": true
+            },
+            {
+              "input": "about_rights_and_obligations",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the resident must have applied to the tribunal for a termination order",
+          "the application must be made within the first 3 months of occupation",
+          "the information must be false or misleading",
+          "the information must relate to the specified matters",
+          "the resident must be the one who provided the false or misleading information"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "within_first_3_months"
+              },
+              {
+                "var": "false_or_misleading_information"
+              },
+              {
+                "var": "about_condition_of_rental_premises"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "within_first_3_months"
+              },
+              {
+                "var": "false_or_misleading_information"
+              },
+              {
+                "var": "about_services_provided"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "within_first_3_months"
+              },
+              {
+                "var": "false_or_misleading_information"
+              },
+              {
+                "var": "about_matter_affecting_quiet_enjoyment"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "within_first_3_months"
+              },
+              {
+                "var": "false_or_misleading_information"
+              },
+              {
+                "var": "about_agreement_or_document"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "within_first_3_months"
+              },
+              {
+                "var": "false_or_misleading_information"
+              },
+              {
+                "var": "about_rights_and_obligations"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 159,
+        "sha256": "36e7fa7d3ce999bd750e81a3c3a5cc94cd82336c69646a10187cf9a9702bb007",
+        "truth_table_rows": 128,
+        "true_rows": 31,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_381j (arg_within_first_3_months arg_false_or_misleading_information arg_about_condition_of_rental_premises arg_about_services_provided arg_about_matter_affecting_quiet_enjoyment arg_about_agreement_or_document arg_about_rights_and_obligations : Bool) : Bool :=\n  ((arg_within_first_3_months && arg_false_or_misleading_information && arg_about_condition_of_rental_premises) || (arg_within_first_3_months && arg_false_or_misleading_information && arg_about_services_provided) || (arg_within_first_3_months && arg_false_or_misleading_information && arg_about_matter_affecting_quiet_enjoyment) || (arg_within_first_3_months && arg_false_or_misleading_information && arg_about_agreement_or_document) || (arg_within_first_3_months && arg_false_or_misleading_information && arg_about_rights_and_obligations))\ntheorem candidate_qld_section_381j_has_true_case : candidate_qld_section_381j true true false false false false true = true := by decide\ntheorem candidate_qld_section_381j_has_false_case : candidate_qld_section_381j false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "382": {
+      "binding": {
+        "section": "382",
+        "text_sha256": "998ff25e9a1cfb15d5a7d188f6a32b8a5a468663a367af51a60af510a2729c33"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2668.41,
+            "prompt_sha256": "6d5803ce486c9ae91ecf88ff3e21b4ab64ca58c8cd6d29c3f936e3128377be68",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 774,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 129840499
+          },
+          "candidate": {
+            "name": "can_apply_for_termination",
+            "meaning": "true means the resident has fulfilled all conditions to apply for termination for repeated breaches",
+            "inputs": [
+              "notice_given",
+              "each_notice_separate",
+              "breach_remied",
+              "further_breach_occurred",
+              "all_breaches_within_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "each_notice_separate",
+                  "value": true
+                },
+                {
+                  "input": "breach_remied",
+                  "value": true
+                },
+                {
+                  "input": "further_breach_occurred",
+                  "value": true
+                },
+                {
+                  "input": "all_breaches_within_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15",
+            "limitations": [
+              "provision_defined",
+              "regulation_period_defined"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2463.47,
+            "prompt_sha256": "097be1531641cf6bbb28b2629926b6e0b901edaded6d923e1770448332f70d4d",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1030,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 135822290
+          },
+          "candidate": {
+            "name": "can_apply_for_termination",
+            "meaning": "true means the resident has fulfilled all conditions to apply for termination for repeated breaches",
+            "inputs": [
+              "notice_given",
+              "each_notice_separate",
+              "breach_remedied",
+              "further_breach_occurred",
+              "all_breaches_within_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "each_notice_separate",
+                  "value": true
+                },
+                {
+                  "input": "breach_remedied",
+                  "value": true
+                },
+                {
+                  "input": "further_breach_occurred",
+                  "value": true
+                },
+                {
+                  "input": "all_breaches_within_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15",
+            "limitations": [
+              "provision_defined",
+              "regulation_period_defined"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3162.55,
+            "prompt_sha256": "201a88d082b989a4837d3a5f5fa1ed09faf649e290061bd0e1d3e57fb9c8c46f",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1026,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 226,
+            "load_duration_ns": 135407012
+          },
+          "candidate": {
+            "name": "can_apply_for_termination",
+            "meaning": "true means the resident has fulfilled all conditions to apply for termination for repeated breaches",
+            "inputs": [
+              "notice_given",
+              "each_notice_separate",
+              "breach_remedied",
+              "further_breach_occurred",
+              "all_breaches_within_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "each_notice_separate",
+                  "value": true
+                },
+                {
+                  "input": "breach_remedied",
+                  "value": true
+                },
+                {
+                  "input": "further_breach_occurred",
+                  "value": true
+                },
+                {
+                  "input": "all_breaches_within_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15",
+            "limitations": [
+              "provision_defined",
+              "regulation_period_defined",
+              "breach_remedied_within_period",
+              "further_breach_after_remedies"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2076.71,
+            "prompt_sha256": "b2fb9a6de7c0712cd4507a48e6b0020408ba3ed51eee2a6b39ee28864c025b5c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1069,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 136951854
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_for_termination",
+        "meaning": "true means the resident has fulfilled all conditions to apply for termination for repeated breaches",
+        "inputs": [
+          "notice_given",
+          "each_notice_separate",
+          "breach_remedied",
+          "further_breach_occurred",
+          "all_breaches_within_period"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "each_notice_separate",
+              "value": true
+            },
+            {
+              "input": "breach_remedied",
+              "value": true
+            },
+            {
+              "input": "further_breach_occurred",
+              "value": true
+            },
+            {
+              "input": "all_breaches_within_period",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "provision_defined",
+          "regulation_period_defined",
+          "breach_remedied_within_period",
+          "further_breach_after_remedies"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "each_notice_separate"
+          },
+          {
+            "var": "breach_remedied"
+          },
+          {
+            "var": "further_breach_occurred"
+          },
+          {
+            "var": "all_breaches_within_period"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 135,
+        "end": 332,
+        "sha256": "a23ea03e1db8f700ab42fa08a96fb44804ac32f76a5cda2606d5d802fefcefd2",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_for_termination (arg_notice_given arg_each_notice_separate arg_breach_remedied arg_further_breach_occurred arg_all_breaches_within_period : Bool) : Bool :=\n  (arg_notice_given && arg_each_notice_separate && arg_breach_remedied && arg_further_breach_occurred && arg_all_breaches_within_period)\ntheorem candidate_can_apply_for_termination_has_true_case : candidate_can_apply_for_termination true true true true true = true := by decide\ntheorem candidate_can_apply_for_termination_has_false_case : candidate_can_apply_for_termination false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "383": {
+      "binding": {
+        "section": "383",
+        "text_sha256": "04cdfb6945e86483ac935a5d44a90aba47f11c804ddf6d1ad163f9bdd446e881"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1974.34,
+            "prompt_sha256": "1505f1bff3c646afcf7a47aaf56c670871fb9c61474fca4a87cc39f83ff5916d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 435,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 131992934
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_for_termination",
+        "meaning": "true means the resident has a fixed term agreement and would suffer excessive hardship if the agreement were not terminated",
+        "inputs": [
+          "has_fixed_term_agreement",
+          "would_suffer_excessive_hardship"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "has_fixed_term_agreement",
+              "value": true
+            },
+            {
+              "input": "would_suffer_excessive_hardship",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L5",
+        "limitations": [
+          "excessive hardship is not defined in the subsection",
+          "the tribunal's discretion is not modeled",
+          "compensation and other orders are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "has_fixed_term_agreement"
+          },
+          {
+            "var": "would_suffer_excessive_hardship"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 317,
+        "sha256": "d65a1c6d2f9a1d6fb6c150905f6c42af4b2a15913c148dfa75767e383fbbe76d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_for_termination (arg_has_fixed_term_agreement arg_would_suffer_excessive_hardship : Bool) : Bool :=\n  (arg_has_fixed_term_agreement && arg_would_suffer_excessive_hardship)\ntheorem candidate_can_apply_for_termination_has_true_case : candidate_can_apply_for_termination true true = true := by decide\ntheorem candidate_can_apply_for_termination_has_false_case : candidate_can_apply_for_termination false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "384": {
+      "binding": {
+        "section": "384",
+        "text_sha256": "d764e7e991ffcfee2b954165e426c7c35b765d8a02870660336f9fa4001476a3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5312.22,
+            "prompt_sha256": "cf835c2f74e9e402c88ae815948fc6a1488d226933a70171aaa67ee3513aaf56",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 709,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 343,
+            "load_duration_ns": 132831948
+          },
+          "original_name": "notice_required_before_mortgagee_obtains_possession",
+          "name_normalized": true,
+          "input_renames": {
+            "mortgagee_or_appointed_person_entitled_to_possession": "mortgagee_or_appointed_person_entitled__701b5dba"
+          },
+          "candidate": {
+            "name": "qld_section_384",
+            "meaning": "true means the mortgagee or appointed person must give notice to the resident before obtaining possession",
+            "inputs": [
+              "rental_subject_to_mortgage",
+              "rooming_agreement_entered_after_mortgage",
+              "mortgagee_does_not_consent_to_agreement",
+              "mortgagee_or_appointed_person_entitled__701b5dba"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "rental_subject_to_mortgage",
+                  "value": true
+                },
+                {
+                  "input": "rooming_agreement_entered_after_mortgage",
+                  "value": true
+                },
+                {
+                  "input": "mortgagee_does_not_consent_to_agreement",
+                  "value": true
+                },
+                {
+                  "input": "mortgagee_or_appointed_person_entitled__701b5dba",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L12, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30",
+            "limitations": [
+              "does not model the exact timing of when the mortgagee becomes entitled to possession",
+              "does not model the form of the notice",
+              "does not model the consequences of failing to provide notice"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4384.98,
+            "prompt_sha256": "e4b44eb43c6ffd09fed191075f35c027cc71a8b49433b6c3fea026d7027636a6",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1069,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 330,
+            "load_duration_ns": 124990745
+          },
+          "input_renames": {
+            "mortgagee_or_appointed_person_entitled_to_possession": "mortgagee_or_appointed_person_entitled__701b5dba"
+          },
+          "candidate": {
+            "name": "qld_section_384",
+            "meaning": "true means the mortgagee or appointed person must give notice to the resident before obtaining possession",
+            "inputs": [
+              "rental_subject_to_mortgage",
+              "rooming_agreement_entered_after_mortgage",
+              "mortgagee_does_not_consent_to_agreement",
+              "mortgagee_or_appointed_person_entitled__701b5dba"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "rental_subject_to_mortgage",
+                  "value": true
+                },
+                {
+                  "input": "rooming_agreement_entered_after_mortgage",
+                  "value": true
+                },
+                {
+                  "input": "mortgagee_does_not_consent_to_agreement",
+                  "value": true
+                },
+                {
+                  "input": "mortgagee_or_appointed_person_entitled__701b5dba",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L12, L14, L15, L16, L17, L18, L19, L20, L21, L23, L24, L25, L26, L27, L28, L29, L30",
+            "limitations": [
+              "does not model the exact timing of when the mortgagee becomes entitled to possession",
+              "does not model the form of the notice",
+              "does not model the consequences of failing to provide notice"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4670.11,
+            "prompt_sha256": "059027e2611a4e3427bc0f080006bd3bdd69eceebaa6a065bd8284d65e87aa9d",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1062,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 330,
+            "load_duration_ns": 128037756
+          },
+          "input_renames": {
+            "mortgagee_or_appointed_person_entitled_to_possession": "mortgagee_or_appointed_person_entitled__701b5dba"
+          },
+          "candidate": {
+            "name": "qld_section_384",
+            "meaning": "true means the mortgagee or appointed person must give notice to the resident before obtaining possession",
+            "inputs": [
+              "rental_subject_to_mortgage",
+              "rooming_agreement_entered_after_mortgage",
+              "mortgagee_does_not_consent_to_agreement",
+              "mortgagee_or_appointed_person_entitled__701b5dba"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "rental_subject_to_mortgage",
+                  "value": true
+                },
+                {
+                  "input": "rooming_agreement_entered_after_mortgage",
+                  "value": true
+                },
+                {
+                  "input": "mortgagee_does_not_consent_to_agreement",
+                  "value": true
+                },
+                {
+                  "input": "mortgagee_or_appointed_person_entitled__701b5dba",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L12, L14, L15, L16, L17, L18, L19, L20, L21, L23, L24, L25, L26, L27, L28, L29, L30",
+            "limitations": [
+              "does not model the exact timing of when the mortgagee becomes entitled to possession",
+              "does not model the form of the notice",
+              "does not model the consequences of failing to provide notice"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3463.08,
+            "prompt_sha256": "e6d158edeba6c421c1321e0535fc983cbd03e3d19cc370101a08bb18e80dce76",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1086,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 234,
+            "load_duration_ns": 139707048
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_384",
+        "meaning": "true means the mortgagee or appointed person must give notice to the resident before obtaining possession",
+        "inputs": [
+          "rental_subject_to_mortgage",
+          "rooming_agreement_entered_after_mortgage",
+          "mortgagee_does_not_consent_to_agreement",
+          "mortgagee_or_appointed_person_entitled__701b5dba"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rental_subject_to_mortgage",
+              "value": true
+            },
+            {
+              "input": "rooming_agreement_entered_after_mortgage",
+              "value": true
+            },
+            {
+              "input": "mortgagee_does_not_consent_to_agreement",
+              "value": true
+            },
+            {
+              "input": "mortgagee_or_appointed_person_entitled__701b5dba",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "does not model the exact timing of when the mortgagee becomes entitled to possession",
+          "does not model the form of the notice",
+          "does not model the consequences of failing to provide notice"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rental_subject_to_mortgage"
+          },
+          {
+            "var": "rooming_agreement_entered_after_mortgage"
+          },
+          {
+            "var": "mortgagee_does_not_consent_to_agreement"
+          },
+          {
+            "var": "mortgagee_or_appointed_person_entitled__701b5dba"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 88,
+        "end": 292,
+        "sha256": "bda4ddf224c9d673469160f6f70002368b9e586c1978ff97e6f913f9e6736f71",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_384 (arg_rental_subject_to_mortgage arg_rooming_agreement_entered_after_mortgage arg_mortgagee_does_not_consent_to_agreement arg_mortgagee_or_appointed_person_entitled__701b5dba : Bool) : Bool :=\n  (arg_rental_subject_to_mortgage && arg_rooming_agreement_entered_after_mortgage && arg_mortgagee_does_not_consent_to_agreement && arg_mortgagee_or_appointed_person_entitled__701b5dba)\ntheorem candidate_qld_section_384_has_true_case : candidate_qld_section_384 true true true true = true := by decide\ntheorem candidate_qld_section_384_has_false_case : candidate_qld_section_384 false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "385": {
+      "binding": {
+        "section": "385",
+        "text_sha256": "a2e13976324941595cbc24f082cd1ab8f111552b9dbf6a4eb8e7729811d29616"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2458.49,
+            "prompt_sha256": "bdb09c76f2f2f11e0cce582f4c5a244d04a32696fd58101df8e2a58cbe793cae",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 546,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 132258207
+          },
+          "candidate": {
+            "name": "accepting_rent_operates_as_consent",
+            "meaning": "true means the mortgagee or appointed person's action of accepting rent is considered consent under section 385",
+            "inputs": [
+              "mortgagee_consent",
+              "rent_demand",
+              "rent_recovery_proceeding",
+              "rent_acceptance"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "rent_demand",
+                  "value": true
+                },
+                {
+                  "input": "rent_recovery_proceeding",
+                  "value": true
+                },
+                {
+                  "input": "rent_acceptance",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L13, L12, L11, L10, L9",
+            "limitations": [
+              "does not model the existence of a mortgage or rooming accommodation agreement",
+              "does not model the timing of the mortgage registration relative to the agreement",
+              "does not model the mortgagee's status or appointment"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['mortgagee_consent']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2867.31,
+            "prompt_sha256": "3c2997b665ab1842e82e4faeb2d51a0695bf640636a5c63774dddffeea136dcb",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 783,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 127992155
+          },
+          "candidate": {
+            "name": "accepting_rent_operates_as_consent",
+            "meaning": "true means the mortgagee or appointed person's action of accepting rent is considered consent under section 385",
+            "inputs": [
+              "mortgagee_consent",
+              "rent_demand",
+              "rent_recovery_proceeding",
+              "rent_acceptance"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "rent_demand",
+                  "value": true
+                },
+                {
+                  "input": "rent_recovery_proceed, ",
+                  "value": true
+                },
+                {
+                  "input": "rent_acceptance",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11, L12, L13",
+            "limitations": [
+              "does not model the existence of a mortgage or rooming accommodation agreement",
+              "does not model the timing of the mortgage registration relative to the agreement",
+              "does not model the mortgagee's status or appointment"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2842.0,
+            "prompt_sha256": "dca2de708096fb3f38471f9416078c49fde629ab0c425f21248ccda81865fd84",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 777,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 131693017
+          }
+        }
+      ],
+      "candidate": {
+        "name": "accepting_rent_operates_as_consent",
+        "meaning": "true means the mortgagee or appointed person's action of accepting rent is considered consent under section 385",
+        "inputs": [
+          "rent_demand",
+          "rent_recovery_proceeding",
+          "rent_acceptance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rent_demand",
+              "value": true
+            },
+            {
+              "input": "rent_recovery_proceeding",
+              "value": true
+            },
+            {
+              "input": "rent_acceptance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10, L11, L12, L13",
+        "limitations": [
+          "does not model the existence of a mortgage or rooming accommodation agreement",
+          "does not model the timing of the mortgage registration relative to the agreement",
+          "does not model the mortgagee's status or appointment"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rent_demand"
+          },
+          {
+            "var": "rent_recovery_proceeding"
+          },
+          {
+            "var": "rent_acceptance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 497,
+        "end": 843,
+        "sha256": "fdb12a7224e97392d6c8fe032f367871028622ef1d43031c0cde200b82121fe4",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L10",
+          "L11",
+          "L12",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_accepting_rent_operates_as_consent (arg_rent_demand arg_rent_recovery_proceeding arg_rent_acceptance : Bool) : Bool :=\n  (arg_rent_demand && arg_rent_recovery_proceeding && arg_rent_acceptance)\ntheorem candidate_accepting_rent_operates_as_consent_has_true_case : candidate_accepting_rent_operates_as_consent true true true = true := by decide\ntheorem candidate_accepting_rent_operates_as_consent_has_false_case : candidate_accepting_rent_operates_as_consent false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "386": {
+      "binding": {
+        "section": "386",
+        "text_sha256": "784fa9c826d87b7d69bd11f9522b09a122fd11fae6a609f27ec49a20ae897df7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1937.77,
+            "prompt_sha256": "2fa17f78e7d9790f520e2346385f22edf6b37246d272d4a363cc869cc65e61f4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 402,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 133406069
+          }
+        }
+      ],
+      "candidate": {
+        "name": "resident_has_no_liability_merely_for_leaving",
+        "meaning": "true means the resident is not liable for rent or other loss/expense solely because they vacated or were removed from premises",
+        "inputs": [
+          "notice_given",
+          "vacated_or_removed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "vacated_or_removed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L9",
+        "limitations": [
+          "does not model the conditions under which notice is given",
+          "does not model the nature of the loss or expense",
+          "does not model the provider's obligations or actions"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "vacated_or_removed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 329,
+        "end": 536,
+        "sha256": "e7f1d8a187b150fb370b5373003a55bf9909f4cd194c5cb5912d43484966902f",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_resident_has_no_liability_merely_for_leaving (arg_notice_given arg_vacated_or_removed : Bool) : Bool :=\n  (arg_notice_given && arg_vacated_or_removed)\ntheorem candidate_resident_has_no_liability_merely_for_leaving_has_true_case : candidate_resident_has_no_liability_merely_for_leaving true true = true := by decide\ntheorem candidate_resident_has_no_liability_merely_for_leaving_has_false_case : candidate_resident_has_no_liability_merely_for_leaving false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "387": {
+      "binding": {
+        "section": "387",
+        "text_sha256": "1af31edd450d40a618c2d30ba6320e44c65a3bf25a3ef7489831acbab554ad1e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1916.15,
+            "prompt_sha256": "95d098c1687a2eeba49bac9789266f8d6c69641b91f0329c289923b238f76782",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 380,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 127311989
+          }
+        }
+      ],
+      "candidate": {
+        "name": "paying_rent_not_create_liability",
+        "meaning": "true means the resident is not liable for rent or other loss/expense when paying rent to the mortgagee",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4, L5, L6, L7",
+        "limitations": [
+          "does not model the nature of the mortgagee",
+          "does not model the type of rental premises",
+          "does not model the provider's liability",
+          "does not model the legal status of the resident"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 424,
+        "sha256": "b46dd34c725949e52293f88e3ea773d14c7acc44fad646aec5732802c6ced092",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_paying_rent_not_create_liability (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_paying_rent_not_create_liability_has_true_case : candidate_paying_rent_not_create_liability true = true := by decide\ntheorem candidate_paying_rent_not_create_liability_has_false_case : candidate_paying_rent_not_create_liability false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "387A": {
+      "binding": {
+        "section": "387A",
+        "text_sha256": "c42bc9f1fee4853bf9af3cef1da63b11a8815796389abc95f3c15d3a0b756e2c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2579.68,
+            "prompt_sha256": "1f380a9e990ad811dfa9bcf104a2aac3d3a25dd4ca3db50401eff9c295a13c85",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 663,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 128630715
+          }
+        }
+      ],
+      "candidate": {
+        "name": "agreement_ends_without_notice",
+        "meaning": "true means the agreement ends 14 days after the resident’s death when no notice, agreement or application is made under subsection (1)",
+        "inputs": [
+          "notice_given",
+          "agreement_made",
+          "application_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": false
+            },
+            {
+              "input": "agreement_made",
+              "value": false
+            },
+            {
+              "input": "application_made",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L19",
+        "limitations": [
+          "does not model the conditions under subsection (1) that could lead to an earlier end",
+          "does not model the possibility of withdrawing notice or application",
+          "does not model the tribunal's role in subsection (1)(d)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "notice_given"
+            }
+          },
+          {
+            "not": {
+              "var": "agreement_made"
+            }
+          },
+          {
+            "not": {
+              "var": "application_made"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1078,
+        "end": 1154,
+        "sha256": "599b00edfbb54841484b623241904282b41e25035c9751181ad29252d10bf836",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_agreement_ends_without_notice (arg_notice_given arg_agreement_made arg_application_made : Bool) : Bool :=\n  ((!arg_notice_given) && (!arg_agreement_made) && (!arg_application_made))\ntheorem candidate_agreement_ends_without_notice_has_true_case : candidate_agreement_ends_without_notice false false false = true := by decide\ntheorem candidate_agreement_ends_without_notice_has_false_case : candidate_agreement_ends_without_notice false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "388": {
+      "binding": {
+        "section": "388",
+        "text_sha256": "9ddb4fc6d5d0516407e1df1202238de83797c91602866fbfd59a598733b2b824"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2219.72,
+            "prompt_sha256": "86e1764923030c08805d47f4de04bf08140de6d24c95f4fc2cdd864f9e53c81f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 455,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 134210124
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_resident_apply_without_notice",
+        "meaning": "true means the resident may apply for a termination order without giving notice to the provider",
+        "inputs": [
+          "application_made_by_resident",
+          "reason_is_misrepresentation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_by_resident",
+              "value": true
+            },
+            {
+              "input": "reason_is_misrepresentation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L14",
+        "limitations": [
+          "does not model the definition of 'misrepresentation'",
+          "does not model the tribunal's discretion in determining the validity of the application",
+          "does not model the requirement for the application to be made in accordance with the procedure set out in the Act"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made_by_resident"
+          },
+          {
+            "var": "reason_is_misrepresentation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 525,
+        "end": 768,
+        "sha256": "f854dcf99195a27bca341ee5dff3b963bd84e182bb547567c550f1ccac47f613",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_resident_apply_without_notice (arg_application_made_by_resident arg_reason_is_misrepresentation : Bool) : Bool :=\n  (arg_application_made_by_resident && arg_reason_is_misrepresentation)\ntheorem candidate_can_resident_apply_without_notice_has_true_case : candidate_can_resident_apply_without_notice true true = true := by decide\ntheorem candidate_can_resident_apply_without_notice_has_false_case : candidate_can_resident_apply_without_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "389": {
+      "binding": {
+        "section": "389",
+        "text_sha256": "99883501545cce7b1a9b1c2fb20556865a0923033efa2ecadacca6db284afb90"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2277.13,
+            "prompt_sha256": "b08a4105a8c82facb17a19060a06240c7b3e462b0a5e6efe0833ea6de59498a0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 645,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 135867836
+          },
+          "candidate": {
+            "name": "can_tribunal_make_order_for_repeated_breaches",
+            "meaning": "true means the tribunal may make an order for repeated breaches",
+            "inputs": [
+              "applicant_established_ground",
+              "person_committed_each_breach"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "applicant_established_ground",
+                  "value": true
+                },
+                {
+                  "input": "person_committed_each_breach",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L13, L14, L15",
+            "limitations": [
+              "seriousness_of_breach",
+              "period_of_agreement",
+              "period_of_breaches",
+              "remaining_period_of_agreement",
+              "other_relevant_factors"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2448.38,
+            "prompt_sha256": "71ac31e50237c9984ed5c839ef1b55ac1bd6378edf38d660ad3d5e7ccf538727",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 850,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 136739299
+          },
+          "candidate": {
+            "name": "can_tribunal_make_order_for_repeated_breaches",
+            "meaning": "true means the tribunal may make an order for repeated breaches",
+            "inputs": [
+              "applicant_established_ground",
+              "person_committed_each_breach"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "applicant_established_ground",
+                  "value": true
+                },
+                {
+                  "input": "person_committed_each_breach",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L13, L14, L15",
+            "limitations": [
+              "seriousness_of_breach",
+              "period_of_agreement",
+              "period_of_breaches",
+              "remaining_period_of_agreement",
+              "other_relevant_factors"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2556.85,
+            "prompt_sha256": "71ac31e50237c9984ed5c839ef1b55ac1bd6378edf38d660ad3d5e7ccf538727",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 850,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 132255012
+          },
+          "candidate": {
+            "name": "can_tribunal_make_order_for_repeated_breaches",
+            "meaning": "true means the tribunal may make an order for repeated breaches",
+            "inputs": [
+              "applicant_established_ground",
+              "person_committed_each_breach"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "applicant_established_ground",
+                  "value": true
+                },
+                {
+                  "input": "person_committed_each_breach",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L13, L14, L15",
+            "limitations": [
+              "seriousness_of_breach",
+              "period_of_agreement",
+              "period_of_breaches",
+              "remaining_period_of_agreement",
+              "other_relevant_factors"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1763.68,
+            "prompt_sha256": "26ab2be224ed5c317bb3dbdea86db0601ad3516700e47cb37e94e35c0f05c02b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 874,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 137338677
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_tribunal_make_order_for_repeated_breaches",
+        "meaning": "true means the tribunal may make an order for repeated breaches",
+        "inputs": [
+          "applicant_established_ground",
+          "person_committed_each_breach"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applicant_established_ground",
+              "value": true
+            },
+            {
+              "input": "person_committed_each_breach",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "seriousness_of_breach",
+          "period_of_agreement",
+          "period_of_breaches",
+          "remaining_period_of_agreement",
+          "other_relevant_factors"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "applicant_established_ground"
+          },
+          {
+            "var": "person_committed_each_breach"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 192,
+        "sha256": "972c2e3b3c673c4e37d828d87e7ba458b2504896446a76a5af5d67c92fbb37ff",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_tribunal_make_order_for_repeated_breaches (arg_applicant_established_ground arg_person_committed_each_breach : Bool) : Bool :=\n  (arg_applicant_established_ground && arg_person_committed_each_breach)\ntheorem candidate_can_tribunal_make_order_for_repeated_breaches_has_true_case : candidate_can_tribunal_make_order_for_repeated_breaches true true = true := by decide\ntheorem candidate_can_tribunal_make_order_for_repeated_breaches_has_false_case : candidate_can_tribunal_make_order_for_repeated_breaches false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "389A": {
+      "binding": {
+        "section": "389A",
+        "text_sha256": "0c2036f7c63000d14a13a2842e6a268a4aa1d2497736494d437899aebea1625f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2324.63,
+            "prompt_sha256": "f1f9ddf095808f2d1fd391ee1f545223f3388db93d1d151b0134ec156be4d984",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 753,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 132006114
+          },
+          "candidate": {
+            "name": "may_make_termination_order_for_misrepresentation",
+            "meaning": "true means the tribunal may make a termination order for misrepresentation",
+            "inputs": [
+              "applicant_established_grounds",
+              "evidence_L5, L6",
+              "false_info_justifies_termination",
+              "evidence_L7, L8, L9"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "applicant_established_grounds",
+                  "value": true
+                },
+                {
+                  "input": "false_info_justifies_termination",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "the tribunal's discretion in assessing the justification of false information",
+              "the need to consider all relevant factors under subsection (2) and (3)"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2338.63,
+            "prompt_sha256": "9139b4c55d47d92408e5cf393cca724e30872ef853c93eaabdd398ce41363f6e",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 959,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 128193355
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_make_termination_order_for_misrepresentation",
+        "meaning": "true means the tribunal may make a termination order for misrepresentation",
+        "inputs": [
+          "applicant_established_grounds",
+          "false_info_justifies_termination"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applicant_established_grounds",
+              "value": true
+            },
+            {
+              "input": "false_info_justifies_termination",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L7, L8, L9",
+        "limitations": [
+          "the tribunal's discretion in assessing the justification of false information",
+          "the need to consider all relevant factors under subsection (2) and (3)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "applicant_established_grounds"
+          },
+          {
+            "var": "false_info_justifies_termination"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 42,
+        "end": 556,
+        "sha256": "25c74b03eaf010559327861a9055d72ab148df63ee082f3748de2c483c9d22f6",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_make_termination_order_for_misrepresentation (arg_applicant_established_grounds arg_false_info_justifies_termination : Bool) : Bool :=\n  (arg_applicant_established_grounds && arg_false_info_justifies_termination)\ntheorem candidate_may_make_termination_order_for_misrepresentation_has_true_case : candidate_may_make_termination_order_for_misrepresentation true true = true := by decide\ntheorem candidate_may_make_termination_order_for_misrepresentation_has_false_case : candidate_may_make_termination_order_for_misrepresentation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -659,3 +659,27 @@ tokens. The exact usage is in the comparison report. Section 381A
 lacks independent findings for a meaningful comparison. Other comparisons
 use the assumptions recorded per section. Dates, statutory definitions,
 reasonable beliefs and employment instruments are supplied findings.
+
+
+## Rooming tribunal, mortgagee and lost-property rules
+
+[RoomingTribunalAndMortgagee.lean](../LeanAuLaw/Queensland/RoomingTribunalAndMortgagee.lean)
+models selected rules in sections 381F–389A. It covers bond top-ups,
+confidentiality, application deadlines, mortgagee notices, sole-resident
+death and tribunal powers. Tribunal discretion and factual findings remain
+explicit. An unresolved death application may leave the ending date unknown.
+
+[RoomingLostPropertyAndCompensation.lean](../LeanAuLaw/Queensland/RoomingLostPropertyAndCompensation.lean)
+models selected rules in sections 390–396C. It covers property handling,
+reletting cost limits, notice offences and defences. Reasonable beliefs,
+prescribed thresholds, calendar comparisons and rent amounts are supplied.
+
+Run `python3 tools/draft_queensland.py --source tenancies --rooming-tribunal`
+or `--rooming-property` to generate local drafts. Add `--check` to validate
+stored records. Reproduce the [tribunal comparisons](../reports/qld_rooming_tribunal_comparisons.json)
+and [property comparisons](../reports/qld_rooming_property_comparisons.json) with
+`python3 -m tools.compare_queensland_rooming_tribunal --check --verify-lean` and
+`python3 -m tools.compare_queensland_rooming_property --check --verify-lean`.
+
+Qwen3 8B recorded 30 tribunal attempts and 15 property attempts.
+The comparison reports record token counts, assumptions and counterexamples.

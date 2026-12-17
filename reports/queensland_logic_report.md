@@ -505,3 +505,21 @@ joint requirements and requiring both evidence delivery and inspection.
 Section 381A lacks independent findings for a meaningful comparison.
 These differences concern draft encodings. They do not establish conflicts
 in the Act. Calendar comparisons and legal findings are supplied.
+
+
+## Queensland rooming tribunal and property
+
+[The tribunal and mortgagee model](../LeanAuLaw/Queensland/RoomingTribunalAndMortgagee.lean)
+checks selected rules in sections 381F–389A. The
+[restricted comparisons](qld_rooming_tribunal_comparisons.json) found
+3 differences in 228 assignments, in sections 381G and 385.
+
+[The lost-property and compensation model](../LeanAuLaw/Queensland/RoomingLostPropertyAndCompensation.lean)
+checks selected rules in sections 390–396C. The
+[restricted comparisons](qld_rooming_property_comparisons.json) found
+23 differences in 68 assignments, in sections 393, 396A, 396B and 396C.
+Some assignments are excluded where facts are inconsistent or insufficient.
+
+The differences concern draft encodings under the stated assumptions.
+They do not establish conflicts in the Act. Legal findings, calendar
+boundaries and tribunal discretion require separate assessment.

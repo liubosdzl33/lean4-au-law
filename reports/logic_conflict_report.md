@@ -4100,3 +4100,12 @@ The corrected [section inventory](sa_foi_section_coverage.json) includes
 section 54AA separately from section 54. It links selected conditions to
 54 of 55 sections. The short title remains unlinked. Section links do not
 establish complete interpretation or legal verification.
+
+## South Australian FOI fee relief
+
+The [fee checks](sa_foi_fees_checks.json) add seven groups for prescribed
+cardholder status, mandatory relief and the parliamentary threshold. The
+[local comparison](sa_foi_fees_comparisons.json) covers five of eight drafts.
+Four differ under the stated bindings, including the alternative waiver
+grounds and the threshold. The run recorded 2,877 prompt tokens and 1,218
+generated tokens. These differences do not establish conflicts in the law.

@@ -355,3 +355,5 @@ import LeanAuLaw.SouthAustralia.FreedomOfInformationProcedure
 import LeanAuLaw.SouthAustralia.FreedomOfInformationAdministration
 
 import LeanAuLaw.SouthAustralia.FreedomOfInformationPrinciples
+
+import LeanAuLaw.SouthAustralia.FreedomOfInformationFees

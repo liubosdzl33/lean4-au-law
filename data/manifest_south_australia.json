@@ -105,6 +105,23 @@
       "local_cache_path": "~/.cache/lean-au-law/sources/south-australia/foi-general-regulations-2017/current-auth.pdf",
       "cached_outside_repository": true,
       "source_notice": "The official authorised PDF incorporates the 3 October 2024 variation to prescribed bodies."
+    },
+    {
+      "key": "sa-foi-fees-and-charges-regulations-2018",
+      "title": "Freedom of Information (Fees and Charges) Regulations 2018",
+      "official_item_path": "/C/R/freedom-of-information-fees-and-charges-regulations-2018",
+      "version_id": "1.7.2020",
+      "version_date": "2020-07-01",
+      "status": "Current (Authorised)",
+      "status_as_at": "2026-12-17",
+      "format": "pdf",
+      "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-fees-and-charges-regulations-2018/current/2018.192.auth.pdf",
+      "sha256": "92039a4108f718783f17c5c3bec245ba814d312e57dbda9755cd2a96a9074768",
+      "source_bytes": 48195,
+      "page_count": 3,
+      "local_cache_path": "~/.cache/lean-au-law/sources/south-australia/foi-fees-and-charges-regulations-2018/current-auth.pdf",
+      "cached_outside_repository": true,
+      "source_notice": "The authorised PDF incorporates the variation commencing 1 July 2020."
     }
   ]
 }

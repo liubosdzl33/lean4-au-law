@@ -1,0 +1,644 @@
+{
+  "config": {
+    "source_pins_sha256": "38ceb0dc9dee44e0ad2d930990374b0d2b77c179175346e7084457348a7c05d1",
+    "model": "qwen3:8b",
+    "jobs": {
+      "reg:3": "Who is a concession cardholder, including students?",
+      "reg:5": "When must an agency waive or remit a fee or charge?",
+      "reg:6": "When is a Member of Parliament entitled to access without charge?",
+      "act:53(2)": "What protections and thresholds must fee regulations provide?",
+      "act:53(2aa)": "Which costs can an agency require a fee for?",
+      "act:53(2a)": "Can an agency waive, reduce or remit fees in other circumstances?",
+      "act:53(3)": "When must an agency review a fee it determined?",
+      "act:53(4)": "When is further fee review by the Ombudsman available?"
+    }
+  },
+  "drafts": {
+    "reg:3": {
+      "binding": {
+        "provision_key": "sa-foi-fees-and-charges-regulations-2018:reg:3",
+        "clause_sha256": "f6638d25016d188d4e629d00caf60829175ed61c2055064888eeb198c5ce2b85"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3735.69,
+            "prompt_sha256": "7fcf21e26c39fab0e2930ecc58a8a9c05e3ba182c16b11b69e31cd3989979184",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 417,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 130621715
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_concession_cardholder",
+        "meaning": "true means the person is a holder of a concession card as defined in the regulation.",
+        "inputs": [
+          "has_concession_card",
+          "is_commonwealth_concession_card",
+          "is_ps_concession_card",
+          "is_student_id_card",
+          "is_full_time_enrolled"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "has_concession_card",
+              "value": true
+            },
+            {
+              "input": "is_commonwealth_concession_card",
+              "value": true
+            },
+            {
+              "input": "is_ps_concession_card",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "is_student_id_card",
+              "value": true
+            },
+            {
+              "input": "is_full_time_enrolled",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "The regulation does not specify how to verify the authenticity of the concession card or student ID card.",
+          "It does not define what constitutes a 'current' concession card or student ID card.",
+          "The means test exclusion is not modeled, which may affect the interpretation of concession card eligibility."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "has_concession_card"
+              },
+              {
+                "var": "is_commonwealth_concession_card"
+              },
+              {
+                "var": "is_ps_concession_card"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "is_student_id_card"
+              },
+              {
+                "var": "is_full_time_enrolled"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 728,
+        "sha256": "f6638d25016d188d4e629d00caf60829175ed61c2055064888eeb198c5ce2b85",
+        "truth_table_rows": 32,
+        "true_rows": 11
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_concession_cardholder (arg_has_concession_card arg_is_commonwealth_concession_card arg_is_ps_concession_card arg_is_student_id_card arg_is_full_time_enrolled : Bool) : Bool :=\n  ((arg_has_concession_card && arg_is_commonwealth_concession_card && arg_is_ps_concession_card) || (arg_is_student_id_card && arg_is_full_time_enrolled))\ntheorem candidate_is_concession_cardholder_has_true_case : candidate_is_concession_cardholder false false false true true = true := by decide\ntheorem candidate_is_concession_cardholder_has_false_case : candidate_is_concession_cardholder false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "reg:5": {
+      "binding": {
+        "provision_key": "sa-foi-fees-and-charges-regulations-2018:reg:5",
+        "clause_sha256": "c76247057fc730d634e5f673ac10d3562dffcbe2ec51b19e01debefd6475cdc7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1955.32,
+            "prompt_sha256": "df8933ace4b1b2da3836ed22bd3ba8da663e5d61c95817d653c02ebfc61dbbe3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 132828450
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_waive_or_remit_fee",
+        "meaning": "true means the agency must waive or remit the fee or charge",
+        "inputs": [
+          "concession_card_holder",
+          "financial_hardship"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "concession_card_holder",
+              "value": true
+            },
+            {
+              "input": "financial_hardship",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "concession_card_holder",
+              "value": true
+            },
+            {
+              "input": "financial_hardship",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "waiver_not_mandated_by_other_circumstances",
+          "agency_discretion_in_other_cases"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "concession_card_holder"
+              },
+              {
+                "var": "financial_hardship"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "concession_card_holder"
+              },
+              {
+                "var": "financial_hardship"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 541,
+        "sha256": "c76247057fc730d634e5f673ac10d3562dffcbe2ec51b19e01debefd6475cdc7",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_waive_or_remit_fee (arg_concession_card_holder arg_financial_hardship : Bool) : Bool :=\n  ((arg_concession_card_holder && arg_financial_hardship) || (arg_concession_card_holder && arg_financial_hardship))\ntheorem candidate_must_waive_or_remit_fee_has_true_case : candidate_must_waive_or_remit_fee true true = true := by decide\ntheorem candidate_must_waive_or_remit_fee_has_false_case : candidate_must_waive_or_remit_fee false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "reg:6": {
+      "binding": {
+        "provision_key": "sa-foi-fees-and-charges-regulations-2018:reg:6",
+        "clause_sha256": "37e3b836964fb87d56a13079be26091ede153e5202ecaeed2c5522d45bb42215"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3055.44,
+            "prompt_sha256": "455a79acc97ca43052ac044eab25c0f817b2ac549cefa9426eaceb9e0d02e6b3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 354,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 130996670
+          }
+        }
+      ],
+      "candidate": {
+        "name": "entitled_to_access_without_charge",
+        "meaning": "true means the Member of Parliament is entitled to access without charge",
+        "inputs": [
+          "work_involves_fees_and_charges",
+          "total_fees_exceed_1000"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "work_involves_fees_and_charges",
+              "value": false
+            },
+            {
+              "input": "total_fees_exceed_1000",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "work_involves_fees_and_charges",
+              "value": true
+            },
+            {
+              "input": "total_fees_exceed_1000",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the regulation does not specify what constitutes 'work generated by the application' or how fees are calculated",
+          "the regulation does not address whether the Member of Parliament must demonstrate a legitimate purpose for accessing the documents"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "work_involves_fees_and_charges"
+                }
+              },
+              {
+                "not": {
+                  "var": "total_fees_exceed_1000"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "work_involves_fees_and_charges"
+              },
+              {
+                "var": "total_fees_exceed_1000"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 411,
+        "sha256": "37e3b836964fb87d56a13079be26091ede153e5202ecaeed2c5522d45bb42215",
+        "truth_table_rows": 4,
+        "true_rows": 2
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_entitled_to_access_without_charge (arg_work_involves_fees_and_charges arg_total_fees_exceed_1000 : Bool) : Bool :=\n  (((!arg_work_involves_fees_and_charges) && (!arg_total_fees_exceed_1000)) || (arg_work_involves_fees_and_charges && arg_total_fees_exceed_1000))\ntheorem candidate_entitled_to_access_without_charge_has_true_case : candidate_entitled_to_access_without_charge false false = true := by decide\ntheorem candidate_entitled_to_access_without_charge_has_false_case : candidate_entitled_to_access_without_charge false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "act:53(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:act:53(2)",
+        "clause_sha256": "63607a4702611ee4661a6241a76a0b0be3574126e3e68c54fa1c341e5e0a1a08"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2280.67,
+            "prompt_sha256": "fa024d8a2cc30f43aca62c4f709b331f65725ba3d16a98202241f1ff4fb30a0e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 375,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 171,
+            "load_duration_ns": 135106238
+          }
+        }
+      ],
+      "candidate": {
+        "name": "fee_regulations_provide_protections",
+        "meaning": "true means fee regulations provide for waivers, reductions, or remissions of fees to ensure disadvantaged persons are not prevented from exercising rights under this Act due to financial hardship",
+        "inputs": [
+          "waiver_provided",
+          "reduction_provided",
+          "remission_provided",
+          "disadvantaged_access_ensured"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "waiver_provided",
+              "value": true
+            },
+            {
+              "input": "reduction_provided",
+              "value": true
+            },
+            {
+              "input": "remission_provided",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "disadvantaged_access_ensured",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "threshold_exceeded",
+          "reasonable_administrative_costs_reflected"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "waiver_provided"
+              },
+              {
+                "var": "reduction_provided"
+              },
+              {
+                "var": "remission_provided"
+              }
+            ]
+          },
+          {
+            "var": "disadvantaged_access_ensured"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 581,
+        "sha256": "63607a4702611ee4661a6241a76a0b0be3574126e3e68c54fa1c341e5e0a1a08",
+        "truth_table_rows": 16,
+        "true_rows": 9
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_fee_regulations_provide_protections (arg_waiver_provided arg_reduction_provided arg_remission_provided arg_disadvantaged_access_ensured : Bool) : Bool :=\n  ((arg_waiver_provided && arg_reduction_provided && arg_remission_provided) || arg_disadvantaged_access_ensured)\ntheorem candidate_fee_regulations_provide_protections_has_true_case : candidate_fee_regulations_provide_protections false false false true = true := by decide\ntheorem candidate_fee_regulations_provide_protections_has_false_case : candidate_fee_regulations_provide_protections false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "act:53(2aa)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:act:53(2aa)",
+        "clause_sha256": "952d1911cc01737409d953ec06c99ecf2b3c244fde95e0ff2fd7659e94816dc1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3514.4,
+            "prompt_sha256": "73a7423e02a7677b3f5d9fbced5f7a259cf97dadb98099badbab36e7444bb316",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 337,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 130662582
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_fee_be_charged",
+        "meaning": "true means the agency can require a fee for costs related to the proper exercise of a function under the Act",
+        "inputs": [
+          "costs_related_to_function",
+          "consultations_required",
+          "documents_necessary",
+          "agency_costs_covered"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "costs_related_to_function",
+              "value": true
+            },
+            {
+              "input": "consultations_required",
+              "value": true
+            },
+            {
+              "input": "documents_necessary",
+              "value": true
+            },
+            {
+              "input": "agency_costs_covered",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does_not_include_costs_not_related_to_function",
+          "does_not_include_costs_not_covered_by_act",
+          "does_not_include_costs_not_for_documents_or_consultations"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "costs_related_to_function"
+          },
+          {
+            "var": "consultations_required"
+          },
+          {
+            "var": "documents_necessary"
+          },
+          {
+            "var": "agency_costs_covered"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 325,
+        "sha256": "952d1911cc01737409d953ec06c99ecf2b3c244fde95e0ff2fd7659e94816dc1",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_fee_be_charged (arg_costs_related_to_function arg_consultations_required arg_documents_necessary arg_agency_costs_covered : Bool) : Bool :=\n  (arg_costs_related_to_function && arg_consultations_required && arg_documents_necessary && arg_agency_costs_covered)\ntheorem candidate_can_fee_be_charged_has_true_case : candidate_can_fee_be_charged true true true true = true := by decide\ntheorem candidate_can_fee_be_charged_has_false_case : candidate_can_fee_be_charged false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "act:53(2a)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:act:53(2a)",
+        "clause_sha256": "7308adcb37f8e4afb156d37389a228572bdce2e523111e1687c1331a3e81abe8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1527.14,
+            "prompt_sha256": "fa2df82d26f49bca49356eb418bc3c33fd32face74753a05f81279d8849f2ccc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 317,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 113,
+            "load_duration_ns": 133944797
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_agency_waive_reduce_remit_fees",
+        "meaning": "true means the agency may waive, reduce or remit a fee or charge in circumstances other than those in which such action is provided for under the regulations",
+        "inputs": [
+          "agency_has_discretion"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agency_has_discretion",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the specific circumstances are not defined in the text",
+          "the discretion is not limited by the text"
+        ]
+      },
+      "formula": {
+        "var": "agency_has_discretion"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 170,
+        "sha256": "7308adcb37f8e4afb156d37389a228572bdce2e523111e1687c1331a3e81abe8",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_agency_waive_reduce_remit_fees (arg_agency_has_discretion : Bool) : Bool :=\n  arg_agency_has_discretion\ntheorem candidate_can_agency_waive_reduce_remit_fees_has_true_case : candidate_can_agency_waive_reduce_remit_fees true = true := by decide\ntheorem candidate_can_agency_waive_reduce_remit_fees_has_false_case : candidate_can_agency_waive_reduce_remit_fees false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "act:53(3)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:act:53(3)",
+        "clause_sha256": "b6e6863b48dab555223b9f1d113eb8476cd9cee17c4084e9c302677e8049bc1a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1120.52,
+            "prompt_sha256": "7acb273e1db65bddea9769ca9aa4fe0f97c9ac3076f99f74232557e731322c51",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 310,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 97,
+            "load_duration_ns": 137160160
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_review_fee",
+        "meaning": "true means the agency must review the fee or charge when requested by the person required to pay",
+        "inputs": [
+          "request_received"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_received",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the condition does not account for the agency's discretion to reduce the fee",
+          "does not model the 'if it thinks fit' clause"
+        ]
+      },
+      "formula": {
+        "var": "request_received"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 160,
+        "sha256": "b6e6863b48dab555223b9f1d113eb8476cd9cee17c4084e9c302677e8049bc1a",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_review_fee (arg_request_received : Bool) : Bool :=\n  arg_request_received\ntheorem candidate_must_review_fee_has_true_case : candidate_must_review_fee true = true := by decide\ntheorem candidate_must_review_fee_has_false_case : candidate_must_review_fee false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "act:53(4)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:act:53(4)",
+        "clause_sha256": "48235c2ff6e3f494ed1276eb0507e39249167a2f277210bd3a86b3cf2c830730"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1488.74,
+            "prompt_sha256": "2f99db4d312add2e928842fdd23f7b40f8792f3aec4c7ed7a4c912e474822a92",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 367,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 91,
+            "load_duration_ns": 129561031
+          }
+        }
+      ],
+      "candidate": {
+        "name": "further_fee_review_available",
+        "meaning": "true means the Ombudsman may review the fee or charge decision",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the Ombudsman's discretion is not modeled",
+          "the criteria for 'fair and reasonable' are not modeled"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 404,
+        "sha256": "48235c2ff6e3f494ed1276eb0507e39249167a2f277210bd3a86b3cf2c830730",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_further_fee_review_available (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_further_fee_review_available_has_true_case : candidate_further_fee_review_available true = true := by decide\ntheorem candidate_further_fee_review_available_has_false_case : candidate_further_fee_review_available false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

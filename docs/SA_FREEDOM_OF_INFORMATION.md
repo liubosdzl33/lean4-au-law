@@ -202,3 +202,26 @@ All 24 local procedure drafts passed structural and Lean checks. Ten were
 comparable under the recorded assumptions, and three differed from the
 encoded rules. The run recorded 24 attempts, 8,161 prompt tokens and 3,397
 generated tokens. Compilation alone does not establish legal fidelity.
+
+## Fee relief and parliamentary access
+
+The [fee model](../LeanAuLaw/SouthAustralia/FreedomOfInformationFees.lean)
+links section 53 to the [Fees and Charges Regulations 2018](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-fees-and-charges-regulations-2018/current/2018.192.auth.pdf),
+pinned at 1 July 2020. It models the concession-card and full-time student
+routes, mandatory waiver or remission after the agency is satisfied, and
+the parliamentary threshold of $1,000. Amounts are integer cents. The
+threshold uses legally calculated work charges supplied by the caller.
+Exceeding it does not itself establish a payable fee.
+
+The [seven check groups](../reports/sa_foi_fees_checks.json) include the
+exact threshold and one cent above it. The [local draft comparison](../reports/sa_foi_fees_comparisons.json)
+covers five of eight drafts, with four differences under the recorded
+assumptions. All eight passed structural and Lean checks.
+
+```sh
+python3 -m tools.verify_sa_foi_fees --download
+lake build
+python3 -m tools.check_sa_foi_fees --check --verify-lean
+python3 -m tools.compare_sa_foi_fees --check --verify-lean
+python3 tools/draft_sa_foi_fees.py --check
+```

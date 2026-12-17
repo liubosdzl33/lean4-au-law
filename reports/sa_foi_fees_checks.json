@@ -1,0 +1,38 @@
+{
+  "model_sha256": "2cab7ffb0cd1801f1915cf4910afab8f03813a62a1bb342bcaadc94a3057fb40",
+  "administration_sha256": "909bc6623b8bccad789b96bb924beced8697bd942411ee226675f74494d827d0",
+  "pins_sha256": "38ceb0dc9dee44e0ad2d930990374b0d2b77c179175346e7084457348a7c05d1",
+  "act_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "regulations_sha256": "92039a4108f718783f17c5c3bec245ba814d312e57dbda9755cd2a96a9074768",
+  "checks": [
+    {
+      "name": "concession card issuer and means test",
+      "assignments": 12
+    },
+    {
+      "name": "studentCardQualifies",
+      "assignments": 16
+    },
+    {
+      "name": "concessionCardholder",
+      "assignments": 4
+    },
+    {
+      "name": "mandatoryFeeRelief",
+      "assignments": 8
+    },
+    {
+      "name": "mandatoryReliefCompliant",
+      "assignments": 8
+    },
+    {
+      "name": "feeMayBeRequiredAfterRelief",
+      "assignments": 32
+    },
+    {
+      "name": "parliamentary threshold in cents",
+      "assignments": 20
+    }
+  ],
+  "limits": "Agency satisfaction and prescribed costs are supplied. Exceeding the parliamentary threshold does not itself establish a payable fee."
+}

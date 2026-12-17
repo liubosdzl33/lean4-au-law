@@ -1,0 +1,167 @@
+{
+  "pins_sha256": "38ceb0dc9dee44e0ad2d930990374b0d2b77c179175346e7084457348a7c05d1",
+  "model_sha256": "2cab7ffb0cd1801f1915cf4910afab8f03813a62a1bb342bcaadc94a3057fb40",
+  "administration_sha256": "909bc6623b8bccad789b96bb924beced8697bd942411ee226675f74494d827d0",
+  "drafts_sha256": "144a905920763959f574952b32bf6363a5cd7c64fc0e7ac67568fd551e11f300",
+  "comparisons": [
+    {
+      "clause": "reg:3",
+      "assignments": 24,
+      "differences": 6,
+      "assumptions": "Concession cards are current and means-tested. The public-service issuer is the unit specified in regulation 3. Student IDs are current and institution-issued for secondary or tertiary study.",
+      "counterexamples": [
+        {
+          "findings": {
+            "has_concession_card": true,
+            "is_commonwealth_concession_card": false,
+            "is_ps_concession_card": true,
+            "is_student_id_card": false,
+            "is_full_time_enrolled": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "has_concession_card": true,
+            "is_commonwealth_concession_card": false,
+            "is_ps_concession_card": true,
+            "is_student_id_card": false,
+            "is_full_time_enrolled": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "has_concession_card": true,
+            "is_commonwealth_concession_card": false,
+            "is_ps_concession_card": true,
+            "is_student_id_card": true,
+            "is_full_time_enrolled": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "has_concession_card": true,
+            "is_commonwealth_concession_card": true,
+            "is_ps_concession_card": false,
+            "is_student_id_card": false,
+            "is_full_time_enrolled": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "has_concession_card": true,
+            "is_commonwealth_concession_card": true,
+            "is_ps_concession_card": false,
+            "is_student_id_card": false,
+            "is_full_time_enrolled": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:5",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "The person is liable to pay and has satisfied the agency of each indicated ground.",
+      "counterexamples": [
+        {
+          "findings": {
+            "concession_card_holder": false,
+            "financial_hardship": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "concession_card_holder": true,
+            "financial_hardship": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:6",
+      "assignments": 3,
+      "differences": 2,
+      "assumptions": "A Member applies for access. Costs are calculated as prescribed. Exceeding $1,000 implies that work involves fees.",
+      "counterexamples": [
+        {
+          "findings": {
+            "work_involves_fees_and_charges": true,
+            "total_fees_exceed_1000": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "work_involves_fees_and_charges": true,
+            "total_fees_exceed_1000": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "act:53(2aa)",
+      "assignments": 16,
+      "differences": 2,
+      "assumptions": "Document costs refer to finding, sorting, compiling or copying necessary documents. Consultation costs refer to consultations under the Act. The result concerns eligible cost categories.",
+      "counterexamples": [
+        {
+          "findings": {
+            "costs_related_to_function": true,
+            "consultations_required": false,
+            "documents_necessary": true,
+            "agency_costs_covered": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "costs_related_to_function": true,
+            "consultations_required": true,
+            "documents_necessary": false,
+            "agency_costs_covered": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "act:53(3)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The agency determined the fee and the payer's request is for review of that fee.",
+      "counterexamples": []
+    }
+  ],
+  "uncompared": {
+    "act:53(2)": "No sufficiently precise mapping to the model.",
+    "act:53(2a)": "No sufficiently precise mapping to the model.",
+    "act:53(4)": "No sufficiently precise mapping to the model."
+  },
+  "usage": {
+    "attempts": 8,
+    "missing_usage": 0,
+    "prompt_tokens": 2877,
+    "generated_tokens": 1218,
+    "elapsed_ms": 18677.92
+  },
+  "limits": "Comparisons use supplied assumptions. Differences do not establish conflicts in the legislation."
+}

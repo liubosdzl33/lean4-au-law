@@ -102,6 +102,15 @@ HEADINGS = {
     "91YA": "Application for termination of residential rental",
     "91YB": "Tribunal orders",
     "91Z": "Notice of intention to vacate",
+    "91ZA": "Notice to have no effect in certain circumstances",
+    "91ZB": "Reduced period of notice of intention to vacate in",
+    "91ZC": "Residential rental agreement for a fixed term of",
+    "91ZD": "Premises destroyed or unfit for habitation",
+    "91ZE": "Failure of residential rental provider to comply with",
+    "91ZF": "Successive breaches by residential rental provider",
+    "91ZG": "Order of Tribunal that premises are abandoned",
+    "91ZH": "Abandoned premises and rent in advance",
+    "91ZI": "Damage",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -123,7 +132,9 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("91J", "91K"), ("91K", "91L"), ("91L", "91M"), ("91M", "91N"),
     ("91N", "91O"), ("91O", "91P"), ("91P", "91Q"),
     ("91Q", "91R"), ("91R", "91S"), ("91S", "91T"), ("91T", "91U"), ("91U", "91V"),
-    ("91V", "91W"), ("91W", "91X"), ("91X", "91Y"), ("91Y", "91YA"), ("91YA", "91YB"), ("91YB", "91Z"),
+    ("91V", "91W"), ("91W", "91X"), ("91X", "91Y"), ("91Y", "91YA"), ("91YA", "91YB"), ("91YB", "91Z"), ("91Z", "91ZA"), ("91ZA", "91ZB"),
+    ("91ZB", "91ZC"), ("91ZC", "91ZD"), ("91ZD", "91ZE"),
+    ("91ZE", "91ZF"), ("91ZF", "91ZG"), ("91ZG", "91ZH"), ("91ZH", "91ZI"),
 ]
 
 

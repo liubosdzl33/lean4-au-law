@@ -1,0 +1,99 @@
+{
+  "model_sha256": "eeeb81fab38d25827a1c4b59383e53e4a5ac06c014bbc28104b84960deb15eaf",
+  "scope_pins_sha256": "fe8031ee483cbcbf1ecc90b7b70779db6c324af11635606ff155a6601daba890",
+  "scope": "Sections 91Z\u201391ZH. Dates, business-day indices, legal findings and nonnegative amounts are supplied.",
+  "checks": [
+    {
+      "scenario": "rooming",
+      "assignments": 8
+    },
+    {
+      "scenario": "fixed-no-effect",
+      "assignments": 64
+    },
+    {
+      "scenario": "care",
+      "assignments": 4
+    },
+    {
+      "scenario": "care-definition",
+      "assignments": 32
+    },
+    {
+      "scenario": "housing",
+      "assignments": 8
+    },
+    {
+      "scenario": "affordable",
+      "assignments": 8
+    },
+    {
+      "scenario": "crisis",
+      "assignments": 4
+    },
+    {
+      "scenario": "sale",
+      "assignments": 4
+    },
+    {
+      "scenario": "alteration",
+      "assignments": 4
+    },
+    {
+      "scenario": "sda",
+      "assignments": 4
+    },
+    {
+      "scenario": "reduced-ground",
+      "assignments": 256
+    },
+    {
+      "scenario": "evidence",
+      "assignments": 8
+    },
+    {
+      "scenario": "reduced-override",
+      "assignments": 4
+    },
+    {
+      "scenario": "reduced-fee",
+      "assignments": 4
+    },
+    {
+      "scenario": "long-term-ground",
+      "assignments": 4
+    },
+    {
+      "scenario": "long-term-fee",
+      "assignments": 2
+    },
+    {
+      "scenario": "successive",
+      "assignments": 64
+    },
+    {
+      "scenario": "advance-rent-scope",
+      "assignments": 8
+    },
+    {
+      "scenario": "abandonment-application",
+      "assignments": 2
+    },
+    {
+      "scenario": "listed-notices",
+      "assignments": 20
+    },
+    {
+      "scenario": "notice-and-hearing-dates",
+      "assignments": 576
+    },
+    {
+      "scenario": "advance-rent",
+      "assignments": 40
+    },
+    {
+      "scenario": "abandonment-disposition",
+      "assignments": 10
+    }
+  ]
+}

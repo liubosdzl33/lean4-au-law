@@ -4602,3 +4602,18 @@ The comparison assumes an eligible resident and valid application and ignores
 explanation where no statement was given. It does not establish a conflict
 in the legislation. Two local drafts used 3,020 prompt tokens and 444 generated
 tokens across two recorded attempts.
+
+## Victorian renter notices and abandonment
+
+The [vacating checks](vic_vacating_checks.json) cover 1,138 finite assignments
+for sections 91Z–91ZH. The model demonstrates the express section 91ZB(7)
+priority over a contrary section 91ZA bar for an established reduced route.
+The apparent clash is resolved by that priority in the modeled case.
+
+The [local draft comparisons](vic_draft_comparisons.json) found differences
+in sections 91ZA, 91ZB, 91ZD, 91ZF and 91ZH under the recorded assumptions.
+The drafts conflate alternative grounds or omit conditions, including the
+section 91ZH distinction between applicability and the loss cap. Nine drafts
+used 9,993 prompt tokens and 3,108 generated tokens across 11 recorded attempts.
+These results concern encodings and supplied findings. They do not establish
+a conflict in the legislation or verify every notice requirement.

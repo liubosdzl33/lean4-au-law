@@ -125,6 +125,13 @@
       "generated_tokens": 444,
       "model_elapsed_ms": 5543.79,
       "missing_usage_attempts": 0
+    },
+    "vacating": {
+      "recorded_attempts": 11,
+      "prompt_tokens": 9993,
+      "generated_tokens": 3108,
+      "model_elapsed_ms": 41555.85,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -181,7 +188,8 @@
     "entry_remedies": "3812c6cb9f2759400a41096b3477f05e05771a12ff484ecb44be285aaf651213",
     "termination": "436c50ac9064fbf43b381ae6cfcf04b9ee89ecd98e96367184a5586f15267e6a",
     "creation_protection": "1f9b30f796a7425fc5a0c3b03b7d83b28eb6a108ab6c3868d9cfcc5355d547f4",
-    "sda": "34b420fd602984dc9b28557680e92176457a037b13475b48a77163f5921e29fc"
+    "sda": "34b420fd602984dc9b28557680e92176457a037b13475b48a77163f5921e29fc",
+    "vacating": "73b9b314323710d12ba5291f2653df5e47dc0052add9295502cd35e3e80f0a16"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -202,7 +210,8 @@
     "ResidentialTenancyTermination": "f104f0a01f958b13a068ef506ab391b9f60196a0bfbb3400008bbdc051acdfb6",
     "ResidentialTenancyCreation": "3959734a7790311453b1abc367c98d8abe89320f6f0225730dae9d4f990d1097",
     "ResidentialTenancyProtection": "00e54466c8f79031b801c9d76dd55bf9ba725a4e75719a6bf181c1bfc3de97b7",
-    "ResidentialTenancySda": "6c35f72e4cafe6231788d98be007d28c41c2e88569d664549be3d049507c9545"
+    "ResidentialTenancySda": "6c35f72e4cafe6231788d98be007d28c41c2e88569d664549be3d049507c9545",
+    "ResidentialTenancyVacating": "eeeb81fab38d25827a1c4b59383e53e4a5ac06c014bbc28104b84960deb15eaf"
   },
   "comparisons": [
     {
@@ -3214,6 +3223,359 @@
             "coercion": true,
             "given": true,
             "explained": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "vacating",
+      "section": "91Z",
+      "assumptions": "Compare ordinary notice timing only; other validity requirements are separate.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "vacating",
+      "section": "91ZA",
+      "assumptions": "Assume a fixed-term section 91Z(1) notice and a qualifying non-breach clause if present.",
+      "assignments": 16,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "findings": {
+            "clause": false,
+            "short": false,
+            "wrongDate": false,
+            "beforeEnd": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "clause": false,
+            "short": false,
+            "wrongDate": true,
+            "beforeEnd": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "clause": false,
+            "short": true,
+            "wrongDate": false,
+            "beforeEnd": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "clause": false,
+            "short": true,
+            "wrongDate": true,
+            "beforeEnd": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "clause": true,
+            "short": false,
+            "wrongDate": false,
+            "beforeEnd": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "vacating",
+      "section": "91ZB",
+      "assumptions": "Interpret notice given as a valid listed notice. Other flags except sale and prior notification represent complete statutory grounds.",
+      "assignments": 512,
+      "differences": 507,
+      "counterexamples": [
+        {
+          "findings": {
+            "listed": false,
+            "care": false,
+            "housing": false,
+            "affordable": false,
+            "crisis": false,
+            "sale": false,
+            "prior": false,
+            "alteration": false,
+            "sda": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "listed": false,
+            "care": false,
+            "housing": false,
+            "affordable": false,
+            "crisis": false,
+            "sale": false,
+            "prior": false,
+            "alteration": true,
+            "sda": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "listed": false,
+            "care": false,
+            "housing": false,
+            "affordable": false,
+            "crisis": false,
+            "sale": false,
+            "prior": false,
+            "alteration": true,
+            "sda": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "listed": false,
+            "care": false,
+            "housing": false,
+            "affordable": false,
+            "crisis": false,
+            "sale": false,
+            "prior": true,
+            "alteration": false,
+            "sda": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "listed": false,
+            "care": false,
+            "housing": false,
+            "affordable": false,
+            "crisis": false,
+            "sale": false,
+            "prior": true,
+            "alteration": true,
+            "sda": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "listed": false,
+            "care": false,
+            "housing": false,
+            "affordable": false,
+            "crisis": false,
+            "sale": false,
+            "prior": true,
+            "alteration": true,
+            "sda": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "listed": false,
+            "care": false,
+            "housing": false,
+            "affordable": false,
+            "crisis": false,
+            "sale": true,
+            "prior": false,
+            "alteration": false,
+            "sda": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "listed": false,
+            "care": false,
+            "housing": false,
+            "affordable": false,
+            "crisis": false,
+            "sale": true,
+            "prior": false,
+            "alteration": false,
+            "sda": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "vacating",
+      "section": "91ZC",
+      "assumptions": "Compare the application condition in subsection (1).",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "vacating",
+      "section": "91ZD",
+      "assumptions": "Compare alternative grounds with a permitted notice date.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "unfit": false,
+            "unsafe": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "unfit": true,
+            "unsafe": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "vacating",
+      "section": "91ZE",
+      "assumptions": "Assume notice given and the order, if present, is under section 212.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "vacating",
+      "section": "91ZF",
+      "assumptions": "Assume fixed term and a current breach notice. Previous and notified mean both prior same-duty occasions; noncompliance is within the required time.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "current": false,
+            "previous": false,
+            "notified": false,
+            "noncompliance": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": false,
+            "previous": false,
+            "notified": true,
+            "noncompliance": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": false,
+            "previous": true,
+            "notified": false,
+            "noncompliance": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": false,
+            "previous": true,
+            "notified": true,
+            "noncompliance": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": true,
+            "previous": false,
+            "notified": false,
+            "noncompliance": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": true,
+            "previous": false,
+            "notified": true,
+            "noncompliance": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": true,
+            "previous": true,
+            "notified": false,
+            "noncompliance": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": true,
+            "previous": true,
+            "notified": true,
+            "noncompliance": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "vacating",
+      "section": "91ZG",
+      "assumptions": "Compare the provider's application power, not the Tribunal's declaration.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "vacating",
+      "section": "91ZH",
+      "assumptions": "Compare subsection (1) applicability. Loss limits the amount retained, not applicability.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "abandoned": true,
+            "received": true,
+            "unaccrued": true,
+            "loss": false
           },
           "draft": false,
           "lean_reference": true

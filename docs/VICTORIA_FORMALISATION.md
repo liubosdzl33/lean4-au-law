@@ -375,3 +375,23 @@ this increment.
 python3 tools/check_victoria_sda.py --check --verify-lean
 python3 -m tools.draft_victoria --source sda --check
 ```
+
+## Renter notices and abandonment
+
+Sections 91Z–91ZH are modeled in
+[ResidentialTenancyVacating](../LeanAuLaw/Victoria/ResidentialTenancyVacating.lean).
+The screens separate ordinary notice, fixed-term restrictions, reduced notice,
+specific grounds, and abandonment. Section 91ZB(7) displaces the contrary
+section 91ZA bar for an established reduced-notice route. Evidence and fee
+rules are separate screens. Section 91ZH caps retained advance rent at the
+lesser of unaccrued rent and abandonment loss.
+
+Dates use supplied ordinal days, hearing times use business-day indices, and
+amounts use nonnegative units. Notice service, statutory classifications,
+section 212 orders and other legal findings are supplied. The model does not
+determine the validity of a notice under the whole Act.
+
+```sh
+python3 tools/check_victoria_vacating.py --check --verify-lean
+python3 -m tools.draft_victoria --source vacating --check
+```

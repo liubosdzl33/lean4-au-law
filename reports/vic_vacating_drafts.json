@@ -1,0 +1,833 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "91Z": "What minimum notice period does section 91Z(2) require?",
+      "91ZA": "When is a fixed-term notice of intention to vacate of no effect under section 91ZA(1)?",
+      "91ZB": "When does section 91ZB(1) apply to a renter?",
+      "91ZC": "When does section 91ZC(1) apply?",
+      "91ZD": "When may a renter give notice under section 91ZD(1)?",
+      "91ZE": "When may a renter give notice under section 91ZE(1)?",
+      "91ZF": "When may a fixed-term renter give notice under section 91ZF(1) and (2)?",
+      "91ZG": "When may the provider apply for a declaration under section 91ZG(1)?",
+      "91ZH": "When does section 91ZH(1) apply?"
+    }
+  },
+  "drafts": {
+    "91Z": {
+      "binding": {
+        "section": "91Z",
+        "text_sha256": "e461f7b345b467e3ea358742dd91e5754403e5aa83b578f1488787502d94a631"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2008.13,
+            "prompt_sha256": "9478dea4fb2c33623700935ab41337a856c6114d1ecc4ec1e74efc62dc767224",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 645,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 130385047
+          }
+        }
+      ],
+      "candidate": {
+        "name": "minimum_notice_period",
+        "meaning": "true means the notice must specify a termination date not less than 28 days after the notice is given",
+        "inputs": [
+          "notice_given",
+          "termination_date_not_less_than_28_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "termination_date_not_less_than_28_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "does not model the conditions under subsection (3) for rooming houses",
+          "does not model the reference to section 91ZZL or 91ZZM",
+          "does not model the note or reference to section 18"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "termination_date_not_less_than_28_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 634,
+        "end": 716,
+        "sha256": "2e328b10580af78a4c5a4908802023d229997803152832c257926a11bdc61baa",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_minimum_notice_period (arg_notice_given arg_termination_date_not_less_than_28_days : Bool) : Bool :=\n  (arg_notice_given && arg_termination_date_not_less_than_28_days)\ntheorem candidate_minimum_notice_period_has_true_case : candidate_minimum_notice_period true true = true := by decide\ntheorem candidate_minimum_notice_period_has_false_case : candidate_minimum_notice_period false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZA": {
+      "binding": {
+        "section": "91ZA",
+        "text_sha256": "80355bee8da3530529aeb4a9ba42277de5806521ee576949ebae4461816ec756"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3696.36,
+            "prompt_sha256": "2f6abf74e8fcbc243e3d5a7a2c83ea489dd21502242fe179748281db33ca9b7d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 772,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 307,
+            "load_duration_ns": 131921323
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_of_intention_to_vacate_no_effect",
+        "meaning": "true means the notice is of no effect under section 91ZA(1)",
+        "inputs": [
+          "agreement_has_ending_by_notice_provision",
+          "notice_period_less_than_required",
+          "termination_date_not_allowed_by_provision",
+          "termination_date_earlier_than_term_end"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_has_ending_by_notice_provision",
+              "value": true
+            },
+            {
+              "input": "notice_period_less_than_required",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "agreement_has_ending_by_notice_provision",
+              "value": true
+            },
+            {
+              "input": "termination_date_not_allowed_by_provision",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "agreement_has_ending_by_notice_provision",
+              "value": true
+            },
+            {
+              "input": "termination_date_earlier_than_term_end",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the distinction between fixed-term and periodic agreements",
+          "does not model the application of section 91Z(3) as excluded by section 91ZA(2)",
+          "does not model the requirement for the notice to be given under section 91Z"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agreement_has_ending_by_notice_provision"
+              },
+              {
+                "var": "notice_period_less_than_required"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "agreement_has_ending_by_notice_provision"
+              },
+              {
+                "var": "termination_date_not_allowed_by_provision"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "agreement_has_ending_by_notice_provision"
+              },
+              {
+                "var": "termination_date_earlier_than_term_end"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 235,
+        "sha256": "0fa286f103a76b6c80b0cb14a2e33002e3d8b19c6d6a58cfb3da89960bc6447d",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_of_intention_to_vacate_no_effect (arg_agreement_has_ending_by_notice_provision arg_notice_period_less_than_required arg_termination_date_not_allowed_by_provision arg_termination_date_earlier_than_term_end : Bool) : Bool :=\n  ((arg_agreement_has_ending_by_notice_provision && arg_notice_period_less_than_required) || (arg_agreement_has_ending_by_notice_provision && arg_termination_date_not_allowed_by_provision) || (arg_agreement_has_ending_by_notice_provision && arg_termination_date_earlier_than_term_end))\ntheorem candidate_notice_of_intention_to_vacate_no_effect_has_true_case : candidate_notice_of_intention_to_vacate_no_effect true false false true = true := by decide\ntheorem candidate_notice_of_intention_to_vacate_no_effect_has_false_case : candidate_notice_of_intention_to_vacate_no_effect false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZB": {
+      "binding": {
+        "section": "91ZB",
+        "text_sha256": "6432d12d1afe306bfd1a4314ea19163f698ccf4d1376b79457f0449b852a4193"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 13324.16,
+            "prompt_sha256": "674729825fd6d20b36ec12b0b97c47bfbfcbd4e80cfd074d7cfa309feec46d45",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2050,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 137348642
+          },
+          "error": "candidate fields do not match the schema"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3963.89,
+            "prompt_sha256": "3deaabfcfdd45e1924b6e3661d6d7bb7971d9036745ceecca6b32ce9e206e3e4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2067,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 356,
+            "load_duration_ns": 136969816
+          }
+        }
+      ],
+      "candidate": {
+        "name": "section_91zb_applies",
+        "meaning": "true means the condition in section 91ZB(1) is met",
+        "inputs": [
+          "notice_to_vacate_given",
+          "special_personal_care_needed",
+          "accommodation_offered_accepted",
+          "affordable_housing_programs",
+          "temporary_crisis_accommodation",
+          "notice_of_intention_to_sell",
+          "disability_alterations_refused",
+          "sda_resident_notice"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_vacate_given",
+              "value": true
+            },
+            {
+              "input": "special_personal_care_needed",
+              "value": true
+            },
+            {
+              "input": "accommodation_offered_accepted",
+              "value": true
+            },
+            {
+              "input": "affordable_housing_programs",
+              "value": true
+            },
+            {
+              "input": "temporary_crisis_accommodation",
+              "value": true
+            },
+            {
+              "input": "notice_of_intention_to_sell",
+              "value": true
+            },
+            {
+              "input": "disability_alterations_refused",
+              "value": true
+            },
+            {
+              "input": "sda_resident_notice",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "does not model the exact legal interpretation of 'special or personal care'",
+          "does not model the interaction between subsections (1)(a) and (1)(g)",
+          "does not model the requirement for documentary evidence under subsection (4)",
+          "does not model the exception in subsection (5) regarding lease break fees"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_vacate_given"
+          },
+          {
+            "var": "special_personal_care_needed"
+          },
+          {
+            "var": "accommodation_offered_accepted"
+          },
+          {
+            "var": "affordable_housing_programs"
+          },
+          {
+            "var": "temporary_crisis_accommodation"
+          },
+          {
+            "var": "notice_of_intention_to_sell"
+          },
+          {
+            "var": "disability_alterations_refused"
+          },
+          {
+            "var": "sda_resident_notice"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 140,
+        "end": 232,
+        "sha256": "3c6b1c53f5a85f7705a631a47a38d96fb42bb4606d278885777c7e1ab3ced81b",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_section_91zb_applies (arg_notice_to_vacate_given arg_special_personal_care_needed arg_accommodation_offered_accepted arg_affordable_housing_programs arg_temporary_crisis_accommodation arg_notice_of_intention_to_sell arg_disability_alterations_refused arg_sda_resident_notice : Bool) : Bool :=\n  (arg_notice_to_vacate_given && arg_special_personal_care_needed && arg_accommodation_offered_accepted && arg_affordable_housing_programs && arg_temporary_crisis_accommodation && arg_notice_of_intention_to_sell && arg_disability_alterations_refused && arg_sda_resident_notice)\ntheorem candidate_section_91zb_applies_has_true_case : candidate_section_91zb_applies true true true true true true true true = true := by decide\ntheorem candidate_section_91zb_applies_has_false_case : candidate_section_91zb_applies false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZC": {
+      "binding": {
+        "section": "91ZC",
+        "text_sha256": "96d8c07a6d9e8f89c387b1a7390105c7f24c674865e5a9c20181829134843ba2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2285.48,
+            "prompt_sha256": "c520922bc6cdc1eefed644a5186e1f84fbca672117da47a81ac90b35720f3c03",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 625,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 136476223
+          }
+        }
+      ],
+      "candidate": {
+        "name": "section_91zc_1_applies",
+        "meaning": "true means the condition in section 91ZC(1) is met",
+        "inputs": [
+          "agreement_fixed_term_more_than_5_years",
+          "agreement_not_in_standard_form"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_fixed_term_more_than_5_years",
+              "value": true
+            },
+            {
+              "input": "agreement_not_in_standard_form",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "the standard form is not explicitly defined in the text",
+          "the term 'residential rental provider' is not defined",
+          "the term 'renter' is not defined"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_fixed_term_more_than_5_years"
+          },
+          {
+            "var": "agreement_not_in_standard_form"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 468,
+        "end": 709,
+        "sha256": "e98253fa3b7a57e2567832792c5409fe4b944751c759d29a0adaf32d9a087c0b",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_section_91zc_1_applies (arg_agreement_fixed_term_more_than_5_years arg_agreement_not_in_standard_form : Bool) : Bool :=\n  (arg_agreement_fixed_term_more_than_5_years && arg_agreement_not_in_standard_form)\ntheorem candidate_section_91zc_1_applies_has_true_case : candidate_section_91zc_1_applies true true = true := by decide\ntheorem candidate_section_91zc_1_applies_has_false_case : candidate_section_91zc_1_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZD": {
+      "binding": {
+        "section": "91ZD",
+        "text_sha256": "e0068022ff0b0c382cf5530c491fa72c93cefb34996791a5e37b1ac653eb3644"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2159.89,
+            "prompt_sha256": "ba88463bff10f1a55874d73608e4bb63771e564ddab560d7cfd2ad9950fb3ab3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 589,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 136368497
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means the renter is allowed to give notice under section 91ZD(1) as per the conditions stated",
+        "inputs": [
+          "premises_unfit_habitation",
+          "premises_destroyed_or_unsafe"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_unfit_habitation",
+              "value": true
+            },
+            {
+              "input": "premises_destroyed_or_unsafe",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10",
+        "limitations": [
+          "notice_must_be_given",
+          "termination_date_specified",
+          "legal_judgment_not_verified"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "premises_unfit_habitation"
+          },
+          {
+            "var": "premises_destroyed_or_unsafe"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 628,
+        "end": 770,
+        "sha256": "c08a0423267b4a0f17065a3b5035178e8eadc841bac5cb13e2a09b313dad6185",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_premises_unfit_habitation arg_premises_destroyed_or_unsafe : Bool) : Bool :=\n  (arg_premises_unfit_habitation && arg_premises_destroyed_or_unsafe)\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice true true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZE": {
+      "binding": {
+        "section": "91ZE",
+        "text_sha256": "917d8a926a973e42cdb0c202df1083b927d0740fc86908a7be4747f1509fb1e3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2970.28,
+            "prompt_sha256": "45f4e8dd9648c9f2ed83b976ca4b4e7c73a01724f17851e2fa5a2d25f1021da7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 485,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 140375677
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means the renter is permitted to give notice under section 91ZE(1) as per the conditions stated",
+        "inputs": [
+          "notice_given",
+          "provider_failed_to_comply",
+          "order_from_tribunal",
+          "termination_date_at_least_14_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "provider_failed_to_comply",
+              "value": true
+            },
+            {
+              "input": "order_from_tribunal",
+              "value": true
+            },
+            {
+              "input": "termination_date_at_least_14_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the specific Tribunal order content",
+          "does not model the exact nature of the failure to comply",
+          "does not model the exact termination date calculation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "provider_failed_to_comply"
+          },
+          {
+            "var": "order_from_tribunal"
+          },
+          {
+            "var": "termination_date_at_least_14_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 125,
+        "end": 296,
+        "sha256": "626e7076b22bd6e1cfa8806199f4c67eb59009ca708387f9aada18b2895e1c9a",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_notice_given arg_provider_failed_to_comply arg_order_from_tribunal arg_termination_date_at_least_14_days : Bool) : Bool :=\n  (arg_notice_given && arg_provider_failed_to_comply && arg_order_from_tribunal && arg_termination_date_at_least_14_days)\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice true true true true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZF": {
+      "binding": {
+        "section": "91ZF",
+        "text_sha256": "748ef676a97fdb8eff645bc1134a76d03fe19d9063518bc7878c5b09b4ec800d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3076.38,
+            "prompt_sha256": "cf269fc126ee4b5c928cbba929a452b77a5a179025a7c7c1c18883d5e58b3a3c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 795,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 132877947
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means the renter may give notice of intention to vacate under section 91ZF(1) and (2) as per the conditions stated",
+        "inputs": [
+          "breach_of_duty",
+          "previous_breach",
+          "notified_previous_breach",
+          "non_compliance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "breach_of_duty",
+              "value": true
+            },
+            {
+              "input": "previous_breach",
+              "value": true
+            },
+            {
+              "input": "notified_previous_breach",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "non_compliance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15, L16, L17",
+        "limitations": [
+          "does not model the specific duty provision breached",
+          "does not model the required time for compliance",
+          "does not model the termination date requirement"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "breach_of_duty"
+              },
+              {
+                "var": "previous_breach"
+              },
+              {
+                "var": "notified_previous_breach"
+              }
+            ]
+          },
+          {
+            "var": "non_compliance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 626,
+        "end": 832,
+        "sha256": "1a94eee8f1003e04efd4fee465de8855ba128badb0be03f4abd469984cbff6bc",
+        "truth_table_rows": 16,
+        "true_rows": 9,
+        "line_ids": [
+          "L15",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_breach_of_duty arg_previous_breach arg_notified_previous_breach arg_non_compliance : Bool) : Bool :=\n  ((arg_breach_of_duty && arg_previous_breach && arg_notified_previous_breach) || arg_non_compliance)\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice false false false true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZG": {
+      "binding": {
+        "section": "91ZG",
+        "text_sha256": "342cdd40df9fe141c0097f0d1bac9cf00178c519faa2a0969becd8a6cee251fc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2413.93,
+            "prompt_sha256": "b8196e2ea8e2c9e2b1ea23127916644eee2f7646494a1d2322893787cf5e62af",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 579,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 130086647
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2170.18,
+            "prompt_sha256": "da769ec4e2f6b061be26c6c7d25d949e3706fc4af6c6c52ddfab854b8fb50e04",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 599,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 147,
+            "load_duration_ns": 127229253
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_declaration",
+        "meaning": "true means the provider may apply for a declaration under section 91ZG(1) as per the condition stated",
+        "inputs": [
+          "believes_abandoned"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "believes_abandoned",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "does_not_include_evidence_of_abandonment",
+          "does_not_include_timeframe_for_application",
+          "does_not_include_trading_standard_or_legal_judgment"
+        ]
+      },
+      "formula": {
+        "var": "believes_abandoned"
+      },
+      "evidence": {
+        "start": 156,
+        "end": 393,
+        "sha256": "f7866827b576ec579912bc63f3c9f71a2e464c35f2842c19b899e62724452548",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_declaration (arg_believes_abandoned : Bool) : Bool :=\n  arg_believes_abandoned\ntheorem candidate_may_apply_for_declaration_has_true_case : candidate_may_apply_for_declaration true = true := by decide\ntheorem candidate_may_apply_for_declaration_has_false_case : candidate_may_apply_for_declaration false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZH": {
+      "binding": {
+        "section": "91ZH",
+        "text_sha256": "b738b82b2a64f9192f5022062b8f5f3e95f1c983ea14c32003e8e83fe8faad13"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3487.17,
+            "prompt_sha256": "4529f67c287297c5ee60b488ffbe2939ccca959c93ab952991742a774da81637",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 787,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 255,
+            "load_duration_ns": 129645325
+          }
+        }
+      ],
+      "candidate": {
+        "name": "section_91zh_1_applies",
+        "meaning": "true means the residential rental provider is entitled to the lesser of the amount of rent received or the amount of loss or damage suffered due to abandonment",
+        "inputs": [
+          "renter_abandons_premises",
+          "rental_provider_received_rent",
+          "rent_not_accrued_when_abandoned",
+          "loss_or_damage_suffered"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_abandons_premises",
+              "value": true
+            },
+            {
+              "input": "rental_provider_received_rent",
+              "value": true
+            },
+            {
+              "input": "rent_not_accrued_when_abandoned",
+              "value": true
+            },
+            {
+              "input": "loss_or_damage_suffered",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the calculation of the lesser amount",
+          "does not model the entitlement to the lesser amount in relation to the renter",
+          "does not model the conditions under which the renter is deemed to have abandoned the premises"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "renter_abandons_premises"
+          },
+          {
+            "var": "rental_provider_received_rent"
+          },
+          {
+            "var": "rent_not_accrued_when_abandoned"
+          },
+          {
+            "var": "loss_or_damage_suffered"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 236,
+        "end": 473,
+        "sha256": "321b64fcb789e6d76f3aefdf92202b0fd6f35c39acf73b15dd45bbd4ba1cf77b",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_section_91zh_1_applies (arg_renter_abandons_premises arg_rental_provider_received_rent arg_rent_not_accrued_when_abandoned arg_loss_or_damage_suffered : Bool) : Bool :=\n  (arg_renter_abandons_premises && arg_rental_provider_received_rent && arg_rent_not_accrued_when_abandoned && arg_loss_or_damage_suffered)\ntheorem candidate_section_91zh_1_applies_has_true_case : candidate_section_91zh_1_applies true true true true = true := by decide\ntheorem candidate_section_91zh_1_applies_has_false_case : candidate_section_91zh_1_applies false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

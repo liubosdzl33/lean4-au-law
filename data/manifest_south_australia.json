@@ -33,6 +33,27 @@
         "note": "The current authorised PDF was updated on 3 December 2026; the periodic current-titles PDF lagged this version."
       },
       "source_text_in_repository": false
+    },
+    {
+      "key": "sa-legislation-interpretation-act-2021",
+      "title": "Legislation Interpretation Act 2021",
+      "official_item_path": "/C/A/legislation-interpretation-act-2021",
+      "version_id": "20.11.2025",
+      "version_date": "2025-11-20",
+      "status": "Current (Authorised)",
+      "status_as_at": "2026-12-17",
+      "format": "pdf",
+      "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf",
+      "sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+      "source_bytes": 367352,
+      "page_count": 32,
+      "local_cache_path": "~/.cache/lean-au-law/sources/south-australia/legislation-interpretation-act-2021/current-auth.pdf",
+      "cached_outside_repository": true,
+      "source_notice": "The official item page identifies the current authorised version. The PDF states it is published under the Legislation Revision and Publication Act 2002.",
+      "related_current_titles_entry": {
+        "pdf_snapshot_date": "2026-11-20",
+        "listed_version_date": "2025-11-20"
+      }
     }
   ]
 }

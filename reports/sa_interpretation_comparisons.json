@@ -1,0 +1,99 @@
+{
+  "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+  "model_sha256": "ded162fc77292a627795254c1bb0e706f1a578e548063fbec173f601d42a8a94",
+  "pins_sha256": "01ec41c47f91831f2597a96ee46940533d462cc876cf9dd3d985cd1440092874",
+  "drafts_sha256": "f08edd86c4846c1776fc52b64c292817ef2c36f09f32d908b93f7a4b6530d112",
+  "comparisons": [
+    {
+      "clause": "19(2)",
+      "assignments": 8,
+      "differences": 2,
+      "assumptions": "The table finding includes the statutory convenience-only qualification.",
+      "counterexamples": [
+        {
+          "findings": {
+            "editorial_note": false,
+            "legislative_history": false,
+            "table_of_divisional_penalty": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "editorial_note": true,
+            "legislative_history": true,
+            "table_of_divisional_penalty": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "20",
+      "assignments": 2,
+      "differences": 1,
+      "assumptions": "An included example is non-exhaustive. Whether it extends meaning is supplied.",
+      "counterexamples": [
+        {
+          "findings": {
+            "example_included": true,
+            "example_exhaustive": false,
+            "example_extends_meaning": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "22(3)",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "The Act was passed on or before 20 June 1990.",
+      "counterexamples": [
+        {
+          "findings": {
+            "expressly_binds_crown": false,
+            "necessarily_implies_crown": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "expressly_binds_crown": true,
+            "necessarily_implies_crown": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "22(4)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The agent acts within scope and the provision binds the Crown. Subsection 5 is outside this comparison.",
+      "counterexamples": []
+    },
+    {
+      "clause": "27(1)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The Bill is not reserved. A fixed date and a provision for fixing a date both exclude the default.",
+      "counterexamples": []
+    }
+  ],
+  "skipped": {},
+  "other_clauses": "Remaining drafts lack a sufficiently precise mapping to the model.",
+  "usage": {
+    "attempts": 16,
+    "missing_usage": 0,
+    "prompt_tokens": 6311,
+    "generated_tokens": 2481,
+    "elapsed_ms": 30016.63
+  },
+  "limits": "Differences concern unreviewed drafts under supplied bindings. They do not establish conflicts in the Act."
+}

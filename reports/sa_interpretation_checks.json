@@ -1,0 +1,64 @@
+{
+  "model_sha256": "ded162fc77292a627795254c1bb0e706f1a578e548063fbec173f601d42a8a94",
+  "pins_sha256": "01ec41c47f91831f2597a96ee46940533d462cc876cf9dd3d985cd1440092874",
+  "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+  "checks": [
+    {
+      "name": "purpose preference and criminal liability",
+      "assignments": 4
+    },
+    {
+      "name": "read down",
+      "assignments": 2
+    },
+    {
+      "name": "valid extent of power",
+      "assignments": 8
+    },
+    {
+      "name": "extrinsic confirmation and determination",
+      "assignments": 32
+    },
+    {
+      "name": "non-exhaustive extrinsic categories",
+      "assignments": 9
+    },
+    {
+      "name": "part of instrument exclusions",
+      "assignments": 8
+    },
+    {
+      "name": "examples and Crown criminal default",
+      "assignments": 3
+    },
+    {
+      "name": "Crown temporal and intention rules",
+      "assignments": 16
+    },
+    {
+      "name": "agent criminal immunity",
+      "assignments": 16
+    },
+    {
+      "name": "proclamation power",
+      "assignments": 4
+    },
+    {
+      "name": "amend proclamation before fixed time",
+      "assignments": 2
+    },
+    {
+      "name": "default commencement and reserved Bills",
+      "assignments": 8
+    },
+    {
+      "name": "second anniversary and exceptions",
+      "assignments": 32
+    },
+    {
+      "name": "beginning of day",
+      "assignments": 1
+    }
+  ],
+  "limits": "Legal findings, temporal eligibility and classifications are supplied. Finite checks establish consistency with the encoded reference conditions only."
+}

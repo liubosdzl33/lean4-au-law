@@ -1,0 +1,816 @@
+{
+  "config": {
+    "source_key": "sa-legislation-interpretation-act-2021",
+    "version_id": "20.11.2025",
+    "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "14(2)": "Does the purpose preference create or extend criminal liability?",
+      "15(3)": "When is an otherwise excessive provision valid to the extent of power?",
+      "16(1)": "When may capable extrinsic material be considered to determine meaning?",
+      "19(2)": "Which specified materials are excluded from being part of the Act or instrument?",
+      "20": "Does an example limit the meaning of its provision?",
+      "22(1)": "When does the post-cutoff default bind the Crown without criminal liability?",
+      "22(3)": "When does a pre-cutoff Act bind the Crown?",
+      "22(4)": "When does Crown criminal immunity extend to an agent?",
+      "27(1)": "When does assent commence an Act under the default?",
+      "27(6)": "When is commencement deemed on the second anniversary?",
+      "27(7)": "When does the opt-out exclude subsection 6?",
+      "28": "When during a specified day does commencement occur?"
+    }
+  },
+  "drafts": {
+    "14(2)": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-14",
+        "clause_sha256": "39749c7686294f6535fd4d3bb668cd71b6cb2297e7edd3c614ee0a7b476e0380"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1383.24,
+            "prompt_sha256": "172f466a85ed139616e386633bd793764fffd533083294bdbc73bb7d4910bd03",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 289,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 108,
+            "load_duration_ns": 133973514
+          }
+        }
+      ],
+      "candidate": {
+        "name": "purpose_preference_extends_criminal_liability",
+        "meaning": "true means the purpose preference creates or extends criminal liability",
+        "inputs": [
+          "section_14_subsection_14_2"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "section_14_subsection_14_2",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the subsection explicitly states it does not create or extend criminal liability",
+          "no other subsection or section is referenced"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "section_14_subsection_14_2"
+        }
+      },
+      "evidence": {
+        "start": 0,
+        "end": 77,
+        "sha256": "39749c7686294f6535fd4d3bb668cd71b6cb2297e7edd3c614ee0a7b476e0380",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_purpose_preference_extends_criminal_liability (arg_section_14_subsection_14_2 : Bool) : Bool :=\n  (!arg_section_14_subsection_14_2)\ntheorem candidate_purpose_preference_extends_criminal_liability_has_true_case : candidate_purpose_preference_extends_criminal_liability false = true := by decide\ntheorem candidate_purpose_preference_extends_criminal_liability_has_false_case : candidate_purpose_preference_extends_criminal_liability true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "15(3)": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-15",
+        "clause_sha256": "285093cd8b30a51797c5fb2c115a8e5726a00fc8dc425f45af3f4e61fc60d603"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1186.48,
+            "prompt_sha256": "b08be6605e2aa880c3294b3767bddae55ff58dbb143547fbddd5848ed6aecd3b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 324,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 85,
+            "load_duration_ns": 135864313
+          }
+        }
+      ],
+      "candidate": {
+        "name": "valid_to_extent_of_power",
+        "meaning": "true means the provision is valid to the extent it is not in excess of power",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "interpretation of excess of power not modeled",
+          "legal validity not fully modeled"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 205,
+        "sha256": "285093cd8b30a51797c5fb2c115a8e5726a00fc8dc425f45af3f4e61fc60d603",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_valid_to_extent_of_power (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_valid_to_extent_of_power_has_true_case : candidate_valid_to_extent_of_power true = true := by decide\ntheorem candidate_valid_to_extent_of_power_has_false_case : candidate_valid_to_extent_of_power false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "16(1)": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-16",
+        "clause_sha256": "b68a633f28064da9ee2ef941ad9e099c5b39e8c7fff49065fc2689b4ea474fb1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2186.2,
+            "prompt_sha256": "6d463186f1e466d07721dfb79989b34c7a2dbda2499af525b297766c4c001283",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 489,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 133397191
+          }
+        }
+      ],
+      "candidate": {
+        "name": "capable_extrinsic_material_considered",
+        "meaning": "true means the material is capable of assisting in the ascertainment of the meaning of the provision",
+        "inputs": [
+          "material_not_forming_part_of_act",
+          "assisting_in_ascertainment_of_meaning"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "material_not_forming_part_of_act",
+              "value": true
+            },
+            {
+              "input": "assisting_in_ascertainment_of_meaning",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the gate does not model the conditions under which the material may be used (e.g., ambiguity, obscurity, absurdity, unreasonableness)",
+          "the gate does not model the distinction between legislative instruments and Acts",
+          "the gate does not model the context or purpose of the provision"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "material_not_forming_part_of_act"
+          },
+          {
+            "var": "assisting_in_ascertainment_of_meaning"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 1084,
+        "sha256": "b68a633f28064da9ee2ef941ad9e099c5b39e8c7fff49065fc2689b4ea474fb1",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_capable_extrinsic_material_considered (arg_material_not_forming_part_of_act arg_assisting_in_ascertainment_of_meaning : Bool) : Bool :=\n  (arg_material_not_forming_part_of_act && arg_assisting_in_ascertainment_of_meaning)\ntheorem candidate_capable_extrinsic_material_considered_has_true_case : candidate_capable_extrinsic_material_considered true true = true := by decide\ntheorem candidate_capable_extrinsic_material_considered_has_false_case : candidate_capable_extrinsic_material_considered false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "19(2)": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-19",
+        "clause_sha256": "0947d99d23007cc0a861e2dee86c2883014d0bc83342e5d55a46b181ef411fb5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2016.8,
+            "prompt_sha256": "3d3c51afb5fc12b5838f05622640cf60872d9b22b29cb8b775175db8f0748456",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 346,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 131652000
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excluded_material",
+        "meaning": "true means the material is explicitly excluded by the subsection",
+        "inputs": [
+          "editorial_note",
+          "legislative_history",
+          "table_of_divisional_penalty"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "editorial_note",
+              "value": true
+            },
+            {
+              "input": "legislative_history",
+              "value": true
+            },
+            {
+              "input": "table_of_divisional_penalty",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the requirement that the table must specify it is for convenience of reference only",
+          "does not model the exact phrasing of the exclusions",
+          "does not model the context of the Act or instrument"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "editorial_note"
+          },
+          {
+            "var": "legislative_history"
+          },
+          {
+            "var": "table_of_divisional_penalty"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 297,
+        "sha256": "0947d99d23007cc0a861e2dee86c2883014d0bc83342e5d55a46b181ef411fb5",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excluded_material (arg_editorial_note arg_legislative_history arg_table_of_divisional_penalty : Bool) : Bool :=\n  (arg_editorial_note && arg_legislative_history && arg_table_of_divisional_penalty)\ntheorem candidate_excluded_material_has_true_case : candidate_excluded_material true true true = true := by decide\ntheorem candidate_excluded_material_has_false_case : candidate_excluded_material false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "20": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-20",
+        "clause_sha256": "67c0d6bc2628166befec0eafe754ebcf75de572447d2a54b3eafa231a14f7161"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2085.42,
+            "prompt_sha256": "86a8779bb7d58ee9eda4653613304c84cb1b264ea3426c887af470c6d155113f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 320,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 137308393
+          }
+        }
+      ],
+      "candidate": {
+        "name": "example_limits_meaning",
+        "meaning": "true means the example in the provision limits the meaning of the provision",
+        "inputs": [
+          "example_included",
+          "example_exhaustive",
+          "example_extends_meaning"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "example_included",
+              "value": true
+            },
+            {
+              "input": "example_exhaustive",
+              "value": false
+            },
+            {
+              "input": "example_extends_meaning",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "whether the example is considered limiting is not explicitly defined in the text",
+          "the interpretation of 'may extend, but does not limit' is not quantified",
+          "the presence of an example does not necessarily imply limitation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "example_included"
+          },
+          {
+            "not": {
+              "var": "example_exhaustive"
+            }
+          },
+          {
+            "var": "example_extends_meaning"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 227,
+        "sha256": "67c0d6bc2628166befec0eafe754ebcf75de572447d2a54b3eafa231a14f7161",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_example_limits_meaning (arg_example_included arg_example_exhaustive arg_example_extends_meaning : Bool) : Bool :=\n  (arg_example_included && (!arg_example_exhaustive) && arg_example_extends_meaning)\ntheorem candidate_example_limits_meaning_has_true_case : candidate_example_limits_meaning true false true = true := by decide\ntheorem candidate_example_limits_meaning_has_false_case : candidate_example_limits_meaning false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "22(1)": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-22",
+        "clause_sha256": "ad7d2168605a170f96ad5c212ae7e79c218a2805d1387da90d25abe33b503bc8"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1785.72,
+            "prompt_sha256": "6b21a8cca115b356918029b942c007fc73eb0f6f9c2c2d2b7659a89ebe136ff6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 341,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 153,
+            "load_duration_ns": 128688112
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1873.08,
+            "prompt_sha256": "61f59ea8f717c48222651e102891f7bb22222513f75ecfc540ec0518048eec18",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 512,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 135573051
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2546.28,
+            "prompt_sha256": "06ee553761fe6961367801ce76de263858dbf7eb128a2fe856c6e8aaf81c59c8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 516,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 128784300
+          },
+          "error": "name must be a short lowercase identifier"
+        }
+      ]
+    },
+    "22(3)": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-22",
+        "clause_sha256": "0a33e2d0361f1bd87494d3341e92e94e84d2c390ef0435de20ab002d88c0ec4a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1961.51,
+            "prompt_sha256": "5e6f8e943a588a13e3d33a31c76029c21ed7998edc485ed9732d544ab33e38d8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 324,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 140912494
+          }
+        }
+      ],
+      "candidate": {
+        "name": "binds_crown_pre_cutoff",
+        "meaning": "true means the Act or instrument binds the Crown by express statement or necessary implication",
+        "inputs": [
+          "expressly_binds_crown",
+          "necessarily_implies_crown"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "expressly_binds_crown",
+              "value": true
+            },
+            {
+              "input": "necessarily_implies_crown",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "expressly_binds_crown",
+              "value": true
+            },
+            {
+              "input": "necessarily_implies_crown",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the date condition (pre-cutoff) as a separate gate",
+          "does not model the requirement that the Act or instrument was passed or made on or before 20 June 1990"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "expressly_binds_crown"
+              },
+              {
+                "var": "necessarily_implies_crown"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "expressly_binds_crown"
+              },
+              {
+                "var": "necessarily_implies_crown"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 197,
+        "sha256": "0a33e2d0361f1bd87494d3341e92e94e84d2c390ef0435de20ab002d88c0ec4a",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_binds_crown_pre_cutoff (arg_expressly_binds_crown arg_necessarily_implies_crown : Bool) : Bool :=\n  ((arg_expressly_binds_crown && arg_necessarily_implies_crown) || (arg_expressly_binds_crown && arg_necessarily_implies_crown))\ntheorem candidate_binds_crown_pre_cutoff_has_true_case : candidate_binds_crown_pre_cutoff true true = true := by decide\ntheorem candidate_binds_crown_pre_cutoff_has_false_case : candidate_binds_crown_pre_cutoff false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "22(4)": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-22",
+        "clause_sha256": "fd6268edbaca315241c5ef9998690e3dbe16579228fc8413e685e0eec2e92763"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2101.28,
+            "prompt_sha256": "fd17f66e98b7e9ddad4d789915c9cabf1f46ab0fd087ada2da5be9f4815c3cc2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 366,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 130280174
+          }
+        }
+      ],
+      "candidate": {
+        "name": "crown_immunity_extends_to_agent",
+        "meaning": "true means the Crown's immunity from criminal liability extends to an agent",
+        "inputs": [
+          "act_or_instrument_binds_crown",
+          "criminal_liability_not_imposed",
+          "contrary_intention_not_expressed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "act_or_instrument_binds_crown",
+              "value": true
+            },
+            {
+              "input": "criminal_liability_not_imposed",
+              "value": true
+            },
+            {
+              "input": "contrary_intention_not_expressed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the definition of 'agent of the Crown'",
+          "does not model the definition of 'act within the scope of the agent's obligations'",
+          "does not model the definition of 'binds the Crown'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "act_or_instrument_binds_crown"
+          },
+          {
+            "var": "criminal_liability_not_imposed"
+          },
+          {
+            "var": "contrary_intention_not_expressed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 416,
+        "sha256": "fd6268edbaca315241c5ef9998690e3dbe16579228fc8413e685e0eec2e92763",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_crown_immunity_extends_to_agent (arg_act_or_instrument_binds_crown arg_criminal_liability_not_imposed arg_contrary_intention_not_expressed : Bool) : Bool :=\n  (arg_act_or_instrument_binds_crown && arg_criminal_liability_not_imposed && arg_contrary_intention_not_expressed)\ntheorem candidate_crown_immunity_extends_to_agent_has_true_case : candidate_crown_immunity_extends_to_agent true true true = true := by decide\ntheorem candidate_crown_immunity_extends_to_agent_has_false_case : candidate_crown_immunity_extends_to_agent false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "27(1)": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-27",
+        "clause_sha256": "fbdb91dc2bc22a13ed6af8edaa62811831f3d6be621431fd4f0766296e6310ad"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1275.42,
+            "prompt_sha256": "86d88a0b6305324ff8b5b4071197bd9c97a6c39f7755e29e3fb39985a31332ef",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 320,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 107,
+            "load_duration_ns": 137556864
+          }
+        }
+      ],
+      "candidate": {
+        "name": "assent_commences_act_default",
+        "meaning": "true means the Act comes into operation on the day of assent when no commencement date is specified",
+        "inputs": [
+          "no_commencement_provision"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "no_commencement_provision",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "assumption that assent is given by or on behalf of the Crown",
+          "does not model exceptions or variations to default rule"
+        ]
+      },
+      "formula": {
+        "var": "no_commencement_provision"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 207,
+        "sha256": "fbdb91dc2bc22a13ed6af8edaa62811831f3d6be621431fd4f0766296e6310ad",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_assent_commences_act_default (arg_no_commencement_provision : Bool) : Bool :=\n  arg_no_commencement_provision\ntheorem candidate_assent_commences_act_default_has_true_case : candidate_assent_commences_act_default true = true := by decide\ntheorem candidate_assent_commences_act_default_has_false_case : candidate_assent_commences_act_default false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "27(6)": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-27",
+        "clause_sha256": "229da06f3845921e719115419887d8f826a680f72eee8a818ab706dc8bd81065"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1728.1,
+            "prompt_sha256": "0b033a8ff52a1a4590ab9d7028d3a63945720d94021ecf85179c158c6b38afe1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 366,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 130798946
+          },
+          "error": "input does not affect the predicate: notice_given"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2083.78,
+            "prompt_sha256": "533015dcc0e692adbc05ccd895ca0091f8b29d3ed82186be9e8092911b359cc1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 548,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 129907091
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2544.41,
+            "prompt_sha256": "4b6222b07dd78cfbf9547d8cc402b872ebbfb5e3a3fc0f0c3b3b764db5afc7b7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 569,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 129036327
+          },
+          "error": "input does not affect the predicate: after_commencement"
+        }
+      ]
+    },
+    "27(7)": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-27",
+        "clause_sha256": "ae1e0d53b233fb32b0fb2430adf85ecb54aa120d308d181d990613145c23197c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2242.19,
+            "prompt_sha256": "3d13ae2d03c76e501d2b86df82492027275c5823f5ecb173ad7a157a332129ed",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 362,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 127905261
+          }
+        }
+      ],
+      "candidate": {
+        "name": "opt_out_excludes_subsection_6",
+        "meaning": "true means the Act or provision explicitly states that subsection (6) does not apply",
+        "inputs": [
+          "provision_states_subsection_6_does_not_apply",
+          "enacted_before_subsection_7_5"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provision_states_subsection_6_does_not_apply",
+              "value": true
+            },
+            {
+              "input": "enacted_before_subsection_7_5",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "provision_states_subsection_6_does_not_apply",
+              "value": true
+            },
+            {
+              "input": "enacted_before_subsection_7_5",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the text of the Act or provision is not modeled",
+          "the commencement of legislative instruments is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "provision_states_subsection_6_does_not_apply"
+              },
+              {
+                "var": "enacted_before_subsection_7_5"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "provision_states_subsection_6_does_not_apply"
+              },
+              {
+                "var": "enacted_before_subsection_7_5"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 396,
+        "sha256": "ae1e0d53b233fb32b0fb2430adf85ecb54aa120d308d181d990613145c23197c",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_opt_out_excludes_subsection_6 (arg_provision_states_subsection_6_does_not_apply arg_enacted_before_subsection_7_5 : Bool) : Bool :=\n  ((arg_provision_states_subsection_6_does_not_apply && arg_enacted_before_subsection_7_5) || (arg_provision_states_subsection_6_does_not_apply && arg_enacted_before_subsection_7_5))\ntheorem candidate_opt_out_excludes_subsection_6_has_true_case : candidate_opt_out_excludes_subsection_6 true true = true := by decide\ntheorem candidate_opt_out_excludes_subsection_6_has_false_case : candidate_opt_out_excludes_subsection_6 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "28": {
+      "binding": {
+        "provision_key": "sa-legislation-interpretation-act-2021:20.11.2025:section-28",
+        "clause_sha256": "1a18bbe52e0ccfdddd688408a454047ceb3e0320d4709aeec08cb84db83156b3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1016.72,
+            "prompt_sha256": "766a1cf8ab1980082e028e81946bef1b8b52f1abed3152dd2388561364c882ad",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 319,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 87,
+            "load_duration_ns": 130462222
+          }
+        }
+      ],
+      "candidate": {
+        "name": "commencement_occurs_at_beginning_of_day",
+        "meaning": "true means commencement occurs at the beginning of the specified day",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "time_of_day_not_specified",
+          "legal_effect_of_commencement_not_modelled"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 250,
+        "sha256": "1a18bbe52e0ccfdddd688408a454047ceb3e0320d4709aeec08cb84db83156b3",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_commencement_occurs_at_beginning_of_day (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_commencement_occurs_at_beginning_of_day_has_true_case : candidate_commencement_occurs_at_beginning_of_day true = true := by decide\ntheorem candidate_commencement_occurs_at_beginning_of_day_has_false_case : candidate_commencement_occurs_at_beginning_of_day false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

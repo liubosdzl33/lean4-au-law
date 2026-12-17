@@ -1,0 +1,78 @@
+{
+  "source_key": "sa-legislation-interpretation-act-2021",
+  "version_id": "20.11.2025",
+  "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+  "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf",
+  "extractor_version": 1,
+  "sections": {
+    "14": {
+      "title": "Interpretation best achieving purpose or object",
+      "text_sha256": "41f85f01bcf48628f6f53b008c9db13ed9a65494079ddfd6f093f35b76248761",
+      "subsections": {
+        "1": "33d88a8725d3f9950abe51cf9938ee3b16d41c1dcda0414bea5208ccf4e1d065",
+        "2": "39749c7686294f6535fd4d3bb668cd71b6cb2297e7edd3c614ee0a7b476e0380"
+      }
+    },
+    "15": {
+      "title": "Interpretation so as not to exceed legislative power",
+      "text_sha256": "c642f9cdb3fae672ef1cb31bd5d8ecd247a757ce567d793f25f88747d7195c6d",
+      "subsections": {
+        "1": "f3476f769c9e9525a4a3719d7dfc92e79ea4898aa90fb8c5156db289a5746a42",
+        "2": "2790fff37b1e576a4845aedeeca6b30d711639e6944ee1ca20bab497f57c5ca3",
+        "3": "285093cd8b30a51797c5fb2c115a8e5726a00fc8dc425f45af3f4e61fc60d603"
+      }
+    },
+    "16": {
+      "title": "Use of extrinsic material in interpretation",
+      "text_sha256": "effc4099c654d4f1cfc1f289aa7b630bc446f1919d16f3f320cd6db7e92db8af",
+      "subsections": {
+        "1": "b68a633f28064da9ee2ef941ad9e099c5b39e8c7fff49065fc2689b4ea474fb1",
+        "2": "de2891e7dece2f7645fc27f8940a8950cf4541c3cead3d70ccf37a47e1ec93ac",
+        "3": "7a9a064a0327646ea52271ddf060d732c6cac00970af8b960506785474362eba"
+      }
+    },
+    "19": {
+      "title": "Material that is part of Act or instrument",
+      "text_sha256": "11704dfcdea3536abce95847d7cc24f192f50b418d67fd5bfdcb5bd24d3ea4f2",
+      "subsections": {
+        "1": "20eb6d81ce6f0c892a918aa22b36e0fba10459c33b894ca0f242bfbd769788df",
+        "2": "0947d99d23007cc0a861e2dee86c2883014d0bc83342e5d55a46b181ef411fb5"
+      }
+    },
+    "20": {
+      "title": "Use of examples",
+      "text_sha256": "67c0d6bc2628166befec0eafe754ebcf75de572447d2a54b3eafa231a14f7161",
+      "subsections": {}
+    },
+    "22": {
+      "title": "Determining whether Act or instrument binds Crown",
+      "text_sha256": "e3895b9a7a9a1e3bed641ca0d4019931f3952c3617ada6c77003dec02106e168",
+      "subsections": {
+        "1": "ad7d2168605a170f96ad5c212ae7e79c218a2805d1387da90d25abe33b503bc8",
+        "2": "605680d4cdc0332a2c5a641af9a7dd013bb20072169ed3cd7b6802d06978814b",
+        "3": "0a33e2d0361f1bd87494d3341e92e94e84d2c390ef0435de20ab002d88c0ec4a",
+        "4": "fd6268edbaca315241c5ef9998690e3dbe16579228fc8413e685e0eec2e92763",
+        "5": "bd8d9dff3723e3fcecdee108fe41d87e1a53c0df4099ec42dcf2530c6d9ab5a6",
+        "6": "7f8626412ebd623a8323ce226e548623a1ddddb9855fed70be14f9ae2a4311c6"
+      }
+    },
+    "27": {
+      "title": "Commencement of Acts",
+      "text_sha256": "588bcedf91412aecce4631d51b45e6dbb9ed73ced0198c748d0b484ce528e02c",
+      "subsections": {
+        "1": "fbdb91dc2bc22a13ed6af8edaa62811831f3d6be621431fd4f0766296e6310ad",
+        "2": "e252f40b99796720ab5ee08451911ef43b44c9b431f03c324ae66f4fc2ae2a1a",
+        "3": "8a5e95be212f06344375d997516d68b51131d7910950779f2058119cd8a5bc02",
+        "4": "a385bb7bf4142c6a193367b7e3382f931e203e6906525762aa1c8a8c2ccc1ebd",
+        "5": "1ed99da68d18d737ac7d947a7f4e532dc2927f46b28a4ab9bd0b579b3bebb3e8",
+        "6": "229da06f3845921e719115419887d8f826a680f72eee8a818ab706dc8bd81065",
+        "7": "ae1e0d53b233fb32b0fb2430adf85ecb54aa120d308d181d990613145c23197c"
+      }
+    },
+    "28": {
+      "title": "Time of commencement",
+      "text_sha256": "1a18bbe52e0ccfdddd688408a454047ceb3e0320d4709aeec08cb84db83156b3",
+      "subsections": {}
+    }
+  }
+}

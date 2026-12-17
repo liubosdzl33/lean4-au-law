@@ -4002,3 +4002,16 @@ find differences in two of five comparable drafts. Five other paragraph
 drafts failed validation. The [subsection comparisons](asic_representations_comparisons.json)
 also record differences in 12DB(2). These concern candidate encodings under
 supplied findings and do not establish conflicts in the Act.
+
+## South Australian legislation interpretation
+
+The [interpretation model](../docs/SA_LEGISLATION_INTERPRETATION.md) adds 14
+check groups for selected conditions in sections 14–16, 19–20, 22, 27 and 28.
+The [checks](sa_interpretation_checks.json) cover supplied findings, including
+the criminal-liability limit on purpose preference and commencement opt-outs.
+They establish consistency with the encoded conditions. They cannot determine
+whether actual legislative provisions conflict or resolve contested legal findings.
+The [local draft comparisons](sa_interpretation_comparisons.json) find
+differences in three of five comparable drafts. Ten drafts passed structural
+and Lean checks, while two failed validation. These differences concern draft
+encodings and do not establish conflicts in the Act.

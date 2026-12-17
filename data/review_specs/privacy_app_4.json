@@ -1,0 +1,225 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "4",
+  "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+  "provision_sha256": "e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "4.1": {
+      "start": 79,
+      "end": 419,
+      "sha256": "469d448b22aff99d9b768ffdf331ef0204eea4371d264238dc9deefbd8b80b2a"
+    },
+    "4.2": {
+      "start": 420,
+      "end": 549,
+      "sha256": "5bad6eadd7db127a61f0c52a8a71176e7c6fd6257511bf2989c2cc50e5aaa6e2"
+    },
+    "4.3": {
+      "start": 550,
+      "end": 886,
+      "sha256": "f9a87805809fa2089ccb9d221ed6c746f21939760f70d783becb1c2b9d251f78"
+    },
+    "4.4": {
+      "start": 887,
+      "end": 1123,
+      "sha256": "a4dd9c9208094108476b0e7448a20ed41b8dcdcfc9ae841b13958906d8455924"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app4_assess",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "received",
+        "solicited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "not": {
+              "var": "solicited"
+            }
+          }
+        ]
+      },
+      "review_note": "Receipt without solicitation triggers the determination whether collection under APP 3 would have been possible.",
+      "passage_ids": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "privacy_app4_assess_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "assessmentRequired",
+        "withinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "assessmentRequired"
+            }
+          },
+          {
+            "var": "withinReasonablePeriod"
+          }
+        ]
+      },
+      "review_note": "The determination must occur within a reasonable period after receipt.",
+      "passage_ids": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "privacy_app4_assess_use",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "receivedUnsolicited",
+        "assessmentPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivedUnsolicited"
+          },
+          {
+            "var": "assessmentPurpose"
+          }
+        ]
+      },
+      "review_note": "Use or disclosure is permitted for the determination concerning unsolicited information.",
+      "passage_ids": [
+        "4.2"
+      ]
+    },
+    {
+      "id": "privacy_app4_destroy_rule",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "determinedCouldNotCollect",
+        "commonwealthRecord"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinedCouldNotCollect"
+          },
+          {
+            "not": {
+              "var": "commonwealthRecord"
+            }
+          }
+        ]
+      },
+      "review_note": "A finding of inability to collect and absence from a Commonwealth record trigger the destruction or de-identification rule.",
+      "passage_ids": [
+        "4.3"
+      ]
+    },
+    {
+      "id": "privacy_app4_destroy_due",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ruleApplies",
+        "lawful",
+        "reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "lawful"
+          },
+          {
+            "var": "reasonable"
+          }
+        ]
+      },
+      "review_note": "Destruction or de-identification is required only if lawful and reasonable.",
+      "passage_ids": [
+        "4.3"
+      ]
+    },
+    {
+      "id": "privacy_app4_destroy_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "due",
+        "asSoonPracticable",
+        "destroyed",
+        "deidentified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "due"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "asSoonPracticable"
+              },
+              {
+                "or": [
+                  {
+                    "var": "destroyed"
+                  },
+                  {
+                    "var": "deidentified"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "When due, destroy or de-identify as soon as practicable.",
+      "passage_ids": [
+        "4.3"
+      ]
+    },
+    {
+      "id": "privacy_app4_later",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "receivedUnsolicited",
+        "ruleApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivedUnsolicited"
+          },
+          {
+            "not": {
+              "var": "ruleApplies"
+            }
+          }
+        ]
+      },
+      "review_note": "APPs 5 to 13 apply as if collected under APP 3 when 4.3 does not apply.",
+      "passage_ids": [
+        "4.4"
+      ]
+    }
+  ]
+}

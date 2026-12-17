@@ -2152,6 +2152,1041 @@ theorem privacy_app1_examples_depends_on_significantService :
 theorem privacy_app1_examples_rejecting_assignment :
     privacy_app1_examples false false false = false := rfl
 
+/- Reviewed on 2026-12-18. For non-sensitive information an agency needs reasonable necessity or direct relation to its functions or activities.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_agency_basis (agency reasonablyNecessary directlyRelated : Bool) : Bool :=
+  ((!agency) || reasonablyNecessary || directlyRelated)
+theorem privacy_app3_agency_basis_satisfying_assignment :
+    privacy_app3_agency_basis false false false = true := rfl
+theorem privacy_app3_agency_basis_depends_on_agency :
+    (privacy_app3_agency_basis false false false = true) ∧
+      privacy_app3_agency_basis true false false = false := by constructor <;> rfl
+theorem privacy_app3_agency_basis_depends_on_reasonablyNecessary :
+    (privacy_app3_agency_basis true false false = false) ∧
+      privacy_app3_agency_basis true true false = true := by constructor <;> rfl
+theorem privacy_app3_agency_basis_depends_on_directlyRelated :
+    (privacy_app3_agency_basis true false false = false) ∧
+      privacy_app3_agency_basis true false true = true := by constructor <;> rfl
+theorem privacy_app3_agency_basis_rejecting_assignment :
+    privacy_app3_agency_basis true false false = false := rfl
+
+/- Reviewed on 2026-12-18. For non-sensitive information an organisation needs reasonable necessity for its functions or activities.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_organisation_basis (organisation reasonablyNecessary : Bool) : Bool :=
+  ((!organisation) || reasonablyNecessary)
+theorem privacy_app3_organisation_basis_satisfying_assignment :
+    privacy_app3_organisation_basis false false = true := rfl
+theorem privacy_app3_organisation_basis_depends_on_organisation :
+    (privacy_app3_organisation_basis false false = true) ∧
+      privacy_app3_organisation_basis true false = false := by constructor <;> rfl
+theorem privacy_app3_organisation_basis_depends_on_reasonablyNecessary :
+    (privacy_app3_organisation_basis true false = false) ∧
+      privacy_app3_organisation_basis true true = true := by constructor <;> rfl
+theorem privacy_app3_organisation_basis_rejecting_assignment :
+    privacy_app3_organisation_basis true false = false := rfl
+
+/- Reviewed on 2026-12-18. Consent and the applicable necessity or relation finding together form one route for sensitive information; 3.4 provides alternatives.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_sensitive_consent (consent necessityOrRelation exception : Bool) : Bool :=
+  ((consent && necessityOrRelation) || exception)
+theorem privacy_app3_sensitive_consent_satisfying_assignment :
+    privacy_app3_sensitive_consent false false true = true := rfl
+theorem privacy_app3_sensitive_consent_depends_on_consent :
+    (privacy_app3_sensitive_consent false true false = false) ∧
+      privacy_app3_sensitive_consent true true false = true := by constructor <;> rfl
+theorem privacy_app3_sensitive_consent_depends_on_necessityOrRelation :
+    (privacy_app3_sensitive_consent true false false = false) ∧
+      privacy_app3_sensitive_consent true true false = true := by constructor <;> rfl
+theorem privacy_app3_sensitive_consent_depends_on_exception :
+    (privacy_app3_sensitive_consent false false false = false) ∧
+      privacy_app3_sensitive_consent false false true = true := by constructor <;> rfl
+theorem privacy_app3_sensitive_consent_rejecting_assignment :
+    privacy_app3_sensitive_consent false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A qualifying Australian law or court or tribunal order is an exception.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_law (requiredOrAuthorisedByLawOrOrder : Bool) : Bool :=
+  requiredOrAuthorisedByLawOrOrder
+theorem privacy_app3_law_satisfying_assignment :
+    privacy_app3_law true = true := rfl
+theorem privacy_app3_law_depends_on_requiredOrAuthorisedByLawOrOrder :
+    (privacy_app3_law false = false) ∧
+      privacy_app3_law true = true := by constructor <;> rfl
+theorem privacy_app3_law_rejecting_assignment :
+    privacy_app3_law false = false := rfl
+
+/- Reviewed on 2026-12-18. A permitted general situation is an exception.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_general (permittedGeneralSituation : Bool) : Bool :=
+  permittedGeneralSituation
+theorem privacy_app3_general_satisfying_assignment :
+    privacy_app3_general true = true := rfl
+theorem privacy_app3_general_depends_on_permittedGeneralSituation :
+    (privacy_app3_general false = false) ∧
+      privacy_app3_general true = true := by constructor <;> rfl
+theorem privacy_app3_general_rejecting_assignment :
+    privacy_app3_general false = false := rfl
+
+/- Reviewed on 2026-12-18. A permitted health situation is an exception for an organisation.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_health (organisation permittedHealthSituation : Bool) : Bool :=
+  (organisation && permittedHealthSituation)
+theorem privacy_app3_health_satisfying_assignment :
+    privacy_app3_health true true = true := rfl
+theorem privacy_app3_health_depends_on_organisation :
+    (privacy_app3_health false true = false) ∧
+      privacy_app3_health true true = true := by constructor <;> rfl
+theorem privacy_app3_health_depends_on_permittedHealthSituation :
+    (privacy_app3_health true false = false) ∧
+      privacy_app3_health true true = true := by constructor <;> rfl
+theorem privacy_app3_health_rejecting_assignment :
+    privacy_app3_health false false = false := rfl
+
+/- Reviewed on 2026-12-18. An enforcement body must reasonably believe the specified collection necessary or directly related to the applicable activities or functions.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_enforcement (enforcementBody immigrationDepartment necessaryOrRelatedEnforcement necessaryOrRelatedFunctions : Bool) : Bool :=
+  (enforcementBody && ((immigrationDepartment && necessaryOrRelatedEnforcement) || ((!immigrationDepartment) && necessaryOrRelatedFunctions)))
+theorem privacy_app3_enforcement_satisfying_assignment :
+    privacy_app3_enforcement true false false true = true := rfl
+theorem privacy_app3_enforcement_depends_on_enforcementBody :
+    (privacy_app3_enforcement false false false true = false) ∧
+      privacy_app3_enforcement true false false true = true := by constructor <;> rfl
+theorem privacy_app3_enforcement_depends_on_immigrationDepartment :
+    (privacy_app3_enforcement true false false true = true) ∧
+      privacy_app3_enforcement true true false true = false := by constructor <;> rfl
+theorem privacy_app3_enforcement_depends_on_necessaryOrRelatedEnforcement :
+    (privacy_app3_enforcement true true false false = false) ∧
+      privacy_app3_enforcement true true true false = true := by constructor <;> rfl
+theorem privacy_app3_enforcement_depends_on_necessaryOrRelatedFunctions :
+    (privacy_app3_enforcement true false false false = false) ∧
+      privacy_app3_enforcement true false false true = true := by constructor <;> rfl
+theorem privacy_app3_enforcement_rejecting_assignment :
+    privacy_app3_enforcement false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The non-profit route requires the information to relate to activities and solely to members or regular contacts.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_nonprofit (organisation nonProfit relatesToActivities solelyMembersOrRegularContacts : Bool) : Bool :=
+  (organisation && nonProfit && relatesToActivities && solelyMembersOrRegularContacts)
+theorem privacy_app3_nonprofit_satisfying_assignment :
+    privacy_app3_nonprofit true true true true = true := rfl
+theorem privacy_app3_nonprofit_depends_on_organisation :
+    (privacy_app3_nonprofit false true true true = false) ∧
+      privacy_app3_nonprofit true true true true = true := by constructor <;> rfl
+theorem privacy_app3_nonprofit_depends_on_nonProfit :
+    (privacy_app3_nonprofit true false true true = false) ∧
+      privacy_app3_nonprofit true true true true = true := by constructor <;> rfl
+theorem privacy_app3_nonprofit_depends_on_relatesToActivities :
+    (privacy_app3_nonprofit true true false true = false) ∧
+      privacy_app3_nonprofit true true true true = true := by constructor <;> rfl
+theorem privacy_app3_nonprofit_depends_on_solelyMembersOrRegularContacts :
+    (privacy_app3_nonprofit true true true false = false) ∧
+      privacy_app3_nonprofit true true true true = true := by constructor <;> rfl
+theorem privacy_app3_nonprofit_rejecting_assignment :
+    privacy_app3_nonprofit false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Collection means must be both lawful and fair.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_means (lawful fair : Bool) : Bool :=
+  (lawful && fair)
+theorem privacy_app3_means_satisfying_assignment :
+    privacy_app3_means true true = true := rfl
+theorem privacy_app3_means_depends_on_lawful :
+    (privacy_app3_means false true = false) ∧
+      privacy_app3_means true true = true := by constructor <;> rfl
+theorem privacy_app3_means_depends_on_fair :
+    (privacy_app3_means true false = false) ∧
+      privacy_app3_means true true = true := by constructor <;> rfl
+theorem privacy_app3_means_rejecting_assignment :
+    privacy_app3_means false false = false := rfl
+
+/- Reviewed on 2026-12-18. Direct collection is the default. The consent and law routes apply to agencies, and unreasonable or impracticable direct collection is an alternative.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_direct (fromIndividual agency individualConsents legallyRequiredOrAuthorised unreasonableOrImpracticable : Bool) : Bool :=
+  (fromIndividual || (agency && (individualConsents || legallyRequiredOrAuthorised)) || unreasonableOrImpracticable)
+theorem privacy_app3_direct_satisfying_assignment :
+    privacy_app3_direct false false false false true = true := rfl
+theorem privacy_app3_direct_depends_on_fromIndividual :
+    (privacy_app3_direct false false false false false = false) ∧
+      privacy_app3_direct true false false false false = true := by constructor <;> rfl
+theorem privacy_app3_direct_depends_on_agency :
+    (privacy_app3_direct false false false true false = false) ∧
+      privacy_app3_direct false true false true false = true := by constructor <;> rfl
+theorem privacy_app3_direct_depends_on_individualConsents :
+    (privacy_app3_direct false true false false false = false) ∧
+      privacy_app3_direct false true true false false = true := by constructor <;> rfl
+theorem privacy_app3_direct_depends_on_legallyRequiredOrAuthorised :
+    (privacy_app3_direct false true false false false = false) ∧
+      privacy_app3_direct false true false true false = true := by constructor <;> rfl
+theorem privacy_app3_direct_depends_on_unreasonableOrImpracticable :
+    (privacy_app3_direct false false false false false = false) ∧
+      privacy_app3_direct false false false false true = true := by constructor <;> rfl
+theorem privacy_app3_direct_rejecting_assignment :
+    privacy_app3_direct false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. This principle applies to solicited collection.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060. -/
+def privacy_app3_scope (solicited : Bool) : Bool :=
+  solicited
+theorem privacy_app3_scope_satisfying_assignment :
+    privacy_app3_scope true = true := rfl
+theorem privacy_app3_scope_depends_on_solicited :
+    (privacy_app3_scope false = false) ∧
+      privacy_app3_scope true = true := by constructor <;> rfl
+theorem privacy_app3_scope_rejecting_assignment :
+    privacy_app3_scope false = false := rfl
+
+/- Reviewed on 2026-12-18. Receipt without solicitation triggers the determination whether collection under APP 3 would have been possible.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2. -/
+def privacy_app4_assess (received solicited : Bool) : Bool :=
+  (received && (!solicited))
+theorem privacy_app4_assess_satisfying_assignment :
+    privacy_app4_assess true false = true := rfl
+theorem privacy_app4_assess_depends_on_received :
+    (privacy_app4_assess false false = false) ∧
+      privacy_app4_assess true false = true := by constructor <;> rfl
+theorem privacy_app4_assess_depends_on_solicited :
+    (privacy_app4_assess true false = true) ∧
+      privacy_app4_assess true true = false := by constructor <;> rfl
+theorem privacy_app4_assess_rejecting_assignment :
+    privacy_app4_assess false false = false := rfl
+
+/- Reviewed on 2026-12-18. The determination must occur within a reasonable period after receipt.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2. -/
+def privacy_app4_assess_time (assessmentRequired withinReasonablePeriod : Bool) : Bool :=
+  ((!assessmentRequired) || withinReasonablePeriod)
+theorem privacy_app4_assess_time_satisfying_assignment :
+    privacy_app4_assess_time false false = true := rfl
+theorem privacy_app4_assess_time_depends_on_assessmentRequired :
+    (privacy_app4_assess_time false false = true) ∧
+      privacy_app4_assess_time true false = false := by constructor <;> rfl
+theorem privacy_app4_assess_time_depends_on_withinReasonablePeriod :
+    (privacy_app4_assess_time true false = false) ∧
+      privacy_app4_assess_time true true = true := by constructor <;> rfl
+theorem privacy_app4_assess_time_rejecting_assignment :
+    privacy_app4_assess_time true false = false := rfl
+
+/- Reviewed on 2026-12-18. Use or disclosure is permitted for the determination concerning unsolicited information.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2. -/
+def privacy_app4_assess_use (receivedUnsolicited assessmentPurpose : Bool) : Bool :=
+  (receivedUnsolicited && assessmentPurpose)
+theorem privacy_app4_assess_use_satisfying_assignment :
+    privacy_app4_assess_use true true = true := rfl
+theorem privacy_app4_assess_use_depends_on_receivedUnsolicited :
+    (privacy_app4_assess_use false true = false) ∧
+      privacy_app4_assess_use true true = true := by constructor <;> rfl
+theorem privacy_app4_assess_use_depends_on_assessmentPurpose :
+    (privacy_app4_assess_use true false = false) ∧
+      privacy_app4_assess_use true true = true := by constructor <;> rfl
+theorem privacy_app4_assess_use_rejecting_assignment :
+    privacy_app4_assess_use false false = false := rfl
+
+/- Reviewed on 2026-12-18. A finding of inability to collect and absence from a Commonwealth record trigger the destruction or de-identification rule.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2. -/
+def privacy_app4_destroy_rule (determinedCouldNotCollect commonwealthRecord : Bool) : Bool :=
+  (determinedCouldNotCollect && (!commonwealthRecord))
+theorem privacy_app4_destroy_rule_satisfying_assignment :
+    privacy_app4_destroy_rule true false = true := rfl
+theorem privacy_app4_destroy_rule_depends_on_determinedCouldNotCollect :
+    (privacy_app4_destroy_rule false false = false) ∧
+      privacy_app4_destroy_rule true false = true := by constructor <;> rfl
+theorem privacy_app4_destroy_rule_depends_on_commonwealthRecord :
+    (privacy_app4_destroy_rule true false = true) ∧
+      privacy_app4_destroy_rule true true = false := by constructor <;> rfl
+theorem privacy_app4_destroy_rule_rejecting_assignment :
+    privacy_app4_destroy_rule false false = false := rfl
+
+/- Reviewed on 2026-12-18. Destruction or de-identification is required only if lawful and reasonable.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2. -/
+def privacy_app4_destroy_due (ruleApplies lawful reasonable : Bool) : Bool :=
+  (ruleApplies && lawful && reasonable)
+theorem privacy_app4_destroy_due_satisfying_assignment :
+    privacy_app4_destroy_due true true true = true := rfl
+theorem privacy_app4_destroy_due_depends_on_ruleApplies :
+    (privacy_app4_destroy_due false true true = false) ∧
+      privacy_app4_destroy_due true true true = true := by constructor <;> rfl
+theorem privacy_app4_destroy_due_depends_on_lawful :
+    (privacy_app4_destroy_due true false true = false) ∧
+      privacy_app4_destroy_due true true true = true := by constructor <;> rfl
+theorem privacy_app4_destroy_due_depends_on_reasonable :
+    (privacy_app4_destroy_due true true false = false) ∧
+      privacy_app4_destroy_due true true true = true := by constructor <;> rfl
+theorem privacy_app4_destroy_due_rejecting_assignment :
+    privacy_app4_destroy_due false false false = false := rfl
+
+/- Reviewed on 2026-12-18. When due, destroy or de-identify as soon as practicable.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2. -/
+def privacy_app4_destroy_action (due asSoonPracticable destroyed deidentified : Bool) : Bool :=
+  ((!due) || (asSoonPracticable && (destroyed || deidentified)))
+theorem privacy_app4_destroy_action_satisfying_assignment :
+    privacy_app4_destroy_action false false false false = true := rfl
+theorem privacy_app4_destroy_action_depends_on_due :
+    (privacy_app4_destroy_action false false false false = true) ∧
+      privacy_app4_destroy_action true false false false = false := by constructor <;> rfl
+theorem privacy_app4_destroy_action_depends_on_asSoonPracticable :
+    (privacy_app4_destroy_action true false false true = false) ∧
+      privacy_app4_destroy_action true true false true = true := by constructor <;> rfl
+theorem privacy_app4_destroy_action_depends_on_destroyed :
+    (privacy_app4_destroy_action true true false false = false) ∧
+      privacy_app4_destroy_action true true true false = true := by constructor <;> rfl
+theorem privacy_app4_destroy_action_depends_on_deidentified :
+    (privacy_app4_destroy_action true true false false = false) ∧
+      privacy_app4_destroy_action true true false true = true := by constructor <;> rfl
+theorem privacy_app4_destroy_action_rejecting_assignment :
+    privacy_app4_destroy_action true false false false = false := rfl
+
+/- Reviewed on 2026-12-18. APPs 5 to 13 apply as if collected under APP 3 when 4.3 does not apply.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2. -/
+def privacy_app4_later (receivedUnsolicited ruleApplies : Bool) : Bool :=
+  (receivedUnsolicited && (!ruleApplies))
+theorem privacy_app4_later_satisfying_assignment :
+    privacy_app4_later true false = true := rfl
+theorem privacy_app4_later_depends_on_receivedUnsolicited :
+    (privacy_app4_later false false = false) ∧
+      privacy_app4_later true false = true := by constructor <;> rfl
+theorem privacy_app4_later_depends_on_ruleApplies :
+    (privacy_app4_later true false = true) ∧
+      privacy_app4_later true true = false := by constructor <;> rfl
+theorem privacy_app4_later_rejecting_assignment :
+    privacy_app4_later false false = false := rfl
+
+/- Reviewed on 2026-12-18. On collection, reasonable steps if any must notify the individual or otherwise ensure awareness of reasonable matters.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66. -/
+def privacy_app5_steps (collected reasonableStepsTaken : Bool) : Bool :=
+  ((!collected) || reasonableStepsTaken)
+theorem privacy_app5_steps_satisfying_assignment :
+    privacy_app5_steps false false = true := rfl
+theorem privacy_app5_steps_depends_on_collected :
+    (privacy_app5_steps false false = true) ∧
+      privacy_app5_steps true false = false := by constructor <;> rfl
+theorem privacy_app5_steps_depends_on_reasonableStepsTaken :
+    (privacy_app5_steps true false = false) ∧
+      privacy_app5_steps true true = true := by constructor <;> rfl
+theorem privacy_app5_steps_rejecting_assignment :
+    privacy_app5_steps true false = false := rfl
+
+/- Reviewed on 2026-12-18. Notice is at or before collection or, if impracticable then, as soon as practicable after.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66. -/
+def privacy_app5_time (atOrBefore practicableAtOrBefore asSoonPracticableAfter : Bool) : Bool :=
+  (atOrBefore || ((!practicableAtOrBefore) && asSoonPracticableAfter))
+theorem privacy_app5_time_satisfying_assignment :
+    privacy_app5_time false false true = true := rfl
+theorem privacy_app5_time_depends_on_atOrBefore :
+    (privacy_app5_time false false false = false) ∧
+      privacy_app5_time true false false = true := by constructor <;> rfl
+theorem privacy_app5_time_depends_on_practicableAtOrBefore :
+    (privacy_app5_time false false true = true) ∧
+      privacy_app5_time false true true = false := by constructor <;> rfl
+theorem privacy_app5_time_depends_on_asSoonPracticableAfter :
+    (privacy_app5_time false false false = false) ∧
+      privacy_app5_time false false true = true := by constructor <;> rfl
+theorem privacy_app5_time_rejecting_assignment :
+    privacy_app5_time false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Notification and otherwise ensuring awareness are alternative means.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66. -/
+def privacy_app5_awareness (notify otherwiseEnsureAwareness : Bool) : Bool :=
+  (notify || otherwiseEnsureAwareness)
+theorem privacy_app5_awareness_satisfying_assignment :
+    privacy_app5_awareness false true = true := rfl
+theorem privacy_app5_awareness_depends_on_notify :
+    (privacy_app5_awareness false false = false) ∧
+      privacy_app5_awareness true false = true := by constructor <;> rfl
+theorem privacy_app5_awareness_depends_on_otherwiseEnsureAwareness :
+    (privacy_app5_awareness false false = false) ∧
+      privacy_app5_awareness false true = true := by constructor <;> rfl
+theorem privacy_app5_awareness_rejecting_assignment :
+    privacy_app5_awareness false false = false := rfl
+
+/- Reviewed on 2026-12-18. Collection circumstances are a listed matter when collected from another person or the individual may be unaware.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66. -/
+def privacy_app5_circumstances (thirdParty mayBeUnaware : Bool) : Bool :=
+  (thirdParty || mayBeUnaware)
+theorem privacy_app5_circumstances_satisfying_assignment :
+    privacy_app5_circumstances false true = true := rfl
+theorem privacy_app5_circumstances_depends_on_thirdParty :
+    (privacy_app5_circumstances false false = false) ∧
+      privacy_app5_circumstances true false = true := by constructor <;> rfl
+theorem privacy_app5_circumstances_depends_on_mayBeUnaware :
+    (privacy_app5_circumstances false false = false) ∧
+      privacy_app5_circumstances false true = true := by constructor <;> rfl
+theorem privacy_app5_circumstances_rejecting_assignment :
+    privacy_app5_circumstances false false = false := rfl
+
+/- Reviewed on 2026-12-18. The authority matter applies where Australian law or a court or tribunal order requires or authorises collection.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66. -/
+def privacy_app5_authority (legallyRequiredOrAuthorised : Bool) : Bool :=
+  legallyRequiredOrAuthorised
+theorem privacy_app5_authority_satisfying_assignment :
+    privacy_app5_authority true = true := rfl
+theorem privacy_app5_authority_depends_on_legallyRequiredOrAuthorised :
+    (privacy_app5_authority false = false) ∧
+      privacy_app5_authority true = true := by constructor <;> rfl
+theorem privacy_app5_authority_rejecting_assignment :
+    privacy_app5_authority false = false := rfl
+
+/- Reviewed on 2026-12-18. The main consequences, if any, of non-collection are a listed matter.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66. -/
+def privacy_app5_consequences (consequencesExist : Bool) : Bool :=
+  consequencesExist
+theorem privacy_app5_consequences_satisfying_assignment :
+    privacy_app5_consequences true = true := rfl
+theorem privacy_app5_consequences_depends_on_consequencesExist :
+    (privacy_app5_consequences false = false) ∧
+      privacy_app5_consequences true = true := by constructor <;> rfl
+theorem privacy_app5_consequences_rejecting_assignment :
+    privacy_app5_consequences false = false := rfl
+
+/- Reviewed on 2026-12-18. Usual recipients or their types are a listed matter.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66. -/
+def privacy_app5_recipients (usualRecipientsExist : Bool) : Bool :=
+  usualRecipientsExist
+theorem privacy_app5_recipients_satisfying_assignment :
+    privacy_app5_recipients true = true := rfl
+theorem privacy_app5_recipients_depends_on_usualRecipientsExist :
+    (privacy_app5_recipients false = false) ∧
+      privacy_app5_recipients true = true := by constructor <;> rfl
+theorem privacy_app5_recipients_rejecting_assignment :
+    privacy_app5_recipients false = false := rfl
+
+/- Reviewed on 2026-12-18. Countries are a listed matter where overseas disclosure is likely and specifying them is practicable.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66. -/
+def privacy_app5_overseas_countries (overseasLikely countriesPracticable : Bool) : Bool :=
+  (overseasLikely && countriesPracticable)
+theorem privacy_app5_overseas_countries_satisfying_assignment :
+    privacy_app5_overseas_countries true true = true := rfl
+theorem privacy_app5_overseas_countries_depends_on_overseasLikely :
+    (privacy_app5_overseas_countries false true = false) ∧
+      privacy_app5_overseas_countries true true = true := by constructor <;> rfl
+theorem privacy_app5_overseas_countries_depends_on_countriesPracticable :
+    (privacy_app5_overseas_countries true false = false) ∧
+      privacy_app5_overseas_countries true true = true := by constructor <;> rfl
+theorem privacy_app5_overseas_countries_rejecting_assignment :
+    privacy_app5_overseas_countries false false = false := rfl
+
+/- Reviewed on 2026-12-18. A listed matter is addressed when applicable and reasonable in the circumstances.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66. -/
+def privacy_app5_matter_steps (applicable reasonableToAddress addressed : Bool) : Bool :=
+  ((!(applicable && reasonableToAddress)) || addressed)
+theorem privacy_app5_matter_steps_satisfying_assignment :
+    privacy_app5_matter_steps false false false = true := rfl
+theorem privacy_app5_matter_steps_depends_on_applicable :
+    (privacy_app5_matter_steps false true false = true) ∧
+      privacy_app5_matter_steps true true false = false := by constructor <;> rfl
+theorem privacy_app5_matter_steps_depends_on_reasonableToAddress :
+    (privacy_app5_matter_steps true false false = true) ∧
+      privacy_app5_matter_steps true true false = false := by constructor <;> rfl
+theorem privacy_app5_matter_steps_depends_on_addressed :
+    (privacy_app5_matter_steps true true false = false) ∧
+      privacy_app5_matter_steps true true true = true := by constructor <;> rfl
+theorem privacy_app5_matter_steps_rejecting_assignment :
+    privacy_app5_matter_steps true true false = false := rfl
+
+/- Reviewed on 2026-12-18. Secondary use or disclosure is restricted unless consent or an applicable 6.2 or 6.3 ground applies; 6.3 is disclosure only.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_secondary (appEntity holds secondary consent ground62 ground63Disclosure : Bool) : Bool :=
+  ((!(appEntity && holds && secondary)) || consent || ground62 || ground63Disclosure)
+theorem privacy_app6_secondary_satisfying_assignment :
+    privacy_app6_secondary false false false false false false = true := rfl
+theorem privacy_app6_secondary_depends_on_appEntity :
+    (privacy_app6_secondary false true true false false false = true) ∧
+      privacy_app6_secondary true true true false false false = false := by constructor <;> rfl
+theorem privacy_app6_secondary_depends_on_holds :
+    (privacy_app6_secondary true false true false false false = true) ∧
+      privacy_app6_secondary true true true false false false = false := by constructor <;> rfl
+theorem privacy_app6_secondary_depends_on_secondary :
+    (privacy_app6_secondary true true false false false false = true) ∧
+      privacy_app6_secondary true true true false false false = false := by constructor <;> rfl
+theorem privacy_app6_secondary_depends_on_consent :
+    (privacy_app6_secondary true true true false false false = false) ∧
+      privacy_app6_secondary true true true true false false = true := by constructor <;> rfl
+theorem privacy_app6_secondary_depends_on_ground62 :
+    (privacy_app6_secondary true true true false false false = false) ∧
+      privacy_app6_secondary true true true false true false = true := by constructor <;> rfl
+theorem privacy_app6_secondary_depends_on_ground63Disclosure :
+    (privacy_app6_secondary true true true false false false = false) ∧
+      privacy_app6_secondary true true true false false true = true := by constructor <;> rfl
+theorem privacy_app6_secondary_rejecting_assignment :
+    privacy_app6_secondary true true true false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Reasonable expectation and the relevant relation to the primary purpose are both required.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_related (sensitive expected related directlyRelated : Bool) : Bool :=
+  (expected && ((sensitive && directlyRelated) || ((!sensitive) && related)))
+theorem privacy_app6_related_satisfying_assignment :
+    privacy_app6_related false true true false = true := rfl
+theorem privacy_app6_related_depends_on_sensitive :
+    (privacy_app6_related false true false true = false) ∧
+      privacy_app6_related true true false true = true := by constructor <;> rfl
+theorem privacy_app6_related_depends_on_expected :
+    (privacy_app6_related false false true false = false) ∧
+      privacy_app6_related false true true false = true := by constructor <;> rfl
+theorem privacy_app6_related_depends_on_related :
+    (privacy_app6_related false true false false = false) ∧
+      privacy_app6_related false true true false = true := by constructor <;> rfl
+theorem privacy_app6_related_depends_on_directlyRelated :
+    (privacy_app6_related true true false false = false) ∧
+      privacy_app6_related true true false true = true := by constructor <;> rfl
+theorem privacy_app6_related_rejecting_assignment :
+    privacy_app6_related false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Required or authorised use or disclosure under Australian law or a court or tribunal order is a ground.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_law (requiredOrAuthorisedByLawOrOrder : Bool) : Bool :=
+  requiredOrAuthorisedByLawOrOrder
+theorem privacy_app6_law_satisfying_assignment :
+    privacy_app6_law true = true := rfl
+theorem privacy_app6_law_depends_on_requiredOrAuthorisedByLawOrOrder :
+    (privacy_app6_law false = false) ∧
+      privacy_app6_law true = true := by constructor <;> rfl
+theorem privacy_app6_law_rejecting_assignment :
+    privacy_app6_law false = false := rfl
+
+/- Reviewed on 2026-12-18. A permitted general situation is a ground.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_general (permittedGeneralSituation : Bool) : Bool :=
+  permittedGeneralSituation
+theorem privacy_app6_general_satisfying_assignment :
+    privacy_app6_general true = true := rfl
+theorem privacy_app6_general_depends_on_permittedGeneralSituation :
+    (privacy_app6_general false = false) ∧
+      privacy_app6_general true = true := by constructor <;> rfl
+theorem privacy_app6_general_rejecting_assignment :
+    privacy_app6_general false = false := rfl
+
+/- Reviewed on 2026-12-18. A permitted health situation is a ground for an organisation.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_health (organisation permittedHealthSituation : Bool) : Bool :=
+  (organisation && permittedHealthSituation)
+theorem privacy_app6_health_satisfying_assignment :
+    privacy_app6_health true true = true := rfl
+theorem privacy_app6_health_depends_on_organisation :
+    (privacy_app6_health false true = false) ∧
+      privacy_app6_health true true = true := by constructor <;> rfl
+theorem privacy_app6_health_depends_on_permittedHealthSituation :
+    (privacy_app6_health true false = false) ∧
+      privacy_app6_health true true = true := by constructor <;> rfl
+theorem privacy_app6_health_rejecting_assignment :
+    privacy_app6_health false false = false := rfl
+
+/- Reviewed on 2026-12-18. A reasonable belief of necessity for enforcement-related activities is a ground.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_enforcement (reasonablyBelievedNecessaryForEnforcementActivity : Bool) : Bool :=
+  reasonablyBelievedNecessaryForEnforcementActivity
+theorem privacy_app6_enforcement_satisfying_assignment :
+    privacy_app6_enforcement true = true := rfl
+theorem privacy_app6_enforcement_depends_on_reasonablyBelievedNecessaryForEnforcementActivity :
+    (privacy_app6_enforcement false = false) ∧
+      privacy_app6_enforcement true = true := by constructor <;> rfl
+theorem privacy_app6_enforcement_rejecting_assignment :
+    privacy_app6_enforcement false = false := rfl
+
+/- Reviewed on 2026-12-18. The disclosure ground requires a non-enforcement agency, biometric information or templates, an enforcement recipient and compliance with guidelines.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_biometric (agency enforcementBody biometric recipientEnforcementBody guidelinesFollowed : Bool) : Bool :=
+  (agency && (!enforcementBody) && biometric && recipientEnforcementBody && guidelinesFollowed)
+theorem privacy_app6_biometric_satisfying_assignment :
+    privacy_app6_biometric true false true true true = true := rfl
+theorem privacy_app6_biometric_depends_on_agency :
+    (privacy_app6_biometric false false true true true = false) ∧
+      privacy_app6_biometric true false true true true = true := by constructor <;> rfl
+theorem privacy_app6_biometric_depends_on_enforcementBody :
+    (privacy_app6_biometric true false true true true = true) ∧
+      privacy_app6_biometric true true true true true = false := by constructor <;> rfl
+theorem privacy_app6_biometric_depends_on_biometric :
+    (privacy_app6_biometric true false false true true = false) ∧
+      privacy_app6_biometric true false true true true = true := by constructor <;> rfl
+theorem privacy_app6_biometric_depends_on_recipientEnforcementBody :
+    (privacy_app6_biometric true false true false true = false) ∧
+      privacy_app6_biometric true false true true true = true := by constructor <;> rfl
+theorem privacy_app6_biometric_depends_on_guidelinesFollowed :
+    (privacy_app6_biometric true false true true false = false) ∧
+      privacy_app6_biometric true false true true true = true := by constructor <;> rfl
+theorem privacy_app6_biometric_rejecting_assignment :
+    privacy_app6_biometric false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An organisation with a 16B(2) collection must take reasonable de-identification steps before the specified disclosure.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_deidentify (organisation section16B2Applied disclosureUnder61Or62 : Bool) : Bool :=
+  (organisation && section16B2Applied && disclosureUnder61Or62)
+theorem privacy_app6_deidentify_satisfying_assignment :
+    privacy_app6_deidentify true true true = true := rfl
+theorem privacy_app6_deidentify_depends_on_organisation :
+    (privacy_app6_deidentify false true true = false) ∧
+      privacy_app6_deidentify true true true = true := by constructor <;> rfl
+theorem privacy_app6_deidentify_depends_on_section16B2Applied :
+    (privacy_app6_deidentify true false true = false) ∧
+      privacy_app6_deidentify true true true = true := by constructor <;> rfl
+theorem privacy_app6_deidentify_depends_on_disclosureUnder61Or62 :
+    (privacy_app6_deidentify true true false = false) ∧
+      privacy_app6_deidentify true true true = true := by constructor <;> rfl
+theorem privacy_app6_deidentify_rejecting_assignment :
+    privacy_app6_deidentify false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Use or disclosure under 6.2(e) requires a written note.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_note (usedOrDisclosedUnder62e : Bool) : Bool :=
+  usedOrDisclosedUnder62e
+theorem privacy_app6_note_satisfying_assignment :
+    privacy_app6_note true = true := rfl
+theorem privacy_app6_note_depends_on_usedOrDisclosedUnder62e :
+    (privacy_app6_note false = false) ∧
+      privacy_app6_note true = true := by constructor <;> rfl
+theorem privacy_app6_note_rejecting_assignment :
+    privacy_app6_note false = false := rfl
+
+/- Reviewed on 2026-12-18. Collection from a related body corporate substitutes that body’s primary collection purpose for this principle.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_related_body (bodyCorporate collectedFromRelatedBodyCorporate : Bool) : Bool :=
+  (bodyCorporate && collectedFromRelatedBodyCorporate)
+theorem privacy_app6_related_body_satisfying_assignment :
+    privacy_app6_related_body true true = true := rfl
+theorem privacy_app6_related_body_depends_on_bodyCorporate :
+    (privacy_app6_related_body false true = false) ∧
+      privacy_app6_related_body true true = true := by constructor <;> rfl
+theorem privacy_app6_related_body_depends_on_collectedFromRelatedBodyCorporate :
+    (privacy_app6_related_body true false = false) ∧
+      privacy_app6_related_body true true = true := by constructor <;> rfl
+theorem privacy_app6_related_body_rejecting_assignment :
+    privacy_app6_related_body false false = false := rfl
+
+/- Reviewed on 2026-12-18. The principle excludes an organisation’s direct marketing and government related identifiers.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338. -/
+def privacy_app6_excluded (organisation directMarketing governmentRelatedIdentifier : Bool) : Bool :=
+  (organisation && (directMarketing || governmentRelatedIdentifier))
+theorem privacy_app6_excluded_satisfying_assignment :
+    privacy_app6_excluded true false true = true := rfl
+theorem privacy_app6_excluded_depends_on_organisation :
+    (privacy_app6_excluded false false true = false) ∧
+      privacy_app6_excluded true false true = true := by constructor <;> rfl
+theorem privacy_app6_excluded_depends_on_directMarketing :
+    (privacy_app6_excluded true false false = false) ∧
+      privacy_app6_excluded true true false = true := by constructor <;> rfl
+theorem privacy_app6_excluded_depends_on_governmentRelatedIdentifier :
+    (privacy_app6_excluded true false false = false) ∧
+      privacy_app6_excluded true false true = true := by constructor <;> rfl
+theorem privacy_app6_excluded_rejecting_assignment :
+    privacy_app6_excluded false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The principle applies to an organisation only to the extent the listed legislation does not apply.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_applies (organisation otherLawAppliesToExtent : Bool) : Bool :=
+  (organisation && (!otherLawAppliesToExtent))
+theorem privacy_app7_applies_satisfying_assignment :
+    privacy_app7_applies true false = true := rfl
+theorem privacy_app7_applies_depends_on_organisation :
+    (privacy_app7_applies false false = false) ∧
+      privacy_app7_applies true false = true := by constructor <;> rfl
+theorem privacy_app7_applies_depends_on_otherLawAppliesToExtent :
+    (privacy_app7_applies true false = true) ∧
+      privacy_app7_applies true true = false := by constructor <;> rfl
+theorem privacy_app7_applies_rejecting_assignment :
+    privacy_app7_applies false false = false := rfl
+
+/- Reviewed on 2026-12-18. The restriction on direct marketing is subject to the exceptions in 7.2–7.5.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_restriction (applies holdsInformation directMarketing route2 route3 route4 route5 : Bool) : Bool :=
+  ((!(applies && holdsInformation && directMarketing)) || route2 || route3 || route4 || route5)
+theorem privacy_app7_restriction_satisfying_assignment :
+    privacy_app7_restriction false false false false false false false = true := rfl
+theorem privacy_app7_restriction_depends_on_applies :
+    (privacy_app7_restriction false true true false false false false = true) ∧
+      privacy_app7_restriction true true true false false false false = false := by constructor <;> rfl
+theorem privacy_app7_restriction_depends_on_holdsInformation :
+    (privacy_app7_restriction true false true false false false false = true) ∧
+      privacy_app7_restriction true true true false false false false = false := by constructor <;> rfl
+theorem privacy_app7_restriction_depends_on_directMarketing :
+    (privacy_app7_restriction true true false false false false false = true) ∧
+      privacy_app7_restriction true true true false false false false = false := by constructor <;> rfl
+theorem privacy_app7_restriction_depends_on_route2 :
+    (privacy_app7_restriction true true true false false false false = false) ∧
+      privacy_app7_restriction true true true true false false false = true := by constructor <;> rfl
+theorem privacy_app7_restriction_depends_on_route3 :
+    (privacy_app7_restriction true true true false false false false = false) ∧
+      privacy_app7_restriction true true true false true false false = true := by constructor <;> rfl
+theorem privacy_app7_restriction_depends_on_route4 :
+    (privacy_app7_restriction true true true false false false false = false) ∧
+      privacy_app7_restriction true true true false false true false = true := by constructor <;> rfl
+theorem privacy_app7_restriction_depends_on_route5 :
+    (privacy_app7_restriction true true true false false false false = false) ∧
+      privacy_app7_restriction true true true false false false true = true := by constructor <;> rfl
+theorem privacy_app7_restriction_rejecting_assignment :
+    privacy_app7_restriction true true true false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The first non-sensitive route requires collection from the individual, reasonable expectation, simple opt-out and no request.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_route72 (nonSensitive collectedFromIndividual reasonablyExpected simpleOptOut noOptOutRequest : Bool) : Bool :=
+  (nonSensitive && collectedFromIndividual && reasonablyExpected && simpleOptOut && noOptOutRequest)
+theorem privacy_app7_route72_satisfying_assignment :
+    privacy_app7_route72 true true true true true = true := rfl
+theorem privacy_app7_route72_depends_on_nonSensitive :
+    (privacy_app7_route72 false true true true true = false) ∧
+      privacy_app7_route72 true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route72_depends_on_collectedFromIndividual :
+    (privacy_app7_route72 true false true true true = false) ∧
+      privacy_app7_route72 true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route72_depends_on_reasonablyExpected :
+    (privacy_app7_route72 true true false true true = false) ∧
+      privacy_app7_route72 true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route72_depends_on_simpleOptOut :
+    (privacy_app7_route72 true true true false true = false) ∧
+      privacy_app7_route72 true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route72_depends_on_noOptOutRequest :
+    (privacy_app7_route72 true true true true false = false) ∧
+      privacy_app7_route72 true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route72_rejecting_assignment :
+    privacy_app7_route72 false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The origin is the individual without reasonable expectation, or another person.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_origin73 (collectedFromIndividual reasonablyExpected collectedFromOther : Bool) : Bool :=
+  ((collectedFromIndividual && (!reasonablyExpected)) || collectedFromOther)
+theorem privacy_app7_origin73_satisfying_assignment :
+    privacy_app7_origin73 false false true = true := rfl
+theorem privacy_app7_origin73_depends_on_collectedFromIndividual :
+    (privacy_app7_origin73 false false false = false) ∧
+      privacy_app7_origin73 true false false = true := by constructor <;> rfl
+theorem privacy_app7_origin73_depends_on_reasonablyExpected :
+    (privacy_app7_origin73 true false false = true) ∧
+      privacy_app7_origin73 true true false = false := by constructor <;> rfl
+theorem privacy_app7_origin73_depends_on_collectedFromOther :
+    (privacy_app7_origin73 false false false = false) ∧
+      privacy_app7_origin73 false false true = true := by constructor <;> rfl
+theorem privacy_app7_origin73_rejecting_assignment :
+    privacy_app7_origin73 false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Consent or impracticability of obtaining it satisfies this condition.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_consent73 (consent consentImpracticable : Bool) : Bool :=
+  (consent || consentImpracticable)
+theorem privacy_app7_consent73_satisfying_assignment :
+    privacy_app7_consent73 false true = true := rfl
+theorem privacy_app7_consent73_depends_on_consent :
+    (privacy_app7_consent73 false false = false) ∧
+      privacy_app7_consent73 true false = true := by constructor <;> rfl
+theorem privacy_app7_consent73_depends_on_consentImpracticable :
+    (privacy_app7_consent73 false false = false) ∧
+      privacy_app7_consent73 false true = true := by constructor <;> rfl
+theorem privacy_app7_consent73_rejecting_assignment :
+    privacy_app7_consent73 false false = false := rfl
+
+/- Reviewed on 2026-12-18. The second non-sensitive route requires the origin and consent conditions, simple opt-out, prominent statement or other attention, and no opt-out request.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_route73 (nonSensitive originCondition consentCondition simpleOptOut prominentStatementOtherwiseAttention noOptOutRequest : Bool) : Bool :=
+  (nonSensitive && originCondition && consentCondition && simpleOptOut && prominentStatementOtherwiseAttention && noOptOutRequest)
+theorem privacy_app7_route73_satisfying_assignment :
+    privacy_app7_route73 true true true true true true = true := rfl
+theorem privacy_app7_route73_depends_on_nonSensitive :
+    (privacy_app7_route73 false true true true true true = false) ∧
+      privacy_app7_route73 true true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route73_depends_on_originCondition :
+    (privacy_app7_route73 true false true true true true = false) ∧
+      privacy_app7_route73 true true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route73_depends_on_consentCondition :
+    (privacy_app7_route73 true true false true true true = false) ∧
+      privacy_app7_route73 true true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route73_depends_on_simpleOptOut :
+    (privacy_app7_route73 true true true false true true = false) ∧
+      privacy_app7_route73 true true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route73_depends_on_prominentStatementOtherwiseAttention :
+    (privacy_app7_route73 true true true true false true = false) ∧
+      privacy_app7_route73 true true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route73_depends_on_noOptOutRequest :
+    (privacy_app7_route73 true true true true true false = false) ∧
+      privacy_app7_route73 true true true true true true = true := by constructor <;> rfl
+theorem privacy_app7_route73_rejecting_assignment :
+    privacy_app7_route73 false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Sensitive information requires consent under this exception.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_route74 (sensitive consent : Bool) : Bool :=
+  (sensitive && consent)
+theorem privacy_app7_route74_satisfying_assignment :
+    privacy_app7_route74 true true = true := rfl
+theorem privacy_app7_route74_depends_on_sensitive :
+    (privacy_app7_route74 false true = false) ∧
+      privacy_app7_route74 true true = true := by constructor <;> rfl
+theorem privacy_app7_route74_depends_on_consent :
+    (privacy_app7_route74 true false = false) ∧
+      privacy_app7_route74 true true = true := by constructor <;> rfl
+theorem privacy_app7_route74_rejecting_assignment :
+    privacy_app7_route74 false false = false := rfl
+
+/- Reviewed on 2026-12-18. The provider exception requires collection for a Commonwealth contract obligation and use or disclosure necessary to meet it.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_route75 (contractedProvider collectedForContractObligation useNecessaryForObligation : Bool) : Bool :=
+  (contractedProvider && collectedForContractObligation && useNecessaryForObligation)
+theorem privacy_app7_route75_satisfying_assignment :
+    privacy_app7_route75 true true true = true := rfl
+theorem privacy_app7_route75_depends_on_contractedProvider :
+    (privacy_app7_route75 false true true = false) ∧
+      privacy_app7_route75 true true true = true := by constructor <;> rfl
+theorem privacy_app7_route75_depends_on_collectedForContractObligation :
+    (privacy_app7_route75 true false true = false) ∧
+      privacy_app7_route75 true true true = true := by constructor <;> rfl
+theorem privacy_app7_route75_depends_on_useNecessaryForObligation :
+    (privacy_app7_route75 true true false = false) ∧
+      privacy_app7_route75 true true true = true := by constructor <;> rfl
+theorem privacy_app7_route75_rejecting_assignment :
+    privacy_app7_route75 false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An individual may request cessation of the first organisation’s direct marketing.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_stop_own (usesOrDiscloses ownMarketing : Bool) : Bool :=
+  (usesOrDiscloses && ownMarketing)
+theorem privacy_app7_stop_own_satisfying_assignment :
+    privacy_app7_stop_own true true = true := rfl
+theorem privacy_app7_stop_own_depends_on_usesOrDiscloses :
+    (privacy_app7_stop_own false true = false) ∧
+      privacy_app7_stop_own true true = true := by constructor <;> rfl
+theorem privacy_app7_stop_own_depends_on_ownMarketing :
+    (privacy_app7_stop_own true false = false) ∧
+      privacy_app7_stop_own true true = true := by constructor <;> rfl
+theorem privacy_app7_stop_own_rejecting_assignment :
+    privacy_app7_stop_own false false = false := rfl
+
+/- Reviewed on 2026-12-18. An individual may request cessation of use or disclosure facilitating others’ direct marketing.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_stop_facilitation (usesOrDiscloses facilitatesOthers : Bool) : Bool :=
+  (usesOrDiscloses && facilitatesOthers)
+theorem privacy_app7_stop_facilitation_satisfying_assignment :
+    privacy_app7_stop_facilitation true true = true := rfl
+theorem privacy_app7_stop_facilitation_depends_on_usesOrDiscloses :
+    (privacy_app7_stop_facilitation false true = false) ∧
+      privacy_app7_stop_facilitation true true = true := by constructor <;> rfl
+theorem privacy_app7_stop_facilitation_depends_on_facilitatesOthers :
+    (privacy_app7_stop_facilitation true false = false) ∧
+      privacy_app7_stop_facilitation true true = true := by constructor <;> rfl
+theorem privacy_app7_stop_facilitation_rejecting_assignment :
+    privacy_app7_stop_facilitation false false = false := rfl
+
+/- Reviewed on 2026-12-18. Either marketing purpose permits a request for the source.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_source_request (usesOrDiscloses ownMarketing facilitatesOthers : Bool) : Bool :=
+  (usesOrDiscloses && (ownMarketing || facilitatesOthers))
+theorem privacy_app7_source_request_satisfying_assignment :
+    privacy_app7_source_request true false true = true := rfl
+theorem privacy_app7_source_request_depends_on_usesOrDiscloses :
+    (privacy_app7_source_request false false true = false) ∧
+      privacy_app7_source_request true false true = true := by constructor <;> rfl
+theorem privacy_app7_source_request_depends_on_ownMarketing :
+    (privacy_app7_source_request true false false = false) ∧
+      privacy_app7_source_request true true false = true := by constructor <;> rfl
+theorem privacy_app7_source_request_depends_on_facilitatesOthers :
+    (privacy_app7_source_request true false false = false) ∧
+      privacy_app7_source_request true false true = true := by constructor <;> rfl
+theorem privacy_app7_source_request_rejecting_assignment :
+    privacy_app7_source_request false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A request under 7.6 must be free to make and give effect to.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_no_charge (validRequest chargedForMaking chargedForGivingEffect : Bool) : Bool :=
+  ((!validRequest) || (!(chargedForMaking || chargedForGivingEffect)))
+theorem privacy_app7_no_charge_satisfying_assignment :
+    privacy_app7_no_charge false false false = true := rfl
+theorem privacy_app7_no_charge_depends_on_validRequest :
+    (privacy_app7_no_charge false false true = true) ∧
+      privacy_app7_no_charge true false true = false := by constructor <;> rfl
+theorem privacy_app7_no_charge_depends_on_chargedForMaking :
+    (privacy_app7_no_charge true false false = true) ∧
+      privacy_app7_no_charge true true false = false := by constructor <;> rfl
+theorem privacy_app7_no_charge_depends_on_chargedForGivingEffect :
+    (privacy_app7_no_charge true false false = true) ∧
+      privacy_app7_no_charge true false true = false := by constructor <;> rfl
+theorem privacy_app7_no_charge_rejecting_assignment :
+    privacy_app7_no_charge true false true = false := rfl
+
+/- Reviewed on 2026-12-18. Stop requests must be given effect within a reasonable period.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_stop_response (validStopRequest withinReasonablePeriod : Bool) : Bool :=
+  ((!validStopRequest) || withinReasonablePeriod)
+theorem privacy_app7_stop_response_satisfying_assignment :
+    privacy_app7_stop_response false false = true := rfl
+theorem privacy_app7_stop_response_depends_on_validStopRequest :
+    (privacy_app7_stop_response false false = true) ∧
+      privacy_app7_stop_response true false = false := by constructor <;> rfl
+theorem privacy_app7_stop_response_depends_on_withinReasonablePeriod :
+    (privacy_app7_stop_response true false = false) ∧
+      privacy_app7_stop_response true true = true := by constructor <;> rfl
+theorem privacy_app7_stop_response_rejecting_assignment :
+    privacy_app7_stop_response true false = false := rfl
+
+/- Reviewed on 2026-12-18. The source must be notified within a reasonable period unless impracticable or unreasonable.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e. -/
+def privacy_app7_source_response (validSourceRequest impracticable unreasonable notifiedWithinReasonablePeriod : Bool) : Bool :=
+  ((!validSourceRequest) || impracticable || unreasonable || notifiedWithinReasonablePeriod)
+theorem privacy_app7_source_response_satisfying_assignment :
+    privacy_app7_source_response false false false false = true := rfl
+theorem privacy_app7_source_response_depends_on_validSourceRequest :
+    (privacy_app7_source_response false false false false = true) ∧
+      privacy_app7_source_response true false false false = false := by constructor <;> rfl
+theorem privacy_app7_source_response_depends_on_impracticable :
+    (privacy_app7_source_response true false false false = false) ∧
+      privacy_app7_source_response true true false false = true := by constructor <;> rfl
+theorem privacy_app7_source_response_depends_on_unreasonable :
+    (privacy_app7_source_response true false false false = false) ∧
+      privacy_app7_source_response true false true false = true := by constructor <;> rfl
+theorem privacy_app7_source_response_depends_on_notifiedWithinReasonablePeriod :
+    (privacy_app7_source_response true false false false = false) ∧
+      privacy_app7_source_response true false false true = true := by constructor <;> rfl
+theorem privacy_app7_source_response_rejecting_assignment :
+    privacy_app7_source_response true false false false = false := rfl
+
 def privacy_principle_contrary_s6a_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -3351,5 +4386,629 @@ theorem privacy_app1_examples_input_assignments_are_distinct : (booleanAssignmen
 theorem privacy_app1_examples_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem privacy_app1_examples_truth_table_true_count : booleanTrueCount privacy_app1_examples_truth_table = 7 := by decide
 theorem privacy_app1_examples_truth_table_false_count : booleanFalseCount privacy_app1_examples_truth_table = 1 := by decide
+
+def privacy_app3_agency_basis_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agency, reasonablyNecessary, directlyRelated] =>
+        privacy_app3_agency_basis agency reasonablyNecessary directlyRelated
+    | _ => false)
+theorem privacy_app3_agency_basis_truth_table_row_count : privacy_app3_agency_basis_truth_table.length = 8 := by simp [privacy_app3_agency_basis_truth_table, booleanAssignments_length]
+theorem privacy_app3_agency_basis_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app3_agency_basis_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app3_agency_basis_truth_table_true_count : booleanTrueCount privacy_app3_agency_basis_truth_table = 7 := by decide
+theorem privacy_app3_agency_basis_truth_table_false_count : booleanFalseCount privacy_app3_agency_basis_truth_table = 1 := by decide
+
+def privacy_app3_organisation_basis_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [organisation, reasonablyNecessary] =>
+        privacy_app3_organisation_basis organisation reasonablyNecessary
+    | _ => false)
+theorem privacy_app3_organisation_basis_truth_table_row_count : privacy_app3_organisation_basis_truth_table.length = 4 := by simp [privacy_app3_organisation_basis_truth_table, booleanAssignments_length]
+theorem privacy_app3_organisation_basis_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app3_organisation_basis_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app3_organisation_basis_truth_table_true_count : booleanTrueCount privacy_app3_organisation_basis_truth_table = 3 := by decide
+theorem privacy_app3_organisation_basis_truth_table_false_count : booleanFalseCount privacy_app3_organisation_basis_truth_table = 1 := by decide
+
+def privacy_app3_sensitive_consent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consent, necessityOrRelation, exception] =>
+        privacy_app3_sensitive_consent consent necessityOrRelation exception
+    | _ => false)
+theorem privacy_app3_sensitive_consent_truth_table_row_count : privacy_app3_sensitive_consent_truth_table.length = 8 := by simp [privacy_app3_sensitive_consent_truth_table, booleanAssignments_length]
+theorem privacy_app3_sensitive_consent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app3_sensitive_consent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app3_sensitive_consent_truth_table_true_count : booleanTrueCount privacy_app3_sensitive_consent_truth_table = 5 := by decide
+theorem privacy_app3_sensitive_consent_truth_table_false_count : booleanFalseCount privacy_app3_sensitive_consent_truth_table = 3 := by decide
+
+def privacy_app3_law_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [requiredOrAuthorisedByLawOrOrder] =>
+        privacy_app3_law requiredOrAuthorisedByLawOrOrder
+    | _ => false)
+theorem privacy_app3_law_truth_table_row_count : privacy_app3_law_truth_table.length = 2 := by simp [privacy_app3_law_truth_table, booleanAssignments_length]
+theorem privacy_app3_law_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app3_law_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app3_law_truth_table_true_count : booleanTrueCount privacy_app3_law_truth_table = 1 := by decide
+theorem privacy_app3_law_truth_table_false_count : booleanFalseCount privacy_app3_law_truth_table = 1 := by decide
+
+def privacy_app3_general_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [permittedGeneralSituation] =>
+        privacy_app3_general permittedGeneralSituation
+    | _ => false)
+theorem privacy_app3_general_truth_table_row_count : privacy_app3_general_truth_table.length = 2 := by simp [privacy_app3_general_truth_table, booleanAssignments_length]
+theorem privacy_app3_general_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app3_general_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app3_general_truth_table_true_count : booleanTrueCount privacy_app3_general_truth_table = 1 := by decide
+theorem privacy_app3_general_truth_table_false_count : booleanFalseCount privacy_app3_general_truth_table = 1 := by decide
+
+def privacy_app3_health_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [organisation, permittedHealthSituation] =>
+        privacy_app3_health organisation permittedHealthSituation
+    | _ => false)
+theorem privacy_app3_health_truth_table_row_count : privacy_app3_health_truth_table.length = 4 := by simp [privacy_app3_health_truth_table, booleanAssignments_length]
+theorem privacy_app3_health_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app3_health_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app3_health_truth_table_true_count : booleanTrueCount privacy_app3_health_truth_table = 1 := by decide
+theorem privacy_app3_health_truth_table_false_count : booleanFalseCount privacy_app3_health_truth_table = 3 := by decide
+
+def privacy_app3_enforcement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [enforcementBody, immigrationDepartment, necessaryOrRelatedEnforcement, necessaryOrRelatedFunctions] =>
+        privacy_app3_enforcement enforcementBody immigrationDepartment necessaryOrRelatedEnforcement necessaryOrRelatedFunctions
+    | _ => false)
+theorem privacy_app3_enforcement_truth_table_row_count : privacy_app3_enforcement_truth_table.length = 16 := by simp [privacy_app3_enforcement_truth_table, booleanAssignments_length]
+theorem privacy_app3_enforcement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_app3_enforcement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_app3_enforcement_truth_table_true_count : booleanTrueCount privacy_app3_enforcement_truth_table = 4 := by decide
+theorem privacy_app3_enforcement_truth_table_false_count : booleanFalseCount privacy_app3_enforcement_truth_table = 12 := by decide
+
+def privacy_app3_nonprofit_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [organisation, nonProfit, relatesToActivities, solelyMembersOrRegularContacts] =>
+        privacy_app3_nonprofit organisation nonProfit relatesToActivities solelyMembersOrRegularContacts
+    | _ => false)
+theorem privacy_app3_nonprofit_truth_table_row_count : privacy_app3_nonprofit_truth_table.length = 16 := by simp [privacy_app3_nonprofit_truth_table, booleanAssignments_length]
+theorem privacy_app3_nonprofit_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_app3_nonprofit_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_app3_nonprofit_truth_table_true_count : booleanTrueCount privacy_app3_nonprofit_truth_table = 1 := by decide
+theorem privacy_app3_nonprofit_truth_table_false_count : booleanFalseCount privacy_app3_nonprofit_truth_table = 15 := by decide
+
+def privacy_app3_means_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [lawful, fair] =>
+        privacy_app3_means lawful fair
+    | _ => false)
+theorem privacy_app3_means_truth_table_row_count : privacy_app3_means_truth_table.length = 4 := by simp [privacy_app3_means_truth_table, booleanAssignments_length]
+theorem privacy_app3_means_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app3_means_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app3_means_truth_table_true_count : booleanTrueCount privacy_app3_means_truth_table = 1 := by decide
+theorem privacy_app3_means_truth_table_false_count : booleanFalseCount privacy_app3_means_truth_table = 3 := by decide
+
+def privacy_app3_direct_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [fromIndividual, agency, individualConsents, legallyRequiredOrAuthorised, unreasonableOrImpracticable] =>
+        privacy_app3_direct fromIndividual agency individualConsents legallyRequiredOrAuthorised unreasonableOrImpracticable
+    | _ => false)
+theorem privacy_app3_direct_truth_table_row_count : privacy_app3_direct_truth_table.length = 32 := by simp [privacy_app3_direct_truth_table, booleanAssignments_length]
+theorem privacy_app3_direct_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem privacy_app3_direct_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem privacy_app3_direct_truth_table_true_count : booleanTrueCount privacy_app3_direct_truth_table = 27 := by decide
+theorem privacy_app3_direct_truth_table_false_count : booleanFalseCount privacy_app3_direct_truth_table = 5 := by decide
+
+def privacy_app3_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [solicited] =>
+        privacy_app3_scope solicited
+    | _ => false)
+theorem privacy_app3_scope_truth_table_row_count : privacy_app3_scope_truth_table.length = 2 := by simp [privacy_app3_scope_truth_table, booleanAssignments_length]
+theorem privacy_app3_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app3_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app3_scope_truth_table_true_count : booleanTrueCount privacy_app3_scope_truth_table = 1 := by decide
+theorem privacy_app3_scope_truth_table_false_count : booleanFalseCount privacy_app3_scope_truth_table = 1 := by decide
+
+def privacy_app4_assess_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [received, solicited] =>
+        privacy_app4_assess received solicited
+    | _ => false)
+theorem privacy_app4_assess_truth_table_row_count : privacy_app4_assess_truth_table.length = 4 := by simp [privacy_app4_assess_truth_table, booleanAssignments_length]
+theorem privacy_app4_assess_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app4_assess_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app4_assess_truth_table_true_count : booleanTrueCount privacy_app4_assess_truth_table = 1 := by decide
+theorem privacy_app4_assess_truth_table_false_count : booleanFalseCount privacy_app4_assess_truth_table = 3 := by decide
+
+def privacy_app4_assess_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [assessmentRequired, withinReasonablePeriod] =>
+        privacy_app4_assess_time assessmentRequired withinReasonablePeriod
+    | _ => false)
+theorem privacy_app4_assess_time_truth_table_row_count : privacy_app4_assess_time_truth_table.length = 4 := by simp [privacy_app4_assess_time_truth_table, booleanAssignments_length]
+theorem privacy_app4_assess_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app4_assess_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app4_assess_time_truth_table_true_count : booleanTrueCount privacy_app4_assess_time_truth_table = 3 := by decide
+theorem privacy_app4_assess_time_truth_table_false_count : booleanFalseCount privacy_app4_assess_time_truth_table = 1 := by decide
+
+def privacy_app4_assess_use_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [receivedUnsolicited, assessmentPurpose] =>
+        privacy_app4_assess_use receivedUnsolicited assessmentPurpose
+    | _ => false)
+theorem privacy_app4_assess_use_truth_table_row_count : privacy_app4_assess_use_truth_table.length = 4 := by simp [privacy_app4_assess_use_truth_table, booleanAssignments_length]
+theorem privacy_app4_assess_use_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app4_assess_use_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app4_assess_use_truth_table_true_count : booleanTrueCount privacy_app4_assess_use_truth_table = 1 := by decide
+theorem privacy_app4_assess_use_truth_table_false_count : booleanFalseCount privacy_app4_assess_use_truth_table = 3 := by decide
+
+def privacy_app4_destroy_rule_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determinedCouldNotCollect, commonwealthRecord] =>
+        privacy_app4_destroy_rule determinedCouldNotCollect commonwealthRecord
+    | _ => false)
+theorem privacy_app4_destroy_rule_truth_table_row_count : privacy_app4_destroy_rule_truth_table.length = 4 := by simp [privacy_app4_destroy_rule_truth_table, booleanAssignments_length]
+theorem privacy_app4_destroy_rule_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app4_destroy_rule_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app4_destroy_rule_truth_table_true_count : booleanTrueCount privacy_app4_destroy_rule_truth_table = 1 := by decide
+theorem privacy_app4_destroy_rule_truth_table_false_count : booleanFalseCount privacy_app4_destroy_rule_truth_table = 3 := by decide
+
+def privacy_app4_destroy_due_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, lawful, reasonable] =>
+        privacy_app4_destroy_due ruleApplies lawful reasonable
+    | _ => false)
+theorem privacy_app4_destroy_due_truth_table_row_count : privacy_app4_destroy_due_truth_table.length = 8 := by simp [privacy_app4_destroy_due_truth_table, booleanAssignments_length]
+theorem privacy_app4_destroy_due_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app4_destroy_due_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app4_destroy_due_truth_table_true_count : booleanTrueCount privacy_app4_destroy_due_truth_table = 1 := by decide
+theorem privacy_app4_destroy_due_truth_table_false_count : booleanFalseCount privacy_app4_destroy_due_truth_table = 7 := by decide
+
+def privacy_app4_destroy_action_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [due, asSoonPracticable, destroyed, deidentified] =>
+        privacy_app4_destroy_action due asSoonPracticable destroyed deidentified
+    | _ => false)
+theorem privacy_app4_destroy_action_truth_table_row_count : privacy_app4_destroy_action_truth_table.length = 16 := by simp [privacy_app4_destroy_action_truth_table, booleanAssignments_length]
+theorem privacy_app4_destroy_action_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_app4_destroy_action_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_app4_destroy_action_truth_table_true_count : booleanTrueCount privacy_app4_destroy_action_truth_table = 11 := by decide
+theorem privacy_app4_destroy_action_truth_table_false_count : booleanFalseCount privacy_app4_destroy_action_truth_table = 5 := by decide
+
+def privacy_app4_later_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [receivedUnsolicited, ruleApplies] =>
+        privacy_app4_later receivedUnsolicited ruleApplies
+    | _ => false)
+theorem privacy_app4_later_truth_table_row_count : privacy_app4_later_truth_table.length = 4 := by simp [privacy_app4_later_truth_table, booleanAssignments_length]
+theorem privacy_app4_later_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app4_later_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app4_later_truth_table_true_count : booleanTrueCount privacy_app4_later_truth_table = 1 := by decide
+theorem privacy_app4_later_truth_table_false_count : booleanFalseCount privacy_app4_later_truth_table = 3 := by decide
+
+def privacy_app5_steps_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [collected, reasonableStepsTaken] =>
+        privacy_app5_steps collected reasonableStepsTaken
+    | _ => false)
+theorem privacy_app5_steps_truth_table_row_count : privacy_app5_steps_truth_table.length = 4 := by simp [privacy_app5_steps_truth_table, booleanAssignments_length]
+theorem privacy_app5_steps_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app5_steps_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app5_steps_truth_table_true_count : booleanTrueCount privacy_app5_steps_truth_table = 3 := by decide
+theorem privacy_app5_steps_truth_table_false_count : booleanFalseCount privacy_app5_steps_truth_table = 1 := by decide
+
+def privacy_app5_time_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [atOrBefore, practicableAtOrBefore, asSoonPracticableAfter] =>
+        privacy_app5_time atOrBefore practicableAtOrBefore asSoonPracticableAfter
+    | _ => false)
+theorem privacy_app5_time_truth_table_row_count : privacy_app5_time_truth_table.length = 8 := by simp [privacy_app5_time_truth_table, booleanAssignments_length]
+theorem privacy_app5_time_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app5_time_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app5_time_truth_table_true_count : booleanTrueCount privacy_app5_time_truth_table = 5 := by decide
+theorem privacy_app5_time_truth_table_false_count : booleanFalseCount privacy_app5_time_truth_table = 3 := by decide
+
+def privacy_app5_awareness_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notify, otherwiseEnsureAwareness] =>
+        privacy_app5_awareness notify otherwiseEnsureAwareness
+    | _ => false)
+theorem privacy_app5_awareness_truth_table_row_count : privacy_app5_awareness_truth_table.length = 4 := by simp [privacy_app5_awareness_truth_table, booleanAssignments_length]
+theorem privacy_app5_awareness_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app5_awareness_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app5_awareness_truth_table_true_count : booleanTrueCount privacy_app5_awareness_truth_table = 3 := by decide
+theorem privacy_app5_awareness_truth_table_false_count : booleanFalseCount privacy_app5_awareness_truth_table = 1 := by decide
+
+def privacy_app5_circumstances_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [thirdParty, mayBeUnaware] =>
+        privacy_app5_circumstances thirdParty mayBeUnaware
+    | _ => false)
+theorem privacy_app5_circumstances_truth_table_row_count : privacy_app5_circumstances_truth_table.length = 4 := by simp [privacy_app5_circumstances_truth_table, booleanAssignments_length]
+theorem privacy_app5_circumstances_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app5_circumstances_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app5_circumstances_truth_table_true_count : booleanTrueCount privacy_app5_circumstances_truth_table = 3 := by decide
+theorem privacy_app5_circumstances_truth_table_false_count : booleanFalseCount privacy_app5_circumstances_truth_table = 1 := by decide
+
+def privacy_app5_authority_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [legallyRequiredOrAuthorised] =>
+        privacy_app5_authority legallyRequiredOrAuthorised
+    | _ => false)
+theorem privacy_app5_authority_truth_table_row_count : privacy_app5_authority_truth_table.length = 2 := by simp [privacy_app5_authority_truth_table, booleanAssignments_length]
+theorem privacy_app5_authority_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app5_authority_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app5_authority_truth_table_true_count : booleanTrueCount privacy_app5_authority_truth_table = 1 := by decide
+theorem privacy_app5_authority_truth_table_false_count : booleanFalseCount privacy_app5_authority_truth_table = 1 := by decide
+
+def privacy_app5_consequences_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [consequencesExist] =>
+        privacy_app5_consequences consequencesExist
+    | _ => false)
+theorem privacy_app5_consequences_truth_table_row_count : privacy_app5_consequences_truth_table.length = 2 := by simp [privacy_app5_consequences_truth_table, booleanAssignments_length]
+theorem privacy_app5_consequences_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app5_consequences_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app5_consequences_truth_table_true_count : booleanTrueCount privacy_app5_consequences_truth_table = 1 := by decide
+theorem privacy_app5_consequences_truth_table_false_count : booleanFalseCount privacy_app5_consequences_truth_table = 1 := by decide
+
+def privacy_app5_recipients_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [usualRecipientsExist] =>
+        privacy_app5_recipients usualRecipientsExist
+    | _ => false)
+theorem privacy_app5_recipients_truth_table_row_count : privacy_app5_recipients_truth_table.length = 2 := by simp [privacy_app5_recipients_truth_table, booleanAssignments_length]
+theorem privacy_app5_recipients_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app5_recipients_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app5_recipients_truth_table_true_count : booleanTrueCount privacy_app5_recipients_truth_table = 1 := by decide
+theorem privacy_app5_recipients_truth_table_false_count : booleanFalseCount privacy_app5_recipients_truth_table = 1 := by decide
+
+def privacy_app5_overseas_countries_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [overseasLikely, countriesPracticable] =>
+        privacy_app5_overseas_countries overseasLikely countriesPracticable
+    | _ => false)
+theorem privacy_app5_overseas_countries_truth_table_row_count : privacy_app5_overseas_countries_truth_table.length = 4 := by simp [privacy_app5_overseas_countries_truth_table, booleanAssignments_length]
+theorem privacy_app5_overseas_countries_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app5_overseas_countries_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app5_overseas_countries_truth_table_true_count : booleanTrueCount privacy_app5_overseas_countries_truth_table = 1 := by decide
+theorem privacy_app5_overseas_countries_truth_table_false_count : booleanFalseCount privacy_app5_overseas_countries_truth_table = 3 := by decide
+
+def privacy_app5_matter_steps_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [applicable, reasonableToAddress, addressed] =>
+        privacy_app5_matter_steps applicable reasonableToAddress addressed
+    | _ => false)
+theorem privacy_app5_matter_steps_truth_table_row_count : privacy_app5_matter_steps_truth_table.length = 8 := by simp [privacy_app5_matter_steps_truth_table, booleanAssignments_length]
+theorem privacy_app5_matter_steps_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app5_matter_steps_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app5_matter_steps_truth_table_true_count : booleanTrueCount privacy_app5_matter_steps_truth_table = 7 := by decide
+theorem privacy_app5_matter_steps_truth_table_false_count : booleanFalseCount privacy_app5_matter_steps_truth_table = 1 := by decide
+
+def privacy_app6_secondary_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [appEntity, holds, secondary, consent, ground62, ground63Disclosure] =>
+        privacy_app6_secondary appEntity holds secondary consent ground62 ground63Disclosure
+    | _ => false)
+theorem privacy_app6_secondary_truth_table_row_count : privacy_app6_secondary_truth_table.length = 64 := by simp [privacy_app6_secondary_truth_table, booleanAssignments_length]
+theorem privacy_app6_secondary_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem privacy_app6_secondary_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem privacy_app6_secondary_truth_table_true_count : booleanTrueCount privacy_app6_secondary_truth_table = 63 := by decide
+theorem privacy_app6_secondary_truth_table_false_count : booleanFalseCount privacy_app6_secondary_truth_table = 1 := by decide
+
+def privacy_app6_related_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sensitive, expected, related, directlyRelated] =>
+        privacy_app6_related sensitive expected related directlyRelated
+    | _ => false)
+theorem privacy_app6_related_truth_table_row_count : privacy_app6_related_truth_table.length = 16 := by simp [privacy_app6_related_truth_table, booleanAssignments_length]
+theorem privacy_app6_related_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_app6_related_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_app6_related_truth_table_true_count : booleanTrueCount privacy_app6_related_truth_table = 4 := by decide
+theorem privacy_app6_related_truth_table_false_count : booleanFalseCount privacy_app6_related_truth_table = 12 := by decide
+
+def privacy_app6_law_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [requiredOrAuthorisedByLawOrOrder] =>
+        privacy_app6_law requiredOrAuthorisedByLawOrOrder
+    | _ => false)
+theorem privacy_app6_law_truth_table_row_count : privacy_app6_law_truth_table.length = 2 := by simp [privacy_app6_law_truth_table, booleanAssignments_length]
+theorem privacy_app6_law_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app6_law_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app6_law_truth_table_true_count : booleanTrueCount privacy_app6_law_truth_table = 1 := by decide
+theorem privacy_app6_law_truth_table_false_count : booleanFalseCount privacy_app6_law_truth_table = 1 := by decide
+
+def privacy_app6_general_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [permittedGeneralSituation] =>
+        privacy_app6_general permittedGeneralSituation
+    | _ => false)
+theorem privacy_app6_general_truth_table_row_count : privacy_app6_general_truth_table.length = 2 := by simp [privacy_app6_general_truth_table, booleanAssignments_length]
+theorem privacy_app6_general_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app6_general_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app6_general_truth_table_true_count : booleanTrueCount privacy_app6_general_truth_table = 1 := by decide
+theorem privacy_app6_general_truth_table_false_count : booleanFalseCount privacy_app6_general_truth_table = 1 := by decide
+
+def privacy_app6_health_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [organisation, permittedHealthSituation] =>
+        privacy_app6_health organisation permittedHealthSituation
+    | _ => false)
+theorem privacy_app6_health_truth_table_row_count : privacy_app6_health_truth_table.length = 4 := by simp [privacy_app6_health_truth_table, booleanAssignments_length]
+theorem privacy_app6_health_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app6_health_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app6_health_truth_table_true_count : booleanTrueCount privacy_app6_health_truth_table = 1 := by decide
+theorem privacy_app6_health_truth_table_false_count : booleanFalseCount privacy_app6_health_truth_table = 3 := by decide
+
+def privacy_app6_enforcement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonablyBelievedNecessaryForEnforcementActivity] =>
+        privacy_app6_enforcement reasonablyBelievedNecessaryForEnforcementActivity
+    | _ => false)
+theorem privacy_app6_enforcement_truth_table_row_count : privacy_app6_enforcement_truth_table.length = 2 := by simp [privacy_app6_enforcement_truth_table, booleanAssignments_length]
+theorem privacy_app6_enforcement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app6_enforcement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app6_enforcement_truth_table_true_count : booleanTrueCount privacy_app6_enforcement_truth_table = 1 := by decide
+theorem privacy_app6_enforcement_truth_table_false_count : booleanFalseCount privacy_app6_enforcement_truth_table = 1 := by decide
+
+def privacy_app6_biometric_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [agency, enforcementBody, biometric, recipientEnforcementBody, guidelinesFollowed] =>
+        privacy_app6_biometric agency enforcementBody biometric recipientEnforcementBody guidelinesFollowed
+    | _ => false)
+theorem privacy_app6_biometric_truth_table_row_count : privacy_app6_biometric_truth_table.length = 32 := by simp [privacy_app6_biometric_truth_table, booleanAssignments_length]
+theorem privacy_app6_biometric_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem privacy_app6_biometric_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem privacy_app6_biometric_truth_table_true_count : booleanTrueCount privacy_app6_biometric_truth_table = 1 := by decide
+theorem privacy_app6_biometric_truth_table_false_count : booleanFalseCount privacy_app6_biometric_truth_table = 31 := by decide
+
+def privacy_app6_deidentify_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [organisation, section16B2Applied, disclosureUnder61Or62] =>
+        privacy_app6_deidentify organisation section16B2Applied disclosureUnder61Or62
+    | _ => false)
+theorem privacy_app6_deidentify_truth_table_row_count : privacy_app6_deidentify_truth_table.length = 8 := by simp [privacy_app6_deidentify_truth_table, booleanAssignments_length]
+theorem privacy_app6_deidentify_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app6_deidentify_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app6_deidentify_truth_table_true_count : booleanTrueCount privacy_app6_deidentify_truth_table = 1 := by decide
+theorem privacy_app6_deidentify_truth_table_false_count : booleanFalseCount privacy_app6_deidentify_truth_table = 7 := by decide
+
+def privacy_app6_note_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [usedOrDisclosedUnder62e] =>
+        privacy_app6_note usedOrDisclosedUnder62e
+    | _ => false)
+theorem privacy_app6_note_truth_table_row_count : privacy_app6_note_truth_table.length = 2 := by simp [privacy_app6_note_truth_table, booleanAssignments_length]
+theorem privacy_app6_note_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app6_note_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app6_note_truth_table_true_count : booleanTrueCount privacy_app6_note_truth_table = 1 := by decide
+theorem privacy_app6_note_truth_table_false_count : booleanFalseCount privacy_app6_note_truth_table = 1 := by decide
+
+def privacy_app6_related_body_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, collectedFromRelatedBodyCorporate] =>
+        privacy_app6_related_body bodyCorporate collectedFromRelatedBodyCorporate
+    | _ => false)
+theorem privacy_app6_related_body_truth_table_row_count : privacy_app6_related_body_truth_table.length = 4 := by simp [privacy_app6_related_body_truth_table, booleanAssignments_length]
+theorem privacy_app6_related_body_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app6_related_body_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app6_related_body_truth_table_true_count : booleanTrueCount privacy_app6_related_body_truth_table = 1 := by decide
+theorem privacy_app6_related_body_truth_table_false_count : booleanFalseCount privacy_app6_related_body_truth_table = 3 := by decide
+
+def privacy_app6_excluded_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [organisation, directMarketing, governmentRelatedIdentifier] =>
+        privacy_app6_excluded organisation directMarketing governmentRelatedIdentifier
+    | _ => false)
+theorem privacy_app6_excluded_truth_table_row_count : privacy_app6_excluded_truth_table.length = 8 := by simp [privacy_app6_excluded_truth_table, booleanAssignments_length]
+theorem privacy_app6_excluded_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app6_excluded_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app6_excluded_truth_table_true_count : booleanTrueCount privacy_app6_excluded_truth_table = 3 := by decide
+theorem privacy_app6_excluded_truth_table_false_count : booleanFalseCount privacy_app6_excluded_truth_table = 5 := by decide
+
+def privacy_app7_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [organisation, otherLawAppliesToExtent] =>
+        privacy_app7_applies organisation otherLawAppliesToExtent
+    | _ => false)
+theorem privacy_app7_applies_truth_table_row_count : privacy_app7_applies_truth_table.length = 4 := by simp [privacy_app7_applies_truth_table, booleanAssignments_length]
+theorem privacy_app7_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app7_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app7_applies_truth_table_true_count : booleanTrueCount privacy_app7_applies_truth_table = 1 := by decide
+theorem privacy_app7_applies_truth_table_false_count : booleanFalseCount privacy_app7_applies_truth_table = 3 := by decide
+
+def privacy_app7_restriction_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [applies, holdsInformation, directMarketing, route2, route3, route4, route5] =>
+        privacy_app7_restriction applies holdsInformation directMarketing route2 route3 route4 route5
+    | _ => false)
+theorem privacy_app7_restriction_truth_table_row_count : privacy_app7_restriction_truth_table.length = 128 := by simp [privacy_app7_restriction_truth_table, booleanAssignments_length]
+theorem privacy_app7_restriction_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem privacy_app7_restriction_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem privacy_app7_restriction_truth_table_true_count : booleanTrueCount privacy_app7_restriction_truth_table = 127 := by decide
+theorem privacy_app7_restriction_truth_table_false_count : booleanFalseCount privacy_app7_restriction_truth_table = 1 := by decide
+
+def privacy_app7_route72_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [nonSensitive, collectedFromIndividual, reasonablyExpected, simpleOptOut, noOptOutRequest] =>
+        privacy_app7_route72 nonSensitive collectedFromIndividual reasonablyExpected simpleOptOut noOptOutRequest
+    | _ => false)
+theorem privacy_app7_route72_truth_table_row_count : privacy_app7_route72_truth_table.length = 32 := by simp [privacy_app7_route72_truth_table, booleanAssignments_length]
+theorem privacy_app7_route72_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem privacy_app7_route72_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem privacy_app7_route72_truth_table_true_count : booleanTrueCount privacy_app7_route72_truth_table = 1 := by decide
+theorem privacy_app7_route72_truth_table_false_count : booleanFalseCount privacy_app7_route72_truth_table = 31 := by decide
+
+def privacy_app7_origin73_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [collectedFromIndividual, reasonablyExpected, collectedFromOther] =>
+        privacy_app7_origin73 collectedFromIndividual reasonablyExpected collectedFromOther
+    | _ => false)
+theorem privacy_app7_origin73_truth_table_row_count : privacy_app7_origin73_truth_table.length = 8 := by simp [privacy_app7_origin73_truth_table, booleanAssignments_length]
+theorem privacy_app7_origin73_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app7_origin73_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app7_origin73_truth_table_true_count : booleanTrueCount privacy_app7_origin73_truth_table = 5 := by decide
+theorem privacy_app7_origin73_truth_table_false_count : booleanFalseCount privacy_app7_origin73_truth_table = 3 := by decide
+
+def privacy_app7_consent73_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consent, consentImpracticable] =>
+        privacy_app7_consent73 consent consentImpracticable
+    | _ => false)
+theorem privacy_app7_consent73_truth_table_row_count : privacy_app7_consent73_truth_table.length = 4 := by simp [privacy_app7_consent73_truth_table, booleanAssignments_length]
+theorem privacy_app7_consent73_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app7_consent73_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app7_consent73_truth_table_true_count : booleanTrueCount privacy_app7_consent73_truth_table = 3 := by decide
+theorem privacy_app7_consent73_truth_table_false_count : booleanFalseCount privacy_app7_consent73_truth_table = 1 := by decide
+
+def privacy_app7_route73_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [nonSensitive, originCondition, consentCondition, simpleOptOut, prominentStatementOtherwiseAttention, noOptOutRequest] =>
+        privacy_app7_route73 nonSensitive originCondition consentCondition simpleOptOut prominentStatementOtherwiseAttention noOptOutRequest
+    | _ => false)
+theorem privacy_app7_route73_truth_table_row_count : privacy_app7_route73_truth_table.length = 64 := by simp [privacy_app7_route73_truth_table, booleanAssignments_length]
+theorem privacy_app7_route73_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem privacy_app7_route73_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem privacy_app7_route73_truth_table_true_count : booleanTrueCount privacy_app7_route73_truth_table = 1 := by decide
+theorem privacy_app7_route73_truth_table_false_count : booleanFalseCount privacy_app7_route73_truth_table = 63 := by decide
+
+def privacy_app7_route74_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sensitive, consent] =>
+        privacy_app7_route74 sensitive consent
+    | _ => false)
+theorem privacy_app7_route74_truth_table_row_count : privacy_app7_route74_truth_table.length = 4 := by simp [privacy_app7_route74_truth_table, booleanAssignments_length]
+theorem privacy_app7_route74_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app7_route74_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app7_route74_truth_table_true_count : booleanTrueCount privacy_app7_route74_truth_table = 1 := by decide
+theorem privacy_app7_route74_truth_table_false_count : booleanFalseCount privacy_app7_route74_truth_table = 3 := by decide
+
+def privacy_app7_route75_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [contractedProvider, collectedForContractObligation, useNecessaryForObligation] =>
+        privacy_app7_route75 contractedProvider collectedForContractObligation useNecessaryForObligation
+    | _ => false)
+theorem privacy_app7_route75_truth_table_row_count : privacy_app7_route75_truth_table.length = 8 := by simp [privacy_app7_route75_truth_table, booleanAssignments_length]
+theorem privacy_app7_route75_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app7_route75_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app7_route75_truth_table_true_count : booleanTrueCount privacy_app7_route75_truth_table = 1 := by decide
+theorem privacy_app7_route75_truth_table_false_count : booleanFalseCount privacy_app7_route75_truth_table = 7 := by decide
+
+def privacy_app7_stop_own_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [usesOrDiscloses, ownMarketing] =>
+        privacy_app7_stop_own usesOrDiscloses ownMarketing
+    | _ => false)
+theorem privacy_app7_stop_own_truth_table_row_count : privacy_app7_stop_own_truth_table.length = 4 := by simp [privacy_app7_stop_own_truth_table, booleanAssignments_length]
+theorem privacy_app7_stop_own_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app7_stop_own_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app7_stop_own_truth_table_true_count : booleanTrueCount privacy_app7_stop_own_truth_table = 1 := by decide
+theorem privacy_app7_stop_own_truth_table_false_count : booleanFalseCount privacy_app7_stop_own_truth_table = 3 := by decide
+
+def privacy_app7_stop_facilitation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [usesOrDiscloses, facilitatesOthers] =>
+        privacy_app7_stop_facilitation usesOrDiscloses facilitatesOthers
+    | _ => false)
+theorem privacy_app7_stop_facilitation_truth_table_row_count : privacy_app7_stop_facilitation_truth_table.length = 4 := by simp [privacy_app7_stop_facilitation_truth_table, booleanAssignments_length]
+theorem privacy_app7_stop_facilitation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app7_stop_facilitation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app7_stop_facilitation_truth_table_true_count : booleanTrueCount privacy_app7_stop_facilitation_truth_table = 1 := by decide
+theorem privacy_app7_stop_facilitation_truth_table_false_count : booleanFalseCount privacy_app7_stop_facilitation_truth_table = 3 := by decide
+
+def privacy_app7_source_request_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [usesOrDiscloses, ownMarketing, facilitatesOthers] =>
+        privacy_app7_source_request usesOrDiscloses ownMarketing facilitatesOthers
+    | _ => false)
+theorem privacy_app7_source_request_truth_table_row_count : privacy_app7_source_request_truth_table.length = 8 := by simp [privacy_app7_source_request_truth_table, booleanAssignments_length]
+theorem privacy_app7_source_request_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app7_source_request_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app7_source_request_truth_table_true_count : booleanTrueCount privacy_app7_source_request_truth_table = 3 := by decide
+theorem privacy_app7_source_request_truth_table_false_count : booleanFalseCount privacy_app7_source_request_truth_table = 5 := by decide
+
+def privacy_app7_no_charge_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [validRequest, chargedForMaking, chargedForGivingEffect] =>
+        privacy_app7_no_charge validRequest chargedForMaking chargedForGivingEffect
+    | _ => false)
+theorem privacy_app7_no_charge_truth_table_row_count : privacy_app7_no_charge_truth_table.length = 8 := by simp [privacy_app7_no_charge_truth_table, booleanAssignments_length]
+theorem privacy_app7_no_charge_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app7_no_charge_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app7_no_charge_truth_table_true_count : booleanTrueCount privacy_app7_no_charge_truth_table = 5 := by decide
+theorem privacy_app7_no_charge_truth_table_false_count : booleanFalseCount privacy_app7_no_charge_truth_table = 3 := by decide
+
+def privacy_app7_stop_response_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validStopRequest, withinReasonablePeriod] =>
+        privacy_app7_stop_response validStopRequest withinReasonablePeriod
+    | _ => false)
+theorem privacy_app7_stop_response_truth_table_row_count : privacy_app7_stop_response_truth_table.length = 4 := by simp [privacy_app7_stop_response_truth_table, booleanAssignments_length]
+theorem privacy_app7_stop_response_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app7_stop_response_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app7_stop_response_truth_table_true_count : booleanTrueCount privacy_app7_stop_response_truth_table = 3 := by decide
+theorem privacy_app7_stop_response_truth_table_false_count : booleanFalseCount privacy_app7_stop_response_truth_table = 1 := by decide
+
+def privacy_app7_source_response_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [validSourceRequest, impracticable, unreasonable, notifiedWithinReasonablePeriod] =>
+        privacy_app7_source_response validSourceRequest impracticable unreasonable notifiedWithinReasonablePeriod
+    | _ => false)
+theorem privacy_app7_source_response_truth_table_row_count : privacy_app7_source_response_truth_table.length = 16 := by simp [privacy_app7_source_response_truth_table, booleanAssignments_length]
+theorem privacy_app7_source_response_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_app7_source_response_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_app7_source_response_truth_table_true_count : booleanTrueCount privacy_app7_source_response_truth_table = 15 := by decide
+theorem privacy_app7_source_response_truth_table_false_count : booleanFalseCount privacy_app7_source_response_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

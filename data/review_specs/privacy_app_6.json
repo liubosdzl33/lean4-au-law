@@ -1,0 +1,343 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "6",
+  "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+  "provision_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "6.1": {
+      "start": 93,
+      "end": 668,
+      "sha256": "4293f1f3d2d8885317bc52d0640098cf8179e456b5f0a505fdd12260cab8438f"
+    },
+    "6.2": {
+      "start": 669,
+      "end": 1826,
+      "sha256": "852dd11b7602a8f839812bc644f76ca581b3ad4a49deca85d755ad4d97ea5c1a"
+    },
+    "6.3": {
+      "start": 1827,
+      "end": 2278,
+      "sha256": "292954f8197761fcb211e340f65ecf058163cd5c1c10810b46ca52e36b4abba9"
+    },
+    "6.4": {
+      "start": 2279,
+      "end": 2659,
+      "sha256": "4556d47f66eaf0926c8137d617471532b9d41ccdd078bc892b50139c9b4f4f6f"
+    },
+    "6.5": {
+      "start": 2660,
+      "end": 2843,
+      "sha256": "b52b2796a2f1e0721db12a6b308453812b62706cd06c5cb1af283a08fbe4c047"
+    },
+    "6.6": {
+      "start": 2844,
+      "end": 3166,
+      "sha256": "f99ff326be852a898ba9c0e235d3d3b013cf248441d001030d6683f3943239ab"
+    },
+    "6.7": {
+      "start": 3167,
+      "end": 3349,
+      "sha256": "a8b9b4fd1adf5771da370a6855c8ab930c27daa8fd5e37aede5b6908f5abb529"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app6_secondary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appEntity",
+        "holds",
+        "secondary",
+        "consent",
+        "ground62",
+        "ground63Disclosure"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "appEntity"
+                },
+                {
+                  "var": "holds"
+                },
+                {
+                  "var": "secondary"
+                }
+              ]
+            }
+          },
+          {
+            "var": "consent"
+          },
+          {
+            "var": "ground62"
+          },
+          {
+            "var": "ground63Disclosure"
+          }
+        ]
+      },
+      "review_note": "Secondary use or disclosure is restricted unless consent or an applicable 6.2 or 6.3 ground applies; 6.3 is disclosure only.",
+      "passage_ids": [
+        "6.1"
+      ]
+    },
+    {
+      "id": "privacy_app6_related",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sensitive",
+        "expected",
+        "related",
+        "directlyRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "expected"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "sensitive"
+                  },
+                  {
+                    "var": "directlyRelated"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "sensitive"
+                    }
+                  },
+                  {
+                    "var": "related"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Reasonable expectation and the relevant relation to the primary purpose are both required.",
+      "passage_ids": [
+        "6.2"
+      ]
+    },
+    {
+      "id": "privacy_app6_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requiredOrAuthorisedByLawOrOrder"
+      ],
+      "formula": {
+        "var": "requiredOrAuthorisedByLawOrOrder"
+      },
+      "review_note": "Required or authorised use or disclosure under Australian law or a court or tribunal order is a ground.",
+      "passage_ids": [
+        "6.2"
+      ]
+    },
+    {
+      "id": "privacy_app6_general",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "permittedGeneralSituation"
+      ],
+      "formula": {
+        "var": "permittedGeneralSituation"
+      },
+      "review_note": "A permitted general situation is a ground.",
+      "passage_ids": [
+        "6.2"
+      ]
+    },
+    {
+      "id": "privacy_app6_health",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organisation",
+        "permittedHealthSituation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "permittedHealthSituation"
+          }
+        ]
+      },
+      "review_note": "A permitted health situation is a ground for an organisation.",
+      "passage_ids": [
+        "6.2"
+      ]
+    },
+    {
+      "id": "privacy_app6_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "reasonablyBelievedNecessaryForEnforcementActivity"
+      ],
+      "formula": {
+        "var": "reasonablyBelievedNecessaryForEnforcementActivity"
+      },
+      "review_note": "A reasonable belief of necessity for enforcement-related activities is a ground.",
+      "passage_ids": [
+        "6.2"
+      ]
+    },
+    {
+      "id": "privacy_app6_biometric",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agency",
+        "enforcementBody",
+        "biometric",
+        "recipientEnforcementBody",
+        "guidelinesFollowed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agency"
+          },
+          {
+            "not": {
+              "var": "enforcementBody"
+            }
+          },
+          {
+            "var": "biometric"
+          },
+          {
+            "var": "recipientEnforcementBody"
+          },
+          {
+            "var": "guidelinesFollowed"
+          }
+        ]
+      },
+      "review_note": "The disclosure ground requires a non-enforcement agency, biometric information or templates, an enforcement recipient and compliance with guidelines.",
+      "passage_ids": [
+        "6.3"
+      ]
+    },
+    {
+      "id": "privacy_app6_deidentify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organisation",
+        "section16B2Applied",
+        "disclosureUnder61Or62"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "section16B2Applied"
+          },
+          {
+            "var": "disclosureUnder61Or62"
+          }
+        ]
+      },
+      "review_note": "An organisation with a 16B(2) collection must take reasonable de-identification steps before the specified disclosure.",
+      "passage_ids": [
+        "6.4"
+      ]
+    },
+    {
+      "id": "privacy_app6_note",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "usedOrDisclosedUnder62e"
+      ],
+      "formula": {
+        "var": "usedOrDisclosedUnder62e"
+      },
+      "review_note": "Use or disclosure under 6.2(e) requires a written note.",
+      "passage_ids": [
+        "6.5"
+      ]
+    },
+    {
+      "id": "privacy_app6_related_body",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "bodyCorporate",
+        "collectedFromRelatedBodyCorporate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "collectedFromRelatedBodyCorporate"
+          }
+        ]
+      },
+      "review_note": "Collection from a related body corporate substitutes that body’s primary collection purpose for this principle.",
+      "passage_ids": [
+        "6.6"
+      ]
+    },
+    {
+      "id": "privacy_app6_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organisation",
+        "directMarketing",
+        "governmentRelatedIdentifier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "or": [
+              {
+                "var": "directMarketing"
+              },
+              {
+                "var": "governmentRelatedIdentifier"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The principle excludes an organisation’s direct marketing and government related identifiers.",
+      "passage_ids": [
+        "6.7"
+      ]
+    }
+  ]
+}

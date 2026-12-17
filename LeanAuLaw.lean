@@ -386,3 +386,7 @@ import LeanAuLaw.Commonwealth.PrivacyProtectionSource
 import LeanAuLaw.Commonwealth.PrivacyAccessSource
 
 import LeanAuLaw.Commonwealth.PrivacyTransparencySource
+
+import LeanAuLaw.Commonwealth.PrivacyCollectionSource
+
+import LeanAuLaw.Commonwealth.PrivacyMarketingSource

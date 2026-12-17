@@ -1,0 +1,478 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "7",
+  "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+  "provision_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "7.1": {
+      "start": 67,
+      "end": 408,
+      "sha256": "f67569b36abb4f688c2b07d8563dfcba6168e5e9855c893baa7d94e6ea46a571"
+    },
+    "7.2": {
+      "start": 409,
+      "end": 1006,
+      "sha256": "94bb16b765a287225606f00873768d5dc42578c854aadbf6733e14529b881747"
+    },
+    "7.3": {
+      "start": 1007,
+      "end": 2136,
+      "sha256": "0b35ddc79510f7ef8a325a3ab7f8935e4fd16f61d68dde71a8b91af42fdde5d5"
+    },
+    "7.4": {
+      "start": 2137,
+      "end": 2410,
+      "sha256": "f36a3d17e280865226367bf9da6f153b42adfb6dc7408ddb959a4e1a97959ee4"
+    },
+    "7.5": {
+      "start": 2411,
+      "end": 2925,
+      "sha256": "f4b6db26dc0abbe2cc5fe6c805b2850cf1e728bff2a2df8453f0b68629aa74e3"
+    },
+    "7.6": {
+      "start": 2926,
+      "end": 3539,
+      "sha256": "edd094712a9b92ad5fdaca04e6f90a545cad65df12807cba531d4a921303e464"
+    },
+    "7.7": {
+      "start": 3540,
+      "end": 4158,
+      "sha256": "3ff7af859f74dbada7dee1f2ded1d7647fbc8f9e2e3ba64f0420a88e163d62cb"
+    },
+    "7.8": {
+      "start": 4159,
+      "end": 4483,
+      "sha256": "9b45508f64477fc284b34f418bd66584df481e2205db3253a4d6d1026297e369"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app7_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organisation",
+        "otherLawAppliesToExtent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "not": {
+              "var": "otherLawAppliesToExtent"
+            }
+          }
+        ]
+      },
+      "review_note": "The principle applies to an organisation only to the extent the listed legislation does not apply.",
+      "passage_ids": [
+        "7.8"
+      ]
+    },
+    {
+      "id": "privacy_app7_restriction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "applies",
+        "holdsInformation",
+        "directMarketing",
+        "route2",
+        "route3",
+        "route4",
+        "route5"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "applies"
+                },
+                {
+                  "var": "holdsInformation"
+                },
+                {
+                  "var": "directMarketing"
+                }
+              ]
+            }
+          },
+          {
+            "var": "route2"
+          },
+          {
+            "var": "route3"
+          },
+          {
+            "var": "route4"
+          },
+          {
+            "var": "route5"
+          }
+        ]
+      },
+      "review_note": "The restriction on direct marketing is subject to the exceptions in 7.2–7.5.",
+      "passage_ids": [
+        "7.1"
+      ]
+    },
+    {
+      "id": "privacy_app7_route72",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "nonSensitive",
+        "collectedFromIndividual",
+        "reasonablyExpected",
+        "simpleOptOut",
+        "noOptOutRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonSensitive"
+          },
+          {
+            "var": "collectedFromIndividual"
+          },
+          {
+            "var": "reasonablyExpected"
+          },
+          {
+            "var": "simpleOptOut"
+          },
+          {
+            "var": "noOptOutRequest"
+          }
+        ]
+      },
+      "review_note": "The first non-sensitive route requires collection from the individual, reasonable expectation, simple opt-out and no request.",
+      "passage_ids": [
+        "7.2"
+      ]
+    },
+    {
+      "id": "privacy_app7_origin73",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "collectedFromIndividual",
+        "reasonablyExpected",
+        "collectedFromOther"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "collectedFromIndividual"
+              },
+              {
+                "not": {
+                  "var": "reasonablyExpected"
+                }
+              }
+            ]
+          },
+          {
+            "var": "collectedFromOther"
+          }
+        ]
+      },
+      "review_note": "The origin is the individual without reasonable expectation, or another person.",
+      "passage_ids": [
+        "7.3"
+      ]
+    },
+    {
+      "id": "privacy_app7_consent73",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "consent",
+        "consentImpracticable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consent"
+          },
+          {
+            "var": "consentImpracticable"
+          }
+        ]
+      },
+      "review_note": "Consent or impracticability of obtaining it satisfies this condition.",
+      "passage_ids": [
+        "7.3"
+      ]
+    },
+    {
+      "id": "privacy_app7_route73",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "nonSensitive",
+        "originCondition",
+        "consentCondition",
+        "simpleOptOut",
+        "prominentStatementOtherwiseAttention",
+        "noOptOutRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonSensitive"
+          },
+          {
+            "var": "originCondition"
+          },
+          {
+            "var": "consentCondition"
+          },
+          {
+            "var": "simpleOptOut"
+          },
+          {
+            "var": "prominentStatementOtherwiseAttention"
+          },
+          {
+            "var": "noOptOutRequest"
+          }
+        ]
+      },
+      "review_note": "The second non-sensitive route requires the origin and consent conditions, simple opt-out, prominent statement or other attention, and no opt-out request.",
+      "passage_ids": [
+        "7.3"
+      ]
+    },
+    {
+      "id": "privacy_app7_route74",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sensitive",
+        "consent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sensitive"
+          },
+          {
+            "var": "consent"
+          }
+        ]
+      },
+      "review_note": "Sensitive information requires consent under this exception.",
+      "passage_ids": [
+        "7.4"
+      ]
+    },
+    {
+      "id": "privacy_app7_route75",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contractedProvider",
+        "collectedForContractObligation",
+        "useNecessaryForObligation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractedProvider"
+          },
+          {
+            "var": "collectedForContractObligation"
+          },
+          {
+            "var": "useNecessaryForObligation"
+          }
+        ]
+      },
+      "review_note": "The provider exception requires collection for a Commonwealth contract obligation and use or disclosure necessary to meet it.",
+      "passage_ids": [
+        "7.5"
+      ]
+    },
+    {
+      "id": "privacy_app7_stop_own",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "usesOrDiscloses",
+        "ownMarketing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "usesOrDiscloses"
+          },
+          {
+            "var": "ownMarketing"
+          }
+        ]
+      },
+      "review_note": "An individual may request cessation of the first organisation’s direct marketing.",
+      "passage_ids": [
+        "7.6"
+      ]
+    },
+    {
+      "id": "privacy_app7_stop_facilitation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "usesOrDiscloses",
+        "facilitatesOthers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "usesOrDiscloses"
+          },
+          {
+            "var": "facilitatesOthers"
+          }
+        ]
+      },
+      "review_note": "An individual may request cessation of use or disclosure facilitating others’ direct marketing.",
+      "passage_ids": [
+        "7.6"
+      ]
+    },
+    {
+      "id": "privacy_app7_source_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "usesOrDiscloses",
+        "ownMarketing",
+        "facilitatesOthers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "usesOrDiscloses"
+          },
+          {
+            "or": [
+              {
+                "var": "ownMarketing"
+              },
+              {
+                "var": "facilitatesOthers"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Either marketing purpose permits a request for the source.",
+      "passage_ids": [
+        "7.6"
+      ]
+    },
+    {
+      "id": "privacy_app7_no_charge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "validRequest",
+        "chargedForMaking",
+        "chargedForGivingEffect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "validRequest"
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "chargedForMaking"
+                },
+                {
+                  "var": "chargedForGivingEffect"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A request under 7.6 must be free to make and give effect to.",
+      "passage_ids": [
+        "7.7"
+      ]
+    },
+    {
+      "id": "privacy_app7_stop_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "validStopRequest",
+        "withinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "validStopRequest"
+            }
+          },
+          {
+            "var": "withinReasonablePeriod"
+          }
+        ]
+      },
+      "review_note": "Stop requests must be given effect within a reasonable period.",
+      "passage_ids": [
+        "7.7"
+      ]
+    },
+    {
+      "id": "privacy_app7_source_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "validSourceRequest",
+        "impracticable",
+        "unreasonable",
+        "notifiedWithinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "validSourceRequest"
+            }
+          },
+          {
+            "var": "impracticable"
+          },
+          {
+            "var": "unreasonable"
+          },
+          {
+            "var": "notifiedWithinReasonablePeriod"
+          }
+        ]
+      },
+      "review_note": "The source must be notified within a reasonable period unless impracticable or unreasonable.",
+      "passage_ids": [
+        "7.7"
+      ]
+    }
+  ]
+}

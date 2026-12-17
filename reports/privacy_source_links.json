@@ -11,6 +11,26 @@
       "clauses": 2,
       "rules": 3
     },
+    "3": {
+      "clauses": 7,
+      "rules": 11
+    },
+    "4": {
+      "clauses": 4,
+      "rules": 7
+    },
+    "5": {
+      "clauses": 2,
+      "rules": 9
+    },
+    "6": {
+      "clauses": 7,
+      "rules": 11
+    },
+    "7": {
+      "clauses": 8,
+      "rules": 14
+    },
     "8": {
       "clauses": 3,
       "rules": 7

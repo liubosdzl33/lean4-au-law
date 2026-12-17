@@ -1,0 +1,347 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "3",
+  "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+  "provision_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "3.1": {
+      "start": 132,
+      "end": 379,
+      "sha256": "f3f1d2d397edc351b2e1880054ab979e7811a084aff42e45eaf91013ef348750"
+    },
+    "3.2": {
+      "start": 380,
+      "end": 630,
+      "sha256": "e3bd2193aee17204001ac8e99f845290144dd96746841b9605d5c0ff4cfdde67"
+    },
+    "3.3": {
+      "start": 631,
+      "end": 1137,
+      "sha256": "6093e17a15a58e2261b187a5b8c295f50eb10346dd70b16ae6a95870fbd21391"
+    },
+    "3.4": {
+      "start": 1138,
+      "end": 2520,
+      "sha256": "fd11a3935cf2ac17235a94cbbd7d14aced2ccf48335c248c2d42ab7c9728da0c"
+    },
+    "3.5": {
+      "start": 2521,
+      "end": 2603,
+      "sha256": "c6117386ea34dd0acf4ea8a6d18e70328c0af5d48c1dd423a4b1200d7637689f"
+    },
+    "3.6": {
+      "start": 2604,
+      "end": 3099,
+      "sha256": "d071c69011fe8ffa8720a6887c40cbbeacf32a166fc08a194f96bb9743b585f8"
+    },
+    "3.7": {
+      "start": 3100,
+      "end": 3204,
+      "sha256": "49d220466d17a13df92843a4da423f86fb7a794ff191ffb1303c453864278c94"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app3_agency_basis",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agency",
+        "reasonablyNecessary",
+        "directlyRelated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "agency"
+            }
+          },
+          {
+            "var": "reasonablyNecessary"
+          },
+          {
+            "var": "directlyRelated"
+          }
+        ]
+      },
+      "review_note": "For non-sensitive information an agency needs reasonable necessity or direct relation to its functions or activities.",
+      "passage_ids": [
+        "3.1"
+      ]
+    },
+    {
+      "id": "privacy_app3_organisation_basis",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organisation",
+        "reasonablyNecessary"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "organisation"
+            }
+          },
+          {
+            "var": "reasonablyNecessary"
+          }
+        ]
+      },
+      "review_note": "For non-sensitive information an organisation needs reasonable necessity for its functions or activities.",
+      "passage_ids": [
+        "3.2"
+      ]
+    },
+    {
+      "id": "privacy_app3_sensitive_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "consent",
+        "necessityOrRelation",
+        "exception"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "consent"
+              },
+              {
+                "var": "necessityOrRelation"
+              }
+            ]
+          },
+          {
+            "var": "exception"
+          }
+        ]
+      },
+      "review_note": "Consent and the applicable necessity or relation finding together form one route for sensitive information; 3.4 provides alternatives.",
+      "passage_ids": [
+        "3.3"
+      ]
+    },
+    {
+      "id": "privacy_app3_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requiredOrAuthorisedByLawOrOrder"
+      ],
+      "formula": {
+        "var": "requiredOrAuthorisedByLawOrOrder"
+      },
+      "review_note": "A qualifying Australian law or court or tribunal order is an exception.",
+      "passage_ids": [
+        "3.4"
+      ]
+    },
+    {
+      "id": "privacy_app3_general",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "permittedGeneralSituation"
+      ],
+      "formula": {
+        "var": "permittedGeneralSituation"
+      },
+      "review_note": "A permitted general situation is an exception.",
+      "passage_ids": [
+        "3.4"
+      ]
+    },
+    {
+      "id": "privacy_app3_health",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organisation",
+        "permittedHealthSituation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "permittedHealthSituation"
+          }
+        ]
+      },
+      "review_note": "A permitted health situation is an exception for an organisation.",
+      "passage_ids": [
+        "3.4"
+      ]
+    },
+    {
+      "id": "privacy_app3_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "enforcementBody",
+        "immigrationDepartment",
+        "necessaryOrRelatedEnforcement",
+        "necessaryOrRelatedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enforcementBody"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "immigrationDepartment"
+                  },
+                  {
+                    "var": "necessaryOrRelatedEnforcement"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "immigrationDepartment"
+                    }
+                  },
+                  {
+                    "var": "necessaryOrRelatedFunctions"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An enforcement body must reasonably believe the specified collection necessary or directly related to the applicable activities or functions.",
+      "passage_ids": [
+        "3.4"
+      ]
+    },
+    {
+      "id": "privacy_app3_nonprofit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organisation",
+        "nonProfit",
+        "relatesToActivities",
+        "solelyMembersOrRegularContacts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "nonProfit"
+          },
+          {
+            "var": "relatesToActivities"
+          },
+          {
+            "var": "solelyMembersOrRegularContacts"
+          }
+        ]
+      },
+      "review_note": "The non-profit route requires the information to relate to activities and solely to members or regular contacts.",
+      "passage_ids": [
+        "3.4"
+      ]
+    },
+    {
+      "id": "privacy_app3_means",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "lawful",
+        "fair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawful"
+          },
+          {
+            "var": "fair"
+          }
+        ]
+      },
+      "review_note": "Collection means must be both lawful and fair.",
+      "passage_ids": [
+        "3.5"
+      ]
+    },
+    {
+      "id": "privacy_app3_direct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "fromIndividual",
+        "agency",
+        "individualConsents",
+        "legallyRequiredOrAuthorised",
+        "unreasonableOrImpracticable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fromIndividual"
+          },
+          {
+            "and": [
+              {
+                "var": "agency"
+              },
+              {
+                "or": [
+                  {
+                    "var": "individualConsents"
+                  },
+                  {
+                    "var": "legallyRequiredOrAuthorised"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "unreasonableOrImpracticable"
+          }
+        ]
+      },
+      "review_note": "Direct collection is the default. The consent and law routes apply to agencies, and unreasonable or impracticable direct collection is an alternative.",
+      "passage_ids": [
+        "3.6"
+      ]
+    },
+    {
+      "id": "privacy_app3_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "solicited"
+      ],
+      "formula": {
+        "var": "solicited"
+      },
+      "review_note": "This principle applies to solicited collection.",
+      "passage_ids": [
+        "3.7"
+      ]
+    }
+  ]
+}

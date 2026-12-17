@@ -141885,6 +141885,1574 @@
       "excerpt_sha256": "02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3",
       "reviewed_on": "2026-12-18",
       "locator": "Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information"
+    },
+    {
+      "id": "privacy_app3_agency_basis",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For non-sensitive information an agency needs reasonable necessity or direct relation to its functions or activities.",
+      "boolean_inputs": [
+        "agency",
+        "reasonablyNecessary",
+        "directlyRelated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "agency"
+            }
+          },
+          {
+            "var": "reasonablyNecessary"
+          },
+          {
+            "var": "directlyRelated"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app3_organisation_basis",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For non-sensitive information an organisation needs reasonable necessity for its functions or activities.",
+      "boolean_inputs": [
+        "organisation",
+        "reasonablyNecessary"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "organisation"
+            }
+          },
+          {
+            "var": "reasonablyNecessary"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app3_sensitive_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Consent and the applicable necessity or relation finding together form one route for sensitive information; 3.4 provides alternatives.",
+      "boolean_inputs": [
+        "consent",
+        "necessityOrRelation",
+        "exception"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "consent"
+              },
+              {
+                "var": "necessityOrRelation"
+              }
+            ]
+          },
+          {
+            "var": "exception"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app3_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying Australian law or court or tribunal order is an exception.",
+      "boolean_inputs": [
+        "requiredOrAuthorisedByLawOrOrder"
+      ],
+      "formula": {
+        "var": "requiredOrAuthorisedByLawOrOrder"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app3_general",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A permitted general situation is an exception.",
+      "boolean_inputs": [
+        "permittedGeneralSituation"
+      ],
+      "formula": {
+        "var": "permittedGeneralSituation"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app3_health",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A permitted health situation is an exception for an organisation.",
+      "boolean_inputs": [
+        "organisation",
+        "permittedHealthSituation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "permittedHealthSituation"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app3_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An enforcement body must reasonably believe the specified collection necessary or directly related to the applicable activities or functions.",
+      "boolean_inputs": [
+        "enforcementBody",
+        "immigrationDepartment",
+        "necessaryOrRelatedEnforcement",
+        "necessaryOrRelatedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enforcementBody"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "immigrationDepartment"
+                  },
+                  {
+                    "var": "necessaryOrRelatedEnforcement"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "immigrationDepartment"
+                    }
+                  },
+                  {
+                    "var": "necessaryOrRelatedFunctions"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app3_nonprofit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The non-profit route requires the information to relate to activities and solely to members or regular contacts.",
+      "boolean_inputs": [
+        "organisation",
+        "nonProfit",
+        "relatesToActivities",
+        "solelyMembersOrRegularContacts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "nonProfit"
+          },
+          {
+            "var": "relatesToActivities"
+          },
+          {
+            "var": "solelyMembersOrRegularContacts"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app3_means",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Collection means must be both lawful and fair.",
+      "boolean_inputs": [
+        "lawful",
+        "fair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawful"
+          },
+          {
+            "var": "fair"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app3_direct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Direct collection is the default. The consent and law routes apply to agencies, and unreasonable or impracticable direct collection is an alternative.",
+      "boolean_inputs": [
+        "fromIndividual",
+        "agency",
+        "individualConsents",
+        "legallyRequiredOrAuthorised",
+        "unreasonableOrImpracticable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fromIndividual"
+          },
+          {
+            "and": [
+              {
+                "var": "agency"
+              },
+              {
+                "or": [
+                  {
+                    "var": "individualConsents"
+                  },
+                  {
+                    "var": "legallyRequiredOrAuthorised"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "unreasonableOrImpracticable"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app3_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "This principle applies to solicited collection.",
+      "boolean_inputs": [
+        "solicited"
+      ],
+      "formula": {
+        "var": "solicited"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "3",
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information"
+    },
+    {
+      "id": "privacy_app4_assess",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Receipt without solicitation triggers the determination whether collection under APP 3 would have been possible.",
+      "boolean_inputs": [
+        "received",
+        "solicited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "not": {
+              "var": "solicited"
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "4",
+      "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information"
+    },
+    {
+      "id": "privacy_app4_assess_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The determination must occur within a reasonable period after receipt.",
+      "boolean_inputs": [
+        "assessmentRequired",
+        "withinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "assessmentRequired"
+            }
+          },
+          {
+            "var": "withinReasonablePeriod"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "4",
+      "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information"
+    },
+    {
+      "id": "privacy_app4_assess_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use or disclosure is permitted for the determination concerning unsolicited information.",
+      "boolean_inputs": [
+        "receivedUnsolicited",
+        "assessmentPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivedUnsolicited"
+          },
+          {
+            "var": "assessmentPurpose"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "4",
+      "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information"
+    },
+    {
+      "id": "privacy_app4_destroy_rule",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A finding of inability to collect and absence from a Commonwealth record trigger the destruction or de-identification rule.",
+      "boolean_inputs": [
+        "determinedCouldNotCollect",
+        "commonwealthRecord"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinedCouldNotCollect"
+          },
+          {
+            "not": {
+              "var": "commonwealthRecord"
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "4",
+      "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information"
+    },
+    {
+      "id": "privacy_app4_destroy_due",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Destruction or de-identification is required only if lawful and reasonable.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "lawful",
+        "reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "lawful"
+          },
+          {
+            "var": "reasonable"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "4",
+      "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information"
+    },
+    {
+      "id": "privacy_app4_destroy_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When due, destroy or de-identify as soon as practicable.",
+      "boolean_inputs": [
+        "due",
+        "asSoonPracticable",
+        "destroyed",
+        "deidentified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "due"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "asSoonPracticable"
+              },
+              {
+                "or": [
+                  {
+                    "var": "destroyed"
+                  },
+                  {
+                    "var": "deidentified"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "4",
+      "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information"
+    },
+    {
+      "id": "privacy_app4_later",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "APPs 5 to 13 apply as if collected under APP 3 when 4.3 does not apply.",
+      "boolean_inputs": [
+        "receivedUnsolicited",
+        "ruleApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivedUnsolicited"
+          },
+          {
+            "not": {
+              "var": "ruleApplies"
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "4",
+      "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information"
+    },
+    {
+      "id": "privacy_app5_steps",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On collection, reasonable steps if any must notify the individual or otherwise ensure awareness of reasonable matters.",
+      "boolean_inputs": [
+        "collected",
+        "reasonableStepsTaken"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "collected"
+            }
+          },
+          {
+            "var": "reasonableStepsTaken"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "5",
+      "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+      "extractor_version": 5,
+      "excerpt_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information"
+    },
+    {
+      "id": "privacy_app5_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice is at or before collection or, if impracticable then, as soon as practicable after.",
+      "boolean_inputs": [
+        "atOrBefore",
+        "practicableAtOrBefore",
+        "asSoonPracticableAfter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "atOrBefore"
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "practicableAtOrBefore"
+                }
+              },
+              {
+                "var": "asSoonPracticableAfter"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "5",
+      "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+      "extractor_version": 5,
+      "excerpt_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information"
+    },
+    {
+      "id": "privacy_app5_awareness",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notification and otherwise ensuring awareness are alternative means.",
+      "boolean_inputs": [
+        "notify",
+        "otherwiseEnsureAwareness"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "notify"
+          },
+          {
+            "var": "otherwiseEnsureAwareness"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "5",
+      "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+      "extractor_version": 5,
+      "excerpt_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information"
+    },
+    {
+      "id": "privacy_app5_circumstances",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Collection circumstances are a listed matter when collected from another person or the individual may be unaware.",
+      "boolean_inputs": [
+        "thirdParty",
+        "mayBeUnaware"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "thirdParty"
+          },
+          {
+            "var": "mayBeUnaware"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "5",
+      "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+      "extractor_version": 5,
+      "excerpt_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information"
+    },
+    {
+      "id": "privacy_app5_authority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The authority matter applies where Australian law or a court or tribunal order requires or authorises collection.",
+      "boolean_inputs": [
+        "legallyRequiredOrAuthorised"
+      ],
+      "formula": {
+        "var": "legallyRequiredOrAuthorised"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "5",
+      "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+      "extractor_version": 5,
+      "excerpt_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information"
+    },
+    {
+      "id": "privacy_app5_consequences",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The main consequences, if any, of non-collection are a listed matter.",
+      "boolean_inputs": [
+        "consequencesExist"
+      ],
+      "formula": {
+        "var": "consequencesExist"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "5",
+      "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+      "extractor_version": 5,
+      "excerpt_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information"
+    },
+    {
+      "id": "privacy_app5_recipients",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Usual recipients or their types are a listed matter.",
+      "boolean_inputs": [
+        "usualRecipientsExist"
+      ],
+      "formula": {
+        "var": "usualRecipientsExist"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "5",
+      "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+      "extractor_version": 5,
+      "excerpt_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information"
+    },
+    {
+      "id": "privacy_app5_overseas_countries",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Countries are a listed matter where overseas disclosure is likely and specifying them is practicable.",
+      "boolean_inputs": [
+        "overseasLikely",
+        "countriesPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "overseasLikely"
+          },
+          {
+            "var": "countriesPracticable"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "5",
+      "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+      "extractor_version": 5,
+      "excerpt_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information"
+    },
+    {
+      "id": "privacy_app5_matter_steps",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A listed matter is addressed when applicable and reasonable in the circumstances.",
+      "boolean_inputs": [
+        "applicable",
+        "reasonableToAddress",
+        "addressed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "applicable"
+                },
+                {
+                  "var": "reasonableToAddress"
+                }
+              ]
+            }
+          },
+          {
+            "var": "addressed"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "5",
+      "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+      "extractor_version": 5,
+      "excerpt_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information"
+    },
+    {
+      "id": "privacy_app6_secondary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Secondary use or disclosure is restricted unless consent or an applicable 6.2 or 6.3 ground applies; 6.3 is disclosure only.",
+      "boolean_inputs": [
+        "appEntity",
+        "holds",
+        "secondary",
+        "consent",
+        "ground62",
+        "ground63Disclosure"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "appEntity"
+                },
+                {
+                  "var": "holds"
+                },
+                {
+                  "var": "secondary"
+                }
+              ]
+            }
+          },
+          {
+            "var": "consent"
+          },
+          {
+            "var": "ground62"
+          },
+          {
+            "var": "ground63Disclosure"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app6_related",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reasonable expectation and the relevant relation to the primary purpose are both required.",
+      "boolean_inputs": [
+        "sensitive",
+        "expected",
+        "related",
+        "directlyRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "expected"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "sensitive"
+                  },
+                  {
+                    "var": "directlyRelated"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "sensitive"
+                    }
+                  },
+                  {
+                    "var": "related"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app6_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Required or authorised use or disclosure under Australian law or a court or tribunal order is a ground.",
+      "boolean_inputs": [
+        "requiredOrAuthorisedByLawOrOrder"
+      ],
+      "formula": {
+        "var": "requiredOrAuthorisedByLawOrOrder"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app6_general",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A permitted general situation is a ground.",
+      "boolean_inputs": [
+        "permittedGeneralSituation"
+      ],
+      "formula": {
+        "var": "permittedGeneralSituation"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app6_health",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A permitted health situation is a ground for an organisation.",
+      "boolean_inputs": [
+        "organisation",
+        "permittedHealthSituation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "permittedHealthSituation"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app6_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reasonable belief of necessity for enforcement-related activities is a ground.",
+      "boolean_inputs": [
+        "reasonablyBelievedNecessaryForEnforcementActivity"
+      ],
+      "formula": {
+        "var": "reasonablyBelievedNecessaryForEnforcementActivity"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app6_biometric",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The disclosure ground requires a non-enforcement agency, biometric information or templates, an enforcement recipient and compliance with guidelines.",
+      "boolean_inputs": [
+        "agency",
+        "enforcementBody",
+        "biometric",
+        "recipientEnforcementBody",
+        "guidelinesFollowed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agency"
+          },
+          {
+            "not": {
+              "var": "enforcementBody"
+            }
+          },
+          {
+            "var": "biometric"
+          },
+          {
+            "var": "recipientEnforcementBody"
+          },
+          {
+            "var": "guidelinesFollowed"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app6_deidentify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An organisation with a 16B(2) collection must take reasonable de-identification steps before the specified disclosure.",
+      "boolean_inputs": [
+        "organisation",
+        "section16B2Applied",
+        "disclosureUnder61Or62"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "section16B2Applied"
+          },
+          {
+            "var": "disclosureUnder61Or62"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app6_note",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use or disclosure under 6.2(e) requires a written note.",
+      "boolean_inputs": [
+        "usedOrDisclosedUnder62e"
+      ],
+      "formula": {
+        "var": "usedOrDisclosedUnder62e"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app6_related_body",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Collection from a related body corporate substitutes that body’s primary collection purpose for this principle.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "collectedFromRelatedBodyCorporate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "collectedFromRelatedBodyCorporate"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app6_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The principle excludes an organisation’s direct marketing and government related identifiers.",
+      "boolean_inputs": [
+        "organisation",
+        "directMarketing",
+        "governmentRelatedIdentifier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "or": [
+              {
+                "var": "directMarketing"
+              },
+              {
+                "var": "governmentRelatedIdentifier"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "6",
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information"
+    },
+    {
+      "id": "privacy_app7_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The principle applies to an organisation only to the extent the listed legislation does not apply.",
+      "boolean_inputs": [
+        "organisation",
+        "otherLawAppliesToExtent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "not": {
+              "var": "otherLawAppliesToExtent"
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_restriction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The restriction on direct marketing is subject to the exceptions in 7.2–7.5.",
+      "boolean_inputs": [
+        "applies",
+        "holdsInformation",
+        "directMarketing",
+        "route2",
+        "route3",
+        "route4",
+        "route5"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "applies"
+                },
+                {
+                  "var": "holdsInformation"
+                },
+                {
+                  "var": "directMarketing"
+                }
+              ]
+            }
+          },
+          {
+            "var": "route2"
+          },
+          {
+            "var": "route3"
+          },
+          {
+            "var": "route4"
+          },
+          {
+            "var": "route5"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_route72",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The first non-sensitive route requires collection from the individual, reasonable expectation, simple opt-out and no request.",
+      "boolean_inputs": [
+        "nonSensitive",
+        "collectedFromIndividual",
+        "reasonablyExpected",
+        "simpleOptOut",
+        "noOptOutRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonSensitive"
+          },
+          {
+            "var": "collectedFromIndividual"
+          },
+          {
+            "var": "reasonablyExpected"
+          },
+          {
+            "var": "simpleOptOut"
+          },
+          {
+            "var": "noOptOutRequest"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_origin73",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The origin is the individual without reasonable expectation, or another person.",
+      "boolean_inputs": [
+        "collectedFromIndividual",
+        "reasonablyExpected",
+        "collectedFromOther"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "collectedFromIndividual"
+              },
+              {
+                "not": {
+                  "var": "reasonablyExpected"
+                }
+              }
+            ]
+          },
+          {
+            "var": "collectedFromOther"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_consent73",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Consent or impracticability of obtaining it satisfies this condition.",
+      "boolean_inputs": [
+        "consent",
+        "consentImpracticable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consent"
+          },
+          {
+            "var": "consentImpracticable"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_route73",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The second non-sensitive route requires the origin and consent conditions, simple opt-out, prominent statement or other attention, and no opt-out request.",
+      "boolean_inputs": [
+        "nonSensitive",
+        "originCondition",
+        "consentCondition",
+        "simpleOptOut",
+        "prominentStatementOtherwiseAttention",
+        "noOptOutRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonSensitive"
+          },
+          {
+            "var": "originCondition"
+          },
+          {
+            "var": "consentCondition"
+          },
+          {
+            "var": "simpleOptOut"
+          },
+          {
+            "var": "prominentStatementOtherwiseAttention"
+          },
+          {
+            "var": "noOptOutRequest"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_route74",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sensitive information requires consent under this exception.",
+      "boolean_inputs": [
+        "sensitive",
+        "consent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sensitive"
+          },
+          {
+            "var": "consent"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_route75",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The provider exception requires collection for a Commonwealth contract obligation and use or disclosure necessary to meet it.",
+      "boolean_inputs": [
+        "contractedProvider",
+        "collectedForContractObligation",
+        "useNecessaryForObligation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractedProvider"
+          },
+          {
+            "var": "collectedForContractObligation"
+          },
+          {
+            "var": "useNecessaryForObligation"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_stop_own",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An individual may request cessation of the first organisation’s direct marketing.",
+      "boolean_inputs": [
+        "usesOrDiscloses",
+        "ownMarketing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "usesOrDiscloses"
+          },
+          {
+            "var": "ownMarketing"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_stop_facilitation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An individual may request cessation of use or disclosure facilitating others’ direct marketing.",
+      "boolean_inputs": [
+        "usesOrDiscloses",
+        "facilitatesOthers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "usesOrDiscloses"
+          },
+          {
+            "var": "facilitatesOthers"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_source_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Either marketing purpose permits a request for the source.",
+      "boolean_inputs": [
+        "usesOrDiscloses",
+        "ownMarketing",
+        "facilitatesOthers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "usesOrDiscloses"
+          },
+          {
+            "or": [
+              {
+                "var": "ownMarketing"
+              },
+              {
+                "var": "facilitatesOthers"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_no_charge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A request under 7.6 must be free to make and give effect to.",
+      "boolean_inputs": [
+        "validRequest",
+        "chargedForMaking",
+        "chargedForGivingEffect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "validRequest"
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "chargedForMaking"
+                },
+                {
+                  "var": "chargedForGivingEffect"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_stop_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Stop requests must be given effect within a reasonable period.",
+      "boolean_inputs": [
+        "validStopRequest",
+        "withinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "validStopRequest"
+            }
+          },
+          {
+            "var": "withinReasonablePeriod"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "privacy_app7_source_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The source must be notified within a reasonable period unless impracticable or unreasonable.",
+      "boolean_inputs": [
+        "validSourceRequest",
+        "impracticable",
+        "unreasonable",
+        "notifiedWithinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "validSourceRequest"
+            }
+          },
+          {
+            "var": "impracticable"
+          },
+          {
+            "var": "unreasonable"
+          },
+          {
+            "var": "notifiedWithinReasonablePeriod"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "7",
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "extractor_version": 5,
+      "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
     }
   ]
 }

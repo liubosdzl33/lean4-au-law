@@ -4254,7 +4254,7 @@ establish a conflict in the legislation.
 
 ## Privacy source links
 
-The [APP 1–2 and 8–13 source proofs](../docs/PRIVACY_SOURCE_LINKS.md) establish
+The [APP 1–13 source proofs](../docs/PRIVACY_SOURCE_LINKS.md) establish
 agreement between selected ledger gates and the existing privacy model.
 This closes a source-linking gap. It does not establish a new legal conclusion
 or resolve the supplied reasonableness and classification findings.
@@ -4262,3 +4262,8 @@ or resolve the supplied reasonableness and classification findings.
 The APP 1–2 bridge also checks policy content, automated-decision triggers and
 the anonymity option against the source-linked gates. These equivalence proofs
 use supplied legal findings and do not establish a statutory conflict.
+
+The collection and marketing bridges cover selected APP 3–7 gates, including
+unsolicited information, notice timing, secondary purposes and opt-out routes.
+The proofs compare supplied Boolean findings. They do not determine whether
+an exception applies to a real case or establish statutory consistency.

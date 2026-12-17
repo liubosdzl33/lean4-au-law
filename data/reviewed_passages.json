@@ -32289,6 +32289,176 @@
               "sha256": "2c341b4e041f8fbce1260036348d543370465299431c0b2437da8b484fb7ac6b"
             }
           }
+        },
+        "3": {
+          "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+          "text_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+          "passages": {
+            "3.1": {
+              "start": 132,
+              "end": 379,
+              "sha256": "f3f1d2d397edc351b2e1880054ab979e7811a084aff42e45eaf91013ef348750"
+            },
+            "3.2": {
+              "start": 380,
+              "end": 630,
+              "sha256": "e3bd2193aee17204001ac8e99f845290144dd96746841b9605d5c0ff4cfdde67"
+            },
+            "3.3": {
+              "start": 631,
+              "end": 1137,
+              "sha256": "6093e17a15a58e2261b187a5b8c295f50eb10346dd70b16ae6a95870fbd21391"
+            },
+            "3.4": {
+              "start": 1138,
+              "end": 2520,
+              "sha256": "fd11a3935cf2ac17235a94cbbd7d14aced2ccf48335c248c2d42ab7c9728da0c"
+            },
+            "3.5": {
+              "start": 2521,
+              "end": 2603,
+              "sha256": "c6117386ea34dd0acf4ea8a6d18e70328c0af5d48c1dd423a4b1200d7637689f"
+            },
+            "3.6": {
+              "start": 2604,
+              "end": 3099,
+              "sha256": "d071c69011fe8ffa8720a6887c40cbbeacf32a166fc08a194f96bb9743b585f8"
+            },
+            "3.7": {
+              "start": 3100,
+              "end": 3204,
+              "sha256": "49d220466d17a13df92843a4da423f86fb7a794ff191ffb1303c453864278c94"
+            }
+          }
+        },
+        "4": {
+          "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+          "text_sha256": "e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2",
+          "passages": {
+            "4.1": {
+              "start": 79,
+              "end": 419,
+              "sha256": "469d448b22aff99d9b768ffdf331ef0204eea4371d264238dc9deefbd8b80b2a"
+            },
+            "4.2": {
+              "start": 420,
+              "end": 549,
+              "sha256": "5bad6eadd7db127a61f0c52a8a71176e7c6fd6257511bf2989c2cc50e5aaa6e2"
+            },
+            "4.3": {
+              "start": 550,
+              "end": 886,
+              "sha256": "f9a87805809fa2089ccb9d221ed6c746f21939760f70d783becb1c2b9d251f78"
+            },
+            "4.4": {
+              "start": 887,
+              "end": 1123,
+              "sha256": "a4dd9c9208094108476b0e7448a20ed41b8dcdcfc9ae841b13958906d8455924"
+            }
+          }
+        },
+        "5": {
+          "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+          "text_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+          "passages": {
+            "5.1": {
+              "start": 88,
+              "end": 512,
+              "sha256": "2bc649ed125d3b858c545f9cef0fc36f1e90de3ea5a073317b2bd002aadd9cef"
+            },
+            "5.2": {
+              "start": 513,
+              "end": 2547,
+              "sha256": "6f6851bb2bef64dc6df01c9fae692d01bd59fe097686be1401d30500e08c88f9"
+            }
+          }
+        },
+        "6": {
+          "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+          "text_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+          "passages": {
+            "6.1": {
+              "start": 93,
+              "end": 668,
+              "sha256": "4293f1f3d2d8885317bc52d0640098cf8179e456b5f0a505fdd12260cab8438f"
+            },
+            "6.2": {
+              "start": 669,
+              "end": 1826,
+              "sha256": "852dd11b7602a8f839812bc644f76ca581b3ad4a49deca85d755ad4d97ea5c1a"
+            },
+            "6.3": {
+              "start": 1827,
+              "end": 2278,
+              "sha256": "292954f8197761fcb211e340f65ecf058163cd5c1c10810b46ca52e36b4abba9"
+            },
+            "6.4": {
+              "start": 2279,
+              "end": 2659,
+              "sha256": "4556d47f66eaf0926c8137d617471532b9d41ccdd078bc892b50139c9b4f4f6f"
+            },
+            "6.5": {
+              "start": 2660,
+              "end": 2843,
+              "sha256": "b52b2796a2f1e0721db12a6b308453812b62706cd06c5cb1af283a08fbe4c047"
+            },
+            "6.6": {
+              "start": 2844,
+              "end": 3166,
+              "sha256": "f99ff326be852a898ba9c0e235d3d3b013cf248441d001030d6683f3943239ab"
+            },
+            "6.7": {
+              "start": 3167,
+              "end": 3349,
+              "sha256": "a8b9b4fd1adf5771da370a6855c8ab930c27daa8fd5e37aede5b6908f5abb529"
+            }
+          }
+        },
+        "7": {
+          "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+          "text_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+          "passages": {
+            "7.1": {
+              "start": 67,
+              "end": 408,
+              "sha256": "f67569b36abb4f688c2b07d8563dfcba6168e5e9855c893baa7d94e6ea46a571"
+            },
+            "7.2": {
+              "start": 409,
+              "end": 1006,
+              "sha256": "94bb16b765a287225606f00873768d5dc42578c854aadbf6733e14529b881747"
+            },
+            "7.3": {
+              "start": 1007,
+              "end": 2136,
+              "sha256": "0b35ddc79510f7ef8a325a3ab7f8935e4fd16f61d68dde71a8b91af42fdde5d5"
+            },
+            "7.4": {
+              "start": 2137,
+              "end": 2410,
+              "sha256": "f36a3d17e280865226367bf9da6f153b42adfb6dc7408ddb959a4e1a97959ee4"
+            },
+            "7.5": {
+              "start": 2411,
+              "end": 2925,
+              "sha256": "f4b6db26dc0abbe2cc5fe6c805b2850cf1e728bff2a2df8453f0b68629aa74e3"
+            },
+            "7.6": {
+              "start": 2926,
+              "end": 3539,
+              "sha256": "edd094712a9b92ad5fdaca04e6f90a545cad65df12807cba531d4a921303e464"
+            },
+            "7.7": {
+              "start": 3540,
+              "end": 4158,
+              "sha256": "3ff7af859f74dbada7dee1f2ded1d7647fbc8f9e2e3ba64f0420a88e163d62cb"
+            },
+            "7.8": {
+              "start": 4159,
+              "end": 4483,
+              "sha256": "9b45508f64477fc284b34f418bd66584df481e2205db3253a4d6d1026297e369"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -32595,6 +32765,162 @@
         ],
         "privacy_app1_examples": [
           "1.9"
+        ],
+        "privacy_app3_agency_basis": [
+          "3.1"
+        ],
+        "privacy_app3_organisation_basis": [
+          "3.2"
+        ],
+        "privacy_app3_sensitive_consent": [
+          "3.3"
+        ],
+        "privacy_app3_law": [
+          "3.4"
+        ],
+        "privacy_app3_general": [
+          "3.4"
+        ],
+        "privacy_app3_health": [
+          "3.4"
+        ],
+        "privacy_app3_enforcement": [
+          "3.4"
+        ],
+        "privacy_app3_nonprofit": [
+          "3.4"
+        ],
+        "privacy_app3_means": [
+          "3.5"
+        ],
+        "privacy_app3_direct": [
+          "3.6"
+        ],
+        "privacy_app3_scope": [
+          "3.7"
+        ],
+        "privacy_app4_assess": [
+          "4.1"
+        ],
+        "privacy_app4_assess_time": [
+          "4.1"
+        ],
+        "privacy_app4_assess_use": [
+          "4.2"
+        ],
+        "privacy_app4_destroy_rule": [
+          "4.3"
+        ],
+        "privacy_app4_destroy_due": [
+          "4.3"
+        ],
+        "privacy_app4_destroy_action": [
+          "4.3"
+        ],
+        "privacy_app4_later": [
+          "4.4"
+        ],
+        "privacy_app5_steps": [
+          "5.1"
+        ],
+        "privacy_app5_time": [
+          "5.1"
+        ],
+        "privacy_app5_awareness": [
+          "5.1"
+        ],
+        "privacy_app5_circumstances": [
+          "5.2"
+        ],
+        "privacy_app5_authority": [
+          "5.2"
+        ],
+        "privacy_app5_consequences": [
+          "5.2"
+        ],
+        "privacy_app5_recipients": [
+          "5.2"
+        ],
+        "privacy_app5_overseas_countries": [
+          "5.2"
+        ],
+        "privacy_app5_matter_steps": [
+          "5.1"
+        ],
+        "privacy_app6_secondary": [
+          "6.1"
+        ],
+        "privacy_app6_related": [
+          "6.2"
+        ],
+        "privacy_app6_law": [
+          "6.2"
+        ],
+        "privacy_app6_general": [
+          "6.2"
+        ],
+        "privacy_app6_health": [
+          "6.2"
+        ],
+        "privacy_app6_enforcement": [
+          "6.2"
+        ],
+        "privacy_app6_biometric": [
+          "6.3"
+        ],
+        "privacy_app6_deidentify": [
+          "6.4"
+        ],
+        "privacy_app6_note": [
+          "6.5"
+        ],
+        "privacy_app6_related_body": [
+          "6.6"
+        ],
+        "privacy_app6_excluded": [
+          "6.7"
+        ],
+        "privacy_app7_applies": [
+          "7.8"
+        ],
+        "privacy_app7_restriction": [
+          "7.1"
+        ],
+        "privacy_app7_route72": [
+          "7.2"
+        ],
+        "privacy_app7_origin73": [
+          "7.3"
+        ],
+        "privacy_app7_consent73": [
+          "7.3"
+        ],
+        "privacy_app7_route73": [
+          "7.3"
+        ],
+        "privacy_app7_route74": [
+          "7.4"
+        ],
+        "privacy_app7_route75": [
+          "7.5"
+        ],
+        "privacy_app7_stop_own": [
+          "7.6"
+        ],
+        "privacy_app7_stop_facilitation": [
+          "7.6"
+        ],
+        "privacy_app7_source_request": [
+          "7.6"
+        ],
+        "privacy_app7_no_charge": [
+          "7.7"
+        ],
+        "privacy_app7_stop_response": [
+          "7.7"
+        ],
+        "privacy_app7_source_response": [
+          "7.7"
         ]
       }
     }

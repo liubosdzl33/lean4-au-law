@@ -1,0 +1,229 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "5",
+  "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+  "provision_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "5.1": {
+      "start": 88,
+      "end": 512,
+      "sha256": "2bc649ed125d3b858c545f9cef0fc36f1e90de3ea5a073317b2bd002aadd9cef"
+    },
+    "5.2": {
+      "start": 513,
+      "end": 2547,
+      "sha256": "6f6851bb2bef64dc6df01c9fae692d01bd59fe097686be1401d30500e08c88f9"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app5_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "collected",
+        "reasonableStepsTaken"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "collected"
+            }
+          },
+          {
+            "var": "reasonableStepsTaken"
+          }
+        ]
+      },
+      "review_note": "On collection, reasonable steps if any must notify the individual or otherwise ensure awareness of reasonable matters.",
+      "passage_ids": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "privacy_app5_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "atOrBefore",
+        "practicableAtOrBefore",
+        "asSoonPracticableAfter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "atOrBefore"
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "practicableAtOrBefore"
+                }
+              },
+              {
+                "var": "asSoonPracticableAfter"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Notice is at or before collection or, if impracticable then, as soon as practicable after.",
+      "passage_ids": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "privacy_app5_awareness",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notify",
+        "otherwiseEnsureAwareness"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "notify"
+          },
+          {
+            "var": "otherwiseEnsureAwareness"
+          }
+        ]
+      },
+      "review_note": "Notification and otherwise ensuring awareness are alternative means.",
+      "passage_ids": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "privacy_app5_circumstances",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "thirdParty",
+        "mayBeUnaware"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "thirdParty"
+          },
+          {
+            "var": "mayBeUnaware"
+          }
+        ]
+      },
+      "review_note": "Collection circumstances are a listed matter when collected from another person or the individual may be unaware.",
+      "passage_ids": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "privacy_app5_authority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "legallyRequiredOrAuthorised"
+      ],
+      "formula": {
+        "var": "legallyRequiredOrAuthorised"
+      },
+      "review_note": "The authority matter applies where Australian law or a court or tribunal order requires or authorises collection.",
+      "passage_ids": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "privacy_app5_consequences",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "consequencesExist"
+      ],
+      "formula": {
+        "var": "consequencesExist"
+      },
+      "review_note": "The main consequences, if any, of non-collection are a listed matter.",
+      "passage_ids": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "privacy_app5_recipients",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "usualRecipientsExist"
+      ],
+      "formula": {
+        "var": "usualRecipientsExist"
+      },
+      "review_note": "Usual recipients or their types are a listed matter.",
+      "passage_ids": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "privacy_app5_overseas_countries",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "overseasLikely",
+        "countriesPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "overseasLikely"
+          },
+          {
+            "var": "countriesPracticable"
+          }
+        ]
+      },
+      "review_note": "Countries are a listed matter where overseas disclosure is likely and specifying them is practicable.",
+      "passage_ids": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "privacy_app5_matter_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "applicable",
+        "reasonableToAddress",
+        "addressed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "applicable"
+                },
+                {
+                  "var": "reasonableToAddress"
+                }
+              ]
+            }
+          },
+          {
+            "var": "addressed"
+          }
+        ]
+      },
+      "review_note": "A listed matter is addressed when applicable and reasonable in the circumstances.",
+      "passage_ids": [
+        "5.1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "7829177aba60205e5e0bf11a4f9173a2e4950544722185e0883a931529a88088",
+  "lean_sha256": "28b05a1fc0e059c2cb6e0e50acc25d7a07f87f66b05cd4ebe1f6213366df53d0",
+  "usage": {
+    "attempts": 14,
+    "missing_usage": 0,
+    "prompt_tokens": 12300,
+    "generated_tokens": 3234,
+    "model_elapsed_ms": 44330.2
+  },
+  "comparisons": [
+    {
+      "section": "363",
+      "status": "unreviewed",
+      "assumptions": "Goods are left on the premises. Findings are reasonably believed; depreciation is complete or substantial.",
+      "assignments": 64,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "agreement_ends": true,
+            "not_personal_documents_or_money": true,
+            "market_value_less_than_prescribed": false,
+            "storage_unhealthy_or_unsafe": false,
+            "storage_causes_depreciation": false,
+            "cost_more_than_proceeds": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_ends": true,
+            "not_personal_documents_or_money": true,
+            "market_value_less_than_prescribed": false,
+            "storage_unhealthy_or_unsafe": false,
+            "storage_causes_depreciation": true,
+            "cost_more_than_proceeds": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_ends": true,
+            "not_personal_documents_or_money": true,
+            "market_value_less_than_prescribed": false,
+            "storage_unhealthy_or_unsafe": false,
+            "storage_causes_depreciation": true,
+            "cost_more_than_proceeds": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_ends": true,
+            "not_personal_documents_or_money": true,
+            "market_value_less_than_prescribed": false,
+            "storage_unhealthy_or_unsafe": true,
+            "storage_causes_depreciation": false,
+            "cost_more_than_proceeds": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_ends": true,
+            "not_personal_documents_or_money": true,
+            "market_value_less_than_prescribed": false,
+            "storage_unhealthy_or_unsafe": true,
+            "storage_causes_depreciation": false,
+            "cost_more_than_proceeds": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_ends": true,
+            "not_personal_documents_or_money": true,
+            "market_value_less_than_prescribed": false,
+            "storage_unhealthy_or_unsafe": true,
+            "storage_causes_depreciation": true,
+            "cost_more_than_proceeds": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_ends": true,
+            "not_personal_documents_or_money": true,
+            "market_value_less_than_prescribed": false,
+            "storage_unhealthy_or_unsafe": true,
+            "storage_causes_depreciation": true,
+            "cost_more_than_proceeds": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_ends": true,
+            "not_personal_documents_or_money": true,
+            "market_value_less_than_prescribed": true,
+            "storage_unhealthy_or_unsafe": false,
+            "storage_causes_depreciation": false,
+            "cost_more_than_proceeds": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "364",
+      "status": "unreviewed",
+      "assumptions": "The document is in scope, the period is current, and any recipient under (2)(a) or (b) can be located.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "365",
+      "status": "unreviewed",
+      "assumptions": "The interested person is dissatisfied and the handling is after the agreement ended; ongoing handling is included.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "365A",
+      "status": "unreviewed",
+      "assumptions": "Information is in a document; the explanation meets the statutory standard and available correct information is given.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "tells_tenant_false_misleading": true,
+            "correct_information_available": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "365B",
+      "status": "unreviewed",
+      "assumptions": "No acceptable offers is equivalent to no offers in this restricted domain; the contract concerns these premises.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "365C",
+      "status": "unreviewed",
+      "assumptions": "The change of use did not happen; the flag concerns the reasons it did not happen.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "365D",
+      "status": "unreviewed",
+      "assumptions": "Inability to occupy is absent. The offer flag means no offer until after the need ended; vacancy lasts to acceptance.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

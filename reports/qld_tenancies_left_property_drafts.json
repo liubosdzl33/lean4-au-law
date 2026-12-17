@@ -1,0 +1,945 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "363": "When may the former lessor dispose of goods under subsection 363(2)?",
+      "364": "When must a document be given to the public trustee?",
+      "365": "When may an interested person apply about goods left on premises?",
+      "365A": "When does the exception in subsection 365A(3) apply?",
+      "365B": "When is the defence to the sale-related letting prohibition established?",
+      "365C": "When is the change-of-use defence established?",
+      "365D": "When is the owner-occupation defence established?"
+    }
+  },
+  "drafts": {
+    "363": {
+      "binding": {
+        "section": "363",
+        "text_sha256": "90d35db2831ad042a35dfb818ae1b6c92aa5923113be602f19951a8a8b57a39e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5009.03,
+            "prompt_sha256": "ad51438db35db057cef8be011c40226ccc310839bafbb1bac50e011144f9768b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1564,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 318,
+            "load_duration_ns": 135237590
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_dispose_of_goods",
+        "meaning": "true means the former lessor is permitted to sell or dispose of the goods under subsection 363(2) as described",
+        "inputs": [
+          "agreement_ends",
+          "not_personal_documents_or_money",
+          "market_value_less_than_prescribed",
+          "storage_unhealthy_or_unsafe",
+          "storage_causes_depreciation",
+          "cost_more_than_proceeds"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_ends",
+              "value": true
+            },
+            {
+              "input": "not_personal_documents_or_money",
+              "value": true
+            },
+            {
+              "input": "market_value_less_than_prescribed",
+              "value": true
+            },
+            {
+              "input": "storage_unhealthy_or_unsafe",
+              "value": true
+            },
+            {
+              "input": "storage_causes_depreciation",
+              "value": true
+            },
+            {
+              "input": "cost_more_than_proceeds",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L9, L11, L15, L16, L17",
+        "limitations": [
+          "does not model the requirement for the former lessor to believe on reasonable grounds",
+          "does not model the requirement for the goods to be left on the premises",
+          "does not model the requirement for the agreement to end",
+          "does not model the requirement for the goods not to be personal documents or money"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_ends"
+          },
+          {
+            "var": "not_personal_documents_or_money"
+          },
+          {
+            "var": "market_value_less_than_prescribed"
+          },
+          {
+            "var": "storage_unhealthy_or_unsafe"
+          },
+          {
+            "var": "storage_causes_depreciation"
+          },
+          {
+            "var": "cost_more_than_proceeds"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 69,
+        "end": 976,
+        "sha256": "21d8310c0f240dd9d86d0d8a01d16557c7194a01e831bc32a5908643d9f4fd25",
+        "truth_table_rows": 64,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L9",
+          "L11",
+          "L15",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_dispose_of_goods (arg_agreement_ends arg_not_personal_documents_or_money arg_market_value_less_than_prescribed arg_storage_unhealthy_or_unsafe arg_storage_causes_depreciation arg_cost_more_than_proceeds : Bool) : Bool :=\n  (arg_agreement_ends && arg_not_personal_documents_or_money && arg_market_value_less_than_prescribed && arg_storage_unhealthy_or_unsafe && arg_storage_causes_depreciation && arg_cost_more_than_proceeds)\ntheorem candidate_may_dispose_of_goods_has_true_case : candidate_may_dispose_of_goods true true true true true true = true := by decide\ntheorem candidate_may_dispose_of_goods_has_false_case : candidate_may_dispose_of_goods false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "364": {
+      "binding": {
+        "section": "364",
+        "text_sha256": "1b8e81bea3239031802a652982cbdc1fac794e87ba84d2892e8f4f1bdc40e828"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2530.96,
+            "prompt_sha256": "2797c83b83a15e57dc961d55359bb0a5837ad0ca68cba281f540dd9f69e44076",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 933,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 132772285
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_give_to_public_trustee",
+        "meaning": "true means the former lessor or agent must give the document to the public trustee",
+        "inputs": [
+          "neither_a_nor_b_applies",
+          "required_period"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "neither_a_nor_b_applies",
+              "value": true
+            },
+            {
+              "input": "required_period",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L40, L41, L42",
+        "limitations": [
+          "does_not_cover_situations_where_the_document_is_given_directly_to_the_owner_or_former_tenant",
+          "does_not_cover_the_case_where_the_former_lessor_or_agent_does_not_know_where_the_former_tenant_or_owner_is"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "neither_a_nor_b_applies"
+          },
+          {
+            "var": "required_period"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 756,
+        "end": 2442,
+        "sha256": "a7843c65fe4223e294afb6e7cfea883c11d32985071eaa5eec19db9447ec4855",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L40",
+          "L41",
+          "L42"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_give_to_public_trustee (arg_neither_a_nor_b_applies arg_required_period : Bool) : Bool :=\n  (arg_neither_a_nor_b_applies && arg_required_period)\ntheorem candidate_must_give_to_public_trustee_has_true_case : candidate_must_give_to_public_trustee true true = true := by decide\ntheorem candidate_must_give_to_public_trustee_has_false_case : candidate_must_give_to_public_trustee false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "365": {
+      "binding": {
+        "section": "365",
+        "text_sha256": "49415b170d13139417cef7354ac2bf107ee0a2fcd7e33d6404d53e125a0f1498"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2732.64,
+            "prompt_sha256": "f0c1abcfd64423aac2f84307114ec5f1c58fef1bfb387a94e3fe9cb78986d000",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 661,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 131556067
+          }
+        }
+      ],
+      "candidate": {
+        "name": "apply_about_goods_left",
+        "meaning": "true means the interested person may apply to a tribunal for an order under this section",
+        "inputs": [
+          "interested_person",
+          "former_lessor_dealt_with_goods",
+          "residential_tenancy_ended"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "interested_person",
+              "value": true
+            },
+            {
+              "input": "former_lessor_dealt_with_goods",
+              "value": true
+            },
+            {
+              "input": "residential_tenancy_ended",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4, L5",
+        "limitations": [
+          "does not model the nature of the goods",
+          "does not model the tribunal's discretion in making orders",
+          "does not model the definition of 'interested person' in full",
+          "does not model the compensation criteria"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "interested_person"
+          },
+          {
+            "var": "former_lessor_dealt_with_goods"
+          },
+          {
+            "var": "residential_tenancy_ended"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 314,
+        "sha256": "60d41705dade84f8d864634bc5e05fc29f961ee7d0cd27ce10b5d9bd8bcc7aff",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_apply_about_goods_left (arg_interested_person arg_former_lessor_dealt_with_goods arg_residential_tenancy_ended : Bool) : Bool :=\n  (arg_interested_person && arg_former_lessor_dealt_with_goods && arg_residential_tenancy_ended)\ntheorem candidate_apply_about_goods_left_has_true_case : candidate_apply_about_goods_left true true true = true := by decide\ntheorem candidate_apply_about_goods_left_has_false_case : candidate_apply_about_goods_left false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "365A": {
+      "binding": {
+        "section": "365A",
+        "text_sha256": "e0f6f6269a3f7b882c171ae2934a99a6809239287c3860ee67eca88c69ae3e55"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3019.6,
+            "prompt_sha256": "57e63e4ca5b1c457842d31a50925a0567d4cbaea3396f10c177bc2c2da3ea400",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 658,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 125769574
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exception_applies",
+        "meaning": "true means the lessor or lessor’s agent has, or can reasonably obtain, the correct information and tells the tenant, to the best of their ability, how the document is false or misleading",
+        "inputs": [
+          "tells_tenant_false_misleading",
+          "correct_information_available"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tells_tenant_false_misleading",
+              "value": true
+            },
+            {
+              "input": "correct_information_available",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L15, L22, L23",
+        "limitations": [
+          "the reasonableness of obtaining correct information is not modeled",
+          "the definition of 'material particular' is not modeled",
+          "the intent of the lessor or agent is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tells_tenant_false_misleading"
+          },
+          {
+            "var": "correct_information_available"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 800,
+        "end": 1403,
+        "sha256": "ca96585144bd4c02aab00cd1c719b21e6ee82e5bf7a526135e036b2910eeaa29",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L15",
+          "L22",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exception_applies (arg_tells_tenant_false_misleading arg_correct_information_available : Bool) : Bool :=\n  (arg_tells_tenant_false_misleading && arg_correct_information_available)\ntheorem candidate_exception_applies_has_true_case : candidate_exception_applies true true = true := by decide\ntheorem candidate_exception_applies_has_false_case : candidate_exception_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "365B": {
+      "binding": {
+        "section": "365B",
+        "text_sha256": "639be310035102b0937c4485af7b541bce577d3e01c0a5028f0eb64c6479e3a9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4790.94,
+            "prompt_sha256": "2dc69eadd74f34abf32f5c7af548578ceb993af8d29e021050fbf9666aab63ca",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 575,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 291,
+            "load_duration_ns": 130065706
+          },
+          "candidate": {
+            "name": "defence_established",
+            "meaning": "true means the lessor has proven one of the conditions in subsection (2)(a) or (2)(b) to establish the defence",
+            "inputs": [
+              "genuinely_made_available",
+              "no_offers_received",
+              "contract_entered",
+              "contract_ended",
+              "premises_not_sold"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "genuinely_made_available",
+                  "value": true
+                },
+                {
+                  "input": "no_offers_received",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "contract_entered",
+                  "value": true
+                },
+                {
+                  "input": "contract_ended",
+                  "value": true
+                },
+                {
+                  "input": "premises_not_sold",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11, L12, L16, L17, L18, L19, L20, L21",
+            "limitations": [
+              "Does not model the legal burden of proof",
+              "Does not model the definition of 'genuinely made available for sale'",
+              "Does not model the definition of 'acceptable offers'",
+              "Does not model the definition of 'contract ended without premises being sold'"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2878.87,
+            "prompt_sha256": "5ddbf51472018a35052de5536866f7de1200a8b062dff8b0efd440789e8d0360",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 875,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 255,
+            "load_duration_ns": 137178059
+          },
+          "candidate": {
+            "name": "defence_established",
+            "meaning": "true means the lessor has proven one of the conditions in subsection (2)(a) or (2)(b) to establish the defence",
+            "inputs": [
+              "genuinely_made_available",
+              "no_offers_received",
+              "contract_entered",
+              "contract_ended",
+              "premises_not_sold"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "genuinely_made_available",
+                  "value": true
+                },
+                {
+                  "input": "no_offers_received",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "contract_entered",
+                  "value": true
+                },
+                {
+                  "input": "contract_ended",
+                  "value": true
+                },
+                {
+                  "input": "premises_not_sold",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11, L12, L16, L17, L18, L19, L20, L21",
+            "limitations": [
+              "Does not model the legal burden of proof",
+              "Does not model the definition of 'genuinely made available for sale'",
+              "Does not model the definition of 'acceptable offers'",
+              "Does not model the definition of 'contract ended without premises being sold'"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3354.92,
+            "prompt_sha256": "5ddbf51472018a35052de5536866f7de1200a8b062dff8b0efd440789e8d0360",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 875,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 255,
+            "load_duration_ns": 130584994
+          },
+          "candidate": {
+            "name": "defence_established",
+            "meaning": "true means the lessor has proven one of the conditions in subsection (2)(a) or (2)(b) to establish the defence",
+            "inputs": [
+              "genuinely_made_available",
+              "no_offers_received",
+              "contract_entered",
+              "contract_ended",
+              "premises_not_sold"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "genuinely_made_available",
+                  "value": true
+                },
+                {
+                  "input": "no_offers_received",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "contract_entered",
+                  "value": true
+                },
+                {
+                  "input": "contract_ended",
+                  "value": true
+                },
+                {
+                  "input": "premisses_not_sold",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11, L12, L16, L17, L18, L19, L20, L21",
+            "limitations": [
+              "Does not model the legal burden of proof",
+              "Does not model the definition of 'genuinely made available for sale'",
+              "Does not model the definition of 'acceptable offers'",
+              "Does not model the definition of 'contract ended without premises being sold'"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2561.8,
+            "prompt_sha256": "bf745b5af385f38ac12212123cdf2f7dd2553f14bd996de041b3ea5c0248dd32",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 899,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 227,
+            "load_duration_ns": 133837252
+          }
+        }
+      ],
+      "candidate": {
+        "name": "defence_established",
+        "meaning": "true means the lessor has proven one of the conditions in subsection (2)(a) or (2)(b) to establish the defence",
+        "inputs": [
+          "genuinely_made_available",
+          "no_offers_received",
+          "contract_entered",
+          "contract_ended",
+          "premises_not_sold"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "genuinely_made_available",
+              "value": true
+            },
+            {
+              "input": "no_offers_received",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "contract_entered",
+              "value": true
+            },
+            {
+              "input": "contract_ended",
+              "value": true
+            },
+            {
+              "input": "premises_not_sold",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10, L11",
+        "limitations": [
+          "Does not model the legal burden of proof",
+          "Does not model the definition of 'genuinely made available for sale'",
+          "Does not model the definition of 'acceptable offers'",
+          "Does not model the definition of 'contract ended without premises being sold'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "genuinely_made_available"
+              },
+              {
+                "var": "no_offers_received"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "contract_entered"
+              },
+              {
+                "var": "contract_ended"
+              },
+              {
+                "var": "premises_not_sold"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 490,
+        "end": 690,
+        "sha256": "30d9df2b566556043602ba44801791c62d832f7e69c1db16c97b57c813b864d9",
+        "truth_table_rows": 32,
+        "true_rows": 11,
+        "line_ids": [
+          "L9",
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_defence_established (arg_genuinely_made_available arg_no_offers_received arg_contract_entered arg_contract_ended arg_premises_not_sold : Bool) : Bool :=\n  ((arg_genuinely_made_available && arg_no_offers_received) || (arg_contract_entered && arg_contract_ended && arg_premises_not_sold))\ntheorem candidate_defence_established_has_true_case : candidate_defence_established false false true true true = true := by decide\ntheorem candidate_defence_established_has_false_case : candidate_defence_established false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "365C": {
+      "binding": {
+        "section": "365C",
+        "text_sha256": "28c85449c43259ea21e5407026143d3d85aa501a250e9962858130007efce906"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1925.25,
+            "prompt_sha256": "ea0c69db3225de1050dca1fe5b46700d5888f234bbfb1aeedf8284bef46a363b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 504,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 131176073
+          }
+        }
+      ],
+      "candidate": {
+        "name": "change_of_use_defence_established",
+        "meaning": "true means the lessor proves the change of use did not happen for reasons beyond their control",
+        "inputs": [
+          "reasons_beyond_lessors_control"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasons_beyond_lessors_control",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13, L14, L15",
+        "limitations": [
+          "the specific nature of 'reasons beyond the lessor’s control' is not modeled",
+          "the burden of proof and standard of proof are not modeled",
+          "the context of 'change of use' is not fully modeled"
+        ]
+      },
+      "formula": {
+        "var": "reasons_beyond_lessors_control"
+      },
+      "evidence": {
+        "start": 824,
+        "end": 1033,
+        "sha256": "75dc532b8c6a86187f462b46469dd7673d86704065cd195996c0eea3915ace24",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L13",
+          "L14",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_change_of_use_defence_established (arg_reasons_beyond_lessors_control : Bool) : Bool :=\n  arg_reasons_beyond_lessors_control\ntheorem candidate_change_of_use_defence_established_has_true_case : candidate_change_of_use_defence_established true = true := by decide\ntheorem candidate_change_of_use_defence_established_has_false_case : candidate_change_of_use_defence_established false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "365D": {
+      "binding": {
+        "section": "365D",
+        "text_sha256": "d59f1ec00053537d8e1d87d495137ab1d7da914dfbf09de9466fc17a5cff89e6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2532.49,
+            "prompt_sha256": "48c9281552cccc8cc921dc6bbe2a6758c6dbacca69d11ec000bc794c66abc5a0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 742,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 228,
+            "load_duration_ns": 130671435
+          },
+          "candidate": {
+            "name": "owner_occupation_defence_established",
+            "meaning": "true means the lessor has met all three conditions in subsection (2) of s 365D",
+            "inputs": [
+              "intended_occupant_need_ended",
+              "lessor_offered_after_need_ended",
+              "premises_vacant_between_vacating_and_offer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "intended_occupant_need_ended",
+                  "value": true
+                },
+                {
+                  "input": "lessor_offered_after_need_ended",
+                  "value": true
+                },
+                {
+                  "input": "premises_vacant_between_vacating_and_offer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11, L12, L13, L14, L15, L16, L17",
+            "limitations": [
+              "the intended occupant's identity and relationship to the lessor is not modeled",
+              "the definition of 'need to occupy' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3596.06,
+            "prompt_sha256": "3963ab68055bb248b1b67af9cb463e4e37d96da8038be95585ab185fdb9e2d28",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1002,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 133348984
+          },
+          "candidate": {
+            "name": "owner_occupation_defence_established",
+            "meaning": "true means the lessor has met all three conditions in subsection (2) of s 365D",
+            "inputs": [
+              "intended_occupant_need_ended",
+              "lessor_offered_after_need_ended",
+              "premises_vacant_between_vacating_and_offer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "intended_occupant_need_ended",
+                  "value": true
+                },
+                {
+                  "input": "less,or_offered_after_need_ended",
+                  "value": true
+                },
+                {
+                  "input": "premises_vacant_between_vacating_and_offer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11, L12, L13, L14, L15, L16, L17",
+            "limitations": [
+              "the intended occupant's identity and relationship to the lessor is not modeled",
+              "the definition of 'need to occupy' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2872.22,
+            "prompt_sha256": "f3c46c3330d1e7e6c3a01d9c9014b3d32d8a9629790256635eedb6ec453cbd48",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1003,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 242,
+            "load_duration_ns": 137966610
+          },
+          "candidate": {
+            "name": "owner_occupation_defence_established",
+            "meaning": "true means the lessor has met all three conditions in subsection (2) of s 365D",
+            "inputs": [
+              "intended_occupant_need_ended",
+              "lessor_offered_after_need_ended",
+              "premises_vacant_between_vacating_and_offer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "intended_occupant_need_ended",
+                  "value": true
+                },
+                {
+                  "input": "lessor_offered_after_need_ended",
+                  "value": true
+                },
+                {
+                  "input": "premises_vacant_between_vacating_and_offer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11, L12, L13, L14, L15, L16, L17",
+            "limitations": [
+              "the intended occupant's identity and relationship to the lessor is not modeled",
+              "the definition of 'need to occupy' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2372.08,
+            "prompt_sha256": "2d05e9e9cfd31bd710df99c3f9c25847b6d58ecc9cdf25ecffde04b1edba4c4b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1026,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 128809790
+          },
+          "candidate": {
+            "name": "owner_occupation_defence_established",
+            "meaning": "true means the lessor has met all three conditions in subsection (2) of s 365D",
+            "inputs": [
+              "intended_occupant_need_ended",
+              "lessor_offered_after_need_ended",
+              "premises_vacant_between_vacating_and_offer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "intended_occupant_need_ended",
+                  "value": true
+                },
+                {
+                  "input": "less,or_offered_after_need_ended",
+                  "value": true
+                },
+                {
+                  "input": "premises_vacant_between_vacating_and_offer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11",
+            "limitations": [
+              "the intended occupant's identity and relationship to the lessor is not modeled",
+              "the definition of 'need to occupy' is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4153.34,
+            "prompt_sha256": "af7b880edfbc9f2d63e5e9e635382b46a6407445645cea23ef1607dce76d6dec",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 983,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 131517378
+          }
+        }
+      ],
+      "candidate": {
+        "name": "owner_occupation_defence_established",
+        "meaning": "true means the lessor has met all three conditions in subsection (2) of s 365D",
+        "inputs": [
+          "intended_occupant_need_ended",
+          "lessor_offered_after_need_ended",
+          "premises_vacant_between_vacating_and_offer"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "intended_occupant_need_ended",
+              "value": true
+            },
+            {
+              "input": "lessor_offered_after_need_ended",
+              "value": true
+            },
+            {
+              "input": "premises_vacant_between_vacating_and_offer",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10, L11",
+        "limitations": [
+          "the intended occupant's identity and relationship to the lessor is not modeled",
+          "the definition of 'need to occupy' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "intended_occupant_need_ended"
+          },
+          {
+            "var": "lessor_offered_after_need_ended"
+          },
+          {
+            "var": "premises_vacant_between_vacating_and_offer"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 473,
+        "end": 659,
+        "sha256": "7179ea9ac19ec376fd04957fabd5f8eaef914a7a6a8db2ca6e82d18dd085d463",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_owner_occupation_defence_established (arg_intended_occupant_need_ended arg_lessor_offered_after_need_ended arg_premises_vacant_between_vacating_and_offer : Bool) : Bool :=\n  (arg_intended_occupant_need_ended && arg_lessor_offered_after_need_ended && arg_premises_vacant_between_vacating_and_offer)\ntheorem candidate_owner_occupation_defence_established_has_true_case : candidate_owner_occupation_defence_established true true true = true := by decide\ntheorem candidate_owner_occupation_defence_established_has_false_case : candidate_owner_occupation_defence_established false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

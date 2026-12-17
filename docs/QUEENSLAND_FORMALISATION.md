@@ -596,3 +596,24 @@ and 25.31 seconds of model-call time. Section 357A was recovered from a saved
 candidate by normalizing an uppercase identifier. Section 358 differed on
 one assignment under the stated handover assumption. The remaining comparisons
 agreed on their restricted domains.
+
+
+## Left property and notice offences
+
+[LeftPropertyAndNotices.lean](../LeanAuLaw/Queensland/LeftPropertyAndNotices.lean)
+covers selected rules in sections 363–365D. It distinguishes goods from
+personal documents and money, routes documents by known ownership and location,
+and checks notice exceptions and the sale, change-of-use and occupation
+defences. Reasonable beliefs, prescribed thresholds and calendar periods
+are supplied. Defence facts are treated as proved for the comparison.
+
+Run `python3 tools/draft_queensland.py --source tenancies --left-property`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_left_property --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_left_property_comparisons.json).
+
+Qwen3 8B recorded 14 attempts, 12,300 prompt tokens, 3,234 generated tokens
+and 44.33 seconds of model-call time, including retries. Sections 363 and
+365A differ on some assignments. The comparison assumes the stated
+ownership, document, notice and defence findings. Section 365B's comparison
+excludes cases with only unacceptable offers.

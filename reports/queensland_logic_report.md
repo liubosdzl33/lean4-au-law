@@ -463,3 +463,12 @@ rent-gap caps, review deadline and mitigation bound. The
 [restricted comparisons](qld_compensation_comparisons.json) find one differing
 assignment for section 358 under the stated handover assumption. The draft
 difference does not establish a conflict between statutory provisions.
+
+
+## Queensland left property and notices
+
+The [left-property model](../LeanAuLaw/Queensland/LeftPropertyAndNotices.lean)
+checks selected rules in sections 363–365D. The
+[restricted comparisons](qld_left_property_comparisons.json) identify differences
+in sections 363 and 365A. They use supplied beliefs and legal findings.
+The differences concern draft encodings and do not establish statutory conflicts.

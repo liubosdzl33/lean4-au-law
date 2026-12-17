@@ -472,6 +472,20 @@ _rooming["pairs"].extend(zip(
     ["358", "359", "360", "361", "362", "363"],
 ))
 
+_rooming["headings"].update({
+    "364": "Documents left on premises",
+    "365": "Application about goods left on premises",
+    "365A": "False or misleading information in notice to leave",
+    "365B": "Lessor must not let premises for 6 months after ending",
+    "365C": "Lessor must not let premises for 6 months after ending",
+    "365D": "Lessor must not let premises for 6 months after ending",
+    "366": "Ending of rooming accommodation agreements",
+})
+_rooming["pairs"].extend(zip(
+    ["363", "364", "365", "365A", "365B", "365C", "365D"],
+    ["364", "365", "365A", "365B", "365C", "365D", "366"],
+))
+
 
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
@@ -506,6 +520,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
         pattern = rf"^[ \t]*{number}[ \t]+{re.escape(title)}[^\n]*"
         matches = [m for m in re.finditer(pattern, text, re.M) if ". . ." not in m.group()
                    and not re.search(r"\s{2,}\d+\s*$", m.group())]
+        if number in {"365B", "365C", "365D"}:
+            matches = [m for m in matches if m.group().rstrip().endswith("after ending")]
         # The contents entry wraps before its page number for section 13B.
         if number == "13B":
             matches = [m for m in matches if m.group().rstrip().endswith("of")]

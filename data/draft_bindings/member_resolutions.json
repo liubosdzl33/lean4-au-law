@@ -1,0 +1,107 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/member_resolutions/249N.json",
+      "reviewed_rule": "corp_member_resolution_eligible",
+      "variables": [
+        "fivePercentVotes",
+        "applicableMemberCountMet"
+      ],
+      "candidate_bindings": {
+        "voting_percentage_met": {
+          "var": "fivePercentVotes"
+        },
+        "member_count_met": {
+          "var": "applicableMemberCountMet"
+        }
+      },
+      "reviewed_bindings": {
+        "fivePercentVotes": {
+          "var": "fivePercentVotes"
+        },
+        "applicableMemberCountMet": {
+          "var": "applicableMemberCountMet"
+        }
+      },
+      "assumptions": "The model inputs mean the 5% route and the applicable member-count route respectively. They are independent supplied findings."
+    },
+    {
+      "candidate": "reports/candidates/member_resolutions/249O.json",
+      "reviewed_rule": "corp_member_resolution_notice_excused",
+      "variables": [
+        "over1000Words",
+        "defamatory",
+        "membersBearExpenses",
+        "sufficientSumGiven"
+      ],
+      "candidate_bindings": {
+        "resolution_more_than_1000_words": {
+          "var": "over1000Words"
+        },
+        "resolution_defamatory": {
+          "var": "defamatory"
+        },
+        "members_bear_expenses": {
+          "var": "membersBearExpenses"
+        },
+        "members_give_sufficient_payment": {
+          "var": "sufficientSumGiven"
+        }
+      },
+      "reviewed_bindings": {
+        "over1000Words": {
+          "var": "over1000Words"
+        },
+        "defamatory": {
+          "var": "defamatory"
+        },
+        "membersBearExpenses": {
+          "var": "membersBearExpenses"
+        },
+        "sufficientSumGiven": {
+          "var": "sufficientSumGiven"
+        }
+      },
+      "assumptions": "The draft payment input is read as a reasonably sufficient sum. No other notice exception is considered."
+    },
+    {
+      "candidate": "reports/candidates/member_resolutions/249P.json",
+      "reviewed_rule": "corp_member_statement_distribution_excused",
+      "variables": [
+        "over1000Words",
+        "defamatory",
+        "membersBearExpenses",
+        "sufficientSumGiven"
+      ],
+      "candidate_bindings": {
+        "statement_length_exceeds": {
+          "var": "over1000Words"
+        },
+        "statement_defamatory": {
+          "var": "defamatory"
+        },
+        "members_cover_expenses": {
+          "var": "membersBearExpenses"
+        },
+        "sum_reasonably_sufficient": {
+          "var": "sufficientSumGiven"
+        }
+      },
+      "reviewed_bindings": {
+        "over1000Words": {
+          "var": "over1000Words"
+        },
+        "defamatory": {
+          "var": "defamatory"
+        },
+        "membersBearExpenses": {
+          "var": "membersBearExpenses"
+        },
+        "sufficientSumGiven": {
+          "var": "sufficientSumGiven"
+        }
+      },
+      "assumptions": "The draft length input means more than 1,000 words. Members cover expenses is interpreted as responsibility for expenses, and the sum is reasonably sufficient."
+    }
+  ]
+}

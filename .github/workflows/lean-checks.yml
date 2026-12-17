@@ -38,6 +38,11 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check member resolution and statement rules
+        run: |
+          python3 -m tools.check_member_resolutions --check --verify-lean
+          python3 -m tools.check_member_resolution_drafts --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/member_resolutions.json --output reports/member_resolutions_bindings.json --check
       - name: Check Northern Territory inventory and commencement scenarios
         run: |
           python3 tools/inventory_northern_territory.py --check

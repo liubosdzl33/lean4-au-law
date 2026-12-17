@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:03:31.940876+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "249N",
+  "provision_key": "v3:6a842c9f34e6ded8b46df4d29e4e20d61093561278d9cdbacebef5f09fae3f07",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249N Members’ resolutions",
+  "extractor_version": 5,
+  "provision_sha256": "3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7",
+  "focus": "1",
+  "focus_span": {
+    "start": 26,
+    "end": 295,
+    "sha256": "aba4b76517abc4ddb35de2a09ed17f209a1c44131b67965a6c3bd816fe48f113"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Return true when the members meet either voting percentage or applicable member-count eligibility under subsection 1. Treat the prescribed count as an external finding.",
+  "usage": {
+    "elapsed_ms": 1886.72,
+    "prompt_sha256": "a8ef3c0d2a572854dcd2635c997d86c4accf7d9853b381817a56c62d53207bdc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 395,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 144555422
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1886.72,
+        "prompt_sha256": "a8ef3c0d2a572854dcd2635c997d86c4accf7d9853b381817a56c62d53207bdc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 395,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 144555422
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_propose_resolution",
+    "meaning": "true means the members meet either voting percentage or member-count eligibility",
+    "inputs": [
+      "voting_percentage_met",
+      "member_count_met"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "voting_percentage_met",
+          "value": true
+        },
+        {
+          "input": "member_count_met",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "voting_percentage_met",
+          "value": true
+        },
+        {
+          "input": "member_count_met",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "prescribed count is an external finding",
+      "does not model the actual process of giving notice"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "voting_percentage_met"
+          },
+          {
+            "var": "member_count_met"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "voting_percentage_met"
+          },
+          {
+            "var": "member_count_met"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 26,
+    "end": 294,
+    "sha256": "f3117385e82757ef6354922ae67718a73c177b26ebacbcfe76f45bf059a9faa6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

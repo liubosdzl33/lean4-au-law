@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:03:50.893571+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "249P",
+  "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed",
+  "extractor_version": 5,
+  "provision_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+  "focus": "9",
+  "focus_span": {
+    "start": 1921,
+    "end": 2273,
+    "sha256": "d8358392fbb190c806474e90635cf0dff169ab57a757d99508224931c4aa2794"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Return true when the company need not comply under subsection 9. Distinguish the word limit, defamation and expense-based exception.",
+  "usage": {
+    "elapsed_ms": 3299.88,
+    "prompt_sha256": "badd2cee479622ff8275f9d7476eaf1eae60e8828fb37ed0b885c5199a0ccc1d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 406,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 221,
+    "load_duration_ns": 127711519
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3299.88,
+        "prompt_sha256": "badd2cee479622ff8275f9d7476eaf1eae60e8828fb37ed0b885c5199a0ccc1d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 406,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 221,
+        "load_duration_ns": 127711519
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "comply_exempt_sub9",
+    "meaning": "true means the company is exempt from complying with the request under subsection 9",
+    "inputs": [
+      "statement_length_exceeds",
+      "statement_defamatory",
+      "members_cover_expenses",
+      "sum_reasonably_sufficient"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "statement_length_exceeds",
+          "value": true
+        },
+        {
+          "input": "statement_defamatory",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "members_cover_expenses",
+          "value": true
+        },
+        {
+          "input": "sum_reasonably_sufficient",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the legal definition of 'defamatory' or 'reasonably sufficient'",
+      "does not model the context of 'expenses of the distribution'",
+      "does not model the full legal interpretation of 'need not comply'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "statement_length_exceeds"
+          },
+          {
+            "var": "statement_defamatory"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "members_cover_expenses"
+          },
+          {
+            "var": "sum_reasonably_sufficient"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1921,
+    "end": 2273,
+    "sha256": "d8358392fbb190c806474e90635cf0dff169ab57a757d99508224931c4aa2794"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

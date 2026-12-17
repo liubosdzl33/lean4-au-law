@@ -6,6 +6,16 @@ Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
 
+## Members’ resolutions and statements
+
+The [member resolutions model](../docs/MEMBER_RESOLUTIONS.md) passes 1,604
+synthetic comparisons. The [local draft comparisons](member_resolutions_bindings.json)
+show 18 differences across 36 assignments for three proposed gates. They
+include confusing alternative eligibility routes with cumulative conditions
+and reversing the sufficient-payment exception. These are draft encoding
+errors under the supplied mappings. They do not establish a contradiction
+in the legislation.
+
 ## Corporations Act meeting routes
 
 The [meeting model](../docs/CORPORATE_MEETINGS.md) checks 6,895 synthetic

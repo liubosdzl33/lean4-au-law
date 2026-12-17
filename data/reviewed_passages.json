@@ -4261,6 +4261,124 @@
               "sha256": "5430f386926cde517c294a3ca86419e7e0272724eb9a7f8a76ee9fb707042252"
             }
           }
+        },
+        "249N": {
+          "provision_key": "v3:6a842c9f34e6ded8b46df4d29e4e20d61093561278d9cdbacebef5f09fae3f07",
+          "text_sha256": "3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7",
+          "passages": {
+            "249N(1)": {
+              "start": 26,
+              "end": 294,
+              "sha256": "f3117385e82757ef6354922ae67718a73c177b26ebacbcfe76f45bf059a9faa6"
+            },
+            "249N(1A)": {
+              "start": 295,
+              "end": 608,
+              "sha256": "addbeeac10862829433230e935fea65467e411b91860c8bf5115cff0e86188af"
+            },
+            "249N(2)": {
+              "start": 609,
+              "end": 772,
+              "sha256": "9eac4b2c7b80a92ab7b35bf68dcc4689e8743fcf2064446ecd590d1a20701118"
+            },
+            "249N(3)": {
+              "start": 773,
+              "end": 920,
+              "sha256": "8c857c9603ebc41f4396b5eb2a280301216a621a86e386d4243fa1932fe50fca"
+            },
+            "249N(4)": {
+              "start": 921,
+              "end": 1041,
+              "sha256": "4adab6499639711324707307571ef3c4a7afca20434fc84aa283f13039b83669"
+            }
+          }
+        },
+        "249O": {
+          "provision_key": "v3:f367db5a4d92c99d34e0a4216caf377f7e8c73120c7571ba6eae7f8173202310",
+          "text_sha256": "c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442",
+          "passages": {
+            "249O(1)": {
+              "start": 51,
+              "end": 246,
+              "sha256": "fda6cbe942e8d4748cab20a32d3ff297d720983e23eb73a665cbc7b7f5aaf1e0"
+            },
+            "249O(2)": {
+              "start": 247,
+              "end": 423,
+              "sha256": "b9b442544dd80582d715678ad6de09154e84edaa65868574d4e0a28064775595"
+            },
+            "249O(3)": {
+              "start": 424,
+              "end": 607,
+              "sha256": "85e068779026ac69b25832306eae346d92599cc318feba31bc1ce45daa4cc3a7"
+            },
+            "249O(4)": {
+              "start": 608,
+              "end": 955,
+              "sha256": "b3aa31b6e2223ca778e39dd02385c2418c568741d3426afddd885dd11c5207a1"
+            },
+            "249O(5)": {
+              "start": 956,
+              "end": 1295,
+              "sha256": "d82b9a4bdeb8fe40ff6fd067dc91defb45c3821cb79010c3e465f58e0bdeff19"
+            }
+          }
+        },
+        "249P": {
+          "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+          "text_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+          "passages": {
+            "249P(1)": {
+              "start": 43,
+              "end": 311,
+              "sha256": "5c0c153788a8863f08d1eb7ff9a7d6edd7f7a46e40c3bc2cc7511e2502d26b40"
+            },
+            "249P(2)": {
+              "start": 312,
+              "end": 491,
+              "sha256": "06e5796f1e22757f575e8b8ded08112299ab957032fa121d8fefec5ad919af75"
+            },
+            "249P(2A)": {
+              "start": 492,
+              "end": 805,
+              "sha256": "4e4be40a0d64bc93daee068d431a69df3156fecf2ffb9b84d8fbc9c68ae8fa47"
+            },
+            "249P(3)": {
+              "start": 806,
+              "end": 926,
+              "sha256": "852fc8f8f59dff2d989839a5f39ca3768d1a8e528feb10be91ada2bd9f1a5475"
+            },
+            "249P(4)": {
+              "start": 927,
+              "end": 1076,
+              "sha256": "1d2fa6dbb60dfeb5a8798b815e48b98eda83643ed77bfc5ba6652197dc7cd784"
+            },
+            "249P(5)": {
+              "start": 1077,
+              "end": 1205,
+              "sha256": "a8c2ebcefda7a8d63f7220e961ca7f0bb66bcba8af2afad7827e150185a19cee"
+            },
+            "249P(6)": {
+              "start": 1206,
+              "end": 1427,
+              "sha256": "439daf13af1538cb5f183ddbff22bd2027c510661165b2d1ce766d83a8d7732f"
+            },
+            "249P(7)": {
+              "start": 1428,
+              "end": 1598,
+              "sha256": "42b499644794d43368d9c788813ee8295d765d7e457495803096c1ccf937b969"
+            },
+            "249P(8)": {
+              "start": 1599,
+              "end": 1920,
+              "sha256": "a82517644f4e7a6906ac0d2d400b2a4c96d11a1404a78e6b56665de264faa5bc"
+            },
+            "249P(9)": {
+              "start": 1921,
+              "end": 2273,
+              "sha256": "d8358392fbb190c806474e90635cf0dff169ab57a757d99508224931c4aa2794"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -5326,6 +5444,60 @@
         ],
         "corp_meeting_listed_constitution_override": [
           "249HA(3)"
+        ],
+        "corp_member_resolution_eligible": [
+          "249N(1)"
+        ],
+        "corp_member_resolution_notice_form": [
+          "249N(2)"
+        ],
+        "corp_member_resolution_copies": [
+          "249N(3)"
+        ],
+        "corp_member_resolution_vote_time": [
+          "249N(4)"
+        ],
+        "corp_member_resolution_next_meeting": [
+          "249O(1)"
+        ],
+        "corp_member_resolution_distribution": [
+          "249O(2)"
+        ],
+        "corp_member_resolution_company_cost": [
+          "249O(3)"
+        ],
+        "corp_member_resolution_members_cost": [
+          "249O(4)"
+        ],
+        "corp_member_resolution_notice_excused": [
+          "249O(5)"
+        ],
+        "corp_member_statement_subject": [
+          "249P(1)"
+        ],
+        "corp_member_statement_eligible": [
+          "249P(2)"
+        ],
+        "corp_member_statement_request_form": [
+          "249P(3)"
+        ],
+        "corp_member_statement_copies": [
+          "249P(4)"
+        ],
+        "corp_member_statement_vote_time": [
+          "249P(5)"
+        ],
+        "corp_member_statement_distribution": [
+          "249P(6)"
+        ],
+        "corp_member_statement_company_cost": [
+          "249P(7)"
+        ],
+        "corp_member_statement_members_cost": [
+          "249P(8)"
+        ],
+        "corp_member_statement_distribution_excused": [
+          "249P(9)"
         ]
       }
     },

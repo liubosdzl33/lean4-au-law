@@ -1,0 +1,10 @@
+{
+  "module": "LeanAuLaw.Commonwealth.MemberResolutions",
+  "finite_comparisons": {
+    "requests": 1536,
+    "exceptions": 64,
+    "expenses": 4
+  },
+  "generated_lean_sha256": "4f4b59de73fbb2ced967241cb9e9079e95ff00f55c82d6e13df802299a80f2f2",
+  "limits": "Synthetic supplied facts. Applicable member thresholds, defamation, reasonable expenses and timing require external findings."
+}

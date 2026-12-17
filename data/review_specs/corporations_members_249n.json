@@ -1,0 +1,129 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249N",
+  "provision_key": "v3:6a842c9f34e6ded8b46df4d29e4e20d61093561278d9cdbacebef5f09fae3f07",
+  "provision_sha256": "3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249N(1)": {
+      "start": 26,
+      "end": 294,
+      "sha256": "f3117385e82757ef6354922ae67718a73c177b26ebacbcfe76f45bf059a9faa6"
+    },
+    "249N(1A)": {
+      "start": 295,
+      "end": 608,
+      "sha256": "addbeeac10862829433230e935fea65467e411b91860c8bf5115cff0e86188af"
+    },
+    "249N(2)": {
+      "start": 609,
+      "end": 772,
+      "sha256": "9eac4b2c7b80a92ab7b35bf68dcc4689e8743fcf2064446ecd590d1a20701118"
+    },
+    "249N(3)": {
+      "start": 773,
+      "end": 920,
+      "sha256": "8c857c9603ebc41f4396b5eb2a280301216a621a86e386d4243fa1932fe50fca"
+    },
+    "249N(4)": {
+      "start": 921,
+      "end": 1041,
+      "sha256": "4adab6499639711324707307571ef3c4a7afca20434fc84aa283f13039b83669"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_member_resolution_eligible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fivePercentVotes",
+        "applicableMemberCountMet"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fivePercentVotes"
+          },
+          {
+            "var": "applicableMemberCountMet"
+          }
+        ]
+      },
+      "review_note": "Members may give notice if they hold at least 5% of votes on the resolution or meet the applicable member count. Subsection (1A) can change the count.",
+      "passage_ids": [
+        "249N(1)"
+      ]
+    },
+    {
+      "id": "corp_member_resolution_notice_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "written",
+        "setsOutResolution",
+        "signedByProposingMembers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "setsOutResolution"
+          },
+          {
+            "var": "signedByProposingMembers"
+          }
+        ]
+      },
+      "review_note": "The notice must be written, set out the proposed resolution and be signed by the proposing members.",
+      "passage_ids": [
+        "249N(2)"
+      ]
+    },
+    {
+      "id": "corp_member_resolution_copies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "separateCopies",
+        "identicalWording"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "separateCopies"
+            }
+          },
+          {
+            "var": "identicalWording"
+          }
+        ]
+      },
+      "review_note": "Separate signing copies must use identical wording.",
+      "passage_ids": [
+        "249N(3)"
+      ]
+    },
+    {
+      "id": "corp_member_resolution_vote_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "measuredAtMidnightBeforeNotice"
+      ],
+      "formula": {
+        "var": "measuredAtMidnightBeforeNotice"
+      },
+      "review_note": "Measure the members’ percentage of votes at midnight before they give notice.",
+      "passage_ids": [
+        "249N(4)"
+      ]
+    }
+  ]
+}

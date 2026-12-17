@@ -361,3 +361,5 @@ import LeanAuLaw.SouthAustralia.FreedomOfInformationPrinciples
 import LeanAuLaw.SouthAustralia.FreedomOfInformationFees
 
 import LeanAuLaw.Commonwealth.CorporateMeetings
+
+import LeanAuLaw.Commonwealth.MemberResolutions

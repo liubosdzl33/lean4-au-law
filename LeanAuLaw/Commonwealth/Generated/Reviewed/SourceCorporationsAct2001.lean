@@ -6924,6 +6924,351 @@ theorem corp_meeting_listed_constitution_override_depends_on_listed :
 theorem corp_meeting_listed_constitution_override_rejecting_assignment :
     corp_meeting_listed_constitution_override false = false := rfl
 
+/- Reviewed on 2026-12-18. Members may give notice if they hold at least 5% of votes on the resolution or meet the applicable member count. Subsection (1A) can change the count.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249N Members’ resolutions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7. -/
+def corp_member_resolution_eligible (fivePercentVotes applicableMemberCountMet : Bool) : Bool :=
+  (fivePercentVotes || applicableMemberCountMet)
+theorem corp_member_resolution_eligible_satisfying_assignment :
+    corp_member_resolution_eligible false true = true := rfl
+theorem corp_member_resolution_eligible_depends_on_fivePercentVotes :
+    (corp_member_resolution_eligible false false = false) ∧
+      corp_member_resolution_eligible true false = true := by constructor <;> rfl
+theorem corp_member_resolution_eligible_depends_on_applicableMemberCountMet :
+    (corp_member_resolution_eligible false false = false) ∧
+      corp_member_resolution_eligible false true = true := by constructor <;> rfl
+theorem corp_member_resolution_eligible_rejecting_assignment :
+    corp_member_resolution_eligible false false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice must be written, set out the proposed resolution and be signed by the proposing members.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249N Members’ resolutions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7. -/
+def corp_member_resolution_notice_form (written setsOutResolution signedByProposingMembers : Bool) : Bool :=
+  (written && setsOutResolution && signedByProposingMembers)
+theorem corp_member_resolution_notice_form_satisfying_assignment :
+    corp_member_resolution_notice_form true true true = true := rfl
+theorem corp_member_resolution_notice_form_depends_on_written :
+    (corp_member_resolution_notice_form false true true = false) ∧
+      corp_member_resolution_notice_form true true true = true := by constructor <;> rfl
+theorem corp_member_resolution_notice_form_depends_on_setsOutResolution :
+    (corp_member_resolution_notice_form true false true = false) ∧
+      corp_member_resolution_notice_form true true true = true := by constructor <;> rfl
+theorem corp_member_resolution_notice_form_depends_on_signedByProposingMembers :
+    (corp_member_resolution_notice_form true true false = false) ∧
+      corp_member_resolution_notice_form true true true = true := by constructor <;> rfl
+theorem corp_member_resolution_notice_form_rejecting_assignment :
+    corp_member_resolution_notice_form false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Separate signing copies must use identical wording.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249N Members’ resolutions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7. -/
+def corp_member_resolution_copies (separateCopies identicalWording : Bool) : Bool :=
+  ((!separateCopies) || identicalWording)
+theorem corp_member_resolution_copies_satisfying_assignment :
+    corp_member_resolution_copies false false = true := rfl
+theorem corp_member_resolution_copies_depends_on_separateCopies :
+    (corp_member_resolution_copies false false = true) ∧
+      corp_member_resolution_copies true false = false := by constructor <;> rfl
+theorem corp_member_resolution_copies_depends_on_identicalWording :
+    (corp_member_resolution_copies true false = false) ∧
+      corp_member_resolution_copies true true = true := by constructor <;> rfl
+theorem corp_member_resolution_copies_rejecting_assignment :
+    corp_member_resolution_copies true false = false := rfl
+
+/- Reviewed on 2026-12-18. Measure the members’ percentage of votes at midnight before they give notice.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249N Members’ resolutions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7. -/
+def corp_member_resolution_vote_time (measuredAtMidnightBeforeNotice : Bool) : Bool :=
+  measuredAtMidnightBeforeNotice
+theorem corp_member_resolution_vote_time_satisfying_assignment :
+    corp_member_resolution_vote_time true = true := rfl
+theorem corp_member_resolution_vote_time_depends_on_measuredAtMidnightBeforeNotice :
+    (corp_member_resolution_vote_time false = false) ∧
+      corp_member_resolution_vote_time true = true := by constructor <;> rfl
+theorem corp_member_resolution_vote_time_rejecting_assignment :
+    corp_member_resolution_vote_time false = false := rfl
+
+/- Reviewed on 2026-12-18. A resolution under 249N is considered at the next general meeting occurring more than two months after notice is given.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442. -/
+def corp_member_resolution_next_meeting (valid249NNotice nextGeneralMeeting moreThanTwoMonthsAfterNotice : Bool) : Bool :=
+  (valid249NNotice && nextGeneralMeeting && moreThanTwoMonthsAfterNotice)
+theorem corp_member_resolution_next_meeting_satisfying_assignment :
+    corp_member_resolution_next_meeting true true true = true := rfl
+theorem corp_member_resolution_next_meeting_depends_on_valid249NNotice :
+    (corp_member_resolution_next_meeting false true true = false) ∧
+      corp_member_resolution_next_meeting true true true = true := by constructor <;> rfl
+theorem corp_member_resolution_next_meeting_depends_on_nextGeneralMeeting :
+    (corp_member_resolution_next_meeting true false true = false) ∧
+      corp_member_resolution_next_meeting true true true = true := by constructor <;> rfl
+theorem corp_member_resolution_next_meeting_depends_on_moreThanTwoMonthsAfterNotice :
+    (corp_member_resolution_next_meeting true true false = false) ∧
+      corp_member_resolution_next_meeting true true true = true := by constructor <;> rfl
+theorem corp_member_resolution_next_meeting_rejecting_assignment :
+    corp_member_resolution_next_meeting false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Notice of the resolution is given to all members in the same way as meeting notice, at the same time or as soon as practicable afterwards.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442. -/
+def corp_member_resolution_distribution (noticeUnder249N allMembers sameWay sameTimeOrAsSoonAsPracticableAfter : Bool) : Bool :=
+  (noticeUnder249N && allMembers && sameWay && sameTimeOrAsSoonAsPracticableAfter)
+theorem corp_member_resolution_distribution_satisfying_assignment :
+    corp_member_resolution_distribution true true true true = true := rfl
+theorem corp_member_resolution_distribution_depends_on_noticeUnder249N :
+    (corp_member_resolution_distribution false true true true = false) ∧
+      corp_member_resolution_distribution true true true true = true := by constructor <;> rfl
+theorem corp_member_resolution_distribution_depends_on_allMembers :
+    (corp_member_resolution_distribution true false true true = false) ∧
+      corp_member_resolution_distribution true true true true = true := by constructor <;> rfl
+theorem corp_member_resolution_distribution_depends_on_sameWay :
+    (corp_member_resolution_distribution true true false true = false) ∧
+      corp_member_resolution_distribution true true true true = true := by constructor <;> rfl
+theorem corp_member_resolution_distribution_depends_on_sameTimeOrAsSoonAsPracticableAfter :
+    (corp_member_resolution_distribution true true true false = false) ∧
+      corp_member_resolution_distribution true true true true = true := by constructor <;> rfl
+theorem corp_member_resolution_distribution_rejecting_assignment :
+    corp_member_resolution_distribution false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The company bears the cost if it receives the notice in time to send it with the meeting notice.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442. -/
+def corp_member_resolution_company_cost (receivedInTime : Bool) : Bool :=
+  receivedInTime
+theorem corp_member_resolution_company_cost_satisfying_assignment :
+    corp_member_resolution_company_cost true = true := rfl
+theorem corp_member_resolution_company_cost_depends_on_receivedInTime :
+    (corp_member_resolution_company_cost false = false) ∧
+      corp_member_resolution_company_cost true = true := by constructor <;> rfl
+theorem corp_member_resolution_company_cost_rejecting_assignment :
+    corp_member_resolution_company_cost false = false := rfl
+
+/- Reviewed on 2026-12-18. For late notice, requesting members are jointly and individually liable for reasonably incurred expenses, subject to a general-meeting resolution that the company pay.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442. -/
+def corp_member_resolution_members_cost (receivedInTime companyResolvedToPay : Bool) : Bool :=
+  ((!receivedInTime) && (!companyResolvedToPay))
+theorem corp_member_resolution_members_cost_satisfying_assignment :
+    corp_member_resolution_members_cost false false = true := rfl
+theorem corp_member_resolution_members_cost_depends_on_receivedInTime :
+    (corp_member_resolution_members_cost false false = true) ∧
+      corp_member_resolution_members_cost true false = false := by constructor <;> rfl
+theorem corp_member_resolution_members_cost_depends_on_companyResolvedToPay :
+    (corp_member_resolution_members_cost false false = true) ∧
+      corp_member_resolution_members_cost false true = false := by constructor <;> rfl
+theorem corp_member_resolution_members_cost_rejecting_assignment :
+    corp_member_resolution_members_cost false true = false := rfl
+
+/- Reviewed on 2026-12-18. The company need not give notice for a resolution over 1,000 words or defamatory, or when members bear expenses and have not provided a reasonably sufficient sum.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442. -/
+def corp_member_resolution_notice_excused (over1000Words defamatory membersBearExpenses sufficientSumGiven : Bool) : Bool :=
+  (over1000Words || defamatory || (membersBearExpenses && (!sufficientSumGiven)))
+theorem corp_member_resolution_notice_excused_satisfying_assignment :
+    corp_member_resolution_notice_excused false false true false = true := rfl
+theorem corp_member_resolution_notice_excused_depends_on_over1000Words :
+    (corp_member_resolution_notice_excused false false false false = false) ∧
+      corp_member_resolution_notice_excused true false false false = true := by constructor <;> rfl
+theorem corp_member_resolution_notice_excused_depends_on_defamatory :
+    (corp_member_resolution_notice_excused false false false false = false) ∧
+      corp_member_resolution_notice_excused false true false false = true := by constructor <;> rfl
+theorem corp_member_resolution_notice_excused_depends_on_membersBearExpenses :
+    (corp_member_resolution_notice_excused false false false false = false) ∧
+      corp_member_resolution_notice_excused false false true false = true := by constructor <;> rfl
+theorem corp_member_resolution_notice_excused_depends_on_sufficientSumGiven :
+    (corp_member_resolution_notice_excused false false true false = true) ∧
+      corp_member_resolution_notice_excused false false true true = false := by constructor <;> rfl
+theorem corp_member_resolution_notice_excused_rejecting_assignment :
+    corp_member_resolution_notice_excused false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The statement concerns a proposed general-meeting resolution or another matter properly considered at a general meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0. -/
+def corp_member_statement_subject (aboutProposedResolution properOtherMeetingMatter : Bool) : Bool :=
+  (aboutProposedResolution || properOtherMeetingMatter)
+theorem corp_member_statement_subject_satisfying_assignment :
+    corp_member_statement_subject false true = true := rfl
+theorem corp_member_statement_subject_depends_on_aboutProposedResolution :
+    (corp_member_statement_subject false false = false) ∧
+      corp_member_statement_subject true false = true := by constructor <;> rfl
+theorem corp_member_statement_subject_depends_on_properOtherMeetingMatter :
+    (corp_member_statement_subject false false = false) ∧
+      corp_member_statement_subject false true = true := by constructor <;> rfl
+theorem corp_member_statement_subject_rejecting_assignment :
+    corp_member_statement_subject false false = false := rfl
+
+/- Reviewed on 2026-12-18. The request needs at least 5% of votes on the resolution or the applicable number of voting members, normally 100 subject to regulations under (2A).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0. -/
+def corp_member_statement_eligible (fivePercentVotes applicableMemberCountMet : Bool) : Bool :=
+  (fivePercentVotes || applicableMemberCountMet)
+theorem corp_member_statement_eligible_satisfying_assignment :
+    corp_member_statement_eligible false true = true := rfl
+theorem corp_member_statement_eligible_depends_on_fivePercentVotes :
+    (corp_member_statement_eligible false false = false) ∧
+      corp_member_statement_eligible true false = true := by constructor <;> rfl
+theorem corp_member_statement_eligible_depends_on_applicableMemberCountMet :
+    (corp_member_statement_eligible false false = false) ∧
+      corp_member_statement_eligible false true = true := by constructor <;> rfl
+theorem corp_member_statement_eligible_rejecting_assignment :
+    corp_member_statement_eligible false false = false := rfl
+
+/- Reviewed on 2026-12-18. The request must be written, signed by the requesting members and given to the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0. -/
+def corp_member_statement_request_form (written signedByRequestingMembers givenToCompany : Bool) : Bool :=
+  (written && signedByRequestingMembers && givenToCompany)
+theorem corp_member_statement_request_form_satisfying_assignment :
+    corp_member_statement_request_form true true true = true := rfl
+theorem corp_member_statement_request_form_depends_on_written :
+    (corp_member_statement_request_form false true true = false) ∧
+      corp_member_statement_request_form true true true = true := by constructor <;> rfl
+theorem corp_member_statement_request_form_depends_on_signedByRequestingMembers :
+    (corp_member_statement_request_form true false true = false) ∧
+      corp_member_statement_request_form true true true = true := by constructor <;> rfl
+theorem corp_member_statement_request_form_depends_on_givenToCompany :
+    (corp_member_statement_request_form true true false = false) ∧
+      corp_member_statement_request_form true true true = true := by constructor <;> rfl
+theorem corp_member_statement_request_form_rejecting_assignment :
+    corp_member_statement_request_form false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Separate signing copies must have identical wording.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0. -/
+def corp_member_statement_copies (separateCopies identicalWording : Bool) : Bool :=
+  ((!separateCopies) || identicalWording)
+theorem corp_member_statement_copies_satisfying_assignment :
+    corp_member_statement_copies false false = true := rfl
+theorem corp_member_statement_copies_depends_on_separateCopies :
+    (corp_member_statement_copies false false = true) ∧
+      corp_member_statement_copies true false = false := by constructor <;> rfl
+theorem corp_member_statement_copies_depends_on_identicalWording :
+    (corp_member_statement_copies true false = false) ∧
+      corp_member_statement_copies true true = true := by constructor <;> rfl
+theorem corp_member_statement_copies_rejecting_assignment :
+    corp_member_statement_copies true false = false := rfl
+
+/- Reviewed on 2026-12-18. Measure the vote percentage at midnight before the request is given to the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0. -/
+def corp_member_statement_vote_time (measuredAtMidnightBeforeRequest : Bool) : Bool :=
+  measuredAtMidnightBeforeRequest
+theorem corp_member_statement_vote_time_satisfying_assignment :
+    corp_member_statement_vote_time true = true := rfl
+theorem corp_member_statement_vote_time_depends_on_measuredAtMidnightBeforeRequest :
+    (corp_member_statement_vote_time false = false) ∧
+      corp_member_statement_vote_time true = true := by constructor <;> rfl
+theorem corp_member_statement_vote_time_rejecting_assignment :
+    corp_member_statement_vote_time false = false := rfl
+
+/- Reviewed on 2026-12-18. After receiving a qualifying request, distribute the statement to all members with meeting notice or as soon as practicable afterwards in the same way, subject to (9).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0. -/
+def corp_member_statement_distribution (validRequest allMembers sameWay sameTimeOrAsSoonAsPracticableAfter : Bool) : Bool :=
+  (validRequest && allMembers && sameWay && sameTimeOrAsSoonAsPracticableAfter)
+theorem corp_member_statement_distribution_satisfying_assignment :
+    corp_member_statement_distribution true true true true = true := rfl
+theorem corp_member_statement_distribution_depends_on_validRequest :
+    (corp_member_statement_distribution false true true true = false) ∧
+      corp_member_statement_distribution true true true true = true := by constructor <;> rfl
+theorem corp_member_statement_distribution_depends_on_allMembers :
+    (corp_member_statement_distribution true false true true = false) ∧
+      corp_member_statement_distribution true true true true = true := by constructor <;> rfl
+theorem corp_member_statement_distribution_depends_on_sameWay :
+    (corp_member_statement_distribution true true false true = false) ∧
+      corp_member_statement_distribution true true true true = true := by constructor <;> rfl
+theorem corp_member_statement_distribution_depends_on_sameTimeOrAsSoonAsPracticableAfter :
+    (corp_member_statement_distribution true true true false = false) ∧
+      corp_member_statement_distribution true true true true = true := by constructor <;> rfl
+theorem corp_member_statement_distribution_rejecting_assignment :
+    corp_member_statement_distribution false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The company bears distribution costs if the statement arrives in time to send with meeting notice.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0. -/
+def corp_member_statement_company_cost (receivedInTime : Bool) : Bool :=
+  receivedInTime
+theorem corp_member_statement_company_cost_satisfying_assignment :
+    corp_member_statement_company_cost true = true := rfl
+theorem corp_member_statement_company_cost_depends_on_receivedInTime :
+    (corp_member_statement_company_cost false = false) ∧
+      corp_member_statement_company_cost true = true := by constructor <;> rfl
+theorem corp_member_statement_company_cost_rejecting_assignment :
+    corp_member_statement_company_cost false = false := rfl
+
+/- Reviewed on 2026-12-18. For late statements, requesting members are jointly and individually liable for reasonably incurred expenses unless the company resolves at a general meeting to pay.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0. -/
+def corp_member_statement_members_cost (receivedInTime companyResolvedToPay : Bool) : Bool :=
+  ((!receivedInTime) && (!companyResolvedToPay))
+theorem corp_member_statement_members_cost_satisfying_assignment :
+    corp_member_statement_members_cost false false = true := rfl
+theorem corp_member_statement_members_cost_depends_on_receivedInTime :
+    (corp_member_statement_members_cost false false = true) ∧
+      corp_member_statement_members_cost true false = false := by constructor <;> rfl
+theorem corp_member_statement_members_cost_depends_on_companyResolvedToPay :
+    (corp_member_statement_members_cost false false = true) ∧
+      corp_member_statement_members_cost false true = false := by constructor <;> rfl
+theorem corp_member_statement_members_cost_rejecting_assignment :
+    corp_member_statement_members_cost false true = false := rfl
+
+/- Reviewed on 2026-12-18. The company need not comply if the statement exceeds 1,000 words or is defamatory, or when members bear expenses and have not provided a reasonably sufficient sum.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0. -/
+def corp_member_statement_distribution_excused (over1000Words defamatory membersBearExpenses sufficientSumGiven : Bool) : Bool :=
+  (over1000Words || defamatory || (membersBearExpenses && (!sufficientSumGiven)))
+theorem corp_member_statement_distribution_excused_satisfying_assignment :
+    corp_member_statement_distribution_excused false false true false = true := rfl
+theorem corp_member_statement_distribution_excused_depends_on_over1000Words :
+    (corp_member_statement_distribution_excused false false false false = false) ∧
+      corp_member_statement_distribution_excused true false false false = true := by constructor <;> rfl
+theorem corp_member_statement_distribution_excused_depends_on_defamatory :
+    (corp_member_statement_distribution_excused false false false false = false) ∧
+      corp_member_statement_distribution_excused false true false false = true := by constructor <;> rfl
+theorem corp_member_statement_distribution_excused_depends_on_membersBearExpenses :
+    (corp_member_statement_distribution_excused false false false false = false) ∧
+      corp_member_statement_distribution_excused false false true false = true := by constructor <;> rfl
+theorem corp_member_statement_distribution_excused_depends_on_sufficientSumGiven :
+    (corp_member_statement_distribution_excused false false true false = true) ∧
+      corp_member_statement_distribution_excused false false true true = false := by constructor <;> rfl
+theorem corp_member_statement_distribution_excused_rejecting_assignment :
+    corp_member_statement_distribution_excused false false false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -11279,5 +11624,221 @@ theorem corp_meeting_listed_constitution_override_input_assignments_are_distinct
 theorem corp_meeting_listed_constitution_override_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_meeting_listed_constitution_override_truth_table_true_count : booleanTrueCount corp_meeting_listed_constitution_override_truth_table = 1 := by decide
 theorem corp_meeting_listed_constitution_override_truth_table_false_count : booleanFalseCount corp_meeting_listed_constitution_override_truth_table = 1 := by decide
+
+def corp_member_resolution_eligible_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fivePercentVotes, applicableMemberCountMet] =>
+        corp_member_resolution_eligible fivePercentVotes applicableMemberCountMet
+    | _ => false)
+theorem corp_member_resolution_eligible_truth_table_row_count : corp_member_resolution_eligible_truth_table.length = 4 := by simp [corp_member_resolution_eligible_truth_table, booleanAssignments_length]
+theorem corp_member_resolution_eligible_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_member_resolution_eligible_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_member_resolution_eligible_truth_table_true_count : booleanTrueCount corp_member_resolution_eligible_truth_table = 3 := by decide
+theorem corp_member_resolution_eligible_truth_table_false_count : booleanFalseCount corp_member_resolution_eligible_truth_table = 1 := by decide
+
+def corp_member_resolution_notice_form_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [written, setsOutResolution, signedByProposingMembers] =>
+        corp_member_resolution_notice_form written setsOutResolution signedByProposingMembers
+    | _ => false)
+theorem corp_member_resolution_notice_form_truth_table_row_count : corp_member_resolution_notice_form_truth_table.length = 8 := by simp [corp_member_resolution_notice_form_truth_table, booleanAssignments_length]
+theorem corp_member_resolution_notice_form_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_member_resolution_notice_form_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_member_resolution_notice_form_truth_table_true_count : booleanTrueCount corp_member_resolution_notice_form_truth_table = 1 := by decide
+theorem corp_member_resolution_notice_form_truth_table_false_count : booleanFalseCount corp_member_resolution_notice_form_truth_table = 7 := by decide
+
+def corp_member_resolution_copies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [separateCopies, identicalWording] =>
+        corp_member_resolution_copies separateCopies identicalWording
+    | _ => false)
+theorem corp_member_resolution_copies_truth_table_row_count : corp_member_resolution_copies_truth_table.length = 4 := by simp [corp_member_resolution_copies_truth_table, booleanAssignments_length]
+theorem corp_member_resolution_copies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_member_resolution_copies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_member_resolution_copies_truth_table_true_count : booleanTrueCount corp_member_resolution_copies_truth_table = 3 := by decide
+theorem corp_member_resolution_copies_truth_table_false_count : booleanFalseCount corp_member_resolution_copies_truth_table = 1 := by decide
+
+def corp_member_resolution_vote_time_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [measuredAtMidnightBeforeNotice] =>
+        corp_member_resolution_vote_time measuredAtMidnightBeforeNotice
+    | _ => false)
+theorem corp_member_resolution_vote_time_truth_table_row_count : corp_member_resolution_vote_time_truth_table.length = 2 := by simp [corp_member_resolution_vote_time_truth_table, booleanAssignments_length]
+theorem corp_member_resolution_vote_time_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_member_resolution_vote_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_member_resolution_vote_time_truth_table_true_count : booleanTrueCount corp_member_resolution_vote_time_truth_table = 1 := by decide
+theorem corp_member_resolution_vote_time_truth_table_false_count : booleanFalseCount corp_member_resolution_vote_time_truth_table = 1 := by decide
+
+def corp_member_resolution_next_meeting_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [valid249NNotice, nextGeneralMeeting, moreThanTwoMonthsAfterNotice] =>
+        corp_member_resolution_next_meeting valid249NNotice nextGeneralMeeting moreThanTwoMonthsAfterNotice
+    | _ => false)
+theorem corp_member_resolution_next_meeting_truth_table_row_count : corp_member_resolution_next_meeting_truth_table.length = 8 := by simp [corp_member_resolution_next_meeting_truth_table, booleanAssignments_length]
+theorem corp_member_resolution_next_meeting_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_member_resolution_next_meeting_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_member_resolution_next_meeting_truth_table_true_count : booleanTrueCount corp_member_resolution_next_meeting_truth_table = 1 := by decide
+theorem corp_member_resolution_next_meeting_truth_table_false_count : booleanFalseCount corp_member_resolution_next_meeting_truth_table = 7 := by decide
+
+def corp_member_resolution_distribution_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [noticeUnder249N, allMembers, sameWay, sameTimeOrAsSoonAsPracticableAfter] =>
+        corp_member_resolution_distribution noticeUnder249N allMembers sameWay sameTimeOrAsSoonAsPracticableAfter
+    | _ => false)
+theorem corp_member_resolution_distribution_truth_table_row_count : corp_member_resolution_distribution_truth_table.length = 16 := by simp [corp_member_resolution_distribution_truth_table, booleanAssignments_length]
+theorem corp_member_resolution_distribution_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_member_resolution_distribution_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_member_resolution_distribution_truth_table_true_count : booleanTrueCount corp_member_resolution_distribution_truth_table = 1 := by decide
+theorem corp_member_resolution_distribution_truth_table_false_count : booleanFalseCount corp_member_resolution_distribution_truth_table = 15 := by decide
+
+def corp_member_resolution_company_cost_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [receivedInTime] =>
+        corp_member_resolution_company_cost receivedInTime
+    | _ => false)
+theorem corp_member_resolution_company_cost_truth_table_row_count : corp_member_resolution_company_cost_truth_table.length = 2 := by simp [corp_member_resolution_company_cost_truth_table, booleanAssignments_length]
+theorem corp_member_resolution_company_cost_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_member_resolution_company_cost_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_member_resolution_company_cost_truth_table_true_count : booleanTrueCount corp_member_resolution_company_cost_truth_table = 1 := by decide
+theorem corp_member_resolution_company_cost_truth_table_false_count : booleanFalseCount corp_member_resolution_company_cost_truth_table = 1 := by decide
+
+def corp_member_resolution_members_cost_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [receivedInTime, companyResolvedToPay] =>
+        corp_member_resolution_members_cost receivedInTime companyResolvedToPay
+    | _ => false)
+theorem corp_member_resolution_members_cost_truth_table_row_count : corp_member_resolution_members_cost_truth_table.length = 4 := by simp [corp_member_resolution_members_cost_truth_table, booleanAssignments_length]
+theorem corp_member_resolution_members_cost_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_member_resolution_members_cost_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_member_resolution_members_cost_truth_table_true_count : booleanTrueCount corp_member_resolution_members_cost_truth_table = 1 := by decide
+theorem corp_member_resolution_members_cost_truth_table_false_count : booleanFalseCount corp_member_resolution_members_cost_truth_table = 3 := by decide
+
+def corp_member_resolution_notice_excused_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [over1000Words, defamatory, membersBearExpenses, sufficientSumGiven] =>
+        corp_member_resolution_notice_excused over1000Words defamatory membersBearExpenses sufficientSumGiven
+    | _ => false)
+theorem corp_member_resolution_notice_excused_truth_table_row_count : corp_member_resolution_notice_excused_truth_table.length = 16 := by simp [corp_member_resolution_notice_excused_truth_table, booleanAssignments_length]
+theorem corp_member_resolution_notice_excused_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_member_resolution_notice_excused_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_member_resolution_notice_excused_truth_table_true_count : booleanTrueCount corp_member_resolution_notice_excused_truth_table = 13 := by decide
+theorem corp_member_resolution_notice_excused_truth_table_false_count : booleanFalseCount corp_member_resolution_notice_excused_truth_table = 3 := by decide
+
+def corp_member_statement_subject_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [aboutProposedResolution, properOtherMeetingMatter] =>
+        corp_member_statement_subject aboutProposedResolution properOtherMeetingMatter
+    | _ => false)
+theorem corp_member_statement_subject_truth_table_row_count : corp_member_statement_subject_truth_table.length = 4 := by simp [corp_member_statement_subject_truth_table, booleanAssignments_length]
+theorem corp_member_statement_subject_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_member_statement_subject_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_member_statement_subject_truth_table_true_count : booleanTrueCount corp_member_statement_subject_truth_table = 3 := by decide
+theorem corp_member_statement_subject_truth_table_false_count : booleanFalseCount corp_member_statement_subject_truth_table = 1 := by decide
+
+def corp_member_statement_eligible_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fivePercentVotes, applicableMemberCountMet] =>
+        corp_member_statement_eligible fivePercentVotes applicableMemberCountMet
+    | _ => false)
+theorem corp_member_statement_eligible_truth_table_row_count : corp_member_statement_eligible_truth_table.length = 4 := by simp [corp_member_statement_eligible_truth_table, booleanAssignments_length]
+theorem corp_member_statement_eligible_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_member_statement_eligible_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_member_statement_eligible_truth_table_true_count : booleanTrueCount corp_member_statement_eligible_truth_table = 3 := by decide
+theorem corp_member_statement_eligible_truth_table_false_count : booleanFalseCount corp_member_statement_eligible_truth_table = 1 := by decide
+
+def corp_member_statement_request_form_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [written, signedByRequestingMembers, givenToCompany] =>
+        corp_member_statement_request_form written signedByRequestingMembers givenToCompany
+    | _ => false)
+theorem corp_member_statement_request_form_truth_table_row_count : corp_member_statement_request_form_truth_table.length = 8 := by simp [corp_member_statement_request_form_truth_table, booleanAssignments_length]
+theorem corp_member_statement_request_form_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_member_statement_request_form_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_member_statement_request_form_truth_table_true_count : booleanTrueCount corp_member_statement_request_form_truth_table = 1 := by decide
+theorem corp_member_statement_request_form_truth_table_false_count : booleanFalseCount corp_member_statement_request_form_truth_table = 7 := by decide
+
+def corp_member_statement_copies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [separateCopies, identicalWording] =>
+        corp_member_statement_copies separateCopies identicalWording
+    | _ => false)
+theorem corp_member_statement_copies_truth_table_row_count : corp_member_statement_copies_truth_table.length = 4 := by simp [corp_member_statement_copies_truth_table, booleanAssignments_length]
+theorem corp_member_statement_copies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_member_statement_copies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_member_statement_copies_truth_table_true_count : booleanTrueCount corp_member_statement_copies_truth_table = 3 := by decide
+theorem corp_member_statement_copies_truth_table_false_count : booleanFalseCount corp_member_statement_copies_truth_table = 1 := by decide
+
+def corp_member_statement_vote_time_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [measuredAtMidnightBeforeRequest] =>
+        corp_member_statement_vote_time measuredAtMidnightBeforeRequest
+    | _ => false)
+theorem corp_member_statement_vote_time_truth_table_row_count : corp_member_statement_vote_time_truth_table.length = 2 := by simp [corp_member_statement_vote_time_truth_table, booleanAssignments_length]
+theorem corp_member_statement_vote_time_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_member_statement_vote_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_member_statement_vote_time_truth_table_true_count : booleanTrueCount corp_member_statement_vote_time_truth_table = 1 := by decide
+theorem corp_member_statement_vote_time_truth_table_false_count : booleanFalseCount corp_member_statement_vote_time_truth_table = 1 := by decide
+
+def corp_member_statement_distribution_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [validRequest, allMembers, sameWay, sameTimeOrAsSoonAsPracticableAfter] =>
+        corp_member_statement_distribution validRequest allMembers sameWay sameTimeOrAsSoonAsPracticableAfter
+    | _ => false)
+theorem corp_member_statement_distribution_truth_table_row_count : corp_member_statement_distribution_truth_table.length = 16 := by simp [corp_member_statement_distribution_truth_table, booleanAssignments_length]
+theorem corp_member_statement_distribution_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_member_statement_distribution_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_member_statement_distribution_truth_table_true_count : booleanTrueCount corp_member_statement_distribution_truth_table = 1 := by decide
+theorem corp_member_statement_distribution_truth_table_false_count : booleanFalseCount corp_member_statement_distribution_truth_table = 15 := by decide
+
+def corp_member_statement_company_cost_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [receivedInTime] =>
+        corp_member_statement_company_cost receivedInTime
+    | _ => false)
+theorem corp_member_statement_company_cost_truth_table_row_count : corp_member_statement_company_cost_truth_table.length = 2 := by simp [corp_member_statement_company_cost_truth_table, booleanAssignments_length]
+theorem corp_member_statement_company_cost_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_member_statement_company_cost_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_member_statement_company_cost_truth_table_true_count : booleanTrueCount corp_member_statement_company_cost_truth_table = 1 := by decide
+theorem corp_member_statement_company_cost_truth_table_false_count : booleanFalseCount corp_member_statement_company_cost_truth_table = 1 := by decide
+
+def corp_member_statement_members_cost_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [receivedInTime, companyResolvedToPay] =>
+        corp_member_statement_members_cost receivedInTime companyResolvedToPay
+    | _ => false)
+theorem corp_member_statement_members_cost_truth_table_row_count : corp_member_statement_members_cost_truth_table.length = 4 := by simp [corp_member_statement_members_cost_truth_table, booleanAssignments_length]
+theorem corp_member_statement_members_cost_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_member_statement_members_cost_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_member_statement_members_cost_truth_table_true_count : booleanTrueCount corp_member_statement_members_cost_truth_table = 1 := by decide
+theorem corp_member_statement_members_cost_truth_table_false_count : booleanFalseCount corp_member_statement_members_cost_truth_table = 3 := by decide
+
+def corp_member_statement_distribution_excused_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [over1000Words, defamatory, membersBearExpenses, sufficientSumGiven] =>
+        corp_member_statement_distribution_excused over1000Words defamatory membersBearExpenses sufficientSumGiven
+    | _ => false)
+theorem corp_member_statement_distribution_excused_truth_table_row_count : corp_member_statement_distribution_excused_truth_table.length = 16 := by simp [corp_member_statement_distribution_excused_truth_table, booleanAssignments_length]
+theorem corp_member_statement_distribution_excused_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_member_statement_distribution_excused_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_member_statement_distribution_excused_truth_table_true_count : booleanTrueCount corp_member_statement_distribution_excused_truth_table = 13 := by decide
+theorem corp_member_statement_distribution_excused_truth_table_false_count : booleanFalseCount corp_member_statement_distribution_excused_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

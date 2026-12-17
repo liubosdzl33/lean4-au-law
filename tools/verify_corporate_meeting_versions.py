@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OLD = ROOT / "data/manifest_reviewed_rules.json"
 NEW = ROOT / "data/campaign_manifests/corporations-act-2001-C2026C00553.json"
 OUTPUT = ROOT / "data/corporate_meeting_version_comparison.json"
-LABELS = ("249D", "249E", "249F", "249G", "249H", "249HA")
+LABELS = ("249D", "249E", "249F", "249G", "249H", "249HA", "249N", "249O", "249P")
 
 
 def sources():
@@ -50,7 +50,8 @@ def check_metadata(report):
     if set(report["matching_provisions"]) != set(LABELS):
         raise ValueError("unexpected provision set")
     for label, row in report["matching_provisions"].items():
-        spec = json.loads((ROOT / f"data/review_specs/corporations_meetings_{label.lower()}.json").read_text())
+        prefix = "corporations_members" if label in ("249N", "249O", "249P") else "corporations_meetings"
+        spec = json.loads((ROOT / f"data/review_specs/{prefix}_{label.lower()}.json").read_text())
         if (spec["provision_sha256"] != row["text_sha256"]
                 or spec["provision_key"] != row["old_provision_key"]):
             raise ValueError(f"review spec differs: {label}")

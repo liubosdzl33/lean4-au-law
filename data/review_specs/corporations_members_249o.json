@@ -1,0 +1,176 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249O",
+  "provision_key": "v3:f367db5a4d92c99d34e0a4216caf377f7e8c73120c7571ba6eae7f8173202310",
+  "provision_sha256": "c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249O(1)": {
+      "start": 51,
+      "end": 246,
+      "sha256": "fda6cbe942e8d4748cab20a32d3ff297d720983e23eb73a665cbc7b7f5aaf1e0"
+    },
+    "249O(2)": {
+      "start": 247,
+      "end": 423,
+      "sha256": "b9b442544dd80582d715678ad6de09154e84edaa65868574d4e0a28064775595"
+    },
+    "249O(3)": {
+      "start": 424,
+      "end": 607,
+      "sha256": "85e068779026ac69b25832306eae346d92599cc318feba31bc1ce45daa4cc3a7"
+    },
+    "249O(4)": {
+      "start": 608,
+      "end": 955,
+      "sha256": "b3aa31b6e2223ca778e39dd02385c2418c568741d3426afddd885dd11c5207a1"
+    },
+    "249O(5)": {
+      "start": 956,
+      "end": 1295,
+      "sha256": "d82b9a4bdeb8fe40ff6fd067dc91defb45c3821cb79010c3e465f58e0bdeff19"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_member_resolution_next_meeting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "valid249NNotice",
+        "nextGeneralMeeting",
+        "moreThanTwoMonthsAfterNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid249NNotice"
+          },
+          {
+            "var": "nextGeneralMeeting"
+          },
+          {
+            "var": "moreThanTwoMonthsAfterNotice"
+          }
+        ]
+      },
+      "review_note": "A resolution under 249N is considered at the next general meeting occurring more than two months after notice is given.",
+      "passage_ids": [
+        "249O(1)"
+      ]
+    },
+    {
+      "id": "corp_member_resolution_distribution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noticeUnder249N",
+        "allMembers",
+        "sameWay",
+        "sameTimeOrAsSoonAsPracticableAfter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeUnder249N"
+          },
+          {
+            "var": "allMembers"
+          },
+          {
+            "var": "sameWay"
+          },
+          {
+            "var": "sameTimeOrAsSoonAsPracticableAfter"
+          }
+        ]
+      },
+      "review_note": "Notice of the resolution is given to all members in the same way as meeting notice, at the same time or as soon as practicable afterwards.",
+      "passage_ids": [
+        "249O(2)"
+      ]
+    },
+    {
+      "id": "corp_member_resolution_company_cost",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "receivedInTime"
+      ],
+      "formula": {
+        "var": "receivedInTime"
+      },
+      "review_note": "The company bears the cost if it receives the notice in time to send it with the meeting notice.",
+      "passage_ids": [
+        "249O(3)"
+      ]
+    },
+    {
+      "id": "corp_member_resolution_members_cost",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "receivedInTime",
+        "companyResolvedToPay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "receivedInTime"
+            }
+          },
+          {
+            "not": {
+              "var": "companyResolvedToPay"
+            }
+          }
+        ]
+      },
+      "review_note": "For late notice, requesting members are jointly and individually liable for reasonably incurred expenses, subject to a general-meeting resolution that the company pay.",
+      "passage_ids": [
+        "249O(4)"
+      ]
+    },
+    {
+      "id": "corp_member_resolution_notice_excused",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "over1000Words",
+        "defamatory",
+        "membersBearExpenses",
+        "sufficientSumGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "over1000Words"
+          },
+          {
+            "var": "defamatory"
+          },
+          {
+            "and": [
+              {
+                "var": "membersBearExpenses"
+              },
+              {
+                "not": {
+                  "var": "sufficientSumGiven"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The company need not give notice for a resolution over 1,000 words or defamatory, or when members bear expenses and have not provided a reasonably sufficient sum.",
+      "passage_ids": [
+        "249O(5)"
+      ]
+    }
+  ]
+}

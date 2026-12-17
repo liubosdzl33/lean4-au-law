@@ -135113,6 +135113,510 @@
       "excerpt_sha256": "eb0db98dd30fbe65588fd1f922b858baa4c5fb7cc713438335c9f7ebf2dcf56c",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249HA Amount of notice of meetings of listed company / subsection (3)"
+    },
+    {
+      "id": "corp_member_resolution_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Members may give notice if they hold at least 5% of votes on the resolution or meet the applicable member count. Subsection (1A) can change the count.",
+      "boolean_inputs": [
+        "fivePercentVotes",
+        "applicableMemberCountMet"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fivePercentVotes"
+          },
+          {
+            "var": "applicableMemberCountMet"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249N",
+      "provision_key": "v3:6a842c9f34e6ded8b46df4d29e4e20d61093561278d9cdbacebef5f09fae3f07",
+      "extractor_version": 5,
+      "excerpt_sha256": "3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249N Members’ resolutions / subsection (1)"
+    },
+    {
+      "id": "corp_member_resolution_notice_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must be written, set out the proposed resolution and be signed by the proposing members.",
+      "boolean_inputs": [
+        "written",
+        "setsOutResolution",
+        "signedByProposingMembers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "setsOutResolution"
+          },
+          {
+            "var": "signedByProposingMembers"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249N",
+      "provision_key": "v3:6a842c9f34e6ded8b46df4d29e4e20d61093561278d9cdbacebef5f09fae3f07",
+      "extractor_version": 5,
+      "excerpt_sha256": "3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249N Members’ resolutions / subsection (2)"
+    },
+    {
+      "id": "corp_member_resolution_copies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Separate signing copies must use identical wording.",
+      "boolean_inputs": [
+        "separateCopies",
+        "identicalWording"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "separateCopies"
+            }
+          },
+          {
+            "var": "identicalWording"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249N",
+      "provision_key": "v3:6a842c9f34e6ded8b46df4d29e4e20d61093561278d9cdbacebef5f09fae3f07",
+      "extractor_version": 5,
+      "excerpt_sha256": "3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249N Members’ resolutions / subsection (3)"
+    },
+    {
+      "id": "corp_member_resolution_vote_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Measure the members’ percentage of votes at midnight before they give notice.",
+      "boolean_inputs": [
+        "measuredAtMidnightBeforeNotice"
+      ],
+      "formula": {
+        "var": "measuredAtMidnightBeforeNotice"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249N",
+      "provision_key": "v3:6a842c9f34e6ded8b46df4d29e4e20d61093561278d9cdbacebef5f09fae3f07",
+      "extractor_version": 5,
+      "excerpt_sha256": "3b86808d9812a454b0c775c33e151288b1d350275c3be7f04412f4d6e4983ba7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249N Members’ resolutions / subsection (4)"
+    },
+    {
+      "id": "corp_member_resolution_next_meeting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A resolution under 249N is considered at the next general meeting occurring more than two months after notice is given.",
+      "boolean_inputs": [
+        "valid249NNotice",
+        "nextGeneralMeeting",
+        "moreThanTwoMonthsAfterNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid249NNotice"
+          },
+          {
+            "var": "nextGeneralMeeting"
+          },
+          {
+            "var": "moreThanTwoMonthsAfterNotice"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249O",
+      "provision_key": "v3:f367db5a4d92c99d34e0a4216caf377f7e8c73120c7571ba6eae7f8173202310",
+      "extractor_version": 5,
+      "excerpt_sha256": "c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions / subsection (1)"
+    },
+    {
+      "id": "corp_member_resolution_distribution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice of the resolution is given to all members in the same way as meeting notice, at the same time or as soon as practicable afterwards.",
+      "boolean_inputs": [
+        "noticeUnder249N",
+        "allMembers",
+        "sameWay",
+        "sameTimeOrAsSoonAsPracticableAfter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeUnder249N"
+          },
+          {
+            "var": "allMembers"
+          },
+          {
+            "var": "sameWay"
+          },
+          {
+            "var": "sameTimeOrAsSoonAsPracticableAfter"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249O",
+      "provision_key": "v3:f367db5a4d92c99d34e0a4216caf377f7e8c73120c7571ba6eae7f8173202310",
+      "extractor_version": 5,
+      "excerpt_sha256": "c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions / subsection (2)"
+    },
+    {
+      "id": "corp_member_resolution_company_cost",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company bears the cost if it receives the notice in time to send it with the meeting notice.",
+      "boolean_inputs": [
+        "receivedInTime"
+      ],
+      "formula": {
+        "var": "receivedInTime"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249O",
+      "provision_key": "v3:f367db5a4d92c99d34e0a4216caf377f7e8c73120c7571ba6eae7f8173202310",
+      "extractor_version": 5,
+      "excerpt_sha256": "c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions / subsection (3)"
+    },
+    {
+      "id": "corp_member_resolution_members_cost",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For late notice, requesting members are jointly and individually liable for reasonably incurred expenses, subject to a general-meeting resolution that the company pay.",
+      "boolean_inputs": [
+        "receivedInTime",
+        "companyResolvedToPay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "receivedInTime"
+            }
+          },
+          {
+            "not": {
+              "var": "companyResolvedToPay"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249O",
+      "provision_key": "v3:f367db5a4d92c99d34e0a4216caf377f7e8c73120c7571ba6eae7f8173202310",
+      "extractor_version": 5,
+      "excerpt_sha256": "c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions / subsection (4)"
+    },
+    {
+      "id": "corp_member_resolution_notice_excused",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company need not give notice for a resolution over 1,000 words or defamatory, or when members bear expenses and have not provided a reasonably sufficient sum.",
+      "boolean_inputs": [
+        "over1000Words",
+        "defamatory",
+        "membersBearExpenses",
+        "sufficientSumGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "over1000Words"
+          },
+          {
+            "var": "defamatory"
+          },
+          {
+            "and": [
+              {
+                "var": "membersBearExpenses"
+              },
+              {
+                "not": {
+                  "var": "sufficientSumGiven"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249O",
+      "provision_key": "v3:f367db5a4d92c99d34e0a4216caf377f7e8c73120c7571ba6eae7f8173202310",
+      "extractor_version": 5,
+      "excerpt_sha256": "c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions / subsection (5)"
+    },
+    {
+      "id": "corp_member_statement_subject",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The statement concerns a proposed general-meeting resolution or another matter properly considered at a general meeting.",
+      "boolean_inputs": [
+        "aboutProposedResolution",
+        "properOtherMeetingMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "aboutProposedResolution"
+          },
+          {
+            "var": "properOtherMeetingMatter"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249P",
+      "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (1)"
+    },
+    {
+      "id": "corp_member_statement_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The request needs at least 5% of votes on the resolution or the applicable number of voting members, normally 100 subject to regulations under (2A).",
+      "boolean_inputs": [
+        "fivePercentVotes",
+        "applicableMemberCountMet"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fivePercentVotes"
+          },
+          {
+            "var": "applicableMemberCountMet"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249P",
+      "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (2)"
+    },
+    {
+      "id": "corp_member_statement_request_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The request must be written, signed by the requesting members and given to the company.",
+      "boolean_inputs": [
+        "written",
+        "signedByRequestingMembers",
+        "givenToCompany"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "signedByRequestingMembers"
+          },
+          {
+            "var": "givenToCompany"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249P",
+      "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (3)"
+    },
+    {
+      "id": "corp_member_statement_copies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Separate signing copies must have identical wording.",
+      "boolean_inputs": [
+        "separateCopies",
+        "identicalWording"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "separateCopies"
+            }
+          },
+          {
+            "var": "identicalWording"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249P",
+      "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (4)"
+    },
+    {
+      "id": "corp_member_statement_vote_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Measure the vote percentage at midnight before the request is given to the company.",
+      "boolean_inputs": [
+        "measuredAtMidnightBeforeRequest"
+      ],
+      "formula": {
+        "var": "measuredAtMidnightBeforeRequest"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249P",
+      "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (5)"
+    },
+    {
+      "id": "corp_member_statement_distribution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After receiving a qualifying request, distribute the statement to all members with meeting notice or as soon as practicable afterwards in the same way, subject to (9).",
+      "boolean_inputs": [
+        "validRequest",
+        "allMembers",
+        "sameWay",
+        "sameTimeOrAsSoonAsPracticableAfter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRequest"
+          },
+          {
+            "var": "allMembers"
+          },
+          {
+            "var": "sameWay"
+          },
+          {
+            "var": "sameTimeOrAsSoonAsPracticableAfter"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249P",
+      "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (6)"
+    },
+    {
+      "id": "corp_member_statement_company_cost",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company bears distribution costs if the statement arrives in time to send with meeting notice.",
+      "boolean_inputs": [
+        "receivedInTime"
+      ],
+      "formula": {
+        "var": "receivedInTime"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249P",
+      "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (7)"
+    },
+    {
+      "id": "corp_member_statement_members_cost",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For late statements, requesting members are jointly and individually liable for reasonably incurred expenses unless the company resolves at a general meeting to pay.",
+      "boolean_inputs": [
+        "receivedInTime",
+        "companyResolvedToPay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "receivedInTime"
+            }
+          },
+          {
+            "not": {
+              "var": "companyResolvedToPay"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249P",
+      "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (8)"
+    },
+    {
+      "id": "corp_member_statement_distribution_excused",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company need not comply if the statement exceeds 1,000 words or is defamatory, or when members bear expenses and have not provided a reasonably sufficient sum.",
+      "boolean_inputs": [
+        "over1000Words",
+        "defamatory",
+        "membersBearExpenses",
+        "sufficientSumGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "over1000Words"
+          },
+          {
+            "var": "defamatory"
+          },
+          {
+            "and": [
+              {
+                "var": "membersBearExpenses"
+              },
+              {
+                "not": {
+                  "var": "sufficientSumGiven"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249P",
+      "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (9)"
     }
   ]
 }

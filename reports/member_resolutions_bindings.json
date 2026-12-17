@@ -1,0 +1,439 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/member_resolutions/249N.json",
+      "candidate_sha256": "0327d2829b287e517bccaeaf9685936d6bcf7908d3526844ac59bf0c40b3f4a8",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6a842c9f34e6ded8b46df4d29e4e20d61093561278d9cdbacebef5f09fae3f07",
+      "reviewed_rule": "corp_member_resolution_eligible",
+      "reviewed_formula_sha256": "1f660ddab4f841b4ae2e96cf1b3b69592ba9e5238e69b76a1110cab678f4788e",
+      "assumptions": "The model inputs mean the 5% route and the applicable member-count route respectively. They are independent supplied findings.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "fivePercentVotes": false,
+            "applicableMemberCountMet": true
+          },
+          "candidate_inputs": {
+            "voting_percentage_met": false,
+            "member_count_met": true
+          },
+          "reviewed_inputs": {
+            "fivePercentVotes": false,
+            "applicableMemberCountMet": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fivePercentVotes": true,
+            "applicableMemberCountMet": false
+          },
+          "candidate_inputs": {
+            "voting_percentage_met": true,
+            "member_count_met": false
+          },
+          "reviewed_inputs": {
+            "fivePercentVotes": true,
+            "applicableMemberCountMet": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/member_resolutions/249O.json",
+      "candidate_sha256": "290309d3639cb862d361c1f278652f692cd7dc54a8e80de6485f230f062c8511",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:f367db5a4d92c99d34e0a4216caf377f7e8c73120c7571ba6eae7f8173202310",
+      "reviewed_rule": "corp_member_resolution_notice_excused",
+      "reviewed_formula_sha256": "096149f3d2e4de72fdbb1caf179a6bc96b71336b10b81138bbb23ed0d0373701",
+      "assumptions": "The draft payment input is read as a reasonably sufficient sum. No other notice exception is considered.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "over1000Words": false,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_inputs": {
+            "resolution_more_than_1000_words": false,
+            "resolution_defamatory": false,
+            "members_bear_expenses": true,
+            "members_give_sufficient_payment": false
+          },
+          "reviewed_inputs": {
+            "over1000Words": false,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": false,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": true
+          },
+          "candidate_inputs": {
+            "resolution_more_than_1000_words": false,
+            "resolution_defamatory": false,
+            "members_bear_expenses": true,
+            "members_give_sufficient_payment": true
+          },
+          "reviewed_inputs": {
+            "over1000Words": false,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": false
+          },
+          "candidate_inputs": {
+            "resolution_more_than_1000_words": false,
+            "resolution_defamatory": true,
+            "members_bear_expenses": false,
+            "members_give_sufficient_payment": false
+          },
+          "reviewed_inputs": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": true
+          },
+          "candidate_inputs": {
+            "resolution_more_than_1000_words": false,
+            "resolution_defamatory": true,
+            "members_bear_expenses": false,
+            "members_give_sufficient_payment": true
+          },
+          "reviewed_inputs": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_inputs": {
+            "resolution_more_than_1000_words": false,
+            "resolution_defamatory": true,
+            "members_bear_expenses": true,
+            "members_give_sufficient_payment": false
+          },
+          "reviewed_inputs": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": false
+          },
+          "candidate_inputs": {
+            "resolution_more_than_1000_words": true,
+            "resolution_defamatory": false,
+            "members_bear_expenses": false,
+            "members_give_sufficient_payment": false
+          },
+          "reviewed_inputs": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": true
+          },
+          "candidate_inputs": {
+            "resolution_more_than_1000_words": true,
+            "resolution_defamatory": false,
+            "members_bear_expenses": false,
+            "members_give_sufficient_payment": true
+          },
+          "reviewed_inputs": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_inputs": {
+            "resolution_more_than_1000_words": true,
+            "resolution_defamatory": false,
+            "members_bear_expenses": true,
+            "members_give_sufficient_payment": false
+          },
+          "reviewed_inputs": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/member_resolutions/249P.json",
+      "candidate_sha256": "351a5d7874e9962dcb9cbe5d2c0e666a80976126adda709850539486ad000a48",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+      "reviewed_rule": "corp_member_statement_distribution_excused",
+      "reviewed_formula_sha256": "096149f3d2e4de72fdbb1caf179a6bc96b71336b10b81138bbb23ed0d0373701",
+      "assumptions": "The draft length input means more than 1,000 words. Members cover expenses is interpreted as responsibility for expenses, and the sum is reasonably sufficient.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "over1000Words": false,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_inputs": {
+            "statement_length_exceeds": false,
+            "statement_defamatory": false,
+            "members_cover_expenses": true,
+            "sum_reasonably_sufficient": false
+          },
+          "reviewed_inputs": {
+            "over1000Words": false,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": false,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": true
+          },
+          "candidate_inputs": {
+            "statement_length_exceeds": false,
+            "statement_defamatory": false,
+            "members_cover_expenses": true,
+            "sum_reasonably_sufficient": true
+          },
+          "reviewed_inputs": {
+            "over1000Words": false,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": false
+          },
+          "candidate_inputs": {
+            "statement_length_exceeds": false,
+            "statement_defamatory": true,
+            "members_cover_expenses": false,
+            "sum_reasonably_sufficient": false
+          },
+          "reviewed_inputs": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": true
+          },
+          "candidate_inputs": {
+            "statement_length_exceeds": false,
+            "statement_defamatory": true,
+            "members_cover_expenses": false,
+            "sum_reasonably_sufficient": true
+          },
+          "reviewed_inputs": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_inputs": {
+            "statement_length_exceeds": false,
+            "statement_defamatory": true,
+            "members_cover_expenses": true,
+            "sum_reasonably_sufficient": false
+          },
+          "reviewed_inputs": {
+            "over1000Words": false,
+            "defamatory": true,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": false
+          },
+          "candidate_inputs": {
+            "statement_length_exceeds": true,
+            "statement_defamatory": false,
+            "members_cover_expenses": false,
+            "sum_reasonably_sufficient": false
+          },
+          "reviewed_inputs": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": true
+          },
+          "candidate_inputs": {
+            "statement_length_exceeds": true,
+            "statement_defamatory": false,
+            "members_cover_expenses": false,
+            "sum_reasonably_sufficient": true
+          },
+          "reviewed_inputs": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": false,
+            "sufficientSumGiven": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_inputs": {
+            "statement_length_exceeds": true,
+            "statement_defamatory": false,
+            "members_cover_expenses": true,
+            "sum_reasonably_sufficient": false
+          },
+          "reviewed_inputs": {
+            "over1000Words": true,
+            "defamatory": false,
+            "membersBearExpenses": true,
+            "sufficientSumGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "75dab283d9ec360e5818e91b04e58de86dfc339330318299369d2caca5b2a274"
+}

@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:03:41.496412+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "249O",
+  "provision_key": "v3:f367db5a4d92c99d34e0a4216caf377f7e8c73120c7571ba6eae7f8173202310",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249O Company giving notice of members’ resolutions",
+  "extractor_version": 5,
+  "provision_sha256": "c700c7f5db53896ba7fa1e7f48773ade034295468f4c7eb50e6c45e4e3827442",
+  "focus": "5",
+  "focus_span": {
+    "start": 956,
+    "end": 1295,
+    "sha256": "d82b9a4bdeb8fe40ff6fd067dc91defb45c3821cb79010c3e465f58e0bdeff19"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Return true when the company need not give notice under subsection 5. Treat defamation and reasonable sufficiency of payment as supplied findings.",
+  "usage": {
+    "elapsed_ms": 2538.2,
+    "prompt_sha256": "194d5735ea8aa3133f1ca0bb95cbd1e3cd345e3d6238bfc99d71febd2a374fa5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 410,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 172,
+    "load_duration_ns": 131695246
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2538.2,
+        "prompt_sha256": "194d5735ea8aa3133f1ca0bb95cbd1e3cd345e3d6238bfc99d71febd2a374fa5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 410,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 131695246
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "company_need_not_give_notice",
+    "meaning": "the company is exempt from providing notice under subsection 5",
+    "inputs": [
+      "resolution_more_than_1000_words",
+      "resolution_defamatory",
+      "members_bear_expenses",
+      "members_give_sufficient_payment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "resolution_more_than_1000_words",
+          "value": true
+        },
+        {
+          "input": "resolution_defamatory",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "members_bear_expenses",
+          "value": true
+        },
+        {
+          "input": "members_give_sufficient_payment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "reasonableness of payment is not modeled",
+      "definition of defamatory is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "resolution_more_than_1000_words"
+          },
+          {
+            "var": "resolution_defamatory"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "members_bear_expenses"
+          },
+          {
+            "var": "members_give_sufficient_payment"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 956,
+    "end": 1295,
+    "sha256": "d82b9a4bdeb8fe40ff6fd067dc91defb45c3821cb79010c3e465f58e0bdeff19"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

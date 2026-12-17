@@ -1,0 +1,287 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249P",
+  "provision_key": "v3:b3882c6f71243821bd935324451e2928a9944caae9d0533698123cbf62a67ebb",
+  "provision_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249P(1)": {
+      "start": 43,
+      "end": 311,
+      "sha256": "5c0c153788a8863f08d1eb7ff9a7d6edd7f7a46e40c3bc2cc7511e2502d26b40"
+    },
+    "249P(2)": {
+      "start": 312,
+      "end": 491,
+      "sha256": "06e5796f1e22757f575e8b8ded08112299ab957032fa121d8fefec5ad919af75"
+    },
+    "249P(2A)": {
+      "start": 492,
+      "end": 805,
+      "sha256": "4e4be40a0d64bc93daee068d431a69df3156fecf2ffb9b84d8fbc9c68ae8fa47"
+    },
+    "249P(3)": {
+      "start": 806,
+      "end": 926,
+      "sha256": "852fc8f8f59dff2d989839a5f39ca3768d1a8e528feb10be91ada2bd9f1a5475"
+    },
+    "249P(4)": {
+      "start": 927,
+      "end": 1076,
+      "sha256": "1d2fa6dbb60dfeb5a8798b815e48b98eda83643ed77bfc5ba6652197dc7cd784"
+    },
+    "249P(5)": {
+      "start": 1077,
+      "end": 1205,
+      "sha256": "a8c2ebcefda7a8d63f7220e961ca7f0bb66bcba8af2afad7827e150185a19cee"
+    },
+    "249P(6)": {
+      "start": 1206,
+      "end": 1427,
+      "sha256": "439daf13af1538cb5f183ddbff22bd2027c510661165b2d1ce766d83a8d7732f"
+    },
+    "249P(7)": {
+      "start": 1428,
+      "end": 1598,
+      "sha256": "42b499644794d43368d9c788813ee8295d765d7e457495803096c1ccf937b969"
+    },
+    "249P(8)": {
+      "start": 1599,
+      "end": 1920,
+      "sha256": "a82517644f4e7a6906ac0d2d400b2a4c96d11a1404a78e6b56665de264faa5bc"
+    },
+    "249P(9)": {
+      "start": 1921,
+      "end": 2273,
+      "sha256": "d8358392fbb190c806474e90635cf0dff169ab57a757d99508224931c4aa2794"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_member_statement_subject",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "aboutProposedResolution",
+        "properOtherMeetingMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "aboutProposedResolution"
+          },
+          {
+            "var": "properOtherMeetingMatter"
+          }
+        ]
+      },
+      "review_note": "The statement concerns a proposed general-meeting resolution or another matter properly considered at a general meeting.",
+      "passage_ids": [
+        "249P(1)"
+      ]
+    },
+    {
+      "id": "corp_member_statement_eligible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fivePercentVotes",
+        "applicableMemberCountMet"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fivePercentVotes"
+          },
+          {
+            "var": "applicableMemberCountMet"
+          }
+        ]
+      },
+      "review_note": "The request needs at least 5% of votes on the resolution or the applicable number of voting members, normally 100 subject to regulations under (2A).",
+      "passage_ids": [
+        "249P(2)"
+      ]
+    },
+    {
+      "id": "corp_member_statement_request_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "written",
+        "signedByRequestingMembers",
+        "givenToCompany"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "signedByRequestingMembers"
+          },
+          {
+            "var": "givenToCompany"
+          }
+        ]
+      },
+      "review_note": "The request must be written, signed by the requesting members and given to the company.",
+      "passage_ids": [
+        "249P(3)"
+      ]
+    },
+    {
+      "id": "corp_member_statement_copies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "separateCopies",
+        "identicalWording"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "separateCopies"
+            }
+          },
+          {
+            "var": "identicalWording"
+          }
+        ]
+      },
+      "review_note": "Separate signing copies must have identical wording.",
+      "passage_ids": [
+        "249P(4)"
+      ]
+    },
+    {
+      "id": "corp_member_statement_vote_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "measuredAtMidnightBeforeRequest"
+      ],
+      "formula": {
+        "var": "measuredAtMidnightBeforeRequest"
+      },
+      "review_note": "Measure the vote percentage at midnight before the request is given to the company.",
+      "passage_ids": [
+        "249P(5)"
+      ]
+    },
+    {
+      "id": "corp_member_statement_distribution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "validRequest",
+        "allMembers",
+        "sameWay",
+        "sameTimeOrAsSoonAsPracticableAfter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRequest"
+          },
+          {
+            "var": "allMembers"
+          },
+          {
+            "var": "sameWay"
+          },
+          {
+            "var": "sameTimeOrAsSoonAsPracticableAfter"
+          }
+        ]
+      },
+      "review_note": "After receiving a qualifying request, distribute the statement to all members with meeting notice or as soon as practicable afterwards in the same way, subject to (9).",
+      "passage_ids": [
+        "249P(6)"
+      ]
+    },
+    {
+      "id": "corp_member_statement_company_cost",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "receivedInTime"
+      ],
+      "formula": {
+        "var": "receivedInTime"
+      },
+      "review_note": "The company bears distribution costs if the statement arrives in time to send with meeting notice.",
+      "passage_ids": [
+        "249P(7)"
+      ]
+    },
+    {
+      "id": "corp_member_statement_members_cost",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "receivedInTime",
+        "companyResolvedToPay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "receivedInTime"
+            }
+          },
+          {
+            "not": {
+              "var": "companyResolvedToPay"
+            }
+          }
+        ]
+      },
+      "review_note": "For late statements, requesting members are jointly and individually liable for reasonably incurred expenses unless the company resolves at a general meeting to pay.",
+      "passage_ids": [
+        "249P(8)"
+      ]
+    },
+    {
+      "id": "corp_member_statement_distribution_excused",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "over1000Words",
+        "defamatory",
+        "membersBearExpenses",
+        "sufficientSumGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "over1000Words"
+          },
+          {
+            "var": "defamatory"
+          },
+          {
+            "and": [
+              {
+                "var": "membersBearExpenses"
+              },
+              {
+                "not": {
+                  "var": "sufficientSumGiven"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The company need not comply if the statement exceeds 1,000 words or is defamatory, or when members bear expenses and have not provided a reasonably sufficient sum.",
+      "passage_ids": [
+        "249P(9)"
+      ]
+    }
+  ]
+}

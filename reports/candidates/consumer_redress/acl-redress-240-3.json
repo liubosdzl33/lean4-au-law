@@ -1,0 +1,127 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:17:54.310778+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "240",
+  "provision_key": "v3:88b51d0e2edaec0e5c679855fdec6ce2471cf7ee82aaa8b959344238c854df0f",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 240 Determining whether to make a redress order etc. for non ‑ parties",
+  "extractor_version": 5,
+  "provision_sha256": "0b351cbb345e3264ef7824cd10da52c787bb3e77e9f815598e31b4eed7c01f57",
+  "focus": "3",
+  "focus_span": {
+    "start": 606,
+    "end": 928,
+    "sha256": "77a0d62355dc0d2414cbe0c32451363b4f598afef900e3c1d91bbf704587351a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify findings the court need not make.",
+  "usage": {
+    "elapsed_ms": 2694.35,
+    "prompt_sha256": "f22983fcc5eb096eaa5885c67028065e97998e8e1ec0757b6c4760f08fb27795",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 408,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 152,
+    "load_duration_ns": 133648927
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2694.35,
+        "prompt_sha256": "f22983fcc5eb096eaa5885c67028065e97998e8e1ec0757b6c4760f08fb27795",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 408,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 133648927
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_need_not_find",
+    "meaning": "court does not need to make a finding",
+    "inputs": [
+      "non_parties_identified",
+      "loss_nature_identified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "non_parties_identified",
+          "value": false
+        },
+        {
+          "input": "loss_nature_identified",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "non_parties_identified",
+          "value": false
+        },
+        {
+          "input": "loss_nature_identified",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the specific identities of non-parties",
+      "the exact nature of loss or damage",
+      "the legal implications of non-party status"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "non_parties_identified"
+            }
+          },
+          {
+            "not": {
+              "var": "loss_nature_identified"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "non_parties_identified"
+            }
+          },
+          {
+            "not": {
+              "var": "loss_nature_identified"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 606,
+    "end": 928,
+    "sha256": "77a0d62355dc0d2414cbe0c32451363b4f598afef900e3c1d91bbf704587351a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

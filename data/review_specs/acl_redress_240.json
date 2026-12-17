@@ -1,0 +1,110 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "240",
+  "provision_key": "v3:88b51d0e2edaec0e5c679855fdec6ce2471cf7ee82aaa8b959344238c854df0f",
+  "provision_sha256": "0b351cbb345e3264ef7824cd10da52c787bb3e77e9f815598e31b4eed7c01f57",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "240": {
+      "start": 0,
+      "end": 928,
+      "sha256": "0b351cbb345e3264ef7824cd10da52c787bb3e77e9f815598e31b4eed7c01f57"
+    },
+    "240(1)": {
+      "start": 71,
+      "end": 342,
+      "sha256": "146eb2290b36e6f2e1a1445e22931193d6ea728dab07dcfc36c78c85db9c3b38"
+    },
+    "240(2)": {
+      "start": 343,
+      "end": 605,
+      "sha256": "190ee20ad30c6a298f2e2d3148ada6c9d1107e5525ef5ed983debab1e22ba45d"
+    },
+    "240(3)": {
+      "start": 606,
+      "end": 928,
+      "sha256": "77a0d62355dc0d2414cbe0c32451363b4f598afef900e3c1d91bbf704587351a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_redress_240_conduct_consideration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "targetUnder239_2a",
+        "conductSinceContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "targetUnder239_2a"
+          },
+          {
+            "var": "conductSinceContravention"
+          }
+        ]
+      },
+      "review_note": "The court may consider relevant conduct of the person and non-parties since the contravention.",
+      "passage_ids": [
+        "240(1)"
+      ]
+    },
+    {
+      "id": "acl_redress_240_term_consideration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "targetUnder239_2b",
+        "conductSinceDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "targetUnder239_2b"
+          },
+          {
+            "var": "conductSinceDeclaration"
+          }
+        ]
+      },
+      "review_note": "The court may consider relevant conduct since the declaration for the term route.",
+      "passage_ids": [
+        "240(2)"
+      ]
+    },
+    {
+      "id": "acl_redress_240_no_identification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "determining239Order"
+      ],
+      "formula": {
+        "var": "determining239Order"
+      },
+      "review_note": "The court need not find which persons are non-parties.",
+      "passage_ids": [
+        "240(3)"
+      ]
+    },
+    {
+      "id": "acl_redress_240_no_loss_finding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "determining239Order"
+      ],
+      "formula": {
+        "var": "determining239Order"
+      },
+      "review_note": "The court need not find the nature of loss suffered or likely to be suffered by those persons.",
+      "passage_ids": [
+        "240(3)"
+      ]
+    }
+  ]
+}

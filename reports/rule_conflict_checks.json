@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "63a4711ac5224af7fe1d5a1e87d3eae3edfdd521c3ec4d4458a381b3e993975b",
+  "scenarios_sha256": "4477fd800a75921b0dcb6272719d64f4b90b0b0c02d811533b7a225d31b44725",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -16332,6 +16332,189 @@
           "source_key": "corporations-act-2001",
           "provision": "588H",
           "sha256": "cccec39aafa9c965a44142ed2abc68b5e1e707bced30d4e6de741e69e3b2cf12"
+        }
+      ]
+    },
+    {
+      "id": "acl-redress-damages-likely",
+      "interpretation": "Section 236 requires loss suffered. Section 237 separately includes likely loss.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_redress_236_damages",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "236",
+          "sha256": "39078f2afde78354d457e3d34dab9c3f31be396fe9bd49badd2b1dbd175aec11"
+        }
+      ]
+    },
+    {
+      "id": "acl-redress-compensation-likely",
+      "interpretation": "For this example no loss has yet been suffered. Likely loss can satisfy section 237.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_redress_237_injury",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "237",
+          "sha256": "b98acbd55bc2059fedda7e28b0a3f7d8638580879bf5de593f3eac25f53be256"
+        }
+      ]
+    },
+    {
+      "id": "acl-redress-regulator-no-consent",
+      "interpretation": "A regulator applying on behalf of an injured person needs written consent.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_redress_237_application",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "237",
+          "sha256": "1e850a7d813e461fa7859d484c2b97cf505b8aa87aad057b5607eae4db67c9ec"
+        }
+      ]
+    },
+    {
+      "id": "acl-redress-other-proceeding-self",
+      "interpretation": "Section 238 cannot itself supply the qualifying proceeding.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_redress_238_proceeding",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "238",
+          "sha256": "63c71f51715d05f5f9159db40ebeb071f73a2af72805f6e14b64ca1c48e80a1c"
+        }
+      ]
+    },
+    {
+      "id": "acl-redress-nonparty-damages",
+      "interpretation": "Section 239 excludes awards of damages.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_redress_239_application",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "239",
+          "sha256": "3e4331c22b0b98b91e616160bfce078136098d866e62377e6e3b8fceeb6a89bf"
+        }
+      ]
+    },
+    {
+      "id": "acl-redress-nonparty-class",
+      "interpretation": "The class must include non-parties.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_redress_239_class",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "239",
+          "sha256": "f0a985bf494c45cddd899afbee80079a81455fa9a5ce54b635966dda076339a2"
+        }
+      ]
+    },
+    {
+      "id": "acl-redress-conduct-target",
+      "interpretation": "The conduct target route requires the conduct route.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_redress_239_conduct_target",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "239",
+          "sha256": "4e8678b9b2324fbd0ebb68fa3775e98fa54bfec55f5d9de4a3f178a89f7995a4"
+        }
+      ]
+    },
+    {
+      "id": "acl-redress-term-target",
+      "interpretation": "The declared-term target must be advantaged.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_redress_239_term_target",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "239",
+          "sha256": "fb0433537a29b1a8089fd9fa323fc2975daa2315a95e507c25e5c90a12373d21"
+        }
+      ]
+    },
+    {
+      "id": "acl-redress-compensation-and-damages",
+      "interpretation": "Actual causal loss may satisfy both injury screens. Applications, targets and time limits remain separate.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "suffered": true,
+          "caused": true,
+          "chapter": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_redress_236_damages",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "236",
+          "sha256": "39078f2afde78354d457e3d34dab9c3f31be396fe9bd49badd2b1dbd175aec11"
+        },
+        {
+          "id": "acl_redress_237_injury",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "237",
+          "sha256": "b98acbd55bc2059fedda7e28b0a3f7d8638580879bf5de593f3eac25f53be256"
         }
       ]
     }

@@ -1,0 +1,77 @@
+{
+  "updated_at_utc": "2026-12-17T21:17:54.325274+00:00",
+  "jobs_sha256": "867871d76a257457c979b288c3ebb65000043f9086b57667650bf03e249d1678",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-redress-236-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "aacc991e7da26e8ea395d445bb0d57bdf3e39455c44184eecaabe9c2e2d0cfdd"
+    },
+    {
+      "name": "acl-redress-236-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2c43302a010c6457b90e3f2d4dae3fb562907638241a3f5919fc72765c7acc4f"
+    },
+    {
+      "name": "acl-redress-237-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "17e5b04b1834cffba4eb108f4812250a573f68a37fd5a543842f51267400f815"
+    },
+    {
+      "name": "acl-redress-237-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "620b46598a891947752b8c568d8e260192b09d30fcdc456f743d14a62106902d"
+    },
+    {
+      "name": "acl-redress-237-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2b4bd8f20d900cbc019c39e6663c8dbaf7f23c04d21101a2e6ffebfe976156cb"
+    },
+    {
+      "name": "acl-redress-238-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b06cec1dee61469ba1132e51420acf70f2f20b2d6fcd83e615bb6c36f052b952"
+    },
+    {
+      "name": "acl-redress-238-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9b27f3ff946074e124ae42030f55f905f0f63ba55fcc57ec5498372b32c2d8b0"
+    },
+    {
+      "name": "acl-redress-239-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7c714e9f106b60af704ce28273bd2d705bf0a7ded05bb2ab13c5d8d0be1986d4"
+    },
+    {
+      "name": "acl-redress-239-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8a4a45e3d2d1492d2fc777bd87d1c538277036c656c60d9ee18a8b1170aea9f2"
+    },
+    {
+      "name": "acl-redress-239-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ce07b582363a40fab1395fffceb1d1c015f7c21008d63e85dd6cd426524f1162"
+    },
+    {
+      "name": "acl-redress-239-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "acef029c77b02301849f8c9b952d5062ac2f1eb523cd263e70da4e025c24056b"
+    },
+    {
+      "name": "acl-redress-240-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b1612e27a2a11d73b19b3175f51ceaea189041e2eb9627acdd87941ed570c5fe"
+    },
+    {
+      "name": "acl-redress-240-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "36bc4690e9511e2e1549056f824451f53b4b50107cd6d461f3e8282b1cb8afc6"
+    },
+    {
+      "name": "acl-redress-240-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "725499a84177950a1f74dface6dbc00ff497f9ac0f019f7d9ac70085d5a515de"
+    }
+  ]
+}

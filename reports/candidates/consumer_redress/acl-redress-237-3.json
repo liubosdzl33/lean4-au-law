@@ -1,0 +1,150 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:16:30.898747+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "237",
+  "provision_key": "v3:ec45931f58b14d702142ed6b0fd6bf03f5815a967fc1563e7ff6ed6b689d6435",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 237 Compensation orders etc. on application by an injured person or the regulator",
+  "extractor_version": 5,
+  "provision_sha256": "9c6e6705850608c55e0e58afbe8d40bcccced0e2b3918bea62e998aa0237bcaf",
+  "focus": "3",
+  "focus_span": {
+    "start": 983,
+    "end": 1182,
+    "sha256": "cbaf907d1496f26c5f1442f551e2c2678ab3b651503644ff7d1eeb101a99ea47"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the application time limit.",
+  "usage": {
+    "elapsed_ms": 2092.78,
+    "prompt_sha256": "16ad37756c1d8862082d34679b89c1eb946deb0621b403ae2d68e93351930126",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 558,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 175,
+    "load_duration_ns": 130906376
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2304.62,
+        "prompt_sha256": "98c9f0c0f10f89c4c5af3d2bad34887cdb30c558db0dbb0cc663b0b29489505e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 364,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 125700886
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2092.78,
+        "prompt_sha256": "16ad37756c1d8862082d34679b89c1eb946deb0621b403ae2d68e93351930126",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 558,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 130906376
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "application_time_limit",
+    "meaning": "true means the application is made within 6 years of the cause of action accruing",
+    "inputs": [
+      "cause_of_action_accrued",
+      "application_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "cause_of_action_accrued",
+          "value": true
+        },
+        {
+          "input": "application_made",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "cause_of_action_accrued",
+          "value": true
+        },
+        {
+          "input": "application_made",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "cause_of_action_accrued",
+          "value": true
+        },
+        {
+          "input": "application_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact date of cause of action accrual is not modeled",
+      "the exact date of application is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "cause_of_action_accrued"
+          },
+          {
+            "var": "application_made"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "cause_of_action_accrued"
+          },
+          {
+            "var": "application_made"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "cause_of_action_accrued"
+          },
+          {
+            "var": "application_made"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 983,
+    "end": 1182,
+    "sha256": "cbaf907d1496f26c5f1442f551e2c2678ab3b651503644ff7d1eeb101a99ea47"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

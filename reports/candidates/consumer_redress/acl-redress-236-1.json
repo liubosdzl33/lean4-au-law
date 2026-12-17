@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:15:53.136819+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "236",
+  "provision_key": "v3:b40f7da39b6632e599ca8c8c960f781c45fc44b34aed3d7234ce8b0e9f27fd8a",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 3 — Damages / section 236 Actions for damages",
+  "extractor_version": 5,
+  "provision_sha256": "4c0dbdc882e4e22926c787986b8427a7baaac54e1d5f4b1f596da742b7fa077d",
+  "focus": "1",
+  "focus_span": {
+    "start": 24,
+    "end": 337,
+    "sha256": "202748bca8a28ae7890bf0553fcf9f72cc38d5a721c0fde29c7ea35342f9d5fc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the damages claimant, causal loss and target routes.",
+  "usage": {
+    "elapsed_ms": 2033.25,
+    "prompt_sha256": "595d841e037721b661bea639152a17fad30a56b027422cdd91eed0d0737cb24e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 390,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 134623398
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2033.25,
+        "prompt_sha256": "595d841e037721b661bea639152a17fad30a56b027422cdd91eed0d0737cb24e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 390,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 134623398
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_claimant_recover_loss",
+    "meaning": "true means the claimant can recover the loss or damage as per the legal provisions",
+    "inputs": [
+      "loss_or_damage_suffered",
+      "conduct_contravened_provision"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "loss_or_damage_suffered",
+          "value": true
+        },
+        {
+          "input": "conduct_contravened_provision",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "loss_or_damage_suffered",
+          "value": true
+        },
+        {
+          "input": "conduct_contravened_provision",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "does not model the specific identification of the claimant, causal loss, or target routes"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "loss_or_damage_suffered"
+          },
+          {
+            "var": "conduct_contravened_provision"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "loss_or_damage_suffered"
+          },
+          {
+            "var": "conduct_contravened_provision"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 32,
+    "end": 188,
+    "sha256": "f6b51d3aaf9dc14cc01fbeddee6f66e74a65a9d7f86306f1714abce27b98dc72"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

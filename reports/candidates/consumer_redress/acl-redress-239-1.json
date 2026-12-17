@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:17:09.309940+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "239",
+  "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties",
+  "extractor_version": 5,
+  "provision_sha256": "ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a",
+  "focus": "1",
+  "focus_span": {
+    "start": 68,
+    "end": 959,
+    "sha256": "2df9fbdf08af11cce73894a4b11893cc5c24e5a3cddfb79e0e996c665eb4b377"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conduct and declared term routes for non-party orders.",
+  "usage": {
+    "elapsed_ms": 2515.07,
+    "prompt_sha256": "473863b1cc93c5550af477037824c67e3a020f84a81db82a4417947747234c13",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 584,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 209,
+    "load_duration_ns": 132632876
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2515.07,
+        "prompt_sha256": "473863b1cc93c5550af477037824c67e3a020f84a81db82a4417947747234c13",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 584,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 209,
+        "load_duration_ns": 132632876
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_make_order",
+    "meaning": "true means the court may make an order against a person",
+    "inputs": [
+      "contravening_conduct",
+      "declared_term",
+      "loss_or_damage",
+      "non_parties_included"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contravening_conduct",
+          "value": true
+        },
+        {
+          "input": "declared_term",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "loss_or_damage",
+          "value": true
+        },
+        {
+          "input": "non_parties_included",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "does not model the application of the regulator",
+      "does not model the appropriateness of the order",
+      "does not model the exclusion of damages awards"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "contravening_conduct"
+          },
+          {
+            "var": "declared_term"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "loss_or_damage"
+          },
+          {
+            "var": "non_parties_included"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 68,
+    "end": 860,
+    "sha256": "cb571081c04a0e096d974bc32d91be87775ad1e5318cee5c6fb37737376764a5"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

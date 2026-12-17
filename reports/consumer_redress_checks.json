@@ -1,0 +1,73 @@
+{
+  "model_sha256": "8118e59074a2855632fa9450fb5010fde6eb6710e657e9d935522771b5efd397",
+  "spec_sha256": {
+    "236": "edd0d7c0c427d3bb8355c3750c9df230e6fa790f3a8ccea2ce1ef7b0ffa0d6b3",
+    "237": "ad3de1489b339e3ec9f649d91d5cc57a4794b567778e1e3ea6087d51edd90a3a",
+    "238": "b0214f24cf09cd963477e7abf93c430ac78ddace720c6af5ec9714c85855f8af",
+    "239": "73e4dbaafa4fad14f804a45ec86b15b0f18a89d09fe293a50f4b48e720889663",
+    "240": "7fefaf5d0b738cae63541098ac4d24ca004687ed2da37035c3d3a83db6883bcb"
+  },
+  "scope": "Selected ACL remedy pathways. Legal findings, judicial judgments and deadlines are supplied.",
+  "checks": [
+    {
+      "scenario": "injury-for-order",
+      "assignments": 64
+    },
+    {
+      "scenario": "damages",
+      "assignments": 256
+    },
+    {
+      "scenario": "application",
+      "assignments": 16
+    },
+    {
+      "scenario": "other-proceeding",
+      "assignments": 16
+    },
+    {
+      "scenario": "other-order",
+      "assignments": 64
+    },
+    {
+      "scenario": "compensation-order",
+      "assignments": 64
+    },
+    {
+      "scenario": "nonparty-routes",
+      "assignments": 4096
+    },
+    {
+      "scenario": "damages-time",
+      "assignments": 4
+    },
+    {
+      "scenario": "compensation-time",
+      "assignments": 4
+    },
+    {
+      "scenario": "conduct-time",
+      "assignments": 4
+    },
+    {
+      "scenario": "term-time",
+      "assignments": 4
+    },
+    {
+      "scenario": "conduct-consideration",
+      "assignments": 4
+    },
+    {
+      "scenario": "term-consideration",
+      "assignments": 4
+    },
+    {
+      "scenario": "nonparty-purpose",
+      "assignments": 16
+    },
+    {
+      "scenario": "term-target",
+      "assignments": 16
+    }
+  ]
+}

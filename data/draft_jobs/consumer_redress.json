@@ -1,0 +1,102 @@
+{
+  "jobs": [
+    {
+      "name": "acl-redress-236-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b40f7da39b6632e599ca8c8c960f781c45fc44b34aed3d7234ce8b0e9f27fd8a",
+      "focus": "1",
+      "task": "Identify the damages claimant, causal loss and target routes."
+    },
+    {
+      "name": "acl-redress-236-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b40f7da39b6632e599ca8c8c960f781c45fc44b34aed3d7234ce8b0e9f27fd8a",
+      "focus": "2",
+      "task": "Identify the six year damages commencement period."
+    },
+    {
+      "name": "acl-redress-237-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:ec45931f58b14d702142ed6b0fd6bf03f5815a967fc1563e7ff6ed6b689d6435",
+      "focus": "1",
+      "task": "Identify injured person and regulator application conditions."
+    },
+    {
+      "name": "acl-redress-237-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:ec45931f58b14d702142ed6b0fd6bf03f5815a967fc1563e7ff6ed6b689d6435",
+      "focus": "2",
+      "task": "Identify the compensation or prevention purposes."
+    },
+    {
+      "name": "acl-redress-237-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:ec45931f58b14d702142ed6b0fd6bf03f5815a967fc1563e7ff6ed6b689d6435",
+      "focus": "3",
+      "task": "Identify the application time limit."
+    },
+    {
+      "name": "acl-redress-238-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:31eb250d50b62b30004dda9ecf61ddf096522fc1f87626334ba0dc5ad08fa39c",
+      "focus": "1",
+      "task": "Identify the other proceeding and injured party conditions."
+    },
+    {
+      "name": "acl-redress-238-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:31eb250d50b62b30004dda9ecf61ddf096522fc1f87626334ba0dc5ad08fa39c",
+      "focus": "2",
+      "task": "Identify the permitted purposes of an order."
+    },
+    {
+      "name": "acl-redress-239-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+      "focus": "1",
+      "task": "Identify the conduct and declared term routes for non-party orders."
+    },
+    {
+      "name": "acl-redress-239-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+      "focus": "2",
+      "task": "Identify eligible targets for each route."
+    },
+    {
+      "name": "acl-redress-239-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+      "focus": "3",
+      "task": "Identify the permitted non-party redress purposes."
+    },
+    {
+      "name": "acl-redress-239-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+      "focus": "4",
+      "task": "Identify the different six year start events."
+    },
+    {
+      "name": "acl-redress-240-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:88b51d0e2edaec0e5c679855fdec6ce2471cf7ee82aaa8b959344238c854df0f",
+      "focus": "1",
+      "task": "Identify conduct that may be considered since contravention."
+    },
+    {
+      "name": "acl-redress-240-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:88b51d0e2edaec0e5c679855fdec6ce2471cf7ee82aaa8b959344238c854df0f",
+      "focus": "2",
+      "task": "Identify conduct that may be considered since declaration."
+    },
+    {
+      "name": "acl-redress-240-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:88b51d0e2edaec0e5c679855fdec6ce2471cf7ee82aaa8b959344238c854df0f",
+      "focus": "3",
+      "task": "Identify findings the court need not make."
+    }
+  ]
+}

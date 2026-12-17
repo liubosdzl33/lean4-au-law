@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:17:34.054455+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "239",
+  "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties",
+  "extractor_version": 5,
+  "provision_sha256": "ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a",
+  "focus": "4",
+  "focus_span": {
+    "start": 1606,
+    "end": 1879,
+    "sha256": "d0d842971d826b32be5d3a8ad3a9ed57e210099f16e780e6f87e05e9db6874b2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the different six year start events.",
+  "usage": {
+    "elapsed_ms": 2453.77,
+    "prompt_sha256": "3e3f81eb1a26ffb29d1e17c370bd5f7a84fd94c526097c19a2cbe775fecf4754",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 403,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 180,
+    "load_duration_ns": 135044446
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2453.77,
+        "prompt_sha256": "3e3f81eb1a26ffb29d1e17c370bd5f7a84fd94c526097c19a2cbe775fecf4754",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 403,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 180,
+        "load_duration_ns": 135044446
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "six_year_start_event",
+    "meaning": "true means the six-year period begins",
+    "inputs": [
+      "cause_of_action_accrued",
+      "declaration_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "cause_of_action_accrued",
+          "value": true
+        },
+        {
+          "input": "declaration_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the exact timing of the application within the 6-year period",
+      "does not model the conditions under subsection (1)(a)(i) and (1)(a)(ii)",
+      "does not model the application process under subsection (1)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "cause_of_action_accrued"
+      },
+      {
+        "var": "declaration_made"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1606,
+    "end": 1879,
+    "sha256": "d0d842971d826b32be5d3a8ad3a9ed57e210099f16e780e6f87e05e9db6874b2"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

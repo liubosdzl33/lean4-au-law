@@ -48,6 +48,13 @@ jobs:
           python3 tools/check_fair_work_protection_scope.py --check --verify-lean
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/fair_work_protection_scope.json --output reports/fair_work_protection_scope_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/fair_work_protection_scope_checkpoint.json,reports/candidates/fair_work_protection_scope --batch reports/fair_work_protection_scope_retry_checkpoint.json,reports/candidates/fair_work_protection_scope_retry --output reports/fair_work_protection_scope_usage.json --check
+      - name: Check consumer redress
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/acl_redress_*.json
+          python3 tools/check_consumer_redress.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/consumer_redress.json --output reports/consumer_redress_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/consumer_redress_checkpoint.json,reports/candidates/consumer_redress --output reports/consumer_redress_usage.json --check
+          for candidate in reports/candidates/consumer_redress/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
       - name: Check corporate insolvent trading
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/corporate_insolvent_trading_*.json

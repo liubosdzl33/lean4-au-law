@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:17:46.874356+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "240",
+  "provision_key": "v3:88b51d0e2edaec0e5c679855fdec6ce2471cf7ee82aaa8b959344238c854df0f",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 240 Determining whether to make a redress order etc. for non ‑ parties",
+  "extractor_version": 5,
+  "provision_sha256": "0b351cbb345e3264ef7824cd10da52c787bb3e77e9f815598e31b4eed7c01f57",
+  "focus": "2",
+  "focus_span": {
+    "start": 343,
+    "end": 606,
+    "sha256": "444bbd38ca3aa82e02d24ddeb3441b03a0b968c51654d77674d6bdc86d0e2a70"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify conduct that may be considered since declaration.",
+  "usage": {
+    "elapsed_ms": 1800.66,
+    "prompt_sha256": "9acdc8902d5f1d79429d3a589567190ba767b8b430877a139d4d8fb5517317f7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 393,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 144,
+    "load_duration_ns": 136910315
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1800.66,
+        "prompt_sha256": "9acdc8902d5f1d79429d3a589567190ba767b8b430877a139d4d8fb5517317f7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 393,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 144,
+        "load_duration_ns": 136910315
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_consider_conduct",
+    "meaning": "true means the court may take into account the conduct of the person and non-parties in relation to the declared term since the declaration was made",
+    "inputs": [
+      "declaration_made",
+      "conduct_of_person",
+      "conduct_of_non_parties"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "declaration_made",
+          "value": true
+        },
+        {
+          "input": "conduct_of_person",
+          "value": true
+        },
+        {
+          "input": "conduct_of_non_parties",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific nature of the conduct is not modeled",
+      "the legal judgment of the court is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "declaration_made"
+      },
+      {
+        "var": "conduct_of_person"
+      },
+      {
+        "var": "conduct_of_non_parties"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 343,
+    "end": 605,
+    "sha256": "190ee20ad30c6a298f2e2d3148ada6c9d1107e5525ef5ed983debab1e22ba45d"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

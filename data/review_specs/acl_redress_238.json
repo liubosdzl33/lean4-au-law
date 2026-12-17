@@ -1,0 +1,131 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "238",
+  "provision_key": "v3:31eb250d50b62b30004dda9ecf61ddf096522fc1f87626334ba0dc5ad08fa39c",
+  "provision_sha256": "af75227606a8f179de4c09b51d843ea62c7007f20ed9c03d6acbd6f7daa5d58f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "238": {
+      "start": 0,
+      "end": 850,
+      "sha256": "af75227606a8f179de4c09b51d843ea62c7007f20ed9c03d6acbd6f7daa5d58f"
+    },
+    "238(1)": {
+      "start": 62,
+      "end": 665,
+      "sha256": "31eda7250786aa2f6a812d4dbc31a2c6a9c93fbad0f78981babc36b144d5737e"
+    },
+    "238(2)": {
+      "start": 666,
+      "end": 850,
+      "sha256": "5bc6d4bfcce6ca8dec8dd7428c9abf74fb2f913163875bed054d29ee08434e93"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_redress_238_proceeding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "underChapter4OrThisChapter",
+        "underSection238"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "underChapter4OrThisChapter"
+          },
+          {
+            "not": {
+              "var": "underSection238"
+            }
+          }
+        ]
+      },
+      "review_note": "The proceeding must be under Chapter 4 or Chapter 5 other than this section.",
+      "passage_ids": [
+        "238(1)"
+      ]
+    },
+    {
+      "id": "acl_redress_238_injury",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "party",
+        "courtFindsLossOrLikely",
+        "becauseOfConduct",
+        "contravenedChapter2Or3Or4"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "party"
+          },
+          {
+            "var": "courtFindsLossOrLikely"
+          },
+          {
+            "var": "becauseOfConduct"
+          },
+          {
+            "var": "contravenedChapter2Or3Or4"
+          }
+        ]
+      },
+      "review_note": "The court must find a party suffered or is likely to suffer loss because of the specified contravention.",
+      "passage_ids": [
+        "238(1)"
+      ]
+    },
+    {
+      "id": "acl_redress_238_target",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "engagedInConduct",
+        "involvedInConduct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "engagedInConduct"
+          },
+          {
+            "var": "involvedInConduct"
+          }
+        ]
+      },
+      "review_note": "The order may be against the other person or a person involved in the conduct.",
+      "passage_ids": [
+        "238(1)"
+      ]
+    },
+    {
+      "id": "acl_redress_238_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "compensatesWholeOrPart",
+        "preventsOrReducesLoss"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "compensatesWholeOrPart"
+          },
+          {
+            "var": "preventsOrReducesLoss"
+          }
+        ]
+      },
+      "review_note": "The court must consider that the order compensates or prevents or reduces loss.",
+      "passage_ids": [
+        "238(2)"
+      ]
+    }
+  ]
+}

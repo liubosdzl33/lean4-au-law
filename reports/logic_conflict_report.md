@@ -4845,3 +4845,14 @@ The [local comparisons](corporate_insolvent_trading_bindings.json) show
 differences under the supplied mappings. The checks do not establish a
 statutory contradiction. The newer compilation differs in the extracted
 588GA definition and needs separate review.
+
+
+## Australian Consumer Law redress
+
+The [model](../docs/CONSUMER_REDRESS.md) connects sections 236–240.
+Nine configured checks distinguish actual from likely loss, regulator
+consent, qualifying proceedings, non-party orders and route-specific targets.
+Damages and compensation injury screens can overlap for actual causal loss.
+The [draft comparisons](consumer_redress_bindings.json) record differences
+under the supplied mappings. These results do not establish a statutory
+contradiction.

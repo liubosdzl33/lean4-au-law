@@ -1,0 +1,170 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:16:14.612302+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "237",
+  "provision_key": "v3:ec45931f58b14d702142ed6b0fd6bf03f5815a967fc1563e7ff6ed6b689d6435",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 237 Compensation orders etc. on application by an injured person or the regulator",
+  "extractor_version": 5,
+  "provision_sha256": "9c6e6705850608c55e0e58afbe8d40bcccced0e2b3918bea62e998aa0237bcaf",
+  "focus": "1",
+  "focus_span": {
+    "start": 82,
+    "end": 682,
+    "sha256": "0c9bee4988144e5a59c8e9d5666c44e270d5e0d1ea7bd790a7f1efde05abb398"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify injured person and regulator application conditions.",
+  "usage": {
+    "elapsed_ms": 3031.4,
+    "prompt_sha256": "f1710feb608b2d0f953f34ba4d1719a4af6c2d982af6929e73c6fde154579f2b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 730,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 230,
+    "load_duration_ns": 132618079
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3096.09,
+        "prompt_sha256": "2978f47f952d90d0ad1d534b29e0e2542dd37a11a20f9a2d55b72c0ceeb38da1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 475,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 231,
+        "load_duration_ns": 131806827
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3031.4,
+        "prompt_sha256": "f1710feb608b2d0f953f34ba4d1719a4af6c2d982af6929e73c6fde154579f2b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 730,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 230,
+        "load_duration_ns": 132618079
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "injured_person_or_regulator_application",
+    "meaning": "true means the court may make orders as appropriate against the person who engaged in the conduct, or a person involved in that conduct",
+    "inputs": [
+      "injured_person_application",
+      "regulator_application_with_consent"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "injured_person_application",
+          "value": true
+        },
+        {
+          "input": "regulator_application_with_consent",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "injured_person_application",
+          "value": true
+        },
+        {
+          "input": "regulator_application_with_consent",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "injured_person_application",
+          "value": true
+        },
+        {
+          "input": "regulator_application_with_consent",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "injured_person_application",
+          "value": true
+        },
+        {
+          "input": "regulator_application_with_consent",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the court's discretion to make orders is not modeled",
+      "the nature and scope of the orders are not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "injured_person_application"
+          },
+          {
+            "var": "regulator_application_with_consent"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "injured_person_application"
+          },
+          {
+            "var": "regulator_application_with_consent"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "injured_person_application"
+          },
+          {
+            "var": "regulator_application_with_consent"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "injured_person_application"
+          },
+          {
+            "var": "regulator_application_with_consent"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 82,
+    "end": 583,
+    "sha256": "8035aae2423c684c291650a1fb4fd5f5fd21df40cc87fcf43aaba5db6010f8f5"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

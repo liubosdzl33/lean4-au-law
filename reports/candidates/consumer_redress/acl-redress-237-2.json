@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:16:21.681503+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "237",
+  "provision_key": "v3:ec45931f58b14d702142ed6b0fd6bf03f5815a967fc1563e7ff6ed6b689d6435",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 237 Compensation orders etc. on application by an injured person or the regulator",
+  "extractor_version": 5,
+  "provision_sha256": "9c6e6705850608c55e0e58afbe8d40bcccced0e2b3918bea62e998aa0237bcaf",
+  "focus": "2",
+  "focus_span": {
+    "start": 682,
+    "end": 983,
+    "sha256": "d4dba130dd90b419dd15a5ae0a329eeb197ffc445b384d8cec35f2c856a1cc8d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the compensation or prevention purposes.",
+  "usage": {
+    "elapsed_ms": 2888.17,
+    "prompt_sha256": "eebbd19705b1c3902fba3eba9564bbd7fff0014a60a7100823e1c3fdfd05210b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 397,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 243,
+    "load_duration_ns": 131508953
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2888.17,
+        "prompt_sha256": "eebbd19705b1c3902fba3eba9564bbd7fff0014a60a7100823e1c3fdfd05210b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 397,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 243,
+        "load_duration_ns": 131508953
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "compensation_or_prevention_purpose",
+    "meaning": "true means the order serves to compensate or prevent/reduce loss or damage as per the subsection",
+    "inputs": [
+      "compensation_injured_person",
+      "compensation_such_injured_persons",
+      "prevention_loss_damage",
+      "reduction_loss_damage"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "compensation_injured_person",
+          "value": true
+        },
+        {
+          "input": "compensation_such_injured_persons",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "prevention_loss_damage",
+          "value": true
+        },
+        {
+          "input": "reduction_loss_damage",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "does not model the court's consideration of the order's overall suitability",
+      "does not model the requirement that the order must be made on application by an injured person or the regulator",
+      "does not model the requirement that the order must be for the loss or damage suffered or likely to be suffered"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "compensation_injured_person"
+          },
+          {
+            "var": "compensation_such_injured_persons"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "prevention_loss_damage"
+          },
+          {
+            "var": "reduction_loss_damage"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 744,
+    "end": 982,
+    "sha256": "06247cd744f1b4e4b806dc323bc777a3776fed56eeab500f1efb1451dad88251"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

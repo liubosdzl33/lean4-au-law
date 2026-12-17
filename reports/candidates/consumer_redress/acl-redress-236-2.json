@@ -1,0 +1,106 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:16:03.960085+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "236",
+  "provision_key": "v3:b40f7da39b6632e599ca8c8c960f781c45fc44b34aed3d7234ce8b0e9f27fd8a",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 3 — Damages / section 236 Actions for damages",
+  "extractor_version": 5,
+  "provision_sha256": "4c0dbdc882e4e22926c787986b8427a7baaac54e1d5f4b1f596da742b7fa077d",
+  "focus": "2",
+  "focus_span": {
+    "start": 337,
+    "end": 495,
+    "sha256": "3ed9f78531a6d4b5d38b5b0611d01e63cf1974323385bdfa27260690c524233f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the six year damages commencement period.",
+  "usage": {
+    "elapsed_ms": 2118.68,
+    "prompt_sha256": "9a854d62051a167dbffb2b75be8078f39b8a8cf4b726e07f7c00f096449c5630",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 470,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 114,
+    "load_duration_ns": 133194347
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1423.54,
+        "prompt_sha256": "ae424c943e6d905130b36db27bc401ba6aa97103a66b33a12f193da9cb855ded",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 336,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 110,
+        "load_duration_ns": 149491137
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2118.68,
+        "prompt_sha256": "9a854d62051a167dbffb2b75be8078f39b8a8cf4b726e07f7c00f096449c5630",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 470,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 114,
+        "load_duration_ns": 133194347
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "damages_action_start",
+    "meaning": "true means the 6 year period begins to run from the day the cause of action accrued",
+    "inputs": [
+      "cause_of_action_accrued",
+      "evidence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "cause_of_action_accrued",
+          "value": true
+        },
+        {
+          "input": "evidence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact date of accrual is not modeled",
+      "the commencement of the action is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "cause_of_action_accrued"
+      },
+      {
+        "var": "evidence"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 337,
+    "end": 495,
+    "sha256": "3ed9f78531a6d4b5d38b5b0611d01e63cf1974323385bdfa27260690c524233f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

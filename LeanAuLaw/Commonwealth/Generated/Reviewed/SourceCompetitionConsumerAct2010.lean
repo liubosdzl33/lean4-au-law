@@ -8011,6 +8011,474 @@ theorem acl_gc_supplier_terms_depends_on_includesOrPurportsVoidTerm :
 theorem acl_gc_supplier_terms_rejecting_assignment :
     acl_gc_supplier_terms false false = false := rfl
 
+/- Reviewed on 2026-12-18. A claimant may recover loss caused by another person’s conduct contravening Chapter 2 or 3.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 3 — Damages / section 236 Actions for damages / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4c0dbdc882e4e22926c787986b8427a7baaac54e1d5f4b1f596da742b7fa077d. -/
+def acl_redress_236_damages (lossBecauseOfConduct contravenedChapter2Or3 : Bool) : Bool :=
+  (lossBecauseOfConduct && contravenedChapter2Or3)
+theorem acl_redress_236_damages_satisfying_assignment :
+    acl_redress_236_damages true true = true := rfl
+theorem acl_redress_236_damages_depends_on_lossBecauseOfConduct :
+    (acl_redress_236_damages false true = false) ∧
+      acl_redress_236_damages true true = true := by constructor <;> rfl
+theorem acl_redress_236_damages_depends_on_contravenedChapter2Or3 :
+    (acl_redress_236_damages true false = false) ∧
+      acl_redress_236_damages true true = true := by constructor <;> rfl
+theorem acl_redress_236_damages_rejecting_assignment :
+    acl_redress_236_damages false false = false := rfl
+
+/- Reviewed on 2026-12-18. The action may be against the other person or a person involved in the contravention.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 3 — Damages / section 236 Actions for damages / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4c0dbdc882e4e22926c787986b8427a7baaac54e1d5f4b1f596da742b7fa077d. -/
+def acl_redress_236_target (contravener involvedInContravention : Bool) : Bool :=
+  (contravener || involvedInContravention)
+theorem acl_redress_236_target_satisfying_assignment :
+    acl_redress_236_target false true = true := rfl
+theorem acl_redress_236_target_depends_on_contravener :
+    (acl_redress_236_target false false = false) ∧
+      acl_redress_236_target true false = true := by constructor <;> rfl
+theorem acl_redress_236_target_depends_on_involvedInContravention :
+    (acl_redress_236_target false false = false) ∧
+      acl_redress_236_target false true = true := by constructor <;> rfl
+theorem acl_redress_236_target_rejecting_assignment :
+    acl_redress_236_target false false = false := rfl
+
+/- Reviewed on 2026-12-18. An action may be commenced within six years after the day the related cause accrued.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 3 — Damages / section 236 Actions for damages / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4c0dbdc882e4e22926c787986b8427a7baaac54e1d5f4b1f596da742b7fa077d. -/
+def acl_redress_236_time (causeAccrued withinSixYearsAfterAccrualDay : Bool) : Bool :=
+  (causeAccrued && withinSixYearsAfterAccrualDay)
+theorem acl_redress_236_time_satisfying_assignment :
+    acl_redress_236_time true true = true := rfl
+theorem acl_redress_236_time_depends_on_causeAccrued :
+    (acl_redress_236_time false true = false) ∧
+      acl_redress_236_time true true = true := by constructor <;> rfl
+theorem acl_redress_236_time_depends_on_withinSixYearsAfterAccrualDay :
+    (acl_redress_236_time true false = false) ∧
+      acl_redress_236_time true true = true := by constructor <;> rfl
+theorem acl_redress_236_time_rejecting_assignment :
+    acl_redress_236_time false false = false := rfl
+
+/- Reviewed on 2026-12-18. Injury may be actual or likely and must result from the specified contravening conduct.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 237 Compensation orders etc. on application by an injured person or the regulator / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9c6e6705850608c55e0e58afbe8d40bcccced0e2b3918bea62e998aa0237bcaf. -/
+def acl_redress_237_injury (lossOrDamageSufferedOrLikely becauseOfConduct contravenedChapter2Or3Or4 : Bool) : Bool :=
+  (lossOrDamageSufferedOrLikely && becauseOfConduct && contravenedChapter2Or3Or4)
+theorem acl_redress_237_injury_satisfying_assignment :
+    acl_redress_237_injury true true true = true := rfl
+theorem acl_redress_237_injury_depends_on_lossOrDamageSufferedOrLikely :
+    (acl_redress_237_injury false true true = false) ∧
+      acl_redress_237_injury true true true = true := by constructor <;> rfl
+theorem acl_redress_237_injury_depends_on_becauseOfConduct :
+    (acl_redress_237_injury true false true = false) ∧
+      acl_redress_237_injury true true true = true := by constructor <;> rfl
+theorem acl_redress_237_injury_depends_on_contravenedChapter2Or3Or4 :
+    (acl_redress_237_injury true true false = false) ∧
+      acl_redress_237_injury true true true = true := by constructor <;> rfl
+theorem acl_redress_237_injury_rejecting_assignment :
+    acl_redress_237_injury false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The injured person may apply, or the regulator may apply on behalf of one or more injured persons with written consent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 237 Compensation orders etc. on application by an injured person or the regulator / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9c6e6705850608c55e0e58afbe8d40bcccced0e2b3918bea62e998aa0237bcaf. -/
+def acl_redress_237_application (injuredPersonApplies regulatorApplies onBehalf writtenConsent : Bool) : Bool :=
+  (injuredPersonApplies || (regulatorApplies && onBehalf && writtenConsent))
+theorem acl_redress_237_application_satisfying_assignment :
+    acl_redress_237_application false true true true = true := rfl
+theorem acl_redress_237_application_depends_on_injuredPersonApplies :
+    (acl_redress_237_application false false false false = false) ∧
+      acl_redress_237_application true false false false = true := by constructor <;> rfl
+theorem acl_redress_237_application_depends_on_regulatorApplies :
+    (acl_redress_237_application false false true true = false) ∧
+      acl_redress_237_application false true true true = true := by constructor <;> rfl
+theorem acl_redress_237_application_depends_on_onBehalf :
+    (acl_redress_237_application false true false true = false) ∧
+      acl_redress_237_application false true true true = true := by constructor <;> rfl
+theorem acl_redress_237_application_depends_on_writtenConsent :
+    (acl_redress_237_application false true true false = false) ∧
+      acl_redress_237_application false true true true = true := by constructor <;> rfl
+theorem acl_redress_237_application_rejecting_assignment :
+    acl_redress_237_application false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Orders may be made against the person who engaged in the conduct or was involved.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 237 Compensation orders etc. on application by an injured person or the regulator / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9c6e6705850608c55e0e58afbe8d40bcccced0e2b3918bea62e998aa0237bcaf. -/
+def acl_redress_237_target (engagedInConduct involvedInConduct : Bool) : Bool :=
+  (engagedInConduct || involvedInConduct)
+theorem acl_redress_237_target_satisfying_assignment :
+    acl_redress_237_target false true = true := rfl
+theorem acl_redress_237_target_depends_on_engagedInConduct :
+    (acl_redress_237_target false false = false) ∧
+      acl_redress_237_target true false = true := by constructor <;> rfl
+theorem acl_redress_237_target_depends_on_involvedInConduct :
+    (acl_redress_237_target false false = false) ∧
+      acl_redress_237_target false true = true := by constructor <;> rfl
+theorem acl_redress_237_target_rejecting_assignment :
+    acl_redress_237_target false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court must consider that the order compensates or prevents or reduces actual or likely loss.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 237 Compensation orders etc. on application by an injured person or the regulator / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9c6e6705850608c55e0e58afbe8d40bcccced0e2b3918bea62e998aa0237bcaf. -/
+def acl_redress_237_purpose (compensatesWholeOrPart preventsOrReducesLoss : Bool) : Bool :=
+  (compensatesWholeOrPart || preventsOrReducesLoss)
+theorem acl_redress_237_purpose_satisfying_assignment :
+    acl_redress_237_purpose false true = true := rfl
+theorem acl_redress_237_purpose_depends_on_compensatesWholeOrPart :
+    (acl_redress_237_purpose false false = false) ∧
+      acl_redress_237_purpose true false = true := by constructor <;> rfl
+theorem acl_redress_237_purpose_depends_on_preventsOrReducesLoss :
+    (acl_redress_237_purpose false false = false) ∧
+      acl_redress_237_purpose false true = true := by constructor <;> rfl
+theorem acl_redress_237_purpose_rejecting_assignment :
+    acl_redress_237_purpose false false = false := rfl
+
+/- Reviewed on 2026-12-18. The application must be made before the end of six years from the day the related cause accrued.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 237 Compensation orders etc. on application by an injured person or the regulator / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9c6e6705850608c55e0e58afbe8d40bcccced0e2b3918bea62e998aa0237bcaf. -/
+def acl_redress_237_time (causeAccrued beforeEndSixYearsFromAccrualDay : Bool) : Bool :=
+  (causeAccrued && beforeEndSixYearsFromAccrualDay)
+theorem acl_redress_237_time_satisfying_assignment :
+    acl_redress_237_time true true = true := rfl
+theorem acl_redress_237_time_depends_on_causeAccrued :
+    (acl_redress_237_time false true = false) ∧
+      acl_redress_237_time true true = true := by constructor <;> rfl
+theorem acl_redress_237_time_depends_on_beforeEndSixYearsFromAccrualDay :
+    (acl_redress_237_time true false = false) ∧
+      acl_redress_237_time true true = true := by constructor <;> rfl
+theorem acl_redress_237_time_rejecting_assignment :
+    acl_redress_237_time false false = false := rfl
+
+/- Reviewed on 2026-12-18. The proceeding must be under Chapter 4 or Chapter 5 other than this section.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 238 Compensation orders etc. arising out of other proceedings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: af75227606a8f179de4c09b51d843ea62c7007f20ed9c03d6acbd6f7daa5d58f. -/
+def acl_redress_238_proceeding (underChapter4OrThisChapter underSection238 : Bool) : Bool :=
+  (underChapter4OrThisChapter && (!underSection238))
+theorem acl_redress_238_proceeding_satisfying_assignment :
+    acl_redress_238_proceeding true false = true := rfl
+theorem acl_redress_238_proceeding_depends_on_underChapter4OrThisChapter :
+    (acl_redress_238_proceeding false false = false) ∧
+      acl_redress_238_proceeding true false = true := by constructor <;> rfl
+theorem acl_redress_238_proceeding_depends_on_underSection238 :
+    (acl_redress_238_proceeding true false = true) ∧
+      acl_redress_238_proceeding true true = false := by constructor <;> rfl
+theorem acl_redress_238_proceeding_rejecting_assignment :
+    acl_redress_238_proceeding false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court must find a party suffered or is likely to suffer loss because of the specified contravention.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 238 Compensation orders etc. arising out of other proceedings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: af75227606a8f179de4c09b51d843ea62c7007f20ed9c03d6acbd6f7daa5d58f. -/
+def acl_redress_238_injury (party courtFindsLossOrLikely becauseOfConduct contravenedChapter2Or3Or4 : Bool) : Bool :=
+  (party && courtFindsLossOrLikely && becauseOfConduct && contravenedChapter2Or3Or4)
+theorem acl_redress_238_injury_satisfying_assignment :
+    acl_redress_238_injury true true true true = true := rfl
+theorem acl_redress_238_injury_depends_on_party :
+    (acl_redress_238_injury false true true true = false) ∧
+      acl_redress_238_injury true true true true = true := by constructor <;> rfl
+theorem acl_redress_238_injury_depends_on_courtFindsLossOrLikely :
+    (acl_redress_238_injury true false true true = false) ∧
+      acl_redress_238_injury true true true true = true := by constructor <;> rfl
+theorem acl_redress_238_injury_depends_on_becauseOfConduct :
+    (acl_redress_238_injury true true false true = false) ∧
+      acl_redress_238_injury true true true true = true := by constructor <;> rfl
+theorem acl_redress_238_injury_depends_on_contravenedChapter2Or3Or4 :
+    (acl_redress_238_injury true true true false = false) ∧
+      acl_redress_238_injury true true true true = true := by constructor <;> rfl
+theorem acl_redress_238_injury_rejecting_assignment :
+    acl_redress_238_injury false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The order may be against the other person or a person involved in the conduct.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 238 Compensation orders etc. arising out of other proceedings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: af75227606a8f179de4c09b51d843ea62c7007f20ed9c03d6acbd6f7daa5d58f. -/
+def acl_redress_238_target (engagedInConduct involvedInConduct : Bool) : Bool :=
+  (engagedInConduct || involvedInConduct)
+theorem acl_redress_238_target_satisfying_assignment :
+    acl_redress_238_target false true = true := rfl
+theorem acl_redress_238_target_depends_on_engagedInConduct :
+    (acl_redress_238_target false false = false) ∧
+      acl_redress_238_target true false = true := by constructor <;> rfl
+theorem acl_redress_238_target_depends_on_involvedInConduct :
+    (acl_redress_238_target false false = false) ∧
+      acl_redress_238_target false true = true := by constructor <;> rfl
+theorem acl_redress_238_target_rejecting_assignment :
+    acl_redress_238_target false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court must consider that the order compensates or prevents or reduces loss.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 238 Compensation orders etc. arising out of other proceedings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: af75227606a8f179de4c09b51d843ea62c7007f20ed9c03d6acbd6f7daa5d58f. -/
+def acl_redress_238_purpose (compensatesWholeOrPart preventsOrReducesLoss : Bool) : Bool :=
+  (compensatesWholeOrPart || preventsOrReducesLoss)
+theorem acl_redress_238_purpose_satisfying_assignment :
+    acl_redress_238_purpose false true = true := rfl
+theorem acl_redress_238_purpose_depends_on_compensatesWholeOrPart :
+    (acl_redress_238_purpose false false = false) ∧
+      acl_redress_238_purpose true false = true := by constructor <;> rfl
+theorem acl_redress_238_purpose_depends_on_preventsOrReducesLoss :
+    (acl_redress_238_purpose false false = false) ∧
+      acl_redress_238_purpose false true = true := by constructor <;> rfl
+theorem acl_redress_238_purpose_rejecting_assignment :
+    acl_redress_238_purpose false false = false := rfl
+
+/- Reviewed on 2026-12-18. The conduct route is limited to Chapter 2, Part 3-1, Divisions 2–4 of Part 3-2, or Chapter 4.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a. -/
+def acl_redress_239_conduct (engagedInConduct contravenedSpecifiedProvision : Bool) : Bool :=
+  (engagedInConduct && contravenedSpecifiedProvision)
+theorem acl_redress_239_conduct_satisfying_assignment :
+    acl_redress_239_conduct true true = true := rfl
+theorem acl_redress_239_conduct_depends_on_engagedInConduct :
+    (acl_redress_239_conduct false true = false) ∧
+      acl_redress_239_conduct true true = true := by constructor <;> rfl
+theorem acl_redress_239_conduct_depends_on_contravenedSpecifiedProvision :
+    (acl_redress_239_conduct true false = false) ∧
+      acl_redress_239_conduct true true = true := by constructor <;> rfl
+theorem acl_redress_239_conduct_rejecting_assignment :
+    acl_redress_239_conduct false false = false := rfl
+
+/- Reviewed on 2026-12-18. The alternative route requires an advantaged contract party and a declaration under section 250.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a. -/
+def acl_redress_239_term (partyToContract advantagedByTerm declaredUnder250 : Bool) : Bool :=
+  (partyToContract && advantagedByTerm && declaredUnder250)
+theorem acl_redress_239_term_satisfying_assignment :
+    acl_redress_239_term true true true = true := rfl
+theorem acl_redress_239_term_depends_on_partyToContract :
+    (acl_redress_239_term false true true = false) ∧
+      acl_redress_239_term true true true = true := by constructor <;> rfl
+theorem acl_redress_239_term_depends_on_advantagedByTerm :
+    (acl_redress_239_term true false true = false) ∧
+      acl_redress_239_term true true true = true := by constructor <;> rfl
+theorem acl_redress_239_term_depends_on_declaredUnder250 :
+    (acl_redress_239_term true true false = false) ∧
+      acl_redress_239_term true true true = true := by constructor <;> rfl
+theorem acl_redress_239_term_rejecting_assignment :
+    acl_redress_239_term false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The class must include non-parties and the conduct or term must cause or be likely to cause loss.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a. -/
+def acl_redress_239_class (causedOrLikelyLossToClass includesNonParties : Bool) : Bool :=
+  (causedOrLikelyLossToClass && includesNonParties)
+theorem acl_redress_239_class_satisfying_assignment :
+    acl_redress_239_class true true = true := rfl
+theorem acl_redress_239_class_depends_on_causedOrLikelyLossToClass :
+    (acl_redress_239_class false true = false) ∧
+      acl_redress_239_class true true = true := by constructor <;> rfl
+theorem acl_redress_239_class_depends_on_includesNonParties :
+    (acl_redress_239_class true false = false) ∧
+      acl_redress_239_class true true = true := by constructor <;> rfl
+theorem acl_redress_239_class_rejecting_assignment :
+    acl_redress_239_class false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court acts on the regulator’s application and cannot award damages under this section.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a. -/
+def acl_redress_239_application (regulatorApplies awardOfDamages : Bool) : Bool :=
+  (regulatorApplies && (!awardOfDamages))
+theorem acl_redress_239_application_satisfying_assignment :
+    acl_redress_239_application true false = true := rfl
+theorem acl_redress_239_application_depends_on_regulatorApplies :
+    (acl_redress_239_application false false = false) ∧
+      acl_redress_239_application true false = true := by constructor <;> rfl
+theorem acl_redress_239_application_depends_on_awardOfDamages :
+    (acl_redress_239_application true false = true) ∧
+      acl_redress_239_application true true = false := by constructor <;> rfl
+theorem acl_redress_239_application_rejecting_assignment :
+    acl_redress_239_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the conduct route the target is the contravener or a person involved.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a. -/
+def acl_redress_239_conduct_target (conductRoute engagedInConduct involvedInConduct : Bool) : Bool :=
+  (conductRoute && (engagedInConduct || involvedInConduct))
+theorem acl_redress_239_conduct_target_satisfying_assignment :
+    acl_redress_239_conduct_target true false true = true := rfl
+theorem acl_redress_239_conduct_target_depends_on_conductRoute :
+    (acl_redress_239_conduct_target false false true = false) ∧
+      acl_redress_239_conduct_target true false true = true := by constructor <;> rfl
+theorem acl_redress_239_conduct_target_depends_on_engagedInConduct :
+    (acl_redress_239_conduct_target true false false = false) ∧
+      acl_redress_239_conduct_target true true false = true := by constructor <;> rfl
+theorem acl_redress_239_conduct_target_depends_on_involvedInConduct :
+    (acl_redress_239_conduct_target true false false = false) ∧
+      acl_redress_239_conduct_target true false true = true := by constructor <;> rfl
+theorem acl_redress_239_conduct_target_rejecting_assignment :
+    acl_redress_239_conduct_target false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the declared-term route the target is an advantaged party to the contract.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a. -/
+def acl_redress_239_term_target (termRoute partyToContract advantagedByTerm : Bool) : Bool :=
+  (termRoute && partyToContract && advantagedByTerm)
+theorem acl_redress_239_term_target_satisfying_assignment :
+    acl_redress_239_term_target true true true = true := rfl
+theorem acl_redress_239_term_target_depends_on_termRoute :
+    (acl_redress_239_term_target false true true = false) ∧
+      acl_redress_239_term_target true true true = true := by constructor <;> rfl
+theorem acl_redress_239_term_target_depends_on_partyToContract :
+    (acl_redress_239_term_target true false true = false) ∧
+      acl_redress_239_term_target true true true = true := by constructor <;> rfl
+theorem acl_redress_239_term_target_depends_on_advantagedByTerm :
+    (acl_redress_239_term_target true true false = false) ∧
+      acl_redress_239_term_target true true true = true := by constructor <;> rfl
+theorem acl_redress_239_term_target_rejecting_assignment :
+    acl_redress_239_term_target false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court must consider the order will redress, prevent or reduce non-party loss.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a. -/
+def acl_redress_239_purpose (redressesNonPartyLoss preventsOrReducesNonPartyLoss : Bool) : Bool :=
+  (redressesNonPartyLoss || preventsOrReducesNonPartyLoss)
+theorem acl_redress_239_purpose_satisfying_assignment :
+    acl_redress_239_purpose false true = true := rfl
+theorem acl_redress_239_purpose_depends_on_redressesNonPartyLoss :
+    (acl_redress_239_purpose false false = false) ∧
+      acl_redress_239_purpose true false = true := by constructor <;> rfl
+theorem acl_redress_239_purpose_depends_on_preventsOrReducesNonPartyLoss :
+    (acl_redress_239_purpose false false = false) ∧
+      acl_redress_239_purpose false true = true := by constructor <;> rfl
+theorem acl_redress_239_purpose_rejecting_assignment :
+    acl_redress_239_purpose false false = false := rfl
+
+/- Reviewed on 2026-12-18. The conduct route uses six years after the day the cause accrued.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a. -/
+def acl_redress_239_conduct_time (conductRoute withinSixYearsAfterAccrualDay : Bool) : Bool :=
+  (conductRoute && withinSixYearsAfterAccrualDay)
+theorem acl_redress_239_conduct_time_satisfying_assignment :
+    acl_redress_239_conduct_time true true = true := rfl
+theorem acl_redress_239_conduct_time_depends_on_conductRoute :
+    (acl_redress_239_conduct_time false true = false) ∧
+      acl_redress_239_conduct_time true true = true := by constructor <;> rfl
+theorem acl_redress_239_conduct_time_depends_on_withinSixYearsAfterAccrualDay :
+    (acl_redress_239_conduct_time true false = false) ∧
+      acl_redress_239_conduct_time true true = true := by constructor <;> rfl
+theorem acl_redress_239_conduct_time_rejecting_assignment :
+    acl_redress_239_conduct_time false false = false := rfl
+
+/- Reviewed on 2026-12-18. The term route uses six years after the day of the declaration.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a. -/
+def acl_redress_239_term_time (termRoute withinSixYearsAfterDeclarationDay : Bool) : Bool :=
+  (termRoute && withinSixYearsAfterDeclarationDay)
+theorem acl_redress_239_term_time_satisfying_assignment :
+    acl_redress_239_term_time true true = true := rfl
+theorem acl_redress_239_term_time_depends_on_termRoute :
+    (acl_redress_239_term_time false true = false) ∧
+      acl_redress_239_term_time true true = true := by constructor <;> rfl
+theorem acl_redress_239_term_time_depends_on_withinSixYearsAfterDeclarationDay :
+    (acl_redress_239_term_time true false = false) ∧
+      acl_redress_239_term_time true true = true := by constructor <;> rfl
+theorem acl_redress_239_term_time_rejecting_assignment :
+    acl_redress_239_term_time false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may consider relevant conduct of the person and non-parties since the contravention.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 240 Determining whether to make a redress order etc. for non ‑ parties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0b351cbb345e3264ef7824cd10da52c787bb3e77e9f815598e31b4eed7c01f57. -/
+def acl_redress_240_conduct_consideration (targetUnder239_2a conductSinceContravention : Bool) : Bool :=
+  (targetUnder239_2a && conductSinceContravention)
+theorem acl_redress_240_conduct_consideration_satisfying_assignment :
+    acl_redress_240_conduct_consideration true true = true := rfl
+theorem acl_redress_240_conduct_consideration_depends_on_targetUnder239_2a :
+    (acl_redress_240_conduct_consideration false true = false) ∧
+      acl_redress_240_conduct_consideration true true = true := by constructor <;> rfl
+theorem acl_redress_240_conduct_consideration_depends_on_conductSinceContravention :
+    (acl_redress_240_conduct_consideration true false = false) ∧
+      acl_redress_240_conduct_consideration true true = true := by constructor <;> rfl
+theorem acl_redress_240_conduct_consideration_rejecting_assignment :
+    acl_redress_240_conduct_consideration false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may consider relevant conduct since the declaration for the term route.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 240 Determining whether to make a redress order etc. for non ‑ parties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0b351cbb345e3264ef7824cd10da52c787bb3e77e9f815598e31b4eed7c01f57. -/
+def acl_redress_240_term_consideration (targetUnder239_2b conductSinceDeclaration : Bool) : Bool :=
+  (targetUnder239_2b && conductSinceDeclaration)
+theorem acl_redress_240_term_consideration_satisfying_assignment :
+    acl_redress_240_term_consideration true true = true := rfl
+theorem acl_redress_240_term_consideration_depends_on_targetUnder239_2b :
+    (acl_redress_240_term_consideration false true = false) ∧
+      acl_redress_240_term_consideration true true = true := by constructor <;> rfl
+theorem acl_redress_240_term_consideration_depends_on_conductSinceDeclaration :
+    (acl_redress_240_term_consideration true false = false) ∧
+      acl_redress_240_term_consideration true true = true := by constructor <;> rfl
+theorem acl_redress_240_term_consideration_rejecting_assignment :
+    acl_redress_240_term_consideration false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court need not find which persons are non-parties.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 240 Determining whether to make a redress order etc. for non ‑ parties / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0b351cbb345e3264ef7824cd10da52c787bb3e77e9f815598e31b4eed7c01f57. -/
+def acl_redress_240_no_identification (determining239Order : Bool) : Bool :=
+  determining239Order
+theorem acl_redress_240_no_identification_satisfying_assignment :
+    acl_redress_240_no_identification true = true := rfl
+theorem acl_redress_240_no_identification_depends_on_determining239Order :
+    (acl_redress_240_no_identification false = false) ∧
+      acl_redress_240_no_identification true = true := by constructor <;> rfl
+theorem acl_redress_240_no_identification_rejecting_assignment :
+    acl_redress_240_no_identification false = false := rfl
+
+/- Reviewed on 2026-12-18. The court need not find the nature of loss suffered or likely to be suffered by those persons.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 240 Determining whether to make a redress order etc. for non ‑ parties / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0b351cbb345e3264ef7824cd10da52c787bb3e77e9f815598e31b4eed7c01f57. -/
+def acl_redress_240_no_loss_finding (determining239Order : Bool) : Bool :=
+  determining239Order
+theorem acl_redress_240_no_loss_finding_satisfying_assignment :
+    acl_redress_240_no_loss_finding true = true := rfl
+theorem acl_redress_240_no_loss_finding_depends_on_determining239Order :
+    (acl_redress_240_no_loss_finding false = false) ∧
+      acl_redress_240_no_loss_finding true = true := by constructor <;> rfl
+theorem acl_redress_240_no_loss_finding_rejecting_assignment :
+    acl_redress_240_no_loss_finding false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -12702,5 +13170,305 @@ theorem acl_gc_supplier_terms_input_assignments_are_distinct : (booleanAssignmen
 theorem acl_gc_supplier_terms_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem acl_gc_supplier_terms_truth_table_true_count : booleanTrueCount acl_gc_supplier_terms_truth_table = 1 := by decide
 theorem acl_gc_supplier_terms_truth_table_false_count : booleanFalseCount acl_gc_supplier_terms_truth_table = 3 := by decide
+
+def acl_redress_236_damages_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [lossBecauseOfConduct, contravenedChapter2Or3] =>
+        acl_redress_236_damages lossBecauseOfConduct contravenedChapter2Or3
+    | _ => false)
+theorem acl_redress_236_damages_truth_table_row_count : acl_redress_236_damages_truth_table.length = 4 := by simp [acl_redress_236_damages_truth_table, booleanAssignments_length]
+theorem acl_redress_236_damages_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_236_damages_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_236_damages_truth_table_true_count : booleanTrueCount acl_redress_236_damages_truth_table = 1 := by decide
+theorem acl_redress_236_damages_truth_table_false_count : booleanFalseCount acl_redress_236_damages_truth_table = 3 := by decide
+
+def acl_redress_236_target_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contravener, involvedInContravention] =>
+        acl_redress_236_target contravener involvedInContravention
+    | _ => false)
+theorem acl_redress_236_target_truth_table_row_count : acl_redress_236_target_truth_table.length = 4 := by simp [acl_redress_236_target_truth_table, booleanAssignments_length]
+theorem acl_redress_236_target_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_236_target_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_236_target_truth_table_true_count : booleanTrueCount acl_redress_236_target_truth_table = 3 := by decide
+theorem acl_redress_236_target_truth_table_false_count : booleanFalseCount acl_redress_236_target_truth_table = 1 := by decide
+
+def acl_redress_236_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [causeAccrued, withinSixYearsAfterAccrualDay] =>
+        acl_redress_236_time causeAccrued withinSixYearsAfterAccrualDay
+    | _ => false)
+theorem acl_redress_236_time_truth_table_row_count : acl_redress_236_time_truth_table.length = 4 := by simp [acl_redress_236_time_truth_table, booleanAssignments_length]
+theorem acl_redress_236_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_236_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_236_time_truth_table_true_count : booleanTrueCount acl_redress_236_time_truth_table = 1 := by decide
+theorem acl_redress_236_time_truth_table_false_count : booleanFalseCount acl_redress_236_time_truth_table = 3 := by decide
+
+def acl_redress_237_injury_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [lossOrDamageSufferedOrLikely, becauseOfConduct, contravenedChapter2Or3Or4] =>
+        acl_redress_237_injury lossOrDamageSufferedOrLikely becauseOfConduct contravenedChapter2Or3Or4
+    | _ => false)
+theorem acl_redress_237_injury_truth_table_row_count : acl_redress_237_injury_truth_table.length = 8 := by simp [acl_redress_237_injury_truth_table, booleanAssignments_length]
+theorem acl_redress_237_injury_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_redress_237_injury_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_redress_237_injury_truth_table_true_count : booleanTrueCount acl_redress_237_injury_truth_table = 1 := by decide
+theorem acl_redress_237_injury_truth_table_false_count : booleanFalseCount acl_redress_237_injury_truth_table = 7 := by decide
+
+def acl_redress_237_application_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [injuredPersonApplies, regulatorApplies, onBehalf, writtenConsent] =>
+        acl_redress_237_application injuredPersonApplies regulatorApplies onBehalf writtenConsent
+    | _ => false)
+theorem acl_redress_237_application_truth_table_row_count : acl_redress_237_application_truth_table.length = 16 := by simp [acl_redress_237_application_truth_table, booleanAssignments_length]
+theorem acl_redress_237_application_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_redress_237_application_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_redress_237_application_truth_table_true_count : booleanTrueCount acl_redress_237_application_truth_table = 9 := by decide
+theorem acl_redress_237_application_truth_table_false_count : booleanFalseCount acl_redress_237_application_truth_table = 7 := by decide
+
+def acl_redress_237_target_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [engagedInConduct, involvedInConduct] =>
+        acl_redress_237_target engagedInConduct involvedInConduct
+    | _ => false)
+theorem acl_redress_237_target_truth_table_row_count : acl_redress_237_target_truth_table.length = 4 := by simp [acl_redress_237_target_truth_table, booleanAssignments_length]
+theorem acl_redress_237_target_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_237_target_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_237_target_truth_table_true_count : booleanTrueCount acl_redress_237_target_truth_table = 3 := by decide
+theorem acl_redress_237_target_truth_table_false_count : booleanFalseCount acl_redress_237_target_truth_table = 1 := by decide
+
+def acl_redress_237_purpose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [compensatesWholeOrPart, preventsOrReducesLoss] =>
+        acl_redress_237_purpose compensatesWholeOrPart preventsOrReducesLoss
+    | _ => false)
+theorem acl_redress_237_purpose_truth_table_row_count : acl_redress_237_purpose_truth_table.length = 4 := by simp [acl_redress_237_purpose_truth_table, booleanAssignments_length]
+theorem acl_redress_237_purpose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_237_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_237_purpose_truth_table_true_count : booleanTrueCount acl_redress_237_purpose_truth_table = 3 := by decide
+theorem acl_redress_237_purpose_truth_table_false_count : booleanFalseCount acl_redress_237_purpose_truth_table = 1 := by decide
+
+def acl_redress_237_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [causeAccrued, beforeEndSixYearsFromAccrualDay] =>
+        acl_redress_237_time causeAccrued beforeEndSixYearsFromAccrualDay
+    | _ => false)
+theorem acl_redress_237_time_truth_table_row_count : acl_redress_237_time_truth_table.length = 4 := by simp [acl_redress_237_time_truth_table, booleanAssignments_length]
+theorem acl_redress_237_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_237_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_237_time_truth_table_true_count : booleanTrueCount acl_redress_237_time_truth_table = 1 := by decide
+theorem acl_redress_237_time_truth_table_false_count : booleanFalseCount acl_redress_237_time_truth_table = 3 := by decide
+
+def acl_redress_238_proceeding_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [underChapter4OrThisChapter, underSection238] =>
+        acl_redress_238_proceeding underChapter4OrThisChapter underSection238
+    | _ => false)
+theorem acl_redress_238_proceeding_truth_table_row_count : acl_redress_238_proceeding_truth_table.length = 4 := by simp [acl_redress_238_proceeding_truth_table, booleanAssignments_length]
+theorem acl_redress_238_proceeding_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_238_proceeding_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_238_proceeding_truth_table_true_count : booleanTrueCount acl_redress_238_proceeding_truth_table = 1 := by decide
+theorem acl_redress_238_proceeding_truth_table_false_count : booleanFalseCount acl_redress_238_proceeding_truth_table = 3 := by decide
+
+def acl_redress_238_injury_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [party, courtFindsLossOrLikely, becauseOfConduct, contravenedChapter2Or3Or4] =>
+        acl_redress_238_injury party courtFindsLossOrLikely becauseOfConduct contravenedChapter2Or3Or4
+    | _ => false)
+theorem acl_redress_238_injury_truth_table_row_count : acl_redress_238_injury_truth_table.length = 16 := by simp [acl_redress_238_injury_truth_table, booleanAssignments_length]
+theorem acl_redress_238_injury_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_redress_238_injury_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_redress_238_injury_truth_table_true_count : booleanTrueCount acl_redress_238_injury_truth_table = 1 := by decide
+theorem acl_redress_238_injury_truth_table_false_count : booleanFalseCount acl_redress_238_injury_truth_table = 15 := by decide
+
+def acl_redress_238_target_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [engagedInConduct, involvedInConduct] =>
+        acl_redress_238_target engagedInConduct involvedInConduct
+    | _ => false)
+theorem acl_redress_238_target_truth_table_row_count : acl_redress_238_target_truth_table.length = 4 := by simp [acl_redress_238_target_truth_table, booleanAssignments_length]
+theorem acl_redress_238_target_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_238_target_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_238_target_truth_table_true_count : booleanTrueCount acl_redress_238_target_truth_table = 3 := by decide
+theorem acl_redress_238_target_truth_table_false_count : booleanFalseCount acl_redress_238_target_truth_table = 1 := by decide
+
+def acl_redress_238_purpose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [compensatesWholeOrPart, preventsOrReducesLoss] =>
+        acl_redress_238_purpose compensatesWholeOrPart preventsOrReducesLoss
+    | _ => false)
+theorem acl_redress_238_purpose_truth_table_row_count : acl_redress_238_purpose_truth_table.length = 4 := by simp [acl_redress_238_purpose_truth_table, booleanAssignments_length]
+theorem acl_redress_238_purpose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_238_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_238_purpose_truth_table_true_count : booleanTrueCount acl_redress_238_purpose_truth_table = 3 := by decide
+theorem acl_redress_238_purpose_truth_table_false_count : booleanFalseCount acl_redress_238_purpose_truth_table = 1 := by decide
+
+def acl_redress_239_conduct_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [engagedInConduct, contravenedSpecifiedProvision] =>
+        acl_redress_239_conduct engagedInConduct contravenedSpecifiedProvision
+    | _ => false)
+theorem acl_redress_239_conduct_truth_table_row_count : acl_redress_239_conduct_truth_table.length = 4 := by simp [acl_redress_239_conduct_truth_table, booleanAssignments_length]
+theorem acl_redress_239_conduct_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_239_conduct_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_239_conduct_truth_table_true_count : booleanTrueCount acl_redress_239_conduct_truth_table = 1 := by decide
+theorem acl_redress_239_conduct_truth_table_false_count : booleanFalseCount acl_redress_239_conduct_truth_table = 3 := by decide
+
+def acl_redress_239_term_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [partyToContract, advantagedByTerm, declaredUnder250] =>
+        acl_redress_239_term partyToContract advantagedByTerm declaredUnder250
+    | _ => false)
+theorem acl_redress_239_term_truth_table_row_count : acl_redress_239_term_truth_table.length = 8 := by simp [acl_redress_239_term_truth_table, booleanAssignments_length]
+theorem acl_redress_239_term_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_redress_239_term_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_redress_239_term_truth_table_true_count : booleanTrueCount acl_redress_239_term_truth_table = 1 := by decide
+theorem acl_redress_239_term_truth_table_false_count : booleanFalseCount acl_redress_239_term_truth_table = 7 := by decide
+
+def acl_redress_239_class_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [causedOrLikelyLossToClass, includesNonParties] =>
+        acl_redress_239_class causedOrLikelyLossToClass includesNonParties
+    | _ => false)
+theorem acl_redress_239_class_truth_table_row_count : acl_redress_239_class_truth_table.length = 4 := by simp [acl_redress_239_class_truth_table, booleanAssignments_length]
+theorem acl_redress_239_class_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_239_class_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_239_class_truth_table_true_count : booleanTrueCount acl_redress_239_class_truth_table = 1 := by decide
+theorem acl_redress_239_class_truth_table_false_count : booleanFalseCount acl_redress_239_class_truth_table = 3 := by decide
+
+def acl_redress_239_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [regulatorApplies, awardOfDamages] =>
+        acl_redress_239_application regulatorApplies awardOfDamages
+    | _ => false)
+theorem acl_redress_239_application_truth_table_row_count : acl_redress_239_application_truth_table.length = 4 := by simp [acl_redress_239_application_truth_table, booleanAssignments_length]
+theorem acl_redress_239_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_239_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_239_application_truth_table_true_count : booleanTrueCount acl_redress_239_application_truth_table = 1 := by decide
+theorem acl_redress_239_application_truth_table_false_count : booleanFalseCount acl_redress_239_application_truth_table = 3 := by decide
+
+def acl_redress_239_conduct_target_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [conductRoute, engagedInConduct, involvedInConduct] =>
+        acl_redress_239_conduct_target conductRoute engagedInConduct involvedInConduct
+    | _ => false)
+theorem acl_redress_239_conduct_target_truth_table_row_count : acl_redress_239_conduct_target_truth_table.length = 8 := by simp [acl_redress_239_conduct_target_truth_table, booleanAssignments_length]
+theorem acl_redress_239_conduct_target_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_redress_239_conduct_target_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_redress_239_conduct_target_truth_table_true_count : booleanTrueCount acl_redress_239_conduct_target_truth_table = 3 := by decide
+theorem acl_redress_239_conduct_target_truth_table_false_count : booleanFalseCount acl_redress_239_conduct_target_truth_table = 5 := by decide
+
+def acl_redress_239_term_target_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [termRoute, partyToContract, advantagedByTerm] =>
+        acl_redress_239_term_target termRoute partyToContract advantagedByTerm
+    | _ => false)
+theorem acl_redress_239_term_target_truth_table_row_count : acl_redress_239_term_target_truth_table.length = 8 := by simp [acl_redress_239_term_target_truth_table, booleanAssignments_length]
+theorem acl_redress_239_term_target_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_redress_239_term_target_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_redress_239_term_target_truth_table_true_count : booleanTrueCount acl_redress_239_term_target_truth_table = 1 := by decide
+theorem acl_redress_239_term_target_truth_table_false_count : booleanFalseCount acl_redress_239_term_target_truth_table = 7 := by decide
+
+def acl_redress_239_purpose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [redressesNonPartyLoss, preventsOrReducesNonPartyLoss] =>
+        acl_redress_239_purpose redressesNonPartyLoss preventsOrReducesNonPartyLoss
+    | _ => false)
+theorem acl_redress_239_purpose_truth_table_row_count : acl_redress_239_purpose_truth_table.length = 4 := by simp [acl_redress_239_purpose_truth_table, booleanAssignments_length]
+theorem acl_redress_239_purpose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_239_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_239_purpose_truth_table_true_count : booleanTrueCount acl_redress_239_purpose_truth_table = 3 := by decide
+theorem acl_redress_239_purpose_truth_table_false_count : booleanFalseCount acl_redress_239_purpose_truth_table = 1 := by decide
+
+def acl_redress_239_conduct_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [conductRoute, withinSixYearsAfterAccrualDay] =>
+        acl_redress_239_conduct_time conductRoute withinSixYearsAfterAccrualDay
+    | _ => false)
+theorem acl_redress_239_conduct_time_truth_table_row_count : acl_redress_239_conduct_time_truth_table.length = 4 := by simp [acl_redress_239_conduct_time_truth_table, booleanAssignments_length]
+theorem acl_redress_239_conduct_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_239_conduct_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_239_conduct_time_truth_table_true_count : booleanTrueCount acl_redress_239_conduct_time_truth_table = 1 := by decide
+theorem acl_redress_239_conduct_time_truth_table_false_count : booleanFalseCount acl_redress_239_conduct_time_truth_table = 3 := by decide
+
+def acl_redress_239_term_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [termRoute, withinSixYearsAfterDeclarationDay] =>
+        acl_redress_239_term_time termRoute withinSixYearsAfterDeclarationDay
+    | _ => false)
+theorem acl_redress_239_term_time_truth_table_row_count : acl_redress_239_term_time_truth_table.length = 4 := by simp [acl_redress_239_term_time_truth_table, booleanAssignments_length]
+theorem acl_redress_239_term_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_239_term_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_239_term_time_truth_table_true_count : booleanTrueCount acl_redress_239_term_time_truth_table = 1 := by decide
+theorem acl_redress_239_term_time_truth_table_false_count : booleanFalseCount acl_redress_239_term_time_truth_table = 3 := by decide
+
+def acl_redress_240_conduct_consideration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [targetUnder239_2a, conductSinceContravention] =>
+        acl_redress_240_conduct_consideration targetUnder239_2a conductSinceContravention
+    | _ => false)
+theorem acl_redress_240_conduct_consideration_truth_table_row_count : acl_redress_240_conduct_consideration_truth_table.length = 4 := by simp [acl_redress_240_conduct_consideration_truth_table, booleanAssignments_length]
+theorem acl_redress_240_conduct_consideration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_240_conduct_consideration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_240_conduct_consideration_truth_table_true_count : booleanTrueCount acl_redress_240_conduct_consideration_truth_table = 1 := by decide
+theorem acl_redress_240_conduct_consideration_truth_table_false_count : booleanFalseCount acl_redress_240_conduct_consideration_truth_table = 3 := by decide
+
+def acl_redress_240_term_consideration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [targetUnder239_2b, conductSinceDeclaration] =>
+        acl_redress_240_term_consideration targetUnder239_2b conductSinceDeclaration
+    | _ => false)
+theorem acl_redress_240_term_consideration_truth_table_row_count : acl_redress_240_term_consideration_truth_table.length = 4 := by simp [acl_redress_240_term_consideration_truth_table, booleanAssignments_length]
+theorem acl_redress_240_term_consideration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_redress_240_term_consideration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_redress_240_term_consideration_truth_table_true_count : booleanTrueCount acl_redress_240_term_consideration_truth_table = 1 := by decide
+theorem acl_redress_240_term_consideration_truth_table_false_count : booleanFalseCount acl_redress_240_term_consideration_truth_table = 3 := by decide
+
+def acl_redress_240_no_identification_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determining239Order] =>
+        acl_redress_240_no_identification determining239Order
+    | _ => false)
+theorem acl_redress_240_no_identification_truth_table_row_count : acl_redress_240_no_identification_truth_table.length = 2 := by simp [acl_redress_240_no_identification_truth_table, booleanAssignments_length]
+theorem acl_redress_240_no_identification_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_redress_240_no_identification_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_redress_240_no_identification_truth_table_true_count : booleanTrueCount acl_redress_240_no_identification_truth_table = 1 := by decide
+theorem acl_redress_240_no_identification_truth_table_false_count : booleanFalseCount acl_redress_240_no_identification_truth_table = 1 := by decide
+
+def acl_redress_240_no_loss_finding_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determining239Order] =>
+        acl_redress_240_no_loss_finding determining239Order
+    | _ => false)
+theorem acl_redress_240_no_loss_finding_truth_table_row_count : acl_redress_240_no_loss_finding_truth_table.length = 2 := by simp [acl_redress_240_no_loss_finding_truth_table, booleanAssignments_length]
+theorem acl_redress_240_no_loss_finding_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_redress_240_no_loss_finding_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_redress_240_no_loss_finding_truth_table_true_count : booleanTrueCount acl_redress_240_no_loss_finding_truth_table = 1 := by decide
+theorem acl_redress_240_no_loss_finding_truth_table_false_count : booleanFalseCount acl_redress_240_no_loss_finding_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

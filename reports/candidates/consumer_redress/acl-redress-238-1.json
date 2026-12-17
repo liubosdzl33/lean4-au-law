@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:16:38.376301+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "238",
+  "provision_key": "v3:31eb250d50b62b30004dda9ecf61ddf096522fc1f87626334ba0dc5ad08fa39c",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 238 Compensation orders etc. arising out of other proceedings",
+  "extractor_version": 5,
+  "provision_sha256": "af75227606a8f179de4c09b51d843ea62c7007f20ed9c03d6acbd6f7daa5d58f",
+  "focus": "1",
+  "focus_span": {
+    "start": 62,
+    "end": 666,
+    "sha256": "13924ac15ba840a6f9a0ac59149bfec72244a8fd0fa2ef164da1cce17a83d845"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the other proceeding and injured party conditions.",
+  "usage": {
+    "elapsed_ms": 2387.35,
+    "prompt_sha256": "e7a0cbaae77a0d1f2e52157e3eea38ae0aa2075df558cb3ba48ba20ee4196b64",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 472,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 166,
+    "load_duration_ns": 136622733
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2387.35,
+        "prompt_sha256": "e7a0cbaae77a0d1f2e52157e3eea38ae0aa2075df558cb3ba48ba20ee4196b64",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 472,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 166,
+        "load_duration_ns": 136622733
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "other_proceeding_injured_party",
+    "meaning": "true means the court may make orders against the other person or a person involved in the conduct",
+    "inputs": [
+      "proceeding_instituted",
+      "court_finds_loss"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "proceeding_instituted",
+          "value": true
+        },
+        {
+          "input": "court_finds_loss",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "proceeding_instituted",
+          "value": true
+        },
+        {
+          "input": "court_finds_loss",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the specific orders that may be made are not modeled",
+      "the note about section 243 is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "proceeding_instituted"
+          },
+          {
+            "var": "court_finds_loss"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "proceeding_instituted"
+          },
+          {
+            "var": "court_finds_loss"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 62,
+    "end": 567,
+    "sha256": "e960aa05858a703d361a10aef86d04708e4a81633a5ec8cee8d96aabeb5d7267"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

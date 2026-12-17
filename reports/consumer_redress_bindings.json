@@ -1,0 +1,1263 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/consumer_redress/acl-redress-236-1.json",
+      "candidate_sha256": "aacc991e7da26e8ea395d445bb0d57bdf3e39455c44184eecaabe9c2e2d0cfdd",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:b40f7da39b6632e599ca8c8c960f781c45fc44b34aed3d7234ce8b0e9f27fd8a",
+      "reviewed_rule": "acl_redress_236_damages",
+      "reviewed_formula_sha256": "ab5cbeb701aa8a40bf496c4de62de80ed37832bcb8e93277f7c31ac698d21be5",
+      "assumptions": "The draft omits the causal link and the Chapter 2 or 3 restriction. Target and time are separate.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "loss": true,
+            "cause": false,
+            "contravened": true,
+            "chapter": false
+          },
+          "candidate_inputs": {
+            "loss_or_damage_suffered": true,
+            "conduct_contravened_provision": true
+          },
+          "reviewed_inputs": {
+            "lossBecauseOfConduct": false,
+            "contravenedChapter2Or3": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "loss": true,
+            "cause": false,
+            "contravened": true,
+            "chapter": true
+          },
+          "candidate_inputs": {
+            "loss_or_damage_suffered": true,
+            "conduct_contravened_provision": true
+          },
+          "reviewed_inputs": {
+            "lossBecauseOfConduct": false,
+            "contravenedChapter2Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "loss": true,
+            "cause": true,
+            "contravened": true,
+            "chapter": false
+          },
+          "candidate_inputs": {
+            "loss_or_damage_suffered": true,
+            "conduct_contravened_provision": true
+          },
+          "reviewed_inputs": {
+            "lossBecauseOfConduct": true,
+            "contravenedChapter2Or3": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_redress/acl-redress-237-1.json",
+      "candidate_sha256": "17e5b04b1834cffba4eb108f4812250a573f68a37fd5a543842f51267400f815",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:ec45931f58b14d702142ed6b0fd6bf03f5815a967fc1563e7ff6ed6b689d6435",
+      "reviewed_rule": "acl_redress_237_application",
+      "reviewed_formula_sha256": "61ab48d5a6d31c5fbcb4f3eecfa03e20b269c1255a29575bfb337c523b5855c0",
+      "assumptions": "The draft requires both routes rather than either route. Injury and the court’s decision are separate.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "injured": false,
+            "regulator": true,
+            "behalf": true,
+            "consent": true
+          },
+          "candidate_inputs": {
+            "injured_person_application": false,
+            "regulator_application_with_consent": true
+          },
+          "reviewed_inputs": {
+            "injuredPersonApplies": false,
+            "regulatorApplies": true,
+            "onBehalf": true,
+            "writtenConsent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "injured": true,
+            "regulator": false,
+            "behalf": false,
+            "consent": false
+          },
+          "candidate_inputs": {
+            "injured_person_application": true,
+            "regulator_application_with_consent": false
+          },
+          "reviewed_inputs": {
+            "injuredPersonApplies": true,
+            "regulatorApplies": false,
+            "onBehalf": false,
+            "writtenConsent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "injured": true,
+            "regulator": false,
+            "behalf": false,
+            "consent": true
+          },
+          "candidate_inputs": {
+            "injured_person_application": true,
+            "regulator_application_with_consent": false
+          },
+          "reviewed_inputs": {
+            "injuredPersonApplies": true,
+            "regulatorApplies": false,
+            "onBehalf": false,
+            "writtenConsent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "injured": true,
+            "regulator": false,
+            "behalf": true,
+            "consent": false
+          },
+          "candidate_inputs": {
+            "injured_person_application": true,
+            "regulator_application_with_consent": false
+          },
+          "reviewed_inputs": {
+            "injuredPersonApplies": true,
+            "regulatorApplies": false,
+            "onBehalf": true,
+            "writtenConsent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "injured": true,
+            "regulator": false,
+            "behalf": true,
+            "consent": true
+          },
+          "candidate_inputs": {
+            "injured_person_application": true,
+            "regulator_application_with_consent": false
+          },
+          "reviewed_inputs": {
+            "injuredPersonApplies": true,
+            "regulatorApplies": false,
+            "onBehalf": true,
+            "writtenConsent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "injured": true,
+            "regulator": true,
+            "behalf": false,
+            "consent": false
+          },
+          "candidate_inputs": {
+            "injured_person_application": true,
+            "regulator_application_with_consent": false
+          },
+          "reviewed_inputs": {
+            "injuredPersonApplies": true,
+            "regulatorApplies": true,
+            "onBehalf": false,
+            "writtenConsent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "injured": true,
+            "regulator": true,
+            "behalf": false,
+            "consent": true
+          },
+          "candidate_inputs": {
+            "injured_person_application": true,
+            "regulator_application_with_consent": false
+          },
+          "reviewed_inputs": {
+            "injuredPersonApplies": true,
+            "regulatorApplies": true,
+            "onBehalf": false,
+            "writtenConsent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "injured": true,
+            "regulator": true,
+            "behalf": true,
+            "consent": false
+          },
+          "candidate_inputs": {
+            "injured_person_application": true,
+            "regulator_application_with_consent": false
+          },
+          "reviewed_inputs": {
+            "injuredPersonApplies": true,
+            "regulatorApplies": true,
+            "onBehalf": true,
+            "writtenConsent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_redress/acl-redress-237-2.json",
+      "candidate_sha256": "620b46598a891947752b8c568d8e260192b09d30fcdc456f743d14a62106902d",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:ec45931f58b14d702142ed6b0fd6bf03f5815a967fc1563e7ff6ed6b689d6435",
+      "reviewed_rule": "acl_redress_237_purpose",
+      "reviewed_formula_sha256": "bb903454e9e38be3a93a36331ecd3cce338b25f6880abceaa4fa5f33e46113b1",
+      "assumptions": "Individual and group compensation are alternatives. Prevention and reduction are alternatives.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "individual": false,
+            "group": false,
+            "prevent": false,
+            "reduce": true
+          },
+          "candidate_inputs": {
+            "compensation_injured_person": false,
+            "compensation_such_injured_persons": false,
+            "prevention_loss_damage": false,
+            "reduction_loss_damage": true
+          },
+          "reviewed_inputs": {
+            "compensatesWholeOrPart": false,
+            "preventsOrReducesLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "individual": false,
+            "group": false,
+            "prevent": true,
+            "reduce": false
+          },
+          "candidate_inputs": {
+            "compensation_injured_person": false,
+            "compensation_such_injured_persons": false,
+            "prevention_loss_damage": true,
+            "reduction_loss_damage": false
+          },
+          "reviewed_inputs": {
+            "compensatesWholeOrPart": false,
+            "preventsOrReducesLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "individual": false,
+            "group": true,
+            "prevent": false,
+            "reduce": false
+          },
+          "candidate_inputs": {
+            "compensation_injured_person": false,
+            "compensation_such_injured_persons": true,
+            "prevention_loss_damage": false,
+            "reduction_loss_damage": false
+          },
+          "reviewed_inputs": {
+            "compensatesWholeOrPart": true,
+            "preventsOrReducesLoss": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "individual": false,
+            "group": true,
+            "prevent": false,
+            "reduce": true
+          },
+          "candidate_inputs": {
+            "compensation_injured_person": false,
+            "compensation_such_injured_persons": true,
+            "prevention_loss_damage": false,
+            "reduction_loss_damage": true
+          },
+          "reviewed_inputs": {
+            "compensatesWholeOrPart": true,
+            "preventsOrReducesLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "individual": false,
+            "group": true,
+            "prevent": true,
+            "reduce": false
+          },
+          "candidate_inputs": {
+            "compensation_injured_person": false,
+            "compensation_such_injured_persons": true,
+            "prevention_loss_damage": true,
+            "reduction_loss_damage": false
+          },
+          "reviewed_inputs": {
+            "compensatesWholeOrPart": true,
+            "preventsOrReducesLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "individual": true,
+            "group": false,
+            "prevent": false,
+            "reduce": false
+          },
+          "candidate_inputs": {
+            "compensation_injured_person": true,
+            "compensation_such_injured_persons": false,
+            "prevention_loss_damage": false,
+            "reduction_loss_damage": false
+          },
+          "reviewed_inputs": {
+            "compensatesWholeOrPart": true,
+            "preventsOrReducesLoss": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "individual": true,
+            "group": false,
+            "prevent": false,
+            "reduce": true
+          },
+          "candidate_inputs": {
+            "compensation_injured_person": true,
+            "compensation_such_injured_persons": false,
+            "prevention_loss_damage": false,
+            "reduction_loss_damage": true
+          },
+          "reviewed_inputs": {
+            "compensatesWholeOrPart": true,
+            "preventsOrReducesLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "individual": true,
+            "group": false,
+            "prevent": true,
+            "reduce": false
+          },
+          "candidate_inputs": {
+            "compensation_injured_person": true,
+            "compensation_such_injured_persons": false,
+            "prevention_loss_damage": true,
+            "reduction_loss_damage": false
+          },
+          "reviewed_inputs": {
+            "compensatesWholeOrPart": true,
+            "preventsOrReducesLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_redress/acl-redress-237-3.json",
+      "candidate_sha256": "2b4bd8f20d900cbc019c39e6663c8dbaf7f23c04d21101a2e6ffebfe976156cb",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:ec45931f58b14d702142ed6b0fd6bf03f5815a967fc1563e7ff6ed6b689d6435",
+      "reviewed_rule": "acl_redress_237_time",
+      "reviewed_formula_sha256": "eef6224c9c2b29c19f48a9e0a79e07d6b6049fd95973e3b98788a3bf53b61004",
+      "assumptions": "The draft checks application rather than the statutory deadline. Timeliness is a separate finding.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "accrued": true,
+            "applied": false,
+            "timely": true
+          },
+          "candidate_inputs": {
+            "cause_of_action_accrued": true,
+            "application_made": false
+          },
+          "reviewed_inputs": {
+            "causeAccrued": true,
+            "beforeEndSixYearsFromAccrualDay": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "accrued": true,
+            "applied": true,
+            "timely": false
+          },
+          "candidate_inputs": {
+            "cause_of_action_accrued": true,
+            "application_made": true
+          },
+          "reviewed_inputs": {
+            "causeAccrued": true,
+            "beforeEndSixYearsFromAccrualDay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_redress/acl-redress-238-2.json",
+      "candidate_sha256": "9b27f3ff946074e124ae42030f55f905f0f63ba55fcc57ec5498372b32c2d8b0",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:31eb250d50b62b30004dda9ecf61ddf096522fc1f87626334ba0dc5ad08fa39c",
+      "reviewed_rule": "acl_redress_238_purpose",
+      "reviewed_formula_sha256": "bb903454e9e38be3a93a36331ecd3cce338b25f6880abceaa4fa5f33e46113b1",
+      "assumptions": "Either purpose can satisfy subsection 2.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "compensates": false,
+            "prevents": true
+          },
+          "candidate_inputs": {
+            "compensate_injured_person": false,
+            "prevent_reduce_loss_damage": true
+          },
+          "reviewed_inputs": {
+            "compensatesWholeOrPart": false,
+            "preventsOrReducesLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "compensates": true,
+            "prevents": false
+          },
+          "candidate_inputs": {
+            "compensate_injured_person": true,
+            "prevent_reduce_loss_damage": false
+          },
+          "reviewed_inputs": {
+            "compensatesWholeOrPart": true,
+            "preventsOrReducesLoss": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_redress/acl-redress-239-1.json",
+      "candidate_sha256": "7c714e9f106b60af704ce28273bd2d705bf0a7ded05bb2ab13c5d8d0be1986d4",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+      "reviewed_rule": "acl_redress_239_class",
+      "reviewed_formula_sha256": "884c0cee79150b1962a802c9c71c04a3d89b5a7d9cb80602b8f184e3d4d4c781",
+      "assumptions": "The draft mixes the class condition with conduct and term routes. Loss is assumed caused or likely caused for the class input.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "conduct": true,
+            "term": true,
+            "loss": false,
+            "nonparties": false
+          },
+          "candidate_inputs": {
+            "contravening_conduct": true,
+            "declared_term": true,
+            "loss_or_damage": false,
+            "non_parties_included": false
+          },
+          "reviewed_inputs": {
+            "causedOrLikelyLossToClass": false,
+            "includesNonParties": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "conduct": true,
+            "term": true,
+            "loss": false,
+            "nonparties": true
+          },
+          "candidate_inputs": {
+            "contravening_conduct": true,
+            "declared_term": true,
+            "loss_or_damage": false,
+            "non_parties_included": true
+          },
+          "reviewed_inputs": {
+            "causedOrLikelyLossToClass": false,
+            "includesNonParties": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "conduct": true,
+            "term": true,
+            "loss": true,
+            "nonparties": false
+          },
+          "candidate_inputs": {
+            "contravening_conduct": true,
+            "declared_term": true,
+            "loss_or_damage": true,
+            "non_parties_included": false
+          },
+          "reviewed_inputs": {
+            "causedOrLikelyLossToClass": true,
+            "includesNonParties": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_redress/acl-redress-239-2.json",
+      "candidate_sha256": "8a4a45e3d2d1492d2fc777bd87d1c538277036c656c60d9ee18a8b1170aea9f2",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+      "reviewed_rule": "acl_redress_239_term_target",
+      "reviewed_formula_sha256": "3caedeaec2138d086dbba95b3001cc3a191e54d4f5f9775b2c5c58bede129eab",
+      "assumptions": "Notice and conduct are not conditions of the declared-term target rule. The route is independently established.",
+      "assignments": 32,
+      "differences": 10,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "conduct": false,
+            "route": false,
+            "party": true,
+            "advantaged": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contravening_conduct": false,
+            "party_to_contract": true,
+            "advantaged_by_term": true
+          },
+          "reviewed_inputs": {
+            "termRoute": false,
+            "partyToContract": true,
+            "advantagedByTerm": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "conduct": true,
+            "route": false,
+            "party": true,
+            "advantaged": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contravening_conduct": true,
+            "party_to_contract": true,
+            "advantaged_by_term": true
+          },
+          "reviewed_inputs": {
+            "termRoute": false,
+            "partyToContract": true,
+            "advantagedByTerm": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "conduct": false,
+            "route": false,
+            "party": true,
+            "advantaged": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contravening_conduct": false,
+            "party_to_contract": true,
+            "advantaged_by_term": true
+          },
+          "reviewed_inputs": {
+            "termRoute": false,
+            "partyToContract": true,
+            "advantagedByTerm": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "conduct": true,
+            "route": false,
+            "party": false,
+            "advantaged": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contravening_conduct": true,
+            "party_to_contract": false,
+            "advantaged_by_term": false
+          },
+          "reviewed_inputs": {
+            "termRoute": false,
+            "partyToContract": false,
+            "advantagedByTerm": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "conduct": true,
+            "route": false,
+            "party": false,
+            "advantaged": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contravening_conduct": true,
+            "party_to_contract": false,
+            "advantaged_by_term": true
+          },
+          "reviewed_inputs": {
+            "termRoute": false,
+            "partyToContract": false,
+            "advantagedByTerm": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "conduct": true,
+            "route": false,
+            "party": true,
+            "advantaged": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contravening_conduct": true,
+            "party_to_contract": true,
+            "advantaged_by_term": false
+          },
+          "reviewed_inputs": {
+            "termRoute": false,
+            "partyToContract": true,
+            "advantagedByTerm": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "conduct": true,
+            "route": false,
+            "party": true,
+            "advantaged": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contravening_conduct": true,
+            "party_to_contract": true,
+            "advantaged_by_term": true
+          },
+          "reviewed_inputs": {
+            "termRoute": false,
+            "partyToContract": true,
+            "advantagedByTerm": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "conduct": true,
+            "route": true,
+            "party": false,
+            "advantaged": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contravening_conduct": true,
+            "party_to_contract": false,
+            "advantaged_by_term": false
+          },
+          "reviewed_inputs": {
+            "termRoute": true,
+            "partyToContract": false,
+            "advantagedByTerm": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "conduct": true,
+            "route": true,
+            "party": false,
+            "advantaged": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contravening_conduct": true,
+            "party_to_contract": false,
+            "advantaged_by_term": true
+          },
+          "reviewed_inputs": {
+            "termRoute": true,
+            "partyToContract": false,
+            "advantagedByTerm": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "conduct": true,
+            "route": true,
+            "party": true,
+            "advantaged": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contravening_conduct": true,
+            "party_to_contract": true,
+            "advantaged_by_term": false
+          },
+          "reviewed_inputs": {
+            "termRoute": true,
+            "partyToContract": true,
+            "advantagedByTerm": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_redress/acl-redress-239-3.json",
+      "candidate_sha256": "ce07b582363a40fab1395fffceb1d1c015f7c21008d63e85dd6cd426524f1162",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+      "reviewed_rule": "acl_redress_239_purpose",
+      "reviewed_formula_sha256": "30878af305b01e782a98bf73fe61472d8c2e5f4117aabcfc2a57ba6ce5ef3cab",
+      "assumptions": "The court may consider either redress or prevention or reduction. The draft requires both.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "redress": false,
+            "prevent": false,
+            "reduce": true
+          },
+          "candidate_inputs": {
+            "redress_loss_damage": false,
+            "prevent_reduce_loss_damage": true
+          },
+          "reviewed_inputs": {
+            "redressesNonPartyLoss": false,
+            "preventsOrReducesNonPartyLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "redress": false,
+            "prevent": true,
+            "reduce": false
+          },
+          "candidate_inputs": {
+            "redress_loss_damage": false,
+            "prevent_reduce_loss_damage": true
+          },
+          "reviewed_inputs": {
+            "redressesNonPartyLoss": false,
+            "preventsOrReducesNonPartyLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "redress": false,
+            "prevent": true,
+            "reduce": true
+          },
+          "candidate_inputs": {
+            "redress_loss_damage": false,
+            "prevent_reduce_loss_damage": true
+          },
+          "reviewed_inputs": {
+            "redressesNonPartyLoss": false,
+            "preventsOrReducesNonPartyLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "redress": true,
+            "prevent": false,
+            "reduce": false
+          },
+          "candidate_inputs": {
+            "redress_loss_damage": true,
+            "prevent_reduce_loss_damage": false
+          },
+          "reviewed_inputs": {
+            "redressesNonPartyLoss": true,
+            "preventsOrReducesNonPartyLoss": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_redress/acl-redress-240-1.json",
+      "candidate_sha256": "b1612e27a2a11d73b19b3175f51ceaea189041e2eb9627acdd87941ed570c5fe",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:88b51d0e2edaec0e5c679855fdec6ce2471cf7ee82aaa8b959344238c854df0f",
+      "reviewed_rule": "acl_redress_240_conduct_consideration",
+      "reviewed_formula_sha256": "6c1aa2e5d8e98c9cf1135f0802aaefeb868fc0811f7f305769ee2d11e44164a0",
+      "assumptions": "The draft requires both kinds of conduct. The source permits consideration for the specified target, with the time boundary supplied separately.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "person": false,
+            "nonparties": false,
+            "target": true,
+            "since": true
+          },
+          "candidate_inputs": {
+            "conduct_of_person": false,
+            "conduct_of_non_parties": false
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2a": true,
+            "conductSinceContravention": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": false,
+            "nonparties": true,
+            "target": true,
+            "since": true
+          },
+          "candidate_inputs": {
+            "conduct_of_person": false,
+            "conduct_of_non_parties": true
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2a": true,
+            "conductSinceContravention": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": true,
+            "nonparties": false,
+            "target": true,
+            "since": true
+          },
+          "candidate_inputs": {
+            "conduct_of_person": true,
+            "conduct_of_non_parties": false
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2a": true,
+            "conductSinceContravention": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": true,
+            "nonparties": true,
+            "target": false,
+            "since": false
+          },
+          "candidate_inputs": {
+            "conduct_of_person": true,
+            "conduct_of_non_parties": true
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2a": false,
+            "conductSinceContravention": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "nonparties": true,
+            "target": false,
+            "since": true
+          },
+          "candidate_inputs": {
+            "conduct_of_person": true,
+            "conduct_of_non_parties": true
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2a": false,
+            "conductSinceContravention": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "nonparties": true,
+            "target": true,
+            "since": false
+          },
+          "candidate_inputs": {
+            "conduct_of_person": true,
+            "conduct_of_non_parties": true
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2a": true,
+            "conductSinceContravention": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_redress/acl-redress-240-2.json",
+      "candidate_sha256": "36bc4690e9511e2e1549056f824451f53b4b50107cd6d461f3e8282b1cb8afc6",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:88b51d0e2edaec0e5c679855fdec6ce2471cf7ee82aaa8b959344238c854df0f",
+      "reviewed_rule": "acl_redress_240_term_consideration",
+      "reviewed_formula_sha256": "ea319703461b1e94372fa62075993216206b0a516067cd8e53186cbf048bf558",
+      "assumptions": "The draft does not restrict the target to section 239(2)(b) and requires conduct by both groups. Conduct since declaration is a separate finding.",
+      "assignments": 32,
+      "differences": 10,
+      "counterexamples": [
+        {
+          "assignment": {
+            "declared": false,
+            "person": false,
+            "nonparties": false,
+            "target": true,
+            "since": true
+          },
+          "candidate_inputs": {
+            "declaration_made": false,
+            "conduct_of_person": false,
+            "conduct_of_non_parties": false
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2b": true,
+            "conductSinceDeclaration": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declared": false,
+            "person": false,
+            "nonparties": true,
+            "target": true,
+            "since": true
+          },
+          "candidate_inputs": {
+            "declaration_made": false,
+            "conduct_of_person": false,
+            "conduct_of_non_parties": true
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2b": true,
+            "conductSinceDeclaration": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declared": false,
+            "person": true,
+            "nonparties": false,
+            "target": true,
+            "since": true
+          },
+          "candidate_inputs": {
+            "declaration_made": false,
+            "conduct_of_person": true,
+            "conduct_of_non_parties": false
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2b": true,
+            "conductSinceDeclaration": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declared": false,
+            "person": true,
+            "nonparties": true,
+            "target": true,
+            "since": true
+          },
+          "candidate_inputs": {
+            "declaration_made": false,
+            "conduct_of_person": true,
+            "conduct_of_non_parties": true
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2b": true,
+            "conductSinceDeclaration": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declared": true,
+            "person": false,
+            "nonparties": false,
+            "target": true,
+            "since": true
+          },
+          "candidate_inputs": {
+            "declaration_made": true,
+            "conduct_of_person": false,
+            "conduct_of_non_parties": false
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2b": true,
+            "conductSinceDeclaration": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declared": true,
+            "person": false,
+            "nonparties": true,
+            "target": true,
+            "since": true
+          },
+          "candidate_inputs": {
+            "declaration_made": true,
+            "conduct_of_person": false,
+            "conduct_of_non_parties": true
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2b": true,
+            "conductSinceDeclaration": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declared": true,
+            "person": true,
+            "nonparties": false,
+            "target": true,
+            "since": true
+          },
+          "candidate_inputs": {
+            "declaration_made": true,
+            "conduct_of_person": true,
+            "conduct_of_non_parties": false
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2b": true,
+            "conductSinceDeclaration": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declared": true,
+            "person": true,
+            "nonparties": true,
+            "target": false,
+            "since": false
+          },
+          "candidate_inputs": {
+            "declaration_made": true,
+            "conduct_of_person": true,
+            "conduct_of_non_parties": true
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2b": false,
+            "conductSinceDeclaration": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "declared": true,
+            "person": true,
+            "nonparties": true,
+            "target": false,
+            "since": true
+          },
+          "candidate_inputs": {
+            "declaration_made": true,
+            "conduct_of_person": true,
+            "conduct_of_non_parties": true
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2b": false,
+            "conductSinceDeclaration": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "declared": true,
+            "person": true,
+            "nonparties": true,
+            "target": true,
+            "since": false
+          },
+          "candidate_inputs": {
+            "declaration_made": true,
+            "conduct_of_person": true,
+            "conduct_of_non_parties": true
+          },
+          "reviewed_inputs": {
+            "targetUnder239_2b": true,
+            "conductSinceDeclaration": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "d186500dd49c3ca7b6d40550b07bc5b3cfb15c85a826ba18d657efcbc56fcbaa"
+}

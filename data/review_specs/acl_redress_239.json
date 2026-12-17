@@ -1,0 +1,264 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "239",
+  "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+  "provision_sha256": "ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "239": {
+      "start": 0,
+      "end": 1879,
+      "sha256": "ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a"
+    },
+    "239(1)": {
+      "start": 68,
+      "end": 958,
+      "sha256": "d9e1c6bcc6f1504ab8f8240eaa4ede93fa38adf54fbd02b96e36fae08b266ded"
+    },
+    "239(2)": {
+      "start": 959,
+      "end": 1243,
+      "sha256": "2e73241d949d2740ead048b78bed289b186129fb9703246d0dd6520480e3d822"
+    },
+    "239(3)": {
+      "start": 1244,
+      "end": 1605,
+      "sha256": "3de56326e78b658025c81e554c178862e53aa664d6d93cf0ac0752e77f916c60"
+    },
+    "239(4)": {
+      "start": 1606,
+      "end": 1879,
+      "sha256": "d0d842971d826b32be5d3a8ad3a9ed57e210099f16e780e6f87e05e9db6874b2"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_redress_239_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "engagedInConduct",
+        "contravenedSpecifiedProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "engagedInConduct"
+          },
+          {
+            "var": "contravenedSpecifiedProvision"
+          }
+        ]
+      },
+      "review_note": "The conduct route is limited to Chapter 2, Part 3-1, Divisions 2\u20134 of Part 3-2, or Chapter 4.",
+      "passage_ids": [
+        "239(1)"
+      ]
+    },
+    {
+      "id": "acl_redress_239_term",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "partyToContract",
+        "advantagedByTerm",
+        "declaredUnder250"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyToContract"
+          },
+          {
+            "var": "advantagedByTerm"
+          },
+          {
+            "var": "declaredUnder250"
+          }
+        ]
+      },
+      "review_note": "The alternative route requires an advantaged contract party and a declaration under section 250.",
+      "passage_ids": [
+        "239(1)"
+      ]
+    },
+    {
+      "id": "acl_redress_239_class",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "causedOrLikelyLossToClass",
+        "includesNonParties"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "causedOrLikelyLossToClass"
+          },
+          {
+            "var": "includesNonParties"
+          }
+        ]
+      },
+      "review_note": "The class must include non-parties and the conduct or term must cause or be likely to cause loss.",
+      "passage_ids": [
+        "239(1)"
+      ]
+    },
+    {
+      "id": "acl_redress_239_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "regulatorApplies",
+        "awardOfDamages"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulatorApplies"
+          },
+          {
+            "not": {
+              "var": "awardOfDamages"
+            }
+          }
+        ]
+      },
+      "review_note": "The court acts on the regulator\u2019s application and cannot award damages under this section.",
+      "passage_ids": [
+        "239(1)"
+      ]
+    },
+    {
+      "id": "acl_redress_239_conduct_target",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "conductRoute",
+        "engagedInConduct",
+        "involvedInConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conductRoute"
+          },
+          {
+            "or": [
+              {
+                "var": "engagedInConduct"
+              },
+              {
+                "var": "involvedInConduct"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For the conduct route the target is the contravener or a person involved.",
+      "passage_ids": [
+        "239(2)"
+      ]
+    },
+    {
+      "id": "acl_redress_239_term_target",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "termRoute",
+        "partyToContract",
+        "advantagedByTerm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "termRoute"
+          },
+          {
+            "var": "partyToContract"
+          },
+          {
+            "var": "advantagedByTerm"
+          }
+        ]
+      },
+      "review_note": "For the declared-term route the target is an advantaged party to the contract.",
+      "passage_ids": [
+        "239(2)"
+      ]
+    },
+    {
+      "id": "acl_redress_239_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "redressesNonPartyLoss",
+        "preventsOrReducesNonPartyLoss"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "redressesNonPartyLoss"
+          },
+          {
+            "var": "preventsOrReducesNonPartyLoss"
+          }
+        ]
+      },
+      "review_note": "The court must consider the order will redress, prevent or reduce non-party loss.",
+      "passage_ids": [
+        "239(3)"
+      ]
+    },
+    {
+      "id": "acl_redress_239_conduct_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "conductRoute",
+        "withinSixYearsAfterAccrualDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conductRoute"
+          },
+          {
+            "var": "withinSixYearsAfterAccrualDay"
+          }
+        ]
+      },
+      "review_note": "The conduct route uses six years after the day the cause accrued.",
+      "passage_ids": [
+        "239(4)"
+      ]
+    },
+    {
+      "id": "acl_redress_239_term_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "termRoute",
+        "withinSixYearsAfterDeclarationDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "termRoute"
+          },
+          {
+            "var": "withinSixYearsAfterDeclarationDay"
+          }
+        ]
+      },
+      "review_note": "The term route uses six years after the day of the declaration.",
+      "passage_ids": [
+        "239(4)"
+      ]
+    }
+  ]
+}

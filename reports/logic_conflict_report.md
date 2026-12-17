@@ -4223,3 +4223,12 @@ The [local comparisons](poll_procedure_bindings.json) identify alternative
 trigger errors in the 250JA, 250L and 250M drafts, including retries.
 The discrepancies are in the proposed Boolean encodings. They do not establish
 a conflict in the Act.
+
+## Annual general meetings
+
+The [AGM model](../docs/ANNUAL_GENERAL_MEETINGS.md) checks 923 synthetic cases.
+Section 250PAB(4) expressly lists (1), (2) and (3), while (3A) and (3B)
+permit separate applications. The effect of that omission requires legal
+review. It is not treated as proof that a grant is impossible.
+The [four local drafts](annual_general_meetings_bindings.json) agree under
+the supplied mappings. This does not establish full legal interpretation.

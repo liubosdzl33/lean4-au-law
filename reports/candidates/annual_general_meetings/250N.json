@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:32:28.944710+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250N",
+  "provision_key": "v3:6afce5b76d27cc5a8fb60639946637d1a8d3569f1bca2ada7850c6fe7582c1eb",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM",
+  "extractor_version": 5,
+  "provision_sha256": "c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1",
+  "focus": "1",
+  "focus_span": {
+    "start": 34,
+    "end": 140,
+    "sha256": "b5e54048ca17bc51ac877b4d40ca61a60e431451f76734ceff3caf375a7bb2d7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name initial. Model when the initial AGM requirement applies. Inputs public_company, one_member, covered_738zi_initial. True if public_company and neither of the other inputs.",
+  "usage": {
+    "elapsed_ms": 1888.6,
+    "prompt_sha256": "4584e78b7657f2d731b33299ff77193ba6b36637a22fa5c744aea78314ca8971",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 354,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 141,
+    "load_duration_ns": 132485372
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1888.6,
+        "prompt_sha256": "4584e78b7657f2d731b33299ff77193ba6b36637a22fa5c744aea78314ca8971",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 354,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 141,
+        "load_duration_ns": 132485372
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "name_initial",
+    "meaning": "True if the public company is required to hold an initial AGM under subsection 1.",
+    "inputs": [
+      "public_company",
+      "one_member",
+      "covered_738zi_initial"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "public_company",
+          "value": true
+        },
+        {
+          "input": "one_member",
+          "value": false
+        },
+        {
+          "input": "covered_738zi_initial",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The subsection does not specify conditions for 'one_member' or 'covered_738zi_initial' beyond the general requirement for public companies."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "public_company"
+      },
+      {
+        "not": {
+          "var": "one_member"
+        }
+      },
+      {
+        "not": {
+          "var": "covered_738zi_initial"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 139,
+    "sha256": "e7314acd2ed0de45db3ed4db039134ded8a27f9c07781afebab9cb41c0c2514e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

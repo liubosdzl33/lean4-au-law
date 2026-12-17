@@ -1,0 +1,19 @@
+{
+  "module": "LeanAuLaw.Commonwealth.AnnualGeneralMeetings",
+  "finite_comparisons": {
+    "requirements": 64,
+    "deadline": 63,
+    "window": 63,
+    "initial": 63,
+    "recurring": 144,
+    "additional": 4,
+    "publication": 4,
+    "conditions": 4,
+    "applicants": 30,
+    "grants": 20,
+    "classExemptions": 384,
+    "individualExemptions": 80
+  },
+  "generated_lean_sha256": "34c92e28c1aacad3394642a4b5c200c98c93a3277acae127bceefda2383a2baa",
+  "limits": "Supplied legal dates, coverage and grant findings. Section 250PAB(4) expressly lists (1), (2), (3), and does not list (3A) or (3B)."
+}

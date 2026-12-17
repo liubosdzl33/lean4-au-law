@@ -1,0 +1,238 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250PAB",
+  "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+  "provision_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250PAB(1)": {
+      "start": 73,
+      "end": 203,
+      "sha256": "02b2a6fcdcdcb3629b92f8a82fe9b8b0f53dfb982d5317f3dddfe055a1624dd8"
+    },
+    "250PAB(2)": {
+      "start": 204,
+      "end": 335,
+      "sha256": "dee64b88e1a29c8406012ab191d94bd582fa12d8a2f094dcf1d54fef31a3f5f3"
+    },
+    "250PAB(3)": {
+      "start": 336,
+      "end": 466,
+      "sha256": "8ce9025768e08c009ddde486299946691f1ee26c6c0585ceb2e2d9f2c4bb8d64"
+    },
+    "250PAB(3A)": {
+      "start": 467,
+      "end": 612,
+      "sha256": "90f40fc11d14449468e910484727dc6a0b3073d0900ee783bc975249f9a375c3"
+    },
+    "250PAB(3B)": {
+      "start": 613,
+      "end": 763,
+      "sha256": "56f7cf0ad253870216de4053dd827e2e252706583dd342d57e769e788e282739"
+    },
+    "250PAB(4)": {
+      "start": 764,
+      "end": 889,
+      "sha256": "40187e8fdfb3e281628572c0e410ec47aa3ea2f4463cc5eb724918762baf304b"
+    },
+    "250PAB(5)": {
+      "start": 890,
+      "end": 986,
+      "sha256": "a0d7d051076a3dc72b04793ed76a93e7169fde52ea7f68a07c0b08b5d6df5d95"
+    },
+    "250PAB(6)": {
+      "start": 987,
+      "end": 1063,
+      "sha256": "94cdae4176a6a513adc9278844e6ef72d5ca79e33efbc4e18f700cfe526ce9f1"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_agm_liquidator_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "liquidator",
+        "beingWoundUp"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liquidator"
+          },
+          {
+            "var": "beingWoundUp"
+          }
+        ]
+      },
+      "review_note": "A liquidator of a company being wound up may apply for an exemption.",
+      "passage_ids": [
+        "250PAB(1)"
+      ]
+    },
+    {
+      "id": "corp_agm_admin_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "administrator",
+        "underAdministration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "administrator"
+          },
+          {
+            "var": "underAdministration"
+          }
+        ]
+      },
+      "review_note": "An administrator of a company under administration may apply.",
+      "passage_ids": [
+        "250PAB(2)"
+      ]
+    },
+    {
+      "id": "corp_agm_deed_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "deedAdministrator",
+        "subjectToDeed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deedAdministrator"
+          },
+          {
+            "var": "subjectToDeed"
+          }
+        ]
+      },
+      "review_note": "An administrator of a deed of company arrangement may apply.",
+      "passage_ids": [
+        "250PAB(3)"
+      ]
+    },
+    {
+      "id": "corp_agm_restructure_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "practitioner",
+        "underRestructuring"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practitioner"
+          },
+          {
+            "var": "underRestructuring"
+          }
+        ]
+      },
+      "review_note": "A restructuring practitioner for a company under restructuring may apply.",
+      "passage_ids": [
+        "250PAB(3A)"
+      ]
+    },
+    {
+      "id": "corp_agm_plan_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "practitioner",
+        "forRestructuringPlan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practitioner"
+          },
+          {
+            "var": "forRestructuringPlan"
+          }
+        ]
+      },
+      "review_note": "A restructuring practitioner for a restructuring plan may apply.",
+      "passage_ids": [
+        "250PAB(3B)"
+      ]
+    },
+    {
+      "id": "corp_agm_individual_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "applicationUnder1or2or3",
+        "asicWrittenExemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationUnder1or2or3"
+          },
+          {
+            "var": "asicWrittenExemption"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) expressly refers to applications under (1), (2) or (3). It does not list (3A) or (3B).",
+      "passage_ids": [
+        "250PAB(4)"
+      ]
+    },
+    {
+      "id": "corp_agm_individual_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "unconditional",
+        "specifiedConditionsSatisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unconditional"
+          },
+          {
+            "var": "specifiedConditionsSatisfied"
+          }
+        ]
+      },
+      "review_note": "An individual exemption may be unconditional or subject to specified conditions.",
+      "passage_ids": [
+        "250PAB(5)"
+      ]
+    },
+    {
+      "id": "corp_agm_individual_gazette",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "exemptionGranted",
+        "copyPublishedGazette"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exemptionGranted"
+          },
+          {
+            "var": "copyPublishedGazette"
+          }
+        ]
+      },
+      "review_note": "ASIC must cause a copy of the individual exemption to be published in the Gazette.",
+      "passage_ids": [
+        "250PAB(6)"
+      ]
+    }
+  ]
+}

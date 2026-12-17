@@ -1,0 +1,125 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/annual_general_meetings/250N.json",
+      "reviewed_rule": "corp_agm_initial",
+      "variables": [
+        "public",
+        "single",
+        "covered"
+      ],
+      "candidate_bindings": {
+        "public_company": {
+          "var": "public"
+        },
+        "one_member": {
+          "var": "single"
+        },
+        "covered_738zi_initial": {
+          "var": "covered"
+        }
+      },
+      "reviewed_bindings": {
+        "publicCompany": {
+          "var": "public"
+        },
+        "oneMember": {
+          "var": "single"
+        },
+        "covered738ZIInitial": {
+          "var": "covered"
+        }
+      },
+      "assumptions": "Coverage is assessed at the year end specified in subsection (5)."
+    },
+    {
+      "candidate": "reports/candidates/annual_general_meetings/250P.json",
+      "reviewed_rule": "corp_agm_extend",
+      "variables": [
+        "timely",
+        "written",
+        "period"
+      ],
+      "candidate_bindings": {
+        "applied_before_expiry": {
+          "var": "timely"
+        },
+        "asic_written": {
+          "var": "written"
+        },
+        "period_specified": {
+          "var": "period"
+        }
+      },
+      "reviewed_bindings": {
+        "appliedBeforeExpiry": {
+          "var": "timely"
+        },
+        "asicWritten": {
+          "var": "written"
+        },
+        "periodSpecified": {
+          "var": "period"
+        }
+      },
+      "assumptions": "The written action is an ASIC extension of the applicable period."
+    },
+    {
+      "candidate": "reports/candidates/annual_general_meetings/250PAA.json",
+      "reviewed_rule": "corp_agm_class_order",
+      "variables": [
+        "order",
+        "instrument",
+        "class"
+      ],
+      "candidate_bindings": {
+        "asic_order": {
+          "var": "order"
+        },
+        "legislative_instrument": {
+          "var": "instrument"
+        },
+        "specified_eligible_class": {
+          "var": "class"
+        }
+      },
+      "reviewed_bindings": {
+        "asicOrder": {
+          "var": "order"
+        },
+        "legislativeInstrument": {
+          "var": "instrument"
+        },
+        "specifiedEligibleClass": {
+          "var": "class"
+        }
+      },
+      "assumptions": "The class is one of the categories listed in subsection (1). Conditions and membership are separate."
+    },
+    {
+      "candidate": "reports/candidates/annual_general_meetings/250PAB.json",
+      "reviewed_rule": "corp_agm_individual_grant",
+      "variables": [
+        "application",
+        "written"
+      ],
+      "candidate_bindings": {
+        "application_under_1_2_or_3": {
+          "var": "application"
+        },
+        "asic_written_exemption": {
+          "var": "written"
+        }
+      },
+      "reviewed_bindings": {
+        "applicationUnder1or2or3": {
+          "var": "application"
+        },
+        "asicWrittenExemption": {
+          "var": "written"
+        }
+      },
+      "assumptions": "Only applications expressly listed in subsection (4) are represented."
+    }
+  ]
+}

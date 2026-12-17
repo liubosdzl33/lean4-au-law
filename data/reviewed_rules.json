@@ -138383,6 +138383,554 @@
       "excerpt_sha256": "8d6e2ddd37d508fff16a292ecc9e9576079b649f41b3020f93c4b7639819190e",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250M When and how polls must be taken (replaceable rule—see section 135) / subsection (1)"
+    },
+    {
+      "id": "corp_agm_initial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The initial AGM requirement applies to a public company subject to the single-member and subsection (5) exceptions.",
+      "boolean_inputs": [
+        "publicCompany",
+        "oneMember",
+        "covered738ZIInitial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "not": {
+              "var": "oneMember"
+            }
+          },
+          {
+            "not": {
+              "var": "covered738ZIInitial"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250N",
+      "provision_key": "v3:6afce5b76d27cc5a8fb60639946637d1a8d3569f1bca2ada7850c6fe7582c1eb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (1)"
+    },
+    {
+      "id": "corp_agm_recurring",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recurring AGM requirements apply subject to the single-member and subsection (6) exceptions.",
+      "boolean_inputs": [
+        "publicCompany",
+        "oneMember",
+        "covered738ZIYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "not": {
+              "var": "oneMember"
+            }
+          },
+          {
+            "not": {
+              "var": "covered738ZIYear"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250N",
+      "provision_key": "v3:6afce5b76d27cc5a8fb60639946637d1a8d3569f1bca2ada7850c6fe7582c1eb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (2)"
+    },
+    {
+      "id": "corp_agm_additional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An AGM required under section 250N is additional to other meetings in the year.",
+      "boolean_inputs": [
+        "agmRequired",
+        "additionalToOtherMeetings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agmRequired"
+          },
+          {
+            "var": "additionalToOtherMeetings"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250N",
+      "provision_key": "v3:6afce5b76d27cc5a8fb60639946637d1a8d3569f1bca2ada7850c6fe7582c1eb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (3)"
+    },
+    {
+      "id": "corp_agm_single_member",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public company with only one member is not required to hold an AGM under this section.",
+      "boolean_inputs": [
+        "publicCompany",
+        "oneMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "oneMember"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250N",
+      "provision_key": "v3:6afce5b76d27cc5a8fb60639946637d1a8d3569f1bca2ada7850c6fe7582c1eb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (4)"
+    },
+    {
+      "id": "corp_agm_initial_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) need not be complied with when the section 738ZI condition at the specified year end holds.",
+      "boolean_inputs": [
+        "covered738ZIAtRelevantYearEnd"
+      ],
+      "formula": {
+        "var": "covered738ZIAtRelevantYearEnd"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250N",
+      "provision_key": "v3:6afce5b76d27cc5a8fb60639946637d1a8d3569f1bca2ada7850c6fe7582c1eb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (5)"
+    },
+    {
+      "id": "corp_agm_recurring_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) need not be complied with when the section 738ZI condition at the relevant year end holds.",
+      "boolean_inputs": [
+        "covered738ZIAtRelevantYearEnd"
+      ],
+      "formula": {
+        "var": "covered738ZIAtRelevantYearEnd"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250N",
+      "provision_key": "v3:6afce5b76d27cc5a8fb60639946637d1a8d3569f1bca2ada7850c6fe7582c1eb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (6)"
+    },
+    {
+      "id": "corp_agm_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public company may apply to ASIC for an extension of the section 250N period.",
+      "boolean_inputs": [
+        "publicCompany"
+      ],
+      "formula": {
+        "var": "publicCompany"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250P",
+      "provision_key": "v3:c3e87a91509e281b891169d43b7e15e7d7c205ac15573392c7ba53388452f988",
+      "extractor_version": 5,
+      "excerpt_sha256": "a14f73f55f70c5139c1f4765b4ff91a6c9b7c9f38cbbaa4b716557f11b60011c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250P Extension of time for holding AGM / subsection (1)"
+    },
+    {
+      "id": "corp_agm_extend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may extend the period in writing on a timely application and must specify the extension period.",
+      "boolean_inputs": [
+        "appliedBeforeExpiry",
+        "asicWritten",
+        "periodSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appliedBeforeExpiry"
+          },
+          {
+            "var": "asicWritten"
+          },
+          {
+            "var": "periodSpecified"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250P",
+      "provision_key": "v3:c3e87a91509e281b891169d43b7e15e7d7c205ac15573392c7ba53388452f988",
+      "extractor_version": 5,
+      "excerpt_sha256": "a14f73f55f70c5139c1f4765b4ff91a6c9b7c9f38cbbaa4b716557f11b60011c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250P Extension of time for holding AGM / subsection (2)"
+    },
+    {
+      "id": "corp_agm_extended_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A company granted an extension must hold its AGM within the extended period.",
+      "boolean_inputs": [
+        "extensionGranted",
+        "heldWithinExtendedPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extensionGranted"
+          },
+          {
+            "var": "heldWithinExtendedPeriod"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250P",
+      "provision_key": "v3:c3e87a91509e281b891169d43b7e15e7d7c205ac15573392c7ba53388452f988",
+      "extractor_version": 5,
+      "excerpt_sha256": "a14f73f55f70c5139c1f4765b4ff91a6c9b7c9f38cbbaa4b716557f11b60011c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250P Extension of time for holding AGM / subsection (3)"
+    },
+    {
+      "id": "corp_agm_extension_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must comply with conditions imposed by ASIC on an extension.",
+      "boolean_inputs": [
+        "conditionsImposed",
+        "conditionsComplied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "conditionsImposed"
+            }
+          },
+          {
+            "var": "conditionsComplied"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250P",
+      "provision_key": "v3:c3e87a91509e281b891169d43b7e15e7d7c205ac15573392c7ba53388452f988",
+      "extractor_version": 5,
+      "excerpt_sha256": "a14f73f55f70c5139c1f4765b4ff91a6c9b7c9f38cbbaa4b716557f11b60011c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250P Extension of time for holding AGM / subsection (4)"
+    },
+    {
+      "id": "corp_agm_class_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may exempt specified classes of the listed externally administered companies by legislative instrument.",
+      "boolean_inputs": [
+        "asicOrder",
+        "legislativeInstrument",
+        "specifiedEligibleClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicOrder"
+          },
+          {
+            "var": "legislativeInstrument"
+          },
+          {
+            "var": "specifiedEligibleClass"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAA",
+      "provision_key": "v3:f41e77980098805ba115364802c88873efd17735b8cc1bb580832f9d58878a7d",
+      "extractor_version": 5,
+      "excerpt_sha256": "19689acbb0b15e52adf7da4a015512ba635022a2b6974548af604bb1c0a2ec7f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAA Exemptions by ASIC—class orders relating to externally ‑ administered companies / subsection (1)"
+    },
+    {
+      "id": "corp_agm_class_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A class order may be unconditional or subject to specified conditions.",
+      "boolean_inputs": [
+        "unconditional",
+        "specifiedConditionsSatisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unconditional"
+          },
+          {
+            "var": "specifiedConditionsSatisfied"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAA",
+      "provision_key": "v3:f41e77980098805ba115364802c88873efd17735b8cc1bb580832f9d58878a7d",
+      "extractor_version": 5,
+      "excerpt_sha256": "19689acbb0b15e52adf7da4a015512ba635022a2b6974548af604bb1c0a2ec7f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAA Exemptions by ASIC—class orders relating to externally ‑ administered companies / subsection (2)"
+    },
+    {
+      "id": "corp_agm_class_gazette",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must cause a copy of the class order to be published in the Gazette.",
+      "boolean_inputs": [
+        "orderMade",
+        "copyPublishedGazette"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderMade"
+          },
+          {
+            "var": "copyPublishedGazette"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAA",
+      "provision_key": "v3:f41e77980098805ba115364802c88873efd17735b8cc1bb580832f9d58878a7d",
+      "extractor_version": 5,
+      "excerpt_sha256": "19689acbb0b15e52adf7da4a015512ba635022a2b6974548af604bb1c0a2ec7f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAA Exemptions by ASIC—class orders relating to externally ‑ administered companies / subsection (3)"
+    },
+    {
+      "id": "corp_agm_liquidator_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A liquidator of a company being wound up may apply for an exemption.",
+      "boolean_inputs": [
+        "liquidator",
+        "beingWoundUp"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liquidator"
+          },
+          {
+            "var": "beingWoundUp"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAB",
+      "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (1)"
+    },
+    {
+      "id": "corp_agm_admin_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An administrator of a company under administration may apply.",
+      "boolean_inputs": [
+        "administrator",
+        "underAdministration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "administrator"
+          },
+          {
+            "var": "underAdministration"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAB",
+      "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (2)"
+    },
+    {
+      "id": "corp_agm_deed_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An administrator of a deed of company arrangement may apply.",
+      "boolean_inputs": [
+        "deedAdministrator",
+        "subjectToDeed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deedAdministrator"
+          },
+          {
+            "var": "subjectToDeed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAB",
+      "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (3)"
+    },
+    {
+      "id": "corp_agm_restructure_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A restructuring practitioner for a company under restructuring may apply.",
+      "boolean_inputs": [
+        "practitioner",
+        "underRestructuring"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practitioner"
+          },
+          {
+            "var": "underRestructuring"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAB",
+      "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (3A)"
+    },
+    {
+      "id": "corp_agm_plan_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A restructuring practitioner for a restructuring plan may apply.",
+      "boolean_inputs": [
+        "practitioner",
+        "forRestructuringPlan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practitioner"
+          },
+          {
+            "var": "forRestructuringPlan"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAB",
+      "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (3B)"
+    },
+    {
+      "id": "corp_agm_individual_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) expressly refers to applications under (1), (2) or (3). It does not list (3A) or (3B).",
+      "boolean_inputs": [
+        "applicationUnder1or2or3",
+        "asicWrittenExemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationUnder1or2or3"
+          },
+          {
+            "var": "asicWrittenExemption"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAB",
+      "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (4)"
+    },
+    {
+      "id": "corp_agm_individual_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An individual exemption may be unconditional or subject to specified conditions.",
+      "boolean_inputs": [
+        "unconditional",
+        "specifiedConditionsSatisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unconditional"
+          },
+          {
+            "var": "specifiedConditionsSatisfied"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAB",
+      "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (5)"
+    },
+    {
+      "id": "corp_agm_individual_gazette",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must cause a copy of the individual exemption to be published in the Gazette.",
+      "boolean_inputs": [
+        "exemptionGranted",
+        "copyPublishedGazette"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exemptionGranted"
+          },
+          {
+            "var": "copyPublishedGazette"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PAB",
+      "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (6)"
     }
   ]
 }

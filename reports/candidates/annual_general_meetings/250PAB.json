@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:33:01.958348+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250PAB",
+  "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies",
+  "extractor_version": 5,
+  "provision_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
+  "focus": "4",
+  "focus_span": {
+    "start": 764,
+    "end": 890,
+    "sha256": "c1a41b7a827092036b8bb7d8986b29a11732f379de5eaa80901de1cbd873a0e4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name grant. Model whether a grant is expressly within subsection 4. Inputs application_under_1_2_or_3 and asic_written_exemption. Both required. The text lists 1, 2 and 3.",
+  "usage": {
+    "elapsed_ms": 1751.79,
+    "prompt_sha256": "103d1fbbbd85ca1a6a4721481bc97382fdc93764e3a6e69cff67c5363e65ebdb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 382,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 164,
+    "load_duration_ns": 138518972
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1751.79,
+        "prompt_sha256": "103d1fbbbd85ca1a6a4721481bc97382fdc93764e3a6e69cff67c5363e65ebdb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 138518972
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "grant",
+    "meaning": "true means the grant is expressly within subsection 4",
+    "inputs": [
+      "application_under_1_2_or_3",
+      "asic_written_exemption"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_under_1_2_or_3",
+          "value": true
+        },
+        {
+          "input": "asic_written_exemption",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not specify the conditions under which ASIC may grant the exemption beyond the requirement for a written exemption",
+      "the text does not define what constitutes a valid application under subsections (1), (2), or (3)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_under_1_2_or_3"
+      },
+      {
+        "var": "asic_written_exemption"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 764,
+    "end": 889,
+    "sha256": "40187e8fdfb3e281628572c0e410ec47aa3ea2f4463cc5eb724918762baf304b"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

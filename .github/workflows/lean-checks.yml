@@ -38,6 +38,11 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check annual general meetings
+        run: |
+          python3 tools/check_annual_general_meetings.py --check --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/annual_general_meetings --sections 250N 250P 250PAA 250PAB --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/annual_general_meetings.json --output reports/annual_general_meetings_bindings.json --check
       - name: Check poll procedure
         run: |
           python3 tools/check_poll_procedure.py --check --verify-lean

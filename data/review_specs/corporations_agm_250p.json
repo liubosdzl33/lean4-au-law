@@ -1,0 +1,129 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250P",
+  "provision_key": "v3:c3e87a91509e281b891169d43b7e15e7d7c205ac15573392c7ba53388452f988",
+  "provision_sha256": "a14f73f55f70c5139c1f4765b4ff91a6c9b7c9f38cbbaa4b716557f11b60011c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250P(1)": {
+      "start": 39,
+      "end": 178,
+      "sha256": "fc0037951c6b2f784b15b8e7853db797fd65eaf0d0fa30fc37861590fb2ffe1b"
+    },
+    "250P(2)": {
+      "start": 179,
+      "end": 389,
+      "sha256": "73462c8c5c74e94a43509882f0a94dd93a5a521a9537dcf66e51cbffe6d73e0e"
+    },
+    "250P(3)": {
+      "start": 390,
+      "end": 491,
+      "sha256": "351d02f2263df68238f5d92af9d7f9cfac86c75e14f825234b4112f1b23faa0e"
+    },
+    "250P(4)": {
+      "start": 492,
+      "end": 590,
+      "sha256": "19fd635f286eb0b8f124940c6038904e1aaffd908028730d49bf525d17c7a3bb"
+    },
+    "250P(5)": {
+      "start": 591,
+      "end": 739,
+      "sha256": "d58290a1919091073a964056e966c22ad7f934729e12577486e6820a2fd3e59d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_agm_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "publicCompany"
+      ],
+      "formula": {
+        "var": "publicCompany"
+      },
+      "review_note": "A public company may apply to ASIC for an extension of the section 250N period.",
+      "passage_ids": [
+        "250P(1)"
+      ]
+    },
+    {
+      "id": "corp_agm_extend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "appliedBeforeExpiry",
+        "asicWritten",
+        "periodSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appliedBeforeExpiry"
+          },
+          {
+            "var": "asicWritten"
+          },
+          {
+            "var": "periodSpecified"
+          }
+        ]
+      },
+      "review_note": "ASIC may extend the period in writing on a timely application and must specify the extension period.",
+      "passage_ids": [
+        "250P(2)"
+      ]
+    },
+    {
+      "id": "corp_agm_extended_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "extensionGranted",
+        "heldWithinExtendedPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extensionGranted"
+          },
+          {
+            "var": "heldWithinExtendedPeriod"
+          }
+        ]
+      },
+      "review_note": "A company granted an extension must hold its AGM within the extended period.",
+      "passage_ids": [
+        "250P(3)"
+      ]
+    },
+    {
+      "id": "corp_agm_extension_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "conditionsImposed",
+        "conditionsComplied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "conditionsImposed"
+            }
+          },
+          {
+            "var": "conditionsComplied"
+          }
+        ]
+      },
+      "review_note": "The company must comply with conditions imposed by ASIC on an extension.",
+      "passage_ids": [
+        "250P(4)"
+      ]
+    }
+  ]
+}

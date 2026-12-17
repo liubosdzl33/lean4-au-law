@@ -1,0 +1,67 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/annual_general_meetings/250N.json",
+      "candidate_sha256": "e2911aa56f2cb9b78ad6f2358a871aaeb80433309ef21ebd249819394019c3bd",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6afce5b76d27cc5a8fb60639946637d1a8d3569f1bca2ada7850c6fe7582c1eb",
+      "reviewed_rule": "corp_agm_initial",
+      "reviewed_formula_sha256": "42f0bd4356a95c721951c0103799e1ed81754f4edf397cd84fd8045662ca2677",
+      "assumptions": "Coverage is assessed at the year end specified in subsection (5).",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/annual_general_meetings/250P.json",
+      "candidate_sha256": "3d39a0d901f8b84edd23dedc6e4cf4a52610b7e3d7f972b8b38e37034150bc84",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:c3e87a91509e281b891169d43b7e15e7d7c205ac15573392c7ba53388452f988",
+      "reviewed_rule": "corp_agm_extend",
+      "reviewed_formula_sha256": "1659440b7c64ecad079f5f282b793115f7471fe29931b54a03821519d518e24a",
+      "assumptions": "The written action is an ASIC extension of the applicable period.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/annual_general_meetings/250PAA.json",
+      "candidate_sha256": "2c557d9377f7ab4107657b7e12a29ab11c4d410ac857499476a2988396376918",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:f41e77980098805ba115364802c88873efd17735b8cc1bb580832f9d58878a7d",
+      "reviewed_rule": "corp_agm_class_order",
+      "reviewed_formula_sha256": "7a66a3c57250fd8aaa1b98fb7b466b688808b8b48a4adf10931fe4929f7558c6",
+      "assumptions": "The class is one of the categories listed in subsection (1). Conditions and membership are separate.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/annual_general_meetings/250PAB.json",
+      "candidate_sha256": "e11f860d94796bc7fd3b59d502a64be48cf8f77f1fad5a381fb955ba5b98848a",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
+      "reviewed_rule": "corp_agm_individual_grant",
+      "reviewed_formula_sha256": "1cab4178afb2b46d8d038a22656b0924c83a78590ef299d0c303e8e53acc0577",
+      "assumptions": "Only applications expressly listed in subsection (4) are represented.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "dd91c3562d5b8a0c55fb64c356b84b7c75db65297d8fb2106ece09cde53b42fd"
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:32:38.217696+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250P",
+  "provision_key": "v3:c3e87a91509e281b891169d43b7e15e7d7c205ac15573392c7ba53388452f988",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250P Extension of time for holding AGM",
+  "extractor_version": 5,
+  "provision_sha256": "a14f73f55f70c5139c1f4765b4ff91a6c9b7c9f38cbbaa4b716557f11b60011c",
+  "focus": "2",
+  "focus_span": {
+    "start": 179,
+    "end": 390,
+    "sha256": "0beef3e8dbe589fa75467dd543f61ee1d090d8b4c848cb97e702dfec0025e7b0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name extend. Model the conditions for a written ASIC extension under subsection 2. Inputs applied_before_expiry, asic_written, period_specified. All required.",
+  "usage": {
+    "elapsed_ms": 2041.2,
+    "prompt_sha256": "d1f3268b0c3f263c32f97775413080e3e48350ec0703c70c1389ce7a5a687988",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 368,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 175,
+    "load_duration_ns": 132042605
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2041.2,
+        "prompt_sha256": "d1f3268b0c3f263c32f97775413080e3e48350ec0703c70c1389ce7a5a687988",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 368,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 132042605
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "extend",
+    "meaning": "true means ASIC grants a written extension of the AGM period",
+    "inputs": [
+      "applied_before_expiry",
+      "asic_written",
+      "period_specified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "applied_before_expiry",
+          "value": true
+        },
+        {
+          "input": "asic_written",
+          "value": true
+        },
+        {
+          "input": "period_specified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the company's eligibility or ASIC's discretion beyond the written extension",
+      "Does not model the requirement for the extension to be in writing as per the Act",
+      "Does not model the necessity of the period being specified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "applied_before_expiry"
+      },
+      {
+        "var": "asic_written"
+      },
+      {
+        "var": "period_specified"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 179,
+    "end": 389,
+    "sha256": "73462c8c5c74e94a43509882f0a94dd93a5a521a9537dcf66e51cbffe6d73e0e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

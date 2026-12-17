@@ -9171,6 +9171,387 @@ theorem corp_poll_chair_directions_depends_on_chairDirectsTimeAndManner :
 theorem corp_poll_chair_directions_rejecting_assignment :
     corp_poll_chair_directions false false false = false := rfl
 
+/- Reviewed on 2026-12-18. The initial AGM requirement applies to a public company subject to the single-member and subsection (5) exceptions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1. -/
+def corp_agm_initial (publicCompany oneMember covered738ZIInitial : Bool) : Bool :=
+  (publicCompany && (!oneMember) && (!covered738ZIInitial))
+theorem corp_agm_initial_satisfying_assignment :
+    corp_agm_initial true false false = true := rfl
+theorem corp_agm_initial_depends_on_publicCompany :
+    (corp_agm_initial false false false = false) ∧
+      corp_agm_initial true false false = true := by constructor <;> rfl
+theorem corp_agm_initial_depends_on_oneMember :
+    (corp_agm_initial true false false = true) ∧
+      corp_agm_initial true true false = false := by constructor <;> rfl
+theorem corp_agm_initial_depends_on_covered738ZIInitial :
+    (corp_agm_initial true false false = true) ∧
+      corp_agm_initial true false true = false := by constructor <;> rfl
+theorem corp_agm_initial_rejecting_assignment :
+    corp_agm_initial false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The recurring AGM requirements apply subject to the single-member and subsection (6) exceptions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1. -/
+def corp_agm_recurring (publicCompany oneMember covered738ZIYear : Bool) : Bool :=
+  (publicCompany && (!oneMember) && (!covered738ZIYear))
+theorem corp_agm_recurring_satisfying_assignment :
+    corp_agm_recurring true false false = true := rfl
+theorem corp_agm_recurring_depends_on_publicCompany :
+    (corp_agm_recurring false false false = false) ∧
+      corp_agm_recurring true false false = true := by constructor <;> rfl
+theorem corp_agm_recurring_depends_on_oneMember :
+    (corp_agm_recurring true false false = true) ∧
+      corp_agm_recurring true true false = false := by constructor <;> rfl
+theorem corp_agm_recurring_depends_on_covered738ZIYear :
+    (corp_agm_recurring true false false = true) ∧
+      corp_agm_recurring true false true = false := by constructor <;> rfl
+theorem corp_agm_recurring_rejecting_assignment :
+    corp_agm_recurring false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An AGM required under section 250N is additional to other meetings in the year.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1. -/
+def corp_agm_additional (agmRequired additionalToOtherMeetings : Bool) : Bool :=
+  (agmRequired && additionalToOtherMeetings)
+theorem corp_agm_additional_satisfying_assignment :
+    corp_agm_additional true true = true := rfl
+theorem corp_agm_additional_depends_on_agmRequired :
+    (corp_agm_additional false true = false) ∧
+      corp_agm_additional true true = true := by constructor <;> rfl
+theorem corp_agm_additional_depends_on_additionalToOtherMeetings :
+    (corp_agm_additional true false = false) ∧
+      corp_agm_additional true true = true := by constructor <;> rfl
+theorem corp_agm_additional_rejecting_assignment :
+    corp_agm_additional false false = false := rfl
+
+/- Reviewed on 2026-12-18. A public company with only one member is not required to hold an AGM under this section.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1. -/
+def corp_agm_single_member (publicCompany oneMember : Bool) : Bool :=
+  (publicCompany && oneMember)
+theorem corp_agm_single_member_satisfying_assignment :
+    corp_agm_single_member true true = true := rfl
+theorem corp_agm_single_member_depends_on_publicCompany :
+    (corp_agm_single_member false true = false) ∧
+      corp_agm_single_member true true = true := by constructor <;> rfl
+theorem corp_agm_single_member_depends_on_oneMember :
+    (corp_agm_single_member true false = false) ∧
+      corp_agm_single_member true true = true := by constructor <;> rfl
+theorem corp_agm_single_member_rejecting_assignment :
+    corp_agm_single_member false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) need not be complied with when the section 738ZI condition at the specified year end holds.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1. -/
+def corp_agm_initial_exception (covered738ZIAtRelevantYearEnd : Bool) : Bool :=
+  covered738ZIAtRelevantYearEnd
+theorem corp_agm_initial_exception_satisfying_assignment :
+    corp_agm_initial_exception true = true := rfl
+theorem corp_agm_initial_exception_depends_on_covered738ZIAtRelevantYearEnd :
+    (corp_agm_initial_exception false = false) ∧
+      corp_agm_initial_exception true = true := by constructor <;> rfl
+theorem corp_agm_initial_exception_rejecting_assignment :
+    corp_agm_initial_exception false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) need not be complied with when the section 738ZI condition at the relevant year end holds.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250N Public company must hold AGM / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1. -/
+def corp_agm_recurring_exception (covered738ZIAtRelevantYearEnd : Bool) : Bool :=
+  covered738ZIAtRelevantYearEnd
+theorem corp_agm_recurring_exception_satisfying_assignment :
+    corp_agm_recurring_exception true = true := rfl
+theorem corp_agm_recurring_exception_depends_on_covered738ZIAtRelevantYearEnd :
+    (corp_agm_recurring_exception false = false) ∧
+      corp_agm_recurring_exception true = true := by constructor <;> rfl
+theorem corp_agm_recurring_exception_rejecting_assignment :
+    corp_agm_recurring_exception false = false := rfl
+
+/- Reviewed on 2026-12-18. A public company may apply to ASIC for an extension of the section 250N period.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250P Extension of time for holding AGM / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a14f73f55f70c5139c1f4765b4ff91a6c9b7c9f38cbbaa4b716557f11b60011c. -/
+def corp_agm_apply (publicCompany : Bool) : Bool :=
+  publicCompany
+theorem corp_agm_apply_satisfying_assignment :
+    corp_agm_apply true = true := rfl
+theorem corp_agm_apply_depends_on_publicCompany :
+    (corp_agm_apply false = false) ∧
+      corp_agm_apply true = true := by constructor <;> rfl
+theorem corp_agm_apply_rejecting_assignment :
+    corp_agm_apply false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may extend the period in writing on a timely application and must specify the extension period.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250P Extension of time for holding AGM / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a14f73f55f70c5139c1f4765b4ff91a6c9b7c9f38cbbaa4b716557f11b60011c. -/
+def corp_agm_extend (appliedBeforeExpiry asicWritten periodSpecified : Bool) : Bool :=
+  (appliedBeforeExpiry && asicWritten && periodSpecified)
+theorem corp_agm_extend_satisfying_assignment :
+    corp_agm_extend true true true = true := rfl
+theorem corp_agm_extend_depends_on_appliedBeforeExpiry :
+    (corp_agm_extend false true true = false) ∧
+      corp_agm_extend true true true = true := by constructor <;> rfl
+theorem corp_agm_extend_depends_on_asicWritten :
+    (corp_agm_extend true false true = false) ∧
+      corp_agm_extend true true true = true := by constructor <;> rfl
+theorem corp_agm_extend_depends_on_periodSpecified :
+    (corp_agm_extend true true false = false) ∧
+      corp_agm_extend true true true = true := by constructor <;> rfl
+theorem corp_agm_extend_rejecting_assignment :
+    corp_agm_extend false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A company granted an extension must hold its AGM within the extended period.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250P Extension of time for holding AGM / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a14f73f55f70c5139c1f4765b4ff91a6c9b7c9f38cbbaa4b716557f11b60011c. -/
+def corp_agm_extended_compliance (extensionGranted heldWithinExtendedPeriod : Bool) : Bool :=
+  (extensionGranted && heldWithinExtendedPeriod)
+theorem corp_agm_extended_compliance_satisfying_assignment :
+    corp_agm_extended_compliance true true = true := rfl
+theorem corp_agm_extended_compliance_depends_on_extensionGranted :
+    (corp_agm_extended_compliance false true = false) ∧
+      corp_agm_extended_compliance true true = true := by constructor <;> rfl
+theorem corp_agm_extended_compliance_depends_on_heldWithinExtendedPeriod :
+    (corp_agm_extended_compliance true false = false) ∧
+      corp_agm_extended_compliance true true = true := by constructor <;> rfl
+theorem corp_agm_extended_compliance_rejecting_assignment :
+    corp_agm_extended_compliance false false = false := rfl
+
+/- Reviewed on 2026-12-18. The company must comply with conditions imposed by ASIC on an extension.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250P Extension of time for holding AGM / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a14f73f55f70c5139c1f4765b4ff91a6c9b7c9f38cbbaa4b716557f11b60011c. -/
+def corp_agm_extension_conditions (conditionsImposed conditionsComplied : Bool) : Bool :=
+  ((!conditionsImposed) || conditionsComplied)
+theorem corp_agm_extension_conditions_satisfying_assignment :
+    corp_agm_extension_conditions false false = true := rfl
+theorem corp_agm_extension_conditions_depends_on_conditionsImposed :
+    (corp_agm_extension_conditions false false = true) ∧
+      corp_agm_extension_conditions true false = false := by constructor <;> rfl
+theorem corp_agm_extension_conditions_depends_on_conditionsComplied :
+    (corp_agm_extension_conditions true false = false) ∧
+      corp_agm_extension_conditions true true = true := by constructor <;> rfl
+theorem corp_agm_extension_conditions_rejecting_assignment :
+    corp_agm_extension_conditions true false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may exempt specified classes of the listed externally administered companies by legislative instrument.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAA Exemptions by ASIC—class orders relating to externally ‑ administered companies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 19689acbb0b15e52adf7da4a015512ba635022a2b6974548af604bb1c0a2ec7f. -/
+def corp_agm_class_order (asicOrder legislativeInstrument specifiedEligibleClass : Bool) : Bool :=
+  (asicOrder && legislativeInstrument && specifiedEligibleClass)
+theorem corp_agm_class_order_satisfying_assignment :
+    corp_agm_class_order true true true = true := rfl
+theorem corp_agm_class_order_depends_on_asicOrder :
+    (corp_agm_class_order false true true = false) ∧
+      corp_agm_class_order true true true = true := by constructor <;> rfl
+theorem corp_agm_class_order_depends_on_legislativeInstrument :
+    (corp_agm_class_order true false true = false) ∧
+      corp_agm_class_order true true true = true := by constructor <;> rfl
+theorem corp_agm_class_order_depends_on_specifiedEligibleClass :
+    (corp_agm_class_order true true false = false) ∧
+      corp_agm_class_order true true true = true := by constructor <;> rfl
+theorem corp_agm_class_order_rejecting_assignment :
+    corp_agm_class_order false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A class order may be unconditional or subject to specified conditions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAA Exemptions by ASIC—class orders relating to externally ‑ administered companies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 19689acbb0b15e52adf7da4a015512ba635022a2b6974548af604bb1c0a2ec7f. -/
+def corp_agm_class_conditions (unconditional specifiedConditionsSatisfied : Bool) : Bool :=
+  (unconditional || specifiedConditionsSatisfied)
+theorem corp_agm_class_conditions_satisfying_assignment :
+    corp_agm_class_conditions false true = true := rfl
+theorem corp_agm_class_conditions_depends_on_unconditional :
+    (corp_agm_class_conditions false false = false) ∧
+      corp_agm_class_conditions true false = true := by constructor <;> rfl
+theorem corp_agm_class_conditions_depends_on_specifiedConditionsSatisfied :
+    (corp_agm_class_conditions false false = false) ∧
+      corp_agm_class_conditions false true = true := by constructor <;> rfl
+theorem corp_agm_class_conditions_rejecting_assignment :
+    corp_agm_class_conditions false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must cause a copy of the class order to be published in the Gazette.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAA Exemptions by ASIC—class orders relating to externally ‑ administered companies / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 19689acbb0b15e52adf7da4a015512ba635022a2b6974548af604bb1c0a2ec7f. -/
+def corp_agm_class_gazette (orderMade copyPublishedGazette : Bool) : Bool :=
+  (orderMade && copyPublishedGazette)
+theorem corp_agm_class_gazette_satisfying_assignment :
+    corp_agm_class_gazette true true = true := rfl
+theorem corp_agm_class_gazette_depends_on_orderMade :
+    (corp_agm_class_gazette false true = false) ∧
+      corp_agm_class_gazette true true = true := by constructor <;> rfl
+theorem corp_agm_class_gazette_depends_on_copyPublishedGazette :
+    (corp_agm_class_gazette true false = false) ∧
+      corp_agm_class_gazette true true = true := by constructor <;> rfl
+theorem corp_agm_class_gazette_rejecting_assignment :
+    corp_agm_class_gazette false false = false := rfl
+
+/- Reviewed on 2026-12-18. A liquidator of a company being wound up may apply for an exemption.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d. -/
+def corp_agm_liquidator_apply (liquidator beingWoundUp : Bool) : Bool :=
+  (liquidator && beingWoundUp)
+theorem corp_agm_liquidator_apply_satisfying_assignment :
+    corp_agm_liquidator_apply true true = true := rfl
+theorem corp_agm_liquidator_apply_depends_on_liquidator :
+    (corp_agm_liquidator_apply false true = false) ∧
+      corp_agm_liquidator_apply true true = true := by constructor <;> rfl
+theorem corp_agm_liquidator_apply_depends_on_beingWoundUp :
+    (corp_agm_liquidator_apply true false = false) ∧
+      corp_agm_liquidator_apply true true = true := by constructor <;> rfl
+theorem corp_agm_liquidator_apply_rejecting_assignment :
+    corp_agm_liquidator_apply false false = false := rfl
+
+/- Reviewed on 2026-12-18. An administrator of a company under administration may apply.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d. -/
+def corp_agm_admin_apply (administrator underAdministration : Bool) : Bool :=
+  (administrator && underAdministration)
+theorem corp_agm_admin_apply_satisfying_assignment :
+    corp_agm_admin_apply true true = true := rfl
+theorem corp_agm_admin_apply_depends_on_administrator :
+    (corp_agm_admin_apply false true = false) ∧
+      corp_agm_admin_apply true true = true := by constructor <;> rfl
+theorem corp_agm_admin_apply_depends_on_underAdministration :
+    (corp_agm_admin_apply true false = false) ∧
+      corp_agm_admin_apply true true = true := by constructor <;> rfl
+theorem corp_agm_admin_apply_rejecting_assignment :
+    corp_agm_admin_apply false false = false := rfl
+
+/- Reviewed on 2026-12-18. An administrator of a deed of company arrangement may apply.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d. -/
+def corp_agm_deed_apply (deedAdministrator subjectToDeed : Bool) : Bool :=
+  (deedAdministrator && subjectToDeed)
+theorem corp_agm_deed_apply_satisfying_assignment :
+    corp_agm_deed_apply true true = true := rfl
+theorem corp_agm_deed_apply_depends_on_deedAdministrator :
+    (corp_agm_deed_apply false true = false) ∧
+      corp_agm_deed_apply true true = true := by constructor <;> rfl
+theorem corp_agm_deed_apply_depends_on_subjectToDeed :
+    (corp_agm_deed_apply true false = false) ∧
+      corp_agm_deed_apply true true = true := by constructor <;> rfl
+theorem corp_agm_deed_apply_rejecting_assignment :
+    corp_agm_deed_apply false false = false := rfl
+
+/- Reviewed on 2026-12-18. A restructuring practitioner for a company under restructuring may apply.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d. -/
+def corp_agm_restructure_apply (practitioner underRestructuring : Bool) : Bool :=
+  (practitioner && underRestructuring)
+theorem corp_agm_restructure_apply_satisfying_assignment :
+    corp_agm_restructure_apply true true = true := rfl
+theorem corp_agm_restructure_apply_depends_on_practitioner :
+    (corp_agm_restructure_apply false true = false) ∧
+      corp_agm_restructure_apply true true = true := by constructor <;> rfl
+theorem corp_agm_restructure_apply_depends_on_underRestructuring :
+    (corp_agm_restructure_apply true false = false) ∧
+      corp_agm_restructure_apply true true = true := by constructor <;> rfl
+theorem corp_agm_restructure_apply_rejecting_assignment :
+    corp_agm_restructure_apply false false = false := rfl
+
+/- Reviewed on 2026-12-18. A restructuring practitioner for a restructuring plan may apply.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d. -/
+def corp_agm_plan_apply (practitioner forRestructuringPlan : Bool) : Bool :=
+  (practitioner && forRestructuringPlan)
+theorem corp_agm_plan_apply_satisfying_assignment :
+    corp_agm_plan_apply true true = true := rfl
+theorem corp_agm_plan_apply_depends_on_practitioner :
+    (corp_agm_plan_apply false true = false) ∧
+      corp_agm_plan_apply true true = true := by constructor <;> rfl
+theorem corp_agm_plan_apply_depends_on_forRestructuringPlan :
+    (corp_agm_plan_apply true false = false) ∧
+      corp_agm_plan_apply true true = true := by constructor <;> rfl
+theorem corp_agm_plan_apply_rejecting_assignment :
+    corp_agm_plan_apply false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (4) expressly refers to applications under (1), (2) or (3). It does not list (3A) or (3B).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d. -/
+def corp_agm_individual_grant (applicationUnder1or2or3 asicWrittenExemption : Bool) : Bool :=
+  (applicationUnder1or2or3 && asicWrittenExemption)
+theorem corp_agm_individual_grant_satisfying_assignment :
+    corp_agm_individual_grant true true = true := rfl
+theorem corp_agm_individual_grant_depends_on_applicationUnder1or2or3 :
+    (corp_agm_individual_grant false true = false) ∧
+      corp_agm_individual_grant true true = true := by constructor <;> rfl
+theorem corp_agm_individual_grant_depends_on_asicWrittenExemption :
+    (corp_agm_individual_grant true false = false) ∧
+      corp_agm_individual_grant true true = true := by constructor <;> rfl
+theorem corp_agm_individual_grant_rejecting_assignment :
+    corp_agm_individual_grant false false = false := rfl
+
+/- Reviewed on 2026-12-18. An individual exemption may be unconditional or subject to specified conditions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d. -/
+def corp_agm_individual_conditions (unconditional specifiedConditionsSatisfied : Bool) : Bool :=
+  (unconditional || specifiedConditionsSatisfied)
+theorem corp_agm_individual_conditions_satisfying_assignment :
+    corp_agm_individual_conditions false true = true := rfl
+theorem corp_agm_individual_conditions_depends_on_unconditional :
+    (corp_agm_individual_conditions false false = false) ∧
+      corp_agm_individual_conditions true false = true := by constructor <;> rfl
+theorem corp_agm_individual_conditions_depends_on_specifiedConditionsSatisfied :
+    (corp_agm_individual_conditions false false = false) ∧
+      corp_agm_individual_conditions false true = true := by constructor <;> rfl
+theorem corp_agm_individual_conditions_rejecting_assignment :
+    corp_agm_individual_conditions false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must cause a copy of the individual exemption to be published in the Gazette.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d. -/
+def corp_agm_individual_gazette (exemptionGranted copyPublishedGazette : Bool) : Bool :=
+  (exemptionGranted && copyPublishedGazette)
+theorem corp_agm_individual_gazette_satisfying_assignment :
+    corp_agm_individual_gazette true true = true := rfl
+theorem corp_agm_individual_gazette_depends_on_exemptionGranted :
+    (corp_agm_individual_gazette false true = false) ∧
+      corp_agm_individual_gazette true true = true := by constructor <;> rfl
+theorem corp_agm_individual_gazette_depends_on_copyPublishedGazette :
+    (corp_agm_individual_gazette true false = false) ∧
+      corp_agm_individual_gazette true true = true := by constructor <;> rfl
+theorem corp_agm_individual_gazette_rejecting_assignment :
+    corp_agm_individual_gazette false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -14978,5 +15359,257 @@ theorem corp_poll_chair_directions_input_assignments_are_distinct : (booleanAssi
 theorem corp_poll_chair_directions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem corp_poll_chair_directions_truth_table_true_count : booleanTrueCount corp_poll_chair_directions_truth_table = 1 := by decide
 theorem corp_poll_chair_directions_truth_table_false_count : booleanFalseCount corp_poll_chair_directions_truth_table = 7 := by decide
+
+def corp_agm_initial_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [publicCompany, oneMember, covered738ZIInitial] =>
+        corp_agm_initial publicCompany oneMember covered738ZIInitial
+    | _ => false)
+theorem corp_agm_initial_truth_table_row_count : corp_agm_initial_truth_table.length = 8 := by simp [corp_agm_initial_truth_table, booleanAssignments_length]
+theorem corp_agm_initial_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_agm_initial_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_agm_initial_truth_table_true_count : booleanTrueCount corp_agm_initial_truth_table = 1 := by decide
+theorem corp_agm_initial_truth_table_false_count : booleanFalseCount corp_agm_initial_truth_table = 7 := by decide
+
+def corp_agm_recurring_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [publicCompany, oneMember, covered738ZIYear] =>
+        corp_agm_recurring publicCompany oneMember covered738ZIYear
+    | _ => false)
+theorem corp_agm_recurring_truth_table_row_count : corp_agm_recurring_truth_table.length = 8 := by simp [corp_agm_recurring_truth_table, booleanAssignments_length]
+theorem corp_agm_recurring_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_agm_recurring_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_agm_recurring_truth_table_true_count : booleanTrueCount corp_agm_recurring_truth_table = 1 := by decide
+theorem corp_agm_recurring_truth_table_false_count : booleanFalseCount corp_agm_recurring_truth_table = 7 := by decide
+
+def corp_agm_additional_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agmRequired, additionalToOtherMeetings] =>
+        corp_agm_additional agmRequired additionalToOtherMeetings
+    | _ => false)
+theorem corp_agm_additional_truth_table_row_count : corp_agm_additional_truth_table.length = 4 := by simp [corp_agm_additional_truth_table, booleanAssignments_length]
+theorem corp_agm_additional_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_additional_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_additional_truth_table_true_count : booleanTrueCount corp_agm_additional_truth_table = 1 := by decide
+theorem corp_agm_additional_truth_table_false_count : booleanFalseCount corp_agm_additional_truth_table = 3 := by decide
+
+def corp_agm_single_member_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [publicCompany, oneMember] =>
+        corp_agm_single_member publicCompany oneMember
+    | _ => false)
+theorem corp_agm_single_member_truth_table_row_count : corp_agm_single_member_truth_table.length = 4 := by simp [corp_agm_single_member_truth_table, booleanAssignments_length]
+theorem corp_agm_single_member_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_single_member_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_single_member_truth_table_true_count : booleanTrueCount corp_agm_single_member_truth_table = 1 := by decide
+theorem corp_agm_single_member_truth_table_false_count : booleanFalseCount corp_agm_single_member_truth_table = 3 := by decide
+
+def corp_agm_initial_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [covered738ZIAtRelevantYearEnd] =>
+        corp_agm_initial_exception covered738ZIAtRelevantYearEnd
+    | _ => false)
+theorem corp_agm_initial_exception_truth_table_row_count : corp_agm_initial_exception_truth_table.length = 2 := by simp [corp_agm_initial_exception_truth_table, booleanAssignments_length]
+theorem corp_agm_initial_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_agm_initial_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_agm_initial_exception_truth_table_true_count : booleanTrueCount corp_agm_initial_exception_truth_table = 1 := by decide
+theorem corp_agm_initial_exception_truth_table_false_count : booleanFalseCount corp_agm_initial_exception_truth_table = 1 := by decide
+
+def corp_agm_recurring_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [covered738ZIAtRelevantYearEnd] =>
+        corp_agm_recurring_exception covered738ZIAtRelevantYearEnd
+    | _ => false)
+theorem corp_agm_recurring_exception_truth_table_row_count : corp_agm_recurring_exception_truth_table.length = 2 := by simp [corp_agm_recurring_exception_truth_table, booleanAssignments_length]
+theorem corp_agm_recurring_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_agm_recurring_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_agm_recurring_exception_truth_table_true_count : booleanTrueCount corp_agm_recurring_exception_truth_table = 1 := by decide
+theorem corp_agm_recurring_exception_truth_table_false_count : booleanFalseCount corp_agm_recurring_exception_truth_table = 1 := by decide
+
+def corp_agm_apply_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [publicCompany] =>
+        corp_agm_apply publicCompany
+    | _ => false)
+theorem corp_agm_apply_truth_table_row_count : corp_agm_apply_truth_table.length = 2 := by simp [corp_agm_apply_truth_table, booleanAssignments_length]
+theorem corp_agm_apply_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_agm_apply_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_agm_apply_truth_table_true_count : booleanTrueCount corp_agm_apply_truth_table = 1 := by decide
+theorem corp_agm_apply_truth_table_false_count : booleanFalseCount corp_agm_apply_truth_table = 1 := by decide
+
+def corp_agm_extend_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appliedBeforeExpiry, asicWritten, periodSpecified] =>
+        corp_agm_extend appliedBeforeExpiry asicWritten periodSpecified
+    | _ => false)
+theorem corp_agm_extend_truth_table_row_count : corp_agm_extend_truth_table.length = 8 := by simp [corp_agm_extend_truth_table, booleanAssignments_length]
+theorem corp_agm_extend_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_agm_extend_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_agm_extend_truth_table_true_count : booleanTrueCount corp_agm_extend_truth_table = 1 := by decide
+theorem corp_agm_extend_truth_table_false_count : booleanFalseCount corp_agm_extend_truth_table = 7 := by decide
+
+def corp_agm_extended_compliance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [extensionGranted, heldWithinExtendedPeriod] =>
+        corp_agm_extended_compliance extensionGranted heldWithinExtendedPeriod
+    | _ => false)
+theorem corp_agm_extended_compliance_truth_table_row_count : corp_agm_extended_compliance_truth_table.length = 4 := by simp [corp_agm_extended_compliance_truth_table, booleanAssignments_length]
+theorem corp_agm_extended_compliance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_extended_compliance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_extended_compliance_truth_table_true_count : booleanTrueCount corp_agm_extended_compliance_truth_table = 1 := by decide
+theorem corp_agm_extended_compliance_truth_table_false_count : booleanFalseCount corp_agm_extended_compliance_truth_table = 3 := by decide
+
+def corp_agm_extension_conditions_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [conditionsImposed, conditionsComplied] =>
+        corp_agm_extension_conditions conditionsImposed conditionsComplied
+    | _ => false)
+theorem corp_agm_extension_conditions_truth_table_row_count : corp_agm_extension_conditions_truth_table.length = 4 := by simp [corp_agm_extension_conditions_truth_table, booleanAssignments_length]
+theorem corp_agm_extension_conditions_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_extension_conditions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_extension_conditions_truth_table_true_count : booleanTrueCount corp_agm_extension_conditions_truth_table = 3 := by decide
+theorem corp_agm_extension_conditions_truth_table_false_count : booleanFalseCount corp_agm_extension_conditions_truth_table = 1 := by decide
+
+def corp_agm_class_order_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [asicOrder, legislativeInstrument, specifiedEligibleClass] =>
+        corp_agm_class_order asicOrder legislativeInstrument specifiedEligibleClass
+    | _ => false)
+theorem corp_agm_class_order_truth_table_row_count : corp_agm_class_order_truth_table.length = 8 := by simp [corp_agm_class_order_truth_table, booleanAssignments_length]
+theorem corp_agm_class_order_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_agm_class_order_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_agm_class_order_truth_table_true_count : booleanTrueCount corp_agm_class_order_truth_table = 1 := by decide
+theorem corp_agm_class_order_truth_table_false_count : booleanFalseCount corp_agm_class_order_truth_table = 7 := by decide
+
+def corp_agm_class_conditions_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unconditional, specifiedConditionsSatisfied] =>
+        corp_agm_class_conditions unconditional specifiedConditionsSatisfied
+    | _ => false)
+theorem corp_agm_class_conditions_truth_table_row_count : corp_agm_class_conditions_truth_table.length = 4 := by simp [corp_agm_class_conditions_truth_table, booleanAssignments_length]
+theorem corp_agm_class_conditions_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_class_conditions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_class_conditions_truth_table_true_count : booleanTrueCount corp_agm_class_conditions_truth_table = 3 := by decide
+theorem corp_agm_class_conditions_truth_table_false_count : booleanFalseCount corp_agm_class_conditions_truth_table = 1 := by decide
+
+def corp_agm_class_gazette_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [orderMade, copyPublishedGazette] =>
+        corp_agm_class_gazette orderMade copyPublishedGazette
+    | _ => false)
+theorem corp_agm_class_gazette_truth_table_row_count : corp_agm_class_gazette_truth_table.length = 4 := by simp [corp_agm_class_gazette_truth_table, booleanAssignments_length]
+theorem corp_agm_class_gazette_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_class_gazette_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_class_gazette_truth_table_true_count : booleanTrueCount corp_agm_class_gazette_truth_table = 1 := by decide
+theorem corp_agm_class_gazette_truth_table_false_count : booleanFalseCount corp_agm_class_gazette_truth_table = 3 := by decide
+
+def corp_agm_liquidator_apply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [liquidator, beingWoundUp] =>
+        corp_agm_liquidator_apply liquidator beingWoundUp
+    | _ => false)
+theorem corp_agm_liquidator_apply_truth_table_row_count : corp_agm_liquidator_apply_truth_table.length = 4 := by simp [corp_agm_liquidator_apply_truth_table, booleanAssignments_length]
+theorem corp_agm_liquidator_apply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_liquidator_apply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_liquidator_apply_truth_table_true_count : booleanTrueCount corp_agm_liquidator_apply_truth_table = 1 := by decide
+theorem corp_agm_liquidator_apply_truth_table_false_count : booleanFalseCount corp_agm_liquidator_apply_truth_table = 3 := by decide
+
+def corp_agm_admin_apply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [administrator, underAdministration] =>
+        corp_agm_admin_apply administrator underAdministration
+    | _ => false)
+theorem corp_agm_admin_apply_truth_table_row_count : corp_agm_admin_apply_truth_table.length = 4 := by simp [corp_agm_admin_apply_truth_table, booleanAssignments_length]
+theorem corp_agm_admin_apply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_admin_apply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_admin_apply_truth_table_true_count : booleanTrueCount corp_agm_admin_apply_truth_table = 1 := by decide
+theorem corp_agm_admin_apply_truth_table_false_count : booleanFalseCount corp_agm_admin_apply_truth_table = 3 := by decide
+
+def corp_agm_deed_apply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [deedAdministrator, subjectToDeed] =>
+        corp_agm_deed_apply deedAdministrator subjectToDeed
+    | _ => false)
+theorem corp_agm_deed_apply_truth_table_row_count : corp_agm_deed_apply_truth_table.length = 4 := by simp [corp_agm_deed_apply_truth_table, booleanAssignments_length]
+theorem corp_agm_deed_apply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_deed_apply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_deed_apply_truth_table_true_count : booleanTrueCount corp_agm_deed_apply_truth_table = 1 := by decide
+theorem corp_agm_deed_apply_truth_table_false_count : booleanFalseCount corp_agm_deed_apply_truth_table = 3 := by decide
+
+def corp_agm_restructure_apply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [practitioner, underRestructuring] =>
+        corp_agm_restructure_apply practitioner underRestructuring
+    | _ => false)
+theorem corp_agm_restructure_apply_truth_table_row_count : corp_agm_restructure_apply_truth_table.length = 4 := by simp [corp_agm_restructure_apply_truth_table, booleanAssignments_length]
+theorem corp_agm_restructure_apply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_restructure_apply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_restructure_apply_truth_table_true_count : booleanTrueCount corp_agm_restructure_apply_truth_table = 1 := by decide
+theorem corp_agm_restructure_apply_truth_table_false_count : booleanFalseCount corp_agm_restructure_apply_truth_table = 3 := by decide
+
+def corp_agm_plan_apply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [practitioner, forRestructuringPlan] =>
+        corp_agm_plan_apply practitioner forRestructuringPlan
+    | _ => false)
+theorem corp_agm_plan_apply_truth_table_row_count : corp_agm_plan_apply_truth_table.length = 4 := by simp [corp_agm_plan_apply_truth_table, booleanAssignments_length]
+theorem corp_agm_plan_apply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_plan_apply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_plan_apply_truth_table_true_count : booleanTrueCount corp_agm_plan_apply_truth_table = 1 := by decide
+theorem corp_agm_plan_apply_truth_table_false_count : booleanFalseCount corp_agm_plan_apply_truth_table = 3 := by decide
+
+def corp_agm_individual_grant_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [applicationUnder1or2or3, asicWrittenExemption] =>
+        corp_agm_individual_grant applicationUnder1or2or3 asicWrittenExemption
+    | _ => false)
+theorem corp_agm_individual_grant_truth_table_row_count : corp_agm_individual_grant_truth_table.length = 4 := by simp [corp_agm_individual_grant_truth_table, booleanAssignments_length]
+theorem corp_agm_individual_grant_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_individual_grant_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_individual_grant_truth_table_true_count : booleanTrueCount corp_agm_individual_grant_truth_table = 1 := by decide
+theorem corp_agm_individual_grant_truth_table_false_count : booleanFalseCount corp_agm_individual_grant_truth_table = 3 := by decide
+
+def corp_agm_individual_conditions_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unconditional, specifiedConditionsSatisfied] =>
+        corp_agm_individual_conditions unconditional specifiedConditionsSatisfied
+    | _ => false)
+theorem corp_agm_individual_conditions_truth_table_row_count : corp_agm_individual_conditions_truth_table.length = 4 := by simp [corp_agm_individual_conditions_truth_table, booleanAssignments_length]
+theorem corp_agm_individual_conditions_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_individual_conditions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_individual_conditions_truth_table_true_count : booleanTrueCount corp_agm_individual_conditions_truth_table = 3 := by decide
+theorem corp_agm_individual_conditions_truth_table_false_count : booleanFalseCount corp_agm_individual_conditions_truth_table = 1 := by decide
+
+def corp_agm_individual_gazette_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [exemptionGranted, copyPublishedGazette] =>
+        corp_agm_individual_gazette exemptionGranted copyPublishedGazette
+    | _ => false)
+theorem corp_agm_individual_gazette_truth_table_row_count : corp_agm_individual_gazette_truth_table.length = 4 := by simp [corp_agm_individual_gazette_truth_table, booleanAssignments_length]
+theorem corp_agm_individual_gazette_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_individual_gazette_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_individual_gazette_truth_table_true_count : booleanTrueCount corp_agm_individual_gazette_truth_table = 1 := by decide
+theorem corp_agm_individual_gazette_truth_table_false_count : booleanFalseCount corp_agm_individual_gazette_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

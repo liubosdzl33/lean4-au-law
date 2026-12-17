@@ -1,0 +1,102 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250PAA",
+  "provision_key": "v3:f41e77980098805ba115364802c88873efd17735b8cc1bb580832f9d58878a7d",
+  "provision_sha256": "19689acbb0b15e52adf7da4a015512ba635022a2b6974548af604bb1c0a2ec7f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250PAA(1)": {
+      "start": 87,
+      "end": 507,
+      "sha256": "99a228a2beb3372dc591c7fe165df5d639fcdb70989a10454f6d87a4c8c45226"
+    },
+    "250PAA(2)": {
+      "start": 508,
+      "end": 600,
+      "sha256": "0514f59f3156a5815e7106913266d68ee4375b346ca3271c9c457fb8fd3a0b50"
+    },
+    "250PAA(3)": {
+      "start": 601,
+      "end": 673,
+      "sha256": "a48291852219222d53a11254984ecf7413feff71c8a55675def2ad059971e782"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_agm_class_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicOrder",
+        "legislativeInstrument",
+        "specifiedEligibleClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicOrder"
+          },
+          {
+            "var": "legislativeInstrument"
+          },
+          {
+            "var": "specifiedEligibleClass"
+          }
+        ]
+      },
+      "review_note": "ASIC may exempt specified classes of the listed externally administered companies by legislative instrument.",
+      "passage_ids": [
+        "250PAA(1)"
+      ]
+    },
+    {
+      "id": "corp_agm_class_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "unconditional",
+        "specifiedConditionsSatisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unconditional"
+          },
+          {
+            "var": "specifiedConditionsSatisfied"
+          }
+        ]
+      },
+      "review_note": "A class order may be unconditional or subject to specified conditions.",
+      "passage_ids": [
+        "250PAA(2)"
+      ]
+    },
+    {
+      "id": "corp_agm_class_gazette",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "orderMade",
+        "copyPublishedGazette"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderMade"
+          },
+          {
+            "var": "copyPublishedGazette"
+          }
+        ]
+      },
+      "review_note": "ASIC must cause a copy of the class order to be published in the Gazette.",
+      "passage_ids": [
+        "250PAA(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250N",
+  "provision_key": "v3:6afce5b76d27cc5a8fb60639946637d1a8d3569f1bca2ada7850c6fe7582c1eb",
+  "provision_sha256": "c22fc6f9cd87e6a76f87105b73e1e65dad2d053f1ccbe05a55459cd266dea2a1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250N(1)": {
+      "start": 34,
+      "end": 139,
+      "sha256": "e7314acd2ed0de45db3ed4db039134ded8a27f9c07781afebab9cb41c0c2514e"
+    },
+    "250N(2)": {
+      "start": 140,
+      "end": 348,
+      "sha256": "7cb568d90226e6f1d2c98cfb710c0b81064b8764c30e2340656b8ebeedfb5784"
+    },
+    "250N(2A)": {
+      "start": 349,
+      "end": 498,
+      "sha256": "54d2b648104cb171edebca06045797e7e3444d199acd9789d148943bf4e06a1c"
+    },
+    "250N(3)": {
+      "start": 499,
+      "end": 811,
+      "sha256": "e30047ffa8f65f07bb3636c623d67ae04cc840674be61d0f6c5aaacfae430c4e"
+    },
+    "250N(4)": {
+      "start": 812,
+      "end": 906,
+      "sha256": "11609b02fcdad2cf327020a7e5f328d0f0fca94496a89d365a47bdb12dff9762"
+    },
+    "250N(5)": {
+      "start": 907,
+      "end": 1092,
+      "sha256": "781c873472ec72411f1e3f74b5f9fb202a083d8161321b4806e6b6899c1d3d4f"
+    },
+    "250N(6)": {
+      "start": 1093,
+      "end": 1241,
+      "sha256": "ff018fa1700f257bd51e9b0cec90c41bad35f0e3c8dca1aa44ac3afca688a5d4"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_agm_initial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "publicCompany",
+        "oneMember",
+        "covered738ZIInitial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "not": {
+              "var": "oneMember"
+            }
+          },
+          {
+            "not": {
+              "var": "covered738ZIInitial"
+            }
+          }
+        ]
+      },
+      "review_note": "The initial AGM requirement applies to a public company subject to the single-member and subsection (5) exceptions.",
+      "passage_ids": [
+        "250N(1)"
+      ]
+    },
+    {
+      "id": "corp_agm_recurring",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "publicCompany",
+        "oneMember",
+        "covered738ZIYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "not": {
+              "var": "oneMember"
+            }
+          },
+          {
+            "not": {
+              "var": "covered738ZIYear"
+            }
+          }
+        ]
+      },
+      "review_note": "The recurring AGM requirements apply subject to the single-member and subsection (6) exceptions.",
+      "passage_ids": [
+        "250N(2)"
+      ]
+    },
+    {
+      "id": "corp_agm_additional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "agmRequired",
+        "additionalToOtherMeetings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agmRequired"
+          },
+          {
+            "var": "additionalToOtherMeetings"
+          }
+        ]
+      },
+      "review_note": "An AGM required under section 250N is additional to other meetings in the year.",
+      "passage_ids": [
+        "250N(3)"
+      ]
+    },
+    {
+      "id": "corp_agm_single_member",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "publicCompany",
+        "oneMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "oneMember"
+          }
+        ]
+      },
+      "review_note": "A public company with only one member is not required to hold an AGM under this section.",
+      "passage_ids": [
+        "250N(4)"
+      ]
+    },
+    {
+      "id": "corp_agm_initial_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "covered738ZIAtRelevantYearEnd"
+      ],
+      "formula": {
+        "var": "covered738ZIAtRelevantYearEnd"
+      },
+      "review_note": "Subsection (1) need not be complied with when the section 738ZI condition at the specified year end holds.",
+      "passage_ids": [
+        "250N(5)"
+      ]
+    },
+    {
+      "id": "corp_agm_recurring_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "covered738ZIAtRelevantYearEnd"
+      ],
+      "formula": {
+        "var": "covered738ZIAtRelevantYearEnd"
+      },
+      "review_note": "Subsection (2) need not be complied with when the section 738ZI condition at the relevant year end holds.",
+      "passage_ids": [
+        "250N(6)"
+      ]
+    }
+  ]
+}

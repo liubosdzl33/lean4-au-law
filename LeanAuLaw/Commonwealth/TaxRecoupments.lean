@@ -3,7 +3,8 @@ import LeanAuLaw.Commonwealth.TaxDeductionInteractions
 /-! Income Tax Assessment Act 1997, sections 20-20, 20-25 and 20-35.
 The screens concern one identified portion and loss. The character of the
 receipt, deduction basis and the applicable income years are supplied findings.
-Section 20-30 listing and external statutory income are not computed here.
+Section 20-30 listing is supplied here and is modelled separately in
+TaxRecoupmentListing. External statutory income remains a supplied finding.
 -/
 namespace LeanAuLaw.Commonwealth.TaxRecoupments
 open LeanAuLaw.Commonwealth.Generated.ReviewedRules

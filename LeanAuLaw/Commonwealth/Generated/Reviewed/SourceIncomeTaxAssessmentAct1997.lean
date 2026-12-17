@@ -6475,6 +6475,81 @@ theorem tax_recoupment_received_early_depends_on_includedIfReceivedAtYearStart :
 theorem tax_recoupment_received_early_rejecting_assignment :
     tax_recoupment_received_early false false false = false := rfl
 
+/- Reviewed on 2026-12-18. A current receipt triggers the section for a multi-year deduction. Earlier receipts trigger it unless fully included by this section or a previous recoupment law.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-40 If the expense is deductible over 2 or more income years / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: da0473536340f0b6fee7bc7e3902f9a764eb34a47e4ba39924b83478b7e8210d. -/
+def tax_recoupment_multi_year_trigger (multiYearDeductible assessableReceivedCurrent assessableReceivedEarlier allEarlierAssessed : Bool) : Bool :=
+  (multiYearDeductible && (assessableReceivedCurrent || (assessableReceivedEarlier && (!allEarlierAssessed))))
+theorem tax_recoupment_multi_year_trigger_satisfying_assignment :
+    tax_recoupment_multi_year_trigger true false true false = true := rfl
+theorem tax_recoupment_multi_year_trigger_depends_on_multiYearDeductible :
+    (tax_recoupment_multi_year_trigger false false true false = false) ∧
+      tax_recoupment_multi_year_trigger true false true false = true := by constructor <;> rfl
+theorem tax_recoupment_multi_year_trigger_depends_on_assessableReceivedCurrent :
+    (tax_recoupment_multi_year_trigger true false false false = false) ∧
+      tax_recoupment_multi_year_trigger true true false false = true := by constructor <;> rfl
+theorem tax_recoupment_multi_year_trigger_depends_on_assessableReceivedEarlier :
+    (tax_recoupment_multi_year_trigger true false false false = false) ∧
+      tax_recoupment_multi_year_trigger true false true false = true := by constructor <;> rfl
+theorem tax_recoupment_multi_year_trigger_depends_on_allEarlierAssessed :
+    (tax_recoupment_multi_year_trigger true false true false = true) ∧
+      tax_recoupment_multi_year_trigger true false true true = false := by constructor <;> rfl
+theorem tax_recoupment_multi_year_trigger_rejecting_assignment :
+    tax_recoupment_multi_year_trigger false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A balancing adjustment due to a deduction and a resulting charge included in current or earlier assessable income may affect sections 20-35 and 20-40.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-45 Effect of balancing charge / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 44a41c970a94b8830fc940f795ddda46efecc70b30728fef802b4b4abbd791b9. -/
+def tax_recoupment_balancing_trigger (adjustmentRequiredBecauseDeduction chargeIncluded : Bool) : Bool :=
+  (adjustmentRequiredBecauseDeduction && chargeIncluded)
+theorem tax_recoupment_balancing_trigger_satisfying_assignment :
+    tax_recoupment_balancing_trigger true true = true := rfl
+theorem tax_recoupment_balancing_trigger_depends_on_adjustmentRequiredBecauseDeduction :
+    (tax_recoupment_balancing_trigger false true = false) ∧
+      tax_recoupment_balancing_trigger true true = true := by constructor <;> rfl
+theorem tax_recoupment_balancing_trigger_depends_on_chargeIncluded :
+    (tax_recoupment_balancing_trigger true false = false) ∧
+      tax_recoupment_balancing_trigger true true = true := by constructor <;> rfl
+theorem tax_recoupment_balancing_trigger_rejecting_assignment :
+    tax_recoupment_balancing_trigger false false = false := rfl
+
+/- Reviewed on 2026-12-18. The total deductible under the deduction provision is limited to a proportion of the loss or outgoing.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-50 If the expense is only partially deductible / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 32257fa544d6e182b581cbbc0da5f90caa556b609fc9592a9995ef7d7324d06a. -/
+def tax_recoupment_partial_scope (deductionLimitedToProportion : Bool) : Bool :=
+  deductionLimitedToProportion
+theorem tax_recoupment_partial_scope_satisfying_assignment :
+    tax_recoupment_partial_scope true = true := rfl
+theorem tax_recoupment_partial_scope_depends_on_deductionLimitedToProportion :
+    (tax_recoupment_partial_scope false = false) ∧
+      tax_recoupment_partial_scope true = true := by constructor <;> rfl
+theorem tax_recoupment_partial_scope_rejecting_assignment :
+    tax_recoupment_partial_scope false = false := rfl
+
+/- Reviewed on 2026-12-18. Apply section 20-35 or 20-40 as appropriate to the deductible proportion of both the loss and the recoupment.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-50 If the expense is only partially deductible / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 32257fa544d6e182b581cbbc0da5f90caa556b609fc9592a9995ef7d7324d06a. -/
+def tax_recoupment_partial_application (deductionLimitedToProportion assessableRecoupmentReceived : Bool) : Bool :=
+  (deductionLimitedToProportion && assessableRecoupmentReceived)
+theorem tax_recoupment_partial_application_satisfying_assignment :
+    tax_recoupment_partial_application true true = true := rfl
+theorem tax_recoupment_partial_application_depends_on_deductionLimitedToProportion :
+    (tax_recoupment_partial_application false true = false) ∧
+      tax_recoupment_partial_application true true = true := by constructor <;> rfl
+theorem tax_recoupment_partial_application_depends_on_assessableRecoupmentReceived :
+    (tax_recoupment_partial_application true false = false) ∧
+      tax_recoupment_partial_application true true = true := by constructor <;> rfl
+theorem tax_recoupment_partial_application_rejecting_assignment :
+    tax_recoupment_partial_application false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -10186,5 +10261,53 @@ theorem tax_recoupment_received_early_input_assignments_are_distinct : (booleanA
 theorem tax_recoupment_received_early_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem tax_recoupment_received_early_truth_table_true_count : booleanTrueCount tax_recoupment_received_early_truth_table = 1 := by decide
 theorem tax_recoupment_received_early_truth_table_false_count : booleanFalseCount tax_recoupment_received_early_truth_table = 7 := by decide
+
+def tax_recoupment_multi_year_trigger_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [multiYearDeductible, assessableReceivedCurrent, assessableReceivedEarlier, allEarlierAssessed] =>
+        tax_recoupment_multi_year_trigger multiYearDeductible assessableReceivedCurrent assessableReceivedEarlier allEarlierAssessed
+    | _ => false)
+theorem tax_recoupment_multi_year_trigger_truth_table_row_count : tax_recoupment_multi_year_trigger_truth_table.length = 16 := by simp [tax_recoupment_multi_year_trigger_truth_table, booleanAssignments_length]
+theorem tax_recoupment_multi_year_trigger_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_recoupment_multi_year_trigger_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_recoupment_multi_year_trigger_truth_table_true_count : booleanTrueCount tax_recoupment_multi_year_trigger_truth_table = 5 := by decide
+theorem tax_recoupment_multi_year_trigger_truth_table_false_count : booleanFalseCount tax_recoupment_multi_year_trigger_truth_table = 11 := by decide
+
+def tax_recoupment_balancing_trigger_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [adjustmentRequiredBecauseDeduction, chargeIncluded] =>
+        tax_recoupment_balancing_trigger adjustmentRequiredBecauseDeduction chargeIncluded
+    | _ => false)
+theorem tax_recoupment_balancing_trigger_truth_table_row_count : tax_recoupment_balancing_trigger_truth_table.length = 4 := by simp [tax_recoupment_balancing_trigger_truth_table, booleanAssignments_length]
+theorem tax_recoupment_balancing_trigger_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_recoupment_balancing_trigger_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_recoupment_balancing_trigger_truth_table_true_count : booleanTrueCount tax_recoupment_balancing_trigger_truth_table = 1 := by decide
+theorem tax_recoupment_balancing_trigger_truth_table_false_count : booleanFalseCount tax_recoupment_balancing_trigger_truth_table = 3 := by decide
+
+def tax_recoupment_partial_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [deductionLimitedToProportion] =>
+        tax_recoupment_partial_scope deductionLimitedToProportion
+    | _ => false)
+theorem tax_recoupment_partial_scope_truth_table_row_count : tax_recoupment_partial_scope_truth_table.length = 2 := by simp [tax_recoupment_partial_scope_truth_table, booleanAssignments_length]
+theorem tax_recoupment_partial_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_recoupment_partial_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_recoupment_partial_scope_truth_table_true_count : booleanTrueCount tax_recoupment_partial_scope_truth_table = 1 := by decide
+theorem tax_recoupment_partial_scope_truth_table_false_count : booleanFalseCount tax_recoupment_partial_scope_truth_table = 1 := by decide
+
+def tax_recoupment_partial_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [deductionLimitedToProportion, assessableRecoupmentReceived] =>
+        tax_recoupment_partial_application deductionLimitedToProportion assessableRecoupmentReceived
+    | _ => false)
+theorem tax_recoupment_partial_application_truth_table_row_count : tax_recoupment_partial_application_truth_table.length = 4 := by simp [tax_recoupment_partial_application_truth_table, booleanAssignments_length]
+theorem tax_recoupment_partial_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_recoupment_partial_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_recoupment_partial_application_truth_table_true_count : booleanTrueCount tax_recoupment_partial_application_truth_table = 1 := by decide
+theorem tax_recoupment_partial_application_truth_table_false_count : booleanFalseCount tax_recoupment_partial_application_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

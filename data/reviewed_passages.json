@@ -21138,6 +21138,59 @@
               "sha256": "43d7c5e967c42a0b83ec81c85685c95e191b62d946a3fa38291309b66ee0f5c3"
             }
           }
+        },
+        "20-40": {
+          "provision_key": "v3:a73360b7b71c03e71782a78c3b9a716ed4e38ec12f91f3d5ebe3c26b5eecc283",
+          "text_sha256": "da0473536340f0b6fee7bc7e3902f9a764eb34a47e4ba39924b83478b7e8210d",
+          "passages": {
+            "20-40(1)": {
+              "start": 65,
+              "end": 758,
+              "sha256": "d839b291055377d0e1e7d6f8500246ec45c2606a8a184a55cc29029622e0eff7"
+            },
+            "20-40(2)": {
+              "start": 759,
+              "end": 3640,
+              "sha256": "8878ade256b8268a568d7b62500b631749d36746a022b69df2354db9d897eaa4"
+            }
+          }
+        },
+        "20-45": {
+          "provision_key": "v3:604bf19ff6f028caa02f2ade5f2f1e8406ab52d8350f1e5c29ad49b382b16a2c",
+          "text_sha256": "44a41c970a94b8830fc940f795ddda46efecc70b30728fef802b4b4abbd791b9",
+          "passages": {
+            "20-45(1)": {
+              "start": 35,
+              "end": 580,
+              "sha256": "258da2f5a46f2ce35b2415b647d7a7c1b321982e59d06d77df925f76c8602d28"
+            },
+            "20-45(2)": {
+              "start": 581,
+              "end": 888,
+              "sha256": "cea3c6f97a5b7e9a0d9e50c016d4368dcecebf9be6bf601cc8993227af410128"
+            },
+            "20-45(3)": {
+              "start": 889,
+              "end": 2374,
+              "sha256": "4b4d5dc1204442f1c9694cedfb41e82faa6d9fd3affdfc97587dddef2d344662"
+            }
+          }
+        },
+        "20-50": {
+          "provision_key": "v3:46633fa3f9493203f92905e3762a7b22af5ef94c6e8b7c12a2826c123a061b08",
+          "text_sha256": "32257fa544d6e182b581cbbc0da5f90caa556b609fc9592a9995ef7d7324d06a",
+          "passages": {
+            "20-50(1)": {
+              "start": 52,
+              "end": 306,
+              "sha256": "e07dd849055a6b342953d8e5622b411f53bc871d2efec95ad67994c879120c83"
+            },
+            "20-50(2)": {
+              "start": 307,
+              "end": 976,
+              "sha256": "896da4b331a622dc51b7be4197efae8bf07409c78cce0badf965ab4752140f7a"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -22133,6 +22186,18 @@
         ],
         "tax_recoupment_received_early": [
           "20-35(3)"
+        ],
+        "tax_recoupment_multi_year_trigger": [
+          "20-40(1)"
+        ],
+        "tax_recoupment_balancing_trigger": [
+          "20-45(1)"
+        ],
+        "tax_recoupment_partial_scope": [
+          "20-50(1)"
+        ],
+        "tax_recoupment_partial_application": [
+          "20-50(2)"
         ]
       }
     },

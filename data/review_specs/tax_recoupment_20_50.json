@@ -1,0 +1,62 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "20-50",
+  "provision_key": "v3:46633fa3f9493203f92905e3762a7b22af5ef94c6e8b7c12a2826c123a061b08",
+  "provision_sha256": "32257fa544d6e182b581cbbc0da5f90caa556b609fc9592a9995ef7d7324d06a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "20-50(1)": {
+      "start": 52,
+      "end": 306,
+      "sha256": "e07dd849055a6b342953d8e5622b411f53bc871d2efec95ad67994c879120c83"
+    },
+    "20-50(2)": {
+      "start": 307,
+      "end": 976,
+      "sha256": "896da4b331a622dc51b7be4197efae8bf07409c78cce0badf965ab4752140f7a"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_recoupment_partial_scope",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "deductionLimitedToProportion"
+      ],
+      "formula": {
+        "var": "deductionLimitedToProportion"
+      },
+      "review_note": "The total deductible under the deduction provision is limited to a proportion of the loss or outgoing.",
+      "passage_ids": [
+        "20-50(1)"
+      ]
+    },
+    {
+      "id": "tax_recoupment_partial_application",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "deductionLimitedToProportion",
+        "assessableRecoupmentReceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deductionLimitedToProportion"
+          },
+          {
+            "var": "assessableRecoupmentReceived"
+          }
+        ]
+      },
+      "review_note": "Apply section 20-35 or 20-40 as appropriate to the deductible proportion of both the loss and the recoupment.",
+      "passage_ids": [
+        "20-50(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "20-40",
+  "provision_key": "v3:a73360b7b71c03e71782a78c3b9a716ed4e38ec12f91f3d5ebe3c26b5eecc283",
+  "provision_sha256": "da0473536340f0b6fee7bc7e3902f9a764eb34a47e4ba39924b83478b7e8210d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "20-40(1)": {
+      "start": 65,
+      "end": 758,
+      "sha256": "d839b291055377d0e1e7d6f8500246ec45c2606a8a184a55cc29029622e0eff7"
+    },
+    "20-40(2)": {
+      "start": 759,
+      "end": 3640,
+      "sha256": "8878ade256b8268a568d7b62500b631749d36746a022b69df2354db9d897eaa4"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_recoupment_multi_year_trigger",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "multiYearDeductible",
+        "assessableReceivedCurrent",
+        "assessableReceivedEarlier",
+        "allEarlierAssessed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multiYearDeductible"
+          },
+          {
+            "or": [
+              {
+                "var": "assessableReceivedCurrent"
+              },
+              {
+                "and": [
+                  {
+                    "var": "assessableReceivedEarlier"
+                  },
+                  {
+                    "not": {
+                      "var": "allEarlierAssessed"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A current receipt triggers the section for a multi-year deduction. Earlier receipts trigger it unless fully included by this section or a previous recoupment law.",
+      "passage_ids": [
+        "20-40(1)"
+      ]
+    }
+  ]
+}

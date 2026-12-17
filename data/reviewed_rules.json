@@ -147145,6 +147145,120 @@
       "excerpt_sha256": "a7e4db4e20d77eabd17d248d980b93019e13de646c16e02f5cef76670dc71f4e",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-35 If the expense is deductible in a single income year / subsection (3)"
+    },
+    {
+      "id": "tax_recoupment_multi_year_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A current receipt triggers the section for a multi-year deduction. Earlier receipts trigger it unless fully included by this section or a previous recoupment law.",
+      "boolean_inputs": [
+        "multiYearDeductible",
+        "assessableReceivedCurrent",
+        "assessableReceivedEarlier",
+        "allEarlierAssessed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multiYearDeductible"
+          },
+          {
+            "or": [
+              {
+                "var": "assessableReceivedCurrent"
+              },
+              {
+                "and": [
+                  {
+                    "var": "assessableReceivedEarlier"
+                  },
+                  {
+                    "not": {
+                      "var": "allEarlierAssessed"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-40",
+      "provision_key": "v3:a73360b7b71c03e71782a78c3b9a716ed4e38ec12f91f3d5ebe3c26b5eecc283",
+      "extractor_version": 5,
+      "excerpt_sha256": "da0473536340f0b6fee7bc7e3902f9a764eb34a47e4ba39924b83478b7e8210d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-40 If the expense is deductible over 2 or more income years / subsection (1)"
+    },
+    {
+      "id": "tax_recoupment_balancing_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A balancing adjustment due to a deduction and a resulting charge included in current or earlier assessable income may affect sections 20-35 and 20-40.",
+      "boolean_inputs": [
+        "adjustmentRequiredBecauseDeduction",
+        "chargeIncluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adjustmentRequiredBecauseDeduction"
+          },
+          {
+            "var": "chargeIncluded"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-45",
+      "provision_key": "v3:604bf19ff6f028caa02f2ade5f2f1e8406ab52d8350f1e5c29ad49b382b16a2c",
+      "extractor_version": 5,
+      "excerpt_sha256": "44a41c970a94b8830fc940f795ddda46efecc70b30728fef802b4b4abbd791b9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-45 Effect of balancing charge / subsection (1)"
+    },
+    {
+      "id": "tax_recoupment_partial_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The total deductible under the deduction provision is limited to a proportion of the loss or outgoing.",
+      "boolean_inputs": [
+        "deductionLimitedToProportion"
+      ],
+      "formula": {
+        "var": "deductionLimitedToProportion"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-50",
+      "provision_key": "v3:46633fa3f9493203f92905e3762a7b22af5ef94c6e8b7c12a2826c123a061b08",
+      "extractor_version": 5,
+      "excerpt_sha256": "32257fa544d6e182b581cbbc0da5f90caa556b609fc9592a9995ef7d7324d06a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-50 If the expense is only partially deductible / subsection (1)"
+    },
+    {
+      "id": "tax_recoupment_partial_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Apply section 20-35 or 20-40 as appropriate to the deductible proportion of both the loss and the recoupment.",
+      "boolean_inputs": [
+        "deductionLimitedToProportion",
+        "assessableRecoupmentReceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deductionLimitedToProportion"
+          },
+          {
+            "var": "assessableRecoupmentReceived"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-50",
+      "provision_key": "v3:46633fa3f9493203f92905e3762a7b22af5ef94c6e8b7c12a2826c123a061b08",
+      "extractor_version": 5,
+      "excerpt_sha256": "32257fa544d6e182b581cbbc0da5f90caa556b609fc9592a9995ef7d7324d06a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-50 If the expense is only partially deductible / subsection (2)"
     }
   ]
 }

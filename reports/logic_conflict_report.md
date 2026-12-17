@@ -4350,3 +4350,12 @@ No conflict appears in these encoded conditions. The local draft incorrectly
 suggested insurance was an exclusion. The source provides an insurance route.
 The model leaves listing, factual classification, reasonable apportionment,
 balancing adjustments and other timing rules for further work.
+
+## Recoupment timing and listing
+
+The [timing and listing models](../docs/TAX_RECOUPMENTS.md) check the
+multi-year ceiling, balancing-charge example and proportional reduction.
+The section 20-30 table keeps the distinct bad-debt and rates qualifications
+for section 8-1. A matching reference alone does not establish eligibility.
+The calculations require supplied amounts and legal findings. No conflict
+was found in the encoded examples and conditional bounds.

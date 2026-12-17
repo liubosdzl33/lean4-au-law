@@ -1,0 +1,369 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision_key": "v3:ec7f0251343ec3ab40ad420ee976d0323960b8744ec8b04d1d914d36fd6b6f72",
+  "provision_sha256": "78ef56647ea2cbeb127958e22cece77460b6cc0e84947ee4cc1e45353a1c2cb9",
+  "rows": [
+    {
+      "item": "1.1",
+      "provision": "8 ‑ 1 (so far as it allows you to deduct a bad debt, or part of a debt that is bad)",
+      "description": "bad debts",
+      "sha256": "b935d16793b11637ebc509efd140f9ecb4490a24a94bacd9ba38860ebba510c5"
+    },
+    {
+      "item": "1.2",
+      "provision": "8 ‑ 1 (so far as it allows you to deduct rates or taxes)",
+      "description": "rates or taxes",
+      "sha256": "94cfa04555d0ec3b9714aaf6725b072b5c189811d5827926e10484382b8f6e2f"
+    },
+    {
+      "item": "1.3",
+      "provision": "25 ‑ 5",
+      "description": "tax ‑ related expenses",
+      "sha256": "6a3b37b3c73830d0c1b60993190c0251f76cd50e829bae2b360518ae410646c7"
+    },
+    {
+      "item": "1.4",
+      "provision": "25 ‑ 35",
+      "description": "bad debts",
+      "sha256": "4be62323f49df6bd734a9a09dcf8d90ec4573aae33b5a651a4512a209bfaa414"
+    },
+    {
+      "item": "1.5",
+      "provision": "25 ‑ 45",
+      "description": "embezzlement or larceny by an employee",
+      "sha256": "3a92dd9799ff66b935158c29e31a1055bd8f34260895b6d8fbb8316f5f021073"
+    },
+    {
+      "item": "1.5A",
+      "provision": "25 ‑ 47",
+      "description": "misappropriation by an employee or agent",
+      "sha256": "82918ef265b3f59c9a05c9a4a23b6adfedea59ef5d78166075ef96be3522fd31"
+    },
+    {
+      "item": "1.6",
+      "provision": "25 ‑ 60",
+      "description": "election expenses, Commonwealth and State elections",
+      "sha256": "ad4b56082976ff8fcf9f23f7ebf9e885af318b5c56ade5d43517be1d41aa0e54"
+    },
+    {
+      "item": "1.6A",
+      "provision": "25 ‑ 65",
+      "description": "election expenses, local governing body",
+      "sha256": "e5bb0486061a58054dc25780f4aad08e35f2aedeee0e47bee7badb79c0afdc18"
+    },
+    {
+      "item": "1.7",
+      "provision": "25 ‑ 75",
+      "description": "rates and land taxes on premises used to produce mutual receipts",
+      "sha256": "a953cdcd99b262a6f08973f257f45b07252e120c2cb205cdd2a6efc2363f33af"
+    },
+    {
+      "item": "1.8",
+      "provision": "The former 25 ‑ 80",
+      "description": "upgrading assets to meet GST obligations etc.",
+      "sha256": "fa6106d4ac698c9ec4c20cf46af3a10355f25010df42fd5964cc4624ae80d97b"
+    },
+    {
+      "item": "1.8A",
+      "provision": "25 ‑ 95",
+      "description": "work in progress amount",
+      "sha256": "ba2287b3c71de409d0b6a30559eccb78885ad9f270c983c16858897adc7fd34d"
+    },
+    {
+      "item": "1.8B",
+      "provision": "item 7 of the table in section 30 ‑ 15",
+      "description": "contributions relating to fund ‑ raising events",
+      "sha256": "83129606cb939a5c68f8c42885995ea18d6c62921233d7a7f6fe1a26b4c679a2"
+    },
+    {
+      "item": "1.8C",
+      "provision": "item 8 of the table in section 30 ‑ 15",
+      "description": "contributions relating to fund ‑ raising auctions",
+      "sha256": "623391978acd9cd4e9e20dde5df1180fdb9b5aa804de24af87696b1f022d0faa"
+    },
+    {
+      "item": "1.9",
+      "provision": "Division 40",
+      "description": "capital allowances",
+      "sha256": "c422fbf646387fc5f1cb21fbafdfe625fe24bee62b5d0681496ed4ed24b13ecd"
+    },
+    {
+      "item": "1.10",
+      "provision": "The former Division 42 (as it applied to * software because of the former Subdivision 46 ‑ B)",
+      "description": "expenditure on software",
+      "sha256": "5d372eb9d5914c6347baad3f25c4a323a2d4a679172c94f1a248bcc42cf89d4e"
+    },
+    {
+      "item": "1.11",
+      "provision": "The former Subdivision 46 ‑ C",
+      "description": "expenditure on software",
+      "sha256": "b308a7f2836d7415110c003d0d19589c9a9462d19db5cd077ce4813cf118428b"
+    },
+    {
+      "item": "1.12",
+      "provision": "The former Subdivision 46 ‑ D",
+      "description": "expenditure on software, pooled",
+      "sha256": "5116269c73c01f3d68ceb9089be2648c159a101fa51cb050a0a9ca6d47c8ca43"
+    },
+    {
+      "item": "1.13",
+      "provision": "The former Division 42 (as it applied to * IRUs because of Division 44)",
+      "description": "expenditure on IRUs",
+      "sha256": "bde0e7eea5e1ae1aca65cf348bdee0f27ef4cdf3afcbf17a2b63e2c3caa0260d"
+    },
+    {
+      "item": "1.14",
+      "provision": "The former 330 ‑ 15",
+      "description": "exploration or prospecting expenditure",
+      "sha256": "360ffe8e7aa8c036e3a3f8574a6d5351331312ed091a494ab44c93dbf3dbbd88"
+    },
+    {
+      "item": "1.15",
+      "provision": "The former 330 ‑ 80",
+      "description": "allowable capital expenditure relating to mining or quarrying",
+      "sha256": "6949b0bb29aa1251d298dd5de76ac48a7c33e11931c083f3c5d1b2b850cf09f1"
+    },
+    {
+      "item": "1.16",
+      "provision": "The former 330 ‑ 350",
+      "description": "petroleum resource rent tax",
+      "sha256": "4b63f800135ace49a2ef47a3e8c6f11f1713548f7755695dfcdb4ab5752fd547"
+    },
+    {
+      "item": "1.17",
+      "provision": "The former 330 ‑ 370",
+      "description": "transport capital expenditure relating to mining or quarrying",
+      "sha256": "ead32a64684be5002a5838650aa993a8a07003461e24e0845879b3da58b912f7"
+    },
+    {
+      "item": "1.18",
+      "provision": "The former 330 ‑ 435",
+      "description": "rehabilitation expenditure relating to mining or quarrying",
+      "sha256": "ae99d070bf0b058640b4b9d5489ed60fad10da19e3f9a3c836c0f79c30e0d231"
+    },
+    {
+      "item": "1.19",
+      "provision": "The former 330 ‑ 485",
+      "description": "balancing adjustment deduction for expenditure relating to mining or quarrying",
+      "sha256": "d407fb2495e8eb30388e61b109080fb6a29ab0190de77090fcbd614cec412998"
+    },
+    {
+      "item": "1.19A",
+      "provision": "Division 355",
+      "description": "R&D",
+      "sha256": "4d4f725beeae31b64be7e9b8b39f7fcafddb8a43127c89bdb668c1fbfa8c79af"
+    },
+    {
+      "item": "1.20",
+      "provision": "The former Subdivisions 380 ‑ A and 380 ‑ C",
+      "description": "capital expenditure incurred in obtaining a spectrum licence",
+      "sha256": "7cfde8dd4b4d2a431c0bedc382a75ca54c9c1963c8b55572f88b7fecc7d943d0"
+    },
+    {
+      "item": "1.21",
+      "provision": "The former Subdivision 387 ‑ A",
+      "description": "landcare operations expenditure",
+      "sha256": "dba0710514a95de1795a578d25eb2651eb837ecb2f351d3bec059351786b83d0"
+    },
+    {
+      "item": "1.22",
+      "provision": "The former Subdivision 387 ‑ B",
+      "description": "expenditure on facilities to conserve or convey water",
+      "sha256": "36abf0a68d3e02a23bbf2147578c5b6d448a86ae3a1fcfed6cf930bdd290cd50"
+    },
+    {
+      "item": "1.23",
+      "provision": "The former Subdivision 387 ‑ D",
+      "description": "grapevine establishment expenditure",
+      "sha256": "7ed3c264cb3c6c4baa6dcd79b530cfe11d2ef5c538514c1affc254ef11ff6e19"
+    },
+    {
+      "item": "1.24",
+      "provision": "The former Subdivision 387 ‑ C",
+      "description": "horticultural plant establishment expenditure",
+      "sha256": "01f556caf55b70077f333226b6e271349e4a1354a3fd4081dd31f91ffe7abbd3"
+    },
+    {
+      "item": "1.25",
+      "provision": "The former Subdivision 387 ‑ E",
+      "description": "mains electricity connection expenditure",
+      "sha256": "3067db9c2b4b8f94a7e96a15dd49f57219341ce87d3b21b8105c3456e15fa25d"
+    },
+    {
+      "item": "1.26",
+      "provision": "The former Subdivision 400 ‑ A",
+      "description": "expenditure on environmental impact assessment",
+      "sha256": "d834e58eba06f8f0bb1dd3c0b7d51a013d3f034ad15c77450425c6cc1cd7e542"
+    },
+    {
+      "item": "1.27",
+      "provision": "The former Subdivision 400 ‑ B",
+      "description": "expenditure on environmental protection activities",
+      "sha256": "ea37bd72666b0095eda0a674a1f62c87d05426a32042fbc3d3b1f704e095107d"
+    },
+    {
+      "item": "1.27A",
+      "provision": "420 ‑ 15",
+      "description": "registered emissions unit",
+      "sha256": "4cf39feed9eaee76ae53032c371f8b2afbb44f6273de8a6b255fe3c579d491f2"
+    },
+    {
+      "item": "1.28",
+      "provision": "775 ‑ 30",
+      "description": "forex realisation loss",
+      "sha256": "db3785e8e4d06e833598d6855c99984ba4e91fff18f711d627adbfff9b53407c"
+    },
+    {
+      "item": "2.1",
+      "provision": "Former 51(1) (so far as it allowed you to deduct a bad debt, or part of a debt that is bad)",
+      "description": "bad debts",
+      "sha256": "5c3f5c2eaf3af83b9c7d8589dfb8c3759c67844572e6f43857a9a75f8800c82d"
+    },
+    {
+      "item": "2.2",
+      "provision": "Former 51(1) (so far as it allowed you to deduct rates or taxes)",
+      "description": "rates or taxes",
+      "sha256": "3fed7235ac4b453a9c4c78db99074b9e9b8fc30fb157c045a64dd45a98448965"
+    },
+    {
+      "item": "2.3",
+      "provision": "63",
+      "description": "bad debts",
+      "sha256": "a64a57ab00ed3bc3b09be6afdaa846969d833135f937ffab064b0f9b255affb4"
+    },
+    {
+      "item": "2.4",
+      "provision": "Former 69",
+      "description": "tax ‑ related expenses",
+      "sha256": "199a59099d37426adfb5b3f2e6701629aa4a1a17bebd3e81a8b8fe5dfe6c70dd"
+    },
+    {
+      "item": "2.5",
+      "provision": "Former 70A(3)",
+      "description": "mains electricity connection expenditure",
+      "sha256": "9bc2830be90d0dd1d64520fde8934f311946d62ee4e3bf04dfbde1a307f17f91"
+    },
+    {
+      "item": "2.6",
+      "provision": "Former 71",
+      "description": "embezzlement or larceny by an employee",
+      "sha256": "dd9b57fa4ddd045cff6aa6b540119683c8623ce9c91527319181ee5ff1eabf5b"
+    },
+    {
+      "item": "2.7",
+      "provision": "Former 72",
+      "description": "rates and land tax",
+      "sha256": "dc05a7a1ed167636a91cc619c87e5965f1b8fed4570a6c3f010d5c547d0d37e9"
+    },
+    {
+      "item": "2.7A",
+      "provision": "Former 72A",
+      "description": "a payment of petroleum resource rent tax, or an instalment of petroleum resource rent tax, or a credit under paragraph 99(d) of the Petroleum Resource Rent Tax Assessment Act 1987 in respect of a payment of such an instalment",
+      "sha256": "dac22be9f536954863771b003aee31294b6e93e3816ae5059c55a0c4015952bf"
+    },
+    {
+      "item": "2.8",
+      "provision": "Former 73B, 73BA or 73BH",
+      "description": "research and development activity expenditure",
+      "sha256": "4f53fc8a7b72b2f8e550d65fa189e575d84f9cedb813bf4f952cfb16fd20d16a"
+    },
+    {
+      "item": "2.9",
+      "provision": "Former 74",
+      "description": "election expenses, Commonwealth and State elections",
+      "sha256": "cbe0f25f5cd641ad1eb3fbcac5a97afdba44858992ae9b90df360487bf46b83d"
+    },
+    {
+      "item": "2.9A",
+      "provision": "Former 74A",
+      "description": "election expenses, local governing body",
+      "sha256": "f71c814c9bd4ad3753fe0b635d382f13926b3710f33cad28bfec2bcc17086dd9"
+    },
+    {
+      "item": "2.10",
+      "provision": "Former 75AA(1) or (6)",
+      "description": "grape vine establishment expenditure",
+      "sha256": "069e99db934300c3b7454dc540ef2fdc64b7754803e80031f446493de8227c47"
+    },
+    {
+      "item": "2.11",
+      "provision": "Former 75B(2) or (3A)",
+      "description": "water conservation or conveyance expenditure",
+      "sha256": "4b0c9b2009002bedac76c4c2190b4ef6ea82d31cbb30b47e565a3f2ccec1fd2c"
+    },
+    {
+      "item": "2.12",
+      "provision": "Former 75D(2)",
+      "description": "land degradation prevention expenditure",
+      "sha256": "4bf3cce0496baef2454a32647400a80c8f14c8dd139176a8c4c2f1db33a01bbc"
+    },
+    {
+      "item": "2.13",
+      "provision": "Former 82AB",
+      "description": "development allowance expenditure",
+      "sha256": "7c912da4b5199fca6789c0e38830a108ce71dce02f4274916793d4e6267ee9e1"
+    },
+    {
+      "item": "2.14",
+      "provision": "Former 82BB",
+      "description": "environmental impact study expenditure",
+      "sha256": "76aa119c37864b29bd7f473de2fa448816c0d3f68064abdb73b4fcb0b5c1cfbf"
+    },
+    {
+      "item": "2.15",
+      "provision": "Former 82BK",
+      "description": "environmental protection expenditure",
+      "sha256": "4ede049ca617e2f15ec10dab3bcb840dd8e018f1b391a0d9ea3204fd1422e705"
+    },
+    {
+      "item": "2.17",
+      "provision": "Former Division 10 of Part III",
+      "description": "mining and quarrying expenditure",
+      "sha256": "269e64a77970881c48830532d3588c7ecfb26736243f2d399839209a816b9f36"
+    },
+    {
+      "item": "2.18",
+      "provision": "Former Division 10AAA of Part III",
+      "description": "expenditure on transport of minerals and quarry materials",
+      "sha256": "956d2bcdc895d6ddc37dece50e1c6b9f4caa9358f202810c62e7ceed10b203ce"
+    },
+    {
+      "item": "2.19",
+      "provision": "Former Division 10AA of Part III",
+      "description": "expenditure on prospecting and mining for petroleum",
+      "sha256": "ad9a88fab42caf48b9b4f84f1b898bcaedf9e6c251e99a7396259013a4c839bd"
+    },
+    {
+      "item": "2.20",
+      "provision": "Former 124BA",
+      "description": "expenditure on rehabilitating mining, quarrying and petroleum sites",
+      "sha256": "43d2ad6ec9dbd7be5580a7dde9cabff1f254a7657f4b41a5bbae1cef9ee2d689"
+    },
+    {
+      "item": "2.21",
+      "provision": "Former 124ZZF",
+      "description": "horticultural plant establishment expenditure (effective life of the plant less than 3 years)",
+      "sha256": "8fef2359d02c195e3b832c0101b3c1b5cd48eb135f39d5709a11d7ba442eb441"
+    },
+    {
+      "item": "2.22",
+      "provision": "Former 124ZZG",
+      "description": "horticultural plant establishment expenditure (effective life of the plant more than 3 years)",
+      "sha256": "44476cc4662e75a0c48332ca0eccc16115d4c0123c46a05a74286e9da5bd879d"
+    },
+    {
+      "item": "2.23",
+      "provision": "Former 628",
+      "description": "drought mitigation property expenditure by a primary producer",
+      "sha256": "b9f10981597e75148f6787f7e80b3deb35f07b6fc5d6435d13252d7ad1f3994b"
+    },
+    {
+      "item": "2.24",
+      "provision": "Former 636",
+      "description": "drought mitigation property expenditure by a leasing company",
+      "sha256": "25684de6aca7c9c740cffa195e0af62b97f5fae8579936b55516868f396193ea"
+    }
+  ]
+}

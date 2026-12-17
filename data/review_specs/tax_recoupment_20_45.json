@@ -1,0 +1,52 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "20-45",
+  "provision_key": "v3:604bf19ff6f028caa02f2ade5f2f1e8406ab52d8350f1e5c29ad49b382b16a2c",
+  "provision_sha256": "44a41c970a94b8830fc940f795ddda46efecc70b30728fef802b4b4abbd791b9",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "20-45(1)": {
+      "start": 35,
+      "end": 580,
+      "sha256": "258da2f5a46f2ce35b2415b647d7a7c1b321982e59d06d77df925f76c8602d28"
+    },
+    "20-45(2)": {
+      "start": 581,
+      "end": 888,
+      "sha256": "cea3c6f97a5b7e9a0d9e50c016d4368dcecebf9be6bf601cc8993227af410128"
+    },
+    "20-45(3)": {
+      "start": 889,
+      "end": 2374,
+      "sha256": "4b4d5dc1204442f1c9694cedfb41e82faa6d9fd3affdfc97587dddef2d344662"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_recoupment_balancing_trigger",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "adjustmentRequiredBecauseDeduction",
+        "chargeIncluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adjustmentRequiredBecauseDeduction"
+          },
+          {
+            "var": "chargeIncluded"
+          }
+        ]
+      },
+      "review_note": "A balancing adjustment due to a deduction and a resulting charge included in current or earlier assessable income may affect sections 20-35 and 20-40.",
+      "passage_ids": [
+        "20-45(1)"
+      ]
+    }
+  ]
+}

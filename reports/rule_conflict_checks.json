@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a63df2053f1a11cda2721a996a8867946a614fb59fcd3f734d32566699052195",
+  "scenarios_sha256": "b8f42135f2fa454794967db61f71f983921fcd0b64f4c91f522b208818f100f5",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -14927,6 +14927,229 @@
           "source_key": "privacy-act-1988",
           "provision": "26WP",
           "sha256": "e830a90101b7ac0a2c11516109f7142207bfddcba58d1e5c60f7c360bc228142"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-trigger",
+      "interpretation": "The Commissioner needs awareness or information from the entity.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_trigger_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "c7b307a643d64313fdb07ad667f53a1de50ab2f39b57e34aefae44f64f15483d"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-period-limit",
+      "interpretation": "A period declaration may extend time only to a period considered reasonable.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_period_limit_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "582e6f8020b8680c32b752247ed1b9c387908cea7139d9ffd4323a96acd35fe6"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-pending-decision",
+      "interpretation": "Interim disapplication ends when the Commissioner decides the application.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_pending_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "d6b249e2cc00afb3b109630e169d96072e9c6dfcdc755b5c5a40f06b0c5552dc"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-pending-requires-application",
+      "interpretation": "Interim disapplication requires an application.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_pending_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "d6b249e2cc00afb3b109630e169d96072e9c6dfcdc755b5c5a40f06b0c5552dc"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-other-application-bar",
+      "interpretation": "Another application bars this entity only for a shared eligible breach.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_application_bar_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "e99fddf576e49d1125bc0b9617def0ad4f32bbdcc335681907c1cfa41cfe0634"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-fallback",
+      "interpretation": "A combined request reaches the period alternative when the exemption is not favoured.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_fallback_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "afde9969879e79274a373c0a41489baee10f8cc35ecab43d61ef5ca9c710c28a"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-different-period",
+      "interpretation": "The different-period rule requires a nominated period.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_different_period_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "f8777db06e39a7eb2c4d23000b9588a2b127ed64ad1bf58905fd1a287fbb5c55"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-written-extension",
+      "interpretation": "Extension requires written notice to the entity.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_extend_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "a37634b7f5f3757b3fd0944d5b4685926bd4d9227d137159297acfc9de03435d"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-other-target",
+      "interpretation": "An exemption declaration cannot cover an unrelated entity.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_exemption_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "9eda5faf07a0f9465efeb334406785f6a6ac5b5f584566809e9d6cc957fcf024"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-reasonableness",
+      "interpretation": "A declaration requires satisfaction that it is reasonable in the circumstances.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_reasonableness_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "09f07c7b6ecb59ee6e7a9f9bd03e30dce303692a51ab2aa78be5eda5e96a4e9c"
+        }
+      ]
+    },
+    {
+      "id": "ndb-commissioner-pending-and-other-bar",
+      "interpretation": "An existing application by one entity can suspend duties for another while barring a second application.",
+      "expect": "overlap",
+      "assignments": 20,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "applied": true,
+          "related": true,
+          "decided": false,
+          "same": true,
+          "other": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_commissioner_application_bar_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "e99fddf576e49d1125bc0b9617def0ad4f32bbdcc335681907c1cfa41cfe0634"
+        },
+        {
+          "id": "privacy_ndb_commissioner_pending_s26wq",
+          "source_key": "privacy-act-1988",
+          "provision": "26WQ",
+          "sha256": "d6b249e2cc00afb3b109630e169d96072e9c6dfcdc755b5c5a40f06b0c5552dc"
         }
       ]
     }

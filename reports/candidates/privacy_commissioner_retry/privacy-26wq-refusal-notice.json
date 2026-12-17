@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:51:04.777498+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WQ",
+  "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner",
+  "extractor_version": 5,
+  "provision_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+  "focus": "7",
+  "focus_span": {
+    "start": 2473,
+    "end": 2699,
+    "sha256": "aaa4892e5e7f295385dc694b2f664aad8d38967ba33f35bf64abe7ecdfbf483e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "For 26WQ(7), express when written notice of refusal is required. Use short inputs applied and refused. Name draft_refusal.",
+  "usage": {
+    "elapsed_ms": 1530.08,
+    "prompt_sha256": "a7c0362080a932dddc73acfd01a5ba3582258aa3b4b47528ec3d36d597e0ab81",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 373,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 136,
+    "load_duration_ns": 136564607
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1530.08,
+        "prompt_sha256": "a7c0362080a932dddc73acfd01a5ba3582258aa3b4b47528ec3d36d597e0ab81",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 373,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 136,
+        "load_duration_ns": 136564607
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_refusal",
+    "meaning": "written notice of refusal is required",
+    "inputs": [
+      "application_submitted",
+      "refusal_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_submitted",
+          "value": true
+        },
+        {
+          "input": "refusal_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "whether the Commissioner has the authority to refuse",
+      "whether the entity is eligible for the application",
+      "whether the refusal is based on valid grounds"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_submitted"
+      },
+      {
+        "var": "refusal_made"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2595,
+    "end": 2698,
+    "sha256": "610bc641d2f320615d073236e1de6fc7b4fa550a18fd0e47b7cda149910bcd60"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -198,3 +198,5 @@ See the [Fair Work and State law interaction model](docs/FAIR_WORK_STATE_INTERAC
 
 For the Privacy Act notification sequence and secrecy exceptions, see the
 [Data breach notification guide](docs/DATA_BREACH_NOTIFICATION.md).
+
+See the [Commissioner declaration guide](docs/DATA_BREACH_COMMISSIONER.md) for section 26WQ.

@@ -1,0 +1,81 @@
+{
+  "updated_at_utc": "2026-12-17T08:49:44.627594+00:00",
+  "jobs_sha256": "e399126b2fc864a04a4c895f66a7d4431a1464e9d796ed71cd2c2d5d072f2a31",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "privacy-26wq-trigger",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2ec5da5c560cfc0ee4c24269bb466bb34229c8731f52dffb84d971393bda3104"
+    },
+    {
+      "name": "privacy-26wq-exemption",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/privacy_commissioner/privacy-26wq-exemption.privacy_commissioner_checkpoint.e399126b2fc8.failure.json",
+      "failure_report_sha256": "832b74ca6fb207e7c0c342218cf034084f1f3318a0406600b06ffcc2500917ed"
+    },
+    {
+      "name": "privacy-26wq-period",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/privacy_commissioner/privacy-26wq-period.privacy_commissioner_checkpoint.e399126b2fc8.failure.json",
+      "failure_report_sha256": "de551cf4f2ebfd3630f96664589a53e3883c18b46219107959ca3b71d0eab619"
+    },
+    {
+      "name": "privacy-26wq-period-limit",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/privacy_commissioner/privacy-26wq-period-limit.privacy_commissioner_checkpoint.e399126b2fc8.failure.json",
+      "failure_report_sha256": "16720ddd4b6d232c5f80daf38d7d8aa1ea9d71ff85546809f993b7e9a8a89a38"
+    },
+    {
+      "name": "privacy-26wq-reasonableness",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/privacy_commissioner/privacy-26wq-reasonableness.privacy_commissioner_checkpoint.e399126b2fc8.failure.json",
+      "failure_report_sha256": "8104bba6d0efa5047538d8c92aa6fadfec6ba27add21bf8ce687d39dc16c9187"
+    },
+    {
+      "name": "privacy-26wq-initiation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "13a7eacf6adbd860f813960245668e7076beea1adf32ae90d9c747d8080f6c7c"
+    },
+    {
+      "name": "privacy-26wq-fallback",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8a74f0e605bf304eeef2025583b994324dce87c5e9a439a61e1101c9e931efa3"
+    },
+    {
+      "name": "privacy-26wq-refusal-notice",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/privacy_commissioner/privacy-26wq-refusal-notice.privacy_commissioner_checkpoint.e399126b2fc8.failure.json",
+      "failure_report_sha256": "e19cb513f1ad4fc5cfa1492da3b27aa1151abd65169cfa80ef836b217077f2ae"
+    },
+    {
+      "name": "privacy-26wq-different-period",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/privacy_commissioner/privacy-26wq-different-period.privacy_commissioner_checkpoint.e399126b2fc8.failure.json",
+      "failure_report_sha256": "3bad228db8cab1473f8b6a508369aa8b3fdb884f55ba279e556595b28b1e8802"
+    },
+    {
+      "name": "privacy-26wq-pending",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e690d33f47e802a1a15afb78851f0785ebcff7b8065690e405dca5afc5c1cdae"
+    },
+    {
+      "name": "privacy-26wq-application-bar",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/privacy_commissioner/privacy-26wq-application-bar.privacy_commissioner_checkpoint.e399126b2fc8.failure.json",
+      "failure_report_sha256": "a5df424de91ecc14289c3f13fb74f182dbecdb8d7a1d08c7a1fd67f4aabc78ea"
+    },
+    {
+      "name": "privacy-26wq-extend",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d70d9c073bfd19cfac67ad64ccc58a85d02c9b26a7bff7c3cfc812c4039a1811"
+    }
+  ]
+}

@@ -760,6 +760,246 @@ theorem privacy_ndb_prescribed_notice_s26wp_depends_on_inconsistent :
 theorem privacy_ndb_prescribed_notice_s26wp_rejecting_assignment :
     privacy_ndb_prescribed_notice_s26wp false false = false := rfl
 
+/- Reviewed on 2026-12-17. The Commissioner is aware of reasonable grounds or informed by the entity of its awareness of reasonable grounds.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_trigger_s26wq (aware informed : Bool) : Bool :=
+  (aware || informed)
+theorem privacy_ndb_commissioner_trigger_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_trigger_s26wq false true = true := rfl
+theorem privacy_ndb_commissioner_trigger_s26wq_depends_on_aware :
+    (privacy_ndb_commissioner_trigger_s26wq false false = false) ∧
+      privacy_ndb_commissioner_trigger_s26wq true false = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_trigger_s26wq_depends_on_informed :
+    (privacy_ndb_commissioner_trigger_s26wq false false = false) ∧
+      privacy_ndb_commissioner_trigger_s26wq false true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_trigger_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_trigger_s26wq false false = false := rfl
+
+/- Reviewed on 2026-12-17. A written exemption declaration covers the entity’s breach and qualifying breaches of other entities. Valid exercise of the power is checked separately.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_exemption_s26wq (writtenNotice exemptionDeclared ownBreach sameEventOther : Bool) : Bool :=
+  (writtenNotice && exemptionDeclared && (ownBreach || sameEventOther))
+theorem privacy_ndb_commissioner_exemption_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_exemption_s26wq true true false true = true := rfl
+theorem privacy_ndb_commissioner_exemption_s26wq_depends_on_writtenNotice :
+    (privacy_ndb_commissioner_exemption_s26wq false true false true = false) ∧
+      privacy_ndb_commissioner_exemption_s26wq true true false true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_exemption_s26wq_depends_on_exemptionDeclared :
+    (privacy_ndb_commissioner_exemption_s26wq true false false true = false) ∧
+      privacy_ndb_commissioner_exemption_s26wq true true false true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_exemption_s26wq_depends_on_ownBreach :
+    (privacy_ndb_commissioner_exemption_s26wq true true false false = false) ∧
+      privacy_ndb_commissioner_exemption_s26wq true true true false = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_exemption_s26wq_depends_on_sameEventOther :
+    (privacy_ndb_commissioner_exemption_s26wq true true false false = false) ∧
+      privacy_ndb_commissioner_exemption_s26wq true true false true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_exemption_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_exemption_s26wq false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A written period declaration changes 26WL(3) for the entity and qualifying other entities.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_period_s26wq (writtenNotice periodDeclared ownBreach sameEventOther : Bool) : Bool :=
+  (writtenNotice && periodDeclared && (ownBreach || sameEventOther))
+theorem privacy_ndb_commissioner_period_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_period_s26wq true true false true = true := rfl
+theorem privacy_ndb_commissioner_period_s26wq_depends_on_writtenNotice :
+    (privacy_ndb_commissioner_period_s26wq false true false true = false) ∧
+      privacy_ndb_commissioner_period_s26wq true true false true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_period_s26wq_depends_on_periodDeclared :
+    (privacy_ndb_commissioner_period_s26wq true false false true = false) ∧
+      privacy_ndb_commissioner_period_s26wq true true false true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_period_s26wq_depends_on_ownBreach :
+    (privacy_ndb_commissioner_period_s26wq true true false false = false) ∧
+      privacy_ndb_commissioner_period_s26wq true true true false = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_period_s26wq_depends_on_sameEventOther :
+    (privacy_ndb_commissioner_period_s26wq true true false false = false) ∧
+      privacy_ndb_commissioner_period_s26wq true true false true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_period_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_period_s26wq false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The period power may only extend time to a period the Commissioner is satisfied is reasonable.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_period_limit_s26wq (extendsTime periodReasonable : Bool) : Bool :=
+  (extendsTime && periodReasonable)
+theorem privacy_ndb_commissioner_period_limit_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_period_limit_s26wq true true = true := rfl
+theorem privacy_ndb_commissioner_period_limit_s26wq_depends_on_extendsTime :
+    (privacy_ndb_commissioner_period_limit_s26wq false true = false) ∧
+      privacy_ndb_commissioner_period_limit_s26wq true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_period_limit_s26wq_depends_on_periodReasonable :
+    (privacy_ndb_commissioner_period_limit_s26wq true false = false) ∧
+      privacy_ndb_commissioner_period_limit_s26wq true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_period_limit_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_period_limit_s26wq false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Commissioner must be satisfied the declaration is reasonable having regard to the public interest, relevant enforcement or ASD advice and other matters considered relevant. The advice sources are not exhaustive under subsection (4).
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_reasonableness_s26wq (satisfiedReasonable publicInterestConsidered relevantAdviceConsidered otherRelevantConsidered : Bool) : Bool :=
+  (satisfiedReasonable && publicInterestConsidered && relevantAdviceConsidered && otherRelevantConsidered)
+theorem privacy_ndb_commissioner_reasonableness_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_reasonableness_s26wq true true true true = true := rfl
+theorem privacy_ndb_commissioner_reasonableness_s26wq_depends_on_satisfiedReasonable :
+    (privacy_ndb_commissioner_reasonableness_s26wq false true true true = false) ∧
+      privacy_ndb_commissioner_reasonableness_s26wq true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_reasonableness_s26wq_depends_on_publicInterestConsidered :
+    (privacy_ndb_commissioner_reasonableness_s26wq true false true true = false) ∧
+      privacy_ndb_commissioner_reasonableness_s26wq true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_reasonableness_s26wq_depends_on_relevantAdviceConsidered :
+    (privacy_ndb_commissioner_reasonableness_s26wq true true false true = false) ∧
+      privacy_ndb_commissioner_reasonableness_s26wq true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_reasonableness_s26wq_depends_on_otherRelevantConsidered :
+    (privacy_ndb_commissioner_reasonableness_s26wq true true true false = false) ∧
+      privacy_ndb_commissioner_reasonableness_s26wq true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_reasonableness_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_reasonableness_s26wq false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Notice may be given on the Commissioner’s own initiative or on the entity’s application.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_initiation_s26wq (ownInitiative application : Bool) : Bool :=
+  (ownInitiative || application)
+theorem privacy_ndb_commissioner_initiation_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_initiation_s26wq false true = true := rfl
+theorem privacy_ndb_commissioner_initiation_s26wq_depends_on_ownInitiative :
+    (privacy_ndb_commissioner_initiation_s26wq false false = false) ∧
+      privacy_ndb_commissioner_initiation_s26wq true false = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_initiation_s26wq_depends_on_application :
+    (privacy_ndb_commissioner_initiation_s26wq false false = false) ∧
+      privacy_ndb_commissioner_initiation_s26wq false true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_initiation_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_initiation_s26wq false false = false := rfl
+
+/- Reviewed on 2026-12-17. Under a combined application, the period request is the alternative if the Commissioner is not disposed to make the exemption declaration.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_fallback_s26wq (fallbackRequested notDisposedExemption : Bool) : Bool :=
+  (fallbackRequested && notDisposedExemption)
+theorem privacy_ndb_commissioner_fallback_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_fallback_s26wq true true = true := rfl
+theorem privacy_ndb_commissioner_fallback_s26wq_depends_on_fallbackRequested :
+    (privacy_ndb_commissioner_fallback_s26wq false true = false) ∧
+      privacy_ndb_commissioner_fallback_s26wq true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_fallback_s26wq_depends_on_notDisposedExemption :
+    (privacy_ndb_commissioner_fallback_s26wq true false = false) ∧
+      privacy_ndb_commissioner_fallback_s26wq true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_fallback_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_fallback_s26wq false false = false := rfl
+
+/- Reviewed on 2026-12-17. Refusal of an application requires written notice to the entity.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_refusal_notice_s26wq (application refused : Bool) : Bool :=
+  (application && refused)
+theorem privacy_ndb_commissioner_refusal_notice_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_refusal_notice_s26wq true true = true := rfl
+theorem privacy_ndb_commissioner_refusal_notice_s26wq_depends_on_application :
+    (privacy_ndb_commissioner_refusal_notice_s26wq false true = false) ∧
+      privacy_ndb_commissioner_refusal_notice_s26wq true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_refusal_notice_s26wq_depends_on_refused :
+    (privacy_ndb_commissioner_refusal_notice_s26wq true false = false) ∧
+      privacy_ndb_commissioner_refusal_notice_s26wq true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_refusal_notice_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_refusal_notice_s26wq false false = false := rfl
+
+/- Reviewed on 2026-12-17. A declaration specifying a period different from the nominated period is taken not to be a refusal.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_different_period_s26wq (nominated periodDeclarationMade differentPeriod : Bool) : Bool :=
+  (nominated && periodDeclarationMade && differentPeriod)
+theorem privacy_ndb_commissioner_different_period_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_different_period_s26wq true true true = true := rfl
+theorem privacy_ndb_commissioner_different_period_s26wq_depends_on_nominated :
+    (privacy_ndb_commissioner_different_period_s26wq false true true = false) ∧
+      privacy_ndb_commissioner_different_period_s26wq true true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_different_period_s26wq_depends_on_periodDeclarationMade :
+    (privacy_ndb_commissioner_different_period_s26wq true false true = false) ∧
+      privacy_ndb_commissioner_different_period_s26wq true true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_different_period_s26wq_depends_on_differentPeriod :
+    (privacy_ndb_commissioner_different_period_s26wq true true false = false) ∧
+      privacy_ndb_commissioner_different_period_s26wq true true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_different_period_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_different_period_s26wq false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A qualifying application suspends 26WK and 26WL until a decision. Other entities require the same event.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_pending_s26wq (applied relatesToOwnBreach decisionMade : Bool) : Bool :=
+  (applied && relatesToOwnBreach && (!decisionMade))
+theorem privacy_ndb_commissioner_pending_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_pending_s26wq true true false = true := rfl
+theorem privacy_ndb_commissioner_pending_s26wq_depends_on_applied :
+    (privacy_ndb_commissioner_pending_s26wq false true false = false) ∧
+      privacy_ndb_commissioner_pending_s26wq true true false = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_pending_s26wq_depends_on_relatesToOwnBreach :
+    (privacy_ndb_commissioner_pending_s26wq true false false = false) ∧
+      privacy_ndb_commissioner_pending_s26wq true true false = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_pending_s26wq_depends_on_decisionMade :
+    (privacy_ndb_commissioner_pending_s26wq true true false = true) ∧
+      privacy_ndb_commissioner_pending_s26wq true true true = false := by constructor <;> rfl
+theorem privacy_ndb_commissioner_pending_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_pending_s26wq false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An entity cannot apply if the same event is another entity’s eligible breach and that other entity has already applied.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_application_bar_s26wq (sameEventOther otherAlreadyApplied : Bool) : Bool :=
+  (sameEventOther && otherAlreadyApplied)
+theorem privacy_ndb_commissioner_application_bar_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_application_bar_s26wq true true = true := rfl
+theorem privacy_ndb_commissioner_application_bar_s26wq_depends_on_sameEventOther :
+    (privacy_ndb_commissioner_application_bar_s26wq false true = false) ∧
+      privacy_ndb_commissioner_application_bar_s26wq true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_application_bar_s26wq_depends_on_otherAlreadyApplied :
+    (privacy_ndb_commissioner_application_bar_s26wq true false = false) ∧
+      privacy_ndb_commissioner_application_bar_s26wq true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_application_bar_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_application_bar_s26wq false false = false := rfl
+
+/- Reviewed on 2026-12-17. After notice of a period declaration, the Commissioner may extend the specified period by written notice to the entity.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (11).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed. -/
+def privacy_ndb_commissioner_extend_s26wq (periodNoticeGiven writtenExtensionNotice : Bool) : Bool :=
+  (periodNoticeGiven && writtenExtensionNotice)
+theorem privacy_ndb_commissioner_extend_s26wq_satisfying_assignment :
+    privacy_ndb_commissioner_extend_s26wq true true = true := rfl
+theorem privacy_ndb_commissioner_extend_s26wq_depends_on_periodNoticeGiven :
+    (privacy_ndb_commissioner_extend_s26wq false true = false) ∧
+      privacy_ndb_commissioner_extend_s26wq true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_extend_s26wq_depends_on_writtenExtensionNotice :
+    (privacy_ndb_commissioner_extend_s26wq true false = false) ∧
+      privacy_ndb_commissioner_extend_s26wq true true = true := by constructor <;> rfl
+theorem privacy_ndb_commissioner_extend_s26wq_rejecting_assignment :
+    privacy_ndb_commissioner_extend_s26wq false false = false := rfl
+
 def privacy_principle_contrary_s6a_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -1191,5 +1431,149 @@ theorem privacy_ndb_prescribed_notice_s26wp_input_assignments_are_distinct : (bo
 theorem privacy_ndb_prescribed_notice_s26wp_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem privacy_ndb_prescribed_notice_s26wp_truth_table_true_count : booleanTrueCount privacy_ndb_prescribed_notice_s26wp_truth_table = 1 := by decide
 theorem privacy_ndb_prescribed_notice_s26wp_truth_table_false_count : booleanFalseCount privacy_ndb_prescribed_notice_s26wp_truth_table = 3 := by decide
+
+def privacy_ndb_commissioner_trigger_s26wq_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [aware, informed] =>
+        privacy_ndb_commissioner_trigger_s26wq aware informed
+    | _ => false)
+theorem privacy_ndb_commissioner_trigger_s26wq_truth_table_row_count : privacy_ndb_commissioner_trigger_s26wq_truth_table.length = 4 := by simp [privacy_ndb_commissioner_trigger_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_trigger_s26wq_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_ndb_commissioner_trigger_s26wq_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_ndb_commissioner_trigger_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_trigger_s26wq_truth_table = 3 := by decide
+theorem privacy_ndb_commissioner_trigger_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_trigger_s26wq_truth_table = 1 := by decide
+
+def privacy_ndb_commissioner_exemption_s26wq_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [writtenNotice, exemptionDeclared, ownBreach, sameEventOther] =>
+        privacy_ndb_commissioner_exemption_s26wq writtenNotice exemptionDeclared ownBreach sameEventOther
+    | _ => false)
+theorem privacy_ndb_commissioner_exemption_s26wq_truth_table_row_count : privacy_ndb_commissioner_exemption_s26wq_truth_table.length = 16 := by simp [privacy_ndb_commissioner_exemption_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_exemption_s26wq_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_ndb_commissioner_exemption_s26wq_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_ndb_commissioner_exemption_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_exemption_s26wq_truth_table = 3 := by decide
+theorem privacy_ndb_commissioner_exemption_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_exemption_s26wq_truth_table = 13 := by decide
+
+def privacy_ndb_commissioner_period_s26wq_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [writtenNotice, periodDeclared, ownBreach, sameEventOther] =>
+        privacy_ndb_commissioner_period_s26wq writtenNotice periodDeclared ownBreach sameEventOther
+    | _ => false)
+theorem privacy_ndb_commissioner_period_s26wq_truth_table_row_count : privacy_ndb_commissioner_period_s26wq_truth_table.length = 16 := by simp [privacy_ndb_commissioner_period_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_period_s26wq_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_ndb_commissioner_period_s26wq_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_ndb_commissioner_period_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_period_s26wq_truth_table = 3 := by decide
+theorem privacy_ndb_commissioner_period_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_period_s26wq_truth_table = 13 := by decide
+
+def privacy_ndb_commissioner_period_limit_s26wq_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [extendsTime, periodReasonable] =>
+        privacy_ndb_commissioner_period_limit_s26wq extendsTime periodReasonable
+    | _ => false)
+theorem privacy_ndb_commissioner_period_limit_s26wq_truth_table_row_count : privacy_ndb_commissioner_period_limit_s26wq_truth_table.length = 4 := by simp [privacy_ndb_commissioner_period_limit_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_period_limit_s26wq_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_ndb_commissioner_period_limit_s26wq_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_ndb_commissioner_period_limit_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_period_limit_s26wq_truth_table = 1 := by decide
+theorem privacy_ndb_commissioner_period_limit_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_period_limit_s26wq_truth_table = 3 := by decide
+
+def privacy_ndb_commissioner_reasonableness_s26wq_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [satisfiedReasonable, publicInterestConsidered, relevantAdviceConsidered, otherRelevantConsidered] =>
+        privacy_ndb_commissioner_reasonableness_s26wq satisfiedReasonable publicInterestConsidered relevantAdviceConsidered otherRelevantConsidered
+    | _ => false)
+theorem privacy_ndb_commissioner_reasonableness_s26wq_truth_table_row_count : privacy_ndb_commissioner_reasonableness_s26wq_truth_table.length = 16 := by simp [privacy_ndb_commissioner_reasonableness_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_reasonableness_s26wq_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_ndb_commissioner_reasonableness_s26wq_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_ndb_commissioner_reasonableness_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_reasonableness_s26wq_truth_table = 1 := by decide
+theorem privacy_ndb_commissioner_reasonableness_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_reasonableness_s26wq_truth_table = 15 := by decide
+
+def privacy_ndb_commissioner_initiation_s26wq_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ownInitiative, application] =>
+        privacy_ndb_commissioner_initiation_s26wq ownInitiative application
+    | _ => false)
+theorem privacy_ndb_commissioner_initiation_s26wq_truth_table_row_count : privacy_ndb_commissioner_initiation_s26wq_truth_table.length = 4 := by simp [privacy_ndb_commissioner_initiation_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_initiation_s26wq_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_ndb_commissioner_initiation_s26wq_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_ndb_commissioner_initiation_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_initiation_s26wq_truth_table = 3 := by decide
+theorem privacy_ndb_commissioner_initiation_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_initiation_s26wq_truth_table = 1 := by decide
+
+def privacy_ndb_commissioner_fallback_s26wq_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fallbackRequested, notDisposedExemption] =>
+        privacy_ndb_commissioner_fallback_s26wq fallbackRequested notDisposedExemption
+    | _ => false)
+theorem privacy_ndb_commissioner_fallback_s26wq_truth_table_row_count : privacy_ndb_commissioner_fallback_s26wq_truth_table.length = 4 := by simp [privacy_ndb_commissioner_fallback_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_fallback_s26wq_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_ndb_commissioner_fallback_s26wq_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_ndb_commissioner_fallback_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_fallback_s26wq_truth_table = 1 := by decide
+theorem privacy_ndb_commissioner_fallback_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_fallback_s26wq_truth_table = 3 := by decide
+
+def privacy_ndb_commissioner_refusal_notice_s26wq_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [application, refused] =>
+        privacy_ndb_commissioner_refusal_notice_s26wq application refused
+    | _ => false)
+theorem privacy_ndb_commissioner_refusal_notice_s26wq_truth_table_row_count : privacy_ndb_commissioner_refusal_notice_s26wq_truth_table.length = 4 := by simp [privacy_ndb_commissioner_refusal_notice_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_refusal_notice_s26wq_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_ndb_commissioner_refusal_notice_s26wq_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_ndb_commissioner_refusal_notice_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_refusal_notice_s26wq_truth_table = 1 := by decide
+theorem privacy_ndb_commissioner_refusal_notice_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_refusal_notice_s26wq_truth_table = 3 := by decide
+
+def privacy_ndb_commissioner_different_period_s26wq_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nominated, periodDeclarationMade, differentPeriod] =>
+        privacy_ndb_commissioner_different_period_s26wq nominated periodDeclarationMade differentPeriod
+    | _ => false)
+theorem privacy_ndb_commissioner_different_period_s26wq_truth_table_row_count : privacy_ndb_commissioner_different_period_s26wq_truth_table.length = 8 := by simp [privacy_ndb_commissioner_different_period_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_different_period_s26wq_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_ndb_commissioner_different_period_s26wq_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_ndb_commissioner_different_period_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_different_period_s26wq_truth_table = 1 := by decide
+theorem privacy_ndb_commissioner_different_period_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_different_period_s26wq_truth_table = 7 := by decide
+
+def privacy_ndb_commissioner_pending_s26wq_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [applied, relatesToOwnBreach, decisionMade] =>
+        privacy_ndb_commissioner_pending_s26wq applied relatesToOwnBreach decisionMade
+    | _ => false)
+theorem privacy_ndb_commissioner_pending_s26wq_truth_table_row_count : privacy_ndb_commissioner_pending_s26wq_truth_table.length = 8 := by simp [privacy_ndb_commissioner_pending_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_pending_s26wq_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_ndb_commissioner_pending_s26wq_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_ndb_commissioner_pending_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_pending_s26wq_truth_table = 1 := by decide
+theorem privacy_ndb_commissioner_pending_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_pending_s26wq_truth_table = 7 := by decide
+
+def privacy_ndb_commissioner_application_bar_s26wq_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sameEventOther, otherAlreadyApplied] =>
+        privacy_ndb_commissioner_application_bar_s26wq sameEventOther otherAlreadyApplied
+    | _ => false)
+theorem privacy_ndb_commissioner_application_bar_s26wq_truth_table_row_count : privacy_ndb_commissioner_application_bar_s26wq_truth_table.length = 4 := by simp [privacy_ndb_commissioner_application_bar_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_application_bar_s26wq_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_ndb_commissioner_application_bar_s26wq_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_ndb_commissioner_application_bar_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_application_bar_s26wq_truth_table = 1 := by decide
+theorem privacy_ndb_commissioner_application_bar_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_application_bar_s26wq_truth_table = 3 := by decide
+
+def privacy_ndb_commissioner_extend_s26wq_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [periodNoticeGiven, writtenExtensionNotice] =>
+        privacy_ndb_commissioner_extend_s26wq periodNoticeGiven writtenExtensionNotice
+    | _ => false)
+theorem privacy_ndb_commissioner_extend_s26wq_truth_table_row_count : privacy_ndb_commissioner_extend_s26wq_truth_table.length = 4 := by simp [privacy_ndb_commissioner_extend_s26wq_truth_table, booleanAssignments_length]
+theorem privacy_ndb_commissioner_extend_s26wq_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_ndb_commissioner_extend_s26wq_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_ndb_commissioner_extend_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_extend_s26wq_truth_table = 1 := by decide
+theorem privacy_ndb_commissioner_extend_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_extend_s26wq_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

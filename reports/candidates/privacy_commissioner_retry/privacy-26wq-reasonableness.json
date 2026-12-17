@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:50:58.758062+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WQ",
+  "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner",
+  "extractor_version": 5,
+  "provision_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+  "focus": "3",
+  "focus_span": {
+    "start": 1390,
+    "end": 1802,
+    "sha256": "76bb9717b6e4d21436c4f1853a046cf1c13e6dacdfff5ba009d245f918650149"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "For 26WQ(3), express the requirement that the Commissioner is satisfied it is reasonable, having regard to the public interest, relevant advice and other relevant matters. Name draft_reasonable.",
+  "usage": {
+    "elapsed_ms": 2230.85,
+    "prompt_sha256": "4ccb5cfca862353f05e4294b12bb1d41ac7608366138e001b01d52c079eeb1f5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 431,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 206,
+    "load_duration_ns": 140830390
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2230.85,
+        "prompt_sha256": "4ccb5cfca862353f05e4294b12bb1d41ac7608366138e001b01d52c079eeb1f5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 431,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 206,
+        "load_duration_ns": 140830390
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_reasonable",
+    "meaning": "the commissioner is satisfied it is reasonable in the circumstances to make a declaration, having regard to the public interest, relevant advice, and other relevant matters",
+    "inputs": [
+      "public_interest",
+      "relevant_advice_given",
+      "other_relevant_matters"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "public_interest",
+          "value": true
+        },
+        {
+          "input": "relevant_advice_given",
+          "value": true
+        },
+        {
+          "input": "other_relevant_matters",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the reasonableness determination is not explicitly modeled",
+      "the Commissioner's satisfaction is not directly captured as a literal input",
+      "the interplay between public interest and other factors is not fully represented"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "public_interest"
+      },
+      {
+        "var": "relevant_advice_given"
+      },
+      {
+        "var": "other_relevant_matters"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1390,
+    "end": 1801,
+    "sha256": "7d15c79ea66ac361fc0625c851f5224325a75c53106a179001edccb191a86ebc"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

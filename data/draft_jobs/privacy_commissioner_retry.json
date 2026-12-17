@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "privacy-26wq-exemption",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "1",
+      "extractor_version": 5,
+      "task": "For 26WQ(1)(c), express when a written exemption declaration covers the target breach. Use short inputs notice, declared, own, shared. Name draft_exemption."
+    },
+    {
+      "name": "privacy-26wq-period",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "1",
+      "extractor_version": 5,
+      "task": "For 26WQ(1)(d), express when a written period declaration covers the target breach. Use short inputs notice, declared, own, shared. Name draft_period."
+    },
+    {
+      "name": "privacy-26wq-period-limit",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "2",
+      "extractor_version": 5,
+      "task": "For 26WQ(2), the period power can only extend time to a period the Commissioner is satisfied is reasonable. Express that condition. Name draft_limit."
+    },
+    {
+      "name": "privacy-26wq-reasonableness",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "3",
+      "extractor_version": 5,
+      "task": "For 26WQ(3), express the requirement that the Commissioner is satisfied it is reasonable, having regard to the public interest, relevant advice and other relevant matters. Name draft_reasonable."
+    },
+    {
+      "name": "privacy-26wq-refusal-notice",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "7",
+      "extractor_version": 5,
+      "task": "For 26WQ(7), express when written notice of refusal is required. Use short inputs applied and refused. Name draft_refusal."
+    },
+    {
+      "name": "privacy-26wq-different-period",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "8",
+      "extractor_version": 5,
+      "task": "For 26WQ(8), an application for a period nominates a period, a declaration is made, and its period differs. Express when the application is taken not to have been refused. Name draft_different."
+    },
+    {
+      "name": "privacy-26wq-application-bar",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "10",
+      "extractor_version": 5,
+      "task": "For 26WQ(10), the entity cannot apply when the same event is another entity\u2019s eligible breach and that other entity already applied. Name draft_bar."
+    }
+  ]
+}

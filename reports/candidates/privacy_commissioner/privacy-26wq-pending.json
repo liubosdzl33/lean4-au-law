@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:49:28.547204+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WQ",
+  "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner",
+  "extractor_version": 5,
+  "provision_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+  "focus": "9",
+  "focus_span": {
+    "start": 2980,
+    "end": 3519,
+    "sha256": "cfde776197ca573ebe467107fa8470d3e1bfbe3cd78650e50aff21af7d9b1516"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition for privacy_ndb_commissioner_pending_s26wq in section 26WQ(9). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_pending_s26wq.",
+  "usage": {
+    "elapsed_ms": 2129.43,
+    "prompt_sha256": "9ae5c1c948ac9b6c2431b35b25b8af2d2779044b0079e0e3056c24aa88bfa2c5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 464,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 134094839
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2129.43,
+        "prompt_sha256": "9ae5c1c948ac9b6c2431b35b25b8af2d2779044b0079e0e3056c24aa88bfa2c5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 464,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 134094839
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_privacy_ndb_commissioner_pending_s26wq",
+    "meaning": "true means the Commissioner has not yet made a decision on the application for the declaration under section 26WQ(5)(b).",
+    "inputs": [
+      "application_submitted",
+      "commissioner_decision_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_submitted",
+          "value": true
+        },
+        {
+          "input": "commissioner_decision_made",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the status of the application (submitted or not) is not modeled",
+      "the nature of the eligible data breach (whether it relates to other entities) is not modeled",
+      "the scope of the declaration requested is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_submitted"
+      },
+      {
+        "not": {
+          "var": "commissioner_decision_made"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3427,
+    "end": 3518,
+    "sha256": "41cc0ee6b98feec721e4fa312154fe435a05627524fd455d831fdefd6f978661"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

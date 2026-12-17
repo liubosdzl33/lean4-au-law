@@ -1,9 +1,18 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the data breach notification and secrecy increment
+**Prepared:** 17 December 2026, after the Commissioner declaration increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Commissioner declarations
+
+The [section 26WQ model](../docs/DATA_BREACH_COMMISSIONER.md) adds eleven
+checks for declaration conditions, pending applications, the other-entity
+application bar and timing. A period declaration changes the notification
+deadline. A qualifying exemption or pending application disapplies both
+sections 26WK and 26WL. All 600 configured checks match their expectations.
+The checks use supplied findings and do not resolve legal reasonableness.
 
 ## Data breach notification and secrecy
 

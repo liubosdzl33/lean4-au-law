@@ -30,8 +30,8 @@ prohibition. Multiple secrecy provisions require an assessment of their
 combined effect.
 
 The models do not decide practicability, reasonable steps, legal inconsistency
-or enforcement prejudice. Commissioner declarations under section 26WQ and
-other exceptions are not yet modeled.
+or enforcement prejudice. The [Commissioner model](DATA_BREACH_COMMISSIONER.md)
+covers section 26WQ separately. Other exceptions remain outside this model.
 
 ## Evidence
 

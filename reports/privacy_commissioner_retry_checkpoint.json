@@ -1,0 +1,46 @@
+{
+  "updated_at_utc": "2026-12-17T08:51:26.430292+00:00",
+  "jobs_sha256": "d515666ef9a51ca2d3c74a046170e89159d6111ac5e484d563c77e93de3a22b1",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "privacy-26wq-exemption",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must describe specific source conditions, not generic placeholders\n",
+      "failure_report": "reports/candidates/privacy_commissioner_retry/privacy-26wq-exemption.privacy_commissioner_retry_checkpoint.d515666ef9a5.failure.json",
+      "failure_report_sha256": "2c3f1c6a0cd233b11f94f59dc4ed3524e884a91a5790a6125ce58912afa74cd3"
+    },
+    {
+      "name": "privacy-26wq-period",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must describe specific source conditions, not generic placeholders\n",
+      "failure_report": "reports/candidates/privacy_commissioner_retry/privacy-26wq-period.privacy_commissioner_retry_checkpoint.d515666ef9a5.failure.json",
+      "failure_report_sha256": "a0dec23cff0ece7befdd7079a3afe9efb7d85cd6d3520bc67d6e8efb9ad541e4"
+    },
+    {
+      "name": "privacy-26wq-period-limit",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e58a29b4bea0a1bfca7b428784a21361fc1f314331c873a6346fb38339df8fda"
+    },
+    {
+      "name": "privacy-26wq-reasonableness",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5b497c7339d9d21f209d74c55296f5fb9ae9dfa99b751928573f4be184814024"
+    },
+    {
+      "name": "privacy-26wq-refusal-notice",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a52aab52048d0c81910ee547f9f857ecc81bf676b5212d8b2b68377316ea8485"
+    },
+    {
+      "name": "privacy-26wq-different-period",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ae57146a4442b65696542488423be54d2402a4080e1f3e8d892afc107a528791"
+    },
+    {
+      "name": "privacy-26wq-application-bar",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "57fe2a98d41dfae77d0fa0861579907e2569ab6697a668bc950a18909e8a44c5"
+    }
+  ]
+}

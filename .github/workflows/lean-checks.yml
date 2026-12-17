@@ -278,6 +278,9 @@ jobs:
           python3 tools/audit_draft_usage.py --batch reports/tax_offsets_checkpoint.json,reports/candidates/tax_offsets --batch reports/tax_offsets_retry_checkpoint.json,reports/candidates/tax_offsets_retry --batch reports/tax_offsets_short_checkpoint.json,reports/candidates/tax_offsets_short --output reports/tax_offsets_usage.json --check
           for candidate in reports/candidates/tax_offsets/*.lean reports/candidates/tax_offsets_retry/*.lean reports/candidates/tax_offsets_short/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
           python3 tools/check_tax_offset_cli.py
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/privacy_commissioner.json --output reports/privacy_commissioner_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/privacy_commissioner_checkpoint.json,reports/candidates/privacy_commissioner --batch reports/privacy_commissioner_retry_checkpoint.json,reports/candidates/privacy_commissioner_retry --batch reports/privacy_commissioner_retry2_checkpoint.json,reports/candidates/privacy_commissioner_retry2 --output reports/privacy_commissioner_usage.json --check
+          for candidate in reports/candidates/privacy_commissioner/*.lean reports/candidates/privacy_commissioner_retry/*.lean reports/candidates/privacy_commissioner_retry2/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/privacy_notifications.json --output reports/privacy_notifications_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/privacy_notifications_checkpoint.json,reports/candidates/privacy_notifications --output reports/privacy_notifications_usage.json --check
           for candidate in reports/candidates/privacy_notifications/*.lean; do lake env lean "$candidate"; done

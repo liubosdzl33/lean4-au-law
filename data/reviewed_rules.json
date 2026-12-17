@@ -134155,6 +134155,360 @@
       "excerpt_sha256": "54e7f12224befb8fe365ffe0fd1bb9ca6adedd314dfae997d9e8958027720d9a",
       "reviewed_on": "2026-12-17",
       "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WP Exception—inconsistency with secrecy provisions / subsection (7)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_trigger_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commissioner is aware of reasonable grounds or informed by the entity of its awareness of reasonable grounds.",
+      "boolean_inputs": [
+        "aware",
+        "informed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "aware"
+          },
+          {
+            "var": "informed"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (1)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_exemption_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written exemption declaration covers the entity’s breach and qualifying breaches of other entities. Valid exercise of the power is checked separately.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "exemptionDeclared",
+        "ownBreach",
+        "sameEventOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "exemptionDeclared"
+          },
+          {
+            "or": [
+              {
+                "var": "ownBreach"
+              },
+              {
+                "var": "sameEventOther"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (1)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_period_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written period declaration changes 26WL(3) for the entity and qualifying other entities.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "periodDeclared",
+        "ownBreach",
+        "sameEventOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "periodDeclared"
+          },
+          {
+            "or": [
+              {
+                "var": "ownBreach"
+              },
+              {
+                "var": "sameEventOther"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (1)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_period_limit_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The period power may only extend time to a period the Commissioner is satisfied is reasonable.",
+      "boolean_inputs": [
+        "extendsTime",
+        "periodReasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extendsTime"
+          },
+          {
+            "var": "periodReasonable"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (2)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_reasonableness_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commissioner must be satisfied the declaration is reasonable having regard to the public interest, relevant enforcement or ASD advice and other matters considered relevant. The advice sources are not exhaustive under subsection (4).",
+      "boolean_inputs": [
+        "satisfiedReasonable",
+        "publicInterestConsidered",
+        "relevantAdviceConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "satisfiedReasonable"
+          },
+          {
+            "var": "publicInterestConsidered"
+          },
+          {
+            "var": "relevantAdviceConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (3)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_initiation_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice may be given on the Commissioner’s own initiative or on the entity’s application.",
+      "boolean_inputs": [
+        "ownInitiative",
+        "application"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ownInitiative"
+          },
+          {
+            "var": "application"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (5)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_fallback_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Under a combined application, the period request is the alternative if the Commissioner is not disposed to make the exemption declaration.",
+      "boolean_inputs": [
+        "fallbackRequested",
+        "notDisposedExemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fallbackRequested"
+          },
+          {
+            "var": "notDisposedExemption"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (6)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_refusal_notice_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Refusal of an application requires written notice to the entity.",
+      "boolean_inputs": [
+        "application",
+        "refused"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application"
+          },
+          {
+            "var": "refused"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (7)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_different_period_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A declaration specifying a period different from the nominated period is taken not to be a refusal.",
+      "boolean_inputs": [
+        "nominated",
+        "periodDeclarationMade",
+        "differentPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominated"
+          },
+          {
+            "var": "periodDeclarationMade"
+          },
+          {
+            "var": "differentPeriod"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (8)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_pending_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying application suspends 26WK and 26WL until a decision. Other entities require the same event.",
+      "boolean_inputs": [
+        "applied",
+        "relatesToOwnBreach",
+        "decisionMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applied"
+          },
+          {
+            "var": "relatesToOwnBreach"
+          },
+          {
+            "not": {
+              "var": "decisionMade"
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (9)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_application_bar_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An entity cannot apply if the same event is another entity’s eligible breach and that other entity has already applied.",
+      "boolean_inputs": [
+        "sameEventOther",
+        "otherAlreadyApplied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sameEventOther"
+          },
+          {
+            "var": "otherAlreadyApplied"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (10)"
+    },
+    {
+      "id": "privacy_ndb_commissioner_extend_s26wq",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After notice of a period declaration, the Commissioner may extend the specified period by written notice to the entity.",
+      "boolean_inputs": [
+        "periodNoticeGiven",
+        "writtenExtensionNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodNoticeGiven"
+          },
+          {
+            "var": "writtenExtensionNotice"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WQ",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (11)"
     }
   ]
 }

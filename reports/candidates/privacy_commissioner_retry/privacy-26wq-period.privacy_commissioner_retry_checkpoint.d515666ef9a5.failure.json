@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "privacy-act-1988",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "extractor_version": 5,
+  "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+  "focus": "1",
+  "focus_sha256": "e028ad34b164f99d23834eb22719e6254b268e316c733aed712a770b4050410f",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2270.97,
+        "prompt_sha256": "49bedac8a2bf36ee233045a1e1ccbbdad787ad7e2906796b5f3e48ac6f2ba3c3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 610,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 177,
+        "load_duration_ns": 137848356
+      },
+      "validation_error": "inputs must describe specific source conditions, not generic placeholders"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2636.98,
+        "prompt_sha256": "b6416fb3f7a8d712549272c6be86048fc71c28ca615fd9870c870e063d9eb4f8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 779,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 134,
+        "load_duration_ns": 134527662
+      },
+      "validation_error": "inputs must describe specific source conditions, not generic placeholders"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1425.53,
+        "prompt_sha256": "67aa51ae9e18b67dc9f78825b8f444eaa3de894165a7d8f81a4fc7052a816f48",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 768,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 134,
+        "load_duration_ns": 137956924
+      },
+      "validation_error": "inputs must describe specific source conditions, not generic placeholders"
+    }
+  ]
+}

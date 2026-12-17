@@ -1,0 +1,100 @@
+{
+  "jobs": [
+    {
+      "name": "privacy-26wq-trigger",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "1",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_trigger_s26wq in section 26WQ(1). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_trigger_s26wq."
+    },
+    {
+      "name": "privacy-26wq-exemption",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "1",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_exemption_s26wq in section 26WQ(1). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_exemption_s26wq."
+    },
+    {
+      "name": "privacy-26wq-period",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "1",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_period_s26wq in section 26WQ(1). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_period_s26wq."
+    },
+    {
+      "name": "privacy-26wq-period-limit",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "2",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_period_limit_s26wq in section 26WQ(2). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_period_limit_s26wq."
+    },
+    {
+      "name": "privacy-26wq-reasonableness",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "3",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_reasonableness_s26wq in section 26WQ(3). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_reasonableness_s26wq."
+    },
+    {
+      "name": "privacy-26wq-initiation",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "5",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_initiation_s26wq in section 26WQ(5). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_initiation_s26wq."
+    },
+    {
+      "name": "privacy-26wq-fallback",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "6",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_fallback_s26wq in section 26WQ(6). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_fallback_s26wq."
+    },
+    {
+      "name": "privacy-26wq-refusal-notice",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "7",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_refusal_notice_s26wq in section 26WQ(7). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_refusal_notice_s26wq."
+    },
+    {
+      "name": "privacy-26wq-different-period",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "8",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_different_period_s26wq in section 26WQ(8). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_different_period_s26wq."
+    },
+    {
+      "name": "privacy-26wq-pending",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "9",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_pending_s26wq in section 26WQ(9). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_pending_s26wq."
+    },
+    {
+      "name": "privacy-26wq-application-bar",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "10",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_application_bar_s26wq in section 26WQ(10). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_application_bar_s26wq."
+    },
+    {
+      "name": "privacy-26wq-extend",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "11",
+      "extractor_version": 5,
+      "task": "Express the Boolean condition for privacy_ndb_commissioner_extend_s26wq in section 26WQ(11). Preserve statutory conditions. Name the rule draft_privacy_ndb_commissioner_extend_s26wq."
+    }
+  ]
+}

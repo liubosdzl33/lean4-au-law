@@ -1,0 +1,265 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/privacy_commissioner/privacy-26wq-trigger.json",
+      "reviewed_rule": "privacy_ndb_commissioner_trigger_s26wq",
+      "variables": [
+        "aware",
+        "informed"
+      ],
+      "candidate_bindings": {
+        "commissioner_aware": {
+          "var": "aware"
+        },
+        "entity_informed": {
+          "var": "informed"
+        },
+        "written_notice_given": true
+      },
+      "reviewed_bindings": {
+        "aware": {
+          "var": "aware"
+        },
+        "informed": {
+          "var": "informed"
+        }
+      },
+      "assumptions": "The relevant grounds are awareness of reasonable grounds for belief in an eligible breach. Written notice is fixed true to compare the alternative trigger only."
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner/privacy-26wq-initiation.json",
+      "reviewed_rule": "privacy_ndb_commissioner_initiation_s26wq",
+      "variables": [
+        "own",
+        "application"
+      ],
+      "candidate_bindings": {
+        "commissioner_own_initiative": {
+          "var": "own"
+        }
+      },
+      "reviewed_bindings": {
+        "ownInitiative": {
+          "var": "own"
+        },
+        "application": {
+          "var": "application"
+        }
+      },
+      "assumptions": "The candidate covers own initiative only. The statutory permission also covers an entity application."
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner/privacy-26wq-fallback.json",
+      "reviewed_rule": "privacy_ndb_commissioner_fallback_s26wq",
+      "variables": [
+        "requested",
+        "notDisposed"
+      ],
+      "candidate_bindings": {
+        "commissioner_disposed_to_make_c_declaration": {
+          "not": {
+            "var": "notDisposed"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "fallbackRequested": {
+          "var": "requested"
+        },
+        "notDisposedExemption": {
+          "var": "notDisposed"
+        }
+      },
+      "assumptions": "The candidate describes non-disposition. The reviewed fallback also requires the combined request."
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner/privacy-26wq-pending.json",
+      "reviewed_rule": "privacy_ndb_commissioner_pending_s26wq",
+      "variables": [
+        "applied",
+        "related",
+        "decided"
+      ],
+      "candidate_bindings": {
+        "application_submitted": {
+          "var": "applied"
+        },
+        "commissioner_decision_made": {
+          "var": "decided"
+        }
+      },
+      "reviewed_bindings": {
+        "applied": {
+          "var": "applied"
+        },
+        "relatesToOwnBreach": {
+          "var": "related"
+        },
+        "decisionMade": {
+          "var": "decided"
+        }
+      },
+      "assumptions": "An application is a submission under subsection (5)(b). The candidate omits the relationship to an eligible breach."
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner/privacy-26wq-extend.json",
+      "reviewed_rule": "privacy_ndb_commissioner_extend_s26wq",
+      "variables": [
+        "prior",
+        "written"
+      ],
+      "candidate_bindings": {
+        "notice_given_to_entity": {
+          "var": "prior"
+        }
+      },
+      "reviewed_bindings": {
+        "periodNoticeGiven": {
+          "var": "prior"
+        },
+        "writtenExtensionNotice": {
+          "var": "written"
+        }
+      },
+      "assumptions": "Notice given means notice of the period declaration. The candidate omits the written extension notice."
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner_retry/privacy-26wq-reasonableness.json",
+      "reviewed_rule": "privacy_ndb_commissioner_reasonableness_s26wq",
+      "variables": [
+        "reasonable",
+        "public",
+        "given",
+        "adviceConsidered",
+        "other",
+        "otherConsidered"
+      ],
+      "candidate_bindings": {
+        "public_interest": {
+          "var": "public"
+        },
+        "relevant_advice_given": {
+          "var": "given"
+        },
+        "other_relevant_matters": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "satisfiedReasonable": {
+          "var": "reasonable"
+        },
+        "publicInterestConsidered": {
+          "var": "public"
+        },
+        "relevantAdviceConsidered": {
+          "or": [
+            {
+              "not": {
+                "var": "given"
+              }
+            },
+            {
+              "var": "adviceConsidered"
+            }
+          ]
+        },
+        "otherRelevantConsidered": {
+          "or": [
+            {
+              "not": {
+                "var": "other"
+              }
+            },
+            {
+              "var": "otherConsidered"
+            }
+          ]
+        }
+      },
+      "assumptions": "Public interest means considered. Advice and other matters may be absent. The candidate does not separately encode satisfaction of reasonableness or consideration of available advice."
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner_retry/privacy-26wq-refusal-notice.json",
+      "reviewed_rule": "privacy_ndb_commissioner_refusal_notice_s26wq",
+      "variables": [
+        "applied",
+        "refused"
+      ],
+      "candidate_bindings": {
+        "application_submitted": {
+          "var": "applied"
+        },
+        "refusal_made": {
+          "var": "refused"
+        }
+      },
+      "reviewed_bindings": {
+        "application": {
+          "var": "applied"
+        },
+        "refused": {
+          "var": "refused"
+        }
+      },
+      "assumptions": "Compare subsection (7) before the subsection (8) rule that a different period is not a refusal."
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner_retry/privacy-26wq-different-period.json",
+      "reviewed_rule": "privacy_ndb_commissioner_different_period_s26wq",
+      "variables": [
+        "nominated",
+        "made",
+        "different"
+      ],
+      "candidate_bindings": {
+        "application_nominates_period": {
+          "var": "nominated"
+        },
+        "commissioner_makes_declaration": {
+          "var": "made"
+        },
+        "declaration_specifies_different_period": {
+          "var": "different"
+        }
+      },
+      "reviewed_bindings": {
+        "nominated": {
+          "var": "nominated"
+        },
+        "periodDeclarationMade": {
+          "var": "made"
+        },
+        "differentPeriod": {
+          "var": "different"
+        }
+      },
+      "assumptions": "The nominated period and declaration concern paragraph (1)(d)."
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner_retry/privacy-26wq-application-bar.json",
+      "reviewed_rule": "privacy_ndb_commissioner_application_bar_s26wq",
+      "variables": [
+        "same",
+        "other"
+      ],
+      "candidate_bindings": {
+        "same_event_other_eligible_breach": {
+          "var": "same"
+        },
+        "other_entity_applied": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "sameEventOther": {
+          "var": "same"
+        },
+        "otherAlreadyApplied": {
+          "var": "other"
+        }
+      },
+      "assumptions": "The other entity already applied in relation to its eligible breach."
+    }
+  ]
+}

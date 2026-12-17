@@ -25141,6 +25141,389 @@
       },
       "expect": "disjoint",
       "interpretation": "An ordinary secrecy restriction requires actual inconsistency."
+    },
+    {
+      "id": "ndb-commissioner-trigger",
+      "variables": [
+        "aware",
+        "informed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_trigger_s26wq",
+          "inputs": {
+            "aware": {
+              "var": "aware"
+            },
+            "informed": {
+              "var": "informed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "aware"
+            }
+          },
+          {
+            "not": {
+              "var": "informed"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The Commissioner needs awareness or information from the entity."
+    },
+    {
+      "id": "ndb-commissioner-period-limit",
+      "variables": [
+        "extends",
+        "reasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_period_limit_s26wq",
+          "inputs": {
+            "extendsTime": {
+              "var": "extends"
+            },
+            "periodReasonable": {
+              "var": "reasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reasonable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A period declaration may extend time only to a period considered reasonable."
+    },
+    {
+      "id": "ndb-commissioner-pending-decision",
+      "variables": [
+        "applied",
+        "related",
+        "decided"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_pending_s26wq",
+          "inputs": {
+            "applied": {
+              "var": "applied"
+            },
+            "relatesToOwnBreach": {
+              "var": "related"
+            },
+            "decisionMade": {
+              "var": "decided"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "decided"
+      },
+      "expect": "disjoint",
+      "interpretation": "Interim disapplication ends when the Commissioner decides the application."
+    },
+    {
+      "id": "ndb-commissioner-pending-requires-application",
+      "variables": [
+        "applied",
+        "related",
+        "decided"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_pending_s26wq",
+          "inputs": {
+            "applied": {
+              "var": "applied"
+            },
+            "relatesToOwnBreach": {
+              "var": "related"
+            },
+            "decisionMade": {
+              "var": "decided"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "applied"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Interim disapplication requires an application."
+    },
+    {
+      "id": "ndb-commissioner-other-application-bar",
+      "variables": [
+        "same",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_application_bar_s26wq",
+          "inputs": {
+            "sameEventOther": {
+              "var": "same"
+            },
+            "otherAlreadyApplied": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "same"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Another application bars this entity only for a shared eligible breach."
+    },
+    {
+      "id": "ndb-commissioner-fallback",
+      "variables": [
+        "requested",
+        "notDisposed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_fallback_s26wq",
+          "inputs": {
+            "fallbackRequested": {
+              "var": "requested"
+            },
+            "notDisposedExemption": {
+              "var": "notDisposed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notDisposed"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A combined request reaches the period alternative when the exemption is not favoured."
+    },
+    {
+      "id": "ndb-commissioner-different-period",
+      "variables": [
+        "nominated",
+        "made",
+        "different"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_different_period_s26wq",
+          "inputs": {
+            "nominated": {
+              "var": "nominated"
+            },
+            "periodDeclarationMade": {
+              "var": "made"
+            },
+            "differentPeriod": {
+              "var": "different"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "nominated"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The different-period rule requires a nominated period."
+    },
+    {
+      "id": "ndb-commissioner-written-extension",
+      "variables": [
+        "prior",
+        "written"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_extend_s26wq",
+          "inputs": {
+            "periodNoticeGiven": {
+              "var": "prior"
+            },
+            "writtenExtensionNotice": {
+              "var": "written"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "written"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Extension requires written notice to the entity."
+    },
+    {
+      "id": "ndb-commissioner-other-target",
+      "variables": [
+        "notice",
+        "declared",
+        "own",
+        "same"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_exemption_s26wq",
+          "inputs": {
+            "writtenNotice": {
+              "var": "notice"
+            },
+            "exemptionDeclared": {
+              "var": "declared"
+            },
+            "ownBreach": {
+              "var": "own"
+            },
+            "sameEventOther": {
+              "var": "same"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "own"
+            }
+          },
+          {
+            "not": {
+              "var": "same"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An exemption declaration cannot cover an unrelated entity."
+    },
+    {
+      "id": "ndb-commissioner-reasonableness",
+      "variables": [
+        "reasonable",
+        "public",
+        "advice",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_reasonableness_s26wq",
+          "inputs": {
+            "satisfiedReasonable": {
+              "var": "reasonable"
+            },
+            "publicInterestConsidered": {
+              "var": "public"
+            },
+            "relevantAdviceConsidered": {
+              "var": "advice"
+            },
+            "otherRelevantConsidered": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reasonable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A declaration requires satisfaction that it is reasonable in the circumstances."
+    },
+    {
+      "id": "ndb-commissioner-pending-and-other-bar",
+      "variables": [
+        "applied",
+        "related",
+        "decided",
+        "same",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_pending_s26wq",
+          "inputs": {
+            "applied": {
+              "var": "applied"
+            },
+            "relatesToOwnBreach": {
+              "var": "related"
+            },
+            "decisionMade": {
+              "var": "decided"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_ndb_commissioner_application_bar_s26wq",
+          "inputs": {
+            "sameEventOther": {
+              "var": "same"
+            },
+            "otherAlreadyApplied": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An existing application by one entity can suspend duties for another while barring a second application.",
+      "domain": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "other"
+                }
+              },
+              {
+                "var": "applied"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "other"
+                }
+              },
+              {
+                "var": "same"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

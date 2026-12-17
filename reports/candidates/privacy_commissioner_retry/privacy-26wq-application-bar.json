@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:51:26.417302+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WQ",
+  "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner",
+  "extractor_version": 5,
+  "provision_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+  "focus": "10",
+  "focus_span": {
+    "start": 3519,
+    "end": 3984,
+    "sha256": "8cb8589422188234ba29efd696f507b3eb756e0d5fcc7437331ad1a5b1414f98"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "For 26WQ(10), the entity cannot apply when the same event is another entity’s eligible breach and that other entity already applied. Name draft_bar.",
+  "usage": {
+    "elapsed_ms": 1932.13,
+    "prompt_sha256": "e5832eeeb3e9657c69c23555effb50057c5c384d9b81735e75e5bbc365c785db",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 433,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 174,
+    "load_duration_ns": 137159050
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1932.13,
+        "prompt_sha256": "e5832eeeb3e9657c69c23555effb50057c5c384d9b81735e75e5bbc365c785db",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 433,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 174,
+        "load_duration_ns": 137159050
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_bar",
+    "meaning": "true means the entity cannot apply when the same event is another entity’s eligible breach and that other entity already applied",
+    "inputs": [
+      "same_event_other_eligible_breach",
+      "other_entity_applied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "same_event_other_eligible_breach",
+          "value": true
+        },
+        {
+          "input": "other_entity_applied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the legal interpretation of 'eligible data breach' is not modeled",
+      "the relationship between breaches and entities is not fully captured",
+      "the application process and its timing are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "same_event_other_eligible_breach"
+      },
+      {
+        "var": "other_entity_applied"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3519,
+    "end": 3953,
+    "sha256": "9a9284a18080a23cb4f6f971ab51facd966a84b2eb96d277fcf124ea4704172a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,590 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/privacy_commissioner/privacy-26wq-trigger.json",
+      "candidate_sha256": "2ec5da5c560cfc0ee4c24269bb466bb34229c8731f52dffb84d971393bda3104",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "reviewed_rule": "privacy_ndb_commissioner_trigger_s26wq",
+      "reviewed_formula_sha256": "53f778fd32f6f745f530528ea213e7b2a8ba75a053bf4214a9f104f2ef61d6c7",
+      "assumptions": "The relevant grounds are awareness of reasonable grounds for belief in an eligible breach. Written notice is fixed true to compare the alternative trigger only.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "aware": false,
+            "informed": true
+          },
+          "candidate_inputs": {
+            "commissioner_aware": false,
+            "entity_informed": true,
+            "written_notice_given": true
+          },
+          "reviewed_inputs": {
+            "aware": false,
+            "informed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "informed": false
+          },
+          "candidate_inputs": {
+            "commissioner_aware": true,
+            "entity_informed": false,
+            "written_notice_given": true
+          },
+          "reviewed_inputs": {
+            "aware": true,
+            "informed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner/privacy-26wq-initiation.json",
+      "candidate_sha256": "13a7eacf6adbd860f813960245668e7076beea1adf32ae90d9c747d8080f6c7c",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "reviewed_rule": "privacy_ndb_commissioner_initiation_s26wq",
+      "reviewed_formula_sha256": "555add61b1243990b84f43d39952462241bd0f228a421edb1a785a826ea14c8e",
+      "assumptions": "The candidate covers own initiative only. The statutory permission also covers an entity application.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "own": false,
+            "application": true
+          },
+          "candidate_inputs": {
+            "commissioner_own_initiative": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": false,
+            "application": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner/privacy-26wq-fallback.json",
+      "candidate_sha256": "8a74f0e605bf304eeef2025583b994324dce87c5e9a439a61e1101c9e931efa3",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "reviewed_rule": "privacy_ndb_commissioner_fallback_s26wq",
+      "reviewed_formula_sha256": "9adc6f63db8063bfbebe95310aa0fe50feee7b6d7bf34a7b62f851d731f525c1",
+      "assumptions": "The candidate describes non-disposition. The reviewed fallback also requires the combined request.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "requested": false,
+            "notDisposed": true
+          },
+          "candidate_inputs": {
+            "commissioner_disposed_to_make_c_declaration": false
+          },
+          "reviewed_inputs": {
+            "fallbackRequested": false,
+            "notDisposedExemption": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner/privacy-26wq-pending.json",
+      "candidate_sha256": "e690d33f47e802a1a15afb78851f0785ebcff7b8065690e405dca5afc5c1cdae",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "reviewed_rule": "privacy_ndb_commissioner_pending_s26wq",
+      "reviewed_formula_sha256": "c7ecff9f13d2aa5a146510fd5bf325f2dbaf78d092e89ba3c009a8032dfeae45",
+      "assumptions": "An application is a submission under subsection (5)(b). The candidate omits the relationship to an eligible breach.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "applied": true,
+            "related": false,
+            "decided": false
+          },
+          "candidate_inputs": {
+            "application_submitted": true,
+            "commissioner_decision_made": false
+          },
+          "reviewed_inputs": {
+            "applied": true,
+            "relatesToOwnBreach": false,
+            "decisionMade": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner/privacy-26wq-extend.json",
+      "candidate_sha256": "d70d9c073bfd19cfac67ad64ccc58a85d02c9b26a7bff7c3cfc812c4039a1811",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "reviewed_rule": "privacy_ndb_commissioner_extend_s26wq",
+      "reviewed_formula_sha256": "598338218311d79abb54281d5e793fe73ddf401adee1ae2ead677630d0763325",
+      "assumptions": "Notice given means notice of the period declaration. The candidate omits the written extension notice.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "prior": true,
+            "written": false
+          },
+          "candidate_inputs": {
+            "notice_given_to_entity": true
+          },
+          "reviewed_inputs": {
+            "periodNoticeGiven": true,
+            "writtenExtensionNotice": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner_retry/privacy-26wq-reasonableness.json",
+      "candidate_sha256": "5b497c7339d9d21f209d74c55296f5fb9ae9dfa99b751928573f4be184814024",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "reviewed_rule": "privacy_ndb_commissioner_reasonableness_s26wq",
+      "reviewed_formula_sha256": "be82a61ff92f0075e46c7740185c676bb34af2f4445e3eb269a2a8eb0b522f84",
+      "assumptions": "Public interest means considered. Advice and other matters may be absent. The candidate does not separately encode satisfaction of reasonableness or consideration of available advice.",
+      "assignments": 64,
+      "differences": 15,
+      "counterexamples": [
+        {
+          "assignment": {
+            "reasonable": false,
+            "public": true,
+            "given": true,
+            "adviceConsidered": false,
+            "other": true,
+            "otherConsidered": false
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": true,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": false,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": false,
+            "otherRelevantConsidered": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "reasonable": false,
+            "public": true,
+            "given": true,
+            "adviceConsidered": false,
+            "other": true,
+            "otherConsidered": true
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": true,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": false,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": false,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "reasonable": false,
+            "public": true,
+            "given": true,
+            "adviceConsidered": true,
+            "other": true,
+            "otherConsidered": false
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": true,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": false,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "reasonable": false,
+            "public": true,
+            "given": true,
+            "adviceConsidered": true,
+            "other": true,
+            "otherConsidered": true
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": true,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": false,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": false,
+            "adviceConsidered": false,
+            "other": false,
+            "otherConsidered": false
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": false,
+            "other_relevant_matters": false
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": false,
+            "adviceConsidered": false,
+            "other": false,
+            "otherConsidered": true
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": false,
+            "other_relevant_matters": false
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": false,
+            "adviceConsidered": false,
+            "other": true,
+            "otherConsidered": true
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": false,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": false,
+            "adviceConsidered": true,
+            "other": false,
+            "otherConsidered": false
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": false,
+            "other_relevant_matters": false
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": false,
+            "adviceConsidered": true,
+            "other": false,
+            "otherConsidered": true
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": false,
+            "other_relevant_matters": false
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": false,
+            "adviceConsidered": true,
+            "other": true,
+            "otherConsidered": true
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": false,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": true,
+            "adviceConsidered": false,
+            "other": true,
+            "otherConsidered": false
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": true,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": false,
+            "otherRelevantConsidered": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": true,
+            "adviceConsidered": false,
+            "other": true,
+            "otherConsidered": true
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": true,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": false,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": true,
+            "adviceConsidered": true,
+            "other": false,
+            "otherConsidered": false
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": true,
+            "other_relevant_matters": false
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": true,
+            "adviceConsidered": true,
+            "other": false,
+            "otherConsidered": true
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": true,
+            "other_relevant_matters": false
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "reasonable": true,
+            "public": true,
+            "given": true,
+            "adviceConsidered": true,
+            "other": true,
+            "otherConsidered": false
+          },
+          "candidate_inputs": {
+            "public_interest": true,
+            "relevant_advice_given": true,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "satisfiedReasonable": true,
+            "publicInterestConsidered": true,
+            "relevantAdviceConsidered": true,
+            "otherRelevantConsidered": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner_retry/privacy-26wq-refusal-notice.json",
+      "candidate_sha256": "a52aab52048d0c81910ee547f9f857ecc81bf676b5212d8b2b68377316ea8485",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "reviewed_rule": "privacy_ndb_commissioner_refusal_notice_s26wq",
+      "reviewed_formula_sha256": "4ba54449d9fda1577b2f99b457d2eec8f3b006bf083f3697dc4fbf3aabfff159",
+      "assumptions": "Compare subsection (7) before the subsection (8) rule that a different period is not a refusal.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner_retry/privacy-26wq-different-period.json",
+      "candidate_sha256": "ae57146a4442b65696542488423be54d2402a4080e1f3e8d892afc107a528791",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "reviewed_rule": "privacy_ndb_commissioner_different_period_s26wq",
+      "reviewed_formula_sha256": "1360b2e3b56c99a3ffc048d783acb64dba3e5e1a4d729c1d294cddc6e105cafa",
+      "assumptions": "The nominated period and declaration concern paragraph (1)(d).",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_commissioner_retry/privacy-26wq-application-bar.json",
+      "candidate_sha256": "57fe2a98d41dfae77d0fa0861579907e2569ab6697a668bc950a18909e8a44c5",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "reviewed_rule": "privacy_ndb_commissioner_application_bar_s26wq",
+      "reviewed_formula_sha256": "500abf332f082b075ad64e6560e06e18f360c3c1a01bc702d7c0a2a038e21b80",
+      "assumptions": "The other entity already applied in relation to its eligible breach.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "2180991198da6f8404fe3588148200143139b23d165bee2a55b3dfaa94f2e2b8"
+}

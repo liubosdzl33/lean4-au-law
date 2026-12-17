@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:50:52.355257+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WQ",
+  "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner",
+  "extractor_version": 5,
+  "provision_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+  "focus": "2",
+  "focus_span": {
+    "start": 1172,
+    "end": 1390,
+    "sha256": "e2d3e37d407f67241257dae9c594148a0877b3ffaef7633f7a20e0d2cb3a6536"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "For 26WQ(2), the period power can only extend time to a period the Commissioner is satisfied is reasonable. Express that condition. Name draft_limit.",
+  "usage": {
+    "elapsed_ms": 1436.8,
+    "prompt_sha256": "4c46a45799f54a34fbbad35da32f274700cf2935821145a11d42c8862780f9dc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 371,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 119,
+    "load_duration_ns": 137481972
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1436.8,
+        "prompt_sha256": "4c46a45799f54a34fbbad35da32f274700cf2935821145a11d42c8862780f9dc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 119,
+        "load_duration_ns": 137481972
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_limit",
+    "meaning": "true means the Commissioner is satisfied the extended period is reasonable",
+    "inputs": [
+      "compliance_extension_allowed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "compliance_extension_allowed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness is not quantified",
+      "contextual factors not modeled",
+      "subjective satisfaction of Commissioner not operationalized"
+    ]
+  },
+  "formula": {
+    "var": "compliance_extension_allowed"
+  },
+  "evidence_span": {
+    "start": 1172,
+    "end": 1389,
+    "sha256": "09b53d726aec1a5e7950bb3dc3c8250b13fc22d38890a2b448e97d773e44e1a7"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:51:10.063666+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WQ",
+  "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner",
+  "extractor_version": 5,
+  "provision_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
+  "focus": "8",
+  "focus_span": {
+    "start": 2699,
+    "end": 2980,
+    "sha256": "e29b1198e83abd3c5b3ee730d6dc8345e51fa5c87a2721e6a2b3148c7f59d66e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "For 26WQ(8), an application for a period nominates a period, a declaration is made, and its period differs. Express when the application is taken not to have been refused. Name draft_different.",
+  "usage": {
+    "elapsed_ms": 2598.17,
+    "prompt_sha256": "8b91dd08cbe7d2ad36315bc04e8cca7300b4eeee99007acdc45c52a023bacaa9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 402,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 189,
+    "load_duration_ns": 135593187
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2598.17,
+        "prompt_sha256": "8b91dd08cbe7d2ad36315bc04e8cca7300b4eeee99007acdc45c52a023bacaa9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 402,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 135593187
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_different",
+    "meaning": "true means the Commissioner specifies a different period than the one nominated in the application",
+    "inputs": [
+      "application_nominates_period",
+      "commissioner_makes_declaration",
+      "declaration_specifies_different_period"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_nominates_period",
+          "value": true
+        },
+        {
+          "input": "commissioner_makes_declaration",
+          "value": true
+        },
+        {
+          "input": "declaration_specifies_different_period",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the application must be for a paragraph (1)(d) declaration",
+      "the Commissioner must make the declaration",
+      "the period in the declaration must differ from the nominated period"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_nominates_period"
+      },
+      {
+        "var": "commissioner_makes_declaration"
+      },
+      {
+        "var": "declaration_specifies_different_period"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2699,
+    "end": 2979,
+    "sha256": "b5d12a0b1a3813e0901df0bffdcd965308041b7295813ddf6850ed436f4199bf"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

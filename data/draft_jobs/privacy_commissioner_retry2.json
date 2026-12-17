@@ -1,0 +1,20 @@
+{
+  "jobs": [
+    {
+      "name": "privacy-26wq-exemption",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "1(c)",
+      "extractor_version": 5,
+      "task": "For the exemption declaration in paragraph 26WQ(1), assume written notice. Express whether the target is the entity breach or another entity breach from the same event. Name draft_exemption."
+    },
+    {
+      "name": "privacy-26wq-period",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:83dbb18fba8bb2d7dfcc0cc4388be76d41812c12f0eb30162b7ea28f698144d2",
+      "focus": "1(d)",
+      "extractor_version": 5,
+      "task": "For the period declaration in paragraph 26WQ(1), assume written notice. Express whether the target is the entity breach or another entity breach from the same event. Name draft_period."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "updated_at_utc": "2026-12-17T08:51:34.692814+00:00",
+  "jobs_sha256": "f023da2e765dbaddd61b8a000536a68e6efbf58929899584a361a424bd9da9bd",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "privacy-26wq-exemption",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: input does not affect the predicate: breach_target\n",
+      "failure_report": "reports/candidates/privacy_commissioner_retry2/privacy-26wq-exemption.privacy_commissioner_retry2_checkpoint.f023da2e765d.failure.json",
+      "failure_report_sha256": "498409770c537321ddc9c14bc9eb7a72c01cf80cdc89e91a3017b6dc4edb8eda"
+    },
+    {
+      "name": "privacy-26wq-period",
+      "status": "failed",
+      "error": "draft generation failed: lean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 334, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 107, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 99, in focused_span\n    raise ValueError(f\"paragraph boundary after {focus} is ambiguous\")\nValueError: paragraph boundary after 1(d) is ambiguous\n"
+    }
+  ]
+}

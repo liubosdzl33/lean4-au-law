@@ -1,0 +1,87 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12EB",
+  "provision_key": "v3:a196066e269257362abd63251784fbbc223521c13954f0b76432c4a4ce6437da",
+  "provision_sha256": "75bb7d0c5ecdc47d7089585fb83bc8fe0cdb5ff7a12b2277dc51d8ecf37ac1f2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12EB": {
+      "start": 0,
+      "end": 776,
+      "sha256": "75bb7d0c5ecdc47d7089585fb83bc8fe0cdb5ff7a12b2277dc51d8ecf37ac1f2"
+    },
+    "12EB(1)": {
+      "start": 62,
+      "end": 582,
+      "sha256": "76a61261d49f33b1ec9e24d4ac976556148bc19f951a9f00ee980d7b5a222bfa"
+    },
+    "12EB(2)": {
+      "start": 583,
+      "end": 776,
+      "sha256": "825d474f721f083dabe5c07ef79fb7a339f0604a3fcbfd9377e34fd887c2c614"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12eb_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "contractTerm",
+        "targetsApplication",
+        "expressExclusionOrInconsistency",
+        "targetsRight",
+        "targetsLiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractTerm"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "targetsApplication"
+                  },
+                  {
+                    "var": "expressExclusionOrInconsistency"
+                  }
+                ]
+              },
+              {
+                "var": "targetsRight"
+              },
+              {
+                "var": "targetsLiability"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A term, including an incorporated term, is void for the specified purported or actual effects. Subsection (2) qualifies the application limb.",
+      "passage_ids": [
+        "12EB(1)"
+      ]
+    },
+    {
+      "id": "asic_12eb_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "expressExclusionOrInconsistency"
+      ],
+      "formula": {
+        "var": "expressExclusionOrInconsistency"
+      },
+      "review_note": "Exclusion, restriction or modification of application requires express terms or inconsistency with the provision.",
+      "passage_ids": [
+        "12EB(2)"
+      ]
+    }
+  ]
+}

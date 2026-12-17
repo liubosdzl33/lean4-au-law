@@ -65,6 +65,8 @@ jobs:
           python3 tools/check_addon_insurance.py --check --verify-lean
           python3 tools/check_review_spec_links.py data/review_specs/asic_addon_exemptions_*.json
           python3 tools/check_addon_exemptions.py --check --verify-lean
+          python3 tools/check_review_spec_links.py data/review_specs/asic_consumer_warranties_*.json
+          python3 tools/check_financial_service_warranties.py --check --verify-lean
       - name: Check federal acquisition queue and Judiciary Act jurisdiction
         run: |
           python3 -m tools.build_federal_acquisition_queue --check

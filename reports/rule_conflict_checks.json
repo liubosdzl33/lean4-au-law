@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "e3c0961d35b3b8fd06427bf6ebdad279d609b8edcf6fcf6e19b2817f8532be9b",
+  "scenarios_sha256": "ad4866f5d10ef312b20266b1c8c954c16289cc6a411e4dd82f6cd008df25965d",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -17967,6 +17967,146 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12DZA",
           "sha256": "81ab5047e2f5ceec13923c4f60107860b3ef03b6d4e692a850f00b9cc322cfa8"
+        }
+      ]
+    },
+    {
+      "id": "asic-12eb-12ec-raw",
+      "interpretation": "A term within 12EB can also meet the conditions for 12EC protection.",
+      "expect": "overlap",
+      "assignments": 4096,
+      "enabled": 1664,
+      "barred": 192,
+      "overlap": 78,
+      "witnesses": [
+        {
+          "term": true,
+          "application": false,
+          "express": false,
+          "right": false,
+          "liability": true,
+          "financial": true,
+          "nonHousehold": true,
+          "breach": true,
+          "resupply": false,
+          "cost": true,
+          "unfair": false,
+          "sole": false
+        },
+        {
+          "term": true,
+          "application": false,
+          "express": false,
+          "right": false,
+          "liability": true,
+          "financial": true,
+          "nonHousehold": true,
+          "breach": true,
+          "resupply": false,
+          "cost": true,
+          "unfair": false,
+          "sole": true
+        },
+        {
+          "term": true,
+          "application": false,
+          "express": false,
+          "right": false,
+          "liability": true,
+          "financial": true,
+          "nonHousehold": true,
+          "breach": true,
+          "resupply": true,
+          "cost": false,
+          "unfair": false,
+          "sole": false
+        },
+        {
+          "term": true,
+          "application": false,
+          "express": false,
+          "right": false,
+          "liability": true,
+          "financial": true,
+          "nonHousehold": true,
+          "breach": true,
+          "resupply": true,
+          "cost": false,
+          "unfair": false,
+          "sole": true
+        },
+        {
+          "term": true,
+          "application": false,
+          "express": false,
+          "right": false,
+          "liability": true,
+          "financial": true,
+          "nonHousehold": true,
+          "breach": true,
+          "resupply": true,
+          "cost": true,
+          "unfair": false,
+          "sole": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12eb_void",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12EB",
+          "sha256": "f00eedacca8b80c89fbe8d7a61da00fea587fc6a7d2ebbc6bc8bfd47cc956924"
+        },
+        {
+          "id": "asic_12ec_limit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12EC",
+          "sha256": "9e217afd2977aa8b18ebe4d704f452aa12215543e37cd9dff267ebddc943ce20"
+        }
+      ]
+    },
+    {
+      "id": "asic-12eb-12ec-effective",
+      "interpretation": "A term protected on its sole void ground is not void on that ground.",
+      "expect": "disjoint",
+      "assignments": 4096,
+      "enabled": 1625,
+      "barred": 96,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12eb_void",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12EB",
+          "sha256": "f00eedacca8b80c89fbe8d7a61da00fea587fc6a7d2ebbc6bc8bfd47cc956924"
+        },
+        {
+          "id": "asic_12ec_limit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12EC",
+          "sha256": "9e217afd2977aa8b18ebe4d704f452aa12215543e37cd9dff267ebddc943ce20"
+        }
+      ]
+    },
+    {
+      "id": "asic-12ec-buyer-burden",
+      "interpretation": "The buyer establishing that reliance is not fair or reasonable removes the 12EC protection.",
+      "expect": "disjoint",
+      "assignments": 4096,
+      "enabled": 192,
+      "barred": 2048,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12ec_limit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12EC",
+          "sha256": "9e217afd2977aa8b18ebe4d704f452aa12215543e37cd9dff267ebddc943ce20"
         }
       ]
     }

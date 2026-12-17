@@ -1,7 +1,7 @@
 {
-  "manifest_sha256": "0855d4dd468b4eefd3cf049b64407351b9c9c7ef1d5c778934b96342d9904edb",
-  "ledger_sha256": "a04e343d344d80eb4a73b8b8e370fc98c8ef3bbb396f4c09a365b5702ee11998",
-  "evidence_sha256": "ec082bafa6821fd76c8f3452e108abd11b83f0ba8c6bcc9a808710906564e2cd",
+  "manifest_sha256": "d400bf564f6a678c55521271645209f4c0e64131862786089e8d6155711b713a",
+  "ledger_sha256": "2ca5b0976c228703987aa983c73d7ec7015459f74429f96bc7d35db0d2a7f02e",
+  "evidence_sha256": "9637aaefea2ab459643b695d8f74a45870d5e456223d087668d9244283aa9a15",
   "offset": 0,
   "limit": 50,
   "include_linked": false,
@@ -12,9 +12,9 @@
       "version_id": "C2026C00117",
       "units": 205,
       "statuses": {
-        "no_linked_span": 170,
+        "no_linked_span": 147,
         "partly_linked_text": 1,
-        "entire_text_linked": 34
+        "entire_text_linked": 57
       },
       "different_extractor_rule_ids": []
     },
@@ -23,9 +23,9 @@
       "version_id": "C2026C00486",
       "units": 6649,
       "statuses": {
-        "no_linked_span": 6397,
+        "no_linked_span": 6360,
         "partly_linked_text": 4,
-        "entire_text_linked": 248
+        "entire_text_linked": 285
       },
       "different_extractor_rule_ids": []
     },
@@ -34,9 +34,9 @@
       "version_id": "C2026C00545",
       "units": 14635,
       "statuses": {
-        "no_linked_span": 14179,
+        "no_linked_span": 14137,
         "partly_linked_text": 5,
-        "entire_text_linked": 451
+        "entire_text_linked": 493
       },
       "different_extractor_rule_ids": []
     },
@@ -78,9 +78,9 @@
       "version_id": "C2026C00355",
       "units": 5075,
       "statuses": {
-        "no_linked_span": 4463,
+        "no_linked_span": 4430,
         "partly_linked_text": 0,
-        "entire_text_linked": 612
+        "entire_text_linked": 645
       },
       "different_extractor_rule_ids": []
     },
@@ -111,9 +111,9 @@
       "version_id": "C2026C00471",
       "units": 13265,
       "statuses": {
-        "no_linked_span": 12998,
+        "no_linked_span": 12972,
         "partly_linked_text": 17,
-        "entire_text_linked": 250
+        "entire_text_linked": 276
       },
       "different_extractor_rule_ids": []
     },
@@ -122,9 +122,9 @@
       "version_id": "C2026C00522",
       "units": 3532,
       "statuses": {
-        "no_linked_span": 3234,
+        "no_linked_span": 3199,
         "partly_linked_text": 0,
-        "entire_text_linked": 298
+        "entire_text_linked": 333
       },
       "different_extractor_rule_ids": []
     },
@@ -235,6 +235,39 @@
         "no_linked_span": 483,
         "partly_linked_text": 0,
         "entire_text_linked": 6
+      },
+      "different_extractor_rule_ids": []
+    },
+    {
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "units": 355,
+      "statuses": {
+        "no_linked_span": 346,
+        "partly_linked_text": 0,
+        "entire_text_linked": 9
+      },
+      "different_extractor_rule_ids": []
+    },
+    {
+      "source_key": "crimes-act-1914",
+      "version_id": "C2026C00528",
+      "units": 2286,
+      "statuses": {
+        "no_linked_span": 2276,
+        "partly_linked_text": 0,
+        "entire_text_linked": 10
+      },
+      "different_extractor_rule_ids": []
+    },
+    {
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "version_id": "C2026C00504",
+      "units": 1852,
+      "statuses": {
+        "no_linked_span": 1764,
+        "partly_linked_text": 0,
+        "entire_text_linked": 88
       },
       "different_extractor_rule_ids": []
     }
@@ -661,6 +694,66 @@
       "unlocalized_rule_ids": []
     },
     {
+      "id": "65096cf61cc15df3c24acd8163a890f8c0e42171b89a2f969dcfb858c933e41a",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "source_url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:78ca0298c4183db999b74840d3cf66a2108deb83aecced4dde4cdccef34259cc",
+      "provision_sha256": "5baa8c6796754d09dcadf6467e01f4f2590c3b804011eb467504006df6abb065",
+      "extractor_version": 5,
+      "locator": "Part I — Preliminary / section 1 Short title",
+      "unit": "1",
+      "start": 14,
+      "end": 63,
+      "text_sha256": "c98e1b2c490460f9a73afb6ceb914253292a0d77af6bbbd42b0fa0f4154f11ec",
+      "status": "no_linked_span",
+      "span_rule_ids": [],
+      "linked_ranges": [],
+      "unlocalized_rule_ids": []
+    },
+    {
+      "id": "2acbf2832e85cd7890da36723c9723190969dc9cb07950c8e7ae776a41430a46",
+      "source_key": "crimes-act-1914",
+      "version_id": "C2026C00528",
+      "source_sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+      "source_url": "https://www.legislation.gov.au/C1914A00012/2026-12-06/2026-12-06/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:9718d70a38edc2bc43ccd535bddeabdd7a9fe898b769107a13c72e5b1398489a",
+      "provision_sha256": "24b75d032012806253a170d70f0862f047a60a010be7171305f8dbd38443b289",
+      "extractor_version": 5,
+      "locator": "Part I — Preliminary / section 1 Short title",
+      "unit": "1",
+      "start": 14,
+      "end": 60,
+      "text_sha256": "ee59521b62bb67db493462c39a503a776e7ffd0e72ff4131dd1184bef5f1a55a",
+      "status": "no_linked_span",
+      "span_rule_ids": [],
+      "linked_ranges": [],
+      "unlocalized_rule_ids": []
+    },
+    {
+      "id": "4442e4aa84c9f3c299748581cfe8e971b799ffd83ea75cb7f6c5f1ff0296e933",
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "version_id": "C2026C00504",
+      "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+      "source_url": "https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:6a9ee62ca470f0c9831ed4ddfda669de03503546f80fd36e31650a6b6c1d8d85",
+      "provision_sha256": "019bb9c3b1ec4a13475c2af6782f2e25cc92ef3206512214665f4450f70bc38d",
+      "extractor_version": 5,
+      "locator": "Part 1 — Preliminary / Division 1 — Objects / section 1 Objects",
+      "unit": "1(1)",
+      "start": 10,
+      "end": 505,
+      "text_sha256": "494203e20a5d3d695411391d397c8d04f79ac773d61d9f9f3805d7ac934a1a14",
+      "status": "no_linked_span",
+      "span_rule_ids": [],
+      "linked_ranges": [],
+      "unlocalized_rule_ids": []
+    },
+    {
       "id": "8bda79586057d2524eb9f9dc3253086aa4d55906f930e539d1ccd813c803147b",
       "source_key": "acts-interpretation-act-1901",
       "version_id": "C2026C00117",
@@ -1081,6 +1174,66 @@
       "unlocalized_rule_ids": []
     },
     {
+      "id": "fde1e43aefca9d6194498f2be4a1b6574b6db19ec70a991c651e8ac3b72daaee",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "source_url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:7a6a19e19b89e2f553a015c12824187751b67210e1e3bea4cad25d6b6a3f96dc",
+      "provision_sha256": "aac6401edc129fea9f41d1886bbd89d8ba819ea0c40bd3aeeb0f5d1bcaebe7c0",
+      "extractor_version": 5,
+      "locator": "Part I — Preliminary / section 2 Interpretation",
+      "unit": "2",
+      "start": 17,
+      "end": 1433,
+      "text_sha256": "3bb7663510427f5061442aaaafe628ac2317a87012c55e518543d86247ff394d",
+      "status": "no_linked_span",
+      "span_rule_ids": [],
+      "linked_ranges": [],
+      "unlocalized_rule_ids": []
+    },
+    {
+      "id": "e1a71d73038b9edb423a13024d8cc31c1805dabebbff0a04537c5aebf1f7f9b0",
+      "source_key": "crimes-act-1914",
+      "version_id": "C2026C00528",
+      "source_sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+      "source_url": "https://www.legislation.gov.au/C1914A00012/2026-12-06/2026-12-06/text/original/epub",
+      "provision": "3",
+      "provision_key": "v3:02f946b9ef180a1709fc5c229a64b93613abd45bd4ed0dedae38cc4685c3bab8",
+      "provision_sha256": "3375e8e4036912943394872fbeac7e57b5514ef92ac7a3a28f90b8c9c7b31101",
+      "extractor_version": 5,
+      "locator": "Part I — Preliminary / section 3 Interpretation",
+      "unit": "3(1)",
+      "start": 17,
+      "end": 15431,
+      "text_sha256": "cf9f61f5e813debef41b4eecc93aa825ef5482d6bfdc8a9812d85f0842d97b70",
+      "status": "no_linked_span",
+      "span_rule_ids": [],
+      "linked_ranges": [],
+      "unlocalized_rule_ids": []
+    },
+    {
+      "id": "b79e02e2c703fa2a276d5dae2b875020042c993e36bd7bc170071bbb95ccd42d",
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "version_id": "C2026C00504",
+      "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+      "source_url": "https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:6a9ee62ca470f0c9831ed4ddfda669de03503546f80fd36e31650a6b6c1d8d85",
+      "provision_sha256": "019bb9c3b1ec4a13475c2af6782f2e25cc92ef3206512214665f4450f70bc38d",
+      "extractor_version": 5,
+      "locator": "Part 1 — Preliminary / Division 1 — Objects / section 1 Objects",
+      "unit": "1(2)",
+      "start": 505,
+      "end": 1459,
+      "text_sha256": "5fa1beb08bb2395aa8f464e54c640d6859fbafdff4b22ba825455a426748b42a",
+      "status": "no_linked_span",
+      "span_rule_ids": [],
+      "linked_ranges": [],
+      "unlocalized_rule_ids": []
+    },
+    {
       "id": "b21a1aade641757228ba61a4651047d3a10c19044d139b8a405ce1a158b0db87",
       "source_key": "acts-interpretation-act-1901",
       "version_id": "C2026C00117",
@@ -1115,126 +1268,6 @@
       "start": 67,
       "end": 312,
       "text_sha256": "bfa02e6890829ff8d97c411e2df91bf344510fbac7a312d8e1dcbe9715a9fb4e",
-      "status": "no_linked_span",
-      "span_rule_ids": [],
-      "linked_ranges": [],
-      "unlocalized_rule_ids": []
-    },
-    {
-      "id": "401843877fccef3d2e98a58966c5fdbb49efb6f8e487801ea227edfc19faf922",
-      "source_key": "corporations-act-2001",
-      "version_id": "C2026C00545",
-      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
-      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
-      "provision": "3",
-      "provision_key": "v3:c16886202f9be97034f451ca47e4592d793d4b4f88fa536367aad7b489c8f210",
-      "provision_sha256": "93c83dee1757049bfe2a3f9ec411f4e6cd438457427a7ce9642d65d4ceb473c1",
-      "extractor_version": 5,
-      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 3 Constitutional basis for this Act",
-      "unit": "3(1)",
-      "start": 36,
-      "end": 742,
-      "text_sha256": "e60755096ddd81f0ea26dd1c25c22017b8946fcbf1f923b013c064845fb53a51",
-      "status": "no_linked_span",
-      "span_rule_ids": [],
-      "linked_ranges": [],
-      "unlocalized_rule_ids": []
-    },
-    {
-      "id": "4ef712e4764208c60bdf6d9cde564672def613d555b35ba754de369eda4003aa",
-      "source_key": "corporations-regulations-2001",
-      "version_id": "F2026C00854",
-      "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
-      "source_url": "https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub",
-      "provision": "1.0.02",
-      "provision_key": "v3:58ecc699168e9c7745344abdbfb8d6d0075bfff3748084e3a853624aff679f64",
-      "provision_sha256": "6579df4bfd200d557857c93936161d7a7943d9f34c09c1a4cc518db32c17b696",
-      "extractor_version": 5,
-      "locator": "Chapter 1 — Introductory / Part 1.0 — Miscellaneous / section 1.0.02 Definitions",
-      "unit": "1.0.02(1)",
-      "start": 241,
-      "end": 17931,
-      "text_sha256": "dda37ea117f999379c866aa90ddd12292365a00ca586b0c813c06cbe965ebe91",
-      "status": "no_linked_span",
-      "span_rule_ids": [],
-      "linked_ranges": [],
-      "unlocalized_rule_ids": []
-    },
-    {
-      "id": "daa7987aff08de4f73365e5c519d21c713098a1b40b648b33b1713a18bccaeca",
-      "source_key": "criminal-code-act-1995",
-      "version_id": "C2026C00550",
-      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
-      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
-      "provision": "2",
-      "provision_key": "v3:39877db5e8c12ae8f7d2a27e388a987c6b421de46cb14d8277a6d1d55cc15c48",
-      "provision_sha256": "30faacd5f02f941857fb9125fd9da81bd65b7a7092b64f05f31abb28e6acd7b3",
-      "extractor_version": 5,
-      "locator": "section 2 Commencement",
-      "unit": "2(2)",
-      "start": 103,
-      "end": 312,
-      "text_sha256": "2d2eee6f9faca06c6f73e58b499560f275e2953b0edad2be53ce34a95ab0cbba",
-      "status": "no_linked_span",
-      "span_rule_ids": [],
-      "linked_ranges": [],
-      "unlocalized_rule_ids": []
-    },
-    {
-      "id": "1b74a5bf4646ff1693d0bdc6fcab3c65c79c9228d2ddcb3dcac3b0b0fa9d443a",
-      "source_key": "evidence-act-1995",
-      "version_id": "C2025C00340",
-      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
-      "source_url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
-      "provision": "2",
-      "provision_key": "v3:2b559f99ebd9df52266dc4242ebd1737af898bdb0b72113395ea459877bc5941",
-      "provision_sha256": "a220c841b91d5c495eeea2ac690cf01ca114a51617ff01bd20a90784ed52f6ff",
-      "extractor_version": 5,
-      "locator": "Chapter 1 — Preliminary / Part 1.1 — Formal matters / section 2 Commencement",
-      "unit": "2(2)",
-      "start": 136,
-      "end": 259,
-      "text_sha256": "1559af16e1a3797502f5defb821ad0638b058a7a9aef73c4435c8595b64ec926",
-      "status": "no_linked_span",
-      "span_rule_ids": [],
-      "linked_ranges": [],
-      "unlocalized_rule_ids": []
-    },
-    {
-      "id": "d95d14af4936dcd6dbc106033cb1d2fc50f474a0a16ecf1129239774eabd96c8",
-      "source_key": "fair-work-act-2009",
-      "version_id": "C2026C00355",
-      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
-      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
-      "provision": "2",
-      "provision_key": "v3:ff1efa0cddc3c12d75246ec174adc0bbcb502ee22d361339d420298d4a6dad20",
-      "provision_sha256": "5a79d7d32499f075ee97b1822268f9f095d6747324e938962a2c3b46861c5cb9",
-      "extractor_version": 5,
-      "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 1 — Preliminary / section 2 Commencement",
-      "unit": "2(2)",
-      "start": 2515,
-      "end": 2693,
-      "text_sha256": "5e0f60d8c6f51d34984b51f9f8d626e18287340cf52793b95921fe23f7c4451c",
-      "status": "no_linked_span",
-      "span_rule_ids": [],
-      "linked_ranges": [],
-      "unlocalized_rule_ids": []
-    },
-    {
-      "id": "90ad42a1cf451ab7efc138f7861f8220b4b52a1f43e05dd4d34be54a50588a6f",
-      "source_key": "family-law-act-1975",
-      "version_id": "C2025C00341",
-      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
-      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
-      "provision": "3",
-      "provision_key": "v3:20f91ef095dc0779da0410ad7c02cb1d413e442258855f2c9ff7b4746d59cd00",
-      "provision_sha256": "2f91f6b46f57d965d1614540e3ac2cabab77efe2a2384d10fabe76bc637e1fd8",
-      "extractor_version": 5,
-      "locator": "Part I — Preliminary / section 3 Repeal and saving",
-      "unit": "3(1)",
-      "start": 20,
-      "end": 140,
-      "text_sha256": "6a0d1388885febba278c95efd8f07c2c5649306ba38d02fec61fdc9821fadfc2",
       "status": "no_linked_span",
       "span_rule_ids": [],
       "linked_ranges": [],

@@ -1,0 +1,50 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12EA",
+  "provision_key": "v3:b329a59219801f4dc14d0b06203f842d244445a89a8a75bf9c7e2aa09550faba",
+  "provision_sha256": "5648a8a5a549a21348f4d61aa1c3ab798d90f33df7006f97dafc1eb390a65289",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12EA": {
+      "start": 0,
+      "end": 638,
+      "sha256": "5648a8a5a549a21348f4d61aa1c3ab798d90f33df7006f97dafc1eb390a65289"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12ea_conflict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "consumerFinancialServicesContract",
+        "australianProperLawButForForeignTerm",
+        "substitutionTerm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerFinancialServicesContract"
+          },
+          {
+            "or": [
+              {
+                "var": "australianProperLawButForForeignTerm"
+              },
+              {
+                "var": "substitutionTerm"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The subdivision applies despite the term where either the Australian proper-law counterfactual or the specified substitution term is present.",
+      "passage_ids": [
+        "12EA"
+      ]
+    }
+  ]
+}

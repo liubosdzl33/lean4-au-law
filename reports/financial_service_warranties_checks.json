@@ -1,0 +1,69 @@
+{
+  "model_sha256": "004ce0b827cf39cefa231a6d43c562694c15151b7d4abf67592b5b8380d1286d",
+  "spec_sha256": {
+    "12EA": "42a05d3bed82132c2fedddd69ae77812d802165d5be8aa5804e31973b0837fa3",
+    "12EB": "ace695c53ee6fdb0b07e351b79a247f13d08c331ab1b3b134474eb3c1fb7bbd4",
+    "12EC": "ef7b26e79a8052a0c9a9e54f7b02cf50e68fe747523e467d46281ac76c9eb0e8",
+    "12ED": "7f8aa6e096a61e3a5650424570d3c39a73697a5b020d4382865d68b28ae5ddb0"
+  },
+  "draft_sha256": "506fa0e0b7efb86f86f772235c8a91f8f371bd760bd2a9a2a817c046f710643e",
+  "checks": [
+    {
+      "scenario": "choice-of-law",
+      "assignments": 64
+    },
+    {
+      "scenario": "basic-warranty",
+      "assignments": 64
+    },
+    {
+      "scenario": "purpose-warranty",
+      "assignments": 64
+    },
+    {
+      "scenario": "term-void",
+      "assignments": 32
+    },
+    {
+      "scenario": "limit-protection",
+      "assignments": 64
+    },
+    {
+      "scenario": "considerations",
+      "assignments": 16
+    },
+    {
+      "scenario": "state-law",
+      "assignments": 8
+    },
+    {
+      "scenario": "void-after-limitation",
+      "assignments": 4096
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "12EA",
+      "note": "The draft misses the separate substitution limb for State or Territory law."
+    },
+    {
+      "provision": "12EB",
+      "note": "The draft misses rights and breach liability and reverses the express-or-inconsistent qualification."
+    },
+    {
+      "provision": "12EC",
+      "note": "The draft misses the buyer's burden and the protection limited to the specified ground."
+    },
+    {
+      "provision": "12ED",
+      "note": "The draft misses the independent care, skill and materials warranties and the commencement condition."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2430,
+    "generated_tokens": 675,
+    "load_duration_ns": 517999475,
+    "total_duration_ns": 7869551355
+  },
+  "limits": "Legal classifications and findings are supplied. Finite cases test the encoding, not legal fidelity."
+}

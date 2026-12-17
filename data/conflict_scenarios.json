@@ -30077,6 +30077,230 @@
       },
       "expect": "disjoint",
       "interpretation": "The specified order excludes the exemption-condition screen under 12DZA(2)."
+    },
+    {
+      "id": "asic-12eb-12ec-raw",
+      "variables": [
+        "term",
+        "application",
+        "express",
+        "right",
+        "liability",
+        "financial",
+        "nonHousehold",
+        "breach",
+        "resupply",
+        "cost",
+        "unfair",
+        "sole"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12eb_void",
+          "inputs": {
+            "contractTerm": {
+              "var": "term"
+            },
+            "targetsApplication": {
+              "var": "application"
+            },
+            "expressExclusionOrInconsistency": {
+              "var": "express"
+            },
+            "targetsRight": {
+              "var": "right"
+            },
+            "targetsLiability": {
+              "var": "liability"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12ec_limit",
+          "inputs": {
+            "financialServicesContract": {
+              "var": "financial"
+            },
+            "nonHouseholdKind": {
+              "var": "nonHousehold"
+            },
+            "supplierBreachLiability": {
+              "var": "breach"
+            },
+            "limitsToResupply": {
+              "var": "resupply"
+            },
+            "limitsToCost": {
+              "var": "cost"
+            },
+            "buyerEstablishesUnfairOrUnreasonable": {
+              "var": "unfair"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A term within 12EB can also meet the conditions for 12EC protection."
+    },
+    {
+      "id": "asic-12eb-12ec-effective",
+      "variables": [
+        "term",
+        "application",
+        "express",
+        "right",
+        "liability",
+        "financial",
+        "nonHousehold",
+        "breach",
+        "resupply",
+        "cost",
+        "unfair",
+        "sole"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12eb_void",
+              "inputs": {
+                "contractTerm": {
+                  "var": "term"
+                },
+                "targetsApplication": {
+                  "var": "application"
+                },
+                "expressExclusionOrInconsistency": {
+                  "var": "express"
+                },
+                "targetsRight": {
+                  "var": "right"
+                },
+                "targetsLiability": {
+                  "var": "liability"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "rule": {
+                    "id": "asic_12ec_limit",
+                    "inputs": {
+                      "financialServicesContract": {
+                        "var": "financial"
+                      },
+                      "nonHouseholdKind": {
+                        "var": "nonHousehold"
+                      },
+                      "supplierBreachLiability": {
+                        "var": "breach"
+                      },
+                      "limitsToResupply": {
+                        "var": "resupply"
+                      },
+                      "limitsToCost": {
+                        "var": "cost"
+                      },
+                      "buyerEstablishesUnfairOrUnreasonable": {
+                        "var": "unfair"
+                      }
+                    }
+                  }
+                },
+                {
+                  "var": "sole"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "barred": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12ec_limit",
+              "inputs": {
+                "financialServicesContract": {
+                  "var": "financial"
+                },
+                "nonHouseholdKind": {
+                  "var": "nonHousehold"
+                },
+                "supplierBreachLiability": {
+                  "var": "breach"
+                },
+                "limitsToResupply": {
+                  "var": "resupply"
+                },
+                "limitsToCost": {
+                  "var": "cost"
+                },
+                "buyerEstablishesUnfairOrUnreasonable": {
+                  "var": "unfair"
+                }
+              }
+            }
+          },
+          {
+            "var": "sole"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A term protected on its sole void ground is not void on that ground."
+    },
+    {
+      "id": "asic-12ec-buyer-burden",
+      "variables": [
+        "term",
+        "application",
+        "express",
+        "right",
+        "liability",
+        "financial",
+        "nonHousehold",
+        "breach",
+        "resupply",
+        "cost",
+        "unfair",
+        "sole"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12ec_limit",
+          "inputs": {
+            "financialServicesContract": {
+              "var": "financial"
+            },
+            "nonHouseholdKind": {
+              "var": "nonHousehold"
+            },
+            "supplierBreachLiability": {
+              "var": "breach"
+            },
+            "limitsToResupply": {
+              "var": "resupply"
+            },
+            "limitsToCost": {
+              "var": "cost"
+            },
+            "buyerEstablishesUnfairOrUnreasonable": {
+              "var": "unfair"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "unfair"
+      },
+      "expect": "disjoint",
+      "interpretation": "The buyer establishing that reliance is not fair or reasonable removes the 12EC protection."
     }
   ]
 }

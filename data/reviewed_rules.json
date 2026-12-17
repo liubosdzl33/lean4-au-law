@@ -161428,6 +161428,314 @@
       "excerpt_sha256": "c4b06686a6baf0a621be221421342ca7fb6bddabeaa845d237a313453bd281e4",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DZA Contravention of conditions on exemption / subsection (1)"
+    },
+    {
+      "id": "asic_12ea_conflict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subdivision applies despite the term where either the Australian proper-law counterfactual or the specified substitution term is present.",
+      "boolean_inputs": [
+        "consumerFinancialServicesContract",
+        "australianProperLawButForForeignTerm",
+        "substitutionTerm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerFinancialServicesContract"
+          },
+          {
+            "or": [
+              {
+                "var": "australianProperLawButForForeignTerm"
+              },
+              {
+                "var": "substitutionTerm"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12EA",
+      "provision_key": "v3:b329a59219801f4dc14d0b06203f842d244445a89a8a75bf9c7e2aa09550faba",
+      "extractor_version": 5,
+      "excerpt_sha256": "5648a8a5a549a21348f4d61aa1c3ab798d90f33df7006f97dafc1eb390a65289",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EA Conflict of laws"
+    },
+    {
+      "id": "asic_12eb_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term, including an incorporated term, is void for the specified purported or actual effects. Subsection (2) qualifies the application limb.",
+      "boolean_inputs": [
+        "contractTerm",
+        "targetsApplication",
+        "expressExclusionOrInconsistency",
+        "targetsRight",
+        "targetsLiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractTerm"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "targetsApplication"
+                  },
+                  {
+                    "var": "expressExclusionOrInconsistency"
+                  }
+                ]
+              },
+              {
+                "var": "targetsRight"
+              },
+              {
+                "var": "targetsLiability"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12EB",
+      "provision_key": "v3:a196066e269257362abd63251784fbbc223521c13954f0b76432c4a4ce6437da",
+      "extractor_version": 5,
+      "excerpt_sha256": "75bb7d0c5ecdc47d7089585fb83bc8fe0cdb5ff7a12b2277dc51d8ecf37ac1f2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EB Application of provisions not to be excluded or modified / subsection (1)"
+    },
+    {
+      "id": "asic_12eb_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclusion, restriction or modification of application requires express terms or inconsistency with the provision.",
+      "boolean_inputs": [
+        "expressExclusionOrInconsistency"
+      ],
+      "formula": {
+        "var": "expressExclusionOrInconsistency"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12EB",
+      "provision_key": "v3:a196066e269257362abd63251784fbbc223521c13954f0b76432c4a4ce6437da",
+      "extractor_version": 5,
+      "excerpt_sha256": "75bb7d0c5ecdc47d7089585fb83bc8fe0cdb5ff7a12b2277dc51d8ecf37ac1f2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EB Application of provisions not to be excluded or modified / subsection (2)"
+    },
+    {
+      "id": "asic_12ec_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified limitation alone does not void the term under 12EB, subject to the buyer establishing unfairness or unreasonableness under subsection (2).",
+      "boolean_inputs": [
+        "financialServicesContract",
+        "nonHouseholdKind",
+        "supplierBreachLiability",
+        "limitsToResupply",
+        "limitsToCost",
+        "buyerEstablishesUnfairOrUnreasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "financialServicesContract"
+          },
+          {
+            "var": "nonHouseholdKind"
+          },
+          {
+            "var": "supplierBreachLiability"
+          },
+          {
+            "or": [
+              {
+                "var": "limitsToResupply"
+              },
+              {
+                "var": "limitsToCost"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "buyerEstablishesUnfairOrUnreasonable"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12EC",
+      "provision_key": "v3:433c0ef1431ed8b86d8fe179beb2f9f10de643c2505e5825e0c9657bb05d1465",
+      "extractor_version": 5,
+      "excerpt_sha256": "3a53f8cba3c300f072204eeea698bf8339c83c7aa8e2126b68c3922908b27429",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EC Limitation of liability for breach of certain conditions or warranties / subsection (1)"
+    },
+    {
+      "id": "asic_12ec_buyer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recipient must establish that reliance is not fair or reasonable for subsection (1) to cease to apply.",
+      "boolean_inputs": [
+        "buyerEstablishesUnfairOrUnreasonable"
+      ],
+      "formula": {
+        "var": "buyerEstablishesUnfairOrUnreasonable"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12EC",
+      "provision_key": "v3:433c0ef1431ed8b86d8fe179beb2f9f10de643c2505e5825e0c9657bb05d1465",
+      "extractor_version": 5,
+      "excerpt_sha256": "3a53f8cba3c300f072204eeea698bf8339c83c7aa8e2126b68c3922908b27429",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EC Limitation of liability for breach of certain conditions or warranties / subsection (2)"
+    },
+    {
+      "id": "asic_12ec_considerations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must consider all circumstances and the listed matters, including alternative supply, inducement, knowledge, custom and prior dealings. The factors need not favour the supplier.",
+      "boolean_inputs": [
+        "allCircumstances",
+        "relativeBargaining",
+        "includingInducementOrAlternatives",
+        "knowledgeOfExistenceAndExtent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allCircumstances"
+          },
+          {
+            "var": "relativeBargaining"
+          },
+          {
+            "var": "includingInducementOrAlternatives"
+          },
+          {
+            "var": "knowledgeOfExistenceAndExtent"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12EC",
+      "provision_key": "v3:433c0ef1431ed8b86d8fe179beb2f9f10de643c2505e5825e0c9657bb05d1465",
+      "extractor_version": 5,
+      "excerpt_sha256": "3a53f8cba3c300f072204eeea698bf8339c83c7aa8e2126b68c3922908b27429",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EC Limitation of liability for breach of certain conditions or warranties / subsection (3)"
+    },
+    {
+      "id": "asic_12ed_basic",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Every qualifying contract implies due care and skill for services and reasonable fitness of associated materials, subject to subsection (3).",
+      "boolean_inputs": [
+        "financialServicesConsumerBusinessContract",
+        "notInsurance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "financialServicesConsumerBusinessContract"
+          },
+          {
+            "var": "notInsurance"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12ED",
+      "provision_key": "v3:4dd0018f5511e27034975b2b84c0977dda130317ef7e4e65cd37481d260922d0",
+      "extractor_version": 5,
+      "excerpt_sha256": "355bc2cdea5b8e2b6841864f44a729f5e2ed7ead27757dd625acf7dae4080a16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12ED Warranties in relation to the supply of financial services / subsection (1)"
+    },
+    {
+      "id": "asic_12ed_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Express or implied communication of purpose or desired result implies the relevant fitness or result warranty for services and materials unless reliance is absent or unreasonable.",
+      "boolean_inputs": [
+        "financialServicesConsumerBusinessSupply",
+        "notInsurance",
+        "purposeOrResultMadeKnown",
+        "consumerDoesNotOrUnreasonablyRelies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "financialServicesConsumerBusinessSupply"
+          },
+          {
+            "var": "notInsurance"
+          },
+          {
+            "var": "purposeOrResultMadeKnown"
+          },
+          {
+            "not": {
+              "var": "consumerDoesNotOrUnreasonablyRelies"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12ED",
+      "provision_key": "v3:4dd0018f5511e27034975b2b84c0977dda130317ef7e4e65cd37481d260922d0",
+      "extractor_version": 5,
+      "excerpt_sha256": "355bc2cdea5b8e2b6841864f44a729f5e2ed7ead27757dd625acf7dae4080a16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12ED Warranties in relation to the supply of financial services / subsection (2)"
+    },
+    {
+      "id": "asic_12ed_state_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State or Territory law limits or precludes liability and recovery in the same way as for another contract term when the conditions apply.",
+      "boolean_inputs": [
+        "breachOfSectionWarranty",
+        "contractAfterCommencement",
+        "stateOrTerritoryProperLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "breachOfSectionWarranty"
+          },
+          {
+            "var": "contractAfterCommencement"
+          },
+          {
+            "var": "stateOrTerritoryProperLaw"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12ED",
+      "provision_key": "v3:4dd0018f5511e27034975b2b84c0977dda130317ef7e4e65cd37481d260922d0",
+      "extractor_version": 5,
+      "excerpt_sha256": "355bc2cdea5b8e2b6841864f44a729f5e2ed7ead27757dd625acf7dae4080a16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12ED Warranties in relation to the supply of financial services / subsection (2A)"
+    },
+    {
+      "id": "asic_12ed_insurance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Services provided, granted or conferred or to be so provided under an insurance contract are excluded from this section.",
+      "boolean_inputs": [
+        "providedOrToBeProvidedUnderInsurance"
+      ],
+      "formula": {
+        "var": "providedOrToBeProvidedUnderInsurance"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12ED",
+      "provision_key": "v3:4dd0018f5511e27034975b2b84c0977dda130317ef7e4e65cd37481d260922d0",
+      "extractor_version": 5,
+      "excerpt_sha256": "355bc2cdea5b8e2b6841864f44a729f5e2ed7ead27757dd625acf7dae4080a16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12ED Warranties in relation to the supply of financial services / subsection (3)"
     }
   ]
 }

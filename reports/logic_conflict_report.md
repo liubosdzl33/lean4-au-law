@@ -4997,3 +4997,13 @@ amounts, and exemption combinations. Three new
 [interaction checks](rule_conflict_checks.json) verify the order override
 and adviser exclusion. The model keeps instrument applicability and
 criminal responsibility as separate findings.
+
+## ASIC financial services warranties
+
+The [warranties model](../docs/FINANCIAL_SERVICE_WARRANTIES.md) adds
+sections 12EA–12ED. The [interaction checks](rule_conflict_checks.json)
+show that section 12EB invalidity and section 12EC protection can coincide
+before the limitation is applied. Protection removes invalidity only where
+the specified limitation is the sole ground. The buyer's established
+unfairness or unreasonableness excludes that protection. These results
+depend on the supplied findings.

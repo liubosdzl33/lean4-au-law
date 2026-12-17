@@ -1,0 +1,125 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12EC",
+  "provision_key": "v3:433c0ef1431ed8b86d8fe179beb2f9f10de643c2505e5825e0c9657bb05d1465",
+  "provision_sha256": "3a53f8cba3c300f072204eeea698bf8339c83c7aa8e2126b68c3922908b27429",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12EC": {
+      "start": 0,
+      "end": 1710,
+      "sha256": "3a53f8cba3c300f072204eeea698bf8339c83c7aa8e2126b68c3922908b27429"
+    },
+    "12EC(1)": {
+      "start": 76,
+      "end": 527,
+      "sha256": "d2043920440d4da9e1e553ce8ad552901ca086827d5b72bbe1abae8b616658ab"
+    },
+    "12EC(2)": {
+      "start": 528,
+      "end": 747,
+      "sha256": "0e83c9b264ec369a7ac921fb5f7320ed3d9eb40743a822bf8de02c2ef2d37ae3"
+    },
+    "12EC(3)": {
+      "start": 748,
+      "end": 1710,
+      "sha256": "8c45f330d244094cfb64f76decf10e1791789707159568920ea5554e49dc5c63"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12ec_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "financialServicesContract",
+        "nonHouseholdKind",
+        "supplierBreachLiability",
+        "limitsToResupply",
+        "limitsToCost",
+        "buyerEstablishesUnfairOrUnreasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "financialServicesContract"
+          },
+          {
+            "var": "nonHouseholdKind"
+          },
+          {
+            "var": "supplierBreachLiability"
+          },
+          {
+            "or": [
+              {
+                "var": "limitsToResupply"
+              },
+              {
+                "var": "limitsToCost"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "buyerEstablishesUnfairOrUnreasonable"
+            }
+          }
+        ]
+      },
+      "review_note": "The specified limitation alone does not void the term under 12EB, subject to the buyer establishing unfairness or unreasonableness under subsection (2).",
+      "passage_ids": [
+        "12EC(1)"
+      ]
+    },
+    {
+      "id": "asic_12ec_buyer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "buyerEstablishesUnfairOrUnreasonable"
+      ],
+      "formula": {
+        "var": "buyerEstablishesUnfairOrUnreasonable"
+      },
+      "review_note": "The recipient must establish that reliance is not fair or reasonable for subsection (1) to cease to apply.",
+      "passage_ids": [
+        "12EC(2)"
+      ]
+    },
+    {
+      "id": "asic_12ec_considerations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "allCircumstances",
+        "relativeBargaining",
+        "includingInducementOrAlternatives",
+        "knowledgeOfExistenceAndExtent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allCircumstances"
+          },
+          {
+            "var": "relativeBargaining"
+          },
+          {
+            "var": "includingInducementOrAlternatives"
+          },
+          {
+            "var": "knowledgeOfExistenceAndExtent"
+          }
+        ]
+      },
+      "review_note": "The court must consider all circumstances and the listed matters, including alternative supply, inducement, knowledge, custom and prior dealings. The factors need not favour the supplier.",
+      "passage_ids": [
+        "12EC(3)"
+      ]
+    }
+  ]
+}

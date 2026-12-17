@@ -1528,6 +1528,216 @@ theorem asic_12dza_condition_depends_on_conditionContravened :
 theorem asic_12dza_condition_rejecting_assignment :
     asic_12dza_condition false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. The subdivision applies despite the term where either the Australian proper-law counterfactual or the specified substitution term is present.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EA Conflict of laws.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 5648a8a5a549a21348f4d61aa1c3ab798d90f33df7006f97dafc1eb390a65289. -/
+def asic_12ea_conflict (consumerFinancialServicesContract australianProperLawButForForeignTerm substitutionTerm : Bool) : Bool :=
+  (consumerFinancialServicesContract && (australianProperLawButForForeignTerm || substitutionTerm))
+theorem asic_12ea_conflict_satisfying_assignment :
+    asic_12ea_conflict true false true = true := rfl
+theorem asic_12ea_conflict_depends_on_consumerFinancialServicesContract :
+    (asic_12ea_conflict false false true = false) ∧
+      asic_12ea_conflict true false true = true := by constructor <;> rfl
+theorem asic_12ea_conflict_depends_on_australianProperLawButForForeignTerm :
+    (asic_12ea_conflict true false false = false) ∧
+      asic_12ea_conflict true true false = true := by constructor <;> rfl
+theorem asic_12ea_conflict_depends_on_substitutionTerm :
+    (asic_12ea_conflict true false false = false) ∧
+      asic_12ea_conflict true false true = true := by constructor <;> rfl
+theorem asic_12ea_conflict_rejecting_assignment :
+    asic_12ea_conflict false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A term, including an incorporated term, is void for the specified purported or actual effects. Subsection (2) qualifies the application limb.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EB Application of provisions not to be excluded or modified / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 75bb7d0c5ecdc47d7089585fb83bc8fe0cdb5ff7a12b2277dc51d8ecf37ac1f2. -/
+def asic_12eb_void (contractTerm targetsApplication expressExclusionOrInconsistency targetsRight targetsLiability : Bool) : Bool :=
+  (contractTerm && ((targetsApplication && expressExclusionOrInconsistency) || targetsRight || targetsLiability))
+theorem asic_12eb_void_satisfying_assignment :
+    asic_12eb_void true false false false true = true := rfl
+theorem asic_12eb_void_depends_on_contractTerm :
+    (asic_12eb_void false false false false true = false) ∧
+      asic_12eb_void true false false false true = true := by constructor <;> rfl
+theorem asic_12eb_void_depends_on_targetsApplication :
+    (asic_12eb_void true false true false false = false) ∧
+      asic_12eb_void true true true false false = true := by constructor <;> rfl
+theorem asic_12eb_void_depends_on_expressExclusionOrInconsistency :
+    (asic_12eb_void true true false false false = false) ∧
+      asic_12eb_void true true true false false = true := by constructor <;> rfl
+theorem asic_12eb_void_depends_on_targetsRight :
+    (asic_12eb_void true false false false false = false) ∧
+      asic_12eb_void true false false true false = true := by constructor <;> rfl
+theorem asic_12eb_void_depends_on_targetsLiability :
+    (asic_12eb_void true false false false false = false) ∧
+      asic_12eb_void true false false false true = true := by constructor <;> rfl
+theorem asic_12eb_void_rejecting_assignment :
+    asic_12eb_void false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Exclusion, restriction or modification of application requires express terms or inconsistency with the provision.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EB Application of provisions not to be excluded or modified / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 75bb7d0c5ecdc47d7089585fb83bc8fe0cdb5ff7a12b2277dc51d8ecf37ac1f2. -/
+def asic_12eb_application (expressExclusionOrInconsistency : Bool) : Bool :=
+  expressExclusionOrInconsistency
+theorem asic_12eb_application_satisfying_assignment :
+    asic_12eb_application true = true := rfl
+theorem asic_12eb_application_depends_on_expressExclusionOrInconsistency :
+    (asic_12eb_application false = false) ∧
+      asic_12eb_application true = true := by constructor <;> rfl
+theorem asic_12eb_application_rejecting_assignment :
+    asic_12eb_application false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified limitation alone does not void the term under 12EB, subject to the buyer establishing unfairness or unreasonableness under subsection (2).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EC Limitation of liability for breach of certain conditions or warranties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3a53f8cba3c300f072204eeea698bf8339c83c7aa8e2126b68c3922908b27429. -/
+def asic_12ec_limit (financialServicesContract nonHouseholdKind supplierBreachLiability limitsToResupply limitsToCost buyerEstablishesUnfairOrUnreasonable : Bool) : Bool :=
+  (financialServicesContract && nonHouseholdKind && supplierBreachLiability && (limitsToResupply || limitsToCost) && (!buyerEstablishesUnfairOrUnreasonable))
+theorem asic_12ec_limit_satisfying_assignment :
+    asic_12ec_limit true true true false true false = true := rfl
+theorem asic_12ec_limit_depends_on_financialServicesContract :
+    (asic_12ec_limit false true true false true false = false) ∧
+      asic_12ec_limit true true true false true false = true := by constructor <;> rfl
+theorem asic_12ec_limit_depends_on_nonHouseholdKind :
+    (asic_12ec_limit true false true false true false = false) ∧
+      asic_12ec_limit true true true false true false = true := by constructor <;> rfl
+theorem asic_12ec_limit_depends_on_supplierBreachLiability :
+    (asic_12ec_limit true true false false true false = false) ∧
+      asic_12ec_limit true true true false true false = true := by constructor <;> rfl
+theorem asic_12ec_limit_depends_on_limitsToResupply :
+    (asic_12ec_limit true true true false false false = false) ∧
+      asic_12ec_limit true true true true false false = true := by constructor <;> rfl
+theorem asic_12ec_limit_depends_on_limitsToCost :
+    (asic_12ec_limit true true true false false false = false) ∧
+      asic_12ec_limit true true true false true false = true := by constructor <;> rfl
+theorem asic_12ec_limit_depends_on_buyerEstablishesUnfairOrUnreasonable :
+    (asic_12ec_limit true true true false true false = true) ∧
+      asic_12ec_limit true true true false true true = false := by constructor <;> rfl
+theorem asic_12ec_limit_rejecting_assignment :
+    asic_12ec_limit false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The recipient must establish that reliance is not fair or reasonable for subsection (1) to cease to apply.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EC Limitation of liability for breach of certain conditions or warranties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3a53f8cba3c300f072204eeea698bf8339c83c7aa8e2126b68c3922908b27429. -/
+def asic_12ec_buyer (buyerEstablishesUnfairOrUnreasonable : Bool) : Bool :=
+  buyerEstablishesUnfairOrUnreasonable
+theorem asic_12ec_buyer_satisfying_assignment :
+    asic_12ec_buyer true = true := rfl
+theorem asic_12ec_buyer_depends_on_buyerEstablishesUnfairOrUnreasonable :
+    (asic_12ec_buyer false = false) ∧
+      asic_12ec_buyer true = true := by constructor <;> rfl
+theorem asic_12ec_buyer_rejecting_assignment :
+    asic_12ec_buyer false = false := rfl
+
+/- Reviewed on 2026-12-18. The court must consider all circumstances and the listed matters, including alternative supply, inducement, knowledge, custom and prior dealings. The factors need not favour the supplier.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12EC Limitation of liability for breach of certain conditions or warranties / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3a53f8cba3c300f072204eeea698bf8339c83c7aa8e2126b68c3922908b27429. -/
+def asic_12ec_considerations (allCircumstances relativeBargaining includingInducementOrAlternatives knowledgeOfExistenceAndExtent : Bool) : Bool :=
+  (allCircumstances && relativeBargaining && includingInducementOrAlternatives && knowledgeOfExistenceAndExtent)
+theorem asic_12ec_considerations_satisfying_assignment :
+    asic_12ec_considerations true true true true = true := rfl
+theorem asic_12ec_considerations_depends_on_allCircumstances :
+    (asic_12ec_considerations false true true true = false) ∧
+      asic_12ec_considerations true true true true = true := by constructor <;> rfl
+theorem asic_12ec_considerations_depends_on_relativeBargaining :
+    (asic_12ec_considerations true false true true = false) ∧
+      asic_12ec_considerations true true true true = true := by constructor <;> rfl
+theorem asic_12ec_considerations_depends_on_includingInducementOrAlternatives :
+    (asic_12ec_considerations true true false true = false) ∧
+      asic_12ec_considerations true true true true = true := by constructor <;> rfl
+theorem asic_12ec_considerations_depends_on_knowledgeOfExistenceAndExtent :
+    (asic_12ec_considerations true true true false = false) ∧
+      asic_12ec_considerations true true true true = true := by constructor <;> rfl
+theorem asic_12ec_considerations_rejecting_assignment :
+    asic_12ec_considerations false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Every qualifying contract implies due care and skill for services and reasonable fitness of associated materials, subject to subsection (3).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12ED Warranties in relation to the supply of financial services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 355bc2cdea5b8e2b6841864f44a729f5e2ed7ead27757dd625acf7dae4080a16. -/
+def asic_12ed_basic (financialServicesConsumerBusinessContract notInsurance : Bool) : Bool :=
+  (financialServicesConsumerBusinessContract && notInsurance)
+theorem asic_12ed_basic_satisfying_assignment :
+    asic_12ed_basic true true = true := rfl
+theorem asic_12ed_basic_depends_on_financialServicesConsumerBusinessContract :
+    (asic_12ed_basic false true = false) ∧
+      asic_12ed_basic true true = true := by constructor <;> rfl
+theorem asic_12ed_basic_depends_on_notInsurance :
+    (asic_12ed_basic true false = false) ∧
+      asic_12ed_basic true true = true := by constructor <;> rfl
+theorem asic_12ed_basic_rejecting_assignment :
+    asic_12ed_basic false false = false := rfl
+
+/- Reviewed on 2026-12-18. Express or implied communication of purpose or desired result implies the relevant fitness or result warranty for services and materials unless reliance is absent or unreasonable.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12ED Warranties in relation to the supply of financial services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 355bc2cdea5b8e2b6841864f44a729f5e2ed7ead27757dd625acf7dae4080a16. -/
+def asic_12ed_purpose (financialServicesConsumerBusinessSupply notInsurance purposeOrResultMadeKnown consumerDoesNotOrUnreasonablyRelies : Bool) : Bool :=
+  (financialServicesConsumerBusinessSupply && notInsurance && purposeOrResultMadeKnown && (!consumerDoesNotOrUnreasonablyRelies))
+theorem asic_12ed_purpose_satisfying_assignment :
+    asic_12ed_purpose true true true false = true := rfl
+theorem asic_12ed_purpose_depends_on_financialServicesConsumerBusinessSupply :
+    (asic_12ed_purpose false true true false = false) ∧
+      asic_12ed_purpose true true true false = true := by constructor <;> rfl
+theorem asic_12ed_purpose_depends_on_notInsurance :
+    (asic_12ed_purpose true false true false = false) ∧
+      asic_12ed_purpose true true true false = true := by constructor <;> rfl
+theorem asic_12ed_purpose_depends_on_purposeOrResultMadeKnown :
+    (asic_12ed_purpose true true false false = false) ∧
+      asic_12ed_purpose true true true false = true := by constructor <;> rfl
+theorem asic_12ed_purpose_depends_on_consumerDoesNotOrUnreasonablyRelies :
+    (asic_12ed_purpose true true true false = true) ∧
+      asic_12ed_purpose true true true true = false := by constructor <;> rfl
+theorem asic_12ed_purpose_rejecting_assignment :
+    asic_12ed_purpose false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. State or Territory law limits or precludes liability and recovery in the same way as for another contract term when the conditions apply.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12ED Warranties in relation to the supply of financial services / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 355bc2cdea5b8e2b6841864f44a729f5e2ed7ead27757dd625acf7dae4080a16. -/
+def asic_12ed_state_law (breachOfSectionWarranty contractAfterCommencement stateOrTerritoryProperLaw : Bool) : Bool :=
+  (breachOfSectionWarranty && contractAfterCommencement && stateOrTerritoryProperLaw)
+theorem asic_12ed_state_law_satisfying_assignment :
+    asic_12ed_state_law true true true = true := rfl
+theorem asic_12ed_state_law_depends_on_breachOfSectionWarranty :
+    (asic_12ed_state_law false true true = false) ∧
+      asic_12ed_state_law true true true = true := by constructor <;> rfl
+theorem asic_12ed_state_law_depends_on_contractAfterCommencement :
+    (asic_12ed_state_law true false true = false) ∧
+      asic_12ed_state_law true true true = true := by constructor <;> rfl
+theorem asic_12ed_state_law_depends_on_stateOrTerritoryProperLaw :
+    (asic_12ed_state_law true true false = false) ∧
+      asic_12ed_state_law true true true = true := by constructor <;> rfl
+theorem asic_12ed_state_law_rejecting_assignment :
+    asic_12ed_state_law false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Services provided, granted or conferred or to be so provided under an insurance contract are excluded from this section.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision E — Conditions and warranties in consumer transactions / section 12ED Warranties in relation to the supply of financial services / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 355bc2cdea5b8e2b6841864f44a729f5e2ed7ead27757dd625acf7dae4080a16. -/
+def asic_12ed_insurance (providedOrToBeProvidedUnderInsurance : Bool) : Bool :=
+  providedOrToBeProvidedUnderInsurance
+theorem asic_12ed_insurance_satisfying_assignment :
+    asic_12ed_insurance true = true := rfl
+theorem asic_12ed_insurance_depends_on_providedOrToBeProvidedUnderInsurance :
+    (asic_12ed_insurance false = false) ∧
+      asic_12ed_insurance true = true := by constructor <;> rfl
+theorem asic_12ed_insurance_rejecting_assignment :
+    asic_12ed_insurance false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -2355,5 +2565,125 @@ theorem asic_12dza_condition_input_assignments_are_distinct : (booleanAssignment
 theorem asic_12dza_condition_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem asic_12dza_condition_truth_table_true_count : booleanTrueCount asic_12dza_condition_truth_table = 7 := by decide
 theorem asic_12dza_condition_truth_table_false_count : booleanFalseCount asic_12dza_condition_truth_table = 9 := by decide
+
+def asic_12ea_conflict_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consumerFinancialServicesContract, australianProperLawButForForeignTerm, substitutionTerm] =>
+        asic_12ea_conflict consumerFinancialServicesContract australianProperLawButForForeignTerm substitutionTerm
+    | _ => false)
+theorem asic_12ea_conflict_truth_table_row_count : asic_12ea_conflict_truth_table.length = 8 := by simp [asic_12ea_conflict_truth_table, booleanAssignments_length]
+theorem asic_12ea_conflict_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12ea_conflict_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12ea_conflict_truth_table_true_count : booleanTrueCount asic_12ea_conflict_truth_table = 3 := by decide
+theorem asic_12ea_conflict_truth_table_false_count : booleanFalseCount asic_12ea_conflict_truth_table = 5 := by decide
+
+def asic_12eb_void_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [contractTerm, targetsApplication, expressExclusionOrInconsistency, targetsRight, targetsLiability] =>
+        asic_12eb_void contractTerm targetsApplication expressExclusionOrInconsistency targetsRight targetsLiability
+    | _ => false)
+theorem asic_12eb_void_truth_table_row_count : asic_12eb_void_truth_table.length = 32 := by simp [asic_12eb_void_truth_table, booleanAssignments_length]
+theorem asic_12eb_void_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12eb_void_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12eb_void_truth_table_true_count : booleanTrueCount asic_12eb_void_truth_table = 13 := by decide
+theorem asic_12eb_void_truth_table_false_count : booleanFalseCount asic_12eb_void_truth_table = 19 := by decide
+
+def asic_12eb_application_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [expressExclusionOrInconsistency] =>
+        asic_12eb_application expressExclusionOrInconsistency
+    | _ => false)
+theorem asic_12eb_application_truth_table_row_count : asic_12eb_application_truth_table.length = 2 := by simp [asic_12eb_application_truth_table, booleanAssignments_length]
+theorem asic_12eb_application_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12eb_application_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12eb_application_truth_table_true_count : booleanTrueCount asic_12eb_application_truth_table = 1 := by decide
+theorem asic_12eb_application_truth_table_false_count : booleanFalseCount asic_12eb_application_truth_table = 1 := by decide
+
+def asic_12ec_limit_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [financialServicesContract, nonHouseholdKind, supplierBreachLiability, limitsToResupply, limitsToCost, buyerEstablishesUnfairOrUnreasonable] =>
+        asic_12ec_limit financialServicesContract nonHouseholdKind supplierBreachLiability limitsToResupply limitsToCost buyerEstablishesUnfairOrUnreasonable
+    | _ => false)
+theorem asic_12ec_limit_truth_table_row_count : asic_12ec_limit_truth_table.length = 64 := by simp [asic_12ec_limit_truth_table, booleanAssignments_length]
+theorem asic_12ec_limit_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12ec_limit_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12ec_limit_truth_table_true_count : booleanTrueCount asic_12ec_limit_truth_table = 3 := by decide
+theorem asic_12ec_limit_truth_table_false_count : booleanFalseCount asic_12ec_limit_truth_table = 61 := by decide
+
+def asic_12ec_buyer_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [buyerEstablishesUnfairOrUnreasonable] =>
+        asic_12ec_buyer buyerEstablishesUnfairOrUnreasonable
+    | _ => false)
+theorem asic_12ec_buyer_truth_table_row_count : asic_12ec_buyer_truth_table.length = 2 := by simp [asic_12ec_buyer_truth_table, booleanAssignments_length]
+theorem asic_12ec_buyer_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12ec_buyer_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12ec_buyer_truth_table_true_count : booleanTrueCount asic_12ec_buyer_truth_table = 1 := by decide
+theorem asic_12ec_buyer_truth_table_false_count : booleanFalseCount asic_12ec_buyer_truth_table = 1 := by decide
+
+def asic_12ec_considerations_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [allCircumstances, relativeBargaining, includingInducementOrAlternatives, knowledgeOfExistenceAndExtent] =>
+        asic_12ec_considerations allCircumstances relativeBargaining includingInducementOrAlternatives knowledgeOfExistenceAndExtent
+    | _ => false)
+theorem asic_12ec_considerations_truth_table_row_count : asic_12ec_considerations_truth_table.length = 16 := by simp [asic_12ec_considerations_truth_table, booleanAssignments_length]
+theorem asic_12ec_considerations_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12ec_considerations_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12ec_considerations_truth_table_true_count : booleanTrueCount asic_12ec_considerations_truth_table = 1 := by decide
+theorem asic_12ec_considerations_truth_table_false_count : booleanFalseCount asic_12ec_considerations_truth_table = 15 := by decide
+
+def asic_12ed_basic_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [financialServicesConsumerBusinessContract, notInsurance] =>
+        asic_12ed_basic financialServicesConsumerBusinessContract notInsurance
+    | _ => false)
+theorem asic_12ed_basic_truth_table_row_count : asic_12ed_basic_truth_table.length = 4 := by simp [asic_12ed_basic_truth_table, booleanAssignments_length]
+theorem asic_12ed_basic_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12ed_basic_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12ed_basic_truth_table_true_count : booleanTrueCount asic_12ed_basic_truth_table = 1 := by decide
+theorem asic_12ed_basic_truth_table_false_count : booleanFalseCount asic_12ed_basic_truth_table = 3 := by decide
+
+def asic_12ed_purpose_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [financialServicesConsumerBusinessSupply, notInsurance, purposeOrResultMadeKnown, consumerDoesNotOrUnreasonablyRelies] =>
+        asic_12ed_purpose financialServicesConsumerBusinessSupply notInsurance purposeOrResultMadeKnown consumerDoesNotOrUnreasonablyRelies
+    | _ => false)
+theorem asic_12ed_purpose_truth_table_row_count : asic_12ed_purpose_truth_table.length = 16 := by simp [asic_12ed_purpose_truth_table, booleanAssignments_length]
+theorem asic_12ed_purpose_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12ed_purpose_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12ed_purpose_truth_table_true_count : booleanTrueCount asic_12ed_purpose_truth_table = 1 := by decide
+theorem asic_12ed_purpose_truth_table_false_count : booleanFalseCount asic_12ed_purpose_truth_table = 15 := by decide
+
+def asic_12ed_state_law_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [breachOfSectionWarranty, contractAfterCommencement, stateOrTerritoryProperLaw] =>
+        asic_12ed_state_law breachOfSectionWarranty contractAfterCommencement stateOrTerritoryProperLaw
+    | _ => false)
+theorem asic_12ed_state_law_truth_table_row_count : asic_12ed_state_law_truth_table.length = 8 := by simp [asic_12ed_state_law_truth_table, booleanAssignments_length]
+theorem asic_12ed_state_law_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12ed_state_law_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12ed_state_law_truth_table_true_count : booleanTrueCount asic_12ed_state_law_truth_table = 1 := by decide
+theorem asic_12ed_state_law_truth_table_false_count : booleanFalseCount asic_12ed_state_law_truth_table = 7 := by decide
+
+def asic_12ed_insurance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [providedOrToBeProvidedUnderInsurance] =>
+        asic_12ed_insurance providedOrToBeProvidedUnderInsurance
+    | _ => false)
+theorem asic_12ed_insurance_truth_table_row_count : asic_12ed_insurance_truth_table.length = 2 := by simp [asic_12ed_insurance_truth_table, booleanAssignments_length]
+theorem asic_12ed_insurance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12ed_insurance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12ed_insurance_truth_table_true_count : booleanTrueCount asic_12ed_insurance_truth_table = 1 := by decide
+theorem asic_12ed_insurance_truth_table_false_count : booleanFalseCount asic_12ed_insurance_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

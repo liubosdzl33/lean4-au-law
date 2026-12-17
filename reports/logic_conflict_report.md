@@ -3469,3 +3469,11 @@ prior-period and activity exceptions, plus coexistence with ordinary waiting.
 The two waiting periods can coexist and the ordinary start may be deferred.
 All 387 configured checks meet their expectations. They use supplied findings
 and do not establish nationwide consistency.
+
+## Fair Work general protections
+
+Seven [additional checks](../docs/FAIR_WORK_PROTECTIONS.md) cover coercion
+exceptions, discrimination exceptions, bargaining fees and overlapping
+industrial protections. All 394 configured checks meet their expectations.
+The checks use supplied legal findings and do not establish the absence of
+conflicts across the Act.

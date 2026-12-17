@@ -1,0 +1,99 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "350",
+  "provision_key": "v3:dd3376ef837054b39712ef2fdd1f9183676d15ba744088fea0a6d2f0bcad6cec",
+  "provision_sha256": "14fdaaa293353a8a38231f8e9e3a8dd7cce1ec971e139c8553200ba84ba57e2d",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "350(1)": {
+      "start": 34,
+      "end": 193,
+      "sha256": "fede353e73eb6cfb39153b69a3676665145330ae92224fc0c961360dcc43aaec"
+    },
+    "350(2)": {
+      "start": 194,
+      "end": 441,
+      "sha256": "bf03ad44a3894fe6b4bbe695e3860cecc53f83c07781815b41de08d61e42e90b"
+    },
+    "350(2A)": {
+      "start": 442,
+      "end": 622,
+      "sha256": "c83a23e0096d9b0e97dc351a25c95e73ecbbc41f573eec429be756f27565fdc7"
+    },
+    "350(3)": {
+      "start": 623,
+      "end": 775,
+      "sha256": "4dbbe6f0fe7203bced2794cadfbe23624a7f5f7d6ca983b1aade7886be8db850"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_membership_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "becomes_or_does_not_become_officer_or_member",
+        "remains_or_ceases_officer_or_member"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "becomes_or_does_not_become_officer_or_member"
+          },
+          {
+            "var": "remains_or_ceases_officer_or_member"
+          }
+        ]
+      },
+      "review_note": "Membership action concerns an officer or member of an industrial association.",
+      "passage_ids": [
+        "350(3)"
+      ]
+    },
+    {
+      "id": "fw_protection_membership_inducement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer_and_employee",
+        "contracting_principal_and_independent_contractor",
+        "regulated_business_and_regulated_contractor",
+        "induces_action_or_proposal",
+        "membership_action"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "employer_and_employee"
+              },
+              {
+                "var": "contracting_principal_and_independent_contractor"
+              },
+              {
+                "var": "regulated_business_and_regulated_contractor"
+              }
+            ]
+          },
+          {
+            "var": "induces_action_or_proposal"
+          },
+          {
+            "var": "membership_action"
+          }
+        ]
+      },
+      "review_note": "Subsections (1), (2) and (2A) cover the respective relationships. The induced conduct is taking or proposing membership action.",
+      "passage_ids": [
+        "350(1)",
+        "350(2)",
+        "350(2A)",
+        "350(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1369 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_protections/fair-protection-341-1.json",
+      "candidate_sha256": "d086af6a78adf12911c07a2d053bc9c140fdb1e11821124bdafc855982393c0a",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:5e27e9e21466c542903d792c300970a5cdc36f0b1f1f053f92cec53f16a96558",
+      "reviewed_rule": "fw_protection_workplace_right",
+      "reviewed_formula_sha256": "7a1d210ab9ff20472e17c6200b3d699ccbefea526f3995972b6476b0572a017c",
+      "assumptions": "All source and process qualifications are assumed for the relevant inputs. The draft requires both benefit and role and omits participation.",
+      "assignments": 128,
+      "differences": 25,
+      "counterexamples": [
+        {
+          "assignment": {
+            "benefit": false,
+            "role": false,
+            "initiate": false,
+            "participate": true,
+            "complaint": false,
+            "capacity": false,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": false,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": false,
+            "able_initiate_or_participate": true,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": false,
+            "initiate": false,
+            "participate": true,
+            "complaint": false,
+            "capacity": false,
+            "employee": true
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": false,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": true
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": false,
+            "able_initiate_or_participate": true,
+            "able_complain_to_compliance_body": false,
+            "employee": true,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": false,
+            "initiate": false,
+            "participate": true,
+            "complaint": false,
+            "capacity": true,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": false,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": true,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": false,
+            "able_initiate_or_participate": true,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": false,
+            "initiate": false,
+            "participate": true,
+            "complaint": false,
+            "capacity": true,
+            "employee": true
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": false,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": true,
+            "employee_complaint": true
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": false,
+            "able_initiate_or_participate": true,
+            "able_complain_to_compliance_body": false,
+            "employee": true,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": false,
+            "initiate": false,
+            "participate": true,
+            "complaint": true,
+            "capacity": false,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": false,
+            "initiate_process": false,
+            "make_complaint": true,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": false,
+            "able_initiate_or_participate": true,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": true,
+            "initiate": false,
+            "participate": false,
+            "complaint": false,
+            "capacity": false,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": true,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": false,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": true,
+            "initiate": false,
+            "participate": false,
+            "complaint": false,
+            "capacity": false,
+            "employee": true
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": true,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": true
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": false,
+            "able_complain_to_compliance_body": false,
+            "employee": true,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": true,
+            "initiate": false,
+            "participate": false,
+            "complaint": false,
+            "capacity": true,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": true,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": true,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": false,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": true,
+            "initiate": false,
+            "participate": false,
+            "complaint": false,
+            "capacity": true,
+            "employee": true
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": true,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": true,
+            "employee_complaint": true
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": false,
+            "able_complain_to_compliance_body": false,
+            "employee": true,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": true,
+            "initiate": false,
+            "participate": false,
+            "complaint": true,
+            "capacity": false,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": true,
+            "initiate_process": false,
+            "make_complaint": true,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": false,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": true,
+            "initiate": false,
+            "participate": true,
+            "complaint": false,
+            "capacity": false,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": true,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": true,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": true,
+            "initiate": false,
+            "participate": true,
+            "complaint": false,
+            "capacity": false,
+            "employee": true
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": true,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": true
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": true,
+            "able_complain_to_compliance_body": false,
+            "employee": true,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": true,
+            "initiate": false,
+            "participate": true,
+            "complaint": false,
+            "capacity": true,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": true,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": true,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": true,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": true,
+            "initiate": false,
+            "participate": true,
+            "complaint": false,
+            "capacity": true,
+            "employee": true
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": true,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": true,
+            "employee_complaint": true
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": true,
+            "able_complain_to_compliance_body": false,
+            "employee": true,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": false,
+            "role": true,
+            "initiate": false,
+            "participate": true,
+            "complaint": true,
+            "capacity": false,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": false,
+            "role_under_law": true,
+            "initiate_process": false,
+            "make_complaint": true,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": true,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": true,
+            "role": false,
+            "initiate": false,
+            "participate": false,
+            "complaint": false,
+            "capacity": false,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": true,
+            "role_under_law": false,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": false,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": true,
+            "role": false,
+            "initiate": false,
+            "participate": false,
+            "complaint": false,
+            "capacity": false,
+            "employee": true
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": true,
+            "role_under_law": false,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": true
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": false,
+            "able_complain_to_compliance_body": false,
+            "employee": true,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": true,
+            "role": false,
+            "initiate": false,
+            "participate": false,
+            "complaint": false,
+            "capacity": true,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": true,
+            "role_under_law": false,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": true,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": false,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": true,
+            "role": false,
+            "initiate": false,
+            "participate": false,
+            "complaint": false,
+            "capacity": true,
+            "employee": true
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": true,
+            "role_under_law": false,
+            "initiate_process": false,
+            "make_complaint": false,
+            "capacity_to_seek_compliance": true,
+            "employee_complaint": true
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": false,
+            "able_complain_to_compliance_body": false,
+            "employee": true,
+            "able_employment_complaint": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "benefit": true,
+            "role": false,
+            "initiate": false,
+            "participate": false,
+            "complaint": true,
+            "capacity": false,
+            "employee": false
+          },
+          "candidate_inputs": {
+            "entitled_to_benefit": true,
+            "role_under_law": false,
+            "initiate_process": false,
+            "make_complaint": true,
+            "capacity_to_seek_compliance": false,
+            "employee_complaint": false
+          },
+          "reviewed_inputs": {
+            "benefit_role_or_responsibility_under_source": true,
+            "able_initiate_or_participate": false,
+            "able_complain_to_compliance_body": false,
+            "employee": false,
+            "able_employment_complaint": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/fair_protections/fair-protection-343-1.json",
+      "candidate_sha256": "1edf6bd9e3c740d3c09cad6ab238cf2ed6e6755b3d9d3dcc96df40288f1c2e38",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:be0a044163f3a65177fd8c812d5a8ae791656996dc4e2686adfc5d694058dedb",
+      "reviewed_rule": "fw_protection_workplace_coercion",
+      "reviewed_formula_sha256": "769e30d08047a2535735978be52040605566a112f9abf390c7016eb07c28c05d",
+      "assumptions": "Assume action includes threats and intent concerns the statutory target. A third party alone does not establish a workplace-right purpose. Compare subsection (1) before exceptions.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "action": true,
+            "intent": true,
+            "right": false,
+            "particular": false,
+            "third": true
+          },
+          "candidate_inputs": {
+            "action_taken": true,
+            "coercive_intent": true,
+            "workplace_right_involved": false,
+            "third_party_involved": true
+          },
+          "reviewed_inputs": {
+            "organise_take_or_threaten_action_against_another": true,
+            "intent_to_coerce_other_or_third": true,
+            "exercise_or_nonexercise_proposed_right": false,
+            "exercise_right_particular_way_or_proposed": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_protections/fair-protection-344-whole.json",
+      "candidate_sha256": "aef021e6f13f6c2833838dda651931e172cec1e1f80202e368564108cfe70e30",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:2e48cabfb471df6ba17bb07979939243dab582d268c3929515676d450ade80e8",
+      "reviewed_rule": "fw_protection_undue_pressure",
+      "reviewed_formula_sha256": "30d605fddf3f65b2f53dca138bc218114dd892213555206b3439a2ee450c8225",
+      "assumptions": "Assume employer, employee and undue pressure. Interpret the draft deduction identifier as a work-related deduction and each decision as the full statutory category.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "nes": false,
+            "award": true,
+            "flex": false,
+            "guarantee": false,
+            "deduction": false
+          },
+          "candidate_inputs": {
+            "decision_to_make_agreement_ne_ns": false,
+            "decision_to_make_agreement_modern_award": true,
+            "decision_to_agree_individual_flexibility": false,
+            "decision_to_accept_earnings_guarantee": false,
+            "decision_to_deduce_earnings": false
+          },
+          "reviewed_inputs": {
+            "employer": true,
+            "employee": true,
+            "undue_influence_or_pressure": true,
+            "nes_agreement_decision": false,
+            "permitted_award_or_agreement_term_decision": true,
+            "individual_flexibility_decision": false,
+            "annual_earnings_guarantee_decision": false,
+            "deduction_decision": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nes": true,
+            "award": false,
+            "flex": false,
+            "guarantee": false,
+            "deduction": false
+          },
+          "candidate_inputs": {
+            "decision_to_make_agreement_ne_ns": true,
+            "decision_to_make_agreement_modern_award": false,
+            "decision_to_agree_individual_flexibility": false,
+            "decision_to_accept_earnings_guarantee": false,
+            "decision_to_deduce_earnings": false
+          },
+          "reviewed_inputs": {
+            "employer": true,
+            "employee": true,
+            "undue_influence_or_pressure": true,
+            "nes_agreement_decision": true,
+            "permitted_award_or_agreement_term_decision": false,
+            "individual_flexibility_decision": false,
+            "annual_earnings_guarantee_decision": false,
+            "deduction_decision": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_protections/fair-protection-346-whole.json",
+      "candidate_sha256": "20ffc7ae68a9ed196bc75ab575031c11bc248bfa0a5ec9bca3f2bb0b46f4fd2d",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:d1e250ce0d9e44c2fa2ee404e7b68bd6bc303cc85399df1122f3a9545c31673f",
+      "reviewed_rule": "fw_protection_industrial_adverse_action",
+      "reviewed_formula_sha256": "59e622d2cf45b073361f73def2f3a7e5dee8fa27dcf66e4db7e34dd1ef9bf0c8",
+      "assumptions": "Compare only status grounds, assuming adverse action because of any true status. The draft conjoins officer and member. Non-status activity grounds are outside this comparison.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "officer": false,
+            "member": false,
+            "pastOfficer": false,
+            "pastMember": true
+          },
+          "candidate_inputs": {
+            "industrial_association_officer": false,
+            "industrial_association_member": false,
+            "industrial_association_officer_past": false,
+            "industrial_association_member_past": true
+          },
+          "reviewed_inputs": {
+            "adverse_action": true,
+            "because_officer_or_member_status": true,
+            "because_347ab_activity": false,
+            "because_347cg_nonengagement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "officer": false,
+            "member": false,
+            "pastOfficer": true,
+            "pastMember": false
+          },
+          "candidate_inputs": {
+            "industrial_association_officer": false,
+            "industrial_association_member": false,
+            "industrial_association_officer_past": true,
+            "industrial_association_member_past": false
+          },
+          "reviewed_inputs": {
+            "adverse_action": true,
+            "because_officer_or_member_status": true,
+            "because_347ab_activity": false,
+            "because_347cg_nonengagement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "officer": false,
+            "member": true,
+            "pastOfficer": false,
+            "pastMember": false
+          },
+          "candidate_inputs": {
+            "industrial_association_officer": false,
+            "industrial_association_member": true,
+            "industrial_association_officer_past": false,
+            "industrial_association_member_past": false
+          },
+          "reviewed_inputs": {
+            "adverse_action": true,
+            "because_officer_or_member_status": true,
+            "because_347ab_activity": false,
+            "because_347cg_nonengagement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "officer": false,
+            "member": true,
+            "pastOfficer": false,
+            "pastMember": true
+          },
+          "candidate_inputs": {
+            "industrial_association_officer": false,
+            "industrial_association_member": true,
+            "industrial_association_officer_past": false,
+            "industrial_association_member_past": true
+          },
+          "reviewed_inputs": {
+            "adverse_action": true,
+            "because_officer_or_member_status": true,
+            "because_347ab_activity": false,
+            "because_347cg_nonengagement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "officer": false,
+            "member": true,
+            "pastOfficer": true,
+            "pastMember": false
+          },
+          "candidate_inputs": {
+            "industrial_association_officer": false,
+            "industrial_association_member": true,
+            "industrial_association_officer_past": true,
+            "industrial_association_member_past": false
+          },
+          "reviewed_inputs": {
+            "adverse_action": true,
+            "because_officer_or_member_status": true,
+            "because_347ab_activity": false,
+            "because_347cg_nonengagement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "officer": true,
+            "member": false,
+            "pastOfficer": false,
+            "pastMember": false
+          },
+          "candidate_inputs": {
+            "industrial_association_officer": true,
+            "industrial_association_member": false,
+            "industrial_association_officer_past": false,
+            "industrial_association_member_past": false
+          },
+          "reviewed_inputs": {
+            "adverse_action": true,
+            "because_officer_or_member_status": true,
+            "because_347ab_activity": false,
+            "because_347cg_nonengagement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "officer": true,
+            "member": false,
+            "pastOfficer": false,
+            "pastMember": true
+          },
+          "candidate_inputs": {
+            "industrial_association_officer": true,
+            "industrial_association_member": false,
+            "industrial_association_officer_past": false,
+            "industrial_association_member_past": true
+          },
+          "reviewed_inputs": {
+            "adverse_action": true,
+            "because_officer_or_member_status": true,
+            "because_347ab_activity": false,
+            "because_347cg_nonengagement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "officer": true,
+            "member": false,
+            "pastOfficer": true,
+            "pastMember": false
+          },
+          "candidate_inputs": {
+            "industrial_association_officer": true,
+            "industrial_association_member": false,
+            "industrial_association_officer_past": true,
+            "industrial_association_member_past": false
+          },
+          "reviewed_inputs": {
+            "adverse_action": true,
+            "because_officer_or_member_status": true,
+            "because_347ab_activity": false,
+            "because_347cg_nonengagement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_protections/fair-protection-351-2.json",
+      "candidate_sha256": "8ee5703c54c3aac4a2dbfe49412a62a28c3500c58113af09fac5e9626e39727f",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:1440cc166df8cdeb822801a2e8f9900ac013a3567650098ee71c9b5d1f627a67",
+      "reviewed_rule": "fw_protection_discrimination_exception",
+      "reviewed_formula_sha256": "4f37cca744a74a1016a5d1e5d2065f7c592e3fa33960cf2c410f808d683cbbe8",
+      "assumptions": "For this comparison only, treat the draft law input as unlawfulness under an applicable law. The draft lacks the religious-institution staff condition.",
+      "assignments": 32,
+      "differences": 13,
+      "counterexamples": [
+        {
+          "assignment": {
+            "unlawful": false,
+            "inherent": false,
+            "staff": false,
+            "faith": false,
+            "avoid": false
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": false,
+            "inherent_requirements": false,
+            "good_faith_religious_action": false,
+            "avoid_injury_religious_susceptibilities": false
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": true,
+            "because_inherent_requirements": false,
+            "religious_institution_staff": false,
+            "good_faith": false,
+            "avoid_injury_to_religious_susceptibilities": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": false,
+            "inherent": false,
+            "staff": false,
+            "faith": false,
+            "avoid": true
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": false,
+            "inherent_requirements": false,
+            "good_faith_religious_action": false,
+            "avoid_injury_religious_susceptibilities": true
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": true,
+            "because_inherent_requirements": false,
+            "religious_institution_staff": false,
+            "good_faith": false,
+            "avoid_injury_to_religious_susceptibilities": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": false,
+            "inherent": false,
+            "staff": false,
+            "faith": true,
+            "avoid": false
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": false,
+            "inherent_requirements": false,
+            "good_faith_religious_action": true,
+            "avoid_injury_religious_susceptibilities": false
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": true,
+            "because_inherent_requirements": false,
+            "religious_institution_staff": false,
+            "good_faith": true,
+            "avoid_injury_to_religious_susceptibilities": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": false,
+            "inherent": false,
+            "staff": true,
+            "faith": false,
+            "avoid": false
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": false,
+            "inherent_requirements": false,
+            "good_faith_religious_action": false,
+            "avoid_injury_religious_susceptibilities": false
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": true,
+            "because_inherent_requirements": false,
+            "religious_institution_staff": true,
+            "good_faith": false,
+            "avoid_injury_to_religious_susceptibilities": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": false,
+            "inherent": false,
+            "staff": true,
+            "faith": false,
+            "avoid": true
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": false,
+            "inherent_requirements": false,
+            "good_faith_religious_action": false,
+            "avoid_injury_religious_susceptibilities": true
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": true,
+            "because_inherent_requirements": false,
+            "religious_institution_staff": true,
+            "good_faith": false,
+            "avoid_injury_to_religious_susceptibilities": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": false,
+            "inherent": false,
+            "staff": true,
+            "faith": true,
+            "avoid": false
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": false,
+            "inherent_requirements": false,
+            "good_faith_religious_action": true,
+            "avoid_injury_religious_susceptibilities": false
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": true,
+            "because_inherent_requirements": false,
+            "religious_institution_staff": true,
+            "good_faith": true,
+            "avoid_injury_to_religious_susceptibilities": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": true,
+            "inherent": false,
+            "staff": false,
+            "faith": true,
+            "avoid": true
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": true,
+            "inherent_requirements": false,
+            "good_faith_religious_action": true,
+            "avoid_injury_religious_susceptibilities": true
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": false,
+            "because_inherent_requirements": false,
+            "religious_institution_staff": false,
+            "good_faith": true,
+            "avoid_injury_to_religious_susceptibilities": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unlawful": true,
+            "inherent": true,
+            "staff": false,
+            "faith": false,
+            "avoid": false
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": true,
+            "inherent_requirements": true,
+            "good_faith_religious_action": false,
+            "avoid_injury_religious_susceptibilities": false
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": false,
+            "because_inherent_requirements": true,
+            "religious_institution_staff": false,
+            "good_faith": false,
+            "avoid_injury_to_religious_susceptibilities": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": true,
+            "inherent": true,
+            "staff": false,
+            "faith": false,
+            "avoid": true
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": true,
+            "inherent_requirements": true,
+            "good_faith_religious_action": false,
+            "avoid_injury_religious_susceptibilities": true
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": false,
+            "because_inherent_requirements": true,
+            "religious_institution_staff": false,
+            "good_faith": false,
+            "avoid_injury_to_religious_susceptibilities": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": true,
+            "inherent": true,
+            "staff": false,
+            "faith": true,
+            "avoid": false
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": true,
+            "inherent_requirements": true,
+            "good_faith_religious_action": true,
+            "avoid_injury_religious_susceptibilities": false
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": false,
+            "because_inherent_requirements": true,
+            "religious_institution_staff": false,
+            "good_faith": true,
+            "avoid_injury_to_religious_susceptibilities": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": true,
+            "inherent": true,
+            "staff": true,
+            "faith": false,
+            "avoid": false
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": true,
+            "inherent_requirements": true,
+            "good_faith_religious_action": false,
+            "avoid_injury_religious_susceptibilities": false
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": false,
+            "because_inherent_requirements": true,
+            "religious_institution_staff": true,
+            "good_faith": false,
+            "avoid_injury_to_religious_susceptibilities": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": true,
+            "inherent": true,
+            "staff": true,
+            "faith": false,
+            "avoid": true
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": true,
+            "inherent_requirements": true,
+            "good_faith_religious_action": false,
+            "avoid_injury_religious_susceptibilities": true
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": false,
+            "because_inherent_requirements": true,
+            "religious_institution_staff": true,
+            "good_faith": false,
+            "avoid_injury_to_religious_susceptibilities": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unlawful": true,
+            "inherent": true,
+            "staff": true,
+            "faith": true,
+            "avoid": false
+          },
+          "candidate_inputs": {
+            "anti_discrimination_law_applies": true,
+            "inherent_requirements": true,
+            "good_faith_religious_action": true,
+            "avoid_injury_religious_susceptibilities": false
+          },
+          "reviewed_inputs": {
+            "not_unlawful_under_any_local_anti_discrimination_law": false,
+            "because_inherent_requirements": true,
+            "religious_institution_staff": true,
+            "good_faith": true,
+            "avoid_injury_to_religious_susceptibilities": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_protections/fair-protection-352-whole.json",
+      "candidate_sha256": "8f59e65f516e7f5e41face98af34c3a3f15bd26c6237f4513458c8727e968537",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:4872d099f0ff5c2b31961ba13fdfcea65b4b42c927bff8d97a450660e591e1d6",
+      "reviewed_rule": "fw_protection_temporary_absence",
+      "reviewed_formula_sha256": "df16b231f562fc55de42f8e76f785afacc832ee648cc6914e3003732d009cc17",
+      "assumptions": "Assume employer and employee, and dismissal due to the absence where both are true. The draft appears to require dismissal to be false for its stated prohibition.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "illness": true,
+            "absence": true,
+            "dismiss": false
+          },
+          "candidate_inputs": {
+            "illness_or_injury_prescribed": true,
+            "temporary_absence_from_work": true,
+            "dismissal_due_to_absence": false
+          },
+          "reviewed_inputs": {
+            "employer": true,
+            "employee": true,
+            "dismissal": false,
+            "because_temporary_absence": true,
+            "illness_or_injury_prescribed": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "illness": true,
+            "absence": true,
+            "dismiss": true
+          },
+          "candidate_inputs": {
+            "illness_or_injury_prescribed": true,
+            "temporary_absence_from_work": true,
+            "dismissal_due_to_absence": true
+          },
+          "reviewed_inputs": {
+            "employer": true,
+            "employee": true,
+            "dismissal": true,
+            "because_temporary_absence": true,
+            "illness_or_injury_prescribed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_protections/fair-protection-353-1.json",
+      "candidate_sha256": "abe1d8511385d0760020b7ee28075126dc68efc5bdf544355ce7ef587b09ed03",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:663f8d460f39584ea6f1527743a0fb53d851b34646743786426b669034714938",
+      "reviewed_rule": "fw_protection_fee_demand",
+      "reviewed_formula_sha256": "ea871850a0d1f53d8cd8209d53bffbf840bdd8326380a70552554f191630193e",
+      "assumptions": "Assume an industrial association actor. The draft payment-required input has no independent source counterpart; the fee is supplied separately.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "contract": false,
+            "demand": true,
+            "payment": false,
+            "fee": true
+          },
+          "candidate_inputs": {
+            "contract_exception_applies": false,
+            "demand_made": true,
+            "payment_required": false
+          },
+          "reviewed_inputs": {
+            "association_officer_or_member": true,
+            "demands_or_purports_or_effectively_demands": true,
+            "bargaining_services_fee": true,
+            "payable_under_bargaining_services_contract_to_association": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "contract": false,
+            "demand": true,
+            "payment": true,
+            "fee": false
+          },
+          "candidate_inputs": {
+            "contract_exception_applies": false,
+            "demand_made": true,
+            "payment_required": true
+          },
+          "reviewed_inputs": {
+            "association_officer_or_member": true,
+            "demands_or_purports_or_effectively_demands": true,
+            "bargaining_services_fee": false,
+            "payable_under_bargaining_services_contract_to_association": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_protections/fair-protection-355-whole.json",
+      "candidate_sha256": "ca741e3d267ee31de6abf1c29991f8d290213239fd575751e118fcacfed3d56e",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7fa5aa58ae36c9308a44a72e1238f87d8a9bef86ad81726f18a7219bd4d7d47d",
+      "reviewed_rule": "fw_protection_allocation_coercion",
+      "reviewed_formula_sha256": "65d6c9ea00ac7a3050233099dbc478e0e33004c31af5bf40fdbd8766b7e6ecec",
+      "assumptions": "Restrict to allocation of duties to an employee. The draft does not require action or a threat.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "action": false,
+            "intent": true,
+            "employee": true,
+            "duties": true
+          },
+          "candidate_inputs": {
+            "allocation_intent": true,
+            "particular_employee": true,
+            "particular_duties": true
+          },
+          "reviewed_inputs": {
+            "organise_take_or_threaten_action_against_another": false,
+            "intent_to_coerce_other_or_third": true,
+            "employ_or_not_particular_person": false,
+            "engage_or_not_particular_contractor": false,
+            "allocate_or_not_particular_duties": true,
+            "designate_or_not_particular_duties": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "19679321ae2015c309265fc748d4a7a6cae8b444ef40c062eb7b057c7ba8f565"
+}

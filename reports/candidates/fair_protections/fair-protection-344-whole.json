@@ -1,0 +1,128 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:57:56.019133+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "344",
+  "provision_key": "v3:2e48cabfb471df6ba17bb07979939243dab582d268c3929515676d450ade80e8",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 344 Undue influence or pressure",
+  "extractor_version": 5,
+  "provision_sha256": "9a5d1f27986f29ce007c3ea6c155101b7a0f29c61e997d587eaf6be3b95cae4d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 872,
+    "sha256": "9a5d1f27986f29ce007c3ea6c155101b7a0f29c61e997d587eaf6be3b95cae4d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the employer undue influence or pressure prohibition and covered employee decisions.",
+  "usage": {
+    "elapsed_ms": 3101.28,
+    "prompt_sha256": "9aa03e5b30f2883179d1b8b892898da1c7fa9f5995b84d78b7f1d15196e3a9ca",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 533,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 250,
+    "load_duration_ns": 130963167
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3101.28,
+        "prompt_sha256": "9aa03e5b30f2883179d1b8b892898da1c7fa9f5995b84d78b7f1d15196e3a9ca",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 533,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 250,
+        "load_duration_ns": 130963167
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "prohibit_employer_undue_influence",
+    "meaning": "true means the employer has exerted undue influence or pressure on the employee in relation to a decision listed in any_of",
+    "inputs": [
+      "decision_to_make_agreement_ne_ns",
+      "decision_to_make_agreement_modern_award",
+      "decision_to_agree_individual_flexibility",
+      "decision_to_accept_earnings_guarantee",
+      "decision_to_deduce_earnings"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "decision_to_make_agreement_ne_ns",
+          "value": true
+        },
+        {
+          "input": "decision_to_make_agreement_modern_award",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "decision_to_agree_individual_flexibility",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "decision_to_accept_earnings_guarantee",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "decision_to_deduce_earnings",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "exerting undue influence or pressure is not explicitly defined in the text",
+      "the nature of 'undue' is subjective and context-dependent"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "decision_to_make_agreement_ne_ns"
+          },
+          {
+            "var": "decision_to_make_agreement_modern_award"
+          }
+        ]
+      },
+      {
+        "var": "decision_to_agree_individual_flexibility"
+      },
+      {
+        "var": "decision_to_accept_earnings_guarantee"
+      },
+      {
+        "var": "decision_to_deduce_earnings"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 32,
+    "end": 673,
+    "sha256": "4758f171300bcbdc6c0dbd4a4458f236c765559693753ddff091bcd5b91654cc"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 29,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

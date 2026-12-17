@@ -1,0 +1,120 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "353",
+  "provision_key": "v3:663f8d460f39584ea6f1527743a0fb53d851b34646743786426b669034714938",
+  "provision_sha256": "aecd0176a76003628fde8f4777e8af24d9d5370f383ad19d89740ff55e59f1fe",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "353(1)": {
+      "start": 29,
+      "end": 381,
+      "sha256": "e2e4d710f3f8b81437befd4d06070f411eb310ef6eea2e5c0b50e1d1ed4aa014"
+    },
+    "353(2)": {
+      "start": 382,
+      "end": 661,
+      "sha256": "ba15786f8062dda0d730b678a998b27c44e47f0de0c6e8617aeb771822edb4cd"
+    },
+    "353(3)": {
+      "start": 662,
+      "end": 1039,
+      "sha256": "29e135f9d2bd5d0ccbef9bc6e372d7998eb7714a75d5bfa342209b3e9e950f50"
+    },
+    "353(4)": {
+      "start": 1040,
+      "end": 1184,
+      "sha256": "866ff58c32a0589338ab0d1a5f3cf6f3842b062eae1af44360a301bb16ffdfe0"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_bargaining_fee_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "payable_to_association_or_substitute",
+        "wholly_or_partly_bargaining_services",
+        "membership_fee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payable_to_association_or_substitute"
+          },
+          {
+            "var": "wholly_or_partly_bargaining_services"
+          },
+          {
+            "not": {
+              "var": "membership_fee"
+            }
+          }
+        ]
+      },
+      "review_note": "A bargaining services fee excludes membership fees. Services may be purported.",
+      "passage_ids": [
+        "353(2)"
+      ]
+    },
+    {
+      "id": "fw_protection_bargaining_services",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "provided_or_on_behalf_of_association",
+        "related_to_enterprise_agreement_or_proposal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provided_or_on_behalf_of_association"
+          },
+          {
+            "var": "related_to_enterprise_agreement_or_proposal"
+          }
+        ]
+      },
+      "review_note": "Bargaining services are provided by or on behalf of an industrial association in relation to an enterprise agreement or proposed agreement.",
+      "passage_ids": [
+        "353(3)"
+      ]
+    },
+    {
+      "id": "fw_protection_fee_demand",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "association_officer_or_member",
+        "demands_or_purports_or_effectively_demands",
+        "bargaining_services_fee",
+        "payable_under_bargaining_services_contract_to_association"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "association_officer_or_member"
+          },
+          {
+            "var": "demands_or_purports_or_effectively_demands"
+          },
+          {
+            "var": "bargaining_services_fee"
+          },
+          {
+            "not": {
+              "var": "payable_under_bargaining_services_contract_to_association"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (4) excludes fees payable to the association under a contract for bargaining services.",
+      "passage_ids": [
+        "353(1)",
+        "353(4)"
+      ]
+    }
+  ]
+}

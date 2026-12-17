@@ -1,0 +1,152 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:57:41.252483+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "341",
+  "provision_key": "v3:5e27e9e21466c542903d792c300970a5cdc36f0b1f1f053f92cec53f16a96558",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 341 Meaning of workplace right",
+  "extractor_version": 5,
+  "provision_sha256": "dedd160b53cbdd8e5051cf42ccf42fd9fac0a9bba4dfe1abd1f7a385f2adcff3",
+  "focus": "1",
+  "focus_span": {
+    "start": 58,
+    "end": 704,
+    "sha256": "b47dd97409d29fcab83559a1a68aa897e5429b115a2b3720302d20cbd4bd9019"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify each alternative for a workplace right under 341(1).",
+  "usage": {
+    "elapsed_ms": 3356.14,
+    "prompt_sha256": "94ef4b580d3711e4000a527320fc3af204a543b43f2389d725d977a799581f96",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 467,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 287,
+    "load_duration_ns": 132479070
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3356.14,
+        "prompt_sha256": "94ef4b580d3711e4000a527320fc3af204a543b43f2389d725d977a799581f96",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 467,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 287,
+        "load_duration_ns": 132479070
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "workplace_right",
+    "meaning": "true means the person has a workplace right as defined in subsection (1) of section 341",
+    "inputs": [
+      "entitled_to_benefit",
+      "role_under_law",
+      "initiate_process",
+      "make_complaint",
+      "capacity_to_seek_compliance",
+      "employee_complaint"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entitled_to_benefit",
+          "value": true
+        },
+        {
+          "input": "role_under_law",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "initiate_process",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "make_complaint",
+          "value": true
+        },
+        {
+          "input": "capacity_to_seek_compliance",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "make_complaint",
+          "value": true
+        },
+        {
+          "input": "employee_complaint",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the specific workplace law or instrument is not modeled",
+      "the definition of 'process or proceedings' is not modeled",
+      "the definition of 'workplace law' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "entitled_to_benefit"
+          },
+          {
+            "var": "role_under_law"
+          }
+        ]
+      },
+      {
+        "var": "initiate_process"
+      },
+      {
+        "and": [
+          {
+            "var": "make_complaint"
+          },
+          {
+            "var": "capacity_to_seek_compliance"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "make_complaint"
+          },
+          {
+            "var": "employee_complaint"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 58,
+    "end": 623,
+    "sha256": "29f79e5dc6750ddc6185a10b0d2f6c15a25d1fc657c6b7aea068c64c1eba275b"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 49,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

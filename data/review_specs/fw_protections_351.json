@@ -1,0 +1,99 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "351",
+  "provision_key": "v3:1440cc166df8cdeb822801a2e8f9900ac013a3567650098ee71c9b5d1f627a67",
+  "provision_sha256": "0c36c5bb2c7181752c528e260596b40cb0c099f34d95c5361a9b0bbc08b177e2",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "351(1)": {
+      "start": 19,
+      "end": 531,
+      "sha256": "d038b8c702edf110eab35fed3b8bda5a5410a521dfe715acb452ece0a9101e8e"
+    },
+    "351(2)": {
+      "start": 532,
+      "end": 1086,
+      "sha256": "64fbec6220728e13ecd09788f9e14e51667bb17c00a02edd6eeb441afb2b17a3"
+    },
+    "351(3)": {
+      "start": 1087,
+      "end": 1752,
+      "sha256": "70e51e7ce3e2592fd6b2f3e74a90db52cfaa710b7cb270b9abedb4e60c04c2f7"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_discrimination_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer",
+        "employee_or_prospective_employee",
+        "adverse_action",
+        "because_protected_attribute"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "employee_or_prospective_employee"
+          },
+          {
+            "var": "adverse_action"
+          },
+          {
+            "var": "because_protected_attribute"
+          }
+        ]
+      },
+      "review_note": "The attribute must be one listed in subsection (1). Apply subsection (2) exceptions before concluding the prohibition applies.",
+      "passage_ids": [
+        "351(1)"
+      ]
+    },
+    {
+      "id": "fw_protection_discrimination_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "not_unlawful_under_any_local_anti_discrimination_law",
+        "because_inherent_requirements",
+        "religious_institution_staff",
+        "good_faith",
+        "avoid_injury_to_religious_susceptibilities"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "not_unlawful_under_any_local_anti_discrimination_law"
+          },
+          {
+            "var": "because_inherent_requirements"
+          },
+          {
+            "and": [
+              {
+                "var": "religious_institution_staff"
+              },
+              {
+                "var": "good_faith"
+              },
+              {
+                "var": "avoid_injury_to_religious_susceptibilities"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The religious branch requires a staff member of an institution conducted according to the relevant religion or creed, good faith, and the stated purpose. Subsection (3) lists the applicable anti-discrimination laws.",
+      "passage_ids": [
+        "351(2)"
+      ]
+    }
+  ]
+}

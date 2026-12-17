@@ -1,0 +1,62 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "355",
+  "provision_key": "v3:7fa5aa58ae36c9308a44a72e1238f87d8a9bef86ad81726f18a7219bd4d7d47d",
+  "provision_sha256": "ce5b740b4bf8398fffec20d77f6afd53e7eaed123464177276bb46db90d0aa3e",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "355": {
+      "start": 0,
+      "end": 659,
+      "sha256": "ce5b740b4bf8398fffec20d77f6afd53e7eaed123464177276bb46db90d0aa3e"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_allocation_coercion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organise_take_or_threaten_action_against_another",
+        "intent_to_coerce_other_or_third",
+        "employ_or_not_particular_person",
+        "engage_or_not_particular_contractor",
+        "allocate_or_not_particular_duties",
+        "designate_or_not_particular_duties"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organise_take_or_threaten_action_against_another"
+          },
+          {
+            "var": "intent_to_coerce_other_or_third"
+          },
+          {
+            "or": [
+              {
+                "var": "employ_or_not_particular_person"
+              },
+              {
+                "var": "engage_or_not_particular_contractor"
+              },
+              {
+                "var": "allocate_or_not_particular_duties"
+              },
+              {
+                "var": "designate_or_not_particular_duties"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Allocation and designation concern a particular employee or independent contractor and particular duties or responsibilities.",
+      "passage_ids": [
+        "355"
+      ]
+    }
+  ]
+}

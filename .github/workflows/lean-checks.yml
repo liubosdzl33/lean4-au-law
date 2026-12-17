@@ -66,6 +66,10 @@ jobs:
         run: |
           python3 tools/audit_draft_usage.py --batch reports/liquid_waiting_checkpoint.json,reports/candidates/liquid_waiting --output reports/liquid_waiting_usage.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/liquid_waiting.json --output reports/liquid_waiting_bindings.json --check
+      - name: Check Fair Work protection draft evidence
+        run: |
+          python3 tools/audit_draft_usage.py --batch reports/fair_protections_checkpoint.json,reports/candidates/fair_protections --output reports/fair_protections_usage.json --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/fair_protections.json --output reports/fair_protections_bindings.json --check
       - name: Run Python tests
         run: python3 -m unittest discover -s tests
       - name: Verify pinned Queensland source documents on manual runs

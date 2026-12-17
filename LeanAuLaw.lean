@@ -209,3 +209,5 @@ import LeanAuLaw.Commonwealth.YouthPaymentPeriods
 import LeanAuLaw.Commonwealth.OrdinaryYouthWaiting
 
 import LeanAuLaw.Commonwealth.LiquidYouthWaiting
+
+import LeanAuLaw.Commonwealth.FairWorkProtections

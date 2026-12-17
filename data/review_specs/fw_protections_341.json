@@ -1,0 +1,151 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "341",
+  "provision_key": "v3:5e27e9e21466c542903d792c300970a5cdc36f0b1f1f053f92cec53f16a96558",
+  "provision_sha256": "dedd160b53cbdd8e5051cf42ccf42fd9fac0a9bba4dfe1abd1f7a385f2adcff3",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "341(1)": {
+      "start": 58,
+      "end": 703,
+      "sha256": "d2f741945b497b50fd524cf0fdc14d3e1222d6a72b64c46c98aaa42b801f10ad"
+    },
+    "341(2)": {
+      "start": 704,
+      "end": 1807,
+      "sha256": "58fc4c9affa32310060b9ad2709759f10cc7dbd1a7abb82da4f19c6dbe31da3b"
+    },
+    "341(3)": {
+      "start": 1808,
+      "end": 2216,
+      "sha256": "0d911578efd802ec7f3332f7385ab99dda1a5da8fc282d2b794fd1ace3a1d19d"
+    },
+    "341(4)": {
+      "start": 2217,
+      "end": 2444,
+      "sha256": "779fd65394c20eeaccc89288a6247984e3f812b41def8e4d15d25ed42fc6f5fb"
+    },
+    "341(5)": {
+      "start": 2445,
+      "end": 2734,
+      "sha256": "440b4fe3367b1284133b386cfbdf21e598b7392562f0915bf0982b1fc8735c95"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_workplace_right",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "benefit_role_or_responsibility_under_source",
+        "able_initiate_or_participate",
+        "able_complain_to_compliance_body",
+        "employee",
+        "able_employment_complaint"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "benefit_role_or_responsibility_under_source"
+          },
+          {
+            "var": "able_initiate_or_participate"
+          },
+          {
+            "var": "able_complain_to_compliance_body"
+          },
+          {
+            "and": [
+              {
+                "var": "employee"
+              },
+              {
+                "var": "able_employment_complaint"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The source must be a workplace law, instrument or industrial-body order. Processes require a workplace law or instrument. The compliance body must have the capacity in (1)(c)(i).",
+      "passage_ids": [
+        "341(1)"
+      ]
+    },
+    {
+      "id": "fw_protection_prospective_right",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "prospective_employee",
+        "would_have_as_employee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prospective_employee"
+          },
+          {
+            "var": "would_have_as_employee"
+          }
+        ]
+      },
+      "review_note": "A prospective employee is taken to have the rights they would have in the prospective employment.",
+      "passage_ids": [
+        "341(3)"
+      ]
+    },
+    {
+      "id": "fw_protection_guarantee_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "prospective_employer",
+        "offer_conditional_on_annual_earnings_guarantee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prospective_employer"
+          },
+          {
+            "var": "offer_conditional_on_annual_earnings_guarantee"
+          }
+        ]
+      },
+      "review_note": "Despite subsection (3), this offer does not contravene 340(1).",
+      "passage_ids": [
+        "341(4)"
+      ]
+    },
+    {
+      "id": "fw_protection_transfer_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "prospective_employer",
+        "refuses_employment",
+        "because_transfer_benefit_entitlement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prospective_employer"
+          },
+          {
+            "var": "refuses_employment"
+          },
+          {
+            "var": "because_transfer_benefit_entitlement"
+          }
+        ]
+      },
+      "review_note": "The exception concerns refusal because of entitlement to the benefit of Part 2-8 or 6-3A. It is confined to 340(1).",
+      "passage_ids": [
+        "341(5)"
+      ]
+    }
+  ]
+}

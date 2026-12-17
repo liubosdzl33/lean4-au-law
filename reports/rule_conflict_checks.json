@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "e18e5692b8f24ae9784cb3ab1376bcbdf7e325ca918ff2eac957a1c9d4c00686",
+  "scenarios_sha256": "bf469f61b79bad9e9c7b09eb1e0990da75b2547f99db6e62008f23a8b4552d97",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -9828,6 +9828,289 @@
           "source_key": "social-security-act-1991",
           "provision": "549A",
           "sha256": "d29284d159657f4759fb4c78df40fd8825ea62093aaf7735dba3641fb5efbf20"
+        }
+      ]
+    },
+    {
+      "id": "fw-coercion-protected-action",
+      "interpretation": "Section 343(2) excludes protected industrial action.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 3,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_protection_workplace_coercion",
+          "source_key": "fair-work-act-2009",
+          "provision": "343",
+          "sha256": "760d55220a271adcefc290bcbd2306251a2f8000b8359d210e42ebc8bbb5b1c0"
+        },
+        {
+          "id": "fw_protection_workplace_coercion_exception",
+          "source_key": "fair-work-act-2009",
+          "provision": "343",
+          "sha256": "52ef32211215441eb4cf295d41052dfecaf27bdb64362c49edeffd31647ab0e7"
+        }
+      ]
+    },
+    {
+      "id": "fw-coercion-354-exception",
+      "interpretation": "The specified 354 employer discrimination exception switches off 343(1).",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 3,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_protection_workplace_coercion",
+          "source_key": "fair-work-act-2009",
+          "provision": "343",
+          "sha256": "760d55220a271adcefc290bcbd2306251a2f8000b8359d210e42ebc8bbb5b1c0"
+        },
+        {
+          "id": "fw_protection_workplace_coercion_exception",
+          "source_key": "fair-work-act-2009",
+          "provision": "343",
+          "sha256": "52ef32211215441eb4cf295d41052dfecaf27bdb64362c49edeffd31647ab0e7"
+        }
+      ]
+    },
+    {
+      "id": "fw-discrimination-inherent",
+      "interpretation": "The inherent-requirements exception switches off 351(1).",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 7,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_protection_discrimination_exception",
+          "source_key": "fair-work-act-2009",
+          "provision": "351",
+          "sha256": "e7d1f6abc3902eb9b3bd2dde409b82d387b3ad12000981af02d87e7b4b2e1533"
+        },
+        {
+          "id": "fw_protection_discrimination_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "351",
+          "sha256": "95f1fb595f73a3c19664f83678f782827fcacd5322d11a4543d92be1eb935871"
+        }
+      ]
+    },
+    {
+      "id": "fw-religious-no-staff",
+      "interpretation": "Good faith and religious purpose alone do not establish the staff exception.",
+      "expect": "overlap",
+      "assignments": 512,
+      "enabled": 7,
+      "barred": 64,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "employer": true,
+          "employee": true,
+          "adverse": true,
+          "ground": true,
+          "law": false,
+          "inherent": false,
+          "staff": false,
+          "faith": true,
+          "avoid": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_protection_discrimination_exception",
+          "source_key": "fair-work-act-2009",
+          "provision": "351",
+          "sha256": "e7d1f6abc3902eb9b3bd2dde409b82d387b3ad12000981af02d87e7b4b2e1533"
+        },
+        {
+          "id": "fw_protection_discrimination_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "351",
+          "sha256": "95f1fb595f73a3c19664f83678f782827fcacd5322d11a4543d92be1eb935871"
+        }
+      ]
+    },
+    {
+      "id": "fw-bargaining-contract-exception",
+      "interpretation": "A fee payable to the association under a bargaining services contract is excluded.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_protection_fee_demand",
+          "source_key": "fair-work-act-2009",
+          "provision": "353",
+          "sha256": "9ef70354e2c7bf765ed4e92b89b200207f3318d8f55381504aef0cb80c158abe"
+        }
+      ]
+    },
+    {
+      "id": "fw-industrial-coercion-and-adverse",
+      "interpretation": "Adverse action and coercion may coexist on supplied findings.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 56,
+      "barred": 16,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "adverse": true,
+          "status": false,
+          "activity": false,
+          "nonengagement": true,
+          "action": true,
+          "intent": true,
+          "engage": true
+        },
+        {
+          "adverse": true,
+          "status": false,
+          "activity": true,
+          "nonengagement": false,
+          "action": true,
+          "intent": true,
+          "engage": true
+        },
+        {
+          "adverse": true,
+          "status": false,
+          "activity": true,
+          "nonengagement": true,
+          "action": true,
+          "intent": true,
+          "engage": true
+        },
+        {
+          "adverse": true,
+          "status": true,
+          "activity": false,
+          "nonengagement": false,
+          "action": true,
+          "intent": true,
+          "engage": true
+        },
+        {
+          "adverse": true,
+          "status": true,
+          "activity": false,
+          "nonengagement": true,
+          "action": true,
+          "intent": true,
+          "engage": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_protection_industrial_adverse_action",
+          "source_key": "fair-work-act-2009",
+          "provision": "346",
+          "sha256": "9e46ddefb2bee5bbdbb015cfee5e5b98a05cce6e2944b2c933dbbc75df566271"
+        },
+        {
+          "id": "fw_protection_industrial_coercion",
+          "source_key": "fair-work-act-2009",
+          "provision": "348",
+          "sha256": "3d74d6e864289beb1704b3bb87d222cb14df38a033497267ac50aaa4a016e9e5"
+        }
+      ]
+    },
+    {
+      "id": "fw-membership-inducement-and-protection",
+      "interpretation": "Membership inducement and adverse action can coexist. Each provision has separate elements.",
+      "expect": "overlap",
+      "assignments": 512,
+      "enabled": 224,
+      "barred": 112,
+      "overlap": 49,
+      "witnesses": [
+        {
+          "adverse": true,
+          "status": false,
+          "activity": false,
+          "nonengagement": true,
+          "employment": false,
+          "contracting": false,
+          "regulated": true,
+          "induce": true,
+          "membership": true
+        },
+        {
+          "adverse": true,
+          "status": false,
+          "activity": false,
+          "nonengagement": true,
+          "employment": false,
+          "contracting": true,
+          "regulated": false,
+          "induce": true,
+          "membership": true
+        },
+        {
+          "adverse": true,
+          "status": false,
+          "activity": false,
+          "nonengagement": true,
+          "employment": false,
+          "contracting": true,
+          "regulated": true,
+          "induce": true,
+          "membership": true
+        },
+        {
+          "adverse": true,
+          "status": false,
+          "activity": false,
+          "nonengagement": true,
+          "employment": true,
+          "contracting": false,
+          "regulated": false,
+          "induce": true,
+          "membership": true
+        },
+        {
+          "adverse": true,
+          "status": false,
+          "activity": false,
+          "nonengagement": true,
+          "employment": true,
+          "contracting": false,
+          "regulated": true,
+          "induce": true,
+          "membership": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_protection_industrial_adverse_action",
+          "source_key": "fair-work-act-2009",
+          "provision": "346",
+          "sha256": "9e46ddefb2bee5bbdbb015cfee5e5b98a05cce6e2944b2c933dbbc75df566271"
+        },
+        {
+          "id": "fw_protection_membership_inducement",
+          "source_key": "fair-work-act-2009",
+          "provision": "350",
+          "sha256": "f77f693e12a215c6f1a0150cd3e5e1890b190aa908ac28fe506691c9a2df71ed"
         }
       ]
     }

@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:58:48.768184+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "353",
+  "provision_key": "v3:663f8d460f39584ea6f1527743a0fb53d851b34646743786426b669034714938",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 353 Bargaining services fees",
+  "extractor_version": 5,
+  "provision_sha256": "aecd0176a76003628fde8f4777e8af24d9d5370f383ad19d89740ff55e59f1fe",
+  "focus": "1",
+  "focus_span": {
+    "start": 29,
+    "end": 382,
+    "sha256": "0bc1a75fc4ecf361929fe9a3d6ebbc395ec08e344503960c8061c75533584779"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the bargaining services fee demand prohibition subject to the contract exception.",
+  "usage": {
+    "elapsed_ms": 1749.17,
+    "prompt_sha256": "ba7f0f583d42784ace34571362ddd559929cb169eff3cb529e6f677f997ed799",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 564,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 131106014
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1634.16,
+        "prompt_sha256": "7ebfb0ab0f1d635a29964eb3b44d030ebc28d31b8cbd4b993525e15c34a79189",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 419,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 129054528
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1749.17,
+        "prompt_sha256": "ba7f0f583d42784ace34571362ddd559929cb169eff3cb529e6f677f997ed799",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 564,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 131106014
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "bargaining_services_fee_demand_prohibition",
+    "meaning": "true means the demand for a bargaining services fee is prohibited",
+    "inputs": [
+      "contract_exception_applies",
+      "demand_made",
+      "payment_required"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contract_exception_applies",
+          "value": false
+        },
+        {
+          "input": "demand_made",
+          "value": true
+        },
+        {
+          "input": "payment_required",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L7",
+    "limitations": [
+      "the nature and scope of the contract exception is not modeled",
+      "the definition of 'industrial association' is not modeled",
+      "the definition of 'bargaining services fee' is not modeled",
+      "the distinction between 'demand' and 'purport to demand' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "contract_exception_applies"
+        }
+      },
+      {
+        "var": "demand_made"
+      },
+      {
+        "var": "payment_required"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 29,
+    "end": 313,
+    "sha256": "07b2bd27c479162422cbc7da2ed3bc364195f3f6eb87e2dcf2f98cd25d93a340"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

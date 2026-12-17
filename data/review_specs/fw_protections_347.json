@@ -1,0 +1,112 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "347",
+  "provision_key": "v3:8782eed69aa6e7858b65be65ef44090b272383213d471d9f05c7bbc92d319cc4",
+  "provision_sha256": "60dfcd4bfc9b139b6797a5c8b1dd1af53367c4142968b2e417f5b4a1eecce9c3",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "347": {
+      "start": 0,
+      "end": 1451,
+      "sha256": "60dfcd4bfc9b139b6797a5c8b1dd1af53367c4142968b2e417f5b4a1eecce9c3"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_industrial_membership",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "becomes_remains_ceases_or_does_not_become_officer_or_member"
+      ],
+      "formula": {
+        "var": "becomes_remains_ceases_or_does_not_become_officer_or_member"
+      },
+      "review_note": "Paragraph (a) covers becoming, not becoming, remaining or ceasing to be an officer or member of an industrial association.",
+      "passage_ids": [
+        "347"
+      ]
+    },
+    {
+      "id": "fw_protection_industrial_association_activity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "involved_establishing_association_or_not",
+        "organise_promote_lawful_activity_for_association_or_not",
+        "encourage_participate_lawful_association_activity_or_not",
+        "comply_lawful_association_request_or_not",
+        "represent_advance_association_interests_or_not",
+        "pay_association_or_substitute_fee_or_not",
+        "seek_association_representation_or_not"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "involved_establishing_association_or_not"
+          },
+          {
+            "var": "organise_promote_lawful_activity_for_association_or_not"
+          },
+          {
+            "var": "encourage_participate_lawful_association_activity_or_not"
+          },
+          {
+            "var": "comply_lawful_association_request_or_not"
+          },
+          {
+            "var": "represent_advance_association_interests_or_not"
+          },
+          {
+            "var": "pay_association_or_substitute_fee_or_not"
+          },
+          {
+            "var": "seek_association_representation_or_not"
+          }
+        ]
+      },
+      "review_note": "Paragraph (b) includes doing or not doing each listed act. Each input includes the association and lawfulness qualifications in its paragraph.",
+      "passage_ids": [
+        "347"
+      ]
+    },
+    {
+      "id": "fw_protection_industrial_other_activity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organise_promote_unlawful_association_activity",
+        "encourage_participate_unlawful_association_activity",
+        "comply_unlawful_association_request",
+        "takes_part_industrial_action",
+        "makes_prohibited_or_unentitled_payment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "organise_promote_unlawful_association_activity"
+          },
+          {
+            "var": "encourage_participate_unlawful_association_activity"
+          },
+          {
+            "var": "comply_unlawful_association_request"
+          },
+          {
+            "var": "takes_part_industrial_action"
+          },
+          {
+            "var": "makes_prohibited_or_unentitled_payment"
+          }
+        ]
+      },
+      "review_note": "Paragraphs (c)–(g) cover the specified unlawful conduct, industrial action and payments prohibited or not owed under Division 9 of Part 3-3.",
+      "passage_ids": [
+        "347"
+      ]
+    }
+  ]
+}

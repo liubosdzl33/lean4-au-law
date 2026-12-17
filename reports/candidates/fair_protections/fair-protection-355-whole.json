@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:58:54.647132+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "355",
+  "provision_key": "v3:7fa5aa58ae36c9308a44a72e1238f87d8a9bef86ad81726f18a7219bd4d7d47d",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 355 Coercion—allocation of duties etc. to particular person",
+  "extractor_version": 5,
+  "provision_sha256": "ce5b740b4bf8398fffec20d77f6afd53e7eaed123464177276bb46db90d0aa3e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 659,
+    "sha256": "ce5b740b4bf8398fffec20d77f6afd53e7eaed123464177276bb46db90d0aa3e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the coercion prohibition concerning a particular person and duties.",
+  "usage": {
+    "elapsed_ms": 2030.2,
+    "prompt_sha256": "bd5db14cceb1bf287bb52a858ad650ede61ce548d470f7458602e90735b100d9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 475,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 136759063
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2030.2,
+        "prompt_sha256": "bd5db14cceb1bf287bb52a858ad650ede61ce548d470f7458602e90735b100d9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 475,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 136759063
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "coercion_prohibition_allocation",
+    "meaning": "true means the person is prohibited from coercing another person or third person to allocate or not allocate duties or responsibilities to a particular employee or independent contractor",
+    "inputs": [
+      "allocation_intent",
+      "particular_employee",
+      "particular_duties"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "allocation_intent",
+          "value": true
+        },
+        {
+          "input": "particular_employee",
+          "value": true
+        },
+        {
+          "input": "particular_duties",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "allocation_intent",
+          "value": true
+        },
+        {
+          "input": "particular_employee",
+          "value": true
+        },
+        {
+          "input": "particular_duties",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5, L6",
+    "limitations": [
+      "intent_to_coerce",
+      "third_person_involved"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "allocation_intent"
+          },
+          {
+            "var": "particular_employee"
+          },
+          {
+            "var": "particular_duties"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "allocation_intent"
+          },
+          {
+            "var": "particular_employee"
+          },
+          {
+            "var": "particular_duties"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 344,
+    "end": 594,
+    "sha256": "b14b288ac3a98c204df17adabb566b0c368d17354bea9b56af10c8a0fba5f825"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

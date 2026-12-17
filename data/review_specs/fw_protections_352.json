@@ -1,0 +1,54 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "352",
+  "provision_key": "v3:4872d099f0ff5c2b31961ba13fdfcea65b4b42c927bff8d97a450660e591e1d6",
+  "provision_sha256": "681a7b51e872314ab6f40a9abf0592015897f8e951f3938d8fcacb7cd16d21de",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "352": {
+      "start": 0,
+      "end": 268,
+      "sha256": "681a7b51e872314ab6f40a9abf0592015897f8e951f3938d8fcacb7cd16d21de"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_temporary_absence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "employer",
+        "employee",
+        "dismissal",
+        "because_temporary_absence",
+        "illness_or_injury_prescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "employee"
+          },
+          {
+            "var": "dismissal"
+          },
+          {
+            "var": "because_temporary_absence"
+          },
+          {
+            "var": "illness_or_injury_prescribed"
+          }
+        ]
+      },
+      "review_note": "The absence must be because of illness or injury of a kind prescribed by the regulations.",
+      "passage_ids": [
+        "352"
+      ]
+    }
+  ]
+}

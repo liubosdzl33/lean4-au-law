@@ -1,0 +1,54 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "346",
+  "provision_key": "v3:d1e250ce0d9e44c2fa2ee404e7b68bd6bc303cc85399df1122f3a9545c31673f",
+  "provision_sha256": "9ff857305b83ee0fb6d2e7e2cb7e2316934387c7e337867bf319b563eef3f18e",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "346": {
+      "start": 0,
+      "end": 543,
+      "sha256": "9ff857305b83ee0fb6d2e7e2cb7e2316934387c7e337867bf319b563eef3f18e"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_industrial_adverse_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "adverse_action",
+        "because_officer_or_member_status",
+        "because_347ab_activity",
+        "because_347cg_nonengagement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adverse_action"
+          },
+          {
+            "or": [
+              {
+                "var": "because_officer_or_member_status"
+              },
+              {
+                "var": "because_347ab_activity"
+              },
+              {
+                "var": "because_347cg_nonengagement"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Status includes present and past membership or office, including non-membership. Activity grounds include the temporal and proposed conduct in 346(b) and (c).",
+      "passage_ids": [
+        "346"
+      ]
+    }
+  ]
+}

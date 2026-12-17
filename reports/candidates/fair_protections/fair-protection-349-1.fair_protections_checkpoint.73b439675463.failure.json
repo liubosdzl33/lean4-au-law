@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "fair-work-act-2009",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "extractor_version": 5,
+  "provision_key": "v3:22c29b78245a61b5fa728892cbcab80be8d8e0238db1871cb9e8447fabf60b9a",
+  "focus": "1",
+  "focus_sha256": "9533b6f413e0721a11e75b39ee040ce27c698800612ae00ed7d24790d0de114e",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2548.48,
+        "prompt_sha256": "11859436627bca383a47ef8cd86a9b253541e4b788a58ebf7d2799ad79a72cab",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 438,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 237,
+        "load_duration_ns": 129502589
+      },
+      "validation_error": "input does not affect the predicate: subject_to_reliance_exception"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2948.3,
+        "prompt_sha256": "2025fa73585c31b366444aea9adf67c89ace411152317ccd70d5c5d60113044c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 702,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 245,
+        "load_duration_ns": 129891297
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3589.28,
+        "prompt_sha256": "f0a3878657228a8b21395baff96c9ad5a3e8b21eb89971a711d496a47cef6c14",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 707,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 244,
+        "load_duration_ns": 128512254
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    }
+  ]
+}

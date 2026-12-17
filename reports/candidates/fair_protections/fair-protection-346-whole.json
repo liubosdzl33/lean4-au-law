@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:58:08.120055+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "346",
+  "provision_key": "v3:d1e250ce0d9e44c2fa2ee404e7b68bd6bc303cc85399df1122f3a9545c31673f",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 346 Protection",
+  "extractor_version": 5,
+  "provision_sha256": "9ff857305b83ee0fb6d2e7e2cb7e2316934387c7e337867bf319b563eef3f18e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 543,
+    "sha256": "9ff857305b83ee0fb6d2e7e2cb7e2316934387c7e337867bf319b563eef3f18e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify protected industrial association status and activity grounds for adverse action.",
+  "usage": {
+    "elapsed_ms": 2414.75,
+    "prompt_sha256": "067d56f58248b99f95ea73c41564f708c28b47d54873f3065f453e3e8fdf6366",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 454,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 222,
+    "load_duration_ns": 136267410
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2414.75,
+        "prompt_sha256": "067d56f58248b99f95ea73c41564f708c28b47d54873f3065f453e3e8fdf6366",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 454,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 222,
+        "load_duration_ns": 136267410
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "protected_industrial_association_status",
+    "meaning": "true means the person is or was an officer or member of an industrial association",
+    "inputs": [
+      "industrial_association_officer",
+      "industrial_association_member",
+      "industrial_association_officer_past",
+      "industrial_association_member_past"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "industrial_association_officer",
+          "value": true
+        },
+        {
+          "input": "industrial_association_member",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "industrial_association_officer_past",
+          "value": true
+        },
+        {
+          "input": "industrial_association_member_past",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not account for the nature of the industrial association",
+      "does not account for the type of adverse action taken",
+      "does not account for the legal definition of 'industrial activity'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "industrial_association_officer"
+          },
+          {
+            "var": "industrial_association_member"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "industrial_association_officer_past"
+          },
+          {
+            "var": "industrial_association_member_past"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 102,
+    "end": 192,
+    "sha256": "f5b57a8f9d93ebed4da5e2648fe99b5b02f346f249c4c8777c8bf3f93a3cff8d"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

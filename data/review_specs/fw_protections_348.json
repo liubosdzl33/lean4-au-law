@@ -1,0 +1,46 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "348",
+  "provision_key": "v3:b2178d0b8f7c08af2d6d7e9b9b6589cb5235a4f768f376ce6168c2774868f47f",
+  "provision_sha256": "04b1317fdc9f1c422ecffa649d73d221eb773ac58b30590e0b380a526609178f",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "348": {
+      "start": 0,
+      "end": 273,
+      "sha256": "04b1317fdc9f1c422ecffa649d73d221eb773ac58b30590e0b380a526609178f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_industrial_coercion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organise_take_or_threaten_action_against_another",
+        "intent_to_coerce_other_or_third",
+        "engage_in_industrial_activity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organise_take_or_threaten_action_against_another"
+          },
+          {
+            "var": "intent_to_coerce_other_or_third"
+          },
+          {
+            "var": "engage_in_industrial_activity"
+          }
+        ]
+      },
+      "review_note": "The action or threat must be against another person with intent to coerce that person or a third person to engage in industrial activity.",
+      "passage_ids": [
+        "348"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "updated_at_utc": "2026-12-16T23:58:54.660916+00:00",
+  "jobs_sha256": "73b439675463d71ff63ffd123888e09ebd9e38bbedc9e86b942a7c136227d9d8",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-protection-341-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d086af6a78adf12911c07a2d053bc9c140fdb1e11821124bdafc855982393c0a"
+    },
+    {
+      "name": "fair-protection-343-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1edf6bd9e3c740d3c09cad6ab238cf2ed6e6755b3d9d3dcc96df40288f1c2e38"
+    },
+    {
+      "name": "fair-protection-344-whole",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "aef021e6f13f6c2833838dda651931e172cec1e1f80202e368564108cfe70e30"
+    },
+    {
+      "name": "fair-protection-346-whole",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "20ffc7ae68a9ed196bc75ab575031c11bc248bfa0a5ec9bca3f2bb0b46f4fd2d"
+    },
+    {
+      "name": "fair-protection-347-whole",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/fair_protections/fair-protection-347-whole.fair_protections_checkpoint.73b439675463.failure.json",
+      "failure_report_sha256": "45aa4adca8b2d3a39ea3836a73366a5c801280934ff2784baaacc4d201341091"
+    },
+    {
+      "name": "fair-protection-349-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: unknown or repeated input, or non-Boolean literal\n",
+      "failure_report": "reports/candidates/fair_protections/fair-protection-349-1.fair_protections_checkpoint.73b439675463.failure.json",
+      "failure_report_sha256": "c3ccf4f48a2bd1dad475e12bf4d380692a6efef375e388236379da657a7c3e8b"
+    },
+    {
+      "name": "fair-protection-351-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8ee5703c54c3aac4a2dbfe49412a62a28c3500c58113af09fac5e9626e39727f"
+    },
+    {
+      "name": "fair-protection-352-whole",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8f59e65f516e7f5e41face98af34c3a3f15bd26c6237f4513458c8727e968537"
+    },
+    {
+      "name": "fair-protection-353-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "abe1d8511385d0760020b7ee28075126dc68efc5bdf544355ce7ef587b09ed03"
+    },
+    {
+      "name": "fair-protection-355-whole",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ca741e3d267ee31de6abf1c29991f8d290213239fd575751e118fcacfed3d56e"
+    }
+  ]
+}

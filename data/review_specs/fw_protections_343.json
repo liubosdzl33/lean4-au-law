@@ -1,0 +1,82 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "343",
+  "provision_key": "v3:be0a044163f3a65177fd8c812d5a8ae791656996dc4e2686adfc5d694058dedb",
+  "provision_sha256": "41fb21d49be2de059634f69862af76f7236ffb35dcb8eb5212376448c77a1dd8",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "343(1)": {
+      "start": 13,
+      "end": 419,
+      "sha256": "27ab0bb44cd796c9eb7f580cf2fdf488c8dcd065f5aba953eec4ce931b74bc20"
+    },
+    "343(2)": {
+      "start": 420,
+      "end": 594,
+      "sha256": "14baf4e7f3deb7b364f09d31331958b1e839ecbd9348ca81c74528dd6a3a5b8b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_workplace_coercion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "organise_take_or_threaten_action_against_another",
+        "intent_to_coerce_other_or_third",
+        "exercise_or_nonexercise_proposed_right",
+        "exercise_right_particular_way_or_proposed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organise_take_or_threaten_action_against_another"
+          },
+          {
+            "var": "intent_to_coerce_other_or_third"
+          },
+          {
+            "or": [
+              {
+                "var": "exercise_or_nonexercise_proposed_right"
+              },
+              {
+                "var": "exercise_right_particular_way_or_proposed"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The purpose concerns a workplace right. Apply subsection (2) before treating the prohibition as applicable.",
+      "passage_ids": [
+        "343(1)"
+      ]
+    },
+    {
+      "id": "fw_protection_workplace_coercion_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "protected_industrial_action",
+        "employer_discrimination_354_exception"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "protected_industrial_action"
+          },
+          {
+            "var": "employer_discrimination_354_exception"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) does not apply to protected industrial action or the discrimination in 354(2A) or (2B).",
+      "passage_ids": [
+        "343(2)"
+      ]
+    }
+  ]
+}

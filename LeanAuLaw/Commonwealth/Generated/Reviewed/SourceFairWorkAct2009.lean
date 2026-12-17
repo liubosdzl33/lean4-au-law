@@ -8288,6 +8288,531 @@ theorem fair_work_15r_road_business_depends_on_prescribed_constitutional_corpora
 theorem fair_work_15r_road_business_rejecting_assignment :
     fair_work_15r_road_business false false false = false := rfl
 
+/- Reviewed on 2026-12-17. The source must be a workplace law, instrument or industrial-body order. Processes require a workplace law or instrument. The compliance body must have the capacity in (1)(c)(i).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 341 Meaning of workplace right / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: dedd160b53cbdd8e5051cf42ccf42fd9fac0a9bba4dfe1abd1f7a385f2adcff3. -/
+def fw_protection_workplace_right (benefit_role_or_responsibility_under_source able_initiate_or_participate able_complain_to_compliance_body employee able_employment_complaint : Bool) : Bool :=
+  (benefit_role_or_responsibility_under_source || able_initiate_or_participate || able_complain_to_compliance_body || (employee && able_employment_complaint))
+theorem fw_protection_workplace_right_satisfying_assignment :
+    fw_protection_workplace_right false false false true true = true := rfl
+theorem fw_protection_workplace_right_depends_on_benefit_role_or_responsibility_under_source :
+    (fw_protection_workplace_right false false false false false = false) ∧
+      fw_protection_workplace_right true false false false false = true := by constructor <;> rfl
+theorem fw_protection_workplace_right_depends_on_able_initiate_or_participate :
+    (fw_protection_workplace_right false false false false false = false) ∧
+      fw_protection_workplace_right false true false false false = true := by constructor <;> rfl
+theorem fw_protection_workplace_right_depends_on_able_complain_to_compliance_body :
+    (fw_protection_workplace_right false false false false false = false) ∧
+      fw_protection_workplace_right false false true false false = true := by constructor <;> rfl
+theorem fw_protection_workplace_right_depends_on_employee :
+    (fw_protection_workplace_right false false false false true = false) ∧
+      fw_protection_workplace_right false false false true true = true := by constructor <;> rfl
+theorem fw_protection_workplace_right_depends_on_able_employment_complaint :
+    (fw_protection_workplace_right false false false true false = false) ∧
+      fw_protection_workplace_right false false false true true = true := by constructor <;> rfl
+theorem fw_protection_workplace_right_rejecting_assignment :
+    fw_protection_workplace_right false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A prospective employee is taken to have the rights they would have in the prospective employment.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 341 Meaning of workplace right / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: dedd160b53cbdd8e5051cf42ccf42fd9fac0a9bba4dfe1abd1f7a385f2adcff3. -/
+def fw_protection_prospective_right (prospective_employee would_have_as_employee : Bool) : Bool :=
+  (prospective_employee && would_have_as_employee)
+theorem fw_protection_prospective_right_satisfying_assignment :
+    fw_protection_prospective_right true true = true := rfl
+theorem fw_protection_prospective_right_depends_on_prospective_employee :
+    (fw_protection_prospective_right false true = false) ∧
+      fw_protection_prospective_right true true = true := by constructor <;> rfl
+theorem fw_protection_prospective_right_depends_on_would_have_as_employee :
+    (fw_protection_prospective_right true false = false) ∧
+      fw_protection_prospective_right true true = true := by constructor <;> rfl
+theorem fw_protection_prospective_right_rejecting_assignment :
+    fw_protection_prospective_right false false = false := rfl
+
+/- Reviewed on 2026-12-17. Despite subsection (3), this offer does not contravene 340(1).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 341 Meaning of workplace right / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: dedd160b53cbdd8e5051cf42ccf42fd9fac0a9bba4dfe1abd1f7a385f2adcff3. -/
+def fw_protection_guarantee_exception (prospective_employer offer_conditional_on_annual_earnings_guarantee : Bool) : Bool :=
+  (prospective_employer && offer_conditional_on_annual_earnings_guarantee)
+theorem fw_protection_guarantee_exception_satisfying_assignment :
+    fw_protection_guarantee_exception true true = true := rfl
+theorem fw_protection_guarantee_exception_depends_on_prospective_employer :
+    (fw_protection_guarantee_exception false true = false) ∧
+      fw_protection_guarantee_exception true true = true := by constructor <;> rfl
+theorem fw_protection_guarantee_exception_depends_on_offer_conditional_on_annual_earnings_guarantee :
+    (fw_protection_guarantee_exception true false = false) ∧
+      fw_protection_guarantee_exception true true = true := by constructor <;> rfl
+theorem fw_protection_guarantee_exception_rejecting_assignment :
+    fw_protection_guarantee_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. The exception concerns refusal because of entitlement to the benefit of Part 2-8 or 6-3A. It is confined to 340(1).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 341 Meaning of workplace right / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: dedd160b53cbdd8e5051cf42ccf42fd9fac0a9bba4dfe1abd1f7a385f2adcff3. -/
+def fw_protection_transfer_exception (prospective_employer refuses_employment because_transfer_benefit_entitlement : Bool) : Bool :=
+  (prospective_employer && refuses_employment && because_transfer_benefit_entitlement)
+theorem fw_protection_transfer_exception_satisfying_assignment :
+    fw_protection_transfer_exception true true true = true := rfl
+theorem fw_protection_transfer_exception_depends_on_prospective_employer :
+    (fw_protection_transfer_exception false true true = false) ∧
+      fw_protection_transfer_exception true true true = true := by constructor <;> rfl
+theorem fw_protection_transfer_exception_depends_on_refuses_employment :
+    (fw_protection_transfer_exception true false true = false) ∧
+      fw_protection_transfer_exception true true true = true := by constructor <;> rfl
+theorem fw_protection_transfer_exception_depends_on_because_transfer_benefit_entitlement :
+    (fw_protection_transfer_exception true true false = false) ∧
+      fw_protection_transfer_exception true true true = true := by constructor <;> rfl
+theorem fw_protection_transfer_exception_rejecting_assignment :
+    fw_protection_transfer_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The purpose concerns a workplace right. Apply subsection (2) before treating the prohibition as applicable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 343 Coercion / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 41fb21d49be2de059634f69862af76f7236ffb35dcb8eb5212376448c77a1dd8. -/
+def fw_protection_workplace_coercion (organise_take_or_threaten_action_against_another intent_to_coerce_other_or_third exercise_or_nonexercise_proposed_right exercise_right_particular_way_or_proposed : Bool) : Bool :=
+  (organise_take_or_threaten_action_against_another && intent_to_coerce_other_or_third && (exercise_or_nonexercise_proposed_right || exercise_right_particular_way_or_proposed))
+theorem fw_protection_workplace_coercion_satisfying_assignment :
+    fw_protection_workplace_coercion true true false true = true := rfl
+theorem fw_protection_workplace_coercion_depends_on_organise_take_or_threaten_action_against_another :
+    (fw_protection_workplace_coercion false true false true = false) ∧
+      fw_protection_workplace_coercion true true false true = true := by constructor <;> rfl
+theorem fw_protection_workplace_coercion_depends_on_intent_to_coerce_other_or_third :
+    (fw_protection_workplace_coercion true false false true = false) ∧
+      fw_protection_workplace_coercion true true false true = true := by constructor <;> rfl
+theorem fw_protection_workplace_coercion_depends_on_exercise_or_nonexercise_proposed_right :
+    (fw_protection_workplace_coercion true true false false = false) ∧
+      fw_protection_workplace_coercion true true true false = true := by constructor <;> rfl
+theorem fw_protection_workplace_coercion_depends_on_exercise_right_particular_way_or_proposed :
+    (fw_protection_workplace_coercion true true false false = false) ∧
+      fw_protection_workplace_coercion true true false true = true := by constructor <;> rfl
+theorem fw_protection_workplace_coercion_rejecting_assignment :
+    fw_protection_workplace_coercion false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) does not apply to protected industrial action or the discrimination in 354(2A) or (2B).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 343 Coercion / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 41fb21d49be2de059634f69862af76f7236ffb35dcb8eb5212376448c77a1dd8. -/
+def fw_protection_workplace_coercion_exception (protected_industrial_action employer_discrimination_354_exception : Bool) : Bool :=
+  (protected_industrial_action || employer_discrimination_354_exception)
+theorem fw_protection_workplace_coercion_exception_satisfying_assignment :
+    fw_protection_workplace_coercion_exception false true = true := rfl
+theorem fw_protection_workplace_coercion_exception_depends_on_protected_industrial_action :
+    (fw_protection_workplace_coercion_exception false false = false) ∧
+      fw_protection_workplace_coercion_exception true false = true := by constructor <;> rfl
+theorem fw_protection_workplace_coercion_exception_depends_on_employer_discrimination_354_exception :
+    (fw_protection_workplace_coercion_exception false false = false) ∧
+      fw_protection_workplace_coercion_exception false true = true := by constructor <;> rfl
+theorem fw_protection_workplace_coercion_exception_rejecting_assignment :
+    fw_protection_workplace_coercion_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed decisions include making or not making the specified agreements, agreeing to or terminating flexibility arrangements, accepting a guarantee, and agreeing or not agreeing to a work-related deduction.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 344 Undue influence or pressure.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9a5d1f27986f29ce007c3ea6c155101b7a0f29c61e997d587eaf6be3b95cae4d. -/
+def fw_protection_undue_pressure (employer employee undue_influence_or_pressure nes_agreement_decision permitted_award_or_agreement_term_decision individual_flexibility_decision annual_earnings_guarantee_decision deduction_decision : Bool) : Bool :=
+  (employer && employee && undue_influence_or_pressure && (nes_agreement_decision || permitted_award_or_agreement_term_decision || individual_flexibility_decision || annual_earnings_guarantee_decision || deduction_decision))
+theorem fw_protection_undue_pressure_satisfying_assignment :
+    fw_protection_undue_pressure true true true false false false false true = true := rfl
+theorem fw_protection_undue_pressure_depends_on_employer :
+    (fw_protection_undue_pressure false true true false false false false true = false) ∧
+      fw_protection_undue_pressure true true true false false false false true = true := by constructor <;> rfl
+theorem fw_protection_undue_pressure_depends_on_employee :
+    (fw_protection_undue_pressure true false true false false false false true = false) ∧
+      fw_protection_undue_pressure true true true false false false false true = true := by constructor <;> rfl
+theorem fw_protection_undue_pressure_depends_on_undue_influence_or_pressure :
+    (fw_protection_undue_pressure true true false false false false false true = false) ∧
+      fw_protection_undue_pressure true true true false false false false true = true := by constructor <;> rfl
+theorem fw_protection_undue_pressure_depends_on_nes_agreement_decision :
+    (fw_protection_undue_pressure true true true false false false false false = false) ∧
+      fw_protection_undue_pressure true true true true false false false false = true := by constructor <;> rfl
+theorem fw_protection_undue_pressure_depends_on_permitted_award_or_agreement_term_decision :
+    (fw_protection_undue_pressure true true true false false false false false = false) ∧
+      fw_protection_undue_pressure true true true false true false false false = true := by constructor <;> rfl
+theorem fw_protection_undue_pressure_depends_on_individual_flexibility_decision :
+    (fw_protection_undue_pressure true true true false false false false false = false) ∧
+      fw_protection_undue_pressure true true true false false true false false = true := by constructor <;> rfl
+theorem fw_protection_undue_pressure_depends_on_annual_earnings_guarantee_decision :
+    (fw_protection_undue_pressure true true true false false false false false = false) ∧
+      fw_protection_undue_pressure true true true false false false true false = true := by constructor <;> rfl
+theorem fw_protection_undue_pressure_depends_on_deduction_decision :
+    (fw_protection_undue_pressure true true true false false false false false = false) ∧
+      fw_protection_undue_pressure true true true false false false false true = true := by constructor <;> rfl
+theorem fw_protection_undue_pressure_rejecting_assignment :
+    fw_protection_undue_pressure false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Status includes present and past membership or office, including non-membership. Activity grounds include the temporal and proposed conduct in 346(b) and (c).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 346 Protection.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9ff857305b83ee0fb6d2e7e2cb7e2316934387c7e337867bf319b563eef3f18e. -/
+def fw_protection_industrial_adverse_action (adverse_action because_officer_or_member_status because_347ab_activity because_347cg_nonengagement : Bool) : Bool :=
+  (adverse_action && (because_officer_or_member_status || because_347ab_activity || because_347cg_nonengagement))
+theorem fw_protection_industrial_adverse_action_satisfying_assignment :
+    fw_protection_industrial_adverse_action true false false true = true := rfl
+theorem fw_protection_industrial_adverse_action_depends_on_adverse_action :
+    (fw_protection_industrial_adverse_action false false false true = false) ∧
+      fw_protection_industrial_adverse_action true false false true = true := by constructor <;> rfl
+theorem fw_protection_industrial_adverse_action_depends_on_because_officer_or_member_status :
+    (fw_protection_industrial_adverse_action true false false false = false) ∧
+      fw_protection_industrial_adverse_action true true false false = true := by constructor <;> rfl
+theorem fw_protection_industrial_adverse_action_depends_on_because_347ab_activity :
+    (fw_protection_industrial_adverse_action true false false false = false) ∧
+      fw_protection_industrial_adverse_action true false true false = true := by constructor <;> rfl
+theorem fw_protection_industrial_adverse_action_depends_on_because_347cg_nonengagement :
+    (fw_protection_industrial_adverse_action true false false false = false) ∧
+      fw_protection_industrial_adverse_action true false false true = true := by constructor <;> rfl
+theorem fw_protection_industrial_adverse_action_rejecting_assignment :
+    fw_protection_industrial_adverse_action false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (a) covers becoming, not becoming, remaining or ceasing to be an officer or member of an industrial association.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 347 Meaning of engages in industrial activity.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 60dfcd4bfc9b139b6797a5c8b1dd1af53367c4142968b2e417f5b4a1eecce9c3. -/
+def fw_protection_industrial_membership (becomes_remains_ceases_or_does_not_become_officer_or_member : Bool) : Bool :=
+  becomes_remains_ceases_or_does_not_become_officer_or_member
+theorem fw_protection_industrial_membership_satisfying_assignment :
+    fw_protection_industrial_membership true = true := rfl
+theorem fw_protection_industrial_membership_depends_on_becomes_remains_ceases_or_does_not_become_officer_or_member :
+    (fw_protection_industrial_membership false = false) ∧
+      fw_protection_industrial_membership true = true := by constructor <;> rfl
+theorem fw_protection_industrial_membership_rejecting_assignment :
+    fw_protection_industrial_membership false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (b) includes doing or not doing each listed act. Each input includes the association and lawfulness qualifications in its paragraph.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 347 Meaning of engages in industrial activity.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 60dfcd4bfc9b139b6797a5c8b1dd1af53367c4142968b2e417f5b4a1eecce9c3. -/
+def fw_protection_industrial_association_activity (involved_establishing_association_or_not organise_promote_lawful_activity_for_association_or_not encourage_participate_lawful_association_activity_or_not comply_lawful_association_request_or_not represent_advance_association_interests_or_not pay_association_or_substitute_fee_or_not seek_association_representation_or_not : Bool) : Bool :=
+  (involved_establishing_association_or_not || organise_promote_lawful_activity_for_association_or_not || encourage_participate_lawful_association_activity_or_not || comply_lawful_association_request_or_not || represent_advance_association_interests_or_not || pay_association_or_substitute_fee_or_not || seek_association_representation_or_not)
+theorem fw_protection_industrial_association_activity_satisfying_assignment :
+    fw_protection_industrial_association_activity false false false false false false true = true := rfl
+theorem fw_protection_industrial_association_activity_depends_on_involved_establishing_association_or_not :
+    (fw_protection_industrial_association_activity false false false false false false false = false) ∧
+      fw_protection_industrial_association_activity true false false false false false false = true := by constructor <;> rfl
+theorem fw_protection_industrial_association_activity_depends_on_organise_promote_lawful_activity_for_association_or_not :
+    (fw_protection_industrial_association_activity false false false false false false false = false) ∧
+      fw_protection_industrial_association_activity false true false false false false false = true := by constructor <;> rfl
+theorem fw_protection_industrial_association_activity_depends_on_encourage_participate_lawful_association_activity_or_not :
+    (fw_protection_industrial_association_activity false false false false false false false = false) ∧
+      fw_protection_industrial_association_activity false false true false false false false = true := by constructor <;> rfl
+theorem fw_protection_industrial_association_activity_depends_on_comply_lawful_association_request_or_not :
+    (fw_protection_industrial_association_activity false false false false false false false = false) ∧
+      fw_protection_industrial_association_activity false false false true false false false = true := by constructor <;> rfl
+theorem fw_protection_industrial_association_activity_depends_on_represent_advance_association_interests_or_not :
+    (fw_protection_industrial_association_activity false false false false false false false = false) ∧
+      fw_protection_industrial_association_activity false false false false true false false = true := by constructor <;> rfl
+theorem fw_protection_industrial_association_activity_depends_on_pay_association_or_substitute_fee_or_not :
+    (fw_protection_industrial_association_activity false false false false false false false = false) ∧
+      fw_protection_industrial_association_activity false false false false false true false = true := by constructor <;> rfl
+theorem fw_protection_industrial_association_activity_depends_on_seek_association_representation_or_not :
+    (fw_protection_industrial_association_activity false false false false false false false = false) ∧
+      fw_protection_industrial_association_activity false false false false false false true = true := by constructor <;> rfl
+theorem fw_protection_industrial_association_activity_rejecting_assignment :
+    fw_protection_industrial_association_activity false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraphs (c)–(g) cover the specified unlawful conduct, industrial action and payments prohibited or not owed under Division 9 of Part 3-3.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 347 Meaning of engages in industrial activity.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 60dfcd4bfc9b139b6797a5c8b1dd1af53367c4142968b2e417f5b4a1eecce9c3. -/
+def fw_protection_industrial_other_activity (organise_promote_unlawful_association_activity encourage_participate_unlawful_association_activity comply_unlawful_association_request takes_part_industrial_action makes_prohibited_or_unentitled_payment : Bool) : Bool :=
+  (organise_promote_unlawful_association_activity || encourage_participate_unlawful_association_activity || comply_unlawful_association_request || takes_part_industrial_action || makes_prohibited_or_unentitled_payment)
+theorem fw_protection_industrial_other_activity_satisfying_assignment :
+    fw_protection_industrial_other_activity false false false false true = true := rfl
+theorem fw_protection_industrial_other_activity_depends_on_organise_promote_unlawful_association_activity :
+    (fw_protection_industrial_other_activity false false false false false = false) ∧
+      fw_protection_industrial_other_activity true false false false false = true := by constructor <;> rfl
+theorem fw_protection_industrial_other_activity_depends_on_encourage_participate_unlawful_association_activity :
+    (fw_protection_industrial_other_activity false false false false false = false) ∧
+      fw_protection_industrial_other_activity false true false false false = true := by constructor <;> rfl
+theorem fw_protection_industrial_other_activity_depends_on_comply_unlawful_association_request :
+    (fw_protection_industrial_other_activity false false false false false = false) ∧
+      fw_protection_industrial_other_activity false false true false false = true := by constructor <;> rfl
+theorem fw_protection_industrial_other_activity_depends_on_takes_part_industrial_action :
+    (fw_protection_industrial_other_activity false false false false false = false) ∧
+      fw_protection_industrial_other_activity false false false true false = true := by constructor <;> rfl
+theorem fw_protection_industrial_other_activity_depends_on_makes_prohibited_or_unentitled_payment :
+    (fw_protection_industrial_other_activity false false false false false = false) ∧
+      fw_protection_industrial_other_activity false false false false true = true := by constructor <;> rfl
+theorem fw_protection_industrial_other_activity_rejecting_assignment :
+    fw_protection_industrial_other_activity false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The action or threat must be against another person with intent to coerce that person or a third person to engage in industrial activity.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 348 Coercion.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 04b1317fdc9f1c422ecffa649d73d221eb773ac58b30590e0b380a526609178f. -/
+def fw_protection_industrial_coercion (organise_take_or_threaten_action_against_another intent_to_coerce_other_or_third engage_in_industrial_activity : Bool) : Bool :=
+  (organise_take_or_threaten_action_against_another && intent_to_coerce_other_or_third && engage_in_industrial_activity)
+theorem fw_protection_industrial_coercion_satisfying_assignment :
+    fw_protection_industrial_coercion true true true = true := rfl
+theorem fw_protection_industrial_coercion_depends_on_organise_take_or_threaten_action_against_another :
+    (fw_protection_industrial_coercion false true true = false) ∧
+      fw_protection_industrial_coercion true true true = true := by constructor <;> rfl
+theorem fw_protection_industrial_coercion_depends_on_intent_to_coerce_other_or_third :
+    (fw_protection_industrial_coercion true false true = false) ∧
+      fw_protection_industrial_coercion true true true = true := by constructor <;> rfl
+theorem fw_protection_industrial_coercion_depends_on_engage_in_industrial_activity :
+    (fw_protection_industrial_coercion true true false = false) ∧
+      fw_protection_industrial_coercion true true true = true := by constructor <;> rfl
+theorem fw_protection_industrial_coercion_rejecting_assignment :
+    fw_protection_industrial_coercion false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disclosure concerns the person or a third person, including past or present status or activity. Subsection (2) excludes a recipient not expected to rely.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 349 Misrepresentations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1748956f652606b0173888a3dd41eb7913f827a2fcff150b7bf3ca9e35c7a0a3. -/
+def fw_protection_industrial_misrepresentation (knowing_or_reckless false_or_misleading about_obligation_to_engage about_obligation_to_disclose_status_or_activity recipient_expected_to_rely : Bool) : Bool :=
+  (knowing_or_reckless && false_or_misleading && (about_obligation_to_engage || about_obligation_to_disclose_status_or_activity) && recipient_expected_to_rely)
+theorem fw_protection_industrial_misrepresentation_satisfying_assignment :
+    fw_protection_industrial_misrepresentation true true false true true = true := rfl
+theorem fw_protection_industrial_misrepresentation_depends_on_knowing_or_reckless :
+    (fw_protection_industrial_misrepresentation false true false true true = false) ∧
+      fw_protection_industrial_misrepresentation true true false true true = true := by constructor <;> rfl
+theorem fw_protection_industrial_misrepresentation_depends_on_false_or_misleading :
+    (fw_protection_industrial_misrepresentation true false false true true = false) ∧
+      fw_protection_industrial_misrepresentation true true false true true = true := by constructor <;> rfl
+theorem fw_protection_industrial_misrepresentation_depends_on_about_obligation_to_engage :
+    (fw_protection_industrial_misrepresentation true true false false true = false) ∧
+      fw_protection_industrial_misrepresentation true true true false true = true := by constructor <;> rfl
+theorem fw_protection_industrial_misrepresentation_depends_on_about_obligation_to_disclose_status_or_activity :
+    (fw_protection_industrial_misrepresentation true true false false true = false) ∧
+      fw_protection_industrial_misrepresentation true true false true true = true := by constructor <;> rfl
+theorem fw_protection_industrial_misrepresentation_depends_on_recipient_expected_to_rely :
+    (fw_protection_industrial_misrepresentation true true false true false = false) ∧
+      fw_protection_industrial_misrepresentation true true false true true = true := by constructor <;> rfl
+theorem fw_protection_industrial_misrepresentation_rejecting_assignment :
+    fw_protection_industrial_misrepresentation false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Membership action concerns an officer or member of an industrial association.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 350 Inducements—membership action / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 14fdaaa293353a8a38231f8e9e3a8dd7cce1ec971e139c8553200ba84ba57e2d. -/
+def fw_protection_membership_action (becomes_or_does_not_become_officer_or_member remains_or_ceases_officer_or_member : Bool) : Bool :=
+  (becomes_or_does_not_become_officer_or_member || remains_or_ceases_officer_or_member)
+theorem fw_protection_membership_action_satisfying_assignment :
+    fw_protection_membership_action false true = true := rfl
+theorem fw_protection_membership_action_depends_on_becomes_or_does_not_become_officer_or_member :
+    (fw_protection_membership_action false false = false) ∧
+      fw_protection_membership_action true false = true := by constructor <;> rfl
+theorem fw_protection_membership_action_depends_on_remains_or_ceases_officer_or_member :
+    (fw_protection_membership_action false false = false) ∧
+      fw_protection_membership_action false true = true := by constructor <;> rfl
+theorem fw_protection_membership_action_rejecting_assignment :
+    fw_protection_membership_action false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (1), (2) and (2A) cover the respective relationships. The induced conduct is taking or proposing membership action.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 350 Inducements—membership action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 14fdaaa293353a8a38231f8e9e3a8dd7cce1ec971e139c8553200ba84ba57e2d. -/
+def fw_protection_membership_inducement (employer_and_employee contracting_principal_and_independent_contractor regulated_business_and_regulated_contractor induces_action_or_proposal membership_action : Bool) : Bool :=
+  ((employer_and_employee || contracting_principal_and_independent_contractor || regulated_business_and_regulated_contractor) && induces_action_or_proposal && membership_action)
+theorem fw_protection_membership_inducement_satisfying_assignment :
+    fw_protection_membership_inducement false false true true true = true := rfl
+theorem fw_protection_membership_inducement_depends_on_employer_and_employee :
+    (fw_protection_membership_inducement false false false true true = false) ∧
+      fw_protection_membership_inducement true false false true true = true := by constructor <;> rfl
+theorem fw_protection_membership_inducement_depends_on_contracting_principal_and_independent_contractor :
+    (fw_protection_membership_inducement false false false true true = false) ∧
+      fw_protection_membership_inducement false true false true true = true := by constructor <;> rfl
+theorem fw_protection_membership_inducement_depends_on_regulated_business_and_regulated_contractor :
+    (fw_protection_membership_inducement false false false true true = false) ∧
+      fw_protection_membership_inducement false false true true true = true := by constructor <;> rfl
+theorem fw_protection_membership_inducement_depends_on_induces_action_or_proposal :
+    (fw_protection_membership_inducement false false true false true = false) ∧
+      fw_protection_membership_inducement false false true true true = true := by constructor <;> rfl
+theorem fw_protection_membership_inducement_depends_on_membership_action :
+    (fw_protection_membership_inducement false false true true false = false) ∧
+      fw_protection_membership_inducement false false true true true = true := by constructor <;> rfl
+theorem fw_protection_membership_inducement_rejecting_assignment :
+    fw_protection_membership_inducement false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The attribute must be one listed in subsection (1). Apply subsection (2) exceptions before concluding the prohibition applies.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 351 Discrimination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0c36c5bb2c7181752c528e260596b40cb0c099f34d95c5361a9b0bbc08b177e2. -/
+def fw_protection_discrimination_scope (employer employee_or_prospective_employee adverse_action because_protected_attribute : Bool) : Bool :=
+  (employer && employee_or_prospective_employee && adverse_action && because_protected_attribute)
+theorem fw_protection_discrimination_scope_satisfying_assignment :
+    fw_protection_discrimination_scope true true true true = true := rfl
+theorem fw_protection_discrimination_scope_depends_on_employer :
+    (fw_protection_discrimination_scope false true true true = false) ∧
+      fw_protection_discrimination_scope true true true true = true := by constructor <;> rfl
+theorem fw_protection_discrimination_scope_depends_on_employee_or_prospective_employee :
+    (fw_protection_discrimination_scope true false true true = false) ∧
+      fw_protection_discrimination_scope true true true true = true := by constructor <;> rfl
+theorem fw_protection_discrimination_scope_depends_on_adverse_action :
+    (fw_protection_discrimination_scope true true false true = false) ∧
+      fw_protection_discrimination_scope true true true true = true := by constructor <;> rfl
+theorem fw_protection_discrimination_scope_depends_on_because_protected_attribute :
+    (fw_protection_discrimination_scope true true true false = false) ∧
+      fw_protection_discrimination_scope true true true true = true := by constructor <;> rfl
+theorem fw_protection_discrimination_scope_rejecting_assignment :
+    fw_protection_discrimination_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The religious branch requires a staff member of an institution conducted according to the relevant religion or creed, good faith, and the stated purpose. Subsection (3) lists the applicable anti-discrimination laws.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 351 Discrimination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0c36c5bb2c7181752c528e260596b40cb0c099f34d95c5361a9b0bbc08b177e2. -/
+def fw_protection_discrimination_exception (not_unlawful_under_any_local_anti_discrimination_law because_inherent_requirements religious_institution_staff good_faith avoid_injury_to_religious_susceptibilities : Bool) : Bool :=
+  (not_unlawful_under_any_local_anti_discrimination_law || because_inherent_requirements || (religious_institution_staff && good_faith && avoid_injury_to_religious_susceptibilities))
+theorem fw_protection_discrimination_exception_satisfying_assignment :
+    fw_protection_discrimination_exception false false true true true = true := rfl
+theorem fw_protection_discrimination_exception_depends_on_not_unlawful_under_any_local_anti_discrimination_law :
+    (fw_protection_discrimination_exception false false false false false = false) ∧
+      fw_protection_discrimination_exception true false false false false = true := by constructor <;> rfl
+theorem fw_protection_discrimination_exception_depends_on_because_inherent_requirements :
+    (fw_protection_discrimination_exception false false false false false = false) ∧
+      fw_protection_discrimination_exception false true false false false = true := by constructor <;> rfl
+theorem fw_protection_discrimination_exception_depends_on_religious_institution_staff :
+    (fw_protection_discrimination_exception false false false true true = false) ∧
+      fw_protection_discrimination_exception false false true true true = true := by constructor <;> rfl
+theorem fw_protection_discrimination_exception_depends_on_good_faith :
+    (fw_protection_discrimination_exception false false true false true = false) ∧
+      fw_protection_discrimination_exception false false true true true = true := by constructor <;> rfl
+theorem fw_protection_discrimination_exception_depends_on_avoid_injury_to_religious_susceptibilities :
+    (fw_protection_discrimination_exception false false true true false = false) ∧
+      fw_protection_discrimination_exception false false true true true = true := by constructor <;> rfl
+theorem fw_protection_discrimination_exception_rejecting_assignment :
+    fw_protection_discrimination_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The absence must be because of illness or injury of a kind prescribed by the regulations.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 352 Temporary absence—illness or injury.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 681a7b51e872314ab6f40a9abf0592015897f8e951f3938d8fcacb7cd16d21de. -/
+def fw_protection_temporary_absence (employer employee dismissal because_temporary_absence illness_or_injury_prescribed : Bool) : Bool :=
+  (employer && employee && dismissal && because_temporary_absence && illness_or_injury_prescribed)
+theorem fw_protection_temporary_absence_satisfying_assignment :
+    fw_protection_temporary_absence true true true true true = true := rfl
+theorem fw_protection_temporary_absence_depends_on_employer :
+    (fw_protection_temporary_absence false true true true true = false) ∧
+      fw_protection_temporary_absence true true true true true = true := by constructor <;> rfl
+theorem fw_protection_temporary_absence_depends_on_employee :
+    (fw_protection_temporary_absence true false true true true = false) ∧
+      fw_protection_temporary_absence true true true true true = true := by constructor <;> rfl
+theorem fw_protection_temporary_absence_depends_on_dismissal :
+    (fw_protection_temporary_absence true true false true true = false) ∧
+      fw_protection_temporary_absence true true true true true = true := by constructor <;> rfl
+theorem fw_protection_temporary_absence_depends_on_because_temporary_absence :
+    (fw_protection_temporary_absence true true true false true = false) ∧
+      fw_protection_temporary_absence true true true true true = true := by constructor <;> rfl
+theorem fw_protection_temporary_absence_depends_on_illness_or_injury_prescribed :
+    (fw_protection_temporary_absence true true true true false = false) ∧
+      fw_protection_temporary_absence true true true true true = true := by constructor <;> rfl
+theorem fw_protection_temporary_absence_rejecting_assignment :
+    fw_protection_temporary_absence false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A bargaining services fee excludes membership fees. Services may be purported.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 353 Bargaining services fees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: aecd0176a76003628fde8f4777e8af24d9d5370f383ad19d89740ff55e59f1fe. -/
+def fw_protection_bargaining_fee_definition (payable_to_association_or_substitute wholly_or_partly_bargaining_services membership_fee : Bool) : Bool :=
+  (payable_to_association_or_substitute && wholly_or_partly_bargaining_services && (!membership_fee))
+theorem fw_protection_bargaining_fee_definition_satisfying_assignment :
+    fw_protection_bargaining_fee_definition true true false = true := rfl
+theorem fw_protection_bargaining_fee_definition_depends_on_payable_to_association_or_substitute :
+    (fw_protection_bargaining_fee_definition false true false = false) ∧
+      fw_protection_bargaining_fee_definition true true false = true := by constructor <;> rfl
+theorem fw_protection_bargaining_fee_definition_depends_on_wholly_or_partly_bargaining_services :
+    (fw_protection_bargaining_fee_definition true false false = false) ∧
+      fw_protection_bargaining_fee_definition true true false = true := by constructor <;> rfl
+theorem fw_protection_bargaining_fee_definition_depends_on_membership_fee :
+    (fw_protection_bargaining_fee_definition true true false = true) ∧
+      fw_protection_bargaining_fee_definition true true true = false := by constructor <;> rfl
+theorem fw_protection_bargaining_fee_definition_rejecting_assignment :
+    fw_protection_bargaining_fee_definition false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Bargaining services are provided by or on behalf of an industrial association in relation to an enterprise agreement or proposed agreement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 353 Bargaining services fees / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: aecd0176a76003628fde8f4777e8af24d9d5370f383ad19d89740ff55e59f1fe. -/
+def fw_protection_bargaining_services (provided_or_on_behalf_of_association related_to_enterprise_agreement_or_proposal : Bool) : Bool :=
+  (provided_or_on_behalf_of_association && related_to_enterprise_agreement_or_proposal)
+theorem fw_protection_bargaining_services_satisfying_assignment :
+    fw_protection_bargaining_services true true = true := rfl
+theorem fw_protection_bargaining_services_depends_on_provided_or_on_behalf_of_association :
+    (fw_protection_bargaining_services false true = false) ∧
+      fw_protection_bargaining_services true true = true := by constructor <;> rfl
+theorem fw_protection_bargaining_services_depends_on_related_to_enterprise_agreement_or_proposal :
+    (fw_protection_bargaining_services true false = false) ∧
+      fw_protection_bargaining_services true true = true := by constructor <;> rfl
+theorem fw_protection_bargaining_services_rejecting_assignment :
+    fw_protection_bargaining_services false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) excludes fees payable to the association under a contract for bargaining services.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 353 Bargaining services fees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: aecd0176a76003628fde8f4777e8af24d9d5370f383ad19d89740ff55e59f1fe. -/
+def fw_protection_fee_demand (association_officer_or_member demands_or_purports_or_effectively_demands bargaining_services_fee payable_under_bargaining_services_contract_to_association : Bool) : Bool :=
+  (association_officer_or_member && demands_or_purports_or_effectively_demands && bargaining_services_fee && (!payable_under_bargaining_services_contract_to_association))
+theorem fw_protection_fee_demand_satisfying_assignment :
+    fw_protection_fee_demand true true true false = true := rfl
+theorem fw_protection_fee_demand_depends_on_association_officer_or_member :
+    (fw_protection_fee_demand false true true false = false) ∧
+      fw_protection_fee_demand true true true false = true := by constructor <;> rfl
+theorem fw_protection_fee_demand_depends_on_demands_or_purports_or_effectively_demands :
+    (fw_protection_fee_demand true false true false = false) ∧
+      fw_protection_fee_demand true true true false = true := by constructor <;> rfl
+theorem fw_protection_fee_demand_depends_on_bargaining_services_fee :
+    (fw_protection_fee_demand true true false false = false) ∧
+      fw_protection_fee_demand true true true false = true := by constructor <;> rfl
+theorem fw_protection_fee_demand_depends_on_payable_under_bargaining_services_contract_to_association :
+    (fw_protection_fee_demand true true true false = true) ∧
+      fw_protection_fee_demand true true true true = false := by constructor <;> rfl
+theorem fw_protection_fee_demand_rejecting_assignment :
+    fw_protection_fee_demand false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Allocation and designation concern a particular employee or independent contractor and particular duties or responsibilities.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 355 Coercion—allocation of duties etc. to particular person.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ce5b740b4bf8398fffec20d77f6afd53e7eaed123464177276bb46db90d0aa3e. -/
+def fw_protection_allocation_coercion (organise_take_or_threaten_action_against_another intent_to_coerce_other_or_third employ_or_not_particular_person engage_or_not_particular_contractor allocate_or_not_particular_duties designate_or_not_particular_duties : Bool) : Bool :=
+  (organise_take_or_threaten_action_against_another && intent_to_coerce_other_or_third && (employ_or_not_particular_person || engage_or_not_particular_contractor || allocate_or_not_particular_duties || designate_or_not_particular_duties))
+theorem fw_protection_allocation_coercion_satisfying_assignment :
+    fw_protection_allocation_coercion true true false false false true = true := rfl
+theorem fw_protection_allocation_coercion_depends_on_organise_take_or_threaten_action_against_another :
+    (fw_protection_allocation_coercion false true false false false true = false) ∧
+      fw_protection_allocation_coercion true true false false false true = true := by constructor <;> rfl
+theorem fw_protection_allocation_coercion_depends_on_intent_to_coerce_other_or_third :
+    (fw_protection_allocation_coercion true false false false false true = false) ∧
+      fw_protection_allocation_coercion true true false false false true = true := by constructor <;> rfl
+theorem fw_protection_allocation_coercion_depends_on_employ_or_not_particular_person :
+    (fw_protection_allocation_coercion true true false false false false = false) ∧
+      fw_protection_allocation_coercion true true true false false false = true := by constructor <;> rfl
+theorem fw_protection_allocation_coercion_depends_on_engage_or_not_particular_contractor :
+    (fw_protection_allocation_coercion true true false false false false = false) ∧
+      fw_protection_allocation_coercion true true false true false false = true := by constructor <;> rfl
+theorem fw_protection_allocation_coercion_depends_on_allocate_or_not_particular_duties :
+    (fw_protection_allocation_coercion true true false false false false = false) ∧
+      fw_protection_allocation_coercion true true false false true false = true := by constructor <;> rfl
+theorem fw_protection_allocation_coercion_depends_on_designate_or_not_particular_duties :
+    (fw_protection_allocation_coercion true true false false false false = false) ∧
+      fw_protection_allocation_coercion true true false false false true = true := by constructor <;> rfl
+theorem fw_protection_allocation_coercion_rejecting_assignment :
+    fw_protection_allocation_coercion false false false false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -13027,5 +13552,269 @@ theorem fair_work_15r_road_business_input_assignments_are_distinct : (booleanAss
 theorem fair_work_15r_road_business_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem fair_work_15r_road_business_truth_table_true_count : booleanTrueCount fair_work_15r_road_business_truth_table = 5 := by decide
 theorem fair_work_15r_road_business_truth_table_false_count : booleanFalseCount fair_work_15r_road_business_truth_table = 3 := by decide
+
+def fw_protection_workplace_right_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [benefit_role_or_responsibility_under_source, able_initiate_or_participate, able_complain_to_compliance_body, employee, able_employment_complaint] =>
+        fw_protection_workplace_right benefit_role_or_responsibility_under_source able_initiate_or_participate able_complain_to_compliance_body employee able_employment_complaint
+    | _ => false)
+theorem fw_protection_workplace_right_truth_table_row_count : fw_protection_workplace_right_truth_table.length = 32 := by simp [fw_protection_workplace_right_truth_table, booleanAssignments_length]
+theorem fw_protection_workplace_right_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_protection_workplace_right_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_protection_workplace_right_truth_table_true_count : booleanTrueCount fw_protection_workplace_right_truth_table = 29 := by decide
+theorem fw_protection_workplace_right_truth_table_false_count : booleanFalseCount fw_protection_workplace_right_truth_table = 3 := by decide
+
+def fw_protection_prospective_right_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prospective_employee, would_have_as_employee] =>
+        fw_protection_prospective_right prospective_employee would_have_as_employee
+    | _ => false)
+theorem fw_protection_prospective_right_truth_table_row_count : fw_protection_prospective_right_truth_table.length = 4 := by simp [fw_protection_prospective_right_truth_table, booleanAssignments_length]
+theorem fw_protection_prospective_right_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_protection_prospective_right_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_protection_prospective_right_truth_table_true_count : booleanTrueCount fw_protection_prospective_right_truth_table = 1 := by decide
+theorem fw_protection_prospective_right_truth_table_false_count : booleanFalseCount fw_protection_prospective_right_truth_table = 3 := by decide
+
+def fw_protection_guarantee_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prospective_employer, offer_conditional_on_annual_earnings_guarantee] =>
+        fw_protection_guarantee_exception prospective_employer offer_conditional_on_annual_earnings_guarantee
+    | _ => false)
+theorem fw_protection_guarantee_exception_truth_table_row_count : fw_protection_guarantee_exception_truth_table.length = 4 := by simp [fw_protection_guarantee_exception_truth_table, booleanAssignments_length]
+theorem fw_protection_guarantee_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_protection_guarantee_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_protection_guarantee_exception_truth_table_true_count : booleanTrueCount fw_protection_guarantee_exception_truth_table = 1 := by decide
+theorem fw_protection_guarantee_exception_truth_table_false_count : booleanFalseCount fw_protection_guarantee_exception_truth_table = 3 := by decide
+
+def fw_protection_transfer_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [prospective_employer, refuses_employment, because_transfer_benefit_entitlement] =>
+        fw_protection_transfer_exception prospective_employer refuses_employment because_transfer_benefit_entitlement
+    | _ => false)
+theorem fw_protection_transfer_exception_truth_table_row_count : fw_protection_transfer_exception_truth_table.length = 8 := by simp [fw_protection_transfer_exception_truth_table, booleanAssignments_length]
+theorem fw_protection_transfer_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_protection_transfer_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_protection_transfer_exception_truth_table_true_count : booleanTrueCount fw_protection_transfer_exception_truth_table = 1 := by decide
+theorem fw_protection_transfer_exception_truth_table_false_count : booleanFalseCount fw_protection_transfer_exception_truth_table = 7 := by decide
+
+def fw_protection_workplace_coercion_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [organise_take_or_threaten_action_against_another, intent_to_coerce_other_or_third, exercise_or_nonexercise_proposed_right, exercise_right_particular_way_or_proposed] =>
+        fw_protection_workplace_coercion organise_take_or_threaten_action_against_another intent_to_coerce_other_or_third exercise_or_nonexercise_proposed_right exercise_right_particular_way_or_proposed
+    | _ => false)
+theorem fw_protection_workplace_coercion_truth_table_row_count : fw_protection_workplace_coercion_truth_table.length = 16 := by simp [fw_protection_workplace_coercion_truth_table, booleanAssignments_length]
+theorem fw_protection_workplace_coercion_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_protection_workplace_coercion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_protection_workplace_coercion_truth_table_true_count : booleanTrueCount fw_protection_workplace_coercion_truth_table = 3 := by decide
+theorem fw_protection_workplace_coercion_truth_table_false_count : booleanFalseCount fw_protection_workplace_coercion_truth_table = 13 := by decide
+
+def fw_protection_workplace_coercion_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [protected_industrial_action, employer_discrimination_354_exception] =>
+        fw_protection_workplace_coercion_exception protected_industrial_action employer_discrimination_354_exception
+    | _ => false)
+theorem fw_protection_workplace_coercion_exception_truth_table_row_count : fw_protection_workplace_coercion_exception_truth_table.length = 4 := by simp [fw_protection_workplace_coercion_exception_truth_table, booleanAssignments_length]
+theorem fw_protection_workplace_coercion_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_protection_workplace_coercion_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_protection_workplace_coercion_exception_truth_table_true_count : booleanTrueCount fw_protection_workplace_coercion_exception_truth_table = 3 := by decide
+theorem fw_protection_workplace_coercion_exception_truth_table_false_count : booleanFalseCount fw_protection_workplace_coercion_exception_truth_table = 1 := by decide
+
+def fw_protection_undue_pressure_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [employer, employee, undue_influence_or_pressure, nes_agreement_decision, permitted_award_or_agreement_term_decision, individual_flexibility_decision, annual_earnings_guarantee_decision, deduction_decision] =>
+        fw_protection_undue_pressure employer employee undue_influence_or_pressure nes_agreement_decision permitted_award_or_agreement_term_decision individual_flexibility_decision annual_earnings_guarantee_decision deduction_decision
+    | _ => false)
+theorem fw_protection_undue_pressure_truth_table_row_count : fw_protection_undue_pressure_truth_table.length = 256 := by simp [fw_protection_undue_pressure_truth_table, booleanAssignments_length]
+theorem fw_protection_undue_pressure_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem fw_protection_undue_pressure_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem fw_protection_undue_pressure_truth_table_true_count : booleanTrueCount fw_protection_undue_pressure_truth_table = 31 := by decide
+theorem fw_protection_undue_pressure_truth_table_false_count : booleanFalseCount fw_protection_undue_pressure_truth_table = 225 := by decide
+
+def fw_protection_industrial_adverse_action_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [adverse_action, because_officer_or_member_status, because_347ab_activity, because_347cg_nonengagement] =>
+        fw_protection_industrial_adverse_action adverse_action because_officer_or_member_status because_347ab_activity because_347cg_nonengagement
+    | _ => false)
+theorem fw_protection_industrial_adverse_action_truth_table_row_count : fw_protection_industrial_adverse_action_truth_table.length = 16 := by simp [fw_protection_industrial_adverse_action_truth_table, booleanAssignments_length]
+theorem fw_protection_industrial_adverse_action_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_protection_industrial_adverse_action_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_protection_industrial_adverse_action_truth_table_true_count : booleanTrueCount fw_protection_industrial_adverse_action_truth_table = 7 := by decide
+theorem fw_protection_industrial_adverse_action_truth_table_false_count : booleanFalseCount fw_protection_industrial_adverse_action_truth_table = 9 := by decide
+
+def fw_protection_industrial_membership_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [becomes_remains_ceases_or_does_not_become_officer_or_member] =>
+        fw_protection_industrial_membership becomes_remains_ceases_or_does_not_become_officer_or_member
+    | _ => false)
+theorem fw_protection_industrial_membership_truth_table_row_count : fw_protection_industrial_membership_truth_table.length = 2 := by simp [fw_protection_industrial_membership_truth_table, booleanAssignments_length]
+theorem fw_protection_industrial_membership_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_protection_industrial_membership_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_protection_industrial_membership_truth_table_true_count : booleanTrueCount fw_protection_industrial_membership_truth_table = 1 := by decide
+theorem fw_protection_industrial_membership_truth_table_false_count : booleanFalseCount fw_protection_industrial_membership_truth_table = 1 := by decide
+
+def fw_protection_industrial_association_activity_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [involved_establishing_association_or_not, organise_promote_lawful_activity_for_association_or_not, encourage_participate_lawful_association_activity_or_not, comply_lawful_association_request_or_not, represent_advance_association_interests_or_not, pay_association_or_substitute_fee_or_not, seek_association_representation_or_not] =>
+        fw_protection_industrial_association_activity involved_establishing_association_or_not organise_promote_lawful_activity_for_association_or_not encourage_participate_lawful_association_activity_or_not comply_lawful_association_request_or_not represent_advance_association_interests_or_not pay_association_or_substitute_fee_or_not seek_association_representation_or_not
+    | _ => false)
+theorem fw_protection_industrial_association_activity_truth_table_row_count : fw_protection_industrial_association_activity_truth_table.length = 128 := by simp [fw_protection_industrial_association_activity_truth_table, booleanAssignments_length]
+theorem fw_protection_industrial_association_activity_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem fw_protection_industrial_association_activity_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem fw_protection_industrial_association_activity_truth_table_true_count : booleanTrueCount fw_protection_industrial_association_activity_truth_table = 127 := by decide
+theorem fw_protection_industrial_association_activity_truth_table_false_count : booleanFalseCount fw_protection_industrial_association_activity_truth_table = 1 := by decide
+
+def fw_protection_industrial_other_activity_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [organise_promote_unlawful_association_activity, encourage_participate_unlawful_association_activity, comply_unlawful_association_request, takes_part_industrial_action, makes_prohibited_or_unentitled_payment] =>
+        fw_protection_industrial_other_activity organise_promote_unlawful_association_activity encourage_participate_unlawful_association_activity comply_unlawful_association_request takes_part_industrial_action makes_prohibited_or_unentitled_payment
+    | _ => false)
+theorem fw_protection_industrial_other_activity_truth_table_row_count : fw_protection_industrial_other_activity_truth_table.length = 32 := by simp [fw_protection_industrial_other_activity_truth_table, booleanAssignments_length]
+theorem fw_protection_industrial_other_activity_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_protection_industrial_other_activity_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_protection_industrial_other_activity_truth_table_true_count : booleanTrueCount fw_protection_industrial_other_activity_truth_table = 31 := by decide
+theorem fw_protection_industrial_other_activity_truth_table_false_count : booleanFalseCount fw_protection_industrial_other_activity_truth_table = 1 := by decide
+
+def fw_protection_industrial_coercion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [organise_take_or_threaten_action_against_another, intent_to_coerce_other_or_third, engage_in_industrial_activity] =>
+        fw_protection_industrial_coercion organise_take_or_threaten_action_against_another intent_to_coerce_other_or_third engage_in_industrial_activity
+    | _ => false)
+theorem fw_protection_industrial_coercion_truth_table_row_count : fw_protection_industrial_coercion_truth_table.length = 8 := by simp [fw_protection_industrial_coercion_truth_table, booleanAssignments_length]
+theorem fw_protection_industrial_coercion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_protection_industrial_coercion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_protection_industrial_coercion_truth_table_true_count : booleanTrueCount fw_protection_industrial_coercion_truth_table = 1 := by decide
+theorem fw_protection_industrial_coercion_truth_table_false_count : booleanFalseCount fw_protection_industrial_coercion_truth_table = 7 := by decide
+
+def fw_protection_industrial_misrepresentation_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [knowing_or_reckless, false_or_misleading, about_obligation_to_engage, about_obligation_to_disclose_status_or_activity, recipient_expected_to_rely] =>
+        fw_protection_industrial_misrepresentation knowing_or_reckless false_or_misleading about_obligation_to_engage about_obligation_to_disclose_status_or_activity recipient_expected_to_rely
+    | _ => false)
+theorem fw_protection_industrial_misrepresentation_truth_table_row_count : fw_protection_industrial_misrepresentation_truth_table.length = 32 := by simp [fw_protection_industrial_misrepresentation_truth_table, booleanAssignments_length]
+theorem fw_protection_industrial_misrepresentation_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_protection_industrial_misrepresentation_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_protection_industrial_misrepresentation_truth_table_true_count : booleanTrueCount fw_protection_industrial_misrepresentation_truth_table = 3 := by decide
+theorem fw_protection_industrial_misrepresentation_truth_table_false_count : booleanFalseCount fw_protection_industrial_misrepresentation_truth_table = 29 := by decide
+
+def fw_protection_membership_action_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [becomes_or_does_not_become_officer_or_member, remains_or_ceases_officer_or_member] =>
+        fw_protection_membership_action becomes_or_does_not_become_officer_or_member remains_or_ceases_officer_or_member
+    | _ => false)
+theorem fw_protection_membership_action_truth_table_row_count : fw_protection_membership_action_truth_table.length = 4 := by simp [fw_protection_membership_action_truth_table, booleanAssignments_length]
+theorem fw_protection_membership_action_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_protection_membership_action_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_protection_membership_action_truth_table_true_count : booleanTrueCount fw_protection_membership_action_truth_table = 3 := by decide
+theorem fw_protection_membership_action_truth_table_false_count : booleanFalseCount fw_protection_membership_action_truth_table = 1 := by decide
+
+def fw_protection_membership_inducement_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [employer_and_employee, contracting_principal_and_independent_contractor, regulated_business_and_regulated_contractor, induces_action_or_proposal, membership_action] =>
+        fw_protection_membership_inducement employer_and_employee contracting_principal_and_independent_contractor regulated_business_and_regulated_contractor induces_action_or_proposal membership_action
+    | _ => false)
+theorem fw_protection_membership_inducement_truth_table_row_count : fw_protection_membership_inducement_truth_table.length = 32 := by simp [fw_protection_membership_inducement_truth_table, booleanAssignments_length]
+theorem fw_protection_membership_inducement_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_protection_membership_inducement_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_protection_membership_inducement_truth_table_true_count : booleanTrueCount fw_protection_membership_inducement_truth_table = 7 := by decide
+theorem fw_protection_membership_inducement_truth_table_false_count : booleanFalseCount fw_protection_membership_inducement_truth_table = 25 := by decide
+
+def fw_protection_discrimination_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [employer, employee_or_prospective_employee, adverse_action, because_protected_attribute] =>
+        fw_protection_discrimination_scope employer employee_or_prospective_employee adverse_action because_protected_attribute
+    | _ => false)
+theorem fw_protection_discrimination_scope_truth_table_row_count : fw_protection_discrimination_scope_truth_table.length = 16 := by simp [fw_protection_discrimination_scope_truth_table, booleanAssignments_length]
+theorem fw_protection_discrimination_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_protection_discrimination_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_protection_discrimination_scope_truth_table_true_count : booleanTrueCount fw_protection_discrimination_scope_truth_table = 1 := by decide
+theorem fw_protection_discrimination_scope_truth_table_false_count : booleanFalseCount fw_protection_discrimination_scope_truth_table = 15 := by decide
+
+def fw_protection_discrimination_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [not_unlawful_under_any_local_anti_discrimination_law, because_inherent_requirements, religious_institution_staff, good_faith, avoid_injury_to_religious_susceptibilities] =>
+        fw_protection_discrimination_exception not_unlawful_under_any_local_anti_discrimination_law because_inherent_requirements religious_institution_staff good_faith avoid_injury_to_religious_susceptibilities
+    | _ => false)
+theorem fw_protection_discrimination_exception_truth_table_row_count : fw_protection_discrimination_exception_truth_table.length = 32 := by simp [fw_protection_discrimination_exception_truth_table, booleanAssignments_length]
+theorem fw_protection_discrimination_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_protection_discrimination_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_protection_discrimination_exception_truth_table_true_count : booleanTrueCount fw_protection_discrimination_exception_truth_table = 25 := by decide
+theorem fw_protection_discrimination_exception_truth_table_false_count : booleanFalseCount fw_protection_discrimination_exception_truth_table = 7 := by decide
+
+def fw_protection_temporary_absence_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [employer, employee, dismissal, because_temporary_absence, illness_or_injury_prescribed] =>
+        fw_protection_temporary_absence employer employee dismissal because_temporary_absence illness_or_injury_prescribed
+    | _ => false)
+theorem fw_protection_temporary_absence_truth_table_row_count : fw_protection_temporary_absence_truth_table.length = 32 := by simp [fw_protection_temporary_absence_truth_table, booleanAssignments_length]
+theorem fw_protection_temporary_absence_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_protection_temporary_absence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_protection_temporary_absence_truth_table_true_count : booleanTrueCount fw_protection_temporary_absence_truth_table = 1 := by decide
+theorem fw_protection_temporary_absence_truth_table_false_count : booleanFalseCount fw_protection_temporary_absence_truth_table = 31 := by decide
+
+def fw_protection_bargaining_fee_definition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [payable_to_association_or_substitute, wholly_or_partly_bargaining_services, membership_fee] =>
+        fw_protection_bargaining_fee_definition payable_to_association_or_substitute wholly_or_partly_bargaining_services membership_fee
+    | _ => false)
+theorem fw_protection_bargaining_fee_definition_truth_table_row_count : fw_protection_bargaining_fee_definition_truth_table.length = 8 := by simp [fw_protection_bargaining_fee_definition_truth_table, booleanAssignments_length]
+theorem fw_protection_bargaining_fee_definition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_protection_bargaining_fee_definition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_protection_bargaining_fee_definition_truth_table_true_count : booleanTrueCount fw_protection_bargaining_fee_definition_truth_table = 1 := by decide
+theorem fw_protection_bargaining_fee_definition_truth_table_false_count : booleanFalseCount fw_protection_bargaining_fee_definition_truth_table = 7 := by decide
+
+def fw_protection_bargaining_services_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [provided_or_on_behalf_of_association, related_to_enterprise_agreement_or_proposal] =>
+        fw_protection_bargaining_services provided_or_on_behalf_of_association related_to_enterprise_agreement_or_proposal
+    | _ => false)
+theorem fw_protection_bargaining_services_truth_table_row_count : fw_protection_bargaining_services_truth_table.length = 4 := by simp [fw_protection_bargaining_services_truth_table, booleanAssignments_length]
+theorem fw_protection_bargaining_services_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_protection_bargaining_services_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_protection_bargaining_services_truth_table_true_count : booleanTrueCount fw_protection_bargaining_services_truth_table = 1 := by decide
+theorem fw_protection_bargaining_services_truth_table_false_count : booleanFalseCount fw_protection_bargaining_services_truth_table = 3 := by decide
+
+def fw_protection_fee_demand_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [association_officer_or_member, demands_or_purports_or_effectively_demands, bargaining_services_fee, payable_under_bargaining_services_contract_to_association] =>
+        fw_protection_fee_demand association_officer_or_member demands_or_purports_or_effectively_demands bargaining_services_fee payable_under_bargaining_services_contract_to_association
+    | _ => false)
+theorem fw_protection_fee_demand_truth_table_row_count : fw_protection_fee_demand_truth_table.length = 16 := by simp [fw_protection_fee_demand_truth_table, booleanAssignments_length]
+theorem fw_protection_fee_demand_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_protection_fee_demand_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_protection_fee_demand_truth_table_true_count : booleanTrueCount fw_protection_fee_demand_truth_table = 1 := by decide
+theorem fw_protection_fee_demand_truth_table_false_count : booleanFalseCount fw_protection_fee_demand_truth_table = 15 := by decide
+
+def fw_protection_allocation_coercion_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [organise_take_or_threaten_action_against_another, intent_to_coerce_other_or_third, employ_or_not_particular_person, engage_or_not_particular_contractor, allocate_or_not_particular_duties, designate_or_not_particular_duties] =>
+        fw_protection_allocation_coercion organise_take_or_threaten_action_against_another intent_to_coerce_other_or_third employ_or_not_particular_person engage_or_not_particular_contractor allocate_or_not_particular_duties designate_or_not_particular_duties
+    | _ => false)
+theorem fw_protection_allocation_coercion_truth_table_row_count : fw_protection_allocation_coercion_truth_table.length = 64 := by simp [fw_protection_allocation_coercion_truth_table, booleanAssignments_length]
+theorem fw_protection_allocation_coercion_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_protection_allocation_coercion_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_protection_allocation_coercion_truth_table_true_count : booleanTrueCount fw_protection_allocation_coercion_truth_table = 15 := by decide
+theorem fw_protection_allocation_coercion_truth_table_false_count : booleanFalseCount fw_protection_allocation_coercion_truth_table = 49 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

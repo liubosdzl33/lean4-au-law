@@ -1,0 +1,76 @@
+{
+  "jobs": [
+    {
+      "name": "fair-protection-341-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:5e27e9e21466c542903d792c300970a5cdc36f0b1f1f053f92cec53f16a96558",
+      "focus": "1",
+      "task": "Identify each alternative for a workplace right under 341(1)."
+    },
+    {
+      "name": "fair-protection-343-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:be0a044163f3a65177fd8c812d5a8ae791656996dc4e2686adfc5d694058dedb",
+      "focus": "1",
+      "task": "Identify the action, coercive intent and workplace-right purpose under 343(1), subject to 343(2)."
+    },
+    {
+      "name": "fair-protection-344-whole",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:2e48cabfb471df6ba17bb07979939243dab582d268c3929515676d450ade80e8",
+      "focus": "",
+      "task": "Identify the employer undue influence or pressure prohibition and covered employee decisions."
+    },
+    {
+      "name": "fair-protection-346-whole",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:d1e250ce0d9e44c2fa2ee404e7b68bd6bc303cc85399df1122f3a9545c31673f",
+      "focus": "",
+      "task": "Identify protected industrial association status and activity grounds for adverse action."
+    },
+    {
+      "name": "fair-protection-347-whole",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8782eed69aa6e7858b65be65ef44090b272383213d471d9f05c7bbc92d319cc4",
+      "focus": "",
+      "task": "Identify one precise industrial activity category and all qualifiers for it."
+    },
+    {
+      "name": "fair-protection-349-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:22c29b78245a61b5fa728892cbcab80be8d8e0238db1871cb9e8447fabf60b9a",
+      "focus": "1",
+      "task": "Identify the prohibited representation and subject matter, subject to the reliance exception."
+    },
+    {
+      "name": "fair-protection-351-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1440cc166df8cdeb822801a2e8f9900ac013a3567650098ee71c9b5d1f627a67",
+      "focus": "2",
+      "task": "Identify the exceptions to discrimination prohibition under 351(2)."
+    },
+    {
+      "name": "fair-protection-352-whole",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4872d099f0ff5c2b31961ba13fdfcea65b4b42c927bff8d97a450660e591e1d6",
+      "focus": "",
+      "task": "Identify the temporary absence dismissal prohibition and its prescribed illness or injury condition."
+    },
+    {
+      "name": "fair-protection-353-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:663f8d460f39584ea6f1527743a0fb53d851b34646743786426b669034714938",
+      "focus": "1",
+      "task": "Identify the bargaining services fee demand prohibition subject to the contract exception."
+    },
+    {
+      "name": "fair-protection-355-whole",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7fa5aa58ae36c9308a44a72e1238f87d8a9bef86ad81726f18a7219bd4d7d47d",
+      "focus": "",
+      "task": "Identify the coercion prohibition concerning a particular person and duties."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

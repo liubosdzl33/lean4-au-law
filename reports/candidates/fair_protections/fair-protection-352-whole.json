@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:58:44.205290+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "352",
+  "provision_key": "v3:4872d099f0ff5c2b31961ba13fdfcea65b4b42c927bff8d97a450660e591e1d6",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 352 Temporary absence—illness or injury",
+  "extractor_version": 5,
+  "provision_sha256": "681a7b51e872314ab6f40a9abf0592015897f8e951f3938d8fcacb7cd16d21de",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 268,
+    "sha256": "681a7b51e872314ab6f40a9abf0592015897f8e951f3938d8fcacb7cd16d21de"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the temporary absence dismissal prohibition and its prescribed illness or injury condition.",
+  "usage": {
+    "elapsed_ms": 2217.34,
+    "prompt_sha256": "838278b357471857357a4ae7d6e1cbf7d0c71eb85ffa5fd8c3fe374c40bd98fe",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 373,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 198,
+    "load_duration_ns": 129734204
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2217.34,
+        "prompt_sha256": "838278b357471857357a4ae7d6e1cbf7d0c71eb85ffa5fd8c3fe374c40bd98fe",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 373,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 129734204
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "temporary_absence_dismissal_prohibition",
+    "meaning": "true means the employer is prohibited from dismissing an employee due to temporary absence from work caused by illness or injury as prescribed by regulations",
+    "inputs": [
+      "illness_or_injury_prescribed",
+      "temporary_absence_from_work",
+      "dismissal_due_to_absence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "illness_or_injury_prescribed",
+          "value": true
+        },
+        {
+          "input": "temporary_absence_from_work",
+          "value": true
+        },
+        {
+          "input": "dismissal_due_to_absence",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does_not_cover_permanent_absence",
+      "does_not_cover_dismissal_for_other_reasons",
+      "does_not_cover_non_illness_related_absence"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "illness_or_injury_prescribed"
+      },
+      {
+        "var": "temporary_absence_from_work"
+      },
+      {
+        "not": {
+          "var": "dismissal_due_to_absence"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 40,
+    "end": 203,
+    "sha256": "cbeb461404b26286bc96a1459b07a020896a7628dd6828f9baef4a0761da0702"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

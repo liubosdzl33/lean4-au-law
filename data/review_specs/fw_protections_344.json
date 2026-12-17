@@ -1,0 +1,70 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "344",
+  "provision_key": "v3:2e48cabfb471df6ba17bb07979939243dab582d268c3929515676d450ade80e8",
+  "provision_sha256": "9a5d1f27986f29ce007c3ea6c155101b7a0f29c61e997d587eaf6be3b95cae4d",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "344": {
+      "start": 0,
+      "end": 872,
+      "sha256": "9a5d1f27986f29ce007c3ea6c155101b7a0f29c61e997d587eaf6be3b95cae4d"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_undue_pressure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "employer",
+        "employee",
+        "undue_influence_or_pressure",
+        "nes_agreement_decision",
+        "permitted_award_or_agreement_term_decision",
+        "individual_flexibility_decision",
+        "annual_earnings_guarantee_decision",
+        "deduction_decision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "employee"
+          },
+          {
+            "var": "undue_influence_or_pressure"
+          },
+          {
+            "or": [
+              {
+                "var": "nes_agreement_decision"
+              },
+              {
+                "var": "permitted_award_or_agreement_term_decision"
+              },
+              {
+                "var": "individual_flexibility_decision"
+              },
+              {
+                "var": "annual_earnings_guarantee_decision"
+              },
+              {
+                "var": "deduction_decision"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The listed decisions include making or not making the specified agreements, agreeing to or terminating flexibility arrangements, accepting a guarantee, and agreeing or not agreeing to a work-related deduction.",
+      "passage_ids": [
+        "344"
+      ]
+    }
+  ]
+}

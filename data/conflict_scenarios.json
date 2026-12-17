@@ -16418,6 +16418,404 @@
       "expect": "overlap",
       "interpretation": "Liquid and ordinary waiting periods may both apply. Section 549CB(2) can defer the ordinary start.",
       "domain": true
+    },
+    {
+      "id": "fw-coercion-protected-action",
+      "variables": [
+        "action",
+        "intent",
+        "right",
+        "particular",
+        "protected",
+        "employerException"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_protection_workplace_coercion",
+              "inputs": {
+                "organise_take_or_threaten_action_against_another": {
+                  "var": "action"
+                },
+                "intent_to_coerce_other_or_third": {
+                  "var": "intent"
+                },
+                "exercise_or_nonexercise_proposed_right": {
+                  "var": "right"
+                },
+                "exercise_right_particular_way_or_proposed": {
+                  "var": "particular"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "fw_protection_workplace_coercion_exception",
+                "inputs": {
+                  "protected_industrial_action": {
+                    "var": "protected"
+                  },
+                  "employer_discrimination_354_exception": {
+                    "var": "employerException"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "protected"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 343(2) excludes protected industrial action.",
+      "domain": true
+    },
+    {
+      "id": "fw-coercion-354-exception",
+      "variables": [
+        "action",
+        "intent",
+        "right",
+        "particular",
+        "protected",
+        "employerException"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_protection_workplace_coercion",
+              "inputs": {
+                "organise_take_or_threaten_action_against_another": {
+                  "var": "action"
+                },
+                "intent_to_coerce_other_or_third": {
+                  "var": "intent"
+                },
+                "exercise_or_nonexercise_proposed_right": {
+                  "var": "right"
+                },
+                "exercise_right_particular_way_or_proposed": {
+                  "var": "particular"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "fw_protection_workplace_coercion_exception",
+                "inputs": {
+                  "protected_industrial_action": {
+                    "var": "protected"
+                  },
+                  "employer_discrimination_354_exception": {
+                    "var": "employerException"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "employerException"
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified 354 employer discrimination exception switches off 343(1).",
+      "domain": true
+    },
+    {
+      "id": "fw-discrimination-inherent",
+      "variables": [
+        "employer",
+        "employee",
+        "adverse",
+        "ground",
+        "law",
+        "inherent",
+        "staff",
+        "faith",
+        "avoid"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_protection_discrimination_scope",
+              "inputs": {
+                "employer": {
+                  "var": "employer"
+                },
+                "employee_or_prospective_employee": {
+                  "var": "employee"
+                },
+                "adverse_action": {
+                  "var": "adverse"
+                },
+                "because_protected_attribute": {
+                  "var": "ground"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "fw_protection_discrimination_exception",
+                "inputs": {
+                  "not_unlawful_under_any_local_anti_discrimination_law": {
+                    "var": "law"
+                  },
+                  "because_inherent_requirements": {
+                    "var": "inherent"
+                  },
+                  "religious_institution_staff": {
+                    "var": "staff"
+                  },
+                  "good_faith": {
+                    "var": "faith"
+                  },
+                  "avoid_injury_to_religious_susceptibilities": {
+                    "var": "avoid"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "inherent"
+      },
+      "expect": "disjoint",
+      "interpretation": "The inherent-requirements exception switches off 351(1).",
+      "domain": true
+    },
+    {
+      "id": "fw-religious-no-staff",
+      "variables": [
+        "employer",
+        "employee",
+        "adverse",
+        "ground",
+        "law",
+        "inherent",
+        "staff",
+        "faith",
+        "avoid"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_protection_discrimination_scope",
+              "inputs": {
+                "employer": {
+                  "var": "employer"
+                },
+                "employee_or_prospective_employee": {
+                  "var": "employee"
+                },
+                "adverse_action": {
+                  "var": "adverse"
+                },
+                "because_protected_attribute": {
+                  "var": "ground"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "fw_protection_discrimination_exception",
+                "inputs": {
+                  "not_unlawful_under_any_local_anti_discrimination_law": {
+                    "var": "law"
+                  },
+                  "because_inherent_requirements": {
+                    "var": "inherent"
+                  },
+                  "religious_institution_staff": {
+                    "var": "staff"
+                  },
+                  "good_faith": {
+                    "var": "faith"
+                  },
+                  "avoid_injury_to_religious_susceptibilities": {
+                    "var": "avoid"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "faith"
+          },
+          {
+            "var": "avoid"
+          },
+          {
+            "not": {
+              "var": "staff"
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "Good faith and religious purpose alone do not establish the staff exception.",
+      "domain": true
+    },
+    {
+      "id": "fw-bargaining-contract-exception",
+      "variables": [
+        "actor",
+        "demand",
+        "fee",
+        "contract"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_protection_fee_demand",
+          "inputs": {
+            "association_officer_or_member": {
+              "var": "actor"
+            },
+            "demands_or_purports_or_effectively_demands": {
+              "var": "demand"
+            },
+            "bargaining_services_fee": {
+              "var": "fee"
+            },
+            "payable_under_bargaining_services_contract_to_association": {
+              "var": "contract"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contract"
+      },
+      "expect": "disjoint",
+      "interpretation": "A fee payable to the association under a bargaining services contract is excluded.",
+      "domain": true
+    },
+    {
+      "id": "fw-industrial-coercion-and-adverse",
+      "variables": [
+        "adverse",
+        "status",
+        "activity",
+        "nonengagement",
+        "action",
+        "intent",
+        "engage"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_protection_industrial_adverse_action",
+          "inputs": {
+            "adverse_action": {
+              "var": "adverse"
+            },
+            "because_officer_or_member_status": {
+              "var": "status"
+            },
+            "because_347ab_activity": {
+              "var": "activity"
+            },
+            "because_347cg_nonengagement": {
+              "var": "nonengagement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fw_protection_industrial_coercion",
+          "inputs": {
+            "organise_take_or_threaten_action_against_another": {
+              "var": "action"
+            },
+            "intent_to_coerce_other_or_third": {
+              "var": "intent"
+            },
+            "engage_in_industrial_activity": {
+              "var": "engage"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Adverse action and coercion may coexist on supplied findings.",
+      "domain": true
+    },
+    {
+      "id": "fw-membership-inducement-and-protection",
+      "variables": [
+        "adverse",
+        "status",
+        "activity",
+        "nonengagement",
+        "employment",
+        "contracting",
+        "regulated",
+        "induce",
+        "membership"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_protection_industrial_adverse_action",
+          "inputs": {
+            "adverse_action": {
+              "var": "adverse"
+            },
+            "because_officer_or_member_status": {
+              "var": "status"
+            },
+            "because_347ab_activity": {
+              "var": "activity"
+            },
+            "because_347cg_nonengagement": {
+              "var": "nonengagement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fw_protection_membership_inducement",
+          "inputs": {
+            "employer_and_employee": {
+              "var": "employment"
+            },
+            "contracting_principal_and_independent_contractor": {
+              "var": "contracting"
+            },
+            "regulated_business_and_regulated_contractor": {
+              "var": "regulated"
+            },
+            "induces_action_or_proposal": {
+              "var": "induce"
+            },
+            "membership_action": {
+              "var": "membership"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Membership inducement and adverse action can coexist. Each provision has separate elements.",
+      "domain": true
     }
   ]
 }

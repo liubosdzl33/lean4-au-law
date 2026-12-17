@@ -1,0 +1,64 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "349",
+  "provision_key": "v3:22c29b78245a61b5fa728892cbcab80be8d8e0238db1871cb9e8447fabf60b9a",
+  "provision_sha256": "1748956f652606b0173888a3dd41eb7913f827a2fcff150b7bf3ca9e35c7a0a3",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "349(1)": {
+      "start": 23,
+      "end": 527,
+      "sha256": "d28af11caf79e20f6ce95a8cb8ff827e77e46bee057c7e94ccde65fa0dd9204a"
+    },
+    "349(2)": {
+      "start": 528,
+      "end": 647,
+      "sha256": "aee11c6c7981cf98205d4a043b58dfffdf931df3e102aee527156b133b278ac9"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_protection_industrial_misrepresentation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "knowing_or_reckless",
+        "false_or_misleading",
+        "about_obligation_to_engage",
+        "about_obligation_to_disclose_status_or_activity",
+        "recipient_expected_to_rely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "knowing_or_reckless"
+          },
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "or": [
+              {
+                "var": "about_obligation_to_engage"
+              },
+              {
+                "var": "about_obligation_to_disclose_status_or_activity"
+              }
+            ]
+          },
+          {
+            "var": "recipient_expected_to_rely"
+          }
+        ]
+      },
+      "review_note": "Disclosure concerns the person or a third person, including past or present status or activity. Subsection (2) excludes a recipient not expected to rely.",
+      "passage_ids": [
+        "349(1)",
+        "349(2)"
+      ]
+    }
+  ]
+}

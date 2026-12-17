@@ -1,0 +1,123 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:58:39.859812+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "351",
+  "provision_key": "v3:1440cc166df8cdeb822801a2e8f9900ac013a3567650098ee71c9b5d1f627a67",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 351 Discrimination",
+  "extractor_version": 5,
+  "provision_sha256": "0c36c5bb2c7181752c528e260596b40cb0c099f34d95c5361a9b0bbc08b177e2",
+  "focus": "2",
+  "focus_span": {
+    "start": 532,
+    "end": 1087,
+    "sha256": "9add05a3dbc4ad3e1b4db49fdea152e55ed837b35caa0d414fc47e70be98ec3b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the exceptions to discrimination prohibition under 351(2).",
+  "usage": {
+    "elapsed_ms": 3808.91,
+    "prompt_sha256": "97fba0430d29126f72108311ea3552bcc383228f2a504ce9562991859f53efd6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 443,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 281,
+    "load_duration_ns": 131876596
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3808.91,
+        "prompt_sha256": "97fba0430d29126f72108311ea3552bcc383228f2a504ce9562991859f53efd6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 443,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 281,
+        "load_duration_ns": 131876596
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exception_to_discrimination_prohibition",
+    "meaning": "true means the action is exempt from the discrimination prohibition under section 351(2) due to one of the specified exceptions.",
+    "inputs": [
+      "anti_discrimination_law_applies",
+      "inherent_requirements",
+      "good_faith_religious_action",
+      "avoid_injury_religious_susceptibilities"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "anti_discrimination_law_applies",
+          "value": false
+        },
+        {
+          "input": "inherent_requirements",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "good_faith_religious_action",
+          "value": true
+        },
+        {
+          "input": "avoid_injury_religious_susceptibilities",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "does not model the specific content of anti-discrimination laws",
+      "does not model the definition of 'inherent requirements' of a position",
+      "does not model the definition of 'staff member of an institution conducted in accordance with the doctrines, tenets, beliefs or teachings of a particular religion or creed'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "anti_discrimination_law_applies"
+            }
+          },
+          {
+            "var": "inherent_requirements"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "good_faith_religious_action"
+          },
+          {
+            "var": "avoid_injury_religious_susceptibilities"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 532,
+    "end": 1086,
+    "sha256": "64fbec6220728e13ecd09788f9e14e51667bb17c00a02edd6eeb441afb2b17a3"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

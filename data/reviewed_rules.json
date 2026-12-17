@@ -120848,6 +120848,782 @@
       "excerpt_sha256": "577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (3)"
+    },
+    {
+      "id": "fw_protection_workplace_right",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The source must be a workplace law, instrument or industrial-body order. Processes require a workplace law or instrument. The compliance body must have the capacity in (1)(c)(i).",
+      "boolean_inputs": [
+        "benefit_role_or_responsibility_under_source",
+        "able_initiate_or_participate",
+        "able_complain_to_compliance_body",
+        "employee",
+        "able_employment_complaint"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "benefit_role_or_responsibility_under_source"
+          },
+          {
+            "var": "able_initiate_or_participate"
+          },
+          {
+            "var": "able_complain_to_compliance_body"
+          },
+          {
+            "and": [
+              {
+                "var": "employee"
+              },
+              {
+                "var": "able_employment_complaint"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "341",
+      "provision_key": "v3:5e27e9e21466c542903d792c300970a5cdc36f0b1f1f053f92cec53f16a96558",
+      "extractor_version": 5,
+      "excerpt_sha256": "dedd160b53cbdd8e5051cf42ccf42fd9fac0a9bba4dfe1abd1f7a385f2adcff3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 341 Meaning of workplace right / subsection (1)"
+    },
+    {
+      "id": "fw_protection_prospective_right",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prospective employee is taken to have the rights they would have in the prospective employment.",
+      "boolean_inputs": [
+        "prospective_employee",
+        "would_have_as_employee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prospective_employee"
+          },
+          {
+            "var": "would_have_as_employee"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "341",
+      "provision_key": "v3:5e27e9e21466c542903d792c300970a5cdc36f0b1f1f053f92cec53f16a96558",
+      "extractor_version": 5,
+      "excerpt_sha256": "dedd160b53cbdd8e5051cf42ccf42fd9fac0a9bba4dfe1abd1f7a385f2adcff3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 341 Meaning of workplace right / subsection (3)"
+    },
+    {
+      "id": "fw_protection_guarantee_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Despite subsection (3), this offer does not contravene 340(1).",
+      "boolean_inputs": [
+        "prospective_employer",
+        "offer_conditional_on_annual_earnings_guarantee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prospective_employer"
+          },
+          {
+            "var": "offer_conditional_on_annual_earnings_guarantee"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "341",
+      "provision_key": "v3:5e27e9e21466c542903d792c300970a5cdc36f0b1f1f053f92cec53f16a96558",
+      "extractor_version": 5,
+      "excerpt_sha256": "dedd160b53cbdd8e5051cf42ccf42fd9fac0a9bba4dfe1abd1f7a385f2adcff3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 341 Meaning of workplace right / subsection (4)"
+    },
+    {
+      "id": "fw_protection_transfer_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception concerns refusal because of entitlement to the benefit of Part 2-8 or 6-3A. It is confined to 340(1).",
+      "boolean_inputs": [
+        "prospective_employer",
+        "refuses_employment",
+        "because_transfer_benefit_entitlement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prospective_employer"
+          },
+          {
+            "var": "refuses_employment"
+          },
+          {
+            "var": "because_transfer_benefit_entitlement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "341",
+      "provision_key": "v3:5e27e9e21466c542903d792c300970a5cdc36f0b1f1f053f92cec53f16a96558",
+      "extractor_version": 5,
+      "excerpt_sha256": "dedd160b53cbdd8e5051cf42ccf42fd9fac0a9bba4dfe1abd1f7a385f2adcff3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 341 Meaning of workplace right / subsection (5)"
+    },
+    {
+      "id": "fw_protection_workplace_coercion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The purpose concerns a workplace right. Apply subsection (2) before treating the prohibition as applicable.",
+      "boolean_inputs": [
+        "organise_take_or_threaten_action_against_another",
+        "intent_to_coerce_other_or_third",
+        "exercise_or_nonexercise_proposed_right",
+        "exercise_right_particular_way_or_proposed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organise_take_or_threaten_action_against_another"
+          },
+          {
+            "var": "intent_to_coerce_other_or_third"
+          },
+          {
+            "or": [
+              {
+                "var": "exercise_or_nonexercise_proposed_right"
+              },
+              {
+                "var": "exercise_right_particular_way_or_proposed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "343",
+      "provision_key": "v3:be0a044163f3a65177fd8c812d5a8ae791656996dc4e2686adfc5d694058dedb",
+      "extractor_version": 5,
+      "excerpt_sha256": "41fb21d49be2de059634f69862af76f7236ffb35dcb8eb5212376448c77a1dd8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 343 Coercion / subsection (1)"
+    },
+    {
+      "id": "fw_protection_workplace_coercion_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not apply to protected industrial action or the discrimination in 354(2A) or (2B).",
+      "boolean_inputs": [
+        "protected_industrial_action",
+        "employer_discrimination_354_exception"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "protected_industrial_action"
+          },
+          {
+            "var": "employer_discrimination_354_exception"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "343",
+      "provision_key": "v3:be0a044163f3a65177fd8c812d5a8ae791656996dc4e2686adfc5d694058dedb",
+      "extractor_version": 5,
+      "excerpt_sha256": "41fb21d49be2de059634f69862af76f7236ffb35dcb8eb5212376448c77a1dd8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 343 Coercion / subsection (2)"
+    },
+    {
+      "id": "fw_protection_undue_pressure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed decisions include making or not making the specified agreements, agreeing to or terminating flexibility arrangements, accepting a guarantee, and agreeing or not agreeing to a work-related deduction.",
+      "boolean_inputs": [
+        "employer",
+        "employee",
+        "undue_influence_or_pressure",
+        "nes_agreement_decision",
+        "permitted_award_or_agreement_term_decision",
+        "individual_flexibility_decision",
+        "annual_earnings_guarantee_decision",
+        "deduction_decision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "employee"
+          },
+          {
+            "var": "undue_influence_or_pressure"
+          },
+          {
+            "or": [
+              {
+                "var": "nes_agreement_decision"
+              },
+              {
+                "var": "permitted_award_or_agreement_term_decision"
+              },
+              {
+                "var": "individual_flexibility_decision"
+              },
+              {
+                "var": "annual_earnings_guarantee_decision"
+              },
+              {
+                "var": "deduction_decision"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "344",
+      "provision_key": "v3:2e48cabfb471df6ba17bb07979939243dab582d268c3929515676d450ade80e8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9a5d1f27986f29ce007c3ea6c155101b7a0f29c61e997d587eaf6be3b95cae4d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 344 Undue influence or pressure"
+    },
+    {
+      "id": "fw_protection_industrial_adverse_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Status includes present and past membership or office, including non-membership. Activity grounds include the temporal and proposed conduct in 346(b) and (c).",
+      "boolean_inputs": [
+        "adverse_action",
+        "because_officer_or_member_status",
+        "because_347ab_activity",
+        "because_347cg_nonengagement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adverse_action"
+          },
+          {
+            "or": [
+              {
+                "var": "because_officer_or_member_status"
+              },
+              {
+                "var": "because_347ab_activity"
+              },
+              {
+                "var": "because_347cg_nonengagement"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "346",
+      "provision_key": "v3:d1e250ce0d9e44c2fa2ee404e7b68bd6bc303cc85399df1122f3a9545c31673f",
+      "extractor_version": 5,
+      "excerpt_sha256": "9ff857305b83ee0fb6d2e7e2cb7e2316934387c7e337867bf319b563eef3f18e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 346 Protection"
+    },
+    {
+      "id": "fw_protection_industrial_membership",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (a) covers becoming, not becoming, remaining or ceasing to be an officer or member of an industrial association.",
+      "boolean_inputs": [
+        "becomes_remains_ceases_or_does_not_become_officer_or_member"
+      ],
+      "formula": {
+        "var": "becomes_remains_ceases_or_does_not_become_officer_or_member"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "347",
+      "provision_key": "v3:8782eed69aa6e7858b65be65ef44090b272383213d471d9f05c7bbc92d319cc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "60dfcd4bfc9b139b6797a5c8b1dd1af53367c4142968b2e417f5b4a1eecce9c3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 347 Meaning of engages in industrial activity"
+    },
+    {
+      "id": "fw_protection_industrial_association_activity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (b) includes doing or not doing each listed act. Each input includes the association and lawfulness qualifications in its paragraph.",
+      "boolean_inputs": [
+        "involved_establishing_association_or_not",
+        "organise_promote_lawful_activity_for_association_or_not",
+        "encourage_participate_lawful_association_activity_or_not",
+        "comply_lawful_association_request_or_not",
+        "represent_advance_association_interests_or_not",
+        "pay_association_or_substitute_fee_or_not",
+        "seek_association_representation_or_not"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "involved_establishing_association_or_not"
+          },
+          {
+            "var": "organise_promote_lawful_activity_for_association_or_not"
+          },
+          {
+            "var": "encourage_participate_lawful_association_activity_or_not"
+          },
+          {
+            "var": "comply_lawful_association_request_or_not"
+          },
+          {
+            "var": "represent_advance_association_interests_or_not"
+          },
+          {
+            "var": "pay_association_or_substitute_fee_or_not"
+          },
+          {
+            "var": "seek_association_representation_or_not"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "347",
+      "provision_key": "v3:8782eed69aa6e7858b65be65ef44090b272383213d471d9f05c7bbc92d319cc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "60dfcd4bfc9b139b6797a5c8b1dd1af53367c4142968b2e417f5b4a1eecce9c3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 347 Meaning of engages in industrial activity"
+    },
+    {
+      "id": "fw_protection_industrial_other_activity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (c)–(g) cover the specified unlawful conduct, industrial action and payments prohibited or not owed under Division 9 of Part 3-3.",
+      "boolean_inputs": [
+        "organise_promote_unlawful_association_activity",
+        "encourage_participate_unlawful_association_activity",
+        "comply_unlawful_association_request",
+        "takes_part_industrial_action",
+        "makes_prohibited_or_unentitled_payment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "organise_promote_unlawful_association_activity"
+          },
+          {
+            "var": "encourage_participate_unlawful_association_activity"
+          },
+          {
+            "var": "comply_unlawful_association_request"
+          },
+          {
+            "var": "takes_part_industrial_action"
+          },
+          {
+            "var": "makes_prohibited_or_unentitled_payment"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "347",
+      "provision_key": "v3:8782eed69aa6e7858b65be65ef44090b272383213d471d9f05c7bbc92d319cc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "60dfcd4bfc9b139b6797a5c8b1dd1af53367c4142968b2e417f5b4a1eecce9c3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 347 Meaning of engages in industrial activity"
+    },
+    {
+      "id": "fw_protection_industrial_coercion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The action or threat must be against another person with intent to coerce that person or a third person to engage in industrial activity.",
+      "boolean_inputs": [
+        "organise_take_or_threaten_action_against_another",
+        "intent_to_coerce_other_or_third",
+        "engage_in_industrial_activity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organise_take_or_threaten_action_against_another"
+          },
+          {
+            "var": "intent_to_coerce_other_or_third"
+          },
+          {
+            "var": "engage_in_industrial_activity"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "348",
+      "provision_key": "v3:b2178d0b8f7c08af2d6d7e9b9b6589cb5235a4f768f376ce6168c2774868f47f",
+      "extractor_version": 5,
+      "excerpt_sha256": "04b1317fdc9f1c422ecffa649d73d221eb773ac58b30590e0b380a526609178f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 348 Coercion"
+    },
+    {
+      "id": "fw_protection_industrial_misrepresentation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure concerns the person or a third person, including past or present status or activity. Subsection (2) excludes a recipient not expected to rely.",
+      "boolean_inputs": [
+        "knowing_or_reckless",
+        "false_or_misleading",
+        "about_obligation_to_engage",
+        "about_obligation_to_disclose_status_or_activity",
+        "recipient_expected_to_rely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "knowing_or_reckless"
+          },
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "or": [
+              {
+                "var": "about_obligation_to_engage"
+              },
+              {
+                "var": "about_obligation_to_disclose_status_or_activity"
+              }
+            ]
+          },
+          {
+            "var": "recipient_expected_to_rely"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "349",
+      "provision_key": "v3:22c29b78245a61b5fa728892cbcab80be8d8e0238db1871cb9e8447fabf60b9a",
+      "extractor_version": 5,
+      "excerpt_sha256": "1748956f652606b0173888a3dd41eb7913f827a2fcff150b7bf3ca9e35c7a0a3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 349 Misrepresentations / subsection (1)"
+    },
+    {
+      "id": "fw_protection_membership_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Membership action concerns an officer or member of an industrial association.",
+      "boolean_inputs": [
+        "becomes_or_does_not_become_officer_or_member",
+        "remains_or_ceases_officer_or_member"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "becomes_or_does_not_become_officer_or_member"
+          },
+          {
+            "var": "remains_or_ceases_officer_or_member"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "350",
+      "provision_key": "v3:dd3376ef837054b39712ef2fdd1f9183676d15ba744088fea0a6d2f0bcad6cec",
+      "extractor_version": 5,
+      "excerpt_sha256": "14fdaaa293353a8a38231f8e9e3a8dd7cce1ec971e139c8553200ba84ba57e2d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 350 Inducements—membership action / subsection (3)"
+    },
+    {
+      "id": "fw_protection_membership_inducement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1), (2) and (2A) cover the respective relationships. The induced conduct is taking or proposing membership action.",
+      "boolean_inputs": [
+        "employer_and_employee",
+        "contracting_principal_and_independent_contractor",
+        "regulated_business_and_regulated_contractor",
+        "induces_action_or_proposal",
+        "membership_action"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "employer_and_employee"
+              },
+              {
+                "var": "contracting_principal_and_independent_contractor"
+              },
+              {
+                "var": "regulated_business_and_regulated_contractor"
+              }
+            ]
+          },
+          {
+            "var": "induces_action_or_proposal"
+          },
+          {
+            "var": "membership_action"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "350",
+      "provision_key": "v3:dd3376ef837054b39712ef2fdd1f9183676d15ba744088fea0a6d2f0bcad6cec",
+      "extractor_version": 5,
+      "excerpt_sha256": "14fdaaa293353a8a38231f8e9e3a8dd7cce1ec971e139c8553200ba84ba57e2d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 4 — Industrial activities / section 350 Inducements—membership action / subsection (1)"
+    },
+    {
+      "id": "fw_protection_discrimination_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The attribute must be one listed in subsection (1). Apply subsection (2) exceptions before concluding the prohibition applies.",
+      "boolean_inputs": [
+        "employer",
+        "employee_or_prospective_employee",
+        "adverse_action",
+        "because_protected_attribute"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "employee_or_prospective_employee"
+          },
+          {
+            "var": "adverse_action"
+          },
+          {
+            "var": "because_protected_attribute"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "351",
+      "provision_key": "v3:1440cc166df8cdeb822801a2e8f9900ac013a3567650098ee71c9b5d1f627a67",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c36c5bb2c7181752c528e260596b40cb0c099f34d95c5361a9b0bbc08b177e2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 351 Discrimination / subsection (1)"
+    },
+    {
+      "id": "fw_protection_discrimination_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The religious branch requires a staff member of an institution conducted according to the relevant religion or creed, good faith, and the stated purpose. Subsection (3) lists the applicable anti-discrimination laws.",
+      "boolean_inputs": [
+        "not_unlawful_under_any_local_anti_discrimination_law",
+        "because_inherent_requirements",
+        "religious_institution_staff",
+        "good_faith",
+        "avoid_injury_to_religious_susceptibilities"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "not_unlawful_under_any_local_anti_discrimination_law"
+          },
+          {
+            "var": "because_inherent_requirements"
+          },
+          {
+            "and": [
+              {
+                "var": "religious_institution_staff"
+              },
+              {
+                "var": "good_faith"
+              },
+              {
+                "var": "avoid_injury_to_religious_susceptibilities"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "351",
+      "provision_key": "v3:1440cc166df8cdeb822801a2e8f9900ac013a3567650098ee71c9b5d1f627a67",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c36c5bb2c7181752c528e260596b40cb0c099f34d95c5361a9b0bbc08b177e2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 351 Discrimination / subsection (2)"
+    },
+    {
+      "id": "fw_protection_temporary_absence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The absence must be because of illness or injury of a kind prescribed by the regulations.",
+      "boolean_inputs": [
+        "employer",
+        "employee",
+        "dismissal",
+        "because_temporary_absence",
+        "illness_or_injury_prescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "employee"
+          },
+          {
+            "var": "dismissal"
+          },
+          {
+            "var": "because_temporary_absence"
+          },
+          {
+            "var": "illness_or_injury_prescribed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "352",
+      "provision_key": "v3:4872d099f0ff5c2b31961ba13fdfcea65b4b42c927bff8d97a450660e591e1d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "681a7b51e872314ab6f40a9abf0592015897f8e951f3938d8fcacb7cd16d21de",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 352 Temporary absence—illness or injury"
+    },
+    {
+      "id": "fw_protection_bargaining_fee_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A bargaining services fee excludes membership fees. Services may be purported.",
+      "boolean_inputs": [
+        "payable_to_association_or_substitute",
+        "wholly_or_partly_bargaining_services",
+        "membership_fee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payable_to_association_or_substitute"
+          },
+          {
+            "var": "wholly_or_partly_bargaining_services"
+          },
+          {
+            "not": {
+              "var": "membership_fee"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "353",
+      "provision_key": "v3:663f8d460f39584ea6f1527743a0fb53d851b34646743786426b669034714938",
+      "extractor_version": 5,
+      "excerpt_sha256": "aecd0176a76003628fde8f4777e8af24d9d5370f383ad19d89740ff55e59f1fe",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 353 Bargaining services fees / subsection (2)"
+    },
+    {
+      "id": "fw_protection_bargaining_services",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Bargaining services are provided by or on behalf of an industrial association in relation to an enterprise agreement or proposed agreement.",
+      "boolean_inputs": [
+        "provided_or_on_behalf_of_association",
+        "related_to_enterprise_agreement_or_proposal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provided_or_on_behalf_of_association"
+          },
+          {
+            "var": "related_to_enterprise_agreement_or_proposal"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "353",
+      "provision_key": "v3:663f8d460f39584ea6f1527743a0fb53d851b34646743786426b669034714938",
+      "extractor_version": 5,
+      "excerpt_sha256": "aecd0176a76003628fde8f4777e8af24d9d5370f383ad19d89740ff55e59f1fe",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 353 Bargaining services fees / subsection (3)"
+    },
+    {
+      "id": "fw_protection_fee_demand",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) excludes fees payable to the association under a contract for bargaining services.",
+      "boolean_inputs": [
+        "association_officer_or_member",
+        "demands_or_purports_or_effectively_demands",
+        "bargaining_services_fee",
+        "payable_under_bargaining_services_contract_to_association"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "association_officer_or_member"
+          },
+          {
+            "var": "demands_or_purports_or_effectively_demands"
+          },
+          {
+            "var": "bargaining_services_fee"
+          },
+          {
+            "not": {
+              "var": "payable_under_bargaining_services_contract_to_association"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "353",
+      "provision_key": "v3:663f8d460f39584ea6f1527743a0fb53d851b34646743786426b669034714938",
+      "extractor_version": 5,
+      "excerpt_sha256": "aecd0176a76003628fde8f4777e8af24d9d5370f383ad19d89740ff55e59f1fe",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 353 Bargaining services fees / subsection (1)"
+    },
+    {
+      "id": "fw_protection_allocation_coercion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Allocation and designation concern a particular employee or independent contractor and particular duties or responsibilities.",
+      "boolean_inputs": [
+        "organise_take_or_threaten_action_against_another",
+        "intent_to_coerce_other_or_third",
+        "employ_or_not_particular_person",
+        "engage_or_not_particular_contractor",
+        "allocate_or_not_particular_duties",
+        "designate_or_not_particular_duties"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organise_take_or_threaten_action_against_another"
+          },
+          {
+            "var": "intent_to_coerce_other_or_third"
+          },
+          {
+            "or": [
+              {
+                "var": "employ_or_not_particular_person"
+              },
+              {
+                "var": "engage_or_not_particular_contractor"
+              },
+              {
+                "var": "allocate_or_not_particular_duties"
+              },
+              {
+                "var": "designate_or_not_particular_duties"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "355",
+      "provision_key": "v3:7fa5aa58ae36c9308a44a72e1238f87d8a9bef86ad81726f18a7219bd4d7d47d",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce5b740b4bf8398fffec20d77f6afd53e7eaed123464177276bb46db90d0aa3e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 355 Coercion—allocation of duties etc. to particular person"
     }
   ]
 }

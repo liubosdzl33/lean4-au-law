@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:57:47.486816+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "343",
+  "provision_key": "v3:be0a044163f3a65177fd8c812d5a8ae791656996dc4e2686adfc5d694058dedb",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 343 Coercion",
+  "extractor_version": 5,
+  "provision_sha256": "41fb21d49be2de059634f69862af76f7236ffb35dcb8eb5212376448c77a1dd8",
+  "focus": "1",
+  "focus_span": {
+    "start": 13,
+    "end": 420,
+    "sha256": "a2d9632d2a588ad70dced53c093a0520b01282a17522ae82f662f5b5b9134c7a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the action, coercive intent and workplace-right purpose under 343(1), subject to 343(2).",
+  "usage": {
+    "elapsed_ms": 3302.75,
+    "prompt_sha256": "7c028357c8c7410475628f15d54ec2791e5dbada4260b583a80343cfcd077a07",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 424,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 234,
+    "load_duration_ns": 128789623
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3302.75,
+        "prompt_sha256": "7c028357c8c7410475628f15d54ec2791e5dbada4260b583a80343cfcd077a07",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 424,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 234,
+        "load_duration_ns": 128789623
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "coercion_prohibited",
+    "meaning": "true means the action is prohibited under subsection 1(1) of section 343",
+    "inputs": [
+      "action_taken",
+      "coercive_intent",
+      "workplace_right_involved",
+      "third_party_involved"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "action_taken",
+          "value": true
+        },
+        {
+          "input": "coercive_intent",
+          "value": true
+        },
+        {
+          "input": "workplace_right_involved",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "action_taken",
+          "value": true
+        },
+        {
+          "input": "coercive_intent",
+          "value": true
+        },
+        {
+          "input": "third_party_involved",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the specific workplace right",
+      "does not model the particular way of exercising the right",
+      "does not model the civil remedy provision in L4"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "action_taken"
+          },
+          {
+            "var": "coercive_intent"
+          },
+          {
+            "var": "workplace_right_involved"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "action_taken"
+          },
+          {
+            "var": "coercive_intent"
+          },
+          {
+            "var": "third_party_involved"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 13,
+    "end": 351,
+    "sha256": "edabeab1a52e2a52663b34865b140c8a2ef0716293bfe475761f1f68929ef18f"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

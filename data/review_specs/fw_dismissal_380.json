@@ -1,0 +1,49 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "380",
+  "provision_key": "v3:7ee9eb5ffefdacaffe85f3d140fb76b051fadfc766e715ba6b5e0fa23514b27f",
+  "provision_sha256": "c18fae623698e659f492e7ca4d804e92c31d506564b103afea4322fdbe4ab43b",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "380": {
+      "start": 0,
+      "end": 256,
+      "sha256": "c18fae623698e659f492e7ca4d804e92c31d506564b103afea4322fdbe4ab43b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_employee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "national_system_employee"
+      ],
+      "formula": {
+        "var": "national_system_employee"
+      },
+      "review_note": "In Part 3-2 employee means national system employee, subject to applicable deeming provisions.",
+      "passage_ids": [
+        "380"
+      ]
+    },
+    {
+      "id": "fw_ud_employer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "national_system_employer"
+      ],
+      "formula": {
+        "var": "national_system_employer"
+      },
+      "review_note": "In Part 3-2 employer means national system employer.",
+      "passage_ids": [
+        "380"
+      ]
+    }
+  ]
+}

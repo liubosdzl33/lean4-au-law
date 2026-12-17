@@ -1,0 +1,90 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "390",
+  "provision_key": "v3:d33bd9ce389a340c3f1e9beac4022fadd789055d3a06e321d5ecf27806d7012c",
+  "provision_sha256": "4d425c2d91205a0b15aa25965f65ff8f0218b711508a4ff93f297ff4edee79c8",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "390(1)": {
+      "start": 55,
+      "end": 368,
+      "sha256": "f0edc4ccc68f4856a87c33bf6e2777bd7190f1aef098a82117eaf7069bb11af2"
+    },
+    "390(2)": {
+      "start": 369,
+      "end": 461,
+      "sha256": "e7842718390498984438c1d7c69fe39ccee77115c8fccf8a8b536f3ac429d335"
+    },
+    "390(3)": {
+      "start": 462,
+      "end": 812,
+      "sha256": "eeefdda0ba543384ff9a030dde8092b18308c9caec995f75a01cc8f4126f2c73"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_remedy_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "protected_at_dismissal",
+        "unfairly_dismissed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "protected_at_dismissal"
+          },
+          {
+            "var": "unfairly_dismissed"
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (3) and an application under (2), the FWC may order reinstatement or compensation if the person was protected at dismissal and unfairly dismissed.",
+      "passage_ids": [
+        "390(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_application_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "application_394"
+      ],
+      "formula": {
+        "var": "application_394"
+      },
+      "review_note": "An application under section 394 is required for an order.",
+      "passage_ids": [
+        "390(2)"
+      ]
+    },
+    {
+      "id": "fw_ud_compensation_gate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "reinstatement_inappropriate",
+        "compensation_appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reinstatement_inappropriate"
+          },
+          {
+            "var": "compensation_appropriate"
+          }
+        ]
+      },
+      "review_note": "Compensation requires the FWC to be satisfied reinstatement is inappropriate and to consider compensation appropriate in all the circumstances.",
+      "passage_ids": [
+        "390(3)"
+      ]
+    }
+  ]
+}

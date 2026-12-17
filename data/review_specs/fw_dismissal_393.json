@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "393",
+  "provision_key": "v3:6b850f890dc7aa1c84ad26e93cbafb12c965e3d1ab95df216e7c6d7237314509",
+  "provision_sha256": "47abd13e866c515d892175aec2afff29842252b5e0113c993d107b5b65dc6c29",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "393": {
+      "start": 0,
+      "end": 211,
+      "sha256": "47abd13e866c515d892175aec2afff29842252b5e0113c993d107b5b65dc6c29"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_instalments",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "order_391_3_or_392_1",
+        "instalments_specified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_391_3_or_392_1"
+          },
+          {
+            "var": "instalments_specified"
+          }
+        ]
+      },
+      "review_note": "An order under 391(3) or 392(1) may permit payment in instalments specified in the order.",
+      "passage_ids": [
+        "393"
+      ]
+    }
+  ]
+}

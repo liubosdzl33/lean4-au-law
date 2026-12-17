@@ -1,0 +1,109 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "394",
+  "provision_key": "v3:9182ad9015a9ce0083be76504e4b45e0938b75057196e154816c8a5c30acd659",
+  "provision_sha256": "4da6695e0ade2bb3734b46af0f222a6cecd7f70743036c9e73969f213165a84f",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "394(1)": {
+      "start": 44,
+      "end": 480,
+      "sha256": "da4167f3b84b501b12b468edcd7428dbd28c8c905b5642e1315a1de6bdc0512b"
+    },
+    "394(2)": {
+      "start": 481,
+      "end": 640,
+      "sha256": "4014424df1e7fc21304454a5c2f9a645bba37301b1e21ed4ee189c032a73e79c"
+    },
+    "394(3)": {
+      "start": 641,
+      "end": 1211,
+      "sha256": "6cf83f7e219c1ec24a70ada515b1a2c2e9c24bb70c755c8f74cd93dd9da79d02"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_application_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 21,
+      "unit": "days",
+      "review_note": "An unfair dismissal remedy application must be made within 21 days after dismissal took effect, unless a further period is allowed.",
+      "passage_ids": [
+        "394(2)"
+      ]
+    },
+    {
+      "id": "fw_ud_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "dismissed"
+      ],
+      "formula": {
+        "var": "dismissed"
+      },
+      "review_note": "A person who has been dismissed may apply for a Division 4 remedy.",
+      "passage_ids": [
+        "394(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_extension_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "exceptional_circumstances"
+      ],
+      "formula": {
+        "var": "exceptional_circumstances"
+      },
+      "review_note": "The FWC may allow a further period if satisfied of exceptional circumstances.",
+      "passage_ids": [
+        "394(3)"
+      ]
+    },
+    {
+      "id": "fw_ud_extension_considerations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "reason_delay_considered",
+        "awareness_later_considered",
+        "dispute_actions_considered",
+        "prejudice_considered",
+        "merits_considered",
+        "fairness_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reason_delay_considered"
+          },
+          {
+            "var": "awareness_later_considered"
+          },
+          {
+            "var": "dispute_actions_considered"
+          },
+          {
+            "var": "prejudice_considered"
+          },
+          {
+            "var": "merits_considered"
+          },
+          {
+            "var": "fairness_considered"
+          }
+        ]
+      },
+      "review_note": "The FWC must consider the six listed matters, including whether awareness followed the dismissal. These flags denote consideration, not favourable findings.",
+      "passage_ids": [
+        "394(3)"
+      ]
+    }
+  ]
+}

@@ -127,8 +127,8 @@ building and testing. To run drafting, see the
 
 ## Current scope
 
-The pinned-source audit currently matches **1,007 of 23,111 extracted
-heading candidates**, with **3,602** source-linked rule records. These
+The pinned-source audit currently matches **1,024 of 23,111 extracted
+heading candidates**, with **3,648** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
 conditions. National coverage is incomplete. The [WA statutory powers pilot](docs/WESTERN_AUSTRALIA_STATUTORY_POWERS.md) is tracked separately. The [Victorian models](docs/VICTORIA_FORMALISATION.md) and [Queensland models](docs/QUEENSLAND_FORMALISATION.md) are tracked separately. See the
@@ -184,3 +184,5 @@ Official source attribution and reuse terms are in [Sources](docs/SOURCES.md).
 Check instrument-specific notices before reusing legislative material.
 The [archived project notes](docs/PROJECT_HISTORY.md) preserve the previous
 README and its historical milestones.
+
+See the [Fair Work unfair dismissal model](docs/FAIR_WORK_UNFAIR_DISMISSAL.md) for sections 380–396, assumptions and draft evidence.

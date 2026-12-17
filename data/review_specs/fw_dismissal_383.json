@@ -1,0 +1,56 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "383",
+  "provision_key": "v3:b42b24893695610735083651103cdfcf6efe82d05dcc76a01e501c0a2bfb78bf",
+  "provision_sha256": "435a22f80b648ff4855595af09e6ef00e389ca90552aa9c77276f77efd1570a3",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "383": {
+      "start": 0,
+      "end": 366,
+      "sha256": "435a22f80b648ff4855595af09e6ef00e389ca90552aa9c77276f77efd1570a3"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_non_small_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 6,
+      "unit": "months",
+      "review_note": "For a non-small business employer the minimum period is six months.",
+      "passage_ids": [
+        "383"
+      ]
+    },
+    {
+      "id": "fw_ud_small_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 1,
+      "unit": "years",
+      "review_note": "For a small business employer the minimum period is one year.",
+      "passage_ids": [
+        "383"
+      ]
+    },
+    {
+      "id": "fw_ud_small_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "small_business"
+      ],
+      "formula": {
+        "var": "small_business"
+      },
+      "review_note": "The one-year period applies for a small business employer. The period ends at the earlier of notice and immediately before dismissal.",
+      "passage_ids": [
+        "383"
+      ]
+    }
+  ]
+}

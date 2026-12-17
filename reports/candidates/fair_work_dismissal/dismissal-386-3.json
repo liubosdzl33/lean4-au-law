@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:06:49.104706+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "386",
+  "provision_key": "v3:82efa21f43b10d42fa8e57335cf6cd4b60d36d7d17b5606afff3def64cee80b8",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 386 Meaning of dismissed",
+  "extractor_version": 5,
+  "provision_sha256": "38fa625a3c294e36ff77df77d90323d369366544eae372569a015902ef5fbc8f",
+  "focus": "3",
+  "focus_span": {
+    "start": 1165,
+    "end": 1469,
+    "sha256": "442fd8e68f5978ab97d78dd252c87d3f2e63a28ea1820aab08a815424c06f209"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the anti-avoidance exception.",
+  "usage": {
+    "elapsed_ms": 1372.4,
+    "prompt_sha256": "9fa5835a0c85b98cbeb867bce22343aa7b0ecdfbe5907188eade212abca0575d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 371,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 110,
+    "load_duration_ns": 137584735
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1372.4,
+        "prompt_sha256": "9fa5835a0c85b98cbeb867bce22343aa7b0ecdfbe5907188eade212abca0575d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 110,
+        "load_duration_ns": 137584735
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "anti_avoidance_exception",
+    "meaning": "true means the employment was or was intended to be used to avoid employer obligations under this Part",
+    "inputs": [
+      "substantial_purpose_to_avoid_obligations"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "substantial_purpose_to_avoid_obligations",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "intent and purpose are not explicitly defined in the source",
+      "the nature of the contract is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "substantial_purpose_to_avoid_obligations"
+  },
+  "evidence_span": {
+    "start": 1165,
+    "end": 1469,
+    "sha256": "442fd8e68f5978ab97d78dd252c87d3f2e63a28ea1820aab08a815424c06f209"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

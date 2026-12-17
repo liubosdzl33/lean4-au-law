@@ -1,0 +1,54 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "385",
+  "provision_key": "v3:9f5edac6c9e818fc296de7f02b7ca3a2663c6d9ee4e53a31150de90a6a8256af",
+  "provision_sha256": "cc68de3028d356e4f08846612fd311446d567b16a3e3364c6028218d8d4642cb",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "385": {
+      "start": 0,
+      "end": 438,
+      "sha256": "cc68de3028d356e4f08846612fd311446d567b16a3e3364c6028218d8d4642cb"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_unfair",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "fwc_satisfied_dismissed",
+        "harsh_unjust_unreasonable",
+        "code_consistent",
+        "genuine_redundancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fwc_satisfied_dismissed"
+          },
+          {
+            "var": "harsh_unjust_unreasonable"
+          },
+          {
+            "not": {
+              "var": "code_consistent"
+            }
+          },
+          {
+            "not": {
+              "var": "genuine_redundancy"
+            }
+          }
+        ]
+      },
+      "review_note": "The FWC must be satisfied of dismissal, harshness, injustice or unreasonableness, inconsistency with the Code and absence of genuine redundancy.",
+      "passage_ids": [
+        "385"
+      ]
+    }
+  ]
+}

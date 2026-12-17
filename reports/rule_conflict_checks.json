@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "31cb19e06c5f7eacb49122f2f300cf371eb0a1149182416d690b98736d30b629",
+  "scenarios_sha256": "262d01da7e4552a8607d8175d977aa1b5311e512a501f6ab40a7e049181a2d43",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -11078,6 +11078,316 @@
           "source_key": "fair-work-act-2009",
           "provision": "378",
           "sha256": "2dbca4557ae40b138975e35bbfae3ae3ebd368ba132cab8985ae2fe214b8d25e"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-protected-needs-period",
+      "interpretation": "Section 382 requires the minimum employment period.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_protected",
+          "source_key": "fair-work-act-2009",
+          "provision": "382",
+          "sha256": "2491f5c46a837ee8b8a4871382b184c3852e946cedf8b8fd9d749fcc8fa17415"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-protected-needs-alternative",
+      "interpretation": "Section 382 requires at least one of the award, agreement or income alternatives.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_protected",
+          "source_key": "fair-work-act-2009",
+          "provision": "382",
+          "sha256": "2491f5c46a837ee8b8a4871382b184c3852e946cedf8b8fd9d749fcc8fa17415"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-casual-needs-expectation",
+      "interpretation": "For casual service to count under section 384(2)(a), the reasonable expectation is required.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_casual_counts",
+          "source_key": "fair-work-act-2009",
+          "provision": "384",
+          "sha256": "9fd9e098d17210f40135f49853c4af2b721e00516e75fdebce2d8d9af3c2c7c0"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-transfer-exclusion",
+      "interpretation": "The old-service exclusion requires prior written notification.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_old_service_excluded",
+          "source_key": "fair-work-act-2009",
+          "provision": "384",
+          "sha256": "a1342a12ae8f9714bc9d73bfd38680719117b1ce51bbec5aff654f273b648490"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-unfair-redundancy",
+      "interpretation": "Genuine redundancy defeats unfair dismissal under section 385.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_unfair",
+          "source_key": "fair-work-act-2009",
+          "provision": "385",
+          "sha256": "2133450b6d6f163f4d472555d8a2d1f8d46b603c0b37f69834eec2eed497d70c"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-fixed-and-avoidance",
+      "interpretation": "Section 386(3) can displace the fixed-term exclusion when its conditions hold.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "specified_period_task_season": true,
+          "ended_as_specified": true,
+          "contract_2a": true,
+          "substantial_avoidance_purpose": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_avoidance",
+          "source_key": "fair-work-act-2009",
+          "provision": "386",
+          "sha256": "de49822d3db5453b5e1a178789956daa503724cb5e9bad7534c7819ecd202d54"
+        },
+        {
+          "id": "fw_ud_fixed_end",
+          "source_key": "fair-work-act-2009",
+          "provision": "386",
+          "sha256": "77cfb088ffed55b6591ebbec7a9fa843bb5612fe6bec36c78022fdbc50854063"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-avoidance-needs-contract",
+      "interpretation": "The anti-avoidance provision requires the contract kind in section 386(2)(a).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_avoidance",
+          "source_key": "fair-work-act-2009",
+          "provision": "386",
+          "sha256": "de49822d3db5453b5e1a178789956daa503724cb5e9bad7534c7819ecd202d54"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-warning-for-performance",
+      "interpretation": "Section 387 requires consideration of the warning matter where dismissal relates to performance.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 3,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_considerations",
+          "source_key": "fair-work-act-2009",
+          "provision": "387",
+          "sha256": "88bce5ae79b502b6de65edc7d8c0cf5f1e21b2f6a9694cf3c32e3583fd53e9b3"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-code-needs-small",
+      "interpretation": "Section 388 requires small-business status at the earlier relevant time.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_code_consistent",
+          "source_key": "fair-work-act-2009",
+          "provision": "388",
+          "sha256": "b400ddaa782265c44d6bf57b40134babb593bcd94dde9bb17e46d520d6dde6c5"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-redundancy-redeployment",
+      "interpretation": "Section 389(2) overrides the base test where reasonable redeployment exists.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 12,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "job_not_required_due_operational_change": true,
+          "consultation_obligations_complied": true,
+          "reasonable_employer": false,
+          "reasonable_associated": true
+        },
+        {
+          "job_not_required_due_operational_change": true,
+          "consultation_obligations_complied": true,
+          "reasonable_employer": true,
+          "reasonable_associated": false
+        },
+        {
+          "job_not_required_due_operational_change": true,
+          "consultation_obligations_complied": true,
+          "reasonable_employer": true,
+          "reasonable_associated": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_redeployment",
+          "source_key": "fair-work-act-2009",
+          "provision": "389",
+          "sha256": "c52c4c713841bd99cc589b1ff2b2979b970f39de3d0cd61e39d5d6d35d09e871"
+        },
+        {
+          "id": "fw_ud_redundancy_base",
+          "source_key": "fair-work-act-2009",
+          "provision": "389",
+          "sha256": "6751e028d498bc37506148b3c657d783a457002a763a5a336e4def872b520718"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-remedy-needs-application",
+      "interpretation": "Section 390(2) requires an application under section 394.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_application_required",
+          "source_key": "fair-work-act-2009",
+          "provision": "390",
+          "sha256": "beb4c5b0bb40b134aa6fdb205c8929073f88e71ada3b64f3a94dd4878cc65266"
+        },
+        {
+          "id": "fw_ud_remedy_power",
+          "source_key": "fair-work-act-2009",
+          "provision": "390",
+          "sha256": "1fbee900f235b1d8fe3654db8c47d8be00a792473e0aa117cf978230ce70fbc9"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-compensation-needs-reinstatement-finding",
+      "interpretation": "Section 390(3) requires reinstatement to be inappropriate.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_compensation_gate",
+          "source_key": "fair-work-act-2009",
+          "provision": "390",
+          "sha256": "6581d68f4f755e23336a39c313dd51458915aacbef97cd1cdf55cefe1879b353"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-extension-exceptional",
+      "interpretation": "An extension under section 394(3) requires exceptional circumstances.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_extension_power",
+          "source_key": "fair-work-act-2009",
+          "provision": "394",
+          "sha256": "3adf5c04da1d7323c3a339ee24eefc9dff80ef7ea4cafce1fb64cd594df4fa52"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-preliminary-decisions",
+      "interpretation": "Section 396 requires the Commission to decide timeliness before considering the merits.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_ud_preliminary_decisions",
+          "source_key": "fair-work-act-2009",
+          "provision": "396",
+          "sha256": "5a1bbc95d8c610b064707f44aff46875d4d1b5f32b721283918e18c0916f25f7"
         }
       ]
     }

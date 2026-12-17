@@ -1,0 +1,70 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "389",
+  "provision_key": "v3:aec8b98c7e65208c370029bf70cac785f74fecc309310cabf3f592f5a050afcb",
+  "provision_sha256": "0213c683001f8419585a62b6d56e81a8783d6aab0e86064f3dfb61bc4670adf6",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "389(1)": {
+      "start": 34,
+      "end": 424,
+      "sha256": "9387bc867f8be40a37e6832b0faf370b7df3d59975f67e960e4505495b4b7e2c"
+    },
+    "389(2)": {
+      "start": 425,
+      "end": 678,
+      "sha256": "f874511a47f120017e3f8f77539bbce2d73bf44d402cc8b2cb023a981994431e"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_redundancy_base",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "job_not_required_due_operational_change",
+        "consultation_obligations_complied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "job_not_required_due_operational_change"
+          },
+          {
+            "var": "consultation_obligations_complied"
+          }
+        ]
+      },
+      "review_note": "The job is no longer required by anyone due to operational changes and applicable award or agreement consultation obligations were complied with.",
+      "passage_ids": [
+        "389(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_redeployment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reasonable_employer",
+        "reasonable_associated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reasonable_employer"
+          },
+          {
+            "var": "reasonable_associated"
+          }
+        ]
+      },
+      "review_note": "Reasonable redeployment in the employer or associated entity enterprise excludes genuine redundancy.",
+      "passage_ids": [
+        "389(2)"
+      ]
+    }
+  ]
+}

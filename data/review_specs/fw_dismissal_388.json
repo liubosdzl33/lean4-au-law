@@ -1,0 +1,70 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "388",
+  "provision_key": "v3:2eb97e546b597eb54a0caaea61b40b4bed9b3ff691029a156ca0fa64c2957987",
+  "provision_sha256": "4f1d2bd068acfb361099d1d6c22860f35fadee857f63b3a1f25ab6506c946ea8",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "388(1)": {
+      "start": 43,
+      "end": 137,
+      "sha256": "0c76f3bd7fc44ee4e1894c8f00a5820789665899aa7f346aa9ff7c9288e37e74"
+    },
+    "388(2)": {
+      "start": 138,
+      "end": 519,
+      "sha256": "5a23bfbdc1b0782f85fe491ab92bcc48de9d420db58289e4b169944a410fac3e"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_code_declaration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "minister",
+        "legislative_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister"
+          },
+          {
+            "var": "legislative_instrument"
+          }
+        ]
+      },
+      "review_note": "The Minister may declare the Code by legislative instrument.",
+      "passage_ids": [
+        "388(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_code_consistent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "small_at_earlier_time",
+        "code_complied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "small_at_earlier_time"
+          },
+          {
+            "var": "code_complied"
+          }
+        ]
+      },
+      "review_note": "Code consistency requires small-business status immediately before dismissal or when notice was given, whichever first, and compliance with the Code.",
+      "passage_ids": [
+        "388(2)"
+      ]
+    }
+  ]
+}

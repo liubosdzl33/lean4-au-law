@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:08:01.408568+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "390",
+  "provision_key": "v3:d33bd9ce389a340c3f1e9beac4022fadd789055d3a06e321d5ecf27806d7012c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 390 When the FWC may order remedy for unfair dismissal",
+  "extractor_version": 5,
+  "provision_sha256": "4d425c2d91205a0b15aa25965f65ff8f0218b711508a4ff93f297ff4edee79c8",
+  "focus": "1",
+  "focus_span": {
+    "start": 55,
+    "end": 369,
+    "sha256": "334c5777a57251b37620aa1b19bd8a8638ea77d4415d0398f3a4d526c6c34062"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when the FWC may order a remedy.",
+  "usage": {
+    "elapsed_ms": 1499.44,
+    "prompt_sha256": "e136c152ca7a41a95009eaa93d319a593fb704377c2a45308ab100999b072e22",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 394,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 132281658
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1499.44,
+        "prompt_sha256": "e136c152ca7a41a95009eaa93d319a593fb704377c2a45308ab100999b072e22",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 394,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 132281658
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_order_remedy",
+    "meaning": "true means the FWC is authorized to order a remedy under the conditions stated.",
+    "inputs": [
+      "protected_from_unfair_dismissal",
+      "unfairly_dismissed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "protected_from_unfair_dismissal",
+          "value": true
+        },
+        {
+          "input": "unfairly_dismissed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the conditions in subsection (3) are not modeled",
+      "the definitions in Division 2 and 3 are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "protected_from_unfair_dismissal"
+      },
+      {
+        "var": "unfairly_dismissed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 55,
+    "end": 368,
+    "sha256": "f0edc4ccc68f4856a87c33bf6e2777bd7190f1aef098a82117eaf7069bb11af2"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

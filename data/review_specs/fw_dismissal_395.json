@@ -1,0 +1,76 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "395",
+  "provision_key": "v3:7c74806210947424f6ff64ce1868f4d8187e3466c940ace5419f86ec93a3b008",
+  "provision_sha256": "389f2a519559fdb7032a7e6c33ff8c4fed3e01c28c34a84488fff0300475ae48",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "395(1)": {
+      "start": 21,
+      "end": 132,
+      "sha256": "06935d9dcaa46a61a612314128271976603485670094d422cc42efac1f3f6cda"
+    },
+    "395(2)": {
+      "start": 133,
+      "end": 359,
+      "sha256": "dc378d8aed8460b74f1c3b051ec25e76d037d3f2c25de5f307de141c6760996c"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_fee_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fee_prescribed",
+        "fee_satisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "fee_prescribed"
+            }
+          },
+          {
+            "var": "fee_satisfied"
+          }
+        ]
+      },
+      "review_note": "An application must be accompanied by any prescribed fee, subject to valid applicable waiver.",
+      "passage_ids": [
+        "395(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_fee_regulations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fee",
+        "indexing",
+        "waiver_or_refund"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fee"
+          },
+          {
+            "var": "indexing"
+          },
+          {
+            "var": "waiver_or_refund"
+          }
+        ]
+      },
+      "review_note": "Regulations may prescribe fees, indexing and circumstances of waiver or refund.",
+      "passage_ids": [
+        "395(2)"
+      ]
+    }
+  ]
+}

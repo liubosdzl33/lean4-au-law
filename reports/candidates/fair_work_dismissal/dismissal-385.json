@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:06:16.165840+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "385",
+  "provision_key": "v3:9f5edac6c9e818fc296de7f02b7ca3a2663c6d9ee4e53a31150de90a6a8256af",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 385 What is an unfair dismissal",
+  "extractor_version": 5,
+  "provision_sha256": "cc68de3028d356e4f08846612fd311446d567b16a3e3364c6028218d8d4642cb",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 438,
+    "sha256": "cc68de3028d356e4f08846612fd311446d567b16a3e3364c6028218d8d4642cb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the elements of unfair dismissal.",
+  "usage": {
+    "elapsed_ms": 1991.78,
+    "prompt_sha256": "1d6986f647659e7e334f2de15a70f15b62dccf89e5e7a71bbaf5f352e46d7264",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 427,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 177,
+    "load_duration_ns": 140956056
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1991.78,
+        "prompt_sha256": "1d6986f647659e7e334f2de15a70f15b62dccf89e5e7a71bbaf5f352e46d7264",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 427,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 177,
+        "load_duration_ns": 140956056
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "unfair_dismissal",
+    "meaning": "true means the dismissal meets all conditions in the subsection",
+    "inputs": [
+      "dismissed",
+      "harsh_unjust_unreasonable",
+      "not_consistent_with_code",
+      "not_genuine_redundancy"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "dismissed",
+          "value": true
+        },
+        {
+          "input": "harsh_unjust_unreasonable",
+          "value": true
+        },
+        {
+          "input": "not_consistent_with_code",
+          "value": true
+        },
+        {
+          "input": "not_genuine_redundancy",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4, L5, L6",
+    "limitations": [
+      "definition of consistent with the Small Business Fair Dismissal Code is referenced but not modeled",
+      "subjective determination by FWC not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "dismissed"
+      },
+      {
+        "var": "harsh_unjust_unreasonable"
+      },
+      {
+        "var": "not_consistent_with_code"
+      },
+      {
+        "var": "not_genuine_redundancy"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 32,
+    "end": 336,
+    "sha256": "0ca7c5d93f5f70661cd9a0cdaad6f97ce5650ea76b03d2f6b93dfca97ef6f67f"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:07:50.480255+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "389",
+  "provision_key": "v3:aec8b98c7e65208c370029bf70cac785f74fecc309310cabf3f592f5a050afcb",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 389 Meaning of genuine redundancy",
+  "extractor_version": 5,
+  "provision_sha256": "0213c683001f8419585a62b6d56e81a8783d6aab0e86064f3dfb61bc4670adf6",
+  "focus": "2",
+  "focus_span": {
+    "start": 425,
+    "end": 678,
+    "sha256": "f874511a47f120017e3f8f77539bbce2d73bf44d402cc8b2cb023a981994431e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the redeployment limit.",
+  "usage": {
+    "elapsed_ms": 1396.75,
+    "prompt_sha256": "67a1f0c4d083c07bfe72f35576cdfce049644e709f645b71f48783a4f1af0c76",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 364,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 120,
+    "load_duration_ns": 141372748
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1396.75,
+        "prompt_sha256": "67a1f0c4d083c07bfe72f35576cdfce049644e709f645b71f48783a4f1af0c76",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 364,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 120,
+        "load_duration_ns": 141372748
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "redeployment_limit",
+    "meaning": "true means the dismissal was not a case of genuine redundancy because redeployment was reasonable",
+    "inputs": [
+      "redeployment_possible",
+      "reasonable_in_circumstances"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "redeployment_possible",
+          "value": true
+        },
+        {
+          "input": "reasonable_in_circumstances",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the definition of 'associated entity'",
+      "does not model the definition of 'enterprise'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "redeployment_possible"
+      },
+      {
+        "var": "reasonable_in_circumstances"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 425,
+    "end": 678,
+    "sha256": "f874511a47f120017e3f8f77539bbce2d73bf44d402cc8b2cb023a981994431e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

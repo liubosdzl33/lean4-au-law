@@ -1,0 +1,58 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "382",
+  "provision_key": "v3:d70f1a839c9f6c3f695d192a2b659b70d8e08edfccb37e641dd72e7af209cb15",
+  "provision_sha256": "040e6a33516471437dbf1d61da7af55edc344a2a80a4bae3800693312ddba7cd",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "382": {
+      "start": 0,
+      "end": 627,
+      "sha256": "040e6a33516471437dbf1d61da7af55edc344a2a80a4bae3800693312ddba7cd"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_protected",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "employee",
+        "minimum_period",
+        "award_covers",
+        "agreement_applies",
+        "income_below_threshold"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employee"
+          },
+          {
+            "var": "minimum_period"
+          },
+          {
+            "or": [
+              {
+                "var": "award_covers"
+              },
+              {
+                "var": "agreement_applies"
+              },
+              {
+                "var": "income_below_threshold"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "At the relevant time an employee must have completed the minimum period and meet at least one of award coverage, agreement application or earnings below the threshold. Earnings include other amounts prescribed by regulations.",
+      "passage_ids": [
+        "382"
+      ]
+    }
+  ]
+}

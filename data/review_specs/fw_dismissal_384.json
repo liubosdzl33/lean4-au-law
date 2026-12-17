@@ -1,0 +1,89 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "384",
+  "provision_key": "v3:415ee713050b481a9d46ba7fbceff843d5fcbf04a5362abf9dbaddde7105bf1c",
+  "provision_sha256": "d525d0b42f572c4a4412a695433f4aa6b6485c286e7bdaade5b32008371fff53",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "384(1)": {
+      "start": 25,
+      "end": 211,
+      "sha256": "b214fa578f7600aa55b6fdcd16d64b880b60d97bc3ab40ba31217a5fe70c8230"
+    },
+    "384(2)": {
+      "start": 212,
+      "end": 1145,
+      "sha256": "760a3e28851c64c1ffb588df181d97403a149a1d0c20dd9621d290dddb408e00"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_continuous",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "continuous_service_as_employee"
+      ],
+      "formula": {
+        "var": "continuous_service_as_employee"
+      },
+      "review_note": "Period of employment is continuous service as an employee at the relevant time, subject to subsection (2).",
+      "passage_ids": [
+        "384(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_casual_counts",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "regular_casual",
+        "reasonable_expectation_regular_systematic"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regular_casual"
+          },
+          {
+            "var": "reasonable_expectation_regular_systematic"
+          }
+        ]
+      },
+      "review_note": "Casual service counts only if both the regular-casual and reasonable-expectation conditions are met.",
+      "passage_ids": [
+        "384(2)"
+      ]
+    },
+    {
+      "id": "fw_ud_old_service_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "transferring_employee",
+        "not_associated_at_transfer",
+        "prior_written_nonrecognition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferring_employee"
+          },
+          {
+            "var": "not_associated_at_transfer"
+          },
+          {
+            "var": "prior_written_nonrecognition"
+          }
+        ]
+      },
+      "review_note": "Old employer service does not count where the transferring employee moves between non-associated entities and receives written non-recognition notice before the new employment starts.",
+      "passage_ids": [
+        "384(2)"
+      ]
+    }
+  ]
+}

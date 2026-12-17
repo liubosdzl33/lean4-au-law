@@ -10499,6 +10499,864 @@ theorem fw_cost_order_breach_depends_on_contravenes_term :
 theorem fw_cost_order_breach_rejecting_assignment :
     fw_cost_order_breach false false false = false := rfl
 
+/- Reviewed on 2026-12-17. In Part 3-2 employee means national system employee, subject to applicable deeming provisions.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 1 — Introduction / section 380 Meanings of employee and employer.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c18fae623698e659f492e7ca4d804e92c31d506564b103afea4322fdbe4ab43b. -/
+def fw_ud_employee (national_system_employee : Bool) : Bool :=
+  national_system_employee
+theorem fw_ud_employee_satisfying_assignment :
+    fw_ud_employee true = true := rfl
+theorem fw_ud_employee_depends_on_national_system_employee :
+    (fw_ud_employee false = false) ∧
+      fw_ud_employee true = true := by constructor <;> rfl
+theorem fw_ud_employee_rejecting_assignment :
+    fw_ud_employee false = false := rfl
+
+/- Reviewed on 2026-12-17. In Part 3-2 employer means national system employer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 1 — Introduction / section 380 Meanings of employee and employer.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c18fae623698e659f492e7ca4d804e92c31d506564b103afea4322fdbe4ab43b. -/
+def fw_ud_employer (national_system_employer : Bool) : Bool :=
+  national_system_employer
+theorem fw_ud_employer_satisfying_assignment :
+    fw_ud_employer true = true := rfl
+theorem fw_ud_employer_depends_on_national_system_employer :
+    (fw_ud_employer false = false) ∧
+      fw_ud_employer true = true := by constructor <;> rfl
+theorem fw_ud_employer_rejecting_assignment :
+    fw_ud_employer false = false := rfl
+
+/- Reviewed on 2026-12-17. The object includes balancing business and employee needs.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 1 — Introduction / section 381 Object of this Part / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a6bc57621dace987d9482d717998ded1e1266c4fc88c67679fd58bc2d5eb6216. -/
+def fw_ud_object_balance (business_needs employee_needs : Bool) : Bool :=
+  (business_needs && employee_needs)
+theorem fw_ud_object_balance_satisfying_assignment :
+    fw_ud_object_balance true true = true := rfl
+theorem fw_ud_object_balance_depends_on_business_needs :
+    (fw_ud_object_balance false true = false) ∧
+      fw_ud_object_balance true true = true := by constructor <;> rfl
+theorem fw_ud_object_balance_depends_on_employee_needs :
+    (fw_ud_object_balance true false = false) ∧
+      fw_ud_object_balance true true = true := by constructor <;> rfl
+theorem fw_ud_object_balance_rejecting_assignment :
+    fw_ud_object_balance false false = false := rfl
+
+/- Reviewed on 2026-12-17. The procedural object is quick, flexible and informal procedures addressing both employer and employee needs.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 1 — Introduction / section 381 Object of this Part / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a6bc57621dace987d9482d717998ded1e1266c4fc88c67679fd58bc2d5eb6216. -/
+def fw_ud_object_procedure (quick flexible informal employer_needs employee_needs : Bool) : Bool :=
+  (quick && flexible && informal && employer_needs && employee_needs)
+theorem fw_ud_object_procedure_satisfying_assignment :
+    fw_ud_object_procedure true true true true true = true := rfl
+theorem fw_ud_object_procedure_depends_on_quick :
+    (fw_ud_object_procedure false true true true true = false) ∧
+      fw_ud_object_procedure true true true true true = true := by constructor <;> rfl
+theorem fw_ud_object_procedure_depends_on_flexible :
+    (fw_ud_object_procedure true false true true true = false) ∧
+      fw_ud_object_procedure true true true true true = true := by constructor <;> rfl
+theorem fw_ud_object_procedure_depends_on_informal :
+    (fw_ud_object_procedure true true false true true = false) ∧
+      fw_ud_object_procedure true true true true true = true := by constructor <;> rfl
+theorem fw_ud_object_procedure_depends_on_employer_needs :
+    (fw_ud_object_procedure true true true false true = false) ∧
+      fw_ud_object_procedure true true true true true = true := by constructor <;> rfl
+theorem fw_ud_object_procedure_depends_on_employee_needs :
+    (fw_ud_object_procedure true true true true false = false) ∧
+      fw_ud_object_procedure true true true true true = true := by constructor <;> rfl
+theorem fw_ud_object_procedure_rejecting_assignment :
+    fw_ud_object_procedure false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The object includes remedies for unfair dismissal with emphasis on reinstatement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 1 — Introduction / section 381 Object of this Part / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a6bc57621dace987d9482d717998ded1e1266c4fc88c67679fd58bc2d5eb6216. -/
+def fw_ud_object_remedy (remedies reinstatement_emphasis : Bool) : Bool :=
+  (remedies && reinstatement_emphasis)
+theorem fw_ud_object_remedy_satisfying_assignment :
+    fw_ud_object_remedy true true = true := rfl
+theorem fw_ud_object_remedy_depends_on_remedies :
+    (fw_ud_object_remedy false true = false) ∧
+      fw_ud_object_remedy true true = true := by constructor <;> rfl
+theorem fw_ud_object_remedy_depends_on_reinstatement_emphasis :
+    (fw_ud_object_remedy true false = false) ∧
+      fw_ud_object_remedy true true = true := by constructor <;> rfl
+theorem fw_ud_object_remedy_rejecting_assignment :
+    fw_ud_object_remedy false false = false := rfl
+
+/- Reviewed on 2026-12-17. Procedures, remedies and their determination are intended to afford both parties a fair go. These are objects, not independent liability conditions.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 1 — Introduction / section 381 Object of this Part / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a6bc57621dace987d9482d717998ded1e1266c4fc88c67679fd58bc2d5eb6216. -/
+def fw_ud_fair_go_object (fair_go_employer fair_go_employee : Bool) : Bool :=
+  (fair_go_employer && fair_go_employee)
+theorem fw_ud_fair_go_object_satisfying_assignment :
+    fw_ud_fair_go_object true true = true := rfl
+theorem fw_ud_fair_go_object_depends_on_fair_go_employer :
+    (fw_ud_fair_go_object false true = false) ∧
+      fw_ud_fair_go_object true true = true := by constructor <;> rfl
+theorem fw_ud_fair_go_object_depends_on_fair_go_employee :
+    (fw_ud_fair_go_object true false = false) ∧
+      fw_ud_fair_go_object true true = true := by constructor <;> rfl
+theorem fw_ud_fair_go_object_rejecting_assignment :
+    fw_ud_fair_go_object false false = false := rfl
+
+/- Reviewed on 2026-12-17. At the relevant time an employee must have completed the minimum period and meet at least one of award coverage, agreement application or earnings below the threshold. Earnings include other amounts prescribed by regulations.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 2 — Protection from unfair dismissal / section 382 When a person is protected from unfair dismissal.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 040e6a33516471437dbf1d61da7af55edc344a2a80a4bae3800693312ddba7cd. -/
+def fw_ud_protected (employee minimum_period award_covers agreement_applies income_below_threshold : Bool) : Bool :=
+  (employee && minimum_period && (award_covers || agreement_applies || income_below_threshold))
+theorem fw_ud_protected_satisfying_assignment :
+    fw_ud_protected true true false false true = true := rfl
+theorem fw_ud_protected_depends_on_employee :
+    (fw_ud_protected false true false false true = false) ∧
+      fw_ud_protected true true false false true = true := by constructor <;> rfl
+theorem fw_ud_protected_depends_on_minimum_period :
+    (fw_ud_protected true false false false true = false) ∧
+      fw_ud_protected true true false false true = true := by constructor <;> rfl
+theorem fw_ud_protected_depends_on_award_covers :
+    (fw_ud_protected true true false false false = false) ∧
+      fw_ud_protected true true true false false = true := by constructor <;> rfl
+theorem fw_ud_protected_depends_on_agreement_applies :
+    (fw_ud_protected true true false false false = false) ∧
+      fw_ud_protected true true false true false = true := by constructor <;> rfl
+theorem fw_ud_protected_depends_on_income_below_threshold :
+    (fw_ud_protected true true false false false = false) ∧
+      fw_ud_protected true true false false true = true := by constructor <;> rfl
+theorem fw_ud_protected_rejecting_assignment :
+    fw_ud_protected false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a non-small business employer the minimum period is six months.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 2 — Protection from unfair dismissal / section 383 Meaning of minimum employment period.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 435a22f80b648ff4855595af09e6ef00e389ca90552aa9c77276f77efd1570a3. -/
+/-- The source amount is expressed in months. -/
+def fw_ud_non_small_months : Nat := 6
+theorem fw_ud_non_small_months_equals_6 : fw_ud_non_small_months = 6 := rfl
+
+/- Reviewed on 2026-12-17. For a small business employer the minimum period is one year.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 2 — Protection from unfair dismissal / section 383 Meaning of minimum employment period.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 435a22f80b648ff4855595af09e6ef00e389ca90552aa9c77276f77efd1570a3. -/
+/-- The source amount is expressed in years. -/
+def fw_ud_small_years : Nat := 1
+theorem fw_ud_small_years_equals_1 : fw_ud_small_years = 1 := rfl
+
+/- Reviewed on 2026-12-17. The one-year period applies for a small business employer. The period ends at the earlier of notice and immediately before dismissal.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 2 — Protection from unfair dismissal / section 383 Meaning of minimum employment period.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 435a22f80b648ff4855595af09e6ef00e389ca90552aa9c77276f77efd1570a3. -/
+def fw_ud_small_period (small_business : Bool) : Bool :=
+  small_business
+theorem fw_ud_small_period_satisfying_assignment :
+    fw_ud_small_period true = true := rfl
+theorem fw_ud_small_period_depends_on_small_business :
+    (fw_ud_small_period false = false) ∧
+      fw_ud_small_period true = true := by constructor <;> rfl
+theorem fw_ud_small_period_rejecting_assignment :
+    fw_ud_small_period false = false := rfl
+
+/- Reviewed on 2026-12-17. Period of employment is continuous service as an employee at the relevant time, subject to subsection (2).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 2 — Protection from unfair dismissal / section 384 Period of employment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d525d0b42f572c4a4412a695433f4aa6b6485c286e7bdaade5b32008371fff53. -/
+def fw_ud_continuous (continuous_service_as_employee : Bool) : Bool :=
+  continuous_service_as_employee
+theorem fw_ud_continuous_satisfying_assignment :
+    fw_ud_continuous true = true := rfl
+theorem fw_ud_continuous_depends_on_continuous_service_as_employee :
+    (fw_ud_continuous false = false) ∧
+      fw_ud_continuous true = true := by constructor <;> rfl
+theorem fw_ud_continuous_rejecting_assignment :
+    fw_ud_continuous false = false := rfl
+
+/- Reviewed on 2026-12-17. Casual service counts only if both the regular-casual and reasonable-expectation conditions are met.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 2 — Protection from unfair dismissal / section 384 Period of employment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d525d0b42f572c4a4412a695433f4aa6b6485c286e7bdaade5b32008371fff53. -/
+def fw_ud_casual_counts (regular_casual reasonable_expectation_regular_systematic : Bool) : Bool :=
+  (regular_casual && reasonable_expectation_regular_systematic)
+theorem fw_ud_casual_counts_satisfying_assignment :
+    fw_ud_casual_counts true true = true := rfl
+theorem fw_ud_casual_counts_depends_on_regular_casual :
+    (fw_ud_casual_counts false true = false) ∧
+      fw_ud_casual_counts true true = true := by constructor <;> rfl
+theorem fw_ud_casual_counts_depends_on_reasonable_expectation_regular_systematic :
+    (fw_ud_casual_counts true false = false) ∧
+      fw_ud_casual_counts true true = true := by constructor <;> rfl
+theorem fw_ud_casual_counts_rejecting_assignment :
+    fw_ud_casual_counts false false = false := rfl
+
+/- Reviewed on 2026-12-17. Old employer service does not count where the transferring employee moves between non-associated entities and receives written non-recognition notice before the new employment starts.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 2 — Protection from unfair dismissal / section 384 Period of employment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d525d0b42f572c4a4412a695433f4aa6b6485c286e7bdaade5b32008371fff53. -/
+def fw_ud_old_service_excluded (transferring_employee not_associated_at_transfer prior_written_nonrecognition : Bool) : Bool :=
+  (transferring_employee && not_associated_at_transfer && prior_written_nonrecognition)
+theorem fw_ud_old_service_excluded_satisfying_assignment :
+    fw_ud_old_service_excluded true true true = true := rfl
+theorem fw_ud_old_service_excluded_depends_on_transferring_employee :
+    (fw_ud_old_service_excluded false true true = false) ∧
+      fw_ud_old_service_excluded true true true = true := by constructor <;> rfl
+theorem fw_ud_old_service_excluded_depends_on_not_associated_at_transfer :
+    (fw_ud_old_service_excluded true false true = false) ∧
+      fw_ud_old_service_excluded true true true = true := by constructor <;> rfl
+theorem fw_ud_old_service_excluded_depends_on_prior_written_nonrecognition :
+    (fw_ud_old_service_excluded true true false = false) ∧
+      fw_ud_old_service_excluded true true true = true := by constructor <;> rfl
+theorem fw_ud_old_service_excluded_rejecting_assignment :
+    fw_ud_old_service_excluded false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC must be satisfied of dismissal, harshness, injustice or unreasonableness, inconsistency with the Code and absence of genuine redundancy.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 385 What is an unfair dismissal.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cc68de3028d356e4f08846612fd311446d567b16a3e3364c6028218d8d4642cb. -/
+def fw_ud_unfair (fwc_satisfied_dismissed harsh_unjust_unreasonable code_consistent genuine_redundancy : Bool) : Bool :=
+  (fwc_satisfied_dismissed && harsh_unjust_unreasonable && (!code_consistent) && (!genuine_redundancy))
+theorem fw_ud_unfair_satisfying_assignment :
+    fw_ud_unfair true true false false = true := rfl
+theorem fw_ud_unfair_depends_on_fwc_satisfied_dismissed :
+    (fw_ud_unfair false true false false = false) ∧
+      fw_ud_unfair true true false false = true := by constructor <;> rfl
+theorem fw_ud_unfair_depends_on_harsh_unjust_unreasonable :
+    (fw_ud_unfair true false false false = false) ∧
+      fw_ud_unfair true true false false = true := by constructor <;> rfl
+theorem fw_ud_unfair_depends_on_code_consistent :
+    (fw_ud_unfair true true false false = true) ∧
+      fw_ud_unfair true true true false = false := by constructor <;> rfl
+theorem fw_ud_unfair_depends_on_genuine_redundancy :
+    (fw_ud_unfair true true false false = true) ∧
+      fw_ud_unfair true true false true = false := by constructor <;> rfl
+theorem fw_ud_unfair_rejecting_assignment :
+    fw_ud_unfair false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Dismissal includes employer-initiated termination or resignation forced by employer conduct or a course of conduct.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 386 Meaning of dismissed / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 38fa625a3c294e36ff77df77d90323d369366544eae372569a015902ef5fbc8f. -/
+def fw_ud_termination (employer_initiative_termination forced_resignation_due_to_employer_conduct : Bool) : Bool :=
+  (employer_initiative_termination || forced_resignation_due_to_employer_conduct)
+theorem fw_ud_termination_satisfying_assignment :
+    fw_ud_termination false true = true := rfl
+theorem fw_ud_termination_depends_on_employer_initiative_termination :
+    (fw_ud_termination false false = false) ∧
+      fw_ud_termination true false = true := by constructor <;> rfl
+theorem fw_ud_termination_depends_on_forced_resignation_due_to_employer_conduct :
+    (fw_ud_termination false false = false) ∧
+      fw_ud_termination false true = true := by constructor <;> rfl
+theorem fw_ud_termination_rejecting_assignment :
+    fw_ud_termination false false = false := rfl
+
+/- Reviewed on 2026-12-17. A specified period, task or season ending as specified is excluded, subject to subsection (3).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 386 Meaning of dismissed / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 38fa625a3c294e36ff77df77d90323d369366544eae372569a015902ef5fbc8f. -/
+def fw_ud_fixed_end (specified_period_task_season ended_as_specified : Bool) : Bool :=
+  (specified_period_task_season && ended_as_specified)
+theorem fw_ud_fixed_end_satisfying_assignment :
+    fw_ud_fixed_end true true = true := rfl
+theorem fw_ud_fixed_end_depends_on_specified_period_task_season :
+    (fw_ud_fixed_end false true = false) ∧
+      fw_ud_fixed_end true true = true := by constructor <;> rfl
+theorem fw_ud_fixed_end_depends_on_ended_as_specified :
+    (fw_ud_fixed_end true false = false) ∧
+      fw_ud_fixed_end true true = true := by constructor <;> rfl
+theorem fw_ud_fixed_end_rejecting_assignment :
+    fw_ud_fixed_end false false = false := rfl
+
+/- Reviewed on 2026-12-17. The training exclusion requires a training arrangement, employment for a specified period or limited to the training duration, and termination at the end of training.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 386 Meaning of dismissed / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 38fa625a3c294e36ff77df77d90323d369366544eae372569a015902ef5fbc8f. -/
+def fw_ud_training_end (training_arrangement specified_or_training_limited ended_at_training_end : Bool) : Bool :=
+  (training_arrangement && specified_or_training_limited && ended_at_training_end)
+theorem fw_ud_training_end_satisfying_assignment :
+    fw_ud_training_end true true true = true := rfl
+theorem fw_ud_training_end_depends_on_training_arrangement :
+    (fw_ud_training_end false true true = false) ∧
+      fw_ud_training_end true true true = true := by constructor <;> rfl
+theorem fw_ud_training_end_depends_on_specified_or_training_limited :
+    (fw_ud_training_end true false true = false) ∧
+      fw_ud_training_end true true true = true := by constructor <;> rfl
+theorem fw_ud_training_end_depends_on_ended_at_training_end :
+    (fw_ud_training_end true true false = false) ∧
+      fw_ud_training_end true true true = true := by constructor <;> rfl
+theorem fw_ud_training_end_rejecting_assignment :
+    fw_ud_training_end false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A demotion without significant reduction in remuneration or duties is excluded if the person remains employed by the demoting employer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 386 Meaning of dismissed / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 38fa625a3c294e36ff77df77d90323d369366544eae372569a015902ef5fbc8f. -/
+def fw_ud_demotion (demoted no_significant_reduction remains_same_employer : Bool) : Bool :=
+  (demoted && no_significant_reduction && remains_same_employer)
+theorem fw_ud_demotion_satisfying_assignment :
+    fw_ud_demotion true true true = true := rfl
+theorem fw_ud_demotion_depends_on_demoted :
+    (fw_ud_demotion false true true = false) ∧
+      fw_ud_demotion true true true = true := by constructor <;> rfl
+theorem fw_ud_demotion_depends_on_no_significant_reduction :
+    (fw_ud_demotion true false true = false) ∧
+      fw_ud_demotion true true true = true := by constructor <;> rfl
+theorem fw_ud_demotion_depends_on_remains_same_employer :
+    (fw_ud_demotion true true false = false) ∧
+      fw_ud_demotion true true true = true := by constructor <;> rfl
+theorem fw_ud_demotion_rejecting_assignment :
+    fw_ud_demotion false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) does not apply where a contract of the kind in (2)(a) has a substantial purpose of avoiding Part 3-2 obligations.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 386 Meaning of dismissed / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 38fa625a3c294e36ff77df77d90323d369366544eae372569a015902ef5fbc8f. -/
+def fw_ud_avoidance (contract_2a substantial_avoidance_purpose : Bool) : Bool :=
+  (contract_2a && substantial_avoidance_purpose)
+theorem fw_ud_avoidance_satisfying_assignment :
+    fw_ud_avoidance true true = true := rfl
+theorem fw_ud_avoidance_depends_on_contract_2a :
+    (fw_ud_avoidance false true = false) ∧
+      fw_ud_avoidance true true = true := by constructor <;> rfl
+theorem fw_ud_avoidance_depends_on_substantial_avoidance_purpose :
+    (fw_ud_avoidance true false = false) ∧
+      fw_ud_avoidance true true = true := by constructor <;> rfl
+theorem fw_ud_avoidance_rejecting_assignment :
+    fw_ud_avoidance false false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC must take account of each listed matter, including prior warning if the dismissal relates to unsatisfactory performance. These flags mean matters considered, not findings in favour of either party.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 387 Criteria for considering harshness etc..
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a2865866f7a9155ced03d4b8ea5a4bf584d5ded4f396c5cd1631fa71ed284357. -/
+def fw_ud_considerations (reason_considered notification_considered response_considered support_refusal_considered performance_related warning_considered size_impact_considered hr_absence_impact_considered other_relevant_considered : Bool) : Bool :=
+  (reason_considered && notification_considered && response_considered && support_refusal_considered && ((!performance_related) || warning_considered) && size_impact_considered && hr_absence_impact_considered && other_relevant_considered)
+theorem fw_ud_considerations_satisfying_assignment :
+    fw_ud_considerations true true true true false false true true true = true := rfl
+theorem fw_ud_considerations_depends_on_reason_considered :
+    (fw_ud_considerations false true true true false false true true true = false) ∧
+      fw_ud_considerations true true true true false false true true true = true := by constructor <;> rfl
+theorem fw_ud_considerations_depends_on_notification_considered :
+    (fw_ud_considerations true false true true false false true true true = false) ∧
+      fw_ud_considerations true true true true false false true true true = true := by constructor <;> rfl
+theorem fw_ud_considerations_depends_on_response_considered :
+    (fw_ud_considerations true true false true false false true true true = false) ∧
+      fw_ud_considerations true true true true false false true true true = true := by constructor <;> rfl
+theorem fw_ud_considerations_depends_on_support_refusal_considered :
+    (fw_ud_considerations true true true false false false true true true = false) ∧
+      fw_ud_considerations true true true true false false true true true = true := by constructor <;> rfl
+theorem fw_ud_considerations_depends_on_performance_related :
+    (fw_ud_considerations true true true true false false true true true = true) ∧
+      fw_ud_considerations true true true true true false true true true = false := by constructor <;> rfl
+theorem fw_ud_considerations_depends_on_warning_considered :
+    (fw_ud_considerations true true true true true false true true true = false) ∧
+      fw_ud_considerations true true true true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_considerations_depends_on_size_impact_considered :
+    (fw_ud_considerations true true true true false false false true true = false) ∧
+      fw_ud_considerations true true true true false false true true true = true := by constructor <;> rfl
+theorem fw_ud_considerations_depends_on_hr_absence_impact_considered :
+    (fw_ud_considerations true true true true false false true false true = false) ∧
+      fw_ud_considerations true true true true false false true true true = true := by constructor <;> rfl
+theorem fw_ud_considerations_depends_on_other_relevant_considered :
+    (fw_ud_considerations true true true true false false true true false = false) ∧
+      fw_ud_considerations true true true true false false true true true = true := by constructor <;> rfl
+theorem fw_ud_considerations_rejecting_assignment :
+    fw_ud_considerations false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may declare the Code by legislative instrument.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 388 The Small Business Fair Dismissal Code / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4f1d2bd068acfb361099d1d6c22860f35fadee857f63b3a1f25ab6506c946ea8. -/
+def fw_ud_code_declaration (minister legislative_instrument : Bool) : Bool :=
+  (minister && legislative_instrument)
+theorem fw_ud_code_declaration_satisfying_assignment :
+    fw_ud_code_declaration true true = true := rfl
+theorem fw_ud_code_declaration_depends_on_minister :
+    (fw_ud_code_declaration false true = false) ∧
+      fw_ud_code_declaration true true = true := by constructor <;> rfl
+theorem fw_ud_code_declaration_depends_on_legislative_instrument :
+    (fw_ud_code_declaration true false = false) ∧
+      fw_ud_code_declaration true true = true := by constructor <;> rfl
+theorem fw_ud_code_declaration_rejecting_assignment :
+    fw_ud_code_declaration false false = false := rfl
+
+/- Reviewed on 2026-12-17. Code consistency requires small-business status immediately before dismissal or when notice was given, whichever first, and compliance with the Code.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 388 The Small Business Fair Dismissal Code / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4f1d2bd068acfb361099d1d6c22860f35fadee857f63b3a1f25ab6506c946ea8. -/
+def fw_ud_code_consistent (small_at_earlier_time code_complied : Bool) : Bool :=
+  (small_at_earlier_time && code_complied)
+theorem fw_ud_code_consistent_satisfying_assignment :
+    fw_ud_code_consistent true true = true := rfl
+theorem fw_ud_code_consistent_depends_on_small_at_earlier_time :
+    (fw_ud_code_consistent false true = false) ∧
+      fw_ud_code_consistent true true = true := by constructor <;> rfl
+theorem fw_ud_code_consistent_depends_on_code_complied :
+    (fw_ud_code_consistent true false = false) ∧
+      fw_ud_code_consistent true true = true := by constructor <;> rfl
+theorem fw_ud_code_consistent_rejecting_assignment :
+    fw_ud_code_consistent false false = false := rfl
+
+/- Reviewed on 2026-12-17. The job is no longer required by anyone due to operational changes and applicable award or agreement consultation obligations were complied with.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 389 Meaning of genuine redundancy / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0213c683001f8419585a62b6d56e81a8783d6aab0e86064f3dfb61bc4670adf6. -/
+def fw_ud_redundancy_base (job_not_required_due_operational_change consultation_obligations_complied : Bool) : Bool :=
+  (job_not_required_due_operational_change && consultation_obligations_complied)
+theorem fw_ud_redundancy_base_satisfying_assignment :
+    fw_ud_redundancy_base true true = true := rfl
+theorem fw_ud_redundancy_base_depends_on_job_not_required_due_operational_change :
+    (fw_ud_redundancy_base false true = false) ∧
+      fw_ud_redundancy_base true true = true := by constructor <;> rfl
+theorem fw_ud_redundancy_base_depends_on_consultation_obligations_complied :
+    (fw_ud_redundancy_base true false = false) ∧
+      fw_ud_redundancy_base true true = true := by constructor <;> rfl
+theorem fw_ud_redundancy_base_rejecting_assignment :
+    fw_ud_redundancy_base false false = false := rfl
+
+/- Reviewed on 2026-12-17. Reasonable redeployment in the employer or associated entity enterprise excludes genuine redundancy.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 389 Meaning of genuine redundancy / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0213c683001f8419585a62b6d56e81a8783d6aab0e86064f3dfb61bc4670adf6. -/
+def fw_ud_redeployment (reasonable_employer reasonable_associated : Bool) : Bool :=
+  (reasonable_employer || reasonable_associated)
+theorem fw_ud_redeployment_satisfying_assignment :
+    fw_ud_redeployment false true = true := rfl
+theorem fw_ud_redeployment_depends_on_reasonable_employer :
+    (fw_ud_redeployment false false = false) ∧
+      fw_ud_redeployment true false = true := by constructor <;> rfl
+theorem fw_ud_redeployment_depends_on_reasonable_associated :
+    (fw_ud_redeployment false false = false) ∧
+      fw_ud_redeployment false true = true := by constructor <;> rfl
+theorem fw_ud_redeployment_rejecting_assignment :
+    fw_ud_redeployment false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subject to subsection (3) and an application under (2), the FWC may order reinstatement or compensation if the person was protected at dismissal and unfairly dismissed.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 390 When the FWC may order remedy for unfair dismissal / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4d425c2d91205a0b15aa25965f65ff8f0218b711508a4ff93f297ff4edee79c8. -/
+def fw_ud_remedy_power (protected_at_dismissal unfairly_dismissed : Bool) : Bool :=
+  (protected_at_dismissal && unfairly_dismissed)
+theorem fw_ud_remedy_power_satisfying_assignment :
+    fw_ud_remedy_power true true = true := rfl
+theorem fw_ud_remedy_power_depends_on_protected_at_dismissal :
+    (fw_ud_remedy_power false true = false) ∧
+      fw_ud_remedy_power true true = true := by constructor <;> rfl
+theorem fw_ud_remedy_power_depends_on_unfairly_dismissed :
+    (fw_ud_remedy_power true false = false) ∧
+      fw_ud_remedy_power true true = true := by constructor <;> rfl
+theorem fw_ud_remedy_power_rejecting_assignment :
+    fw_ud_remedy_power false false = false := rfl
+
+/- Reviewed on 2026-12-17. An application under section 394 is required for an order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 390 When the FWC may order remedy for unfair dismissal / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4d425c2d91205a0b15aa25965f65ff8f0218b711508a4ff93f297ff4edee79c8. -/
+def fw_ud_application_required (application_394 : Bool) : Bool :=
+  application_394
+theorem fw_ud_application_required_satisfying_assignment :
+    fw_ud_application_required true = true := rfl
+theorem fw_ud_application_required_depends_on_application_394 :
+    (fw_ud_application_required false = false) ∧
+      fw_ud_application_required true = true := by constructor <;> rfl
+theorem fw_ud_application_required_rejecting_assignment :
+    fw_ud_application_required false = false := rfl
+
+/- Reviewed on 2026-12-17. Compensation requires the FWC to be satisfied reinstatement is inappropriate and to consider compensation appropriate in all the circumstances.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 390 When the FWC may order remedy for unfair dismissal / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4d425c2d91205a0b15aa25965f65ff8f0218b711508a4ff93f297ff4edee79c8. -/
+def fw_ud_compensation_gate (reinstatement_inappropriate compensation_appropriate : Bool) : Bool :=
+  (reinstatement_inappropriate && compensation_appropriate)
+theorem fw_ud_compensation_gate_satisfying_assignment :
+    fw_ud_compensation_gate true true = true := rfl
+theorem fw_ud_compensation_gate_depends_on_reinstatement_inappropriate :
+    (fw_ud_compensation_gate false true = false) ∧
+      fw_ud_compensation_gate true true = true := by constructor <;> rfl
+theorem fw_ud_compensation_gate_depends_on_compensation_appropriate :
+    (fw_ud_compensation_gate true false = false) ∧
+      fw_ud_compensation_gate true true = true := by constructor <;> rfl
+theorem fw_ud_compensation_gate_rejecting_assignment :
+    fw_ud_compensation_gate false false = false := rfl
+
+/- Reviewed on 2026-12-17. The employer at dismissal reinstates to the original position or another on no less favourable terms.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 391 Remedy—reinstatement etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c5fd93eb25f676780085377d9cf4957e9404bd1626db0b09e3548ce61a9737d0. -/
+def fw_ud_reinstatement_original (employer_at_dismissal original_position no_less_favourable_other : Bool) : Bool :=
+  (employer_at_dismissal && (original_position || no_less_favourable_other))
+theorem fw_ud_reinstatement_original_satisfying_assignment :
+    fw_ud_reinstatement_original true false true = true := rfl
+theorem fw_ud_reinstatement_original_depends_on_employer_at_dismissal :
+    (fw_ud_reinstatement_original false false true = false) ∧
+      fw_ud_reinstatement_original true false true = true := by constructor <;> rfl
+theorem fw_ud_reinstatement_original_depends_on_original_position :
+    (fw_ud_reinstatement_original true false false = false) ∧
+      fw_ud_reinstatement_original true true false = true := by constructor <;> rfl
+theorem fw_ud_reinstatement_original_depends_on_no_less_favourable_other :
+    (fw_ud_reinstatement_original true false false = false) ∧
+      fw_ud_reinstatement_original true false true = true := by constructor <;> rfl
+theorem fw_ud_reinstatement_original_rejecting_assignment :
+    fw_ud_reinstatement_original false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An associated entity may be ordered to appoint where the original position no longer exists with the original employer and that position or an equivalent is with the associated entity.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 391 Remedy—reinstatement etc. / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c5fd93eb25f676780085377d9cf4957e9404bd1626db0b09e3548ce61a9737d0. -/
+def fw_ud_associated_reinstatement (original_position_gone associated_position : Bool) : Bool :=
+  (original_position_gone && associated_position)
+theorem fw_ud_associated_reinstatement_satisfying_assignment :
+    fw_ud_associated_reinstatement true true = true := rfl
+theorem fw_ud_associated_reinstatement_depends_on_original_position_gone :
+    (fw_ud_associated_reinstatement false true = false) ∧
+      fw_ud_associated_reinstatement true true = true := by constructor <;> rfl
+theorem fw_ud_associated_reinstatement_depends_on_associated_position :
+    (fw_ud_associated_reinstatement true false = false) ∧
+      fw_ud_associated_reinstatement true true = true := by constructor <;> rfl
+theorem fw_ud_associated_reinstatement_rejecting_assignment :
+    fw_ud_associated_reinstatement false false = false := rfl
+
+/- Reviewed on 2026-12-17. Following a reinstatement order, the FWC may make appropriate continuity and continuous-service orders.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 391 Remedy—reinstatement etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c5fd93eb25f676780085377d9cf4957e9404bd1626db0b09e3548ce61a9737d0. -/
+def fw_ud_continuity_order (reinstatement_order appropriate : Bool) : Bool :=
+  (reinstatement_order && appropriate)
+theorem fw_ud_continuity_order_satisfying_assignment :
+    fw_ud_continuity_order true true = true := rfl
+theorem fw_ud_continuity_order_depends_on_reinstatement_order :
+    (fw_ud_continuity_order false true = false) ∧
+      fw_ud_continuity_order true true = true := by constructor <;> rfl
+theorem fw_ud_continuity_order_depends_on_appropriate :
+    (fw_ud_continuity_order true false = false) ∧
+      fw_ud_continuity_order true true = true := by constructor <;> rfl
+theorem fw_ud_continuity_order_rejecting_assignment :
+    fw_ud_continuity_order false false = false := rfl
+
+/- Reviewed on 2026-12-17. Following reinstatement, the FWC may order appropriate payment for remuneration lost or likely lost because of dismissal.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 391 Remedy—reinstatement etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c5fd93eb25f676780085377d9cf4957e9404bd1626db0b09e3548ce61a9737d0. -/
+def fw_ud_lost_pay_order (reinstatement_order appropriate dismissal_related_loss : Bool) : Bool :=
+  (reinstatement_order && appropriate && dismissal_related_loss)
+theorem fw_ud_lost_pay_order_satisfying_assignment :
+    fw_ud_lost_pay_order true true true = true := rfl
+theorem fw_ud_lost_pay_order_depends_on_reinstatement_order :
+    (fw_ud_lost_pay_order false true true = false) ∧
+      fw_ud_lost_pay_order true true true = true := by constructor <;> rfl
+theorem fw_ud_lost_pay_order_depends_on_appropriate :
+    (fw_ud_lost_pay_order true false true = false) ∧
+      fw_ud_lost_pay_order true true true = true := by constructor <;> rfl
+theorem fw_ud_lost_pay_order_depends_on_dismissal_related_loss :
+    (fw_ud_lost_pay_order true true false = false) ∧
+      fw_ud_lost_pay_order true true true = true := by constructor <;> rfl
+theorem fw_ud_lost_pay_order_rejecting_assignment :
+    fw_ud_lost_pay_order false false false = false := rfl
+
+/- Reviewed on 2026-12-17. In determining lost pay the FWC must consider remuneration earned between dismissal and order and reasonably likely earnings between order and reinstatement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 391 Remedy—reinstatement etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c5fd93eb25f676780085377d9cf4957e9404bd1626db0b09e3548ce61a9737d0. -/
+def fw_ud_lost_pay_considerations (earned_before_order considered_likely_after_order : Bool) : Bool :=
+  (earned_before_order && considered_likely_after_order)
+theorem fw_ud_lost_pay_considerations_satisfying_assignment :
+    fw_ud_lost_pay_considerations true true = true := rfl
+theorem fw_ud_lost_pay_considerations_depends_on_earned_before_order :
+    (fw_ud_lost_pay_considerations false true = false) ∧
+      fw_ud_lost_pay_considerations true true = true := by constructor <;> rfl
+theorem fw_ud_lost_pay_considerations_depends_on_considered_likely_after_order :
+    (fw_ud_lost_pay_considerations true false = false) ∧
+      fw_ud_lost_pay_considerations true true = true := by constructor <;> rfl
+theorem fw_ud_lost_pay_considerations_rejecting_assignment :
+    fw_ud_lost_pay_considerations false false = false := rfl
+
+/- Reviewed on 2026-12-17. The remuneration calculation uses the 26 weeks immediately before dismissal.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 392 Remedy—compensation.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8c545acefdbb2fd1e07f0cb0ffe59c4d8554c367d9c102648a9203e17f367cf1. -/
+/-- The source amount is expressed in weeks. -/
+def fw_ud_compensation_weeks : Nat := 26
+theorem fw_ud_compensation_weeks_equals_26 : fw_ud_compensation_weeks = 26 := rfl
+
+/- Reviewed on 2026-12-17. The cap is also limited to half the high income threshold immediately before dismissal.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 392 Remedy—compensation.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8c545acefdbb2fd1e07f0cb0ffe59c4d8554c367d9c102648a9203e17f367cf1. -/
+/-- The source amount is expressed in ratio_denominator. -/
+def fw_ud_threshold_divisor : Nat := 2
+theorem fw_ud_threshold_divisor_equals_2 : fw_ud_threshold_divisor = 2 := rfl
+
+/- Reviewed on 2026-12-17. Compensation is paid by the employer at dismissal in lieu of reinstatement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 392 Remedy—compensation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8c545acefdbb2fd1e07f0cb0ffe59c4d8554c367d9c102648a9203e17f367cf1. -/
+def fw_ud_compensation_order (employer_at_dismissal in_lieu_reinstatement : Bool) : Bool :=
+  (employer_at_dismissal && in_lieu_reinstatement)
+theorem fw_ud_compensation_order_satisfying_assignment :
+    fw_ud_compensation_order true true = true := rfl
+theorem fw_ud_compensation_order_depends_on_employer_at_dismissal :
+    (fw_ud_compensation_order false true = false) ∧
+      fw_ud_compensation_order true true = true := by constructor <;> rfl
+theorem fw_ud_compensation_order_depends_on_in_lieu_reinstatement :
+    (fw_ud_compensation_order true false = false) ∧
+      fw_ud_compensation_order true true = true := by constructor <;> rfl
+theorem fw_ud_compensation_order_rejecting_assignment :
+    fw_ud_compensation_order false false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC must consider all circumstances including enterprise viability, service, likely remuneration, mitigation, past and prospective earnings and other relevant matters. Flags denote consideration.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 392 Remedy—compensation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8c545acefdbb2fd1e07f0cb0ffe59c4d8554c367d9c102648a9203e17f367cf1. -/
+def fw_ud_amount_considerations (viability service counterfactual_pay mitigation earned_after_dismissal likely_after_order other_relevant : Bool) : Bool :=
+  (viability && service && counterfactual_pay && mitigation && earned_after_dismissal && likely_after_order && other_relevant)
+theorem fw_ud_amount_considerations_satisfying_assignment :
+    fw_ud_amount_considerations true true true true true true true = true := rfl
+theorem fw_ud_amount_considerations_depends_on_viability :
+    (fw_ud_amount_considerations false true true true true true true = false) ∧
+      fw_ud_amount_considerations true true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_amount_considerations_depends_on_service :
+    (fw_ud_amount_considerations true false true true true true true = false) ∧
+      fw_ud_amount_considerations true true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_amount_considerations_depends_on_counterfactual_pay :
+    (fw_ud_amount_considerations true true false true true true true = false) ∧
+      fw_ud_amount_considerations true true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_amount_considerations_depends_on_mitigation :
+    (fw_ud_amount_considerations true true true false true true true = false) ∧
+      fw_ud_amount_considerations true true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_amount_considerations_depends_on_earned_after_dismissal :
+    (fw_ud_amount_considerations true true true true false true true = false) ∧
+      fw_ud_amount_considerations true true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_amount_considerations_depends_on_likely_after_order :
+    (fw_ud_amount_considerations true true true true true false true = false) ∧
+      fw_ud_amount_considerations true true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_amount_considerations_depends_on_other_relevant :
+    (fw_ud_amount_considerations true true true true true true false = false) ∧
+      fw_ud_amount_considerations true true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_amount_considerations_rejecting_assignment :
+    fw_ud_amount_considerations false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. If satisfied misconduct contributed to the dismissal decision, the FWC must reduce the otherwise ordered amount by an appropriate amount.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 392 Remedy—compensation / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8c545acefdbb2fd1e07f0cb0ffe59c4d8554c367d9c102648a9203e17f367cf1. -/
+def fw_ud_misconduct_reduction (misconduct_contributed : Bool) : Bool :=
+  misconduct_contributed
+theorem fw_ud_misconduct_reduction_satisfying_assignment :
+    fw_ud_misconduct_reduction true = true := rfl
+theorem fw_ud_misconduct_reduction_depends_on_misconduct_contributed :
+    (fw_ud_misconduct_reduction false = false) ∧
+      fw_ud_misconduct_reduction true = true := by constructor <;> rfl
+theorem fw_ud_misconduct_reduction_rejecting_assignment :
+    fw_ud_misconduct_reduction false = false := rfl
+
+/- Reviewed on 2026-12-17. Compensation must exclude shock, distress, humiliation or analogous hurt caused by the manner of dismissal.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 392 Remedy—compensation / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8c545acefdbb2fd1e07f0cb0ffe59c4d8554c367d9c102648a9203e17f367cf1. -/
+def fw_ud_excluded_hurt (shock_distress_humiliation analogous_hurt manner_of_dismissal : Bool) : Bool :=
+  ((shock_distress_humiliation || analogous_hurt) && manner_of_dismissal)
+theorem fw_ud_excluded_hurt_satisfying_assignment :
+    fw_ud_excluded_hurt false true true = true := rfl
+theorem fw_ud_excluded_hurt_depends_on_shock_distress_humiliation :
+    (fw_ud_excluded_hurt false false true = false) ∧
+      fw_ud_excluded_hurt true false true = true := by constructor <;> rfl
+theorem fw_ud_excluded_hurt_depends_on_analogous_hurt :
+    (fw_ud_excluded_hurt false false true = false) ∧
+      fw_ud_excluded_hurt false true true = true := by constructor <;> rfl
+theorem fw_ud_excluded_hurt_depends_on_manner_of_dismissal :
+    (fw_ud_excluded_hurt false true false = false) ∧
+      fw_ud_excluded_hurt false true true = true := by constructor <;> rfl
+theorem fw_ud_excluded_hurt_rejecting_assignment :
+    fw_ud_excluded_hurt false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An order under 391(3) or 392(1) may permit payment in instalments specified in the order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 393 Monetary orders may be in instalments.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 47abd13e866c515d892175aec2afff29842252b5e0113c993d107b5b65dc6c29. -/
+def fw_ud_instalments (order_391_3_or_392_1 instalments_specified : Bool) : Bool :=
+  (order_391_3_or_392_1 && instalments_specified)
+theorem fw_ud_instalments_satisfying_assignment :
+    fw_ud_instalments true true = true := rfl
+theorem fw_ud_instalments_depends_on_order_391_3_or_392_1 :
+    (fw_ud_instalments false true = false) ∧
+      fw_ud_instalments true true = true := by constructor <;> rfl
+theorem fw_ud_instalments_depends_on_instalments_specified :
+    (fw_ud_instalments true false = false) ∧
+      fw_ud_instalments true true = true := by constructor <;> rfl
+theorem fw_ud_instalments_rejecting_assignment :
+    fw_ud_instalments false false = false := rfl
+
+/- Reviewed on 2026-12-17. An unfair dismissal remedy application must be made within 21 days after dismissal took effect, unless a further period is allowed.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 394 Application for unfair dismissal remedy.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4da6695e0ade2bb3734b46af0f222a6cecd7f70743036c9e73969f213165a84f. -/
+/-- The source amount is expressed in days. -/
+def fw_ud_application_days : Nat := 21
+theorem fw_ud_application_days_equals_21 : fw_ud_application_days = 21 := rfl
+
+/- Reviewed on 2026-12-17. A person who has been dismissed may apply for a Division 4 remedy.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 394 Application for unfair dismissal remedy / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4da6695e0ade2bb3734b46af0f222a6cecd7f70743036c9e73969f213165a84f. -/
+def fw_ud_application (dismissed : Bool) : Bool :=
+  dismissed
+theorem fw_ud_application_satisfying_assignment :
+    fw_ud_application true = true := rfl
+theorem fw_ud_application_depends_on_dismissed :
+    (fw_ud_application false = false) ∧
+      fw_ud_application true = true := by constructor <;> rfl
+theorem fw_ud_application_rejecting_assignment :
+    fw_ud_application false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC may allow a further period if satisfied of exceptional circumstances.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 394 Application for unfair dismissal remedy / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4da6695e0ade2bb3734b46af0f222a6cecd7f70743036c9e73969f213165a84f. -/
+def fw_ud_extension_power (exceptional_circumstances : Bool) : Bool :=
+  exceptional_circumstances
+theorem fw_ud_extension_power_satisfying_assignment :
+    fw_ud_extension_power true = true := rfl
+theorem fw_ud_extension_power_depends_on_exceptional_circumstances :
+    (fw_ud_extension_power false = false) ∧
+      fw_ud_extension_power true = true := by constructor <;> rfl
+theorem fw_ud_extension_power_rejecting_assignment :
+    fw_ud_extension_power false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC must consider the six listed matters, including whether awareness followed the dismissal. These flags denote consideration, not favourable findings.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 394 Application for unfair dismissal remedy / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4da6695e0ade2bb3734b46af0f222a6cecd7f70743036c9e73969f213165a84f. -/
+def fw_ud_extension_considerations (reason_delay_considered awareness_later_considered dispute_actions_considered prejudice_considered merits_considered fairness_considered : Bool) : Bool :=
+  (reason_delay_considered && awareness_later_considered && dispute_actions_considered && prejudice_considered && merits_considered && fairness_considered)
+theorem fw_ud_extension_considerations_satisfying_assignment :
+    fw_ud_extension_considerations true true true true true true = true := rfl
+theorem fw_ud_extension_considerations_depends_on_reason_delay_considered :
+    (fw_ud_extension_considerations false true true true true true = false) ∧
+      fw_ud_extension_considerations true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_extension_considerations_depends_on_awareness_later_considered :
+    (fw_ud_extension_considerations true false true true true true = false) ∧
+      fw_ud_extension_considerations true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_extension_considerations_depends_on_dispute_actions_considered :
+    (fw_ud_extension_considerations true true false true true true = false) ∧
+      fw_ud_extension_considerations true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_extension_considerations_depends_on_prejudice_considered :
+    (fw_ud_extension_considerations true true true false true true = false) ∧
+      fw_ud_extension_considerations true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_extension_considerations_depends_on_merits_considered :
+    (fw_ud_extension_considerations true true true true false true = false) ∧
+      fw_ud_extension_considerations true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_extension_considerations_depends_on_fairness_considered :
+    (fw_ud_extension_considerations true true true true true false = false) ∧
+      fw_ud_extension_considerations true true true true true true = true := by constructor <;> rfl
+theorem fw_ud_extension_considerations_rejecting_assignment :
+    fw_ud_extension_considerations false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An application must be accompanied by any prescribed fee, subject to valid applicable waiver.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 395 Application fees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 389f2a519559fdb7032a7e6c33ff8c4fed3e01c28c34a84488fff0300475ae48. -/
+def fw_ud_fee_compliance (fee_prescribed fee_satisfied : Bool) : Bool :=
+  ((!fee_prescribed) || fee_satisfied)
+theorem fw_ud_fee_compliance_satisfying_assignment :
+    fw_ud_fee_compliance false false = true := rfl
+theorem fw_ud_fee_compliance_depends_on_fee_prescribed :
+    (fw_ud_fee_compliance false false = true) ∧
+      fw_ud_fee_compliance true false = false := by constructor <;> rfl
+theorem fw_ud_fee_compliance_depends_on_fee_satisfied :
+    (fw_ud_fee_compliance true false = false) ∧
+      fw_ud_fee_compliance true true = true := by constructor <;> rfl
+theorem fw_ud_fee_compliance_rejecting_assignment :
+    fw_ud_fee_compliance true false = false := rfl
+
+/- Reviewed on 2026-12-17. Regulations may prescribe fees, indexing and circumstances of waiver or refund.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 395 Application fees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 389f2a519559fdb7032a7e6c33ff8c4fed3e01c28c34a84488fff0300475ae48. -/
+def fw_ud_fee_regulations (fee indexing waiver_or_refund : Bool) : Bool :=
+  (fee || indexing || waiver_or_refund)
+theorem fw_ud_fee_regulations_satisfying_assignment :
+    fw_ud_fee_regulations false false true = true := rfl
+theorem fw_ud_fee_regulations_depends_on_fee :
+    (fw_ud_fee_regulations false false false = false) ∧
+      fw_ud_fee_regulations true false false = true := by constructor <;> rfl
+theorem fw_ud_fee_regulations_depends_on_indexing :
+    (fw_ud_fee_regulations false false false = false) ∧
+      fw_ud_fee_regulations false true false = true := by constructor <;> rfl
+theorem fw_ud_fee_regulations_depends_on_waiver_or_refund :
+    (fw_ud_fee_regulations false false false = false) ∧
+      fw_ud_fee_regulations false false true = true := by constructor <;> rfl
+theorem fw_ud_fee_regulations_rejecting_assignment :
+    fw_ud_fee_regulations false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Before considering merits the FWC must decide timeliness, protection, Code consistency and genuine redundancy. The decisions need not be favourable to the applicant.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 396 Initial matters to be considered before merits.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cd81d62ba852d70105df7e5025b0f553285e5cae0412ea76e9d89f2f49c9852f. -/
+def fw_ud_preliminary_decisions (timeliness_decided protection_decided code_decided redundancy_decided : Bool) : Bool :=
+  (timeliness_decided && protection_decided && code_decided && redundancy_decided)
+theorem fw_ud_preliminary_decisions_satisfying_assignment :
+    fw_ud_preliminary_decisions true true true true = true := rfl
+theorem fw_ud_preliminary_decisions_depends_on_timeliness_decided :
+    (fw_ud_preliminary_decisions false true true true = false) ∧
+      fw_ud_preliminary_decisions true true true true = true := by constructor <;> rfl
+theorem fw_ud_preliminary_decisions_depends_on_protection_decided :
+    (fw_ud_preliminary_decisions true false true true = false) ∧
+      fw_ud_preliminary_decisions true true true true = true := by constructor <;> rfl
+theorem fw_ud_preliminary_decisions_depends_on_code_decided :
+    (fw_ud_preliminary_decisions true true false true = false) ∧
+      fw_ud_preliminary_decisions true true true true = true := by constructor <;> rfl
+theorem fw_ud_preliminary_decisions_depends_on_redundancy_decided :
+    (fw_ud_preliminary_decisions true true true false = false) ∧
+      fw_ud_preliminary_decisions true true true true = true := by constructor <;> rfl
+theorem fw_ud_preliminary_decisions_rejecting_assignment :
+    fw_ud_preliminary_decisions false false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -16438,5 +17296,497 @@ theorem fw_cost_order_breach_input_assignments_are_distinct : (booleanAssignment
 theorem fw_cost_order_breach_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem fw_cost_order_breach_truth_table_true_count : booleanTrueCount fw_cost_order_breach_truth_table = 1 := by decide
 theorem fw_cost_order_breach_truth_table_false_count : booleanFalseCount fw_cost_order_breach_truth_table = 7 := by decide
+
+def fw_ud_employee_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [national_system_employee] =>
+        fw_ud_employee national_system_employee
+    | _ => false)
+theorem fw_ud_employee_truth_table_row_count : fw_ud_employee_truth_table.length = 2 := by simp [fw_ud_employee_truth_table, booleanAssignments_length]
+theorem fw_ud_employee_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ud_employee_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ud_employee_truth_table_true_count : booleanTrueCount fw_ud_employee_truth_table = 1 := by decide
+theorem fw_ud_employee_truth_table_false_count : booleanFalseCount fw_ud_employee_truth_table = 1 := by decide
+
+def fw_ud_employer_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [national_system_employer] =>
+        fw_ud_employer national_system_employer
+    | _ => false)
+theorem fw_ud_employer_truth_table_row_count : fw_ud_employer_truth_table.length = 2 := by simp [fw_ud_employer_truth_table, booleanAssignments_length]
+theorem fw_ud_employer_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ud_employer_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ud_employer_truth_table_true_count : booleanTrueCount fw_ud_employer_truth_table = 1 := by decide
+theorem fw_ud_employer_truth_table_false_count : booleanFalseCount fw_ud_employer_truth_table = 1 := by decide
+
+def fw_ud_object_balance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [business_needs, employee_needs] =>
+        fw_ud_object_balance business_needs employee_needs
+    | _ => false)
+theorem fw_ud_object_balance_truth_table_row_count : fw_ud_object_balance_truth_table.length = 4 := by simp [fw_ud_object_balance_truth_table, booleanAssignments_length]
+theorem fw_ud_object_balance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_object_balance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_object_balance_truth_table_true_count : booleanTrueCount fw_ud_object_balance_truth_table = 1 := by decide
+theorem fw_ud_object_balance_truth_table_false_count : booleanFalseCount fw_ud_object_balance_truth_table = 3 := by decide
+
+def fw_ud_object_procedure_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [quick, flexible, informal, employer_needs, employee_needs] =>
+        fw_ud_object_procedure quick flexible informal employer_needs employee_needs
+    | _ => false)
+theorem fw_ud_object_procedure_truth_table_row_count : fw_ud_object_procedure_truth_table.length = 32 := by simp [fw_ud_object_procedure_truth_table, booleanAssignments_length]
+theorem fw_ud_object_procedure_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_ud_object_procedure_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_ud_object_procedure_truth_table_true_count : booleanTrueCount fw_ud_object_procedure_truth_table = 1 := by decide
+theorem fw_ud_object_procedure_truth_table_false_count : booleanFalseCount fw_ud_object_procedure_truth_table = 31 := by decide
+
+def fw_ud_object_remedy_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [remedies, reinstatement_emphasis] =>
+        fw_ud_object_remedy remedies reinstatement_emphasis
+    | _ => false)
+theorem fw_ud_object_remedy_truth_table_row_count : fw_ud_object_remedy_truth_table.length = 4 := by simp [fw_ud_object_remedy_truth_table, booleanAssignments_length]
+theorem fw_ud_object_remedy_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_object_remedy_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_object_remedy_truth_table_true_count : booleanTrueCount fw_ud_object_remedy_truth_table = 1 := by decide
+theorem fw_ud_object_remedy_truth_table_false_count : booleanFalseCount fw_ud_object_remedy_truth_table = 3 := by decide
+
+def fw_ud_fair_go_object_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fair_go_employer, fair_go_employee] =>
+        fw_ud_fair_go_object fair_go_employer fair_go_employee
+    | _ => false)
+theorem fw_ud_fair_go_object_truth_table_row_count : fw_ud_fair_go_object_truth_table.length = 4 := by simp [fw_ud_fair_go_object_truth_table, booleanAssignments_length]
+theorem fw_ud_fair_go_object_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_fair_go_object_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_fair_go_object_truth_table_true_count : booleanTrueCount fw_ud_fair_go_object_truth_table = 1 := by decide
+theorem fw_ud_fair_go_object_truth_table_false_count : booleanFalseCount fw_ud_fair_go_object_truth_table = 3 := by decide
+
+def fw_ud_protected_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [employee, minimum_period, award_covers, agreement_applies, income_below_threshold] =>
+        fw_ud_protected employee minimum_period award_covers agreement_applies income_below_threshold
+    | _ => false)
+theorem fw_ud_protected_truth_table_row_count : fw_ud_protected_truth_table.length = 32 := by simp [fw_ud_protected_truth_table, booleanAssignments_length]
+theorem fw_ud_protected_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_ud_protected_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_ud_protected_truth_table_true_count : booleanTrueCount fw_ud_protected_truth_table = 7 := by decide
+theorem fw_ud_protected_truth_table_false_count : booleanFalseCount fw_ud_protected_truth_table = 25 := by decide
+
+def fw_ud_small_period_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [small_business] =>
+        fw_ud_small_period small_business
+    | _ => false)
+theorem fw_ud_small_period_truth_table_row_count : fw_ud_small_period_truth_table.length = 2 := by simp [fw_ud_small_period_truth_table, booleanAssignments_length]
+theorem fw_ud_small_period_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ud_small_period_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ud_small_period_truth_table_true_count : booleanTrueCount fw_ud_small_period_truth_table = 1 := by decide
+theorem fw_ud_small_period_truth_table_false_count : booleanFalseCount fw_ud_small_period_truth_table = 1 := by decide
+
+def fw_ud_continuous_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [continuous_service_as_employee] =>
+        fw_ud_continuous continuous_service_as_employee
+    | _ => false)
+theorem fw_ud_continuous_truth_table_row_count : fw_ud_continuous_truth_table.length = 2 := by simp [fw_ud_continuous_truth_table, booleanAssignments_length]
+theorem fw_ud_continuous_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ud_continuous_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ud_continuous_truth_table_true_count : booleanTrueCount fw_ud_continuous_truth_table = 1 := by decide
+theorem fw_ud_continuous_truth_table_false_count : booleanFalseCount fw_ud_continuous_truth_table = 1 := by decide
+
+def fw_ud_casual_counts_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [regular_casual, reasonable_expectation_regular_systematic] =>
+        fw_ud_casual_counts regular_casual reasonable_expectation_regular_systematic
+    | _ => false)
+theorem fw_ud_casual_counts_truth_table_row_count : fw_ud_casual_counts_truth_table.length = 4 := by simp [fw_ud_casual_counts_truth_table, booleanAssignments_length]
+theorem fw_ud_casual_counts_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_casual_counts_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_casual_counts_truth_table_true_count : booleanTrueCount fw_ud_casual_counts_truth_table = 1 := by decide
+theorem fw_ud_casual_counts_truth_table_false_count : booleanFalseCount fw_ud_casual_counts_truth_table = 3 := by decide
+
+def fw_ud_old_service_excluded_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [transferring_employee, not_associated_at_transfer, prior_written_nonrecognition] =>
+        fw_ud_old_service_excluded transferring_employee not_associated_at_transfer prior_written_nonrecognition
+    | _ => false)
+theorem fw_ud_old_service_excluded_truth_table_row_count : fw_ud_old_service_excluded_truth_table.length = 8 := by simp [fw_ud_old_service_excluded_truth_table, booleanAssignments_length]
+theorem fw_ud_old_service_excluded_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_ud_old_service_excluded_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_ud_old_service_excluded_truth_table_true_count : booleanTrueCount fw_ud_old_service_excluded_truth_table = 1 := by decide
+theorem fw_ud_old_service_excluded_truth_table_false_count : booleanFalseCount fw_ud_old_service_excluded_truth_table = 7 := by decide
+
+def fw_ud_unfair_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [fwc_satisfied_dismissed, harsh_unjust_unreasonable, code_consistent, genuine_redundancy] =>
+        fw_ud_unfair fwc_satisfied_dismissed harsh_unjust_unreasonable code_consistent genuine_redundancy
+    | _ => false)
+theorem fw_ud_unfair_truth_table_row_count : fw_ud_unfair_truth_table.length = 16 := by simp [fw_ud_unfair_truth_table, booleanAssignments_length]
+theorem fw_ud_unfair_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_ud_unfair_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_ud_unfair_truth_table_true_count : booleanTrueCount fw_ud_unfair_truth_table = 1 := by decide
+theorem fw_ud_unfair_truth_table_false_count : booleanFalseCount fw_ud_unfair_truth_table = 15 := by decide
+
+def fw_ud_termination_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employer_initiative_termination, forced_resignation_due_to_employer_conduct] =>
+        fw_ud_termination employer_initiative_termination forced_resignation_due_to_employer_conduct
+    | _ => false)
+theorem fw_ud_termination_truth_table_row_count : fw_ud_termination_truth_table.length = 4 := by simp [fw_ud_termination_truth_table, booleanAssignments_length]
+theorem fw_ud_termination_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_termination_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_termination_truth_table_true_count : booleanTrueCount fw_ud_termination_truth_table = 3 := by decide
+theorem fw_ud_termination_truth_table_false_count : booleanFalseCount fw_ud_termination_truth_table = 1 := by decide
+
+def fw_ud_fixed_end_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specified_period_task_season, ended_as_specified] =>
+        fw_ud_fixed_end specified_period_task_season ended_as_specified
+    | _ => false)
+theorem fw_ud_fixed_end_truth_table_row_count : fw_ud_fixed_end_truth_table.length = 4 := by simp [fw_ud_fixed_end_truth_table, booleanAssignments_length]
+theorem fw_ud_fixed_end_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_fixed_end_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_fixed_end_truth_table_true_count : booleanTrueCount fw_ud_fixed_end_truth_table = 1 := by decide
+theorem fw_ud_fixed_end_truth_table_false_count : booleanFalseCount fw_ud_fixed_end_truth_table = 3 := by decide
+
+def fw_ud_training_end_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [training_arrangement, specified_or_training_limited, ended_at_training_end] =>
+        fw_ud_training_end training_arrangement specified_or_training_limited ended_at_training_end
+    | _ => false)
+theorem fw_ud_training_end_truth_table_row_count : fw_ud_training_end_truth_table.length = 8 := by simp [fw_ud_training_end_truth_table, booleanAssignments_length]
+theorem fw_ud_training_end_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_ud_training_end_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_ud_training_end_truth_table_true_count : booleanTrueCount fw_ud_training_end_truth_table = 1 := by decide
+theorem fw_ud_training_end_truth_table_false_count : booleanFalseCount fw_ud_training_end_truth_table = 7 := by decide
+
+def fw_ud_demotion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [demoted, no_significant_reduction, remains_same_employer] =>
+        fw_ud_demotion demoted no_significant_reduction remains_same_employer
+    | _ => false)
+theorem fw_ud_demotion_truth_table_row_count : fw_ud_demotion_truth_table.length = 8 := by simp [fw_ud_demotion_truth_table, booleanAssignments_length]
+theorem fw_ud_demotion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_ud_demotion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_ud_demotion_truth_table_true_count : booleanTrueCount fw_ud_demotion_truth_table = 1 := by decide
+theorem fw_ud_demotion_truth_table_false_count : booleanFalseCount fw_ud_demotion_truth_table = 7 := by decide
+
+def fw_ud_avoidance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contract_2a, substantial_avoidance_purpose] =>
+        fw_ud_avoidance contract_2a substantial_avoidance_purpose
+    | _ => false)
+theorem fw_ud_avoidance_truth_table_row_count : fw_ud_avoidance_truth_table.length = 4 := by simp [fw_ud_avoidance_truth_table, booleanAssignments_length]
+theorem fw_ud_avoidance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_avoidance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_avoidance_truth_table_true_count : booleanTrueCount fw_ud_avoidance_truth_table = 1 := by decide
+theorem fw_ud_avoidance_truth_table_false_count : booleanFalseCount fw_ud_avoidance_truth_table = 3 := by decide
+
+def fw_ud_considerations_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [reason_considered, notification_considered, response_considered, support_refusal_considered, performance_related, warning_considered, size_impact_considered, hr_absence_impact_considered, other_relevant_considered] =>
+        fw_ud_considerations reason_considered notification_considered response_considered support_refusal_considered performance_related warning_considered size_impact_considered hr_absence_impact_considered other_relevant_considered
+    | _ => false)
+theorem fw_ud_considerations_truth_table_row_count : fw_ud_considerations_truth_table.length = 512 := by simp [fw_ud_considerations_truth_table, booleanAssignments_length]
+theorem fw_ud_considerations_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem fw_ud_considerations_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem fw_ud_considerations_truth_table_true_count : booleanTrueCount fw_ud_considerations_truth_table = 3 := by decide
+theorem fw_ud_considerations_truth_table_false_count : booleanFalseCount fw_ud_considerations_truth_table = 509 := by decide
+
+def fw_ud_code_declaration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [minister, legislative_instrument] =>
+        fw_ud_code_declaration minister legislative_instrument
+    | _ => false)
+theorem fw_ud_code_declaration_truth_table_row_count : fw_ud_code_declaration_truth_table.length = 4 := by simp [fw_ud_code_declaration_truth_table, booleanAssignments_length]
+theorem fw_ud_code_declaration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_code_declaration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_code_declaration_truth_table_true_count : booleanTrueCount fw_ud_code_declaration_truth_table = 1 := by decide
+theorem fw_ud_code_declaration_truth_table_false_count : booleanFalseCount fw_ud_code_declaration_truth_table = 3 := by decide
+
+def fw_ud_code_consistent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [small_at_earlier_time, code_complied] =>
+        fw_ud_code_consistent small_at_earlier_time code_complied
+    | _ => false)
+theorem fw_ud_code_consistent_truth_table_row_count : fw_ud_code_consistent_truth_table.length = 4 := by simp [fw_ud_code_consistent_truth_table, booleanAssignments_length]
+theorem fw_ud_code_consistent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_code_consistent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_code_consistent_truth_table_true_count : booleanTrueCount fw_ud_code_consistent_truth_table = 1 := by decide
+theorem fw_ud_code_consistent_truth_table_false_count : booleanFalseCount fw_ud_code_consistent_truth_table = 3 := by decide
+
+def fw_ud_redundancy_base_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [job_not_required_due_operational_change, consultation_obligations_complied] =>
+        fw_ud_redundancy_base job_not_required_due_operational_change consultation_obligations_complied
+    | _ => false)
+theorem fw_ud_redundancy_base_truth_table_row_count : fw_ud_redundancy_base_truth_table.length = 4 := by simp [fw_ud_redundancy_base_truth_table, booleanAssignments_length]
+theorem fw_ud_redundancy_base_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_redundancy_base_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_redundancy_base_truth_table_true_count : booleanTrueCount fw_ud_redundancy_base_truth_table = 1 := by decide
+theorem fw_ud_redundancy_base_truth_table_false_count : booleanFalseCount fw_ud_redundancy_base_truth_table = 3 := by decide
+
+def fw_ud_redeployment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reasonable_employer, reasonable_associated] =>
+        fw_ud_redeployment reasonable_employer reasonable_associated
+    | _ => false)
+theorem fw_ud_redeployment_truth_table_row_count : fw_ud_redeployment_truth_table.length = 4 := by simp [fw_ud_redeployment_truth_table, booleanAssignments_length]
+theorem fw_ud_redeployment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_redeployment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_redeployment_truth_table_true_count : booleanTrueCount fw_ud_redeployment_truth_table = 3 := by decide
+theorem fw_ud_redeployment_truth_table_false_count : booleanFalseCount fw_ud_redeployment_truth_table = 1 := by decide
+
+def fw_ud_remedy_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [protected_at_dismissal, unfairly_dismissed] =>
+        fw_ud_remedy_power protected_at_dismissal unfairly_dismissed
+    | _ => false)
+theorem fw_ud_remedy_power_truth_table_row_count : fw_ud_remedy_power_truth_table.length = 4 := by simp [fw_ud_remedy_power_truth_table, booleanAssignments_length]
+theorem fw_ud_remedy_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_remedy_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_remedy_power_truth_table_true_count : booleanTrueCount fw_ud_remedy_power_truth_table = 1 := by decide
+theorem fw_ud_remedy_power_truth_table_false_count : booleanFalseCount fw_ud_remedy_power_truth_table = 3 := by decide
+
+def fw_ud_application_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [application_394] =>
+        fw_ud_application_required application_394
+    | _ => false)
+theorem fw_ud_application_required_truth_table_row_count : fw_ud_application_required_truth_table.length = 2 := by simp [fw_ud_application_required_truth_table, booleanAssignments_length]
+theorem fw_ud_application_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ud_application_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ud_application_required_truth_table_true_count : booleanTrueCount fw_ud_application_required_truth_table = 1 := by decide
+theorem fw_ud_application_required_truth_table_false_count : booleanFalseCount fw_ud_application_required_truth_table = 1 := by decide
+
+def fw_ud_compensation_gate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reinstatement_inappropriate, compensation_appropriate] =>
+        fw_ud_compensation_gate reinstatement_inappropriate compensation_appropriate
+    | _ => false)
+theorem fw_ud_compensation_gate_truth_table_row_count : fw_ud_compensation_gate_truth_table.length = 4 := by simp [fw_ud_compensation_gate_truth_table, booleanAssignments_length]
+theorem fw_ud_compensation_gate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_compensation_gate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_compensation_gate_truth_table_true_count : booleanTrueCount fw_ud_compensation_gate_truth_table = 1 := by decide
+theorem fw_ud_compensation_gate_truth_table_false_count : booleanFalseCount fw_ud_compensation_gate_truth_table = 3 := by decide
+
+def fw_ud_reinstatement_original_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employer_at_dismissal, original_position, no_less_favourable_other] =>
+        fw_ud_reinstatement_original employer_at_dismissal original_position no_less_favourable_other
+    | _ => false)
+theorem fw_ud_reinstatement_original_truth_table_row_count : fw_ud_reinstatement_original_truth_table.length = 8 := by simp [fw_ud_reinstatement_original_truth_table, booleanAssignments_length]
+theorem fw_ud_reinstatement_original_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_ud_reinstatement_original_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_ud_reinstatement_original_truth_table_true_count : booleanTrueCount fw_ud_reinstatement_original_truth_table = 3 := by decide
+theorem fw_ud_reinstatement_original_truth_table_false_count : booleanFalseCount fw_ud_reinstatement_original_truth_table = 5 := by decide
+
+def fw_ud_associated_reinstatement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [original_position_gone, associated_position] =>
+        fw_ud_associated_reinstatement original_position_gone associated_position
+    | _ => false)
+theorem fw_ud_associated_reinstatement_truth_table_row_count : fw_ud_associated_reinstatement_truth_table.length = 4 := by simp [fw_ud_associated_reinstatement_truth_table, booleanAssignments_length]
+theorem fw_ud_associated_reinstatement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_associated_reinstatement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_associated_reinstatement_truth_table_true_count : booleanTrueCount fw_ud_associated_reinstatement_truth_table = 1 := by decide
+theorem fw_ud_associated_reinstatement_truth_table_false_count : booleanFalseCount fw_ud_associated_reinstatement_truth_table = 3 := by decide
+
+def fw_ud_continuity_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reinstatement_order, appropriate] =>
+        fw_ud_continuity_order reinstatement_order appropriate
+    | _ => false)
+theorem fw_ud_continuity_order_truth_table_row_count : fw_ud_continuity_order_truth_table.length = 4 := by simp [fw_ud_continuity_order_truth_table, booleanAssignments_length]
+theorem fw_ud_continuity_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_continuity_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_continuity_order_truth_table_true_count : booleanTrueCount fw_ud_continuity_order_truth_table = 1 := by decide
+theorem fw_ud_continuity_order_truth_table_false_count : booleanFalseCount fw_ud_continuity_order_truth_table = 3 := by decide
+
+def fw_ud_lost_pay_order_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [reinstatement_order, appropriate, dismissal_related_loss] =>
+        fw_ud_lost_pay_order reinstatement_order appropriate dismissal_related_loss
+    | _ => false)
+theorem fw_ud_lost_pay_order_truth_table_row_count : fw_ud_lost_pay_order_truth_table.length = 8 := by simp [fw_ud_lost_pay_order_truth_table, booleanAssignments_length]
+theorem fw_ud_lost_pay_order_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_ud_lost_pay_order_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_ud_lost_pay_order_truth_table_true_count : booleanTrueCount fw_ud_lost_pay_order_truth_table = 1 := by decide
+theorem fw_ud_lost_pay_order_truth_table_false_count : booleanFalseCount fw_ud_lost_pay_order_truth_table = 7 := by decide
+
+def fw_ud_lost_pay_considerations_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [earned_before_order, considered_likely_after_order] =>
+        fw_ud_lost_pay_considerations earned_before_order considered_likely_after_order
+    | _ => false)
+theorem fw_ud_lost_pay_considerations_truth_table_row_count : fw_ud_lost_pay_considerations_truth_table.length = 4 := by simp [fw_ud_lost_pay_considerations_truth_table, booleanAssignments_length]
+theorem fw_ud_lost_pay_considerations_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_lost_pay_considerations_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_lost_pay_considerations_truth_table_true_count : booleanTrueCount fw_ud_lost_pay_considerations_truth_table = 1 := by decide
+theorem fw_ud_lost_pay_considerations_truth_table_false_count : booleanFalseCount fw_ud_lost_pay_considerations_truth_table = 3 := by decide
+
+def fw_ud_compensation_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employer_at_dismissal, in_lieu_reinstatement] =>
+        fw_ud_compensation_order employer_at_dismissal in_lieu_reinstatement
+    | _ => false)
+theorem fw_ud_compensation_order_truth_table_row_count : fw_ud_compensation_order_truth_table.length = 4 := by simp [fw_ud_compensation_order_truth_table, booleanAssignments_length]
+theorem fw_ud_compensation_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_compensation_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_compensation_order_truth_table_true_count : booleanTrueCount fw_ud_compensation_order_truth_table = 1 := by decide
+theorem fw_ud_compensation_order_truth_table_false_count : booleanFalseCount fw_ud_compensation_order_truth_table = 3 := by decide
+
+def fw_ud_amount_considerations_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [viability, service, counterfactual_pay, mitigation, earned_after_dismissal, likely_after_order, other_relevant] =>
+        fw_ud_amount_considerations viability service counterfactual_pay mitigation earned_after_dismissal likely_after_order other_relevant
+    | _ => false)
+theorem fw_ud_amount_considerations_truth_table_row_count : fw_ud_amount_considerations_truth_table.length = 128 := by simp [fw_ud_amount_considerations_truth_table, booleanAssignments_length]
+theorem fw_ud_amount_considerations_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem fw_ud_amount_considerations_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem fw_ud_amount_considerations_truth_table_true_count : booleanTrueCount fw_ud_amount_considerations_truth_table = 1 := by decide
+theorem fw_ud_amount_considerations_truth_table_false_count : booleanFalseCount fw_ud_amount_considerations_truth_table = 127 := by decide
+
+def fw_ud_misconduct_reduction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [misconduct_contributed] =>
+        fw_ud_misconduct_reduction misconduct_contributed
+    | _ => false)
+theorem fw_ud_misconduct_reduction_truth_table_row_count : fw_ud_misconduct_reduction_truth_table.length = 2 := by simp [fw_ud_misconduct_reduction_truth_table, booleanAssignments_length]
+theorem fw_ud_misconduct_reduction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ud_misconduct_reduction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ud_misconduct_reduction_truth_table_true_count : booleanTrueCount fw_ud_misconduct_reduction_truth_table = 1 := by decide
+theorem fw_ud_misconduct_reduction_truth_table_false_count : booleanFalseCount fw_ud_misconduct_reduction_truth_table = 1 := by decide
+
+def fw_ud_excluded_hurt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [shock_distress_humiliation, analogous_hurt, manner_of_dismissal] =>
+        fw_ud_excluded_hurt shock_distress_humiliation analogous_hurt manner_of_dismissal
+    | _ => false)
+theorem fw_ud_excluded_hurt_truth_table_row_count : fw_ud_excluded_hurt_truth_table.length = 8 := by simp [fw_ud_excluded_hurt_truth_table, booleanAssignments_length]
+theorem fw_ud_excluded_hurt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_ud_excluded_hurt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_ud_excluded_hurt_truth_table_true_count : booleanTrueCount fw_ud_excluded_hurt_truth_table = 3 := by decide
+theorem fw_ud_excluded_hurt_truth_table_false_count : booleanFalseCount fw_ud_excluded_hurt_truth_table = 5 := by decide
+
+def fw_ud_instalments_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [order_391_3_or_392_1, instalments_specified] =>
+        fw_ud_instalments order_391_3_or_392_1 instalments_specified
+    | _ => false)
+theorem fw_ud_instalments_truth_table_row_count : fw_ud_instalments_truth_table.length = 4 := by simp [fw_ud_instalments_truth_table, booleanAssignments_length]
+theorem fw_ud_instalments_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_instalments_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_instalments_truth_table_true_count : booleanTrueCount fw_ud_instalments_truth_table = 1 := by decide
+theorem fw_ud_instalments_truth_table_false_count : booleanFalseCount fw_ud_instalments_truth_table = 3 := by decide
+
+def fw_ud_application_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [dismissed] =>
+        fw_ud_application dismissed
+    | _ => false)
+theorem fw_ud_application_truth_table_row_count : fw_ud_application_truth_table.length = 2 := by simp [fw_ud_application_truth_table, booleanAssignments_length]
+theorem fw_ud_application_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ud_application_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ud_application_truth_table_true_count : booleanTrueCount fw_ud_application_truth_table = 1 := by decide
+theorem fw_ud_application_truth_table_false_count : booleanFalseCount fw_ud_application_truth_table = 1 := by decide
+
+def fw_ud_extension_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exceptional_circumstances] =>
+        fw_ud_extension_power exceptional_circumstances
+    | _ => false)
+theorem fw_ud_extension_power_truth_table_row_count : fw_ud_extension_power_truth_table.length = 2 := by simp [fw_ud_extension_power_truth_table, booleanAssignments_length]
+theorem fw_ud_extension_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ud_extension_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ud_extension_power_truth_table_true_count : booleanTrueCount fw_ud_extension_power_truth_table = 1 := by decide
+theorem fw_ud_extension_power_truth_table_false_count : booleanFalseCount fw_ud_extension_power_truth_table = 1 := by decide
+
+def fw_ud_extension_considerations_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [reason_delay_considered, awareness_later_considered, dispute_actions_considered, prejudice_considered, merits_considered, fairness_considered] =>
+        fw_ud_extension_considerations reason_delay_considered awareness_later_considered dispute_actions_considered prejudice_considered merits_considered fairness_considered
+    | _ => false)
+theorem fw_ud_extension_considerations_truth_table_row_count : fw_ud_extension_considerations_truth_table.length = 64 := by simp [fw_ud_extension_considerations_truth_table, booleanAssignments_length]
+theorem fw_ud_extension_considerations_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_ud_extension_considerations_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_ud_extension_considerations_truth_table_true_count : booleanTrueCount fw_ud_extension_considerations_truth_table = 1 := by decide
+theorem fw_ud_extension_considerations_truth_table_false_count : booleanFalseCount fw_ud_extension_considerations_truth_table = 63 := by decide
+
+def fw_ud_fee_compliance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fee_prescribed, fee_satisfied] =>
+        fw_ud_fee_compliance fee_prescribed fee_satisfied
+    | _ => false)
+theorem fw_ud_fee_compliance_truth_table_row_count : fw_ud_fee_compliance_truth_table.length = 4 := by simp [fw_ud_fee_compliance_truth_table, booleanAssignments_length]
+theorem fw_ud_fee_compliance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ud_fee_compliance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ud_fee_compliance_truth_table_true_count : booleanTrueCount fw_ud_fee_compliance_truth_table = 3 := by decide
+theorem fw_ud_fee_compliance_truth_table_false_count : booleanFalseCount fw_ud_fee_compliance_truth_table = 1 := by decide
+
+def fw_ud_fee_regulations_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [fee, indexing, waiver_or_refund] =>
+        fw_ud_fee_regulations fee indexing waiver_or_refund
+    | _ => false)
+theorem fw_ud_fee_regulations_truth_table_row_count : fw_ud_fee_regulations_truth_table.length = 8 := by simp [fw_ud_fee_regulations_truth_table, booleanAssignments_length]
+theorem fw_ud_fee_regulations_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_ud_fee_regulations_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_ud_fee_regulations_truth_table_true_count : booleanTrueCount fw_ud_fee_regulations_truth_table = 7 := by decide
+theorem fw_ud_fee_regulations_truth_table_false_count : booleanFalseCount fw_ud_fee_regulations_truth_table = 1 := by decide
+
+def fw_ud_preliminary_decisions_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [timeliness_decided, protection_decided, code_decided, redundancy_decided] =>
+        fw_ud_preliminary_decisions timeliness_decided protection_decided code_decided redundancy_decided
+    | _ => false)
+theorem fw_ud_preliminary_decisions_truth_table_row_count : fw_ud_preliminary_decisions_truth_table.length = 16 := by simp [fw_ud_preliminary_decisions_truth_table, booleanAssignments_length]
+theorem fw_ud_preliminary_decisions_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_ud_preliminary_decisions_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_ud_preliminary_decisions_truth_table_true_count : booleanTrueCount fw_ud_preliminary_decisions_truth_table = 1 := by decide
+theorem fw_ud_preliminary_decisions_truth_table_false_count : booleanFalseCount fw_ud_preliminary_decisions_truth_table = 15 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

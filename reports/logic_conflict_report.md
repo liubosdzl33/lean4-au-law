@@ -3524,3 +3524,7 @@ and costs. Lean checks the 14-day costs boundary. The
 [local comparisons](fair_work_costs_bindings.json) identify differences
 in advice, representative costs and order breaches under the supplied
 bindings. These checks do not establish nationwide legal consistency.
+
+## Fair Work unfair dismissal
+
+The [unfair dismissal increment](../docs/FAIR_WORK_UNFAIR_DISMISSAL.md) adds 14 checks for protection, exclusions, overrides, remedies and preliminary decisions. These checks use supplied findings. The fixed-term avoidance and redundancy redeployment overlaps are intended statutory overrides.

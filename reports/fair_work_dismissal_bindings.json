@@ -1,0 +1,334 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-382.json",
+      "candidate_sha256": "c3e15f31389ad9e1a2a41e3bd2f18fce7cb754b4e5d247b6f6869c939cd51e56",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:d70f1a839c9f6c3f695d192a2b659b70d8e08edfccb37e641dd72e7af209cb15",
+      "reviewed_rule": "fw_ud_protected",
+      "reviewed_formula_sha256": "702850b63cbafbcffa787a86455224e2036a7e118119abcb0517bd919e2de53d",
+      "assumptions": "Assumes national system employee status. Income is measured under the statutory threshold test.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "agreement": false,
+            "award": false,
+            "income": true,
+            "period": true
+          },
+          "candidate_inputs": {
+            "employment_period_met": true,
+            "modern_award_covers": false,
+            "enterprise_agreement_applies": false,
+            "income_below_threshold": true
+          },
+          "reviewed_inputs": {
+            "employee": true,
+            "minimum_period": true,
+            "award_covers": false,
+            "agreement_applies": false,
+            "income_below_threshold": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "agreement": false,
+            "award": true,
+            "income": false,
+            "period": true
+          },
+          "candidate_inputs": {
+            "employment_period_met": true,
+            "modern_award_covers": true,
+            "enterprise_agreement_applies": false,
+            "income_below_threshold": false
+          },
+          "reviewed_inputs": {
+            "employee": true,
+            "minimum_period": true,
+            "award_covers": true,
+            "agreement_applies": false,
+            "income_below_threshold": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "agreement": false,
+            "award": true,
+            "income": true,
+            "period": true
+          },
+          "candidate_inputs": {
+            "employment_period_met": true,
+            "modern_award_covers": true,
+            "enterprise_agreement_applies": false,
+            "income_below_threshold": true
+          },
+          "reviewed_inputs": {
+            "employee": true,
+            "minimum_period": true,
+            "award_covers": true,
+            "agreement_applies": false,
+            "income_below_threshold": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "agreement": true,
+            "award": false,
+            "income": false,
+            "period": true
+          },
+          "candidate_inputs": {
+            "employment_period_met": true,
+            "modern_award_covers": false,
+            "enterprise_agreement_applies": true,
+            "income_below_threshold": false
+          },
+          "reviewed_inputs": {
+            "employee": true,
+            "minimum_period": true,
+            "award_covers": false,
+            "agreement_applies": true,
+            "income_below_threshold": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "agreement": true,
+            "award": false,
+            "income": true,
+            "period": true
+          },
+          "candidate_inputs": {
+            "employment_period_met": true,
+            "modern_award_covers": false,
+            "enterprise_agreement_applies": true,
+            "income_below_threshold": true
+          },
+          "reviewed_inputs": {
+            "employee": true,
+            "minimum_period": true,
+            "award_covers": false,
+            "agreement_applies": true,
+            "income_below_threshold": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "agreement": true,
+            "award": true,
+            "income": false,
+            "period": true
+          },
+          "candidate_inputs": {
+            "employment_period_met": true,
+            "modern_award_covers": true,
+            "enterprise_agreement_applies": true,
+            "income_below_threshold": false
+          },
+          "reviewed_inputs": {
+            "employee": true,
+            "minimum_period": true,
+            "award_covers": true,
+            "agreement_applies": true,
+            "income_below_threshold": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-385.json",
+      "candidate_sha256": "bee021de3281a44f233f0a58edd4480483fcd0473a84683fbd7ee1595bc40b17",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:9f5edac6c9e818fc296de7f02b7ca3a2663c6d9ee4e53a31150de90a6a8256af",
+      "reviewed_rule": "fw_ud_unfair",
+      "reviewed_formula_sha256": "6ffeb9a94c826d98476a8b6e1d6296e24fa0c54cbfa8a7bbd2e25db4f72b6a41",
+      "assumptions": "All values represent the FWC findings required by section 385.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-386-3.json",
+      "candidate_sha256": "764d07902935bc697961f074c905a2058f6fb0255ae0b697e4ed8ed2b4e8e490",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:82efa21f43b10d42fa8e57335cf6cd4b60d36d7d17b5606afff3def64cee80b8",
+      "reviewed_rule": "fw_ud_avoidance",
+      "reviewed_formula_sha256": "3cc11509b3e588f5138594a75b4e0f38f569a85bf1d84f4117e0ab61db2d423f",
+      "assumptions": "The candidate has no contract-kind test. The reviewed rule requires a contract of the kind in subsection 386(2)(a).",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "contract": false,
+            "purpose": true
+          },
+          "candidate_inputs": {
+            "substantial_purpose_to_avoid_obligations": true
+          },
+          "reviewed_inputs": {
+            "contract_2a": false,
+            "substantial_avoidance_purpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-388-2.json",
+      "candidate_sha256": "0fb44a62ba01bc2af93760e75c19bd9c1379379dd27504ac4f9dc67b1ca20dc0",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:2eb97e546b597eb54a0caaea61b40b4bed9b3ff691029a156ca0fa64c2957987",
+      "reviewed_rule": "fw_ud_code_consistent",
+      "reviewed_formula_sha256": "23f640fc9cf6175149587f05bdafec0ce0130368caaeb1c0d62d3d95faef9141",
+      "assumptions": "Small-business status is evaluated at the earlier of notice and immediately before dismissal.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-389-1.json",
+      "candidate_sha256": "2b3efb1f36c8fd82c5b3c95bdd1736f13546a5fbf4c0bfc5b20da12bbb956d7f",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:aec8b98c7e65208c370029bf70cac785f74fecc309310cabf3f592f5a050afcb",
+      "reviewed_rule": "fw_ud_redundancy_base",
+      "reviewed_formula_sha256": "50d6147108e48b0d3b9feadc34472b2801ee6a52ff3edd88fd7d2b946ac0e980",
+      "assumptions": "Operational changes mean the job is no longer required due to operational changes. Section 389(2) remains separate.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-389-2.json",
+      "candidate_sha256": "840930b8c4d381d6ad0a76b802d2e1cc11933f856f199ff56fd829bc65a9eb86",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:aec8b98c7e65208c370029bf70cac785f74fecc309310cabf3f592f5a050afcb",
+      "reviewed_rule": "fw_ud_redeployment",
+      "reviewed_formula_sha256": "3cb367156a838c59cbb5da3e355e8b8bbbdcdb3813b87f32f721eca9ec5e3b89",
+      "assumptions": "Assumes the same reasonableness finding for both possible destinations. The reviewed flags each include reasonableness.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "associated": false,
+            "employer": true,
+            "reasonable": false
+          },
+          "candidate_inputs": {
+            "redeployment_possible": true,
+            "reasonable_in_circumstances": false
+          },
+          "reviewed_inputs": {
+            "reasonable_employer": true,
+            "reasonable_associated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "associated": true,
+            "employer": false,
+            "reasonable": false
+          },
+          "candidate_inputs": {
+            "redeployment_possible": true,
+            "reasonable_in_circumstances": false
+          },
+          "reviewed_inputs": {
+            "reasonable_employer": false,
+            "reasonable_associated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "associated": true,
+            "employer": true,
+            "reasonable": false
+          },
+          "candidate_inputs": {
+            "redeployment_possible": true,
+            "reasonable_in_circumstances": false
+          },
+          "reviewed_inputs": {
+            "reasonable_employer": true,
+            "reasonable_associated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-390-1.json",
+      "candidate_sha256": "6001491111631b66a5ee4e6cc82d527225db3b33e8d388be93122e86ad20fc83",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:d33bd9ce389a340c3f1e9beac4022fadd789055d3a06e321d5ecf27806d7012c",
+      "reviewed_rule": "fw_ud_remedy_power",
+      "reviewed_formula_sha256": "babf2d0bbbd77305686ca6392e8dbb9ec5edc7ba186f9d0e3983711cc9ac6217",
+      "assumptions": "Protection is measured at dismissal. Section 390(2) application requirement is separate.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-390-3.json",
+      "candidate_sha256": "6aca73346e7e71aaf4b6bd3024847b1eda782f65d73ada30cf995d02bf423f0f",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:d33bd9ce389a340c3f1e9beac4022fadd789055d3a06e321d5ecf27806d7012c",
+      "reviewed_rule": "fw_ud_compensation_gate",
+      "reviewed_formula_sha256": "fd0b7db90845d9cec6b06b7ef97c25fbd9f042a88af7b11d021677462c9c5ac1",
+      "assumptions": "Both are FWC judgments. The separate section 390(1) and (2) requirements are assumed.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "24cca6734816f6599e16ddd2a21e2617b20582be59c7255356af0a4abeea3f56"
+}

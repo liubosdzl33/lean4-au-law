@@ -18377,6 +18377,506 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 378 concerns costs orders under section 375B or 376."
+    },
+    {
+      "id": "dismissal-protected-needs-period",
+      "variables": [
+        "employee",
+        "minimum_period",
+        "award_covers",
+        "agreement_applies",
+        "income_below_threshold"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_protected",
+          "inputs": {
+            "employee": {
+              "var": "employee"
+            },
+            "minimum_period": {
+              "var": "minimum_period"
+            },
+            "award_covers": {
+              "var": "award_covers"
+            },
+            "agreement_applies": {
+              "var": "agreement_applies"
+            },
+            "income_below_threshold": {
+              "var": "income_below_threshold"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "minimum_period"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 382 requires the minimum employment period."
+    },
+    {
+      "id": "dismissal-protected-needs-alternative",
+      "variables": [
+        "employee",
+        "minimum_period",
+        "award_covers",
+        "agreement_applies",
+        "income_below_threshold"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_protected",
+          "inputs": {
+            "employee": {
+              "var": "employee"
+            },
+            "minimum_period": {
+              "var": "minimum_period"
+            },
+            "award_covers": {
+              "var": "award_covers"
+            },
+            "agreement_applies": {
+              "var": "agreement_applies"
+            },
+            "income_below_threshold": {
+              "var": "income_below_threshold"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "award_covers"
+            }
+          },
+          {
+            "not": {
+              "var": "agreement_applies"
+            }
+          },
+          {
+            "not": {
+              "var": "income_below_threshold"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 382 requires at least one of the award, agreement or income alternatives."
+    },
+    {
+      "id": "dismissal-casual-needs-expectation",
+      "variables": [
+        "regular_casual",
+        "reasonable_expectation_regular_systematic"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_casual_counts",
+          "inputs": {
+            "regular_casual": {
+              "var": "regular_casual"
+            },
+            "reasonable_expectation_regular_systematic": {
+              "var": "reasonable_expectation_regular_systematic"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reasonable_expectation_regular_systematic"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "For casual service to count under section 384(2)(a), the reasonable expectation is required."
+    },
+    {
+      "id": "dismissal-transfer-exclusion",
+      "variables": [
+        "transferring_employee",
+        "not_associated_at_transfer",
+        "prior_written_nonrecognition"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_old_service_excluded",
+          "inputs": {
+            "transferring_employee": {
+              "var": "transferring_employee"
+            },
+            "not_associated_at_transfer": {
+              "var": "not_associated_at_transfer"
+            },
+            "prior_written_nonrecognition": {
+              "var": "prior_written_nonrecognition"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "prior_written_nonrecognition"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The old-service exclusion requires prior written notification."
+    },
+    {
+      "id": "dismissal-unfair-redundancy",
+      "variables": [
+        "fwc_satisfied_dismissed",
+        "harsh_unjust_unreasonable",
+        "code_consistent",
+        "genuine_redundancy"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_unfair",
+          "inputs": {
+            "fwc_satisfied_dismissed": {
+              "var": "fwc_satisfied_dismissed"
+            },
+            "harsh_unjust_unreasonable": {
+              "var": "harsh_unjust_unreasonable"
+            },
+            "code_consistent": {
+              "var": "code_consistent"
+            },
+            "genuine_redundancy": {
+              "var": "genuine_redundancy"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "genuine_redundancy"
+      },
+      "expect": "disjoint",
+      "interpretation": "Genuine redundancy defeats unfair dismissal under section 385."
+    },
+    {
+      "id": "dismissal-fixed-and-avoidance",
+      "variables": [
+        "specified_period_task_season",
+        "ended_as_specified",
+        "contract_2a",
+        "substantial_avoidance_purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_fixed_end",
+          "inputs": {
+            "specified_period_task_season": {
+              "var": "specified_period_task_season"
+            },
+            "ended_as_specified": {
+              "var": "ended_as_specified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fw_ud_avoidance",
+          "inputs": {
+            "contract_2a": {
+              "var": "contract_2a"
+            },
+            "substantial_avoidance_purpose": {
+              "var": "substantial_avoidance_purpose"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 386(3) can displace the fixed-term exclusion when its conditions hold."
+    },
+    {
+      "id": "dismissal-avoidance-needs-contract",
+      "variables": [
+        "contract_2a",
+        "substantial_avoidance_purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_avoidance",
+          "inputs": {
+            "contract_2a": {
+              "var": "contract_2a"
+            },
+            "substantial_avoidance_purpose": {
+              "var": "substantial_avoidance_purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "contract_2a"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The anti-avoidance provision requires the contract kind in section 386(2)(a)."
+    },
+    {
+      "id": "dismissal-warning-for-performance",
+      "variables": [
+        "reason_considered",
+        "notification_considered",
+        "response_considered",
+        "support_refusal_considered",
+        "performance_related",
+        "warning_considered",
+        "size_impact_considered",
+        "hr_absence_impact_considered",
+        "other_relevant_considered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_considerations",
+          "inputs": {
+            "reason_considered": {
+              "var": "reason_considered"
+            },
+            "notification_considered": {
+              "var": "notification_considered"
+            },
+            "response_considered": {
+              "var": "response_considered"
+            },
+            "support_refusal_considered": {
+              "var": "support_refusal_considered"
+            },
+            "performance_related": {
+              "var": "performance_related"
+            },
+            "warning_considered": {
+              "var": "warning_considered"
+            },
+            "size_impact_considered": {
+              "var": "size_impact_considered"
+            },
+            "hr_absence_impact_considered": {
+              "var": "hr_absence_impact_considered"
+            },
+            "other_relevant_considered": {
+              "var": "other_relevant_considered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "performance_related"
+          },
+          {
+            "not": {
+              "var": "warning_considered"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 387 requires consideration of the warning matter where dismissal relates to performance."
+    },
+    {
+      "id": "dismissal-code-needs-small",
+      "variables": [
+        "small_at_earlier_time",
+        "code_complied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_code_consistent",
+          "inputs": {
+            "small_at_earlier_time": {
+              "var": "small_at_earlier_time"
+            },
+            "code_complied": {
+              "var": "code_complied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "small_at_earlier_time"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 388 requires small-business status at the earlier relevant time."
+    },
+    {
+      "id": "dismissal-redundancy-redeployment",
+      "variables": [
+        "job_not_required_due_operational_change",
+        "consultation_obligations_complied",
+        "reasonable_employer",
+        "reasonable_associated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_redundancy_base",
+          "inputs": {
+            "job_not_required_due_operational_change": {
+              "var": "job_not_required_due_operational_change"
+            },
+            "consultation_obligations_complied": {
+              "var": "consultation_obligations_complied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fw_ud_redeployment",
+          "inputs": {
+            "reasonable_employer": {
+              "var": "reasonable_employer"
+            },
+            "reasonable_associated": {
+              "var": "reasonable_associated"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 389(2) overrides the base test where reasonable redeployment exists."
+    },
+    {
+      "id": "dismissal-remedy-needs-application",
+      "variables": [
+        "protected_at_dismissal",
+        "unfairly_dismissed",
+        "application_394"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_ud_remedy_power",
+              "inputs": {
+                "protected_at_dismissal": {
+                  "var": "protected_at_dismissal"
+                },
+                "unfairly_dismissed": {
+                  "var": "unfairly_dismissed"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "fw_ud_application_required",
+              "inputs": {
+                "application_394": {
+                  "var": "application_394"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "application_394"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 390(2) requires an application under section 394."
+    },
+    {
+      "id": "dismissal-compensation-needs-reinstatement-finding",
+      "variables": [
+        "reinstatement_inappropriate",
+        "compensation_appropriate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_compensation_gate",
+          "inputs": {
+            "reinstatement_inappropriate": {
+              "var": "reinstatement_inappropriate"
+            },
+            "compensation_appropriate": {
+              "var": "compensation_appropriate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reinstatement_inappropriate"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 390(3) requires reinstatement to be inappropriate."
+    },
+    {
+      "id": "dismissal-extension-exceptional",
+      "variables": [
+        "exceptional_circumstances"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_extension_power",
+          "inputs": {
+            "exceptional_circumstances": {
+              "var": "exceptional_circumstances"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "exceptional_circumstances"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An extension under section 394(3) requires exceptional circumstances."
+    },
+    {
+      "id": "dismissal-preliminary-decisions",
+      "variables": [
+        "timeliness_decided",
+        "protection_decided",
+        "code_decided",
+        "redundancy_decided"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_ud_preliminary_decisions",
+          "inputs": {
+            "timeliness_decided": {
+              "var": "timeliness_decided"
+            },
+            "protection_decided": {
+              "var": "protection_decided"
+            },
+            "code_decided": {
+              "var": "code_decided"
+            },
+            "redundancy_decided": {
+              "var": "redundancy_decided"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "timeliness_decided"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 396 requires the Commission to decide timeliness before considering the merits."
     }
   ]
 }

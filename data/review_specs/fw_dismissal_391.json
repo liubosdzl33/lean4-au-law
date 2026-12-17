@@ -1,0 +1,166 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "391",
+  "provision_key": "v3:d53fae2f3cc4130bb5142a11ad864d77b730e8175f0dbe444767240ad929fed9",
+  "provision_sha256": "c5fd93eb25f676780085377d9cf4957e9404bd1626db0b09e3548ce61a9737d0",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "391(1)": {
+      "start": 44,
+      "end": 464,
+      "sha256": "3d9e58d1530008a04dba6b2be48c1ef9d2a1847d319aaee209e63c00651bc0d5"
+    },
+    "391(1A)": {
+      "start": 465,
+      "end": 1122,
+      "sha256": "23d3fd72c218344a283a13c3addd83e8ba81faa9a0b8a7558447214f150a7a7b"
+    },
+    "391(2)": {
+      "start": 1123,
+      "end": 1503,
+      "sha256": "61870836c81ca22803e9324e3506be525dba93b214ce942dbfe312f963bc491f"
+    },
+    "391(3)": {
+      "start": 1504,
+      "end": 1809,
+      "sha256": "266ef1adee55d3ee2b23259a84a7b27a19816386e4d590aba96ef708fb68d686"
+    },
+    "391(4)": {
+      "start": 1810,
+      "end": 2279,
+      "sha256": "cc646b101e4e63c5327790adb5d35d4ff4b5baba50d30ce131e9791b31d0e534"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_reinstatement_original",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer_at_dismissal",
+        "original_position",
+        "no_less_favourable_other"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_at_dismissal"
+          },
+          {
+            "or": [
+              {
+                "var": "original_position"
+              },
+              {
+                "var": "no_less_favourable_other"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The employer at dismissal reinstates to the original position or another on no less favourable terms.",
+      "passage_ids": [
+        "391(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_associated_reinstatement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "original_position_gone",
+        "associated_position"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "original_position_gone"
+          },
+          {
+            "var": "associated_position"
+          }
+        ]
+      },
+      "review_note": "An associated entity may be ordered to appoint where the original position no longer exists with the original employer and that position or an equivalent is with the associated entity.",
+      "passage_ids": [
+        "391(1A)"
+      ]
+    },
+    {
+      "id": "fw_ud_continuity_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reinstatement_order",
+        "appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reinstatement_order"
+          },
+          {
+            "var": "appropriate"
+          }
+        ]
+      },
+      "review_note": "Following a reinstatement order, the FWC may make appropriate continuity and continuous-service orders.",
+      "passage_ids": [
+        "391(2)"
+      ]
+    },
+    {
+      "id": "fw_ud_lost_pay_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "reinstatement_order",
+        "appropriate",
+        "dismissal_related_loss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reinstatement_order"
+          },
+          {
+            "var": "appropriate"
+          },
+          {
+            "var": "dismissal_related_loss"
+          }
+        ]
+      },
+      "review_note": "Following reinstatement, the FWC may order appropriate payment for remuneration lost or likely lost because of dismissal.",
+      "passage_ids": [
+        "391(3)"
+      ]
+    },
+    {
+      "id": "fw_ud_lost_pay_considerations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "earned_before_order",
+        "considered_likely_after_order"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earned_before_order"
+          },
+          {
+            "var": "considered_likely_after_order"
+          }
+        ]
+      },
+      "review_note": "In determining lost pay the FWC must consider remuneration earned between dismissal and order and reasonably likely earnings between order and reinstatement.",
+      "passage_ids": [
+        "391(4)"
+      ]
+    }
+  ]
+}

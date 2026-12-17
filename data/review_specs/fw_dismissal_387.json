@@ -1,0 +1,76 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "387",
+  "provision_key": "v3:7a011e1a9ea0df9d2a5f9e47e36b4c51dda17dc368754e50a5effbc11fc1de9f",
+  "provision_sha256": "a2865866f7a9155ced03d4b8ea5a4bf584d5ded4f396c5cd1631fa71ed284357",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "387": {
+      "start": 0,
+      "end": 1483,
+      "sha256": "a2865866f7a9155ced03d4b8ea5a4bf584d5ded4f396c5cd1631fa71ed284357"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_considerations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "reason_considered",
+        "notification_considered",
+        "response_considered",
+        "support_refusal_considered",
+        "performance_related",
+        "warning_considered",
+        "size_impact_considered",
+        "hr_absence_impact_considered",
+        "other_relevant_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reason_considered"
+          },
+          {
+            "var": "notification_considered"
+          },
+          {
+            "var": "response_considered"
+          },
+          {
+            "var": "support_refusal_considered"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "performance_related"
+                }
+              },
+              {
+                "var": "warning_considered"
+              }
+            ]
+          },
+          {
+            "var": "size_impact_considered"
+          },
+          {
+            "var": "hr_absence_impact_considered"
+          },
+          {
+            "var": "other_relevant_considered"
+          }
+        ]
+      },
+      "review_note": "The FWC must take account of each listed matter, including prior warning if the dismissal relates to unsatisfactory performance. These flags mean matters considered, not findings in favour of either party.",
+      "passage_ids": [
+        "387"
+      ]
+    }
+  ]
+}

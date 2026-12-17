@@ -1,0 +1,50 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "396",
+  "provision_key": "v3:436104392bd62a3bbbe2bcc74b7ea207f06cd2fb93baa72d125c80434de6ffa8",
+  "provision_sha256": "cd81d62ba852d70105df7e5025b0f553285e5cae0412ea76e9d89f2f49c9852f",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "396": {
+      "start": 0,
+      "end": 491,
+      "sha256": "cd81d62ba852d70105df7e5025b0f553285e5cae0412ea76e9d89f2f49c9852f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_preliminary_decisions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "timeliness_decided",
+        "protection_decided",
+        "code_decided",
+        "redundancy_decided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "timeliness_decided"
+          },
+          {
+            "var": "protection_decided"
+          },
+          {
+            "var": "code_decided"
+          },
+          {
+            "var": "redundancy_decided"
+          }
+        ]
+      },
+      "review_note": "Before considering merits the FWC must decide timeliness, protection, Code consistency and genuine redundancy. The decisions need not be favourable to the applicant.",
+      "passage_ids": [
+        "396"
+      ]
+    }
+  ]
+}

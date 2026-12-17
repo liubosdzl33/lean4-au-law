@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:08:08.076738+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "390",
+  "provision_key": "v3:d33bd9ce389a340c3f1e9beac4022fadd789055d3a06e321d5ecf27806d7012c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 4 — Remedies for unfair dismissal / section 390 When the FWC may order remedy for unfair dismissal",
+  "extractor_version": 5,
+  "provision_sha256": "4d425c2d91205a0b15aa25965f65ff8f0218b711508a4ff93f297ff4edee79c8",
+  "focus": "3",
+  "focus_span": {
+    "start": 462,
+    "end": 812,
+    "sha256": "eeefdda0ba543384ff9a030dde8092b18308c9caec995f75a01cc8f4126f2c73"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for compensation.",
+  "usage": {
+    "elapsed_ms": 1481.26,
+    "prompt_sha256": "77daa13673e357a28a8b37193ae32ba84313f0f3d61cef0fd613a0451bf74aa6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 391,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 105,
+    "load_duration_ns": 131316735
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1481.26,
+        "prompt_sha256": "77daa13673e357a28a8b37193ae32ba84313f0f3d61cef0fd613a0451bf74aa6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 391,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 105,
+        "load_duration_ns": 131316735
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "compensation_ordered",
+    "meaning": "true means the FWC orders the payment of compensation to the person",
+    "inputs": [
+      "reinstatement_inappropriate",
+      "compensation_appropriate"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reinstatement_inappropriate",
+          "value": true
+        },
+        {
+          "input": "compensation_appropriate",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "procedural_matters_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reinstatement_inappropriate"
+      },
+      {
+        "var": "compensation_appropriate"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 462,
+    "end": 730,
+    "sha256": "d9ec75da208535c5c8ca4c68ae34c8df5b444291d7aead2338c952c3f73bcfef"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

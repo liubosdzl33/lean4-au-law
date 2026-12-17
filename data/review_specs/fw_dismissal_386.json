@@ -1,0 +1,152 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "386",
+  "provision_key": "v3:82efa21f43b10d42fa8e57335cf6cd4b60d36d7d17b5606afff3def64cee80b8",
+  "provision_sha256": "38fa625a3c294e36ff77df77d90323d369366544eae372569a015902ef5fbc8f",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "386(1)": {
+      "start": 25,
+      "end": 325,
+      "sha256": "bcf54225a5e2defab614e87a186684ae3868ec24ebd2fc5ddb87d02fd2aab3dd"
+    },
+    "386(2)": {
+      "start": 326,
+      "end": 1164,
+      "sha256": "cb3886e8740425aa05e18af6638c426f6c30a953beb2eff9758bf6dde5dd89fe"
+    },
+    "386(3)": {
+      "start": 1165,
+      "end": 1469,
+      "sha256": "442fd8e68f5978ab97d78dd252c87d3f2e63a28ea1820aab08a815424c06f209"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_termination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer_initiative_termination",
+        "forced_resignation_due_to_employer_conduct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employer_initiative_termination"
+          },
+          {
+            "var": "forced_resignation_due_to_employer_conduct"
+          }
+        ]
+      },
+      "review_note": "Dismissal includes employer-initiated termination or resignation forced by employer conduct or a course of conduct.",
+      "passage_ids": [
+        "386(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_fixed_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "specified_period_task_season",
+        "ended_as_specified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_period_task_season"
+          },
+          {
+            "var": "ended_as_specified"
+          }
+        ]
+      },
+      "review_note": "A specified period, task or season ending as specified is excluded, subject to subsection (3).",
+      "passage_ids": [
+        "386(2)"
+      ]
+    },
+    {
+      "id": "fw_ud_training_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "training_arrangement",
+        "specified_or_training_limited",
+        "ended_at_training_end"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "training_arrangement"
+          },
+          {
+            "var": "specified_or_training_limited"
+          },
+          {
+            "var": "ended_at_training_end"
+          }
+        ]
+      },
+      "review_note": "The training exclusion requires a training arrangement, employment for a specified period or limited to the training duration, and termination at the end of training.",
+      "passage_ids": [
+        "386(2)"
+      ]
+    },
+    {
+      "id": "fw_ud_demotion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "demoted",
+        "no_significant_reduction",
+        "remains_same_employer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "demoted"
+          },
+          {
+            "var": "no_significant_reduction"
+          },
+          {
+            "var": "remains_same_employer"
+          }
+        ]
+      },
+      "review_note": "A demotion without significant reduction in remuneration or duties is excluded if the person remains employed by the demoting employer.",
+      "passage_ids": [
+        "386(2)"
+      ]
+    },
+    {
+      "id": "fw_ud_avoidance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "contract_2a",
+        "substantial_avoidance_purpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contract_2a"
+          },
+          {
+            "var": "substantial_avoidance_purpose"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) does not apply where a contract of the kind in (2)(a) has a substantial purpose of avoiding Part 3-2 obligations.",
+      "passage_ids": [
+        "386(3)"
+      ]
+    }
+  ]
+}

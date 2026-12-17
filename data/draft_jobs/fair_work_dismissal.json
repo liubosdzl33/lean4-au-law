@@ -1,0 +1,97 @@
+{
+  "jobs": [
+    {
+      "name": "dismissal-382",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:d70f1a839c9f6c3f695d192a2b659b70d8e08edfccb37e641dd72e7af209cb15",
+      "focus": "",
+      "task": "Identify the alternatives for protection from unfair dismissal."
+    },
+    {
+      "name": "dismissal-383",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b42b24893695610735083651103cdfcf6efe82d05dcc76a01e501c0a2bfb78bf",
+      "focus": "",
+      "task": "Identify the minimum employment periods and timing."
+    },
+    {
+      "name": "dismissal-384-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:415ee713050b481a9d46ba7fbceff843d5fcbf04a5362abf9dbaddde7105bf1c",
+      "focus": "2",
+      "task": "Identify the exclusions from continuous service for casuals and transfers."
+    },
+    {
+      "name": "dismissal-385",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:9f5edac6c9e818fc296de7f02b7ca3a2663c6d9ee4e53a31150de90a6a8256af",
+      "focus": "",
+      "task": "Identify the elements of unfair dismissal."
+    },
+    {
+      "name": "dismissal-386-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:82efa21f43b10d42fa8e57335cf6cd4b60d36d7d17b5606afff3def64cee80b8",
+      "focus": "1",
+      "task": "Identify employer-initiated termination and forced resignation."
+    },
+    {
+      "name": "dismissal-386-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:82efa21f43b10d42fa8e57335cf6cd4b60d36d7d17b5606afff3def64cee80b8",
+      "focus": "2",
+      "task": "Identify exclusions from the meaning of dismissed."
+    },
+    {
+      "name": "dismissal-386-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:82efa21f43b10d42fa8e57335cf6cd4b60d36d7d17b5606afff3def64cee80b8",
+      "focus": "3",
+      "task": "Identify the anti-avoidance exception."
+    },
+    {
+      "name": "dismissal-387",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7a011e1a9ea0df9d2a5f9e47e36b4c51dda17dc368754e50a5effbc11fc1de9f",
+      "focus": "",
+      "task": "Identify the matters the FWC must consider."
+    },
+    {
+      "name": "dismissal-388-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:2eb97e546b597eb54a0caaea61b40b4bed9b3ff691029a156ca0fa64c2957987",
+      "focus": "2",
+      "task": "Identify consistency with the Small Business Fair Dismissal Code."
+    },
+    {
+      "name": "dismissal-389-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:aec8b98c7e65208c370029bf70cac785f74fecc309310cabf3f592f5a050afcb",
+      "focus": "1",
+      "task": "Identify the conditions for genuine redundancy."
+    },
+    {
+      "name": "dismissal-389-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:aec8b98c7e65208c370029bf70cac785f74fecc309310cabf3f592f5a050afcb",
+      "focus": "2",
+      "task": "Identify the redeployment limit."
+    },
+    {
+      "name": "dismissal-390-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:d33bd9ce389a340c3f1e9beac4022fadd789055d3a06e321d5ecf27806d7012c",
+      "focus": "1",
+      "task": "Identify when the FWC may order a remedy."
+    },
+    {
+      "name": "dismissal-390-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:d33bd9ce389a340c3f1e9beac4022fadd789055d3a06e321d5ecf27806d7012c",
+      "focus": "3",
+      "task": "Identify the conditions for compensation."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

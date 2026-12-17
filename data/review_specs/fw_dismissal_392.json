@@ -1,0 +1,178 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "392",
+  "provision_key": "v3:a33a8d95eb654ece97d9405f91c33b8a7676c0f6ae5eef93862b2237c4ef8583",
+  "provision_sha256": "8c545acefdbb2fd1e07f0cb0ffe59c4d8554c367d9c102648a9203e17f367cf1",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "392(1)": {
+      "start": 37,
+      "end": 253,
+      "sha256": "f852da5a334860c76004f52371edad048563a5a97bf27763db848baaec52913d"
+    },
+    "392(2)": {
+      "start": 254,
+      "end": 1234,
+      "sha256": "c45a79311e8033930994afd418c8e56530ff5ce770df15602692a6b3c35c90ec"
+    },
+    "392(3)": {
+      "start": 1235,
+      "end": 1517,
+      "sha256": "85771c2e5ebd29451ed5b18f642460bf88a4bd872d7896393895b2d3e1821b69"
+    },
+    "392(4)": {
+      "start": 1518,
+      "end": 1787,
+      "sha256": "13ecade94a3e3ebc115b6ef0064c52c987b36da99894d5c352a9c6fd4378ce01"
+    },
+    "392(5)": {
+      "start": 1788,
+      "end": 2031,
+      "sha256": "917e2b9af2f948a437467ea54dd23596bfddba77a08ad841af54dc197b5abb3a"
+    },
+    "392(6)": {
+      "start": 2032,
+      "end": 2565,
+      "sha256": "6381de4ade3cb3248b52684c5e029977750e1d958bdb31b192a0ef14c05c8247"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_compensation_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 26,
+      "unit": "weeks",
+      "review_note": "The remuneration calculation uses the 26 weeks immediately before dismissal.",
+      "passage_ids": [
+        "392(6)"
+      ]
+    },
+    {
+      "id": "fw_ud_threshold_divisor",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "ratio_denominator",
+      "review_note": "The cap is also limited to half the high income threshold immediately before dismissal.",
+      "passage_ids": [
+        "392(5)"
+      ]
+    },
+    {
+      "id": "fw_ud_compensation_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer_at_dismissal",
+        "in_lieu_reinstatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_at_dismissal"
+          },
+          {
+            "var": "in_lieu_reinstatement"
+          }
+        ]
+      },
+      "review_note": "Compensation is paid by the employer at dismissal in lieu of reinstatement.",
+      "passage_ids": [
+        "392(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_amount_considerations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "viability",
+        "service",
+        "counterfactual_pay",
+        "mitigation",
+        "earned_after_dismissal",
+        "likely_after_order",
+        "other_relevant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "viability"
+          },
+          {
+            "var": "service"
+          },
+          {
+            "var": "counterfactual_pay"
+          },
+          {
+            "var": "mitigation"
+          },
+          {
+            "var": "earned_after_dismissal"
+          },
+          {
+            "var": "likely_after_order"
+          },
+          {
+            "var": "other_relevant"
+          }
+        ]
+      },
+      "review_note": "The FWC must consider all circumstances including enterprise viability, service, likely remuneration, mitigation, past and prospective earnings and other relevant matters. Flags denote consideration.",
+      "passage_ids": [
+        "392(2)"
+      ]
+    },
+    {
+      "id": "fw_ud_misconduct_reduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "misconduct_contributed"
+      ],
+      "formula": {
+        "var": "misconduct_contributed"
+      },
+      "review_note": "If satisfied misconduct contributed to the dismissal decision, the FWC must reduce the otherwise ordered amount by an appropriate amount.",
+      "passage_ids": [
+        "392(3)"
+      ]
+    },
+    {
+      "id": "fw_ud_excluded_hurt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "shock_distress_humiliation",
+        "analogous_hurt",
+        "manner_of_dismissal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "shock_distress_humiliation"
+              },
+              {
+                "var": "analogous_hurt"
+              }
+            ]
+          },
+          {
+            "var": "manner_of_dismissal"
+          }
+        ]
+      },
+      "review_note": "Compensation must exclude shock, distress, humiliation or analogous hurt caused by the manner of dismissal.",
+      "passage_ids": [
+        "392(4)"
+      ]
+    }
+  ]
+}

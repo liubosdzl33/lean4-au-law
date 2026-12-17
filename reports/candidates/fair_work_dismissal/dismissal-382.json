@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:05:29.797658+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "382",
+  "provision_key": "v3:d70f1a839c9f6c3f695d192a2b659b70d8e08edfccb37e641dd72e7af209cb15",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 2 — Protection from unfair dismissal / section 382 When a person is protected from unfair dismissal",
+  "extractor_version": 5,
+  "provision_sha256": "040e6a33516471437dbf1d61da7af55edc344a2a80a4bae3800693312ddba7cd",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 627,
+    "sha256": "040e6a33516471437dbf1d61da7af55edc344a2a80a4bae3800693312ddba7cd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the alternatives for protection from unfair dismissal.",
+  "usage": {
+    "elapsed_ms": 2700.45,
+    "prompt_sha256": "5dc53169666ecace80f201d009a00b437781f4191cb5582cebd6afe8487eeae5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 464,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 241,
+    "load_duration_ns": 129448826
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2700.45,
+        "prompt_sha256": "5dc53169666ecace80f201d009a00b437781f4191cb5582cebd6afe8487eeae5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 464,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 241,
+        "load_duration_ns": 129448826
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "protection_from_unfair_dismissal",
+    "meaning": "true means the person is eligible for protection under section 382",
+    "inputs": [
+      "employment_period_met",
+      "modern_award_covers",
+      "enterprise_agreement_applies",
+      "income_below_threshold"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employment_period_met",
+          "value": true
+        },
+        {
+          "input": "modern_award_covers",
+          "value": true
+        },
+        {
+          "input": "enterprise_agreement_applies",
+          "value": true
+        },
+        {
+          "input": "income_below_threshold",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "does not model the definition of 'employee' or 'employer'",
+      "does not model the calculation of 'high income threshold'",
+      "does not model the definition of 'modern award' or 'enterprise agreement'",
+      "does not model the conditions under which an agreement applies to a person"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "employment_period_met"
+      },
+      {
+        "var": "modern_award_covers"
+      },
+      {
+        "var": "enterprise_agreement_applies"
+      },
+      {
+        "var": "income_below_threshold"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 627,
+    "sha256": "040e6a33516471437dbf1d61da7af55edc344a2a80a4bae3800693312ddba7cd"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

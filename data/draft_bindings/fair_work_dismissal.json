@@ -1,0 +1,242 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-382.json",
+      "reviewed_rule": "fw_ud_protected",
+      "variables": [
+        "agreement",
+        "award",
+        "income",
+        "period"
+      ],
+      "candidate_bindings": {
+        "employment_period_met": {
+          "var": "period"
+        },
+        "modern_award_covers": {
+          "var": "award"
+        },
+        "enterprise_agreement_applies": {
+          "var": "agreement"
+        },
+        "income_below_threshold": {
+          "var": "income"
+        }
+      },
+      "reviewed_bindings": {
+        "employee": true,
+        "minimum_period": {
+          "var": "period"
+        },
+        "award_covers": {
+          "var": "award"
+        },
+        "agreement_applies": {
+          "var": "agreement"
+        },
+        "income_below_threshold": {
+          "var": "income"
+        }
+      },
+      "assumptions": "Assumes national system employee status. Income is measured under the statutory threshold test."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-385.json",
+      "reviewed_rule": "fw_ud_unfair",
+      "variables": [
+        "code",
+        "dismissed",
+        "harsh",
+        "redundancy"
+      ],
+      "candidate_bindings": {
+        "dismissed": {
+          "var": "dismissed"
+        },
+        "harsh_unjust_unreasonable": {
+          "var": "harsh"
+        },
+        "not_consistent_with_code": {
+          "not": {
+            "var": "code"
+          }
+        },
+        "not_genuine_redundancy": {
+          "not": {
+            "var": "redundancy"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "fwc_satisfied_dismissed": {
+          "var": "dismissed"
+        },
+        "harsh_unjust_unreasonable": {
+          "var": "harsh"
+        },
+        "code_consistent": {
+          "var": "code"
+        },
+        "genuine_redundancy": {
+          "var": "redundancy"
+        }
+      },
+      "assumptions": "All values represent the FWC findings required by section 385."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-386-3.json",
+      "reviewed_rule": "fw_ud_avoidance",
+      "variables": [
+        "contract",
+        "purpose"
+      ],
+      "candidate_bindings": {
+        "substantial_purpose_to_avoid_obligations": {
+          "var": "purpose"
+        }
+      },
+      "reviewed_bindings": {
+        "contract_2a": {
+          "var": "contract"
+        },
+        "substantial_avoidance_purpose": {
+          "var": "purpose"
+        }
+      },
+      "assumptions": "The candidate has no contract-kind test. The reviewed rule requires a contract of the kind in subsection 386(2)(a)."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-388-2.json",
+      "reviewed_rule": "fw_ud_code_consistent",
+      "variables": [
+        "compliance",
+        "small"
+      ],
+      "candidate_bindings": {
+        "employer_was_small_business": {
+          "var": "small"
+        },
+        "code_compliance": {
+          "var": "compliance"
+        }
+      },
+      "reviewed_bindings": {
+        "small_at_earlier_time": {
+          "var": "small"
+        },
+        "code_complied": {
+          "var": "compliance"
+        }
+      },
+      "assumptions": "Small-business status is evaluated at the earlier of notice and immediately before dismissal."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-389-1.json",
+      "reviewed_rule": "fw_ud_redundancy_base",
+      "variables": [
+        "change",
+        "consult"
+      ],
+      "candidate_bindings": {
+        "operational_changes": {
+          "var": "change"
+        },
+        "consultation_compliance": {
+          "var": "consult"
+        }
+      },
+      "reviewed_bindings": {
+        "job_not_required_due_operational_change": {
+          "var": "change"
+        },
+        "consultation_obligations_complied": {
+          "var": "consult"
+        }
+      },
+      "assumptions": "Operational changes mean the job is no longer required due to operational changes. Section 389(2) remains separate."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-389-2.json",
+      "reviewed_rule": "fw_ud_redeployment",
+      "variables": [
+        "associated",
+        "employer",
+        "reasonable"
+      ],
+      "candidate_bindings": {
+        "redeployment_possible": {
+          "or": [
+            {
+              "var": "employer"
+            },
+            {
+              "var": "associated"
+            }
+          ]
+        },
+        "reasonable_in_circumstances": {
+          "var": "reasonable"
+        }
+      },
+      "reviewed_bindings": {
+        "reasonable_employer": {
+          "var": "employer"
+        },
+        "reasonable_associated": {
+          "var": "associated"
+        }
+      },
+      "assumptions": "Assumes the same reasonableness finding for both possible destinations. The reviewed flags each include reasonableness."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-390-1.json",
+      "reviewed_rule": "fw_ud_remedy_power",
+      "variables": [
+        "protected",
+        "unfair"
+      ],
+      "candidate_bindings": {
+        "protected_from_unfair_dismissal": {
+          "var": "protected"
+        },
+        "unfairly_dismissed": {
+          "var": "unfair"
+        }
+      },
+      "reviewed_bindings": {
+        "protected_at_dismissal": {
+          "var": "protected"
+        },
+        "unfairly_dismissed": {
+          "var": "unfair"
+        }
+      },
+      "assumptions": "Protection is measured at dismissal. Section 390(2) application requirement is separate."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal/dismissal-390-3.json",
+      "reviewed_rule": "fw_ud_compensation_gate",
+      "variables": [
+        "appropriate",
+        "inappropriate"
+      ],
+      "candidate_bindings": {
+        "reinstatement_inappropriate": {
+          "var": "inappropriate"
+        },
+        "compensation_appropriate": {
+          "var": "appropriate"
+        }
+      },
+      "reviewed_bindings": {
+        "reinstatement_inappropriate": {
+          "var": "inappropriate"
+        },
+        "compensation_appropriate": {
+          "var": "appropriate"
+        }
+      },
+      "assumptions": "Both are FWC judgments. The separate section 390(1) and (2) requirements are assumed."
+    }
+  ]
+}

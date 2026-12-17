@@ -1,0 +1,78 @@
+{
+  "updated_at_utc": "2026-12-17T01:08:08.090126+00:00",
+  "jobs_sha256": "473bfef2eddbbdc4451e48cf34cba6fb08f88be3189ff8289eb6f6e8cbe1e522",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "dismissal-382",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c3e15f31389ad9e1a2a41e3bd2f18fce7cb754b4e5d247b6f6869c939cd51e56"
+    },
+    {
+      "name": "dismissal-383",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ae08481031e9b6ec12632408fd60c86453a967ac68b50d90bf5e0ca1c85de723"
+    },
+    {
+      "name": "dismissal-384-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7252335bd7ae8d4e1fb28518f8deb8e54c1e3de0b90ee1b9c78ead4a0ce1ebd4"
+    },
+    {
+      "name": "dismissal-385",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bee021de3281a44f233f0a58edd4480483fcd0473a84683fbd7ee1595bc40b17"
+    },
+    {
+      "name": "dismissal-386-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/fair_work_dismissal/dismissal-386-1.fair_work_dismissal_checkpoint.473bfef2eddb.failure.json",
+      "failure_report_sha256": "6830643c7d7f0c05ae9045c0199f4280035e9b085750c566a4c5d9870e352881"
+    },
+    {
+      "name": "dismissal-386-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/fair_work_dismissal/dismissal-386-2.fair_work_dismissal_checkpoint.473bfef2eddb.failure.json",
+      "failure_report_sha256": "cd854c7e51ee4706ad89b2afd9b9b916720b6dc0130323d78494d18d5242452c"
+    },
+    {
+      "name": "dismissal-386-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "764d07902935bc697961f074c905a2058f6fb0255ae0b697e4ed8ed2b4e8e490"
+    },
+    {
+      "name": "dismissal-387",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/fair_work_dismissal/dismissal-387.fair_work_dismissal_checkpoint.473bfef2eddb.failure.json",
+      "failure_report_sha256": "9ed87403253a75d2a68f14060dbba611966b5ff1fc8880d8c92e7d5d8ddfd6ee"
+    },
+    {
+      "name": "dismissal-388-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0fb44a62ba01bc2af93760e75c19bd9c1379379dd27504ac4f9dc67b1ca20dc0"
+    },
+    {
+      "name": "dismissal-389-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2b3efb1f36c8fd82c5b3c95bdd1736f13546a5fbf4c0bfc5b20da12bbb956d7f"
+    },
+    {
+      "name": "dismissal-389-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "840930b8c4d381d6ad0a76b802d2e1cc11933f856f199ff56fd829bc65a9eb86"
+    },
+    {
+      "name": "dismissal-390-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6001491111631b66a5ee4e6cc82d527225db3b33e8d388be93122e86ad20fc83"
+    },
+    {
+      "name": "dismissal-390-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6aca73346e7e71aaf4b6bd3024847b1eda782f65d73ada30cf995d02bf423f0f"
+    }
+  ]
+}

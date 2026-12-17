@@ -1,0 +1,128 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "381",
+  "provision_key": "v3:5e6c9beb78e2e5423558d4f8e3c1b85856503e42fa629af2353acf954bcc0fae",
+  "provision_sha256": "a6bc57621dace987d9482d717998ded1e1266c4fc88c67679fd58bc2d5eb6216",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "381(1)": {
+      "start": 24,
+      "end": 486,
+      "sha256": "f08d4fc9475f29256ba528787f1434d470e560b092a87c169683f0a488269d8d"
+    },
+    "381(2)": {
+      "start": 487,
+      "end": 866,
+      "sha256": "681629ea196ea88571451b3dc1e83f8c63ef6332e6e2f4d0f6ff9cb6e44e1b81"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ud_object_balance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "business_needs",
+        "employee_needs"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "business_needs"
+          },
+          {
+            "var": "employee_needs"
+          }
+        ]
+      },
+      "review_note": "The object includes balancing business and employee needs.",
+      "passage_ids": [
+        "381(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_object_procedure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "quick",
+        "flexible",
+        "informal",
+        "employer_needs",
+        "employee_needs"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "quick"
+          },
+          {
+            "var": "flexible"
+          },
+          {
+            "var": "informal"
+          },
+          {
+            "var": "employer_needs"
+          },
+          {
+            "var": "employee_needs"
+          }
+        ]
+      },
+      "review_note": "The procedural object is quick, flexible and informal procedures addressing both employer and employee needs.",
+      "passage_ids": [
+        "381(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_object_remedy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "remedies",
+        "reinstatement_emphasis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remedies"
+          },
+          {
+            "var": "reinstatement_emphasis"
+          }
+        ]
+      },
+      "review_note": "The object includes remedies for unfair dismissal with emphasis on reinstatement.",
+      "passage_ids": [
+        "381(1)"
+      ]
+    },
+    {
+      "id": "fw_ud_fair_go_object",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fair_go_employer",
+        "fair_go_employee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fair_go_employer"
+          },
+          {
+            "var": "fair_go_employee"
+          }
+        ]
+      },
+      "review_note": "Procedures, remedies and their determination are intended to afford both parties a fair go. These are objects, not independent liability conditions.",
+      "passage_ids": [
+        "381(2)"
+      ]
+    }
+  ]
+}

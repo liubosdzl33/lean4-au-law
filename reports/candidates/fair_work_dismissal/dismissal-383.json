@@ -1,0 +1,129 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:05:39.331756+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "383",
+  "provision_key": "v3:b42b24893695610735083651103cdfcf6efe82d05dcc76a01e501c0a2bfb78bf",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 2 — Protection from unfair dismissal / section 383 Meaning of minimum employment period",
+  "extractor_version": 5,
+  "provision_sha256": "435a22f80b648ff4855595af09e6ef00e389ca90552aa9c77276f77efd1570a3",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 366,
+    "sha256": "435a22f80b648ff4855595af09e6ef00e389ca90552aa9c77276f77efd1570a3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the minimum employment periods and timing.",
+  "usage": {
+    "elapsed_ms": 2308.35,
+    "prompt_sha256": "554c83f9317ae3363759b7255ac51a6150bcfecb4e2e7e44c823bca5cc79620e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 401,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 214,
+    "load_duration_ns": 138261630
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2308.35,
+        "prompt_sha256": "554c83f9317ae3363759b7255ac51a6150bcfecb4e2e7e44c823bca5cc79620e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 401,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 214,
+        "load_duration_ns": 138261630
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "minimum_employment_period",
+    "meaning": "true means the employee has completed the required period of employment as defined by the minimum employment period under section 383.",
+    "inputs": [
+      "notice_given",
+      "dismissal_occurred",
+      "small_business_employer"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "dismissal_occurred",
+          "value": true
+        },
+        {
+          "input": "small_business_employer",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "dismissal_occurred",
+          "value": true
+        },
+        {
+          "input": "small_business_employer",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4, L6",
+    "limitations": [
+      "exact timing of dismissal not modeled",
+      "definition of small business employer not modeled",
+      "duration of period not modeled as a time-based condition"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "dismissal_occurred"
+          },
+          {
+            "not": {
+              "var": "small_business_employer"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "dismissal_occurred"
+          },
+          {
+            "var": "small_business_employer"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 75,
+    "end": 366,
+    "sha256": "739f8659aa0d12cefb72634631ff8aba5175bb256a955d9007fbddcaacbfc981"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

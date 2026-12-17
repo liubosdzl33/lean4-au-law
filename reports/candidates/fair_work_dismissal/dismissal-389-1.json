@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:07:45.144317+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "389",
+  "provision_key": "v3:aec8b98c7e65208c370029bf70cac785f74fecc309310cabf3f592f5a050afcb",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 3 — What is an unfair dismissal / section 389 Meaning of genuine redundancy",
+  "extractor_version": 5,
+  "provision_sha256": "0213c683001f8419585a62b6d56e81a8783d6aab0e86064f3dfb61bc4670adf6",
+  "focus": "1",
+  "focus_span": {
+    "start": 34,
+    "end": 425,
+    "sha256": "3a0546cbfdc18346534e0ca2bc2c17148575562b6f1006dda706f6b28e101edf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for genuine redundancy.",
+  "usage": {
+    "elapsed_ms": 1744.43,
+    "prompt_sha256": "2c4be64b25c4423572106dbc05e44229b3d156be8e6297cddc3b0dd855d60663",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 385,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 132,
+    "load_duration_ns": 130457943
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1744.43,
+        "prompt_sha256": "2c4be64b25c4423572106dbc05e44229b3d156be8e6297cddc3b0dd855d60663",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 385,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 132,
+        "load_duration_ns": 130457943
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "genuine_redundancy",
+    "meaning": "true means the dismissal meets both conditions stated in the subsection",
+    "inputs": [
+      "operational_changes",
+      "consultation_compliance"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "operational_changes",
+          "value": true
+        },
+        {
+          "input": "consultation_compliance",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the nature of the job role",
+      "does not model the reasonableness of the operational changes",
+      "does not model the content of the modern award or enterprise agreement"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "operational_changes"
+      },
+      {
+        "var": "consultation_compliance"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 424,
+    "sha256": "9387bc867f8be40a37e6832b0faf370b7df3d59975f67e960e4505495b4b7e2c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-17T07:40:12.724375+00:00",
+  "jobs_sha256": "4bc15bce76cd50b9537d31084e03b6ae7bbd5eb68bb3925daf4c1785b7e95895",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-offset-65-40-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cb49422a6c2954fe963753c8620b6ab510ff7f626b1355710b8b04c45b3b94c3"
+    },
+    {
+      "name": "tax-offset-65-40-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d6e981dfba95e3a4e0b2470cd1168a1ecc2a7e55deba8af5c6e7338f87be5c68"
+    }
+  ]
+}

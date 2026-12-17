@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "1f677b44028d0512d007da3867931ebac7a8ac92b3635129c7ea457b924ec928",
+  "scenarios_sha256": "31187c0bbb3047c350e3e6ae01e8b5e7fdb6f0b77bf8ef25d7da70fa5e0dca2c",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -14010,6 +14010,56 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "65-30",
           "sha256": "3f68f0c343b545104a71ce2582b67eb08f523f76b9f7d7b1cb7d4f6f08a83583"
+        }
+      ]
+    },
+    {
+      "id": "tax-65-40-part-needs-bar",
+      "interpretation": "The partial-year exception under subsection (2) requires the subsection (1) bar.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 28,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_offset_company_bar_s65_40",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "65-40",
+          "sha256": "d8625e222496a70100af3743ed6657a4620fed28554092601fcdf3f1ace149f6"
+        },
+        {
+          "id": "tax_offset_company_part_s65_40",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "65-40",
+          "sha256": "fd946ce9f4a5f87b00c8d36f2801168f0ada4c117752ca26dc46331a200fba51"
+        }
+      ]
+    },
+    {
+      "id": "tax-65-40-unreasonable-part",
+      "interpretation": "An unreasonable attribution cannot qualify under subsection (2).",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 0,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_offset_company_bar_s65_40",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "65-40",
+          "sha256": "d8625e222496a70100af3743ed6657a4620fed28554092601fcdf3f1ace149f6"
+        },
+        {
+          "id": "tax_offset_company_part_s65_40",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "65-40",
+          "sha256": "fd946ce9f4a5f87b00c8d36f2801168f0ada4c117752ca26dc46331a200fba51"
         }
       ]
     }

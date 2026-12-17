@@ -1,0 +1,64 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_company_offset/tax-offset-65-40-1.json",
+      "reviewed_rule": "tax_offset_company_bar_s65_40",
+      "variables": [
+        "forward",
+        "prevents"
+      ],
+      "candidate_bindings": {
+        "tax_offset_carried_forward": {
+          "var": "forward"
+        },
+        "tax_loss_income_year": true,
+        "section_165_20_disregarded": true,
+        "subdivision_165_a_applies": {
+          "var": "prevents"
+        }
+      },
+      "reviewed_bindings": {
+        "company": true,
+        "carriedForward": {
+          "var": "forward"
+        },
+        "hypothetical165APrevents": {
+          "var": "prevents"
+        }
+      },
+      "assumptions": "The subject is a company. The tax-loss and section 165-20 hypotheses are imposed. The candidate term “applies” is interpreted as preventing deduction under those hypotheses; applicability alone would not suffice."
+    },
+    {
+      "candidate": "reports/candidates/tax_company_offset/tax-offset-65-40-2.json",
+      "reviewed_rule": "tax_offset_company_part_s65_40",
+      "variables": [
+        "blocked",
+        "reasonable",
+        "entitled"
+      ],
+      "candidate_bindings": {
+        "tax_offset_blocked": {
+          "var": "blocked"
+        },
+        "part_income_year_reasonable": {
+          "var": "reasonable"
+        },
+        "entitled_if_whole_year": {
+          "var": "entitled"
+        }
+      },
+      "reviewed_bindings": {
+        "subsection1Prevents": {
+          "var": "blocked"
+        },
+        "reasonablePart": {
+          "var": "reasonable"
+        },
+        "hypotheticalPartEntitled": {
+          "var": "entitled"
+        }
+      },
+      "assumptions": "The candidate’s whole-year entitlement is evaluated with the identified part of the entitlement year treated as the whole year."
+    }
+  ]
+}

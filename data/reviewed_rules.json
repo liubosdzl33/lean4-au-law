@@ -132939,6 +132939,66 @@
       "excerpt_sha256": "9e32b7bf877d927232d42478e266dd933da978595d00f87ae685e7ce80755a63",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-30 Refundable tax offsets—R&D / subsection (1)"
+    },
+    {
+      "id": "tax_offset_company_bar_s65_40",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a company, a carried-forward offset cannot be applied if Subdivision 165-A would prevent deduction for the current year on the stated tax-loss and section 165-20 assumptions.",
+      "boolean_inputs": [
+        "company",
+        "carriedForward",
+        "hypothetical165APrevents"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "carriedForward"
+          },
+          {
+            "var": "hypothetical165APrevents"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "65-40",
+      "provision_key": "v3:e96b041e1e9b7f114466e5bc186a014c35af501a67dc8f37acf358d3abb12ae5",
+      "extractor_version": 5,
+      "excerpt_sha256": "36583316b33cf7cf889445854dd0f3fd4258c1a4db7f56d82ff7010dcbb7e22e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-40 When a company cannot apply a tax offset / subsection (1)"
+    },
+    {
+      "id": "tax_offset_company_part_s65_40",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where subsection (1) prevents application, the part reasonably related to a part of the entitlement year can be applied if treating that period as the whole year would entitle the company to apply it.",
+      "boolean_inputs": [
+        "subsection1Prevents",
+        "reasonablePart",
+        "hypotheticalPartEntitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection1Prevents"
+          },
+          {
+            "var": "reasonablePart"
+          },
+          {
+            "var": "hypotheticalPartEntitled"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "65-40",
+      "provision_key": "v3:e96b041e1e9b7f114466e5bc186a014c35af501a67dc8f37acf358d3abb12ae5",
+      "extractor_version": 5,
+      "excerpt_sha256": "36583316b33cf7cf889445854dd0f3fd4258c1a4db7f56d82ff7010dcbb7e22e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-40 When a company cannot apply a tax offset / subsection (2)"
     }
   ]
 }

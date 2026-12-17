@@ -26,8 +26,7 @@ includes remaining liabilities and each offset's allocation and excess.
 
 The carry-forward helpers retain hundredths of a cent to avoid inventing a
 rounding rule. The caller supplies the base-rate classification and relevant
-years. Company restrictions under section 65-40, other entitlement rules,
-all extensions in section 67-30, and the full calculation of tax and levies
+years. Other entitlement rules, all extensions in section 67-30, and the full calculation of tax and levies
 remain outside this model. Section 67-25 classifications include the
 applicable trustee, corporate, life-insurance and permanent-establishment
 conditions. They require independent factual and legal findings.
@@ -41,5 +40,23 @@ The comparison assumptions are recorded with each result.
 
 Five new configured interaction checks cover refund exclusions and the
 net-exempt-income reduction. The [coverage audit](../reports/formalization_gap.json)
-matches 3,934 rules and 1,115 of 23,248 extracted heading candidates.
-Another 22,133 have no matching rule. A match may cover only part of a heading.
+matches 3,936 rules and 1,116 of 23,248 extracted heading candidates.
+Another 22,132 have no matching rule. A match may cover only part of a heading.
+
+## Company carry-forward restriction
+
+[Section 65-40](../LeanAuLaw/Commonwealth/TaxCompanyOffsets.lean) adds the
+company restriction and its partial-year exception. The caller supplies whether
+Subdivision 165-A would prevent deduction under the statutory tax-loss and
+section 165-20 assumptions. The caller also supplies the reasonable attribution
+and hypothetical entitlement for the identified part of the year. The
+calculation reports the amount not prevented by this section alone. Ownership
+and business continuity and other entitlement requirements remain external.
+
+The [local draft comparison](../reports/tax_company_offset_bindings.json)
+found no differences in two restricted comparisons under the recorded
+assumptions. In particular, the candidate's “applies” is interpreted as
+preventing deduction under the statutory hypothetical. This is an assumption,
+not independent validation of Subdivision 165-A. The [usage report](../reports/tax_company_offset_usage.json)
+records two attempts and their token and elapsed-time measurements. Two
+configured interaction checks cover the partial-year exception.

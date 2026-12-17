@@ -1,0 +1,66 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/tax_company_offset_checkpoint.json",
+      "sha256": "0f28fb9c9e23d6934208a70f9e8f8ee085398b959688bd94abf2296c333a94c8",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "tax-offset-65-40-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2854.88,
+                "prompt_sha256": "b2e6f0353a9a687c525b7eef7deef8533851c67dc0e058dfdf6581b47731d37d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 522,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 250,
+                "load_duration_ns": 132676256
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-65-40-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1981.3,
+                "prompt_sha256": "67a54a12ed4949826bf727f63d5be45686db35d64193b51bc3b3740ef592a9fc",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 418,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 185,
+                "load_duration_ns": 135180362
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 2,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 940,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 435,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 4836.18,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

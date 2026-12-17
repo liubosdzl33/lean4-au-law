@@ -23316,6 +23316,104 @@
       },
       "expect": "disjoint",
       "interpretation": "The section 65-30(2) reduction requires taxable income in the year."
+    },
+    {
+      "id": "tax-65-40-part-needs-bar",
+      "variables": [
+        "company",
+        "forward",
+        "prevents",
+        "reasonable",
+        "entitled"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_offset_company_part_s65_40",
+          "inputs": {
+            "subsection1Prevents": {
+              "rule": {
+                "id": "tax_offset_company_bar_s65_40",
+                "inputs": {
+                  "company": {
+                    "var": "company"
+                  },
+                  "carriedForward": {
+                    "var": "forward"
+                  },
+                  "hypothetical165APrevents": {
+                    "var": "prevents"
+                  }
+                }
+              }
+            },
+            "reasonablePart": {
+              "var": "reasonable"
+            },
+            "hypotheticalPartEntitled": {
+              "var": "entitled"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "tax_offset_company_bar_s65_40",
+            "inputs": {
+              "company": {
+                "var": "company"
+              },
+              "carriedForward": {
+                "var": "forward"
+              },
+              "hypothetical165APrevents": {
+                "var": "prevents"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The partial-year exception under subsection (2) requires the subsection (1) bar."
+    },
+    {
+      "id": "tax-65-40-unreasonable-part",
+      "variables": [
+        "company",
+        "forward",
+        "prevents",
+        "entitled"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_offset_company_part_s65_40",
+          "inputs": {
+            "subsection1Prevents": {
+              "rule": {
+                "id": "tax_offset_company_bar_s65_40",
+                "inputs": {
+                  "company": {
+                    "var": "company"
+                  },
+                  "carriedForward": {
+                    "var": "forward"
+                  },
+                  "hypothetical165APrevents": {
+                    "var": "prevents"
+                  }
+                }
+              }
+            },
+            "reasonablePart": false,
+            "hypotheticalPartEntitled": {
+              "var": "entitled"
+            }
+          }
+        }
+      },
+      "barred": true,
+      "expect": "disjoint",
+      "interpretation": "An unreasonable attribution cannot qualify under subsection (2)."
     }
   ]
 }

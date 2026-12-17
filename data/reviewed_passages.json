@@ -17907,6 +17907,27 @@
               "sha256": "ddca7a580bed47427609e04dcd485d6cb30a6d10fd224836cd5d37d8100710d6"
             }
           }
+        },
+        "65-40": {
+          "provision_key": "v3:e96b041e1e9b7f114466e5bc186a014c35af501a67dc8f37acf358d3abb12ae5",
+          "text_sha256": "36583316b33cf7cf889445854dd0f3fd4258c1a4db7f56d82ff7010dcbb7e22e",
+          "passages": {
+            "65-40": {
+              "start": 0,
+              "end": 1059,
+              "sha256": "36583316b33cf7cf889445854dd0f3fd4258c1a4db7f56d82ff7010dcbb7e22e"
+            },
+            "65-40(1)": {
+              "start": 49,
+              "end": 676,
+              "sha256": "aaf30aa9a131686b6bce78bb0a21f2c25848b835daffd5c6d1c6812738a70f2d"
+            },
+            "65-40(2)": {
+              "start": 676,
+              "end": 1059,
+              "sha256": "649d1f6925fab57932f27e3d23cf1c105a220f6ce2ee59fdc11a90ae957b22b9"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -18828,6 +18849,12 @@
         ],
         "tax_offset_rd_refundable_s67_30": [
           "67-30(1)"
+        ],
+        "tax_offset_company_bar_s65_40": [
+          "65-40(1)"
+        ],
+        "tax_offset_company_part_s65_40": [
+          "65-40(2)"
         ]
       }
     },

@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "tax-offset-65-40-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:e96b041e1e9b7f114466e5bc186a014c35af501a67dc8f37acf358d3abb12ae5",
+      "focus": "1",
+      "task": "Express when section 65-40(1) prevents applying a carried-forward tax offset. Treat the section 165-A hypothetical as a single factual input. Name the rule draft_s6540_bar."
+    },
+    {
+      "name": "tax-offset-65-40-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:e96b041e1e9b7f114466e5bc186a014c35af501a67dc8f37acf358d3abb12ae5",
+      "focus": "2",
+      "task": "Express when section 65-40(2) permits applying a part of a blocked offset. Name the rule draft_s6540_part."
+    }
+  ]
+}

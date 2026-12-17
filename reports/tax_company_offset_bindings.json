@@ -1,0 +1,37 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_company_offset/tax-offset-65-40-1.json",
+      "candidate_sha256": "cb49422a6c2954fe963753c8620b6ab510ff7f626b1355710b8b04c45b3b94c3",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:e96b041e1e9b7f114466e5bc186a014c35af501a67dc8f37acf358d3abb12ae5",
+      "reviewed_rule": "tax_offset_company_bar_s65_40",
+      "reviewed_formula_sha256": "8636c1f782b5cacb98c8d50a08fd9910ec269fd6705d697de260825806e4c321",
+      "assumptions": "The subject is a company. The tax-loss and section 165-20 hypotheses are imposed. The candidate term “applies” is interpreted as preventing deduction under those hypotheses; applicability alone would not suffice.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_company_offset/tax-offset-65-40-2.json",
+      "candidate_sha256": "d6e981dfba95e3a4e0b2470cd1168a1ecc2a7e55deba8af5c6e7338f87be5c68",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:e96b041e1e9b7f114466e5bc186a014c35af501a67dc8f37acf358d3abb12ae5",
+      "reviewed_rule": "tax_offset_company_part_s65_40",
+      "reviewed_formula_sha256": "38bc35db635c68f2d5275098537e86c37ed41716d4326941a07e0271b0a597d1",
+      "assumptions": "The candidate’s whole-year entitlement is evaluated with the identified part of the entitlement year treated as the whole year.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "bf758bdcd88bfe1e92e26cafce5a66e918c8afb46e35461c7c60f8f388ffee51"
+}

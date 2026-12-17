@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:40:12.708210+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "65-40",
+  "provision_key": "v3:e96b041e1e9b7f114466e5bc186a014c35af501a67dc8f37acf358d3abb12ae5",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-40 When a company cannot apply a tax offset",
+  "extractor_version": 5,
+  "provision_sha256": "36583316b33cf7cf889445854dd0f3fd4258c1a4db7f56d82ff7010dcbb7e22e",
+  "focus": "2",
+  "focus_span": {
+    "start": 676,
+    "end": 1059,
+    "sha256": "649d1f6925fab57932f27e3d23cf1c105a220f6ce2ee59fdc11a90ae957b22b9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express when section 65-40(2) permits applying a part of a blocked offset. Name the rule draft_s6540_part.",
+  "usage": {
+    "elapsed_ms": 1981.3,
+    "prompt_sha256": "67a54a12ed4949826bf727f63d5be45686db35d64193b51bc3b3740ef592a9fc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 418,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 135180362
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1981.3,
+        "prompt_sha256": "67a54a12ed4949826bf727f63d5be45686db35d64193b51bc3b3740ef592a9fc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 418,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 135180362
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_s6540_part",
+    "meaning": "true means the company can apply a part of the tax offset as described",
+    "inputs": [
+      "tax_offset_blocked",
+      "part_income_year_reasonable",
+      "entitled_if_whole_year"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "tax_offset_blocked",
+          "value": true
+        },
+        {
+          "input": "part_income_year_reasonable",
+          "value": true
+        },
+        {
+          "input": "entitled_if_whole_year",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'reasonable to consider'",
+      "does not model the calculation of the part of the income year",
+      "does not model the application of the tax offset in practice"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "tax_offset_blocked"
+      },
+      {
+        "var": "part_income_year_reasonable"
+      },
+      {
+        "var": "entitled_if_whole_year"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 676,
+    "end": 1059,
+    "sha256": "649d1f6925fab57932f27e3d23cf1c105a220f6ce2ee59fdc11a90ae957b22b9"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

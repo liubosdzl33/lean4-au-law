@@ -6130,6 +6130,48 @@ theorem tax_offset_rd_refundable_s67_30_depends_on_item1IgnoringSubsection3 :
 theorem tax_offset_rd_refundable_s67_30_rejecting_assignment :
     tax_offset_rd_refundable_s67_30 false false = false := rfl
 
+/- Reviewed on 2026-12-17. For a company, a carried-forward offset cannot be applied if Subdivision 165-A would prevent deduction for the current year on the stated tax-loss and section 165-20 assumptions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-40 When a company cannot apply a tax offset / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 36583316b33cf7cf889445854dd0f3fd4258c1a4db7f56d82ff7010dcbb7e22e. -/
+def tax_offset_company_bar_s65_40 (company carriedForward hypothetical165APrevents : Bool) : Bool :=
+  (company && carriedForward && hypothetical165APrevents)
+theorem tax_offset_company_bar_s65_40_satisfying_assignment :
+    tax_offset_company_bar_s65_40 true true true = true := rfl
+theorem tax_offset_company_bar_s65_40_depends_on_company :
+    (tax_offset_company_bar_s65_40 false true true = false) ∧
+      tax_offset_company_bar_s65_40 true true true = true := by constructor <;> rfl
+theorem tax_offset_company_bar_s65_40_depends_on_carriedForward :
+    (tax_offset_company_bar_s65_40 true false true = false) ∧
+      tax_offset_company_bar_s65_40 true true true = true := by constructor <;> rfl
+theorem tax_offset_company_bar_s65_40_depends_on_hypothetical165APrevents :
+    (tax_offset_company_bar_s65_40 true true false = false) ∧
+      tax_offset_company_bar_s65_40 true true true = true := by constructor <;> rfl
+theorem tax_offset_company_bar_s65_40_rejecting_assignment :
+    tax_offset_company_bar_s65_40 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Where subsection (1) prevents application, the part reasonably related to a part of the entitlement year can be applied if treating that period as the whole year would entitle the company to apply it.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-40 When a company cannot apply a tax offset / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 36583316b33cf7cf889445854dd0f3fd4258c1a4db7f56d82ff7010dcbb7e22e. -/
+def tax_offset_company_part_s65_40 (subsection1Prevents reasonablePart hypotheticalPartEntitled : Bool) : Bool :=
+  (subsection1Prevents && reasonablePart && hypotheticalPartEntitled)
+theorem tax_offset_company_part_s65_40_satisfying_assignment :
+    tax_offset_company_part_s65_40 true true true = true := rfl
+theorem tax_offset_company_part_s65_40_depends_on_subsection1Prevents :
+    (tax_offset_company_part_s65_40 false true true = false) ∧
+      tax_offset_company_part_s65_40 true true true = true := by constructor <;> rfl
+theorem tax_offset_company_part_s65_40_depends_on_reasonablePart :
+    (tax_offset_company_part_s65_40 true false true = false) ∧
+      tax_offset_company_part_s65_40 true true true = true := by constructor <;> rfl
+theorem tax_offset_company_part_s65_40_depends_on_hypotheticalPartEntitled :
+    (tax_offset_company_part_s65_40 true true false = false) ∧
+      tax_offset_company_part_s65_40 true true true = true := by constructor <;> rfl
+theorem tax_offset_company_part_s65_40_rejecting_assignment :
+    tax_offset_company_part_s65_40 false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -9649,5 +9691,29 @@ theorem tax_offset_rd_refundable_s67_30_input_assignments_are_distinct : (boolea
 theorem tax_offset_rd_refundable_s67_30_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem tax_offset_rd_refundable_s67_30_truth_table_true_count : booleanTrueCount tax_offset_rd_refundable_s67_30_truth_table = 1 := by decide
 theorem tax_offset_rd_refundable_s67_30_truth_table_false_count : booleanFalseCount tax_offset_rd_refundable_s67_30_truth_table = 3 := by decide
+
+def tax_offset_company_bar_s65_40_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [company, carriedForward, hypothetical165APrevents] =>
+        tax_offset_company_bar_s65_40 company carriedForward hypothetical165APrevents
+    | _ => false)
+theorem tax_offset_company_bar_s65_40_truth_table_row_count : tax_offset_company_bar_s65_40_truth_table.length = 8 := by simp [tax_offset_company_bar_s65_40_truth_table, booleanAssignments_length]
+theorem tax_offset_company_bar_s65_40_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_offset_company_bar_s65_40_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_offset_company_bar_s65_40_truth_table_true_count : booleanTrueCount tax_offset_company_bar_s65_40_truth_table = 1 := by decide
+theorem tax_offset_company_bar_s65_40_truth_table_false_count : booleanFalseCount tax_offset_company_bar_s65_40_truth_table = 7 := by decide
+
+def tax_offset_company_part_s65_40_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subsection1Prevents, reasonablePart, hypotheticalPartEntitled] =>
+        tax_offset_company_part_s65_40 subsection1Prevents reasonablePart hypotheticalPartEntitled
+    | _ => false)
+theorem tax_offset_company_part_s65_40_truth_table_row_count : tax_offset_company_part_s65_40_truth_table.length = 8 := by simp [tax_offset_company_part_s65_40_truth_table, booleanAssignments_length]
+theorem tax_offset_company_part_s65_40_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_offset_company_part_s65_40_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_offset_company_part_s65_40_truth_table_true_count : booleanTrueCount tax_offset_company_part_s65_40_truth_table = 1 := by decide
+theorem tax_offset_company_part_s65_40_truth_table_false_count : booleanFalseCount tax_offset_company_part_s65_40_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

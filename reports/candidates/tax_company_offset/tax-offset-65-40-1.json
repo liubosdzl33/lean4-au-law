@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:40:01.299177+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "65-40",
+  "provision_key": "v3:e96b041e1e9b7f114466e5bc186a014c35af501a67dc8f37acf358d3abb12ae5",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-40 When a company cannot apply a tax offset",
+  "extractor_version": 5,
+  "provision_sha256": "36583316b33cf7cf889445854dd0f3fd4258c1a4db7f56d82ff7010dcbb7e22e",
+  "focus": "1",
+  "focus_span": {
+    "start": 49,
+    "end": 676,
+    "sha256": "aaf30aa9a131686b6bce78bb0a21f2c25848b835daffd5c6d1c6812738a70f2d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express when section 65-40(1) prevents applying a carried-forward tax offset. Treat the section 165-A hypothetical as a single factual input. Name the rule draft_s6540_bar.",
+  "usage": {
+    "elapsed_ms": 2854.88,
+    "prompt_sha256": "b2e6f0353a9a687c525b7eef7deef8533851c67dc0e058dfdf6581b47731d37d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 522,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 250,
+    "load_duration_ns": 132676256
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2854.88,
+        "prompt_sha256": "b2e6f0353a9a687c525b7eef7deef8533851c67dc0e058dfdf6581b47731d37d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 522,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 250,
+        "load_duration_ns": 132676256
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_s6540_bar",
+    "meaning": "true means the section 65-40(1) prevents applying a carried-forward tax offset",
+    "inputs": [
+      "tax_offset_carried_forward",
+      "tax_loss_income_year",
+      "section_165_20_disregarded",
+      "subdivision_165_a_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "tax_offset_carried_forward",
+          "value": true
+        },
+        {
+          "input": "tax_loss_income_year",
+          "value": true
+        },
+        {
+          "input": "section_165_20_disregarded",
+          "value": true
+        },
+        {
+          "input": "subdivision_165_a_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the hypothetical scenario in section 165-A is treated as a single factual input",
+      "the interaction between the tax loss and ownership change is not modeled",
+      "the actual application of the tax offset is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "tax_offset_carried_forward"
+      },
+      {
+        "var": "tax_loss_income_year"
+      },
+      {
+        "var": "section_165_20_disregarded"
+      },
+      {
+        "var": "subdivision_165_a_applies"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 49,
+    "end": 462,
+    "sha256": "37b3a290370d330473c7a91dffffbbf8be7683f48e7b800093e32fe6f5f960eb"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

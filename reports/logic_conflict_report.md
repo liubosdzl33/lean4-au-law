@@ -1,9 +1,17 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the administration and homes increment
+**Prepared:** 17 December 2026, after the company tax offset increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Company tax offsets
+
+The [company offset increment](../docs/TAX_OFFSET_PRIORITY.md#company-carry-forward-restriction)
+adds two checks. A partial-year exception requires the subsection (1) bar
+and reasonable attribution. Two restricted draft comparisons agree under
+their stated assumptions. The hypothetical deduction test remains supplied
+by the caller.
 
 ## Tax offset priority
 

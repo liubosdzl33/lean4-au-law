@@ -1,0 +1,238 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137j-1.json",
+      "reviewed_rule": "migration_student_scope_s137j",
+      "variables": [
+        "sent"
+      ],
+      "candidate_bindings": {
+        "notice_sent": {
+          "var": "sent"
+        }
+      },
+      "reviewed_bindings": {
+        "noticeSentUnder20": {
+          "var": "sent"
+        },
+        "relatedVisa": true,
+        "heldByNonCitizen": true
+      },
+      "assumptions": "The notice is under section 20 and relates to the non-citizen\u2019s visa. Receipt is not required."
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137j-2.json",
+      "reviewed_rule": "migration_student_cancel_s137j",
+      "variables": [
+        "notice",
+        "complied",
+        "appearance"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "compliance_with_notice": {
+          "var": "complied"
+        },
+        "submission_made": {
+          "var": "appearance"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "notice"
+        },
+        "endOf28thDayReached": true,
+        "compliedBeforeEnd": {
+          "var": "complied"
+        },
+        "availableInPersonBeforeEnd": {
+          "var": "appearance"
+        }
+      },
+      "assumptions": "The end of day 28 has been reached. Notice means a section 20 notice sent to the relevant holder. Submission means qualifying in-person availability before the deadline."
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137k-3.json",
+      "reviewed_rule": "migration_student_detained_limit_s137k",
+      "variables": [
+        "two",
+        "intent",
+        "five"
+      ],
+      "candidate_bindings": {
+        "detained_under_189": true,
+        "complied_with_194": true,
+        "informed_officer": {
+          "var": "intent"
+        },
+        "within_2_days": {
+          "var": "two"
+        },
+        "within_next_5_days": {
+          "var": "five"
+        }
+      },
+      "reviewed_bindings": {
+        "inMigrationZone": true,
+        "detainedUnder189": true,
+        "withinTwoWorkingDays": {
+          "var": "two"
+        },
+        "writtenIntentWithinTwo": {
+          "var": "intent"
+        },
+        "withinNextFiveWorkingDays": {
+          "var": "five"
+        }
+      },
+      "assumptions": "The person is detained in the zone and section 194 was complied with. Informed officer means timely written intention, and day counts are working days."
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137l-1.json",
+      "reviewed_rule": "migration_student_revoke_ground_s137l",
+      "variables": [
+        "noBreach",
+        "exceptional",
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "breach_not_occurred": {
+          "var": "noBreach"
+        },
+        "exceptional_circumstances": {
+          "var": "exceptional"
+        },
+        "other_matter_prescribed": {
+          "var": "prescribed"
+        }
+      },
+      "reviewed_bindings": {
+        "validApplication": true,
+        "noActualBreach": {
+          "var": "noBreach"
+        },
+        "exceptionalBeyondControl": {
+          "var": "exceptional"
+        },
+        "prescribedMatter": {
+          "var": "prescribed"
+        }
+      },
+      "assumptions": "A valid application and ministerial satisfaction are supplied. Exceptional circumstances are beyond the person\u2019s control. The section 137L(2) bar is separate."
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137m-2.json",
+      "reviewed_rule": "migration_student_refusal_notice_s137m",
+      "variables": [
+        "grounds",
+        "review",
+        "time",
+        "who",
+        "where"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "grounds_specified": {
+          "var": "grounds"
+        },
+        "review_reviewable": {
+          "var": "review"
+        },
+        "review_time_specified": {
+          "var": "time"
+        },
+        "review_applicant_specified": {
+          "var": "who"
+        },
+        "review_location_specified": {
+          "var": "where"
+        }
+      },
+      "reviewed_bindings": {
+        "groundsSpecified": {
+          "var": "grounds"
+        },
+        "conditionalZoneReviewStated": {
+          "var": "review"
+        },
+        "timeStated": {
+          "var": "time"
+        },
+        "whoStated": {
+          "var": "who"
+        },
+        "whereStated": {
+          "var": "where"
+        }
+      },
+      "assumptions": "Written notice is given to the non-citizen. Review stated means the conditional review right based on location at decision."
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137q-1.json",
+      "reviewed_rule": "migration_regional_noncommencement_s137q",
+      "variables": [
+        "notCommenced",
+        "noEffort"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "employment_not_commenced": {
+          "var": "notCommenced"
+        },
+        "genuine_effort_not_made": {
+          "var": "noEffort"
+        }
+      },
+      "reviewed_bindings": {
+        "regionalVisa": true,
+        "notCommencedWithinPrescribed": {
+          "var": "notCommenced"
+        },
+        "notSatisfiedGenuineEffort": {
+          "var": "noEffort"
+        }
+      },
+      "assumptions": "A regional visa and notice are supplied. The prescribed period has elapsed. No effort means the person has not satisfied the Minister of genuine effort."
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137q-2.json",
+      "reviewed_rule": "migration_regional_termination_s137q",
+      "variables": [
+        "terminated",
+        "within",
+        "noEffort"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "employment_terminated": {
+          "var": "terminated"
+        },
+        "genuine_effort": {
+          "not": {
+            "var": "noEffort"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "regionalVisa": true,
+        "commencedNominationEmployment": true,
+        "terminatedWithinTwoYears": {
+          "and": [
+            {
+              "var": "terminated"
+            },
+            {
+              "var": "within"
+            }
+          ]
+        },
+        "notSatisfiedGenuineEffortForPeriod": {
+          "var": "noEffort"
+        }
+      },
+      "assumptions": "The regional visa, notice and commencement are supplied. Termination may occur outside two years. Effort refers to satisfying the Minister for the required period."
+    }
+  ]
+}

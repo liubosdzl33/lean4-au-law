@@ -6104,6 +6104,354 @@ theorem migration_business_address_info_s137_depends_on_specifiedPeriod :
 theorem migration_business_address_info_s137_rejecting_assignment :
     migration_business_address_info_s137 false false = false := rfl
 
+/- Reviewed on 2026-12-17. A section 20 notice sent in relation to the non-citizen’s visa triggers the section even if never received.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137J Non ‑ complying students may have their visas automatically cancelled / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9502c3e4ea3be5c63b9ecd09fd2224ef205ae176aa0d9ffbc933a923072167a5. -/
+def migration_student_scope_s137j (noticeSentUnder20 relatedVisa heldByNonCitizen : Bool) : Bool :=
+  (noticeSentUnder20 && relatedVisa && heldByNonCitizen)
+theorem migration_student_scope_s137j_satisfying_assignment :
+    migration_student_scope_s137j true true true = true := rfl
+theorem migration_student_scope_s137j_depends_on_noticeSentUnder20 :
+    (migration_student_scope_s137j false true true = false) ∧
+      migration_student_scope_s137j true true true = true := by constructor <;> rfl
+theorem migration_student_scope_s137j_depends_on_relatedVisa :
+    (migration_student_scope_s137j true false true = false) ∧
+      migration_student_scope_s137j true true true = true := by constructor <;> rfl
+theorem migration_student_scope_s137j_depends_on_heldByNonCitizen :
+    (migration_student_scope_s137j true true false = false) ∧
+      migration_student_scope_s137j true true true = true := by constructor <;> rfl
+theorem migration_student_scope_s137j_rejecting_assignment :
+    migration_student_scope_s137j false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Cancellation occurs by force of law at the end of day 28 after the notice date unless either timely compliance or qualifying in-person availability occurs. The latter requires an Australian or Gazette-approved immigration office and the stated purpose.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137J Non ‑ complying students may have their visas automatically cancelled / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9502c3e4ea3be5c63b9ecd09fd2224ef205ae176aa0d9ffbc933a923072167a5. -/
+def migration_student_cancel_s137j (sectionApplies endOf28thDayReached compliedBeforeEnd availableInPersonBeforeEnd : Bool) : Bool :=
+  (sectionApplies && endOf28thDayReached && (!compliedBeforeEnd) && (!availableInPersonBeforeEnd))
+theorem migration_student_cancel_s137j_satisfying_assignment :
+    migration_student_cancel_s137j true true false false = true := rfl
+theorem migration_student_cancel_s137j_depends_on_sectionApplies :
+    (migration_student_cancel_s137j false true false false = false) ∧
+      migration_student_cancel_s137j true true false false = true := by constructor <;> rfl
+theorem migration_student_cancel_s137j_depends_on_endOf28thDayReached :
+    (migration_student_cancel_s137j true false false false = false) ∧
+      migration_student_cancel_s137j true true false false = true := by constructor <;> rfl
+theorem migration_student_cancel_s137j_depends_on_compliedBeforeEnd :
+    (migration_student_cancel_s137j true true false false = true) ∧
+      migration_student_cancel_s137j true true true false = false := by constructor <;> rfl
+theorem migration_student_cancel_s137j_depends_on_availableInPersonBeforeEnd :
+    (migration_student_cancel_s137j true true false false = true) ∧
+      migration_student_cancel_s137j true true false true = false := by constructor <;> rfl
+theorem migration_student_cancel_s137j_rejecting_assignment :
+    migration_student_cancel_s137j false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A person whose visa was cancelled under section 137J may apply in writing, subject to the remaining subsections.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86. -/
+def migration_student_apply_s137k (cancelledUnder137J writtenApplication : Bool) : Bool :=
+  (cancelledUnder137J && writtenApplication)
+theorem migration_student_apply_s137k_satisfying_assignment :
+    migration_student_apply_s137k true true = true := rfl
+theorem migration_student_apply_s137k_depends_on_cancelledUnder137J :
+    (migration_student_apply_s137k false true = false) ∧
+      migration_student_apply_s137k true true = true := by constructor <;> rfl
+theorem migration_student_apply_s137k_depends_on_writtenApplication :
+    (migration_student_apply_s137k true false = false) ∧
+      migration_student_apply_s137k true true = true := by constructor <;> rfl
+theorem migration_student_apply_s137k_rejecting_assignment :
+    migration_student_apply_s137k false false = false := rfl
+
+/- Reviewed on 2026-12-17. In the migration zone, an application is barred if the visa would already have ceased under section 82 absent cancellation.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86. -/
+def migration_student_zone_bar_s137k (inMigrationZone wouldNoLongerBeInEffectUnder82 : Bool) : Bool :=
+  (inMigrationZone && wouldNoLongerBeInEffectUnder82)
+theorem migration_student_zone_bar_s137k_satisfying_assignment :
+    migration_student_zone_bar_s137k true true = true := rfl
+theorem migration_student_zone_bar_s137k_depends_on_inMigrationZone :
+    (migration_student_zone_bar_s137k false true = false) ∧
+      migration_student_zone_bar_s137k true true = true := by constructor <;> rfl
+theorem migration_student_zone_bar_s137k_depends_on_wouldNoLongerBeInEffectUnder82 :
+    (migration_student_zone_bar_s137k true false = false) ∧
+      migration_student_zone_bar_s137k true true = true := by constructor <;> rfl
+theorem migration_student_zone_bar_s137k_rejecting_assignment :
+    migration_student_zone_bar_s137k false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a detained person in the zone, the deadline is two working days after section 194 compliance, or the next five working days following those two if timely written intention was given. Subsection (2) still applies.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86. -/
+def migration_student_detained_limit_s137k (inMigrationZone detainedUnder189 withinTwoWorkingDays writtenIntentWithinTwo withinNextFiveWorkingDays : Bool) : Bool :=
+  (inMigrationZone && detainedUnder189 && (withinTwoWorkingDays || (writtenIntentWithinTwo && withinNextFiveWorkingDays)))
+theorem migration_student_detained_limit_s137k_satisfying_assignment :
+    migration_student_detained_limit_s137k true true false true true = true := rfl
+theorem migration_student_detained_limit_s137k_depends_on_inMigrationZone :
+    (migration_student_detained_limit_s137k false true false true true = false) ∧
+      migration_student_detained_limit_s137k true true false true true = true := by constructor <;> rfl
+theorem migration_student_detained_limit_s137k_depends_on_detainedUnder189 :
+    (migration_student_detained_limit_s137k true false false true true = false) ∧
+      migration_student_detained_limit_s137k true true false true true = true := by constructor <;> rfl
+theorem migration_student_detained_limit_s137k_depends_on_withinTwoWorkingDays :
+    (migration_student_detained_limit_s137k true true false false false = false) ∧
+      migration_student_detained_limit_s137k true true true false false = true := by constructor <;> rfl
+theorem migration_student_detained_limit_s137k_depends_on_writtenIntentWithinTwo :
+    (migration_student_detained_limit_s137k true true false false true = false) ∧
+      migration_student_detained_limit_s137k true true false true true = true := by constructor <;> rfl
+theorem migration_student_detained_limit_s137k_depends_on_withinNextFiveWorkingDays :
+    (migration_student_detained_limit_s137k true true false true false = false) ∧
+      migration_student_detained_limit_s137k true true false true true = true := by constructor <;> rfl
+theorem migration_student_detained_limit_s137k_rejecting_assignment :
+    migration_student_detained_limit_s137k false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Outside the zone, application must be no later than 28 days after cancellation.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86. -/
+def migration_student_outside_limit_s137k (outsideMigrationZone within28DaysAfterCancellation : Bool) : Bool :=
+  (outsideMigrationZone && within28DaysAfterCancellation)
+theorem migration_student_outside_limit_s137k_satisfying_assignment :
+    migration_student_outside_limit_s137k true true = true := rfl
+theorem migration_student_outside_limit_s137k_depends_on_outsideMigrationZone :
+    (migration_student_outside_limit_s137k false true = false) ∧
+      migration_student_outside_limit_s137k true true = true := by constructor <;> rfl
+theorem migration_student_outside_limit_s137k_depends_on_within28DaysAfterCancellation :
+    (migration_student_outside_limit_s137k true false = false) ∧
+      migration_student_outside_limit_s137k true true = true := by constructor <;> rfl
+theorem migration_student_outside_limit_s137k_rejecting_assignment :
+    migration_student_outside_limit_s137k false false = false := rfl
+
+/- Reviewed on 2026-12-17. A previous application for the same cancellation bars another application in every location.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86. -/
+def migration_student_repeat_bar_s137k (previousApplicationSameCancellation : Bool) : Bool :=
+  previousApplicationSameCancellation
+theorem migration_student_repeat_bar_s137k_satisfying_assignment :
+    migration_student_repeat_bar_s137k true = true := rfl
+theorem migration_student_repeat_bar_s137k_depends_on_previousApplicationSameCancellation :
+    (migration_student_repeat_bar_s137k false = false) ∧
+      migration_student_repeat_bar_s137k true = true := by constructor <;> rfl
+theorem migration_student_repeat_bar_s137k_rejecting_assignment :
+    migration_student_repeat_bar_s137k false = false := rfl
+
+/- Reviewed on 2026-12-17. On a section 137K application, revocation is permitted only if the applicant satisfies the Minister of at least one listed matter.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137L Dealing with the application / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 673f7d5554393ffe87bf949a48d3ef10a6fe37971ac47ed87ed9d5110e2de4bc. -/
+def migration_student_revoke_ground_s137l (validApplication noActualBreach exceptionalBeyondControl prescribedMatter : Bool) : Bool :=
+  (validApplication && (noActualBreach || exceptionalBeyondControl || prescribedMatter))
+theorem migration_student_revoke_ground_s137l_satisfying_assignment :
+    migration_student_revoke_ground_s137l true false false true = true := rfl
+theorem migration_student_revoke_ground_s137l_depends_on_validApplication :
+    (migration_student_revoke_ground_s137l false false false true = false) ∧
+      migration_student_revoke_ground_s137l true false false true = true := by constructor <;> rfl
+theorem migration_student_revoke_ground_s137l_depends_on_noActualBreach :
+    (migration_student_revoke_ground_s137l true false false false = false) ∧
+      migration_student_revoke_ground_s137l true true false false = true := by constructor <;> rfl
+theorem migration_student_revoke_ground_s137l_depends_on_exceptionalBeyondControl :
+    (migration_student_revoke_ground_s137l true false false false = false) ∧
+      migration_student_revoke_ground_s137l true false true false = true := by constructor <;> rfl
+theorem migration_student_revoke_ground_s137l_depends_on_prescribedMatter :
+    (migration_student_revoke_ground_s137l true false false false = false) ∧
+      migration_student_revoke_ground_s137l true false false true = true := by constructor <;> rfl
+theorem migration_student_revoke_ground_s137l_rejecting_assignment :
+    migration_student_revoke_ground_s137l false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Unawareness of the notice or section 137J effect cannot be the ground of revocation. Independent permitted grounds remain separate.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137L Dealing with the application / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 673f7d5554393ffe87bf949a48d3ef10a6fe37971ac47ed87ed9d5110e2de4bc. -/
+def migration_student_unaware_bar_s137l (basisIsUnawareOfNoticeOrEffect : Bool) : Bool :=
+  basisIsUnawareOfNoticeOrEffect
+theorem migration_student_unaware_bar_s137l_satisfying_assignment :
+    migration_student_unaware_bar_s137l true = true := rfl
+theorem migration_student_unaware_bar_s137l_depends_on_basisIsUnawareOfNoticeOrEffect :
+    (migration_student_unaware_bar_s137l false = false) ∧
+      migration_student_unaware_bar_s137l true = true := by constructor <;> rfl
+theorem migration_student_unaware_bar_s137l_rejecting_assignment :
+    migration_student_unaware_bar_s137l false = false := rfl
+
+/- Reviewed on 2026-12-17. Revocation is effected by the Minister causing a record of revocation to be made.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137L Dealing with the application / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 673f7d5554393ffe87bf949a48d3ef10a6fe37971ac47ed87ed9d5110e2de4bc. -/
+def migration_student_record_s137l (recordOfRevocationMade : Bool) : Bool :=
+  recordOfRevocationMade
+theorem migration_student_record_s137l_satisfying_assignment :
+    migration_student_record_s137l true = true := rfl
+theorem migration_student_record_s137l_depends_on_recordOfRevocationMade :
+    (migration_student_record_s137l false = false) ∧
+      migration_student_record_s137l true = true := by constructor <;> rfl
+theorem migration_student_record_s137l_rejecting_assignment :
+    migration_student_record_s137l false = false := rfl
+
+/- Reviewed on 2026-12-17. A decision whether to revoke under section 137L requires written notification to the non-citizen.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7. -/
+def migration_student_notify_s137m (decisionWhetherToRevoke : Bool) : Bool :=
+  decisionWhetherToRevoke
+theorem migration_student_notify_s137m_satisfying_assignment :
+    migration_student_notify_s137m true = true := rfl
+theorem migration_student_notify_s137m_depends_on_decisionWhetherToRevoke :
+    (migration_student_notify_s137m false = false) ∧
+      migration_student_notify_s137m true = true := by constructor <;> rfl
+theorem migration_student_notify_s137m_rejecting_assignment :
+    migration_student_notify_s137m false = false := rfl
+
+/- Reviewed on 2026-12-17. A refusal notice specifies grounds and states the conditional ART review right for a person in the zone at decision, the time, who may apply and where.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7. -/
+def migration_student_refusal_notice_s137m (groundsSpecified conditionalZoneReviewStated timeStated whoStated whereStated : Bool) : Bool :=
+  (groundsSpecified && conditionalZoneReviewStated && timeStated && whoStated && whereStated)
+theorem migration_student_refusal_notice_s137m_satisfying_assignment :
+    migration_student_refusal_notice_s137m true true true true true = true := rfl
+theorem migration_student_refusal_notice_s137m_depends_on_groundsSpecified :
+    (migration_student_refusal_notice_s137m false true true true true = false) ∧
+      migration_student_refusal_notice_s137m true true true true true = true := by constructor <;> rfl
+theorem migration_student_refusal_notice_s137m_depends_on_conditionalZoneReviewStated :
+    (migration_student_refusal_notice_s137m true false true true true = false) ∧
+      migration_student_refusal_notice_s137m true true true true true = true := by constructor <;> rfl
+theorem migration_student_refusal_notice_s137m_depends_on_timeStated :
+    (migration_student_refusal_notice_s137m true true false true true = false) ∧
+      migration_student_refusal_notice_s137m true true true true true = true := by constructor <;> rfl
+theorem migration_student_refusal_notice_s137m_depends_on_whoStated :
+    (migration_student_refusal_notice_s137m true true true false true = false) ∧
+      migration_student_refusal_notice_s137m true true true true true = true := by constructor <;> rfl
+theorem migration_student_refusal_notice_s137m_depends_on_whereStated :
+    (migration_student_refusal_notice_s137m true true true true false = false) ∧
+      migration_student_refusal_notice_s137m true true true true true = true := by constructor <;> rfl
+theorem migration_student_refusal_notice_s137m_rejecting_assignment :
+    migration_student_refusal_notice_s137m false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Failure to notify does not affect validity independently of that failure.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7. -/
+def migration_student_notice_validity_s137m (notificationFailed otherwiseValid : Bool) : Bool :=
+  (notificationFailed && otherwiseValid)
+theorem migration_student_notice_validity_s137m_satisfying_assignment :
+    migration_student_notice_validity_s137m true true = true := rfl
+theorem migration_student_notice_validity_s137m_depends_on_notificationFailed :
+    (migration_student_notice_validity_s137m false true = false) ∧
+      migration_student_notice_validity_s137m true true = true := by constructor <;> rfl
+theorem migration_student_notice_validity_s137m_depends_on_otherwiseValid :
+    (migration_student_notice_validity_s137m true false = false) ∧
+      migration_student_notice_validity_s137m true true = true := by constructor <;> rfl
+theorem migration_student_notice_validity_s137m_rejecting_assignment :
+    migration_student_notice_validity_s137m false false = false := rfl
+
+/- Reviewed on 2026-12-17. ART Act section 267 does not apply to notices under section 137M.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7. -/
+def migration_student_art267_excluded_s137m (noticeUnder137M : Bool) : Bool :=
+  noticeUnder137M
+theorem migration_student_art267_excluded_s137m_satisfying_assignment :
+    migration_student_art267_excluded_s137m true = true := rfl
+theorem migration_student_art267_excluded_s137m_depends_on_noticeUnder137M :
+    (migration_student_art267_excluded_s137m false = false) ∧
+      migration_student_art267_excluded_s137m true = true := by constructor <;> rfl
+theorem migration_student_art267_excluded_s137m_rejecting_assignment :
+    migration_student_art267_excluded_s137m false = false := rfl
+
+/- Reviewed on 2026-12-17. ART Act section 268 does not apply to a decision not to revoke under section 137L.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7. -/
+def migration_student_art268_excluded_s137m (decisionNotToRevokeUnder137L : Bool) : Bool :=
+  decisionNotToRevokeUnder137L
+theorem migration_student_art268_excluded_s137m_satisfying_assignment :
+    migration_student_art268_excluded_s137m true = true := rfl
+theorem migration_student_art268_excluded_s137m_depends_on_decisionNotToRevokeUnder137L :
+    (migration_student_art268_excluded_s137m false = false) ∧
+      migration_student_art268_excluded_s137m true = true := by constructor <;> rfl
+theorem migration_student_art268_excluded_s137m_rejecting_assignment :
+    migration_student_art268_excluded_s137m false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may cancel if satisfied employment did not commence within the prescribed period and the person does not satisfy the Minister of genuine effort to commence within it.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GC — Cancellation of regional sponsored employment visas / section 137Q Cancellation of regional sponsored employment visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: ce6be5491eda51a37a83d14bffbcbd0c011a3da8005d3dcfaa475acec6d68b20. -/
+def migration_regional_noncommencement_s137q (regionalVisa notCommencedWithinPrescribed notSatisfiedGenuineEffort : Bool) : Bool :=
+  (regionalVisa && notCommencedWithinPrescribed && notSatisfiedGenuineEffort)
+theorem migration_regional_noncommencement_s137q_satisfying_assignment :
+    migration_regional_noncommencement_s137q true true true = true := rfl
+theorem migration_regional_noncommencement_s137q_depends_on_regionalVisa :
+    (migration_regional_noncommencement_s137q false true true = false) ∧
+      migration_regional_noncommencement_s137q true true true = true := by constructor <;> rfl
+theorem migration_regional_noncommencement_s137q_depends_on_notCommencedWithinPrescribed :
+    (migration_regional_noncommencement_s137q true false true = false) ∧
+      migration_regional_noncommencement_s137q true true true = true := by constructor <;> rfl
+theorem migration_regional_noncommencement_s137q_depends_on_notSatisfiedGenuineEffort :
+    (migration_regional_noncommencement_s137q true true false = false) ∧
+      migration_regional_noncommencement_s137q true true true = true := by constructor <;> rfl
+theorem migration_regional_noncommencement_s137q_rejecting_assignment :
+    migration_regional_noncommencement_s137q false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Employment must have commenced and terminated within two years from commencement. The person must not satisfy the Minister of genuine effort for the required period.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GC — Cancellation of regional sponsored employment visas / section 137Q Cancellation of regional sponsored employment visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: ce6be5491eda51a37a83d14bffbcbd0c011a3da8005d3dcfaa475acec6d68b20. -/
+def migration_regional_termination_s137q (regionalVisa commencedNominationEmployment terminatedWithinTwoYears notSatisfiedGenuineEffortForPeriod : Bool) : Bool :=
+  (regionalVisa && commencedNominationEmployment && terminatedWithinTwoYears && notSatisfiedGenuineEffortForPeriod)
+theorem migration_regional_termination_s137q_satisfying_assignment :
+    migration_regional_termination_s137q true true true true = true := rfl
+theorem migration_regional_termination_s137q_depends_on_regionalVisa :
+    (migration_regional_termination_s137q false true true true = false) ∧
+      migration_regional_termination_s137q true true true true = true := by constructor <;> rfl
+theorem migration_regional_termination_s137q_depends_on_commencedNominationEmployment :
+    (migration_regional_termination_s137q true false true true = false) ∧
+      migration_regional_termination_s137q true true true true = true := by constructor <;> rfl
+theorem migration_regional_termination_s137q_depends_on_terminatedWithinTwoYears :
+    (migration_regional_termination_s137q true true false true = false) ∧
+      migration_regional_termination_s137q true true true true = true := by constructor <;> rfl
+theorem migration_regional_termination_s137q_depends_on_notSatisfiedGenuineEffortForPeriod :
+    (migration_regional_termination_s137q true true true false = false) ∧
+      migration_regional_termination_s137q true true true true = true := by constructor <;> rfl
+theorem migration_regional_termination_s137q_rejecting_assignment :
+    migration_regional_termination_s137q false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The class title must contain Employer Nomination and the kind must be prescribed.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GC — Cancellation of regional sponsored employment visas / section 137Q Cancellation of regional sponsored employment visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: ce6be5491eda51a37a83d14bffbcbd0c011a3da8005d3dcfaa475acec6d68b20. -/
+def migration_regional_visa_definition_s137q (employerNominationClass prescribedKind : Bool) : Bool :=
+  (employerNominationClass && prescribedKind)
+theorem migration_regional_visa_definition_s137q_satisfying_assignment :
+    migration_regional_visa_definition_s137q true true = true := rfl
+theorem migration_regional_visa_definition_s137q_depends_on_employerNominationClass :
+    (migration_regional_visa_definition_s137q false true = false) ∧
+      migration_regional_visa_definition_s137q true true = true := by constructor <;> rfl
+theorem migration_regional_visa_definition_s137q_depends_on_prescribedKind :
+    (migration_regional_visa_definition_s137q true false = false) ∧
+      migration_regional_visa_definition_s137q true true = true := by constructor <;> rfl
+theorem migration_regional_visa_definition_s137q_rejecting_assignment :
+    migration_regional_visa_definition_s137q false false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -10019,5 +10367,221 @@ theorem migration_business_address_info_s137_input_assignments_are_distinct : (b
 theorem migration_business_address_info_s137_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem migration_business_address_info_s137_truth_table_true_count : booleanTrueCount migration_business_address_info_s137_truth_table = 1 := by decide
 theorem migration_business_address_info_s137_truth_table_false_count : booleanFalseCount migration_business_address_info_s137_truth_table = 3 := by decide
+
+def migration_student_scope_s137j_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeSentUnder20, relatedVisa, heldByNonCitizen] =>
+        migration_student_scope_s137j noticeSentUnder20 relatedVisa heldByNonCitizen
+    | _ => false)
+theorem migration_student_scope_s137j_truth_table_row_count : migration_student_scope_s137j_truth_table.length = 8 := by simp [migration_student_scope_s137j_truth_table, booleanAssignments_length]
+theorem migration_student_scope_s137j_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_student_scope_s137j_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_student_scope_s137j_truth_table_true_count : booleanTrueCount migration_student_scope_s137j_truth_table = 1 := by decide
+theorem migration_student_scope_s137j_truth_table_false_count : booleanFalseCount migration_student_scope_s137j_truth_table = 7 := by decide
+
+def migration_student_cancel_s137j_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, endOf28thDayReached, compliedBeforeEnd, availableInPersonBeforeEnd] =>
+        migration_student_cancel_s137j sectionApplies endOf28thDayReached compliedBeforeEnd availableInPersonBeforeEnd
+    | _ => false)
+theorem migration_student_cancel_s137j_truth_table_row_count : migration_student_cancel_s137j_truth_table.length = 16 := by simp [migration_student_cancel_s137j_truth_table, booleanAssignments_length]
+theorem migration_student_cancel_s137j_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_student_cancel_s137j_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_student_cancel_s137j_truth_table_true_count : booleanTrueCount migration_student_cancel_s137j_truth_table = 1 := by decide
+theorem migration_student_cancel_s137j_truth_table_false_count : booleanFalseCount migration_student_cancel_s137j_truth_table = 15 := by decide
+
+def migration_student_apply_s137k_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [cancelledUnder137J, writtenApplication] =>
+        migration_student_apply_s137k cancelledUnder137J writtenApplication
+    | _ => false)
+theorem migration_student_apply_s137k_truth_table_row_count : migration_student_apply_s137k_truth_table.length = 4 := by simp [migration_student_apply_s137k_truth_table, booleanAssignments_length]
+theorem migration_student_apply_s137k_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_student_apply_s137k_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_student_apply_s137k_truth_table_true_count : booleanTrueCount migration_student_apply_s137k_truth_table = 1 := by decide
+theorem migration_student_apply_s137k_truth_table_false_count : booleanFalseCount migration_student_apply_s137k_truth_table = 3 := by decide
+
+def migration_student_zone_bar_s137k_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inMigrationZone, wouldNoLongerBeInEffectUnder82] =>
+        migration_student_zone_bar_s137k inMigrationZone wouldNoLongerBeInEffectUnder82
+    | _ => false)
+theorem migration_student_zone_bar_s137k_truth_table_row_count : migration_student_zone_bar_s137k_truth_table.length = 4 := by simp [migration_student_zone_bar_s137k_truth_table, booleanAssignments_length]
+theorem migration_student_zone_bar_s137k_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_student_zone_bar_s137k_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_student_zone_bar_s137k_truth_table_true_count : booleanTrueCount migration_student_zone_bar_s137k_truth_table = 1 := by decide
+theorem migration_student_zone_bar_s137k_truth_table_false_count : booleanFalseCount migration_student_zone_bar_s137k_truth_table = 3 := by decide
+
+def migration_student_detained_limit_s137k_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [inMigrationZone, detainedUnder189, withinTwoWorkingDays, writtenIntentWithinTwo, withinNextFiveWorkingDays] =>
+        migration_student_detained_limit_s137k inMigrationZone detainedUnder189 withinTwoWorkingDays writtenIntentWithinTwo withinNextFiveWorkingDays
+    | _ => false)
+theorem migration_student_detained_limit_s137k_truth_table_row_count : migration_student_detained_limit_s137k_truth_table.length = 32 := by simp [migration_student_detained_limit_s137k_truth_table, booleanAssignments_length]
+theorem migration_student_detained_limit_s137k_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_student_detained_limit_s137k_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_student_detained_limit_s137k_truth_table_true_count : booleanTrueCount migration_student_detained_limit_s137k_truth_table = 5 := by decide
+theorem migration_student_detained_limit_s137k_truth_table_false_count : booleanFalseCount migration_student_detained_limit_s137k_truth_table = 27 := by decide
+
+def migration_student_outside_limit_s137k_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [outsideMigrationZone, within28DaysAfterCancellation] =>
+        migration_student_outside_limit_s137k outsideMigrationZone within28DaysAfterCancellation
+    | _ => false)
+theorem migration_student_outside_limit_s137k_truth_table_row_count : migration_student_outside_limit_s137k_truth_table.length = 4 := by simp [migration_student_outside_limit_s137k_truth_table, booleanAssignments_length]
+theorem migration_student_outside_limit_s137k_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_student_outside_limit_s137k_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_student_outside_limit_s137k_truth_table_true_count : booleanTrueCount migration_student_outside_limit_s137k_truth_table = 1 := by decide
+theorem migration_student_outside_limit_s137k_truth_table_false_count : booleanFalseCount migration_student_outside_limit_s137k_truth_table = 3 := by decide
+
+def migration_student_repeat_bar_s137k_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [previousApplicationSameCancellation] =>
+        migration_student_repeat_bar_s137k previousApplicationSameCancellation
+    | _ => false)
+theorem migration_student_repeat_bar_s137k_truth_table_row_count : migration_student_repeat_bar_s137k_truth_table.length = 2 := by simp [migration_student_repeat_bar_s137k_truth_table, booleanAssignments_length]
+theorem migration_student_repeat_bar_s137k_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_student_repeat_bar_s137k_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_student_repeat_bar_s137k_truth_table_true_count : booleanTrueCount migration_student_repeat_bar_s137k_truth_table = 1 := by decide
+theorem migration_student_repeat_bar_s137k_truth_table_false_count : booleanFalseCount migration_student_repeat_bar_s137k_truth_table = 1 := by decide
+
+def migration_student_revoke_ground_s137l_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [validApplication, noActualBreach, exceptionalBeyondControl, prescribedMatter] =>
+        migration_student_revoke_ground_s137l validApplication noActualBreach exceptionalBeyondControl prescribedMatter
+    | _ => false)
+theorem migration_student_revoke_ground_s137l_truth_table_row_count : migration_student_revoke_ground_s137l_truth_table.length = 16 := by simp [migration_student_revoke_ground_s137l_truth_table, booleanAssignments_length]
+theorem migration_student_revoke_ground_s137l_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_student_revoke_ground_s137l_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_student_revoke_ground_s137l_truth_table_true_count : booleanTrueCount migration_student_revoke_ground_s137l_truth_table = 7 := by decide
+theorem migration_student_revoke_ground_s137l_truth_table_false_count : booleanFalseCount migration_student_revoke_ground_s137l_truth_table = 9 := by decide
+
+def migration_student_unaware_bar_s137l_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [basisIsUnawareOfNoticeOrEffect] =>
+        migration_student_unaware_bar_s137l basisIsUnawareOfNoticeOrEffect
+    | _ => false)
+theorem migration_student_unaware_bar_s137l_truth_table_row_count : migration_student_unaware_bar_s137l_truth_table.length = 2 := by simp [migration_student_unaware_bar_s137l_truth_table, booleanAssignments_length]
+theorem migration_student_unaware_bar_s137l_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_student_unaware_bar_s137l_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_student_unaware_bar_s137l_truth_table_true_count : booleanTrueCount migration_student_unaware_bar_s137l_truth_table = 1 := by decide
+theorem migration_student_unaware_bar_s137l_truth_table_false_count : booleanFalseCount migration_student_unaware_bar_s137l_truth_table = 1 := by decide
+
+def migration_student_record_s137l_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [recordOfRevocationMade] =>
+        migration_student_record_s137l recordOfRevocationMade
+    | _ => false)
+theorem migration_student_record_s137l_truth_table_row_count : migration_student_record_s137l_truth_table.length = 2 := by simp [migration_student_record_s137l_truth_table, booleanAssignments_length]
+theorem migration_student_record_s137l_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_student_record_s137l_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_student_record_s137l_truth_table_true_count : booleanTrueCount migration_student_record_s137l_truth_table = 1 := by decide
+theorem migration_student_record_s137l_truth_table_false_count : booleanFalseCount migration_student_record_s137l_truth_table = 1 := by decide
+
+def migration_student_notify_s137m_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decisionWhetherToRevoke] =>
+        migration_student_notify_s137m decisionWhetherToRevoke
+    | _ => false)
+theorem migration_student_notify_s137m_truth_table_row_count : migration_student_notify_s137m_truth_table.length = 2 := by simp [migration_student_notify_s137m_truth_table, booleanAssignments_length]
+theorem migration_student_notify_s137m_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_student_notify_s137m_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_student_notify_s137m_truth_table_true_count : booleanTrueCount migration_student_notify_s137m_truth_table = 1 := by decide
+theorem migration_student_notify_s137m_truth_table_false_count : booleanFalseCount migration_student_notify_s137m_truth_table = 1 := by decide
+
+def migration_student_refusal_notice_s137m_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [groundsSpecified, conditionalZoneReviewStated, timeStated, whoStated, whereStated] =>
+        migration_student_refusal_notice_s137m groundsSpecified conditionalZoneReviewStated timeStated whoStated whereStated
+    | _ => false)
+theorem migration_student_refusal_notice_s137m_truth_table_row_count : migration_student_refusal_notice_s137m_truth_table.length = 32 := by simp [migration_student_refusal_notice_s137m_truth_table, booleanAssignments_length]
+theorem migration_student_refusal_notice_s137m_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_student_refusal_notice_s137m_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_student_refusal_notice_s137m_truth_table_true_count : booleanTrueCount migration_student_refusal_notice_s137m_truth_table = 1 := by decide
+theorem migration_student_refusal_notice_s137m_truth_table_false_count : booleanFalseCount migration_student_refusal_notice_s137m_truth_table = 31 := by decide
+
+def migration_student_notice_validity_s137m_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notificationFailed, otherwiseValid] =>
+        migration_student_notice_validity_s137m notificationFailed otherwiseValid
+    | _ => false)
+theorem migration_student_notice_validity_s137m_truth_table_row_count : migration_student_notice_validity_s137m_truth_table.length = 4 := by simp [migration_student_notice_validity_s137m_truth_table, booleanAssignments_length]
+theorem migration_student_notice_validity_s137m_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_student_notice_validity_s137m_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_student_notice_validity_s137m_truth_table_true_count : booleanTrueCount migration_student_notice_validity_s137m_truth_table = 1 := by decide
+theorem migration_student_notice_validity_s137m_truth_table_false_count : booleanFalseCount migration_student_notice_validity_s137m_truth_table = 3 := by decide
+
+def migration_student_art267_excluded_s137m_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeUnder137M] =>
+        migration_student_art267_excluded_s137m noticeUnder137M
+    | _ => false)
+theorem migration_student_art267_excluded_s137m_truth_table_row_count : migration_student_art267_excluded_s137m_truth_table.length = 2 := by simp [migration_student_art267_excluded_s137m_truth_table, booleanAssignments_length]
+theorem migration_student_art267_excluded_s137m_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_student_art267_excluded_s137m_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_student_art267_excluded_s137m_truth_table_true_count : booleanTrueCount migration_student_art267_excluded_s137m_truth_table = 1 := by decide
+theorem migration_student_art267_excluded_s137m_truth_table_false_count : booleanFalseCount migration_student_art267_excluded_s137m_truth_table = 1 := by decide
+
+def migration_student_art268_excluded_s137m_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decisionNotToRevokeUnder137L] =>
+        migration_student_art268_excluded_s137m decisionNotToRevokeUnder137L
+    | _ => false)
+theorem migration_student_art268_excluded_s137m_truth_table_row_count : migration_student_art268_excluded_s137m_truth_table.length = 2 := by simp [migration_student_art268_excluded_s137m_truth_table, booleanAssignments_length]
+theorem migration_student_art268_excluded_s137m_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_student_art268_excluded_s137m_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_student_art268_excluded_s137m_truth_table_true_count : booleanTrueCount migration_student_art268_excluded_s137m_truth_table = 1 := by decide
+theorem migration_student_art268_excluded_s137m_truth_table_false_count : booleanFalseCount migration_student_art268_excluded_s137m_truth_table = 1 := by decide
+
+def migration_regional_noncommencement_s137q_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [regionalVisa, notCommencedWithinPrescribed, notSatisfiedGenuineEffort] =>
+        migration_regional_noncommencement_s137q regionalVisa notCommencedWithinPrescribed notSatisfiedGenuineEffort
+    | _ => false)
+theorem migration_regional_noncommencement_s137q_truth_table_row_count : migration_regional_noncommencement_s137q_truth_table.length = 8 := by simp [migration_regional_noncommencement_s137q_truth_table, booleanAssignments_length]
+theorem migration_regional_noncommencement_s137q_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_regional_noncommencement_s137q_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_regional_noncommencement_s137q_truth_table_true_count : booleanTrueCount migration_regional_noncommencement_s137q_truth_table = 1 := by decide
+theorem migration_regional_noncommencement_s137q_truth_table_false_count : booleanFalseCount migration_regional_noncommencement_s137q_truth_table = 7 := by decide
+
+def migration_regional_termination_s137q_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [regionalVisa, commencedNominationEmployment, terminatedWithinTwoYears, notSatisfiedGenuineEffortForPeriod] =>
+        migration_regional_termination_s137q regionalVisa commencedNominationEmployment terminatedWithinTwoYears notSatisfiedGenuineEffortForPeriod
+    | _ => false)
+theorem migration_regional_termination_s137q_truth_table_row_count : migration_regional_termination_s137q_truth_table.length = 16 := by simp [migration_regional_termination_s137q_truth_table, booleanAssignments_length]
+theorem migration_regional_termination_s137q_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_regional_termination_s137q_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_regional_termination_s137q_truth_table_true_count : booleanTrueCount migration_regional_termination_s137q_truth_table = 1 := by decide
+theorem migration_regional_termination_s137q_truth_table_false_count : booleanFalseCount migration_regional_termination_s137q_truth_table = 15 := by decide
+
+def migration_regional_visa_definition_s137q_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employerNominationClass, prescribedKind] =>
+        migration_regional_visa_definition_s137q employerNominationClass prescribedKind
+    | _ => false)
+theorem migration_regional_visa_definition_s137q_truth_table_row_count : migration_regional_visa_definition_s137q_truth_table.length = 4 := by simp [migration_regional_visa_definition_s137q_truth_table, booleanAssignments_length]
+theorem migration_regional_visa_definition_s137q_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_regional_visa_definition_s137q_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_regional_visa_definition_s137q_truth_table_true_count : booleanTrueCount migration_regional_visa_definition_s137q_truth_table = 1 := by decide
+theorem migration_regional_visa_definition_s137q_truth_table_false_count : booleanFalseCount migration_regional_visa_definition_s137q_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

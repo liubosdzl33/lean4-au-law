@@ -1,0 +1,146 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "137M",
+  "provision_key": "v3:093d93620ec24e8ad960db87640c0d24f850ffa340ed1bb5016891dce092a046",
+  "provision_sha256": "3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "137M": {
+      "start": 0,
+      "end": 1063,
+      "sha256": "3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7"
+    },
+    "137M(1)": {
+      "start": 30,
+      "end": 183,
+      "sha256": "920ec619c6f7d83b14d7df66411d081d609fd7a13ad800b59ddaf2b424618ca3"
+    },
+    "137M(2)": {
+      "start": 183,
+      "end": 585,
+      "sha256": "3edbe66861d8cb0575b33a744864de7c57935d943f784f7fca773b79abe0cbe5"
+    },
+    "137M(3)": {
+      "start": 585,
+      "end": 700,
+      "sha256": "f15b3666479a778b9f542691466a7cc0e3119a3b5e0f35e8f38b73c762d5d2f6"
+    },
+    "137M(4)": {
+      "start": 700,
+      "end": 871,
+      "sha256": "dafccc398bd50cd4a5c8311b06a24ce92ca2b0e917821ebff989ce4ce9c27a07"
+    },
+    "137M(5)": {
+      "start": 871,
+      "end": 1063,
+      "sha256": "cf88e69a7ff4ce15e5e15e926d9649e84419315bd23fc35666d1c48036972562"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_student_notify_s137m",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "decisionWhetherToRevoke"
+      ],
+      "formula": {
+        "var": "decisionWhetherToRevoke"
+      },
+      "review_note": "A decision whether to revoke under section 137L requires written notification to the non-citizen.",
+      "passage_ids": [
+        "137M(1)"
+      ]
+    },
+    {
+      "id": "migration_student_refusal_notice_s137m",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "groundsSpecified",
+        "conditionalZoneReviewStated",
+        "timeStated",
+        "whoStated",
+        "whereStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsSpecified"
+          },
+          {
+            "var": "conditionalZoneReviewStated"
+          },
+          {
+            "var": "timeStated"
+          },
+          {
+            "var": "whoStated"
+          },
+          {
+            "var": "whereStated"
+          }
+        ]
+      },
+      "review_note": "A refusal notice specifies grounds and states the conditional ART review right for a person in the zone at decision, the time, who may apply and where.",
+      "passage_ids": [
+        "137M(2)"
+      ]
+    },
+    {
+      "id": "migration_student_notice_validity_s137m",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "notificationFailed",
+        "otherwiseValid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notificationFailed"
+          },
+          {
+            "var": "otherwiseValid"
+          }
+        ]
+      },
+      "review_note": "Failure to notify does not affect validity independently of that failure.",
+      "passage_ids": [
+        "137M(3)"
+      ]
+    },
+    {
+      "id": "migration_student_art267_excluded_s137m",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "noticeUnder137M"
+      ],
+      "formula": {
+        "var": "noticeUnder137M"
+      },
+      "review_note": "ART Act section 267 does not apply to notices under section 137M.",
+      "passage_ids": [
+        "137M(4)"
+      ]
+    },
+    {
+      "id": "migration_student_art268_excluded_s137m",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "decisionNotToRevokeUnder137L"
+      ],
+      "formula": {
+        "var": "decisionNotToRevokeUnder137L"
+      },
+      "review_note": "ART Act section 268 does not apply to a decision not to revoke under section 137L.",
+      "passage_ids": [
+        "137M(5)"
+      ]
+    }
+  ]
+}

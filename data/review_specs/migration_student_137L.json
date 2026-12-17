@@ -1,0 +1,98 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "137L",
+  "provision_key": "v3:c9dedd9353485e8a1c0e268a670541570e35b707dfc0f86d34ec9312b4d70c6b",
+  "provision_sha256": "673f7d5554393ffe87bf949a48d3ef10a6fe37971ac47ed87ed9d5110e2de4bc",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "137L": {
+      "start": 0,
+      "end": 686,
+      "sha256": "673f7d5554393ffe87bf949a48d3ef10a6fe37971ac47ed87ed9d5110e2de4bc"
+    },
+    "137L(1)": {
+      "start": 34,
+      "end": 419,
+      "sha256": "c206e89f73b87a51b45fc8265ea649a6f373bd1fdcfbb571b1a8e9842d747f29"
+    },
+    "137L(2)": {
+      "start": 419,
+      "end": 575,
+      "sha256": "c33fc200341b7b4f1d7dc98d22058a52e1f9687f438eb88f4fbb0c41cd89deb6"
+    },
+    "137L(3)": {
+      "start": 575,
+      "end": 686,
+      "sha256": "a09f8c4334a56199e715233c17d254d55c7c24299e73408823fd04c37c441c1a"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_student_revoke_ground_s137l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "validApplication",
+        "noActualBreach",
+        "exceptionalBeyondControl",
+        "prescribedMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "or": [
+              {
+                "var": "noActualBreach"
+              },
+              {
+                "var": "exceptionalBeyondControl"
+              },
+              {
+                "var": "prescribedMatter"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "On a section 137K application, revocation is permitted only if the applicant satisfies the Minister of at least one listed matter.",
+      "passage_ids": [
+        "137L(1)"
+      ]
+    },
+    {
+      "id": "migration_student_unaware_bar_s137l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "basisIsUnawareOfNoticeOrEffect"
+      ],
+      "formula": {
+        "var": "basisIsUnawareOfNoticeOrEffect"
+      },
+      "review_note": "Unawareness of the notice or section 137J effect cannot be the ground of revocation. Independent permitted grounds remain separate.",
+      "passage_ids": [
+        "137L(2)"
+      ]
+    },
+    {
+      "id": "migration_student_record_s137l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "recordOfRevocationMade"
+      ],
+      "formula": {
+        "var": "recordOfRevocationMade"
+      },
+      "review_note": "Revocation is effected by the Minister causing a record of revocation to be made.",
+      "passage_ids": [
+        "137L(3)"
+      ]
+    }
+  ]
+}

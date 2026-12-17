@@ -1,0 +1,126 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:12:06.361888+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "137M",
+  "provision_key": "v3:093d93620ec24e8ad960db87640c0d24f850ffa340ed1bb5016891dce092a046",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision",
+  "extractor_version": 5,
+  "provision_sha256": "3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7",
+  "focus": "2",
+  "focus_span": {
+    "start": 183,
+    "end": 585,
+    "sha256": "3edbe66861d8cb0575b33a744864de7c57935d943f784f7fca773b79abe0cbe5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What must a refusal notification state? Name the rule draft_migration_student_137m_2.",
+  "usage": {
+    "elapsed_ms": 3329.69,
+    "prompt_sha256": "a534ecc921c15714eb5e0ccd4da3f73aa17f9460ef297df2174acf36306e00ca",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 434,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 260,
+    "load_duration_ns": 129038343
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3329.69,
+        "prompt_sha256": "a534ecc921c15714eb5e0ccd4da3f73aa17f9460ef297df2174acf36306e00ca",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 434,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 260,
+        "load_duration_ns": 129038343
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_student_137m_2",
+    "meaning": "A refusal notification must state the grounds for the decision, and the conditions under which a review may be applied for.",
+    "inputs": [
+      "notice_given",
+      "grounds_specified",
+      "review_reviewable",
+      "review_time_specified",
+      "review_applicant_specified",
+      "review_location_specified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "grounds_specified",
+          "value": true
+        },
+        {
+          "input": "review_reviewable",
+          "value": true
+        },
+        {
+          "input": "review_time_specified",
+          "value": true
+        },
+        {
+          "input": "review_applicant_specified",
+          "value": true
+        },
+        {
+          "input": "review_location_specified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "Does not model the content or form of the notification beyond the stated conditions.",
+      "Does not model the legal consequences of failing to meet these conditions."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "grounds_specified"
+      },
+      {
+        "var": "review_reviewable"
+      },
+      {
+        "var": "review_time_specified"
+      },
+      {
+        "var": "review_applicant_specified"
+      },
+      {
+        "var": "review_location_specified"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 183,
+    "end": 584,
+    "sha256": "5a665006a593ed56230c8c43be42c9903e77e2031d49ea379302877f0ca6510e"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,114 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "137Q",
+  "provision_key": "v3:b36360772400223a45569cf088609338800848cb5d0c0543ade6538e7682a79c",
+  "provision_sha256": "ce6be5491eda51a37a83d14bffbcbd0c011a3da8005d3dcfaa475acec6d68b20",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "137Q": {
+      "start": 0,
+      "end": 1402,
+      "sha256": "ce6be5491eda51a37a83d14bffbcbd0c011a3da8005d3dcfaa475acec6d68b20"
+    },
+    "137Q(1)": {
+      "start": 86,
+      "end": 523,
+      "sha256": "73a0ef960f16bcda2a1ba1a6f6d1155b89b49c7694153850f12feb265f426e31"
+    },
+    "137Q(2)": {
+      "start": 523,
+      "end": 1149,
+      "sha256": "21aa046108dd0859f915b4337be4e882aa8b2a653e952fec900496e8a946903d"
+    },
+    "137Q(3)": {
+      "start": 1149,
+      "end": 1402,
+      "sha256": "db00c2b321e61d846aead2601f8b229ddd1a73b1a5b27f76c36a3a923c73344f"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_regional_noncommencement_s137q",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "regionalVisa",
+        "notCommencedWithinPrescribed",
+        "notSatisfiedGenuineEffort"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regionalVisa"
+          },
+          {
+            "var": "notCommencedWithinPrescribed"
+          },
+          {
+            "var": "notSatisfiedGenuineEffort"
+          }
+        ]
+      },
+      "review_note": "The Minister may cancel if satisfied employment did not commence within the prescribed period and the person does not satisfy the Minister of genuine effort to commence within it.",
+      "passage_ids": [
+        "137Q(1)"
+      ]
+    },
+    {
+      "id": "migration_regional_termination_s137q",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "regionalVisa",
+        "commencedNominationEmployment",
+        "terminatedWithinTwoYears",
+        "notSatisfiedGenuineEffortForPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regionalVisa"
+          },
+          {
+            "var": "commencedNominationEmployment"
+          },
+          {
+            "var": "terminatedWithinTwoYears"
+          },
+          {
+            "var": "notSatisfiedGenuineEffortForPeriod"
+          }
+        ]
+      },
+      "review_note": "Employment must have commenced and terminated within two years from commencement. The person must not satisfy the Minister of genuine effort for the required period.",
+      "passage_ids": [
+        "137Q(2)"
+      ]
+    },
+    {
+      "id": "migration_regional_visa_definition_s137q",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "employerNominationClass",
+        "prescribedKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employerNominationClass"
+          },
+          {
+            "var": "prescribedKind"
+          }
+        ]
+      },
+      "review_note": "The class title must contain Employer Nomination and the kind must be prescribed.",
+      "passage_ids": [
+        "137Q(3)"
+      ]
+    }
+  ]
+}

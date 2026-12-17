@@ -1,0 +1,52 @@
+{
+  "updated_at_utc": "2026-12-17T07:12:19.650124+00:00",
+  "jobs_sha256": "fa13502197b025f781786ff6c6ac0625d34bf630305826a8d72397d76761b874",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "migration-student-137j-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b83152ba7cee531e121fa0cc978436286d6dc2c5cfef01ee3f452a5dce7620fc"
+    },
+    {
+      "name": "migration-student-137j-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7351a9c1b71cc09d2874ff8373dfa91d6d95831d658322194355ffe65d4dba7d"
+    },
+    {
+      "name": "migration-student-137k-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "23928c80b7affa67f77ef5a2f1bb52fdb7583f3076a8418288952fd406a0e587"
+    },
+    {
+      "name": "migration-student-137k-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "275c7aa0dbcbc9e8f5be8546d41fd30f503b57d648163f9f0d4541644b100360"
+    },
+    {
+      "name": "migration-student-137l-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a7dc8b47f703b24cac61a3306928286062a878c30c773a30ae74515c928fd86c"
+    },
+    {
+      "name": "migration-student-137l-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1c48b0e615c4a0b9cffbe20ee1604c710568cc153b9edcdac6673fc29a730bc8"
+    },
+    {
+      "name": "migration-student-137m-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "90146fad9117286c7fa70f20b01f187403a780c2fd00149a7af38fd422be35e8"
+    },
+    {
+      "name": "migration-student-137q-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d681a045842e15839337ef86b4676346d4015be6e3bfd36e16bfd7bc8484a4db"
+    },
+    {
+      "name": "migration-student-137q-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2d68a124cc14278310359c1028252bd4a47c0f29cfaa7ffe08e431f94e1c72e2"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:11:30.748013+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "137J",
+  "provision_key": "v3:1d22a2970a013cf12891567cce95f8c5edaebf80c0bb05150a731639af06a040",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137J Non ‑ complying students may have their visas automatically cancelled",
+  "extractor_version": 5,
+  "provision_sha256": "9502c3e4ea3be5c63b9ecd09fd2224ef205ae176aa0d9ffbc933a923072167a5",
+  "focus": "1",
+  "focus_span": {
+    "start": 75,
+    "end": 888,
+    "sha256": "1d33b722fd6bc10c37659d1b3e281c7de1d66c9567bd22a36b825e2ddacf7351"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What triggers section 137J even if the notice is not received? Name the rule draft_migration_student_137j_1.",
+  "usage": {
+    "elapsed_ms": 2479.63,
+    "prompt_sha256": "a06e44a9d0ce4ba6c83b77641be2f41f22a90976cbf00d67ae7771949b923fd2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 518,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 216,
+    "load_duration_ns": 133537051
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2479.63,
+        "prompt_sha256": "a06e44a9d0ce4ba6c83b77641be2f41f22a90976cbf00d67ae7771949b923fd2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 518,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 216,
+        "load_duration_ns": 133537051
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_student_137j_1",
+    "meaning": "true means the notice is sent by a registered education provider to a non-citizen under section 20 of the Education Services for Overseas Students Act 2000 in relation to a visa held by the non-citizen, even if the non-citizen never receives the notice",
+    "inputs": [
+      "notice_sent"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_sent",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the notice must be sent by a registered education provider",
+      "the notice must relate to a visa held by the non-citizen",
+      "the notice must be sent under section 20 of the Education Services for Overseas Students Act 2000",
+      "the notice must be sent before the commencement of subsection 20(4A) of that Act"
+    ]
+  },
+  "formula": {
+    "var": "notice_sent"
+  },
+  "evidence_span": {
+    "start": 75,
+    "end": 315,
+    "sha256": "ffba62846779958203f3ed7f214f564fdfe5a388d6c94ca59b396097f50f39cc"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -22848,6 +22848,231 @@
       },
       "expect": "disjoint",
       "interpretation": "When the first grant occurred in Australia the grant-based three-year limit applies."
+    },
+    {
+      "id": "student-137j-compliance",
+      "variables": [
+        "applies",
+        "reached",
+        "complied",
+        "appearance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_student_cancel_s137j",
+          "inputs": {
+            "sectionApplies": {
+              "var": "applies"
+            },
+            "endOf28thDayReached": {
+              "var": "reached"
+            },
+            "compliedBeforeEnd": {
+              "var": "complied"
+            },
+            "availableInPersonBeforeEnd": {
+              "var": "appearance"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "complied"
+      },
+      "expect": "disjoint",
+      "interpretation": "Timely compliance prevents automatic cancellation under section 137J."
+    },
+    {
+      "id": "student-137j-appearance",
+      "variables": [
+        "applies",
+        "reached",
+        "complied",
+        "appearance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_student_cancel_s137j",
+          "inputs": {
+            "sectionApplies": {
+              "var": "applies"
+            },
+            "endOf28thDayReached": {
+              "var": "reached"
+            },
+            "compliedBeforeEnd": {
+              "var": "complied"
+            },
+            "availableInPersonBeforeEnd": {
+              "var": "appearance"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "appearance"
+      },
+      "expect": "disjoint",
+      "interpretation": "Qualifying timely in-person availability prevents automatic cancellation."
+    },
+    {
+      "id": "student-137k-repeat",
+      "variables": [
+        "cancelled",
+        "written",
+        "previous"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "migration_student_apply_s137k",
+              "inputs": {
+                "cancelledUnder137J": {
+                  "var": "cancelled"
+                },
+                "writtenApplication": {
+                  "var": "written"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "var": "previous"
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_student_repeat_bar_s137k",
+          "inputs": {
+            "previousApplicationSameCancellation": {
+              "var": "previous"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A previous application bars a further application for the same cancellation."
+    },
+    {
+      "id": "student-137l-unawareness",
+      "variables": [
+        "valid",
+        "noBreach",
+        "exceptional",
+        "prescribed",
+        "unaware"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "migration_student_revoke_ground_s137l",
+              "inputs": {
+                "validApplication": {
+                  "var": "valid"
+                },
+                "noActualBreach": {
+                  "var": "noBreach"
+                },
+                "exceptionalBeyondControl": {
+                  "var": "exceptional"
+                },
+                "prescribedMatter": {
+                  "var": "prescribed"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "migration_student_unaware_bar_s137l",
+                "inputs": {
+                  "basisIsUnawareOfNoticeOrEffect": {
+                    "var": "unaware"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "unaware"
+      },
+      "expect": "disjoint",
+      "interpretation": "Unawareness cannot be the basis of revocation. An independent permitted ground remains possible."
+    },
+    {
+      "id": "regional-137q-genuine-commencement",
+      "variables": [
+        "regional",
+        "notCommenced",
+        "noEffort",
+        "effort"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_regional_noncommencement_s137q",
+          "inputs": {
+            "regionalVisa": {
+              "var": "regional"
+            },
+            "notCommencedWithinPrescribed": {
+              "var": "notCommenced"
+            },
+            "notSatisfiedGenuineEffort": {
+              "not": {
+                "var": "effort"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "effort"
+      },
+      "expect": "disjoint",
+      "interpretation": "Satisfaction of genuine effort to commence excludes the subsection (1) route."
+    },
+    {
+      "id": "regional-137q-genuine-duration",
+      "variables": [
+        "regional",
+        "commenced",
+        "terminated",
+        "effort"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_regional_termination_s137q",
+          "inputs": {
+            "regionalVisa": {
+              "var": "regional"
+            },
+            "commencedNominationEmployment": {
+              "var": "commenced"
+            },
+            "terminatedWithinTwoYears": {
+              "var": "terminated"
+            },
+            "notSatisfiedGenuineEffortForPeriod": {
+              "not": {
+                "var": "effort"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "effort"
+      },
+      "expect": "disjoint",
+      "interpretation": "Satisfaction of genuine effort for the required period excludes the subsection (2) route."
     }
   ]
 }

@@ -1,0 +1,143 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:11:44.731436+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "137K",
+  "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation",
+  "extractor_version": 5,
+  "provision_sha256": "f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86",
+  "focus": "3",
+  "focus_span": {
+    "start": 407,
+    "end": 864,
+    "sha256": "65ee5d972f9d6606102d8b0f5758c6814ad16bdd66a4a1408fe708ac34708aae"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What time limits apply to a detained person applying for revocation? Name the rule draft_migration_student_137k_3.",
+  "usage": {
+    "elapsed_ms": 2954.84,
+    "prompt_sha256": "8eabc13f1eb29deba1b966b44235c3f5f33a81778d18ec0db182fcbf88b1cacd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 440,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 285,
+    "load_duration_ns": 130637832
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2954.84,
+        "prompt_sha256": "8eabc13f1eb29deba1b966b44235c3f5f33a81778d18ec0db182fcbf88b1cacd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 440,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 285,
+        "load_duration_ns": 130637832
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "rule_draft_migration_student_137k_3",
+    "meaning": "true means the detained person is subject to time limits for applying for revocation",
+    "inputs": [
+      "detained_under_189",
+      "complied_with_194",
+      "informed_officer",
+      "within_2_days",
+      "within_next_5_days"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "detained_under_189",
+          "value": true
+        },
+        {
+          "input": "complied_with_194",
+          "value": true
+        },
+        {
+          "input": "within_2_days",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "detained_under_189",
+          "value": true
+        },
+        {
+          "input": "complied_with_194",
+          "value": true
+        },
+        {
+          "input": "informed_officer",
+          "value": true
+        },
+        {
+          "input": "within_next_5_days",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the exact date or day count calculation",
+      "does not model the definition of 'migration zone'",
+      "does not model the definition of 'working days'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "detained_under_189"
+          },
+          {
+            "var": "complied_with_194"
+          },
+          {
+            "var": "within_2_days"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "detained_under_189"
+          },
+          {
+            "var": "complied_with_194"
+          },
+          {
+            "var": "informed_officer"
+          },
+          {
+            "var": "within_next_5_days"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 407,
+    "end": 863,
+    "sha256": "c30b3cc2e204b0a314125acce62cb2befef510fb2f668decf394dc422888bdaf"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

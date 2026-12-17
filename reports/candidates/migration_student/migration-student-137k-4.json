@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:11:49.066423+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "137K",
+  "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation",
+  "extractor_version": 5,
+  "provision_sha256": "f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86",
+  "focus": "4",
+  "focus_span": {
+    "start": 864,
+    "end": 1000,
+    "sha256": "1dd98f12a472b93f78b0677a5506d0a908ae7bc6f4164549c2b246c638a8063d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What time limit applies outside the migration zone? Name the rule draft_migration_student_137k_4.",
+  "usage": {
+    "elapsed_ms": 1784.56,
+    "prompt_sha256": "d542148214879a0475426e4e8b44db5218e2876b7bc7142739fce314ee81fc9c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 349,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 152,
+    "load_duration_ns": 133436036
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1784.56,
+        "prompt_sha256": "d542148214879a0475426e4e8b44db5218e2876b7bc7142739fce314ee81fc9c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 349,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 133436036
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_student_137k_4",
+    "meaning": "true means the time limit of 28 days applies to a non-citizen outside the migration zone for applying for revocation of cancellation",
+    "inputs": [
+      "outside_migration_zone",
+      "cancellation_day"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "outside_migration_zone",
+          "value": true
+        },
+        {
+          "input": "cancellation_day",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "outside_migration_zone",
+          "value": true
+        },
+        {
+          "input": "cancellation_day",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific day of cancellation is not modeled",
+      "the exact mechanism of cancellation is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "outside_migration_zone"
+          },
+          {
+            "var": "cancellation_day"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "outside_migration_zone"
+          },
+          {
+            "var": "cancellation_day"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 864,
+    "end": 999,
+    "sha256": "8a63b2faa4c462c3d1d9d38cc8706ea41a79d0d2290c34787fb7d1a023aa58a2"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

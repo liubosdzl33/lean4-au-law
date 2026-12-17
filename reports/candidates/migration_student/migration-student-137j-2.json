@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:11:39.825211+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "137J",
+  "provision_key": "v3:1d22a2970a013cf12891567cce95f8c5edaebf80c0bb05150a731639af06a040",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137J Non ‑ complying students may have their visas automatically cancelled",
+  "extractor_version": 5,
+  "provision_sha256": "9502c3e4ea3be5c63b9ecd09fd2224ef205ae176aa0d9ffbc933a923072167a5",
+  "focus": "2",
+  "focus_span": {
+    "start": 888,
+    "end": 1546,
+    "sha256": "676d8683a1cc014be649d96b060e325e92fb92eea409e4fcb5612d3c439bcaf2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does automatic cancellation occur and what prevents it? Name the rule draft_migration_student_137j_2.",
+  "usage": {
+    "elapsed_ms": 1769.38,
+    "prompt_sha256": "8158b10c6dd6584d2d9b381ada0eaab43e64fd18791fae1dfe41d0022d24c252",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 492,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 153,
+    "load_duration_ns": 132336491
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1769.38,
+        "prompt_sha256": "8158b10c6dd6584d2d9b381ada0eaab43e64fd18791fae1dfe41d0022d24c252",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 492,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 153,
+        "load_duration_ns": 132336491
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_student_137j_2",
+    "meaning": "automatic cancellation occurs if notice is not complied with and no submission is made within 28 days",
+    "inputs": [
+      "notice_given",
+      "compliance_with_notice",
+      "submission_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "compliance_with_notice",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "submission_made",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the specific conditions of the notice",
+      "the nature of the breach",
+      "the availability of the officer"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "compliance_with_notice"
+          }
+        ]
+      },
+      {
+        "not": {
+          "var": "submission_made"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 888,
+    "end": 1546,
+    "sha256": "676d8683a1cc014be649d96b060e325e92fb92eea409e4fcb5612d3c439bcaf2"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

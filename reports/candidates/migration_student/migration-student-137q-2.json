@@ -1,0 +1,138 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:12:19.635933+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "137Q",
+  "provision_key": "v3:b36360772400223a45569cf088609338800848cb5d0c0543ade6538e7682a79c",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GC — Cancellation of regional sponsored employment visas / section 137Q Cancellation of regional sponsored employment visas",
+  "extractor_version": 5,
+  "provision_sha256": "ce6be5491eda51a37a83d14bffbcbd0c011a3da8005d3dcfaa475acec6d68b20",
+  "focus": "2",
+  "focus_span": {
+    "start": 523,
+    "end": 1149,
+    "sha256": "21aa046108dd0859f915b4337be4e882aa8b2a653e952fec900496e8a946903d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may cancellation occur after employment terminates? Name the rule draft_migration_student_137q_2.",
+  "usage": {
+    "elapsed_ms": 2305.4,
+    "prompt_sha256": "8eb4fed4711ef0bbf1722f8392e03e13ceed167d895027e72da10c57354f5809",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 457,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 215,
+    "load_duration_ns": 126877077
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2305.4,
+        "prompt_sha256": "8eb4fed4711ef0bbf1722f8392e03e13ceed167d895027e72da10c57354f5809",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 457,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 215,
+        "load_duration_ns": 126877077
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_student_137q_2",
+    "meaning": "cancellation may occur after employment terminates if the employment ended within 2 years of commencement and the person did not make a genuine effort to remain employed for the required period.",
+    "inputs": [
+      "notice_given",
+      "employment_terminated",
+      "genuine_effort"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "employment_terminated",
+          "value": true
+        },
+        {
+          "input": "genuine_effort",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "employment_terminated",
+          "value": true
+        },
+        {
+          "input": "genuine_effort",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4, L5",
+    "limitations": [
+      "the required employment period is 2 years starting from the day the employment commenced",
+      "the Minister's satisfaction is a discretionary judgment",
+      "the genuine effort is assessed by the Minister"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "employment_terminated"
+          },
+          {
+            "not": {
+              "var": "genuine_effort"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "employment_terminated"
+          },
+          {
+            "not": {
+              "var": "genuine_effort"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 523,
+    "end": 1113,
+    "sha256": "be0c81b57201a874969963a8d557b03ea72faf5c0849f934cd7de8f8bf9dcfb1"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

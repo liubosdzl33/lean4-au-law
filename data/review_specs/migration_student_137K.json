@@ -1,0 +1,170 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "137K",
+  "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+  "provision_sha256": "f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "137K": {
+      "start": 0,
+      "end": 1150,
+      "sha256": "f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86"
+    },
+    "137K(1)": {
+      "start": 45,
+      "end": 187,
+      "sha256": "55e09073f400567fee1db17e53af1a8a6e3a5a77e8f8249481d3f7264878d21f"
+    },
+    "137K(2)": {
+      "start": 187,
+      "end": 407,
+      "sha256": "b2306d4c5d6ec5575e54eb80f0f3ae3d4fccd61e240a8411bb7ddb97919cba76"
+    },
+    "137K(3)": {
+      "start": 407,
+      "end": 864,
+      "sha256": "65ee5d972f9d6606102d8b0f5758c6814ad16bdd66a4a1408fe708ac34708aae"
+    },
+    "137K(4)": {
+      "start": 864,
+      "end": 1000,
+      "sha256": "1dd98f12a472b93f78b0677a5506d0a908ae7bc6f4164549c2b246c638a8063d"
+    },
+    "137K(5)": {
+      "start": 1000,
+      "end": 1150,
+      "sha256": "c00fc1f6272299a6a34db31b33bb4da21d3302ee67a8f8aa9dbf58ef5ad2b24f"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_student_apply_s137k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "cancelledUnder137J",
+        "writtenApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cancelledUnder137J"
+          },
+          {
+            "var": "writtenApplication"
+          }
+        ]
+      },
+      "review_note": "A person whose visa was cancelled under section 137J may apply in writing, subject to the remaining subsections.",
+      "passage_ids": [
+        "137K(1)"
+      ]
+    },
+    {
+      "id": "migration_student_zone_bar_s137k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inMigrationZone",
+        "wouldNoLongerBeInEffectUnder82"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "var": "wouldNoLongerBeInEffectUnder82"
+          }
+        ]
+      },
+      "review_note": "In the migration zone, an application is barred if the visa would already have ceased under section 82 absent cancellation.",
+      "passage_ids": [
+        "137K(2)"
+      ]
+    },
+    {
+      "id": "migration_student_detained_limit_s137k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "inMigrationZone",
+        "detainedUnder189",
+        "withinTwoWorkingDays",
+        "writtenIntentWithinTwo",
+        "withinNextFiveWorkingDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "var": "detainedUnder189"
+          },
+          {
+            "or": [
+              {
+                "var": "withinTwoWorkingDays"
+              },
+              {
+                "and": [
+                  {
+                    "var": "writtenIntentWithinTwo"
+                  },
+                  {
+                    "var": "withinNextFiveWorkingDays"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a detained person in the zone, the deadline is two working days after section 194 compliance, or the next five working days following those two if timely written intention was given. Subsection (2) still applies.",
+      "passage_ids": [
+        "137K(3)"
+      ]
+    },
+    {
+      "id": "migration_student_outside_limit_s137k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "outsideMigrationZone",
+        "within28DaysAfterCancellation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outsideMigrationZone"
+          },
+          {
+            "var": "within28DaysAfterCancellation"
+          }
+        ]
+      },
+      "review_note": "Outside the zone, application must be no later than 28 days after cancellation.",
+      "passage_ids": [
+        "137K(4)"
+      ]
+    },
+    {
+      "id": "migration_student_repeat_bar_s137k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "previousApplicationSameCancellation"
+      ],
+      "formula": {
+        "var": "previousApplicationSameCancellation"
+      },
+      "review_note": "A previous application for the same cancellation bars another application in every location.",
+      "passage_ids": [
+        "137K(5)"
+      ]
+    }
+  ]
+}

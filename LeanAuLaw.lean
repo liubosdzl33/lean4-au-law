@@ -295,3 +295,5 @@ import LeanAuLaw.Commonwealth.MigrationDecisionTiming
 import LeanAuLaw.Commonwealth.MigrationRevocation
 
 import LeanAuLaw.Commonwealth.MigrationBusinessVisas
+
+import LeanAuLaw.Commonwealth.MigrationStudentAndRegional

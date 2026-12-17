@@ -1,0 +1,90 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "137J",
+  "provision_key": "v3:1d22a2970a013cf12891567cce95f8c5edaebf80c0bb05150a731639af06a040",
+  "provision_sha256": "9502c3e4ea3be5c63b9ecd09fd2224ef205ae176aa0d9ffbc933a923072167a5",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "137J": {
+      "start": 0,
+      "end": 1546,
+      "sha256": "9502c3e4ea3be5c63b9ecd09fd2224ef205ae176aa0d9ffbc933a923072167a5"
+    },
+    "137J(1)": {
+      "start": 75,
+      "end": 888,
+      "sha256": "1d33b722fd6bc10c37659d1b3e281c7de1d66c9567bd22a36b825e2ddacf7351"
+    },
+    "137J(2)": {
+      "start": 888,
+      "end": 1546,
+      "sha256": "676d8683a1cc014be649d96b060e325e92fb92eea409e4fcb5612d3c439bcaf2"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_student_scope_s137j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeSentUnder20",
+        "relatedVisa",
+        "heldByNonCitizen"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeSentUnder20"
+          },
+          {
+            "var": "relatedVisa"
+          },
+          {
+            "var": "heldByNonCitizen"
+          }
+        ]
+      },
+      "review_note": "A section 20 notice sent in relation to the non-citizen\u2019s visa triggers the section even if never received.",
+      "passage_ids": [
+        "137J(1)"
+      ]
+    },
+    {
+      "id": "migration_student_cancel_s137j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "endOf28thDayReached",
+        "compliedBeforeEnd",
+        "availableInPersonBeforeEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "endOf28thDayReached"
+          },
+          {
+            "not": {
+              "var": "compliedBeforeEnd"
+            }
+          },
+          {
+            "not": {
+              "var": "availableInPersonBeforeEnd"
+            }
+          }
+        ]
+      },
+      "review_note": "Cancellation occurs by force of law at the end of day 28 after the notice date unless either timely compliance or qualifying in-person availability occurs. The latter requires an Australian or Gazette-approved immigration office and the stated purpose.",
+      "passage_ids": [
+        "137J(2)"
+      ]
+    }
+  ]
+}

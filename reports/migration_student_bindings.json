@@ -1,0 +1,255 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137j-1.json",
+      "candidate_sha256": "b83152ba7cee531e121fa0cc978436286d6dc2c5cfef01ee3f452a5dce7620fc",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:1d22a2970a013cf12891567cce95f8c5edaebf80c0bb05150a731639af06a040",
+      "reviewed_rule": "migration_student_scope_s137j",
+      "reviewed_formula_sha256": "6eb7349f57e301cde1c3be6fe8138df4550aef496bcb8868aa2f2ea5257357f7",
+      "assumptions": "The notice is under section 20 and relates to the non-citizen’s visa. Receipt is not required.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137j-2.json",
+      "candidate_sha256": "7351a9c1b71cc09d2874ff8373dfa91d6d95831d658322194355ffe65d4dba7d",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:1d22a2970a013cf12891567cce95f8c5edaebf80c0bb05150a731639af06a040",
+      "reviewed_rule": "migration_student_cancel_s137j",
+      "reviewed_formula_sha256": "d4ae9b94b36b997e78132214138bdeea6897cbf8b3cc3c7eaccd4af165e44ff6",
+      "assumptions": "The end of day 28 has been reached. Notice means a section 20 notice sent to the relevant holder. Submission means qualifying in-person availability before the deadline.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "complied": false,
+            "appearance": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "compliance_with_notice": false,
+            "submission_made": false
+          },
+          "reviewed_inputs": {
+            "sectionApplies": false,
+            "endOf28thDayReached": true,
+            "compliedBeforeEnd": false,
+            "availableInPersonBeforeEnd": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "complied": true,
+            "appearance": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "compliance_with_notice": true,
+            "submission_made": false
+          },
+          "reviewed_inputs": {
+            "sectionApplies": false,
+            "endOf28thDayReached": true,
+            "compliedBeforeEnd": true,
+            "availableInPersonBeforeEnd": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "complied": true,
+            "appearance": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "compliance_with_notice": true,
+            "submission_made": false
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "endOf28thDayReached": true,
+            "compliedBeforeEnd": true,
+            "availableInPersonBeforeEnd": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "complied": true,
+            "appearance": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "compliance_with_notice": true,
+            "submission_made": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "endOf28thDayReached": true,
+            "compliedBeforeEnd": true,
+            "availableInPersonBeforeEnd": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137k-3.json",
+      "candidate_sha256": "23928c80b7affa67f77ef5a2f1bb52fdb7583f3076a8418288952fd406a0e587",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+      "reviewed_rule": "migration_student_detained_limit_s137k",
+      "reviewed_formula_sha256": "a5aac193e0e2ab8542c146b4ff0d47164ea0656fb9212bb2ffb18126c76cafcc",
+      "assumptions": "The person is detained in the zone and section 194 was complied with. Informed officer means timely written intention, and day counts are working days.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137l-1.json",
+      "candidate_sha256": "a7dc8b47f703b24cac61a3306928286062a878c30c773a30ae74515c928fd86c",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:c9dedd9353485e8a1c0e268a670541570e35b707dfc0f86d34ec9312b4d70c6b",
+      "reviewed_rule": "migration_student_revoke_ground_s137l",
+      "reviewed_formula_sha256": "f496b92dd8cbc337a1eaaf03cde61dfb0b8ebc400481619e5014204d7d75b9cc",
+      "assumptions": "A valid application and ministerial satisfaction are supplied. Exceptional circumstances are beyond the person’s control. The section 137L(2) bar is separate.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "noBreach": false,
+            "exceptional": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "breach_not_occurred": false,
+            "exceptional_circumstances": true,
+            "other_matter_prescribed": false
+          },
+          "reviewed_inputs": {
+            "validApplication": true,
+            "noActualBreach": false,
+            "exceptionalBeyondControl": true,
+            "prescribedMatter": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "noBreach": true,
+            "exceptional": false,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "breach_not_occurred": true,
+            "exceptional_circumstances": false,
+            "other_matter_prescribed": false
+          },
+          "reviewed_inputs": {
+            "validApplication": true,
+            "noActualBreach": true,
+            "exceptionalBeyondControl": false,
+            "prescribedMatter": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137m-2.json",
+      "candidate_sha256": "90146fad9117286c7fa70f20b01f187403a780c2fd00149a7af38fd422be35e8",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:093d93620ec24e8ad960db87640c0d24f850ffa340ed1bb5016891dce092a046",
+      "reviewed_rule": "migration_student_refusal_notice_s137m",
+      "reviewed_formula_sha256": "139c345c7ee5aa89a874e437dc8f283fca6ff9f3b1f95f9a348b2bd04f2429f4",
+      "assumptions": "Written notice is given to the non-citizen. Review stated means the conditional review right based on location at decision.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137q-1.json",
+      "candidate_sha256": "d681a045842e15839337ef86b4676346d4015be6e3bfd36e16bfd7bc8484a4db",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:b36360772400223a45569cf088609338800848cb5d0c0543ade6538e7682a79c",
+      "reviewed_rule": "migration_regional_noncommencement_s137q",
+      "reviewed_formula_sha256": "d65a6b00464dcbea5c757ab23d68918d4f548ea6a4fd7df70aaacd083949fad9",
+      "assumptions": "A regional visa and notice are supplied. The prescribed period has elapsed. No effort means the person has not satisfied the Minister of genuine effort.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_student/migration-student-137q-2.json",
+      "candidate_sha256": "2d68a124cc14278310359c1028252bd4a47c0f29cfaa7ffe08e431f94e1c72e2",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:b36360772400223a45569cf088609338800848cb5d0c0543ade6538e7682a79c",
+      "reviewed_rule": "migration_regional_termination_s137q",
+      "reviewed_formula_sha256": "f1eba92ef78ab2884011bdc9ef68f2d4921c960572d8dba5934a8f799b42e8f9",
+      "assumptions": "The regional visa, notice and commencement are supplied. Termination may occur outside two years. Effort refers to satisfying the Minister for the required period.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "terminated": true,
+            "within": false,
+            "noEffort": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "employment_terminated": true,
+            "genuine_effort": false
+          },
+          "reviewed_inputs": {
+            "regionalVisa": true,
+            "commencedNominationEmployment": true,
+            "terminatedWithinTwoYears": false,
+            "notSatisfiedGenuineEffortForPeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "a500ca9e209067380048efab8c998c07a4396616e9adb715226d59cb717b6ae8"
+}

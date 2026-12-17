@@ -5,6 +5,10 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Student and regional visas
+
+The [new increment](../docs/MIGRATION_STUDENT_AND_REGIONAL.md) adds six checks for automatic cancellation, revocation and genuine effort. Three restricted draft comparisons differ.
+
 ## Business visas
 
 The [business visa increment](../docs/MIGRATION_BUSINESS_VISAS.md) adds six checks for effort, hardship, timing, reasonable excuse and notice limits. One restricted draft comparison differs on the three-year notice window.

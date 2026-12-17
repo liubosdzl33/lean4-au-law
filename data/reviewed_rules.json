@@ -131879,6 +131879,498 @@
       "excerpt_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (4)"
+    },
+    {
+      "id": "migration_student_scope_s137j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A section 20 notice sent in relation to the non-citizen’s visa triggers the section even if never received.",
+      "boolean_inputs": [
+        "noticeSentUnder20",
+        "relatedVisa",
+        "heldByNonCitizen"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeSentUnder20"
+          },
+          {
+            "var": "relatedVisa"
+          },
+          {
+            "var": "heldByNonCitizen"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137J",
+      "provision_key": "v3:1d22a2970a013cf12891567cce95f8c5edaebf80c0bb05150a731639af06a040",
+      "extractor_version": 5,
+      "excerpt_sha256": "9502c3e4ea3be5c63b9ecd09fd2224ef205ae176aa0d9ffbc933a923072167a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137J Non ‑ complying students may have their visas automatically cancelled / subsection (1)"
+    },
+    {
+      "id": "migration_student_cancel_s137j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Cancellation occurs by force of law at the end of day 28 after the notice date unless either timely compliance or qualifying in-person availability occurs. The latter requires an Australian or Gazette-approved immigration office and the stated purpose.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "endOf28thDayReached",
+        "compliedBeforeEnd",
+        "availableInPersonBeforeEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "endOf28thDayReached"
+          },
+          {
+            "not": {
+              "var": "compliedBeforeEnd"
+            }
+          },
+          {
+            "not": {
+              "var": "availableInPersonBeforeEnd"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137J",
+      "provision_key": "v3:1d22a2970a013cf12891567cce95f8c5edaebf80c0bb05150a731639af06a040",
+      "extractor_version": 5,
+      "excerpt_sha256": "9502c3e4ea3be5c63b9ecd09fd2224ef205ae176aa0d9ffbc933a923072167a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137J Non ‑ complying students may have their visas automatically cancelled / subsection (2)"
+    },
+    {
+      "id": "migration_student_apply_s137k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person whose visa was cancelled under section 137J may apply in writing, subject to the remaining subsections.",
+      "boolean_inputs": [
+        "cancelledUnder137J",
+        "writtenApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cancelledUnder137J"
+          },
+          {
+            "var": "writtenApplication"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137K",
+      "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+      "extractor_version": 5,
+      "excerpt_sha256": "f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation / subsection (1)"
+    },
+    {
+      "id": "migration_student_zone_bar_s137k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In the migration zone, an application is barred if the visa would already have ceased under section 82 absent cancellation.",
+      "boolean_inputs": [
+        "inMigrationZone",
+        "wouldNoLongerBeInEffectUnder82"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "var": "wouldNoLongerBeInEffectUnder82"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137K",
+      "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+      "extractor_version": 5,
+      "excerpt_sha256": "f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation / subsection (2)"
+    },
+    {
+      "id": "migration_student_detained_limit_s137k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a detained person in the zone, the deadline is two working days after section 194 compliance, or the next five working days following those two if timely written intention was given. Subsection (2) still applies.",
+      "boolean_inputs": [
+        "inMigrationZone",
+        "detainedUnder189",
+        "withinTwoWorkingDays",
+        "writtenIntentWithinTwo",
+        "withinNextFiveWorkingDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "var": "detainedUnder189"
+          },
+          {
+            "or": [
+              {
+                "var": "withinTwoWorkingDays"
+              },
+              {
+                "and": [
+                  {
+                    "var": "writtenIntentWithinTwo"
+                  },
+                  {
+                    "var": "withinNextFiveWorkingDays"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137K",
+      "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+      "extractor_version": 5,
+      "excerpt_sha256": "f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation / subsection (3)"
+    },
+    {
+      "id": "migration_student_outside_limit_s137k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Outside the zone, application must be no later than 28 days after cancellation.",
+      "boolean_inputs": [
+        "outsideMigrationZone",
+        "within28DaysAfterCancellation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outsideMigrationZone"
+          },
+          {
+            "var": "within28DaysAfterCancellation"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137K",
+      "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+      "extractor_version": 5,
+      "excerpt_sha256": "f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation / subsection (4)"
+    },
+    {
+      "id": "migration_student_repeat_bar_s137k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A previous application for the same cancellation bars another application in every location.",
+      "boolean_inputs": [
+        "previousApplicationSameCancellation"
+      ],
+      "formula": {
+        "var": "previousApplicationSameCancellation"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137K",
+      "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+      "extractor_version": 5,
+      "excerpt_sha256": "f07bc7d4d3761022364ef005e84085e5ce034666b4a711c7273231be0db09e86",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137K Applying for revocation of cancellation / subsection (5)"
+    },
+    {
+      "id": "migration_student_revoke_ground_s137l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On a section 137K application, revocation is permitted only if the applicant satisfies the Minister of at least one listed matter.",
+      "boolean_inputs": [
+        "validApplication",
+        "noActualBreach",
+        "exceptionalBeyondControl",
+        "prescribedMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "or": [
+              {
+                "var": "noActualBreach"
+              },
+              {
+                "var": "exceptionalBeyondControl"
+              },
+              {
+                "var": "prescribedMatter"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137L",
+      "provision_key": "v3:c9dedd9353485e8a1c0e268a670541570e35b707dfc0f86d34ec9312b4d70c6b",
+      "extractor_version": 5,
+      "excerpt_sha256": "673f7d5554393ffe87bf949a48d3ef10a6fe37971ac47ed87ed9d5110e2de4bc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137L Dealing with the application / subsection (1)"
+    },
+    {
+      "id": "migration_student_unaware_bar_s137l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unawareness of the notice or section 137J effect cannot be the ground of revocation. Independent permitted grounds remain separate.",
+      "boolean_inputs": [
+        "basisIsUnawareOfNoticeOrEffect"
+      ],
+      "formula": {
+        "var": "basisIsUnawareOfNoticeOrEffect"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137L",
+      "provision_key": "v3:c9dedd9353485e8a1c0e268a670541570e35b707dfc0f86d34ec9312b4d70c6b",
+      "extractor_version": 5,
+      "excerpt_sha256": "673f7d5554393ffe87bf949a48d3ef10a6fe37971ac47ed87ed9d5110e2de4bc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137L Dealing with the application / subsection (2)"
+    },
+    {
+      "id": "migration_student_record_s137l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Revocation is effected by the Minister causing a record of revocation to be made.",
+      "boolean_inputs": [
+        "recordOfRevocationMade"
+      ],
+      "formula": {
+        "var": "recordOfRevocationMade"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137L",
+      "provision_key": "v3:c9dedd9353485e8a1c0e268a670541570e35b707dfc0f86d34ec9312b4d70c6b",
+      "extractor_version": 5,
+      "excerpt_sha256": "673f7d5554393ffe87bf949a48d3ef10a6fe37971ac47ed87ed9d5110e2de4bc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137L Dealing with the application / subsection (3)"
+    },
+    {
+      "id": "migration_student_notify_s137m",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A decision whether to revoke under section 137L requires written notification to the non-citizen.",
+      "boolean_inputs": [
+        "decisionWhetherToRevoke"
+      ],
+      "formula": {
+        "var": "decisionWhetherToRevoke"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137M",
+      "provision_key": "v3:093d93620ec24e8ad960db87640c0d24f850ffa340ed1bb5016891dce092a046",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision / subsection (1)"
+    },
+    {
+      "id": "migration_student_refusal_notice_s137m",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A refusal notice specifies grounds and states the conditional ART review right for a person in the zone at decision, the time, who may apply and where.",
+      "boolean_inputs": [
+        "groundsSpecified",
+        "conditionalZoneReviewStated",
+        "timeStated",
+        "whoStated",
+        "whereStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsSpecified"
+          },
+          {
+            "var": "conditionalZoneReviewStated"
+          },
+          {
+            "var": "timeStated"
+          },
+          {
+            "var": "whoStated"
+          },
+          {
+            "var": "whereStated"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137M",
+      "provision_key": "v3:093d93620ec24e8ad960db87640c0d24f850ffa340ed1bb5016891dce092a046",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision / subsection (2)"
+    },
+    {
+      "id": "migration_student_notice_validity_s137m",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to notify does not affect validity independently of that failure.",
+      "boolean_inputs": [
+        "notificationFailed",
+        "otherwiseValid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notificationFailed"
+          },
+          {
+            "var": "otherwiseValid"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137M",
+      "provision_key": "v3:093d93620ec24e8ad960db87640c0d24f850ffa340ed1bb5016891dce092a046",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision / subsection (3)"
+    },
+    {
+      "id": "migration_student_art267_excluded_s137m",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ART Act section 267 does not apply to notices under section 137M.",
+      "boolean_inputs": [
+        "noticeUnder137M"
+      ],
+      "formula": {
+        "var": "noticeUnder137M"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137M",
+      "provision_key": "v3:093d93620ec24e8ad960db87640c0d24f850ffa340ed1bb5016891dce092a046",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision / subsection (4)"
+    },
+    {
+      "id": "migration_student_art268_excluded_s137m",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ART Act section 268 does not apply to a decision not to revoke under section 137L.",
+      "boolean_inputs": [
+        "decisionNotToRevokeUnder137L"
+      ],
+      "formula": {
+        "var": "decisionNotToRevokeUnder137L"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137M",
+      "provision_key": "v3:093d93620ec24e8ad960db87640c0d24f850ffa340ed1bb5016891dce092a046",
+      "extractor_version": 5,
+      "excerpt_sha256": "3c0511116385d924de423f31e1a99f6586fbfa223d9905fbdc8f1a34d8a80dd7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137M Notification of decision / subsection (5)"
+    },
+    {
+      "id": "migration_regional_noncommencement_s137q",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may cancel if satisfied employment did not commence within the prescribed period and the person does not satisfy the Minister of genuine effort to commence within it.",
+      "boolean_inputs": [
+        "regionalVisa",
+        "notCommencedWithinPrescribed",
+        "notSatisfiedGenuineEffort"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regionalVisa"
+          },
+          {
+            "var": "notCommencedWithinPrescribed"
+          },
+          {
+            "var": "notSatisfiedGenuineEffort"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137Q",
+      "provision_key": "v3:b36360772400223a45569cf088609338800848cb5d0c0543ade6538e7682a79c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce6be5491eda51a37a83d14bffbcbd0c011a3da8005d3dcfaa475acec6d68b20",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GC — Cancellation of regional sponsored employment visas / section 137Q Cancellation of regional sponsored employment visas / subsection (1)"
+    },
+    {
+      "id": "migration_regional_termination_s137q",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Employment must have commenced and terminated within two years from commencement. The person must not satisfy the Minister of genuine effort for the required period.",
+      "boolean_inputs": [
+        "regionalVisa",
+        "commencedNominationEmployment",
+        "terminatedWithinTwoYears",
+        "notSatisfiedGenuineEffortForPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regionalVisa"
+          },
+          {
+            "var": "commencedNominationEmployment"
+          },
+          {
+            "var": "terminatedWithinTwoYears"
+          },
+          {
+            "var": "notSatisfiedGenuineEffortForPeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137Q",
+      "provision_key": "v3:b36360772400223a45569cf088609338800848cb5d0c0543ade6538e7682a79c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce6be5491eda51a37a83d14bffbcbd0c011a3da8005d3dcfaa475acec6d68b20",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GC — Cancellation of regional sponsored employment visas / section 137Q Cancellation of regional sponsored employment visas / subsection (2)"
+    },
+    {
+      "id": "migration_regional_visa_definition_s137q",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The class title must contain Employer Nomination and the kind must be prescribed.",
+      "boolean_inputs": [
+        "employerNominationClass",
+        "prescribedKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employerNominationClass"
+          },
+          {
+            "var": "prescribedKind"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137Q",
+      "provision_key": "v3:b36360772400223a45569cf088609338800848cb5d0c0543ade6538e7682a79c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce6be5491eda51a37a83d14bffbcbd0c011a3da8005d3dcfaa475acec6d68b20",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GC — Cancellation of regional sponsored employment visas / section 137Q Cancellation of regional sponsored employment visas / subsection (3)"
     }
   ]
 }

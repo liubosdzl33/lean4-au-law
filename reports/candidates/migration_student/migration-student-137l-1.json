@@ -1,0 +1,109 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:11:54.024806+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "137L",
+  "provision_key": "v3:c9dedd9353485e8a1c0e268a670541570e35b707dfc0f86d34ec9312b4d70c6b",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GB — Automatic cancellation of student visas / section 137L Dealing with the application",
+  "extractor_version": 5,
+  "provision_sha256": "673f7d5554393ffe87bf949a48d3ef10a6fe37971ac47ed87ed9d5110e2de4bc",
+  "focus": "1",
+  "focus_span": {
+    "start": 34,
+    "end": 419,
+    "sha256": "c206e89f73b87a51b45fc8265ea649a6f373bd1fdcfbb571b1a8e9842d747f29"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "On what grounds may a cancellation be revoked? Name the rule draft_migration_student_137l_1.",
+  "usage": {
+    "elapsed_ms": 2096.12,
+    "prompt_sha256": "4dfa6e0ee4fdedd01c5d08b7bb454c00a02ae10865f92495727e36a049997679",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 414,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 198,
+    "load_duration_ns": 129938050
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2096.12,
+        "prompt_sha256": "4dfa6e0ee4fdedd01c5d08b7bb454c00a02ae10865f92495727e36a049997679",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 414,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 129938050
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_student_137l_1",
+    "meaning": "true means the cancellation may be revoked",
+    "inputs": [
+      "breach_not_occurred",
+      "exceptional_circumstances",
+      "other_matter_prescribed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "breach_not_occurred",
+          "value": true
+        },
+        {
+          "input": "exceptional_circumstances",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "other_matter_prescribed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the Minister's discretion beyond the stated conditions",
+      "does not model the application under section 137K",
+      "does not model the 'relevant visa condition or conditions'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "breach_not_occurred"
+          },
+          {
+            "var": "exceptional_circumstances"
+          }
+        ]
+      },
+      {
+        "var": "other_matter_prescribed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 418,
+    "sha256": "a6ac6fa3da95caafd3bf3d780ea7355ce3e4de2477d90f41a13dc7b3d5aec8fe"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

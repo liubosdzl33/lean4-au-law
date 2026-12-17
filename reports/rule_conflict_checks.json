@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "964a85f09262cdfbe0d2f08cfb0af2eae21ee360f4d208ed8f3877e9be4ddcc8",
+  "scenarios_sha256": "6fca23e569bb5c933feeb3cab6c13d9b1f5adf5a18b80e72bbf48347c8fb4d6e",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -13771,6 +13771,132 @@
           "source_key": "migration-act-1958",
           "provision": "134",
           "sha256": "e9c42e86efcaf01c0344eb7963790d06c4f647712b0d1e80ebcc0c945cd56e2f"
+        }
+      ]
+    },
+    {
+      "id": "student-137j-compliance",
+      "interpretation": "Timely compliance prevents automatic cancellation under section 137J.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_student_cancel_s137j",
+          "source_key": "migration-act-1958",
+          "provision": "137J",
+          "sha256": "c6f73d883768d5f19df5b17036222b2921239d377ff48baf00c987bef51f54b0"
+        }
+      ]
+    },
+    {
+      "id": "student-137j-appearance",
+      "interpretation": "Qualifying timely in-person availability prevents automatic cancellation.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_student_cancel_s137j",
+          "source_key": "migration-act-1958",
+          "provision": "137J",
+          "sha256": "c6f73d883768d5f19df5b17036222b2921239d377ff48baf00c987bef51f54b0"
+        }
+      ]
+    },
+    {
+      "id": "student-137k-repeat",
+      "interpretation": "A previous application bars a further application for the same cancellation.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_student_apply_s137k",
+          "source_key": "migration-act-1958",
+          "provision": "137K",
+          "sha256": "73e96640456f44c795cf32597b63d1535d3d7983f62f28199397b5eb2a9358a8"
+        },
+        {
+          "id": "migration_student_repeat_bar_s137k",
+          "source_key": "migration-act-1958",
+          "provision": "137K",
+          "sha256": "e89c224b91f8f048bcb5e99017c14278250c2de71fc678bcd0d3f0d359432d10"
+        }
+      ]
+    },
+    {
+      "id": "student-137l-unawareness",
+      "interpretation": "Unawareness cannot be the basis of revocation. An independent permitted ground remains possible.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_student_revoke_ground_s137l",
+          "source_key": "migration-act-1958",
+          "provision": "137L",
+          "sha256": "8f675819c0dfdf101ad6a29b5ba5f8257838780606843f1174100457046f9a93"
+        },
+        {
+          "id": "migration_student_unaware_bar_s137l",
+          "source_key": "migration-act-1958",
+          "provision": "137L",
+          "sha256": "963f29e976819dad0a9bc39ae2c9ca5e9f7e7cbb32fbc47c3bb7e1ff7c95f352"
+        }
+      ]
+    },
+    {
+      "id": "regional-137q-genuine-commencement",
+      "interpretation": "Satisfaction of genuine effort to commence excludes the subsection (1) route.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_regional_noncommencement_s137q",
+          "source_key": "migration-act-1958",
+          "provision": "137Q",
+          "sha256": "e21c49bcadf74e68b8a2ea0f7c665680a7466c471130c3799d2ba6f2a1fca7a3"
+        }
+      ]
+    },
+    {
+      "id": "regional-137q-genuine-duration",
+      "interpretation": "Satisfaction of genuine effort for the required period excludes the subsection (2) route.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_regional_termination_s137q",
+          "source_key": "migration-act-1958",
+          "provision": "137Q",
+          "sha256": "f914975e0bb66d830df93abf72771deaa5966207b875257ad6e0a34d73f2cfc0"
         }
       ]
     }

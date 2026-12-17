@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "name": "migration-student-137j-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:1d22a2970a013cf12891567cce95f8c5edaebf80c0bb05150a731639af06a040",
+      "focus": "1",
+      "task": "What triggers section 137J even if the notice is not received? Name the rule draft_migration_student_137j_1."
+    },
+    {
+      "name": "migration-student-137j-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:1d22a2970a013cf12891567cce95f8c5edaebf80c0bb05150a731639af06a040",
+      "focus": "2",
+      "task": "When does automatic cancellation occur and what prevents it? Name the rule draft_migration_student_137j_2."
+    },
+    {
+      "name": "migration-student-137k-3",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+      "focus": "3",
+      "task": "What time limits apply to a detained person applying for revocation? Name the rule draft_migration_student_137k_3."
+    },
+    {
+      "name": "migration-student-137k-4",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:0504644cc068f08bb61c79e5217fcc76d813ca44c2108c3e0dd7ed43a1e33546",
+      "focus": "4",
+      "task": "What time limit applies outside the migration zone? Name the rule draft_migration_student_137k_4."
+    },
+    {
+      "name": "migration-student-137l-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:c9dedd9353485e8a1c0e268a670541570e35b707dfc0f86d34ec9312b4d70c6b",
+      "focus": "1",
+      "task": "On what grounds may a cancellation be revoked? Name the rule draft_migration_student_137l_1."
+    },
+    {
+      "name": "migration-student-137l-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:c9dedd9353485e8a1c0e268a670541570e35b707dfc0f86d34ec9312b4d70c6b",
+      "focus": "2",
+      "task": "Can unawareness of the notice be a ground for revocation? Name the rule draft_migration_student_137l_2."
+    },
+    {
+      "name": "migration-student-137m-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:093d93620ec24e8ad960db87640c0d24f850ffa340ed1bb5016891dce092a046",
+      "focus": "2",
+      "task": "What must a refusal notification state? Name the rule draft_migration_student_137m_2."
+    },
+    {
+      "name": "migration-student-137q-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b36360772400223a45569cf088609338800848cb5d0c0543ade6538e7682a79c",
+      "focus": "1",
+      "task": "When may a regional sponsored employment visa be cancelled for noncommencement? Name the rule draft_migration_student_137q_1."
+    },
+    {
+      "name": "migration-student-137q-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b36360772400223a45569cf088609338800848cb5d0c0543ade6538e7682a79c",
+      "focus": "2",
+      "task": "When may cancellation occur after employment terminates? Name the rule draft_migration_student_137q_2."
+    }
+  ]
+}

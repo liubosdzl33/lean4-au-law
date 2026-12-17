@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [student and regional visa increment](MIGRATION_STUDENT_AND_REGIONAL.md) adds 18 source-bound screens and six interaction checks.
+
 The [business visa increment](MIGRATION_BUSINESS_VISAS.md) adds 30 source-bound screens and six interaction checks.
 
 The [Migration revocation increment](MIGRATION_REVOCATION.md) adds 18 source-bound screens and five interaction checks.

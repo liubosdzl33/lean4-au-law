@@ -123,3 +123,22 @@ tokens and 22.48 seconds of model-call time. Section 67's draft requires actual
 quiet enjoyment as well as reasonable steps, while the screen tests the
 reasonable-steps duty. Sections 68 and 68AA agree on the restricted findings
 recorded in the comparison report.
+
+
+## Safety records and replacement ratings
+
+The [safety-record model](../LeanAuLaw/Victoria/ResidentialTenancySafetyRecords.lean)
+covers selected rules in sections 68B–69. The
+[9 checks](vic_safety_records_checks.json) verify supplied findings about
+record requirements, the qualified check, same-person advice, recency and
+replacement ratings. A check alone cannot satisfy section 68C(2) if the
+required advice is missing. The model leaves prescribed standards and
+calendar intervals to external assessment.
+
+
+Two local drafts were compared. Section 68C failed validation and remains
+uncompared. Five attempts used 3,510 prompt tokens and 1,567 generated tokens
+in 20.72 seconds of model-call time. Section 68B's draft uses a notice as a
+proxy for record compliance. Section 69's draft combines the replacement
+trigger with rating compliance. The comparison assumptions are recorded in
+the draft report.

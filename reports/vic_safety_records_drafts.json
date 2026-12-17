@@ -1,0 +1,207 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "68B": "What must a provider comply with under section 68B for safety-check records?",
+      "68C": "When does section 68C apply? Use short inputs.",
+      "69": "When does section 69 require the replacement appliance to meet a prescribed rating?"
+    }
+  },
+  "drafts": {
+    "68B": {
+      "binding": {
+        "section": "68B",
+        "text_sha256": "18dcd7ea6c8b49f204a5f3d9218fbbc6dfd5f00968a3e99ed4d430040b6eec9b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1922.71,
+            "prompt_sha256": "55a4b05e64cd06746d97d8ea2dd0fa0cf3e77529c2d9104d816a41b6b7ec8cb2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 407,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 134330332
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_keep_safety_check_records",
+        "meaning": "true means the provider is required to maintain and produce records of gas and electrical safety checks as mandated by the Act",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L4, L5, L6, L7",
+        "limitations": [
+          "does not model the specific requirements of the prescribed requirements in s. 56",
+          "does not model the consequences of contravention under Part 5",
+          "does not model the distinction between duty provision and other provisions"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 432,
+        "sha256": "efe32861c72af6209a31e2e80ee61e518a476235051d239f772b8463fa0b11f5",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L4",
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_keep_safety_check_records (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_must_keep_safety_check_records_has_true_case : candidate_must_keep_safety_check_records true = true := by decide\ntheorem candidate_must_keep_safety_check_records_has_false_case : candidate_must_keep_safety_check_records false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "68C": {
+      "binding": {
+        "section": "68C",
+        "text_sha256": "4804c1a650b2c269c2feb77b0676fc82695b17d23fc0f0ab1f21e4c88ce72fd5"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5256.46,
+            "prompt_sha256": "34990e034ee38d36dd035714cf22e651783b406c9f9a064b6111d594659f6e47",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 804,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 366,
+            "load_duration_ns": 136781622
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5286.8,
+            "prompt_sha256": "8bd4199d158ed9e240ec4d9774270299346786171c0260bcfe7ae794b68b34cd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 821,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 404,
+            "load_duration_ns": 138947794
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5283.44,
+            "prompt_sha256": "8bd4199d158ed9e240ec4d9774270299346786171c0260bcfe7ae794b68b34cd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 821,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 404,
+            "load_duration_ns": 130436150
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "69": {
+      "binding": {
+        "section": "69",
+        "text_sha256": "789c680e52df449d31d68703ef2cb7afca8acd5335ec87731f5a816839d3dfe4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2974.95,
+            "prompt_sha256": "314c4dd36a99445d3eebf2c0e5337826212ac9cb7725cd203db38e13d3c250be",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 657,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 231,
+            "load_duration_ns": 141919958
+          }
+        }
+      ],
+      "candidate": {
+        "name": "replacement_appliance_meets_prescribed_rating",
+        "meaning": "true means the replacement appliance has a rating of or above a prescribed level in an efficiency rating system",
+        "inputs": [
+          "replacement_appliance_provided_by_provider",
+          "appliance_needs_replacement",
+          "rating_meets_prescribed_level"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "replacement_appliance_provided_by_provider",
+              "value": true
+            },
+            {
+              "input": "appliance_needs_replacement",
+              "value": true
+            },
+            {
+              "input": "rating_meets_prescribed_level",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11, L14, L15, L17, L19, L20",
+        "limitations": [
+          "does not model the specific efficiency rating system referenced",
+          "does not model the conditions under which an appliance needs replacement",
+          "does not model the exact prescribed level of rating"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "replacement_appliance_provided_by_provider"
+          },
+          {
+            "var": "appliance_needs_replacement"
+          },
+          {
+            "var": "rating_meets_prescribed_level"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 849,
+        "end": 1693,
+        "sha256": "98587e3e4523a4b73e245d4cbd3c8f448edb74c14d6872c6e58f8ab760a97a3a",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L11",
+          "L14",
+          "L15",
+          "L17",
+          "L19",
+          "L20"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_replacement_appliance_meets_prescribed_rating (arg_replacement_appliance_provided_by_provider arg_appliance_needs_replacement arg_rating_meets_prescribed_level : Bool) : Bool :=\n  (arg_replacement_appliance_provided_by_provider && arg_appliance_needs_replacement && arg_rating_meets_prescribed_level)\ntheorem candidate_replacement_appliance_meets_prescribed_rating_has_true_case : candidate_replacement_appliance_meets_prescribed_rating true true true = true := by decide\ntheorem candidate_replacement_appliance_meets_prescribed_rating_has_false_case : candidate_replacement_appliance_meets_prescribed_rating false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

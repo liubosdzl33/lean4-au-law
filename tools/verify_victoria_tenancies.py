@@ -49,16 +49,20 @@ HEADINGS = {
     "68AA": "Residential rental provider's duty in relation to",
     "68A": "Residential rental provider's duty to comply with",
     "68B": "Residential rental provider must keep and produce",
+    "68C": "Residential rental provider must conduct",
+    "69": "Residential rental provider must ensure rating",
+    "70": "Locks",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
     ("53A", "53B"), ("53B", "53AA"), ("53AA", "54"), ("54", "54A"),
     ("54A", "55"), ("55", "56"), ("56", "57"), ("57", "58"),
     ("58", "59"), ("59", "60"), ("60", "61"), ("61", "62"),
-    ("62", "63"), ("63", "63A"), ("63A", "64"), ("56", "57"),
+    ("62", "63"), ("63", "63A"), ("63A", "64"),
     ("64", "65"), ("65", "65A"), ("65A", "65B"), ("65B", "65C"),
     ("65C", "65D"), ("65D", "65E"), ("65E", "65F"), ("65F", "66"), ("66", "67"),
     ("67", "68"), ("68", "68AA"), ("68AA", "68A"), ("68A", "68B"),
+    ("68B", "68C"), ("68C", "69"), ("69", "70"),
 ]
 
 

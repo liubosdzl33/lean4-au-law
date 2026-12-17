@@ -22,6 +22,7 @@ MODELS = {
     "duties": ROOT / "reports/vic_duties_drafts.json",
     "provision": ROOT / "reports/vic_provision_drafts.json",
     "maintenance": ROOT / "reports/vic_maintenance_drafts.json",
+    "safety_records": ROOT / "reports/vic_safety_records_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -285,6 +286,20 @@ def cases():
            "Notice means a request under section 68AA(3).")
 
 
+    yield ("safety_records", "68B", ["notice", "keeping", "production"],
+           lambda x: {"notice_given": x["notice"]},
+           lambda x: x["keeping"] and x["production"],
+           lambda x: f"safetyRecordsCompliant {b(x['keeping'])} {b(x['production'])}",
+           "Assume prescribed keeping and production requirements apply. Notice alone does not establish compliance.")
+    yield ("safety_records", "69", ["provider", "needs", "rating"],
+           lambda x: {"replacement_appliance_provided_by_provider": x["provider"],
+                      "appliance_needs_replacement": x["needs"],
+                      "rating_meets_prescribed_level": x["rating"]},
+           lambda x: x["provider"] and x["needs"],
+           lambda x: f"replacementRatingRequired {b(x['provider'])} true true {b(x['needs'])}",
+           "Assume a utility appliance supplied by the provider. Treat the provider finding as referring to the original appliance. Compare the trigger, independent of the replacement rating.")
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -311,7 +326,8 @@ def compare(verify_lean: bool) -> dict:
                          "utilities": "ResidentialTenancyUtilities",
                          "duties": "ResidentialTenancyDuties",
                          "provision": "ResidentialTenancyProvision",
-                         "maintenance": "ResidentialTenancyMaintenance"}[source]
+                         "maintenance": "ResidentialTenancyMaintenance",
+                         "safety_records": "ResidentialTenancySafetyRecords"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -328,7 +344,8 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyUtilities\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyDuties\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyProvision\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyMaintenance\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyMaintenance\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancySafetyRecords\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -351,7 +368,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords")},
             "comparisons": rows}
 
 

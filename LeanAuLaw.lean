@@ -319,3 +319,5 @@ import LeanAuLaw.Victoria.ResidentialTenancyDuties
 import LeanAuLaw.Victoria.ResidentialTenancyProvision
 
 import LeanAuLaw.Victoria.ResidentialTenancyMaintenance
+
+import LeanAuLaw.Victoria.ResidentialTenancySafetyRecords

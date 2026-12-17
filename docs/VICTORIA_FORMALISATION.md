@@ -57,6 +57,12 @@ repair and suitability, common areas, smoke-alarm obligations and
 agreement-based or fallback safety checks. Calendar intervals and
 qualifications are supplied findings.
 
+The [safety-record model](../LeanAuLaw/Victoria/ResidentialTenancySafetyRecords.lean)
+covers selected rules in sections 68B–69. It separates prescribed records,
+the conditions for draughtproofing where provider-supplied gas equipment
+is present, and efficiency-rating requirements for replacements. The
+prescribed requirements and qualifications are supplied findings.
+
 These are selected provision screens. Neither Act is completely formalised.
 The [Victorian logic report](../reports/victoria_logic_report.md) records
 the checks and the limits of the draft comparisons.
@@ -78,6 +84,8 @@ python3 tools/draft_victoria.py --source provision --check
 python3 tools/check_victoria_provision.py --check --verify-lean
 python3 tools/draft_victoria.py --source maintenance --check
 python3 tools/check_victoria_maintenance.py --check --verify-lean
+python3 tools/draft_victoria.py --source safety-records --check
+python3 tools/check_victoria_safety_records.py --check --verify-lean
 python3 tools/check_victoria_duties.py --check --verify-lean
 python3 tools/check_victoria_utilities.py --check --verify-lean
 python3 tools/check_victoria_rent_orders.py --check --verify-lean
@@ -92,7 +100,7 @@ The draft check revalidates saved candidates and does not call a model.
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
-`--source tenancies`, `--source rent-orders`, `--source utilities` `--source duties` `--source provision` or `--source maintenance` to generate missing drafts with Qwen3 8B. Each call
+`--source tenancies`, `--source rent-orders`, `--source utilities` `--source duties` `--source provision` `--source maintenance` or `--source safety-records` to generate missing drafts with Qwen3 8B. Each call
 shares the local model workload lock. Existing records are reused. Use
 `--output` to keep a separate run. Candidates remain unapproved until reviewed.
 

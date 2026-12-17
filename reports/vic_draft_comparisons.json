@@ -48,6 +48,13 @@
       "generated_tokens": 1682,
       "model_elapsed_ms": 22484.67,
       "missing_usage_attempts": 0
+    },
+    "safety_records": {
+      "recorded_attempts": 5,
+      "prompt_tokens": 3510,
+      "generated_tokens": 1567,
+      "model_elapsed_ms": 20724.36,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -65,6 +72,11 @@
       "source": "maintenance",
       "section": "68A",
       "status": "failed"
+    },
+    {
+      "source": "safety_records",
+      "section": "68C",
+      "status": "failed"
     }
   ],
   "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
@@ -76,7 +88,8 @@
     "utilities": "ab8a4070652f66c0c68e413764b6030bf559b2bc694a8df70f02e58fa1f142c4",
     "duties": "cea196ae4cb6b04b908393e4d6e7920b1bf05b41c5f38609bb73771369b7fc68",
     "provision": "3571a8035dca3d9604c28a121df77d33050825b75d87a5b05b25540546c8a4d6",
-    "maintenance": "0e2911d3b7f9a202b94ffe43291336cb22794571878097f4d630fa51fd13c446"
+    "maintenance": "0e2911d3b7f9a202b94ffe43291336cb22794571878097f4d630fa51fd13c446",
+    "safety_records": "08ea23f68e77f03a636a2df98eac7cb8babaabc07432f3b91864d1de068affe0"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -85,7 +98,8 @@
     "ResidentialTenancyUtilities": "d1fc955377ad78fc669199e19b9d59c10cf5081aa83c056e3f2da964e1905857",
     "ResidentialTenancyDuties": "5e17ca82f6cf6526d1d238ebb8ea62c4109ac64e2a5ea338cc87e7e70424e921",
     "ResidentialTenancyProvision": "bd09dc9f106c8dc284649e3ca32c158183310c35b3315288cb698be08f6f355b",
-    "ResidentialTenancyMaintenance": "20aa9036b2cab2a6791143b5c48318f110280648e829829715052ddba6f2ce56"
+    "ResidentialTenancyMaintenance": "20aa9036b2cab2a6791143b5c48318f110280648e829829715052ddba6f2ce56",
+    "ResidentialTenancySafetyRecords": "17323b9f492d5e0073a1356721458a5443b1eff0bd2c40416746bc4fc0378544"
   },
   "comparisons": [
     {
@@ -1213,6 +1227,69 @@
       "assignments": 2,
       "differences": 0,
       "counterexamples": []
+    },
+    {
+      "source": "safety_records",
+      "section": "68B",
+      "assumptions": "Assume prescribed keeping and production requirements apply. Notice alone does not establish compliance.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": false,
+            "keeping": true,
+            "production": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "keeping": false,
+            "production": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "keeping": false,
+            "production": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "keeping": true,
+            "production": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "safety_records",
+      "section": "69",
+      "assumptions": "Assume a utility appliance supplied by the provider. Treat the provider finding as referring to the original appliance. Compare the trigger, independent of the replacement rating.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "provider": true,
+            "needs": true,
+            "rating": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
     }
   ]
 }

@@ -4359,3 +4359,18 @@ The section 20-30 table keeps the distinct bad-debt and rates qualifications
 for section 8-1. A matching reference alone does not establish eligibility.
 The calculations require supplied amounts and legal findings. No conflict
 was found in the encoded examples and conditional bounds.
+
+## Commonwealth interpretation interactions
+
+The [interpretation models](../docs/ACTS_INTERPRETATION_INTERACTIONS.md)
+check that confirmation under section 15AB does not require ambiguity,
+and that an unreasonable result can support the determination route without
+ambiguity. The process screen records regard to both subsection (3) factors.
+The section 15C screen requires authorisation and applies the constitutional
+limit for a Territory court. Section 15B distinguishes landward waters inside
+a State or Territory from qualifying coastal sea.
+
+The local draft's description of section 15AB suggested an overly narrow
+priority rule. The encoded confirmation route remains available independently.
+These checks identify no conflict in the modeled conditions. Constitutional
+power, purpose, material relevance and geographic findings remain external.

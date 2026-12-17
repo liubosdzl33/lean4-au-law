@@ -727,6 +727,333 @@ theorem aia_post_time_s29_depends_on_contraryProved :
 theorem aia_post_time_s29_rejecting_assignment :
     aia_post_time_s29 false false = false := rfl
 
+/- Reviewed on 2026-12-18. The interpretation best achieving the Act purpose is preferred to each distinct alternative, whether the purpose is express or not.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15AA Interpretation best achieving Act’s purpose or object.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 77212e4836cf8c8c8362edfb0059488948ca775a58eafe4ea9db5f121f1803fd. -/
+def aia_purpose_preference (bestAchievesPurpose distinctAlternative : Bool) : Bool :=
+  (bestAchievesPurpose && distinctAlternative)
+theorem aia_purpose_preference_satisfying_assignment :
+    aia_purpose_preference true true = true := rfl
+theorem aia_purpose_preference_depends_on_bestAchievesPurpose :
+    (aia_purpose_preference false true = false) ∧
+      aia_purpose_preference true true = true := by constructor <;> rfl
+theorem aia_purpose_preference_depends_on_distinctAlternative :
+    (aia_purpose_preference true false = false) ∧
+      aia_purpose_preference true true = true := by constructor <;> rfl
+theorem aia_purpose_preference_rejecting_assignment :
+    aia_purpose_preference false false = false := rfl
+
+/- Reviewed on 2026-12-18. An enactment otherwise construed in excess of Commonwealth power remains valid to the extent it is within power.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15A Construction of Acts to be subject to Constitution.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 0c97cca958ff3561dc0441a56ebabb60973c5a0d34d6412984f605ffba781207. -/
+def aia_constitutional_preservation (wouldExceedButForSection withinPower : Bool) : Bool :=
+  (wouldExceedButForSection && withinPower)
+theorem aia_constitutional_preservation_satisfying_assignment :
+    aia_constitutional_preservation true true = true := rfl
+theorem aia_constitutional_preservation_depends_on_wouldExceedButForSection :
+    (aia_constitutional_preservation false true = false) ∧
+      aia_constitutional_preservation true true = true := by constructor <;> rfl
+theorem aia_constitutional_preservation_depends_on_withinPower :
+    (aia_constitutional_preservation true false = false) ∧
+      aia_constitutional_preservation true true = true := by constructor <;> rfl
+theorem aia_constitutional_preservation_rejecting_assignment :
+    aia_constitutional_preservation false false = false := rfl
+
+/- Reviewed on 2026-12-18. Express or implied authorisation of proceedings vests the particular court with jurisdiction in the matter.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15C Jurisdiction of courts.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 2e68265da23e3e9bfd8ca17d5e4c83b5f1c57a9f9fa028d201cfb48893b102ee. -/
+def aia_jurisdiction_vested (authorisesCivil authorisesCriminal : Bool) : Bool :=
+  (authorisesCivil || authorisesCriminal)
+theorem aia_jurisdiction_vested_satisfying_assignment :
+    aia_jurisdiction_vested false true = true := rfl
+theorem aia_jurisdiction_vested_depends_on_authorisesCivil :
+    (aia_jurisdiction_vested false false = false) ∧
+      aia_jurisdiction_vested true false = true := by constructor <;> rfl
+theorem aia_jurisdiction_vested_depends_on_authorisesCriminal :
+    (aia_jurisdiction_vested false false = false) ∧
+      aia_jurisdiction_vested false true = true := by constructor <;> rfl
+theorem aia_jurisdiction_vested_rejecting_assignment :
+    aia_jurisdiction_vested false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a Territory court, the jurisdiction is vested only so far as the Constitution permits.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15C Jurisdiction of courts.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 2e68265da23e3e9bfd8ca17d5e4c83b5f1c57a9f9fa028d201cfb48893b102ee. -/
+def aia_territory_jurisdiction (jurisdictionVested constitutionPermits : Bool) : Bool :=
+  (jurisdictionVested && constitutionPermits)
+theorem aia_territory_jurisdiction_satisfying_assignment :
+    aia_territory_jurisdiction true true = true := rfl
+theorem aia_territory_jurisdiction_depends_on_jurisdictionVested :
+    (aia_territory_jurisdiction false true = false) ∧
+      aia_territory_jurisdiction true true = true := by constructor <;> rfl
+theorem aia_territory_jurisdiction_depends_on_constitutionPermits :
+    (aia_territory_jurisdiction true false = false) ∧
+      aia_territory_jurisdiction true true = true := by constructor <;> rfl
+theorem aia_territory_jurisdiction_rejecting_assignment :
+    aia_territory_jurisdiction false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 2(a) includes non-Act matter printed in the document containing the Act.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d. -/
+def aia_material_printed (notPartOfAct printedWithActByGovernmentPrinter : Bool) : Bool :=
+  (notPartOfAct && printedWithActByGovernmentPrinter)
+theorem aia_material_printed_satisfying_assignment :
+    aia_material_printed true true = true := rfl
+theorem aia_material_printed_depends_on_notPartOfAct :
+    (aia_material_printed false true = false) ∧
+      aia_material_printed true true = true := by constructor <;> rfl
+theorem aia_material_printed_depends_on_printedWithActByGovernmentPrinter :
+    (aia_material_printed true false = false) ∧
+      aia_material_printed true true = true := by constructor <;> rfl
+theorem aia_material_printed_rejecting_assignment :
+    aia_material_printed false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (b) includes relevant specified inquiry reports laid before either House before enactment.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d. -/
+def aia_material_inquiry_report (relevantInquiryReport laidBeforeHouseBeforeEnactment : Bool) : Bool :=
+  (relevantInquiryReport && laidBeforeHouseBeforeEnactment)
+theorem aia_material_inquiry_report_satisfying_assignment :
+    aia_material_inquiry_report true true = true := rfl
+theorem aia_material_inquiry_report_depends_on_relevantInquiryReport :
+    (aia_material_inquiry_report false true = false) ∧
+      aia_material_inquiry_report true true = true := by constructor <;> rfl
+theorem aia_material_inquiry_report_depends_on_laidBeforeHouseBeforeEnactment :
+    (aia_material_inquiry_report true false = false) ∧
+      aia_material_inquiry_report true true = true := by constructor <;> rfl
+theorem aia_material_inquiry_report_rejecting_assignment :
+    aia_material_inquiry_report false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (c) includes relevant parliamentary committee reports made to Parliament or the House before enactment.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d. -/
+def aia_material_parliamentary_report (relevantParliamentaryCommitteeReport madeToParliamentOrHouseBeforeEnactment : Bool) : Bool :=
+  (relevantParliamentaryCommitteeReport && madeToParliamentOrHouseBeforeEnactment)
+theorem aia_material_parliamentary_report_satisfying_assignment :
+    aia_material_parliamentary_report true true = true := rfl
+theorem aia_material_parliamentary_report_depends_on_relevantParliamentaryCommitteeReport :
+    (aia_material_parliamentary_report false true = false) ∧
+      aia_material_parliamentary_report true true = true := by constructor <;> rfl
+theorem aia_material_parliamentary_report_depends_on_madeToParliamentOrHouseBeforeEnactment :
+    (aia_material_parliamentary_report true false = false) ∧
+      aia_material_parliamentary_report true true = true := by constructor <;> rfl
+theorem aia_material_parliamentary_report_rejecting_assignment :
+    aia_material_parliamentary_report false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (d) includes treaties or other international agreements referred to in the Act.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d. -/
+def aia_material_treaty (treatyOrAgreement referredToInAct : Bool) : Bool :=
+  (treatyOrAgreement && referredToInAct)
+theorem aia_material_treaty_satisfying_assignment :
+    aia_material_treaty true true = true := rfl
+theorem aia_material_treaty_depends_on_treatyOrAgreement :
+    (aia_material_treaty false true = false) ∧
+      aia_material_treaty true true = true := by constructor <;> rfl
+theorem aia_material_treaty_depends_on_referredToInAct :
+    (aia_material_treaty true false = false) ∧
+      aia_material_treaty true true = true := by constructor <;> rfl
+theorem aia_material_treaty_rejecting_assignment :
+    aia_material_treaty false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (e) includes the specified documents laid before or furnished to a House by a Minister before enactment.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d. -/
+def aia_material_explanatory (billExplanatoryOrOtherRelevantDocument laidOrFurnishedByMinisterBeforeEnactment : Bool) : Bool :=
+  (billExplanatoryOrOtherRelevantDocument && laidOrFurnishedByMinisterBeforeEnactment)
+theorem aia_material_explanatory_satisfying_assignment :
+    aia_material_explanatory true true = true := rfl
+theorem aia_material_explanatory_depends_on_billExplanatoryOrOtherRelevantDocument :
+    (aia_material_explanatory false true = false) ∧
+      aia_material_explanatory true true = true := by constructor <;> rfl
+theorem aia_material_explanatory_depends_on_laidOrFurnishedByMinisterBeforeEnactment :
+    (aia_material_explanatory true false = false) ∧
+      aia_material_explanatory true true = true := by constructor <;> rfl
+theorem aia_material_explanatory_rejecting_assignment :
+    aia_material_explanatory false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (f) includes a Minister speech when moving the relevant Bill be read a second time.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d. -/
+def aia_material_second_reading (ministerSpeech movingSecondReadingOfRelevantBill : Bool) : Bool :=
+  (ministerSpeech && movingSecondReadingOfRelevantBill)
+theorem aia_material_second_reading_satisfying_assignment :
+    aia_material_second_reading true true = true := rfl
+theorem aia_material_second_reading_depends_on_ministerSpeech :
+    (aia_material_second_reading false true = false) ∧
+      aia_material_second_reading true true = true := by constructor <;> rfl
+theorem aia_material_second_reading_depends_on_movingSecondReadingOfRelevantBill :
+    (aia_material_second_reading true false = false) ∧
+      aia_material_second_reading true true = true := by constructor <;> rfl
+theorem aia_material_second_reading_rejecting_assignment :
+    aia_material_second_reading false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (g) includes a document declared relevant by the Act.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d. -/
+def aia_material_declared (declaredRelevantByAct : Bool) : Bool :=
+  declaredRelevantByAct
+theorem aia_material_declared_satisfying_assignment :
+    aia_material_declared true = true := rfl
+theorem aia_material_declared_depends_on_declaredRelevantByAct :
+    (aia_material_declared false = false) ∧
+      aia_material_declared true = true := by constructor <;> rfl
+theorem aia_material_declared_rejecting_assignment :
+    aia_material_declared false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (h) includes relevant material in the specified journals, proceedings and official debates.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d. -/
+def aia_material_official_record (relevantOfficialParliamentaryRecord : Bool) : Bool :=
+  relevantOfficialParliamentaryRecord
+theorem aia_material_official_record_satisfying_assignment :
+    aia_material_official_record true = true := rfl
+theorem aia_material_official_record_depends_on_relevantOfficialParliamentaryRecord :
+    (aia_material_official_record false = false) ∧
+      aia_material_official_record true = true := by constructor <;> rfl
+theorem aia_material_official_record_rejecting_assignment :
+    aia_material_official_record false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) requires regard to ordinary-meaning reliance and avoiding delay without compensating advantage, among other relevant matters.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d. -/
+def aia_material_regard (determiningUseOrWeight regardOrdinaryReliance regardUnnecessaryDelay : Bool) : Bool :=
+  (determiningUseOrWeight && regardOrdinaryReliance && regardUnnecessaryDelay)
+theorem aia_material_regard_satisfying_assignment :
+    aia_material_regard true true true = true := rfl
+theorem aia_material_regard_depends_on_determiningUseOrWeight :
+    (aia_material_regard false true true = false) ∧
+      aia_material_regard true true true = true := by constructor <;> rfl
+theorem aia_material_regard_depends_on_regardOrdinaryReliance :
+    (aia_material_regard true false true = false) ∧
+      aia_material_regard true true true = true := by constructor <;> rfl
+theorem aia_material_regard_depends_on_regardUnnecessaryDelay :
+    (aia_material_regard true true false = false) ∧
+      aia_material_regard true true true = true := by constructor <;> rfl
+theorem aia_material_regard_rejecting_assignment :
+    aia_material_regard false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A reference to Australia or the Commonwealth includes the coastal sea of Australia.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2. -/
+def aia_coastal_australia_reference (referenceToAustraliaOrCommonwealth australianCoastalSea : Bool) : Bool :=
+  (referenceToAustraliaOrCommonwealth && australianCoastalSea)
+theorem aia_coastal_australia_reference_satisfying_assignment :
+    aia_coastal_australia_reference true true = true := rfl
+theorem aia_coastal_australia_reference_depends_on_referenceToAustraliaOrCommonwealth :
+    (aia_coastal_australia_reference false true = false) ∧
+      aia_coastal_australia_reference true true = true := by constructor <;> rfl
+theorem aia_coastal_australia_reference_depends_on_australianCoastalSea :
+    (aia_coastal_australia_reference true false = false) ∧
+      aia_coastal_australia_reference true true = true := by constructor <;> rfl
+theorem aia_coastal_australia_reference_rejecting_assignment :
+    aia_coastal_australia_reference false false = false := rfl
+
+/- Reviewed on 2026-12-18. An Act in force in an external Territory has effect in and in relation to its coastal sea as if part of that Territory.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2. -/
+def aia_coastal_territory_effect (actInForceInTerritory territoryCoastalSea : Bool) : Bool :=
+  (actInForceInTerritory && territoryCoastalSea)
+theorem aia_coastal_territory_effect_satisfying_assignment :
+    aia_coastal_territory_effect true true = true := rfl
+theorem aia_coastal_territory_effect_depends_on_actInForceInTerritory :
+    (aia_coastal_territory_effect false true = false) ∧
+      aia_coastal_territory_effect true true = true := by constructor <;> rfl
+theorem aia_coastal_territory_effect_depends_on_territoryCoastalSea :
+    (aia_coastal_territory_effect true false = false) ∧
+      aia_coastal_territory_effect true true = true := by constructor <;> rfl
+theorem aia_coastal_territory_effect_rejecting_assignment :
+    aia_coastal_territory_effect false false = false := rfl
+
+/- Reviewed on 2026-12-18. A reference to the relevant external Territory includes its coastal sea.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2. -/
+def aia_coastal_territory_reference (referenceToTerritory territoryCoastalSea : Bool) : Bool :=
+  (referenceToTerritory && territoryCoastalSea)
+theorem aia_coastal_territory_reference_satisfying_assignment :
+    aia_coastal_territory_reference true true = true := rfl
+theorem aia_coastal_territory_reference_depends_on_referenceToTerritory :
+    (aia_coastal_territory_reference false true = false) ∧
+      aia_coastal_territory_reference true true = true := by constructor <;> rfl
+theorem aia_coastal_territory_reference_depends_on_territoryCoastalSea :
+    (aia_coastal_territory_reference true false = false) ∧
+      aia_coastal_territory_reference true true = true := by constructor <;> rfl
+theorem aia_coastal_territory_reference_rejecting_assignment :
+    aia_coastal_territory_reference false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Australian water definition includes territorial sea and landward sea outside a State or internal Territory.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2. -/
+def aia_coastal_australia_water (territorialSea landward withinStateOrInternal : Bool) : Bool :=
+  (territorialSea || (landward && (!withinStateOrInternal)))
+theorem aia_coastal_australia_water_satisfying_assignment :
+    aia_coastal_australia_water false true false = true := rfl
+theorem aia_coastal_australia_water_depends_on_territorialSea :
+    (aia_coastal_australia_water false false false = false) ∧
+      aia_coastal_australia_water true false false = true := by constructor <;> rfl
+theorem aia_coastal_australia_water_depends_on_landward :
+    (aia_coastal_australia_water false false false = false) ∧
+      aia_coastal_australia_water false true false = true := by constructor <;> rfl
+theorem aia_coastal_australia_water_depends_on_withinStateOrInternal :
+    (aia_coastal_australia_water false true false = true) ∧
+      aia_coastal_australia_water false true true = false := by constructor <;> rfl
+theorem aia_coastal_australia_water_rejecting_assignment :
+    aia_coastal_australia_water false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The external Territory water definition includes adjacent territorial sea and adjacent landward sea outside the Territory.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2. -/
+def aia_coastal_territory_water (adjacentTerritorialSea adjacentLandward withinTerritory : Bool) : Bool :=
+  (adjacentTerritorialSea || (adjacentLandward && (!withinTerritory)))
+theorem aia_coastal_territory_water_satisfying_assignment :
+    aia_coastal_territory_water false true false = true := rfl
+theorem aia_coastal_territory_water_depends_on_adjacentTerritorialSea :
+    (aia_coastal_territory_water false false false = false) ∧
+      aia_coastal_territory_water true false false = true := by constructor <;> rfl
+theorem aia_coastal_territory_water_depends_on_adjacentLandward :
+    (aia_coastal_territory_water false false false = false) ∧
+      aia_coastal_territory_water false true false = true := by constructor <;> rfl
+theorem aia_coastal_territory_water_depends_on_withinTerritory :
+    (aia_coastal_territory_water false true false = true) ∧
+      aia_coastal_territory_water false true true = false := by constructor <;> rfl
+theorem aia_coastal_territory_water_rejecting_assignment :
+    aia_coastal_territory_water false false false = false := rfl
+
 def aia_s2g_single_corresponding_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -1206,5 +1533,221 @@ theorem aia_post_time_s29_input_assignments_are_distinct : (booleanAssignments 2
 theorem aia_post_time_s29_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem aia_post_time_s29_truth_table_true_count : booleanTrueCount aia_post_time_s29_truth_table = 1 := by decide
 theorem aia_post_time_s29_truth_table_false_count : booleanFalseCount aia_post_time_s29_truth_table = 3 := by decide
+
+def aia_purpose_preference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bestAchievesPurpose, distinctAlternative] =>
+        aia_purpose_preference bestAchievesPurpose distinctAlternative
+    | _ => false)
+theorem aia_purpose_preference_truth_table_row_count : aia_purpose_preference_truth_table.length = 4 := by simp [aia_purpose_preference_truth_table, booleanAssignments_length]
+theorem aia_purpose_preference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_purpose_preference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_purpose_preference_truth_table_true_count : booleanTrueCount aia_purpose_preference_truth_table = 1 := by decide
+theorem aia_purpose_preference_truth_table_false_count : booleanFalseCount aia_purpose_preference_truth_table = 3 := by decide
+
+def aia_constitutional_preservation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [wouldExceedButForSection, withinPower] =>
+        aia_constitutional_preservation wouldExceedButForSection withinPower
+    | _ => false)
+theorem aia_constitutional_preservation_truth_table_row_count : aia_constitutional_preservation_truth_table.length = 4 := by simp [aia_constitutional_preservation_truth_table, booleanAssignments_length]
+theorem aia_constitutional_preservation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_constitutional_preservation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_constitutional_preservation_truth_table_true_count : booleanTrueCount aia_constitutional_preservation_truth_table = 1 := by decide
+theorem aia_constitutional_preservation_truth_table_false_count : booleanFalseCount aia_constitutional_preservation_truth_table = 3 := by decide
+
+def aia_jurisdiction_vested_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [authorisesCivil, authorisesCriminal] =>
+        aia_jurisdiction_vested authorisesCivil authorisesCriminal
+    | _ => false)
+theorem aia_jurisdiction_vested_truth_table_row_count : aia_jurisdiction_vested_truth_table.length = 4 := by simp [aia_jurisdiction_vested_truth_table, booleanAssignments_length]
+theorem aia_jurisdiction_vested_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_jurisdiction_vested_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_jurisdiction_vested_truth_table_true_count : booleanTrueCount aia_jurisdiction_vested_truth_table = 3 := by decide
+theorem aia_jurisdiction_vested_truth_table_false_count : booleanFalseCount aia_jurisdiction_vested_truth_table = 1 := by decide
+
+def aia_territory_jurisdiction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [jurisdictionVested, constitutionPermits] =>
+        aia_territory_jurisdiction jurisdictionVested constitutionPermits
+    | _ => false)
+theorem aia_territory_jurisdiction_truth_table_row_count : aia_territory_jurisdiction_truth_table.length = 4 := by simp [aia_territory_jurisdiction_truth_table, booleanAssignments_length]
+theorem aia_territory_jurisdiction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_territory_jurisdiction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_territory_jurisdiction_truth_table_true_count : booleanTrueCount aia_territory_jurisdiction_truth_table = 1 := by decide
+theorem aia_territory_jurisdiction_truth_table_false_count : booleanFalseCount aia_territory_jurisdiction_truth_table = 3 := by decide
+
+def aia_material_printed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notPartOfAct, printedWithActByGovernmentPrinter] =>
+        aia_material_printed notPartOfAct printedWithActByGovernmentPrinter
+    | _ => false)
+theorem aia_material_printed_truth_table_row_count : aia_material_printed_truth_table.length = 4 := by simp [aia_material_printed_truth_table, booleanAssignments_length]
+theorem aia_material_printed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_material_printed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_material_printed_truth_table_true_count : booleanTrueCount aia_material_printed_truth_table = 1 := by decide
+theorem aia_material_printed_truth_table_false_count : booleanFalseCount aia_material_printed_truth_table = 3 := by decide
+
+def aia_material_inquiry_report_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relevantInquiryReport, laidBeforeHouseBeforeEnactment] =>
+        aia_material_inquiry_report relevantInquiryReport laidBeforeHouseBeforeEnactment
+    | _ => false)
+theorem aia_material_inquiry_report_truth_table_row_count : aia_material_inquiry_report_truth_table.length = 4 := by simp [aia_material_inquiry_report_truth_table, booleanAssignments_length]
+theorem aia_material_inquiry_report_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_material_inquiry_report_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_material_inquiry_report_truth_table_true_count : booleanTrueCount aia_material_inquiry_report_truth_table = 1 := by decide
+theorem aia_material_inquiry_report_truth_table_false_count : booleanFalseCount aia_material_inquiry_report_truth_table = 3 := by decide
+
+def aia_material_parliamentary_report_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relevantParliamentaryCommitteeReport, madeToParliamentOrHouseBeforeEnactment] =>
+        aia_material_parliamentary_report relevantParliamentaryCommitteeReport madeToParliamentOrHouseBeforeEnactment
+    | _ => false)
+theorem aia_material_parliamentary_report_truth_table_row_count : aia_material_parliamentary_report_truth_table.length = 4 := by simp [aia_material_parliamentary_report_truth_table, booleanAssignments_length]
+theorem aia_material_parliamentary_report_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_material_parliamentary_report_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_material_parliamentary_report_truth_table_true_count : booleanTrueCount aia_material_parliamentary_report_truth_table = 1 := by decide
+theorem aia_material_parliamentary_report_truth_table_false_count : booleanFalseCount aia_material_parliamentary_report_truth_table = 3 := by decide
+
+def aia_material_treaty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [treatyOrAgreement, referredToInAct] =>
+        aia_material_treaty treatyOrAgreement referredToInAct
+    | _ => false)
+theorem aia_material_treaty_truth_table_row_count : aia_material_treaty_truth_table.length = 4 := by simp [aia_material_treaty_truth_table, booleanAssignments_length]
+theorem aia_material_treaty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_material_treaty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_material_treaty_truth_table_true_count : booleanTrueCount aia_material_treaty_truth_table = 1 := by decide
+theorem aia_material_treaty_truth_table_false_count : booleanFalseCount aia_material_treaty_truth_table = 3 := by decide
+
+def aia_material_explanatory_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [billExplanatoryOrOtherRelevantDocument, laidOrFurnishedByMinisterBeforeEnactment] =>
+        aia_material_explanatory billExplanatoryOrOtherRelevantDocument laidOrFurnishedByMinisterBeforeEnactment
+    | _ => false)
+theorem aia_material_explanatory_truth_table_row_count : aia_material_explanatory_truth_table.length = 4 := by simp [aia_material_explanatory_truth_table, booleanAssignments_length]
+theorem aia_material_explanatory_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_material_explanatory_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_material_explanatory_truth_table_true_count : booleanTrueCount aia_material_explanatory_truth_table = 1 := by decide
+theorem aia_material_explanatory_truth_table_false_count : booleanFalseCount aia_material_explanatory_truth_table = 3 := by decide
+
+def aia_material_second_reading_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ministerSpeech, movingSecondReadingOfRelevantBill] =>
+        aia_material_second_reading ministerSpeech movingSecondReadingOfRelevantBill
+    | _ => false)
+theorem aia_material_second_reading_truth_table_row_count : aia_material_second_reading_truth_table.length = 4 := by simp [aia_material_second_reading_truth_table, booleanAssignments_length]
+theorem aia_material_second_reading_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_material_second_reading_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_material_second_reading_truth_table_true_count : booleanTrueCount aia_material_second_reading_truth_table = 1 := by decide
+theorem aia_material_second_reading_truth_table_false_count : booleanFalseCount aia_material_second_reading_truth_table = 3 := by decide
+
+def aia_material_declared_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [declaredRelevantByAct] =>
+        aia_material_declared declaredRelevantByAct
+    | _ => false)
+theorem aia_material_declared_truth_table_row_count : aia_material_declared_truth_table.length = 2 := by simp [aia_material_declared_truth_table, booleanAssignments_length]
+theorem aia_material_declared_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem aia_material_declared_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem aia_material_declared_truth_table_true_count : booleanTrueCount aia_material_declared_truth_table = 1 := by decide
+theorem aia_material_declared_truth_table_false_count : booleanFalseCount aia_material_declared_truth_table = 1 := by decide
+
+def aia_material_official_record_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [relevantOfficialParliamentaryRecord] =>
+        aia_material_official_record relevantOfficialParliamentaryRecord
+    | _ => false)
+theorem aia_material_official_record_truth_table_row_count : aia_material_official_record_truth_table.length = 2 := by simp [aia_material_official_record_truth_table, booleanAssignments_length]
+theorem aia_material_official_record_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem aia_material_official_record_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem aia_material_official_record_truth_table_true_count : booleanTrueCount aia_material_official_record_truth_table = 1 := by decide
+theorem aia_material_official_record_truth_table_false_count : booleanFalseCount aia_material_official_record_truth_table = 1 := by decide
+
+def aia_material_regard_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [determiningUseOrWeight, regardOrdinaryReliance, regardUnnecessaryDelay] =>
+        aia_material_regard determiningUseOrWeight regardOrdinaryReliance regardUnnecessaryDelay
+    | _ => false)
+theorem aia_material_regard_truth_table_row_count : aia_material_regard_truth_table.length = 8 := by simp [aia_material_regard_truth_table, booleanAssignments_length]
+theorem aia_material_regard_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem aia_material_regard_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem aia_material_regard_truth_table_true_count : booleanTrueCount aia_material_regard_truth_table = 1 := by decide
+theorem aia_material_regard_truth_table_false_count : booleanFalseCount aia_material_regard_truth_table = 7 := by decide
+
+def aia_coastal_australia_reference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referenceToAustraliaOrCommonwealth, australianCoastalSea] =>
+        aia_coastal_australia_reference referenceToAustraliaOrCommonwealth australianCoastalSea
+    | _ => false)
+theorem aia_coastal_australia_reference_truth_table_row_count : aia_coastal_australia_reference_truth_table.length = 4 := by simp [aia_coastal_australia_reference_truth_table, booleanAssignments_length]
+theorem aia_coastal_australia_reference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_coastal_australia_reference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_coastal_australia_reference_truth_table_true_count : booleanTrueCount aia_coastal_australia_reference_truth_table = 1 := by decide
+theorem aia_coastal_australia_reference_truth_table_false_count : booleanFalseCount aia_coastal_australia_reference_truth_table = 3 := by decide
+
+def aia_coastal_territory_effect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actInForceInTerritory, territoryCoastalSea] =>
+        aia_coastal_territory_effect actInForceInTerritory territoryCoastalSea
+    | _ => false)
+theorem aia_coastal_territory_effect_truth_table_row_count : aia_coastal_territory_effect_truth_table.length = 4 := by simp [aia_coastal_territory_effect_truth_table, booleanAssignments_length]
+theorem aia_coastal_territory_effect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_coastal_territory_effect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_coastal_territory_effect_truth_table_true_count : booleanTrueCount aia_coastal_territory_effect_truth_table = 1 := by decide
+theorem aia_coastal_territory_effect_truth_table_false_count : booleanFalseCount aia_coastal_territory_effect_truth_table = 3 := by decide
+
+def aia_coastal_territory_reference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referenceToTerritory, territoryCoastalSea] =>
+        aia_coastal_territory_reference referenceToTerritory territoryCoastalSea
+    | _ => false)
+theorem aia_coastal_territory_reference_truth_table_row_count : aia_coastal_territory_reference_truth_table.length = 4 := by simp [aia_coastal_territory_reference_truth_table, booleanAssignments_length]
+theorem aia_coastal_territory_reference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_coastal_territory_reference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_coastal_territory_reference_truth_table_true_count : booleanTrueCount aia_coastal_territory_reference_truth_table = 1 := by decide
+theorem aia_coastal_territory_reference_truth_table_false_count : booleanFalseCount aia_coastal_territory_reference_truth_table = 3 := by decide
+
+def aia_coastal_australia_water_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [territorialSea, landward, withinStateOrInternal] =>
+        aia_coastal_australia_water territorialSea landward withinStateOrInternal
+    | _ => false)
+theorem aia_coastal_australia_water_truth_table_row_count : aia_coastal_australia_water_truth_table.length = 8 := by simp [aia_coastal_australia_water_truth_table, booleanAssignments_length]
+theorem aia_coastal_australia_water_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem aia_coastal_australia_water_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem aia_coastal_australia_water_truth_table_true_count : booleanTrueCount aia_coastal_australia_water_truth_table = 5 := by decide
+theorem aia_coastal_australia_water_truth_table_false_count : booleanFalseCount aia_coastal_australia_water_truth_table = 3 := by decide
+
+def aia_coastal_territory_water_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [adjacentTerritorialSea, adjacentLandward, withinTerritory] =>
+        aia_coastal_territory_water adjacentTerritorialSea adjacentLandward withinTerritory
+    | _ => false)
+theorem aia_coastal_territory_water_truth_table_row_count : aia_coastal_territory_water_truth_table.length = 8 := by simp [aia_coastal_territory_water_truth_table, booleanAssignments_length]
+theorem aia_coastal_territory_water_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem aia_coastal_territory_water_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem aia_coastal_territory_water_truth_table_true_count : booleanTrueCount aia_coastal_territory_water_truth_table = 5 := by decide
+theorem aia_coastal_territory_water_truth_table_false_count : booleanFalseCount aia_coastal_territory_water_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

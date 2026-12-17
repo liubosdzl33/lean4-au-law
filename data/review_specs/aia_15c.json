@@ -1,0 +1,80 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "15C",
+  "provision_key": "v3:861bd4da4ae85f8ddb9d8ea0e92b728fb756dba70ec00074c225962fa744d97b",
+  "provision_sha256": "2e68265da23e3e9bfd8ca17d5e4c83b5f1c57a9f9fa028d201cfb48893b102ee",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15C": {
+      "start": 0,
+      "end": 574,
+      "sha256": "2e68265da23e3e9bfd8ca17d5e4c83b5f1c57a9f9fa028d201cfb48893b102ee"
+    },
+    "15C(a)": {
+      "start": 199,
+      "end": 286,
+      "sha256": "303a5119df97d3be2d4edc9da504617061ff8c513d6aceee9fd6c60d08bb3e89"
+    },
+    "15C(b)": {
+      "start": 287,
+      "end": 411,
+      "sha256": "72a34fbd1752030a45bdc9a41232facbaafa1e509472c415a4b5d431a2248ed7"
+    },
+    "15C(c)": {
+      "start": 412,
+      "end": 574,
+      "sha256": "532083e49f73f957c56755204aa12dd8cddc82e51cabdda36255a5793e40c1ea"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_jurisdiction_vested",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "authorisesCivil",
+        "authorisesCriminal"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "authorisesCivil"
+          },
+          {
+            "var": "authorisesCriminal"
+          }
+        ]
+      },
+      "review_note": "Express or implied authorisation of proceedings vests the particular court with jurisdiction in the matter.",
+      "passage_ids": [
+        "15C(a)"
+      ]
+    },
+    {
+      "id": "aia_territory_jurisdiction",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "jurisdictionVested",
+        "constitutionPermits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "jurisdictionVested"
+          },
+          {
+            "var": "constitutionPermits"
+          }
+        ]
+      },
+      "review_note": "For a Territory court, the jurisdiction is vested only so far as the Constitution permits.",
+      "passage_ids": [
+        "15C(c)"
+      ]
+    }
+  ]
+}

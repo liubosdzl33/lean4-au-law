@@ -1,0 +1,42 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "15A",
+  "provision_key": "v3:ed0c1ac2be6757931922c78eb81eb9e884c6c01e421f597fdf709aabf99b72f8",
+  "provision_sha256": "0c97cca958ff3561dc0441a56ebabb60973c5a0d34d6412984f605ffba781207",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15A": {
+      "start": 0,
+      "end": 419,
+      "sha256": "0c97cca958ff3561dc0441a56ebabb60973c5a0d34d6412984f605ffba781207"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_constitutional_preservation",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "wouldExceedButForSection",
+        "withinPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wouldExceedButForSection"
+          },
+          {
+            "var": "withinPower"
+          }
+        ]
+      },
+      "review_note": "An enactment otherwise construed in excess of Commonwealth power remains valid to the extent it is within power.",
+      "passage_ids": [
+        "15A"
+      ]
+    }
+  ]
+}

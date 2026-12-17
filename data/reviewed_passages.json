@@ -26076,6 +26076,85 @@
               "sha256": "8c7095fbb312b88a03b8d27df5419ee055840929283a2af27b233e79e795ac3d"
             }
           }
+        },
+        "15AA": {
+          "provision_key": "v3:343f606caed51e3e420c2785cb449c8f50140831f65f52789eb4a6298ebfb1b6",
+          "text_sha256": "77212e4836cf8c8c8362edfb0059488948ca775a58eafe4ea9db5f121f1803fd",
+          "passages": {
+            "15AA": {
+              "start": 0,
+              "end": 293,
+              "sha256": "77212e4836cf8c8c8362edfb0059488948ca775a58eafe4ea9db5f121f1803fd"
+            }
+          }
+        },
+        "15A": {
+          "provision_key": "v3:ed0c1ac2be6757931922c78eb81eb9e884c6c01e421f597fdf709aabf99b72f8",
+          "text_sha256": "0c97cca958ff3561dc0441a56ebabb60973c5a0d34d6412984f605ffba781207",
+          "passages": {
+            "15A": {
+              "start": 0,
+              "end": 419,
+              "sha256": "0c97cca958ff3561dc0441a56ebabb60973c5a0d34d6412984f605ffba781207"
+            }
+          }
+        },
+        "15C": {
+          "provision_key": "v3:861bd4da4ae85f8ddb9d8ea0e92b728fb756dba70ec00074c225962fa744d97b",
+          "text_sha256": "2e68265da23e3e9bfd8ca17d5e4c83b5f1c57a9f9fa028d201cfb48893b102ee",
+          "passages": {
+            "15C": {
+              "start": 0,
+              "end": 574,
+              "sha256": "2e68265da23e3e9bfd8ca17d5e4c83b5f1c57a9f9fa028d201cfb48893b102ee"
+            },
+            "15C(a)": {
+              "start": 199,
+              "end": 286,
+              "sha256": "303a5119df97d3be2d4edc9da504617061ff8c513d6aceee9fd6c60d08bb3e89"
+            },
+            "15C(b)": {
+              "start": 287,
+              "end": 411,
+              "sha256": "72a34fbd1752030a45bdc9a41232facbaafa1e509472c415a4b5d431a2248ed7"
+            },
+            "15C(c)": {
+              "start": 412,
+              "end": 574,
+              "sha256": "532083e49f73f957c56755204aa12dd8cddc82e51cabdda36255a5793e40c1ea"
+            }
+          }
+        },
+        "15B": {
+          "provision_key": "v3:85a46ae5704a3d9583010a011d4493dfca877d29159886b2438c62991445897b",
+          "text_sha256": "e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2",
+          "passages": {
+            "15B(1)": {
+              "start": 64,
+              "end": 198,
+              "sha256": "132cea9ee05d8e275e8832dc17126a617126574a0c715eb850bfa09998cd020b"
+            },
+            "15B(2)": {
+              "start": 199,
+              "end": 361,
+              "sha256": "61b1c6dda66f9ce1322d8576723ede4505ebdfcd674f1f92b602d2e7779bc18c"
+            },
+            "15B(3)": {
+              "start": 362,
+              "end": 546,
+              "sha256": "81e053675f5f95fb40a99ad692ac152b130220d2788a2322263a866b35808b7e"
+            },
+            "15B(3A)": {
+              "start": 547,
+              "end": 794,
+              "sha256": "fcce2b9da65fae6db3fc4955d60acc3a20ce38a23c095c3ebb77b337fb7dc6a9"
+            },
+            "15B(4)": {
+              "start": 795,
+              "end": 1443,
+              "sha256": "40050b7da5db15adf9e4b030b9c37ccbb68629101ae99a7f5f3eea5decb303ef"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -26199,6 +26278,60 @@
         "aia_post_time_s29": [
           "29(1)",
           "29(2)"
+        ],
+        "aia_purpose_preference": [
+          "15AA"
+        ],
+        "aia_constitutional_preservation": [
+          "15A"
+        ],
+        "aia_jurisdiction_vested": [
+          "15C(a)"
+        ],
+        "aia_territory_jurisdiction": [
+          "15C(c)"
+        ],
+        "aia_material_printed": [
+          "15AB(2)"
+        ],
+        "aia_material_inquiry_report": [
+          "15AB(2)"
+        ],
+        "aia_material_parliamentary_report": [
+          "15AB(2)"
+        ],
+        "aia_material_treaty": [
+          "15AB(2)"
+        ],
+        "aia_material_explanatory": [
+          "15AB(2)"
+        ],
+        "aia_material_second_reading": [
+          "15AB(2)"
+        ],
+        "aia_material_declared": [
+          "15AB(2)"
+        ],
+        "aia_material_official_record": [
+          "15AB(2)"
+        ],
+        "aia_material_regard": [
+          "15AB(3)"
+        ],
+        "aia_coastal_australia_reference": [
+          "15B(2)"
+        ],
+        "aia_coastal_territory_effect": [
+          "15B(3)"
+        ],
+        "aia_coastal_territory_reference": [
+          "15B(3A)"
+        ],
+        "aia_coastal_australia_water": [
+          "15B(4)"
+        ],
+        "aia_coastal_territory_water": [
+          "15B(4)"
         ]
       }
     },

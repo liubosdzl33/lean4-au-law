@@ -38,6 +38,8 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check Commonwealth interpretation links
+        run: python3 tools/check_review_spec_links.py data/review_specs/aia_15*.json
       - name: Check income tax classification and deduction links
         run: |
           python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/income_tax_6_10_6_15.json --check-metadata

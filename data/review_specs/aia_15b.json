@@ -1,0 +1,174 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "15B",
+  "provision_key": "v3:85a46ae5704a3d9583010a011d4493dfca877d29159886b2438c62991445897b",
+  "provision_sha256": "e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15B(1)": {
+      "start": 64,
+      "end": 198,
+      "sha256": "132cea9ee05d8e275e8832dc17126a617126574a0c715eb850bfa09998cd020b"
+    },
+    "15B(2)": {
+      "start": 199,
+      "end": 361,
+      "sha256": "61b1c6dda66f9ce1322d8576723ede4505ebdfcd674f1f92b602d2e7779bc18c"
+    },
+    "15B(3)": {
+      "start": 362,
+      "end": 546,
+      "sha256": "81e053675f5f95fb40a99ad692ac152b130220d2788a2322263a866b35808b7e"
+    },
+    "15B(3A)": {
+      "start": 547,
+      "end": 794,
+      "sha256": "fcce2b9da65fae6db3fc4955d60acc3a20ce38a23c095c3ebb77b337fb7dc6a9"
+    },
+    "15B(4)": {
+      "start": 795,
+      "end": 1443,
+      "sha256": "40050b7da5db15adf9e4b030b9c37ccbb68629101ae99a7f5f3eea5decb303ef"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_coastal_australia_reference",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "referenceToAustraliaOrCommonwealth",
+        "australianCoastalSea"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceToAustraliaOrCommonwealth"
+          },
+          {
+            "var": "australianCoastalSea"
+          }
+        ]
+      },
+      "review_note": "A reference to Australia or the Commonwealth includes the coastal sea of Australia.",
+      "passage_ids": [
+        "15B(2)"
+      ]
+    },
+    {
+      "id": "aia_coastal_territory_effect",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "actInForceInTerritory",
+        "territoryCoastalSea"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actInForceInTerritory"
+          },
+          {
+            "var": "territoryCoastalSea"
+          }
+        ]
+      },
+      "review_note": "An Act in force in an external Territory has effect in and in relation to its coastal sea as if part of that Territory.",
+      "passage_ids": [
+        "15B(3)"
+      ]
+    },
+    {
+      "id": "aia_coastal_territory_reference",
+      "subsection": "3A",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "referenceToTerritory",
+        "territoryCoastalSea"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceToTerritory"
+          },
+          {
+            "var": "territoryCoastalSea"
+          }
+        ]
+      },
+      "review_note": "A reference to the relevant external Territory includes its coastal sea.",
+      "passage_ids": [
+        "15B(3A)"
+      ]
+    },
+    {
+      "id": "aia_coastal_australia_water",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "territorialSea",
+        "landward",
+        "withinStateOrInternal"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "territorialSea"
+          },
+          {
+            "and": [
+              {
+                "var": "landward"
+              },
+              {
+                "not": {
+                  "var": "withinStateOrInternal"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Australian water definition includes territorial sea and landward sea outside a State or internal Territory.",
+      "passage_ids": [
+        "15B(4)"
+      ]
+    },
+    {
+      "id": "aia_coastal_territory_water",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "adjacentTerritorialSea",
+        "adjacentLandward",
+        "withinTerritory"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "adjacentTerritorialSea"
+          },
+          {
+            "and": [
+              {
+                "var": "adjacentLandward"
+              },
+              {
+                "not": {
+                  "var": "withinTerritory"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The external Territory water definition includes adjacent territorial sea and adjacent landward sea outside the Territory.",
+      "passage_ids": [
+        "15B(4)"
+      ]
+    }
+  ]
+}

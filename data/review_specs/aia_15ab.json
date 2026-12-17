@@ -1,0 +1,229 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "15AB",
+  "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+  "provision_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15AB": {
+      "start": 0,
+      "end": 3029,
+      "sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d"
+    },
+    "15AB(1)": {
+      "start": 63,
+      "end": 826,
+      "sha256": "a89efdb0942437f1623be9cfdd977ace09c65472f66716b10602ad77d5dda216"
+    },
+    "15AB(2)": {
+      "start": 826,
+      "end": 2493,
+      "sha256": "9ee71a0a809207718a7257c1c0393407740948419316c22a6bff4448da001afb"
+    },
+    "15AB(3)": {
+      "start": 2493,
+      "end": 3029,
+      "sha256": "0174c247ca5c4291827a2517a9c7e6c8790694f1616e0c5cc4c146731f3ba730"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_material_printed",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "notPartOfAct",
+        "printedWithActByGovernmentPrinter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notPartOfAct"
+          },
+          {
+            "var": "printedWithActByGovernmentPrinter"
+          }
+        ]
+      },
+      "review_note": "Subsection 2(a) includes non-Act matter printed in the document containing the Act.",
+      "passage_ids": [
+        "15AB(2)"
+      ]
+    },
+    {
+      "id": "aia_material_inquiry_report",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "relevantInquiryReport",
+        "laidBeforeHouseBeforeEnactment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantInquiryReport"
+          },
+          {
+            "var": "laidBeforeHouseBeforeEnactment"
+          }
+        ]
+      },
+      "review_note": "Paragraph (b) includes relevant specified inquiry reports laid before either House before enactment.",
+      "passage_ids": [
+        "15AB(2)"
+      ]
+    },
+    {
+      "id": "aia_material_parliamentary_report",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "relevantParliamentaryCommitteeReport",
+        "madeToParliamentOrHouseBeforeEnactment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantParliamentaryCommitteeReport"
+          },
+          {
+            "var": "madeToParliamentOrHouseBeforeEnactment"
+          }
+        ]
+      },
+      "review_note": "Paragraph (c) includes relevant parliamentary committee reports made to Parliament or the House before enactment.",
+      "passage_ids": [
+        "15AB(2)"
+      ]
+    },
+    {
+      "id": "aia_material_treaty",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "treatyOrAgreement",
+        "referredToInAct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "treatyOrAgreement"
+          },
+          {
+            "var": "referredToInAct"
+          }
+        ]
+      },
+      "review_note": "Paragraph (d) includes treaties or other international agreements referred to in the Act.",
+      "passage_ids": [
+        "15AB(2)"
+      ]
+    },
+    {
+      "id": "aia_material_explanatory",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "billExplanatoryOrOtherRelevantDocument",
+        "laidOrFurnishedByMinisterBeforeEnactment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "billExplanatoryOrOtherRelevantDocument"
+          },
+          {
+            "var": "laidOrFurnishedByMinisterBeforeEnactment"
+          }
+        ]
+      },
+      "review_note": "Paragraph (e) includes the specified documents laid before or furnished to a House by a Minister before enactment.",
+      "passage_ids": [
+        "15AB(2)"
+      ]
+    },
+    {
+      "id": "aia_material_second_reading",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "ministerSpeech",
+        "movingSecondReadingOfRelevantBill"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerSpeech"
+          },
+          {
+            "var": "movingSecondReadingOfRelevantBill"
+          }
+        ]
+      },
+      "review_note": "Paragraph (f) includes a Minister speech when moving the relevant Bill be read a second time.",
+      "passage_ids": [
+        "15AB(2)"
+      ]
+    },
+    {
+      "id": "aia_material_declared",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "declaredRelevantByAct"
+      ],
+      "formula": {
+        "var": "declaredRelevantByAct"
+      },
+      "review_note": "Paragraph (g) includes a document declared relevant by the Act.",
+      "passage_ids": [
+        "15AB(2)"
+      ]
+    },
+    {
+      "id": "aia_material_official_record",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "relevantOfficialParliamentaryRecord"
+      ],
+      "formula": {
+        "var": "relevantOfficialParliamentaryRecord"
+      },
+      "review_note": "Paragraph (h) includes relevant material in the specified journals, proceedings and official debates.",
+      "passage_ids": [
+        "15AB(2)"
+      ]
+    },
+    {
+      "id": "aia_material_regard",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "determiningUseOrWeight",
+        "regardOrdinaryReliance",
+        "regardUnnecessaryDelay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determiningUseOrWeight"
+          },
+          {
+            "var": "regardOrdinaryReliance"
+          },
+          {
+            "var": "regardUnnecessaryDelay"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) requires regard to ordinary-meaning reliance and avoiding delay without compensating advantage, among other relevant matters.",
+      "passage_ids": [
+        "15AB(3)"
+      ]
+    }
+  ]
+}

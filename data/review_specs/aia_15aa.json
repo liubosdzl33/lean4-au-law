@@ -1,0 +1,42 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "15AA",
+  "provision_key": "v3:343f606caed51e3e420c2785cb449c8f50140831f65f52789eb4a6298ebfb1b6",
+  "provision_sha256": "77212e4836cf8c8c8362edfb0059488948ca775a58eafe4ea9db5f121f1803fd",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15AA": {
+      "start": 0,
+      "end": 293,
+      "sha256": "77212e4836cf8c8c8362edfb0059488948ca775a58eafe4ea9db5f121f1803fd"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_purpose_preference",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "bestAchievesPurpose",
+        "distinctAlternative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bestAchievesPurpose"
+          },
+          {
+            "var": "distinctAlternative"
+          }
+        ]
+      },
+      "review_note": "The interpretation best achieving the Act purpose is preferred to each distinct alternative, whether the purpose is express or not.",
+      "passage_ids": [
+        "15AA"
+      ]
+    }
+  ]
+}

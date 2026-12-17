@@ -147259,6 +147259,482 @@
       "excerpt_sha256": "32257fa544d6e182b581cbbc0da5f90caa556b609fc9592a9995ef7d7324d06a",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-50 If the expense is only partially deductible / subsection (2)"
+    },
+    {
+      "id": "aia_purpose_preference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The interpretation best achieving the Act purpose is preferred to each distinct alternative, whether the purpose is express or not.",
+      "boolean_inputs": [
+        "bestAchievesPurpose",
+        "distinctAlternative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bestAchievesPurpose"
+          },
+          {
+            "var": "distinctAlternative"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AA",
+      "provision_key": "v3:343f606caed51e3e420c2785cb449c8f50140831f65f52789eb4a6298ebfb1b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "77212e4836cf8c8c8362edfb0059488948ca775a58eafe4ea9db5f121f1803fd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15AA Interpretation best achieving Act’s purpose or object"
+    },
+    {
+      "id": "aia_constitutional_preservation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An enactment otherwise construed in excess of Commonwealth power remains valid to the extent it is within power.",
+      "boolean_inputs": [
+        "wouldExceedButForSection",
+        "withinPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wouldExceedButForSection"
+          },
+          {
+            "var": "withinPower"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15A",
+      "provision_key": "v3:ed0c1ac2be6757931922c78eb81eb9e884c6c01e421f597fdf709aabf99b72f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c97cca958ff3561dc0441a56ebabb60973c5a0d34d6412984f605ffba781207",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15A Construction of Acts to be subject to Constitution"
+    },
+    {
+      "id": "aia_jurisdiction_vested",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Express or implied authorisation of proceedings vests the particular court with jurisdiction in the matter.",
+      "boolean_inputs": [
+        "authorisesCivil",
+        "authorisesCriminal"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "authorisesCivil"
+          },
+          {
+            "var": "authorisesCriminal"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15C",
+      "provision_key": "v3:861bd4da4ae85f8ddb9d8ea0e92b728fb756dba70ec00074c225962fa744d97b",
+      "extractor_version": 5,
+      "excerpt_sha256": "2e68265da23e3e9bfd8ca17d5e4c83b5f1c57a9f9fa028d201cfb48893b102ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15C Jurisdiction of courts"
+    },
+    {
+      "id": "aia_territory_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a Territory court, the jurisdiction is vested only so far as the Constitution permits.",
+      "boolean_inputs": [
+        "jurisdictionVested",
+        "constitutionPermits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "jurisdictionVested"
+          },
+          {
+            "var": "constitutionPermits"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15C",
+      "provision_key": "v3:861bd4da4ae85f8ddb9d8ea0e92b728fb756dba70ec00074c225962fa744d97b",
+      "extractor_version": 5,
+      "excerpt_sha256": "2e68265da23e3e9bfd8ca17d5e4c83b5f1c57a9f9fa028d201cfb48893b102ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15C Jurisdiction of courts"
+    },
+    {
+      "id": "aia_material_printed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 2(a) includes non-Act matter printed in the document containing the Act.",
+      "boolean_inputs": [
+        "notPartOfAct",
+        "printedWithActByGovernmentPrinter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notPartOfAct"
+          },
+          {
+            "var": "printedWithActByGovernmentPrinter"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2)"
+    },
+    {
+      "id": "aia_material_inquiry_report",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (b) includes relevant specified inquiry reports laid before either House before enactment.",
+      "boolean_inputs": [
+        "relevantInquiryReport",
+        "laidBeforeHouseBeforeEnactment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantInquiryReport"
+          },
+          {
+            "var": "laidBeforeHouseBeforeEnactment"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2)"
+    },
+    {
+      "id": "aia_material_parliamentary_report",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (c) includes relevant parliamentary committee reports made to Parliament or the House before enactment.",
+      "boolean_inputs": [
+        "relevantParliamentaryCommitteeReport",
+        "madeToParliamentOrHouseBeforeEnactment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantParliamentaryCommitteeReport"
+          },
+          {
+            "var": "madeToParliamentOrHouseBeforeEnactment"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2)"
+    },
+    {
+      "id": "aia_material_treaty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (d) includes treaties or other international agreements referred to in the Act.",
+      "boolean_inputs": [
+        "treatyOrAgreement",
+        "referredToInAct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "treatyOrAgreement"
+          },
+          {
+            "var": "referredToInAct"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2)"
+    },
+    {
+      "id": "aia_material_explanatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (e) includes the specified documents laid before or furnished to a House by a Minister before enactment.",
+      "boolean_inputs": [
+        "billExplanatoryOrOtherRelevantDocument",
+        "laidOrFurnishedByMinisterBeforeEnactment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "billExplanatoryOrOtherRelevantDocument"
+          },
+          {
+            "var": "laidOrFurnishedByMinisterBeforeEnactment"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2)"
+    },
+    {
+      "id": "aia_material_second_reading",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (f) includes a Minister speech when moving the relevant Bill be read a second time.",
+      "boolean_inputs": [
+        "ministerSpeech",
+        "movingSecondReadingOfRelevantBill"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerSpeech"
+          },
+          {
+            "var": "movingSecondReadingOfRelevantBill"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2)"
+    },
+    {
+      "id": "aia_material_declared",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (g) includes a document declared relevant by the Act.",
+      "boolean_inputs": [
+        "declaredRelevantByAct"
+      ],
+      "formula": {
+        "var": "declaredRelevantByAct"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2)"
+    },
+    {
+      "id": "aia_material_official_record",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (h) includes relevant material in the specified journals, proceedings and official debates.",
+      "boolean_inputs": [
+        "relevantOfficialParliamentaryRecord"
+      ],
+      "formula": {
+        "var": "relevantOfficialParliamentaryRecord"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2)"
+    },
+    {
+      "id": "aia_material_regard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) requires regard to ordinary-meaning reliance and avoiding delay without compensating advantage, among other relevant matters.",
+      "boolean_inputs": [
+        "determiningUseOrWeight",
+        "regardOrdinaryReliance",
+        "regardUnnecessaryDelay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determiningUseOrWeight"
+          },
+          {
+            "var": "regardOrdinaryReliance"
+          },
+          {
+            "var": "regardUnnecessaryDelay"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (3)"
+    },
+    {
+      "id": "aia_coastal_australia_reference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reference to Australia or the Commonwealth includes the coastal sea of Australia.",
+      "boolean_inputs": [
+        "referenceToAustraliaOrCommonwealth",
+        "australianCoastalSea"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceToAustraliaOrCommonwealth"
+          },
+          {
+            "var": "australianCoastalSea"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15B",
+      "provision_key": "v3:85a46ae5704a3d9583010a011d4493dfca877d29159886b2438c62991445897b",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (2)"
+    },
+    {
+      "id": "aia_coastal_territory_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An Act in force in an external Territory has effect in and in relation to its coastal sea as if part of that Territory.",
+      "boolean_inputs": [
+        "actInForceInTerritory",
+        "territoryCoastalSea"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actInForceInTerritory"
+          },
+          {
+            "var": "territoryCoastalSea"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15B",
+      "provision_key": "v3:85a46ae5704a3d9583010a011d4493dfca877d29159886b2438c62991445897b",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (3)"
+    },
+    {
+      "id": "aia_coastal_territory_reference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reference to the relevant external Territory includes its coastal sea.",
+      "boolean_inputs": [
+        "referenceToTerritory",
+        "territoryCoastalSea"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceToTerritory"
+          },
+          {
+            "var": "territoryCoastalSea"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15B",
+      "provision_key": "v3:85a46ae5704a3d9583010a011d4493dfca877d29159886b2438c62991445897b",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (3A)"
+    },
+    {
+      "id": "aia_coastal_australia_water",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Australian water definition includes territorial sea and landward sea outside a State or internal Territory.",
+      "boolean_inputs": [
+        "territorialSea",
+        "landward",
+        "withinStateOrInternal"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "territorialSea"
+          },
+          {
+            "and": [
+              {
+                "var": "landward"
+              },
+              {
+                "not": {
+                  "var": "withinStateOrInternal"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15B",
+      "provision_key": "v3:85a46ae5704a3d9583010a011d4493dfca877d29159886b2438c62991445897b",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (4)"
+    },
+    {
+      "id": "aia_coastal_territory_water",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The external Territory water definition includes adjacent territorial sea and adjacent landward sea outside the Territory.",
+      "boolean_inputs": [
+        "adjacentTerritorialSea",
+        "adjacentLandward",
+        "withinTerritory"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "adjacentTerritorialSea"
+          },
+          {
+            "and": [
+              {
+                "var": "adjacentLandward"
+              },
+              {
+                "not": {
+                  "var": "withinTerritory"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15B",
+      "provision_key": "v3:85a46ae5704a3d9583010a011d4493dfca877d29159886b2438c62991445897b",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (4)"
     }
   ]
 }

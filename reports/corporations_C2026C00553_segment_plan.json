@@ -1,0 +1,18 @@
+{
+  "segment_version": 1,
+  "extractor_version": 5,
+  "max_chars": 6000,
+  "scope": "Normalized extracted provision text, not unparsed source content or legal fidelity.",
+  "sources": [
+    {
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00553",
+      "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+      "provisions": 4424,
+      "characters": 6044145,
+      "split_provisions": 67,
+      "segments": 4527,
+      "largest_segment_chars": 6000
+    }
+  ]
+}

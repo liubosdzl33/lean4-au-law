@@ -269,3 +269,5 @@ import LeanAuLaw.Queensland.TenancyCompensation
 import LeanAuLaw.Queensland.LeftPropertyAndNotices
 
 import LeanAuLaw.Queensland.RoomingTermination
+
+import LeanAuLaw.Queensland.RoomingResidentAndProvider

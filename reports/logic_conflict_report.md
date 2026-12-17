@@ -3757,3 +3757,19 @@ establishing the event. The comparisons use supplied findings and the
 assumptions recorded per section. These differences concern model drafts
 and do not establish a conflict in the Act. Cross-referenced procedures
 and calendar calculations remain outside this model.
+
+
+## Queensland rooming provider and resident procedures
+
+[RoomingResidentAndProvider.lean](../LeanAuLaw/Queensland/RoomingResidentAndProvider.lean)
+checks selected rules in sections 372–381E, including notice timing,
+alternative grounds and residency-interest dates. Section 375 is only
+partially represented. Full removal authority is outside this model.
+
+The [restricted draft comparisons](qld_rooming_resident_comparisons.json)
+found differences in sections 377, 380A, 380B and 381B on 32 of 564
+assignments. Examples include treating alternative premises conditions as
+joint requirements and requiring both evidence delivery and inspection.
+Section 381A lacks independent findings for a meaningful comparison.
+These differences concern draft encodings. They do not establish conflicts
+in the Act. Calendar comparisons and legal findings are supplied.

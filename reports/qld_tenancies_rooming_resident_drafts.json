@@ -1,0 +1,2817 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "372": "When may a provider give notice for the end of a fixed term?",
+      "374": "When may a provider give notice because employment ends?",
+      "375": "When does subsection 375(1) apply?",
+      "376": "When may a provider apply for termination for repeated breaches?",
+      "377": "When may a provider apply for termination for excessive hardship?",
+      "378": "When may a resident give a notice to remedy the provider's breach?",
+      "379": "When may a resident terminate a fixed term for failure to remedy breach?",
+      "380": "When may a resident give a notice for destroyed or unfit premises?",
+      "380A": "When may a resident terminate because of the condition of the premises?",
+      "380B": "When may a resident terminate because a coresident dies?",
+      "380C": "When may a resident terminate because student entitlement ends?",
+      "381": "When may a resident terminate without stating a ground?",
+      "381A": "When may a resident give a notice ending residency interest?",
+      "381B": "When is a notice ending residency interest supported by prescribed evidence?",
+      "381C": "When must the provider respond to a notice ending residency interest?",
+      "381D": "When does the agreement end for a sole resident giving notice?",
+      "381E": "When must the provider give a continuing interest notice?"
+    }
+  },
+  "drafts": {
+    "372": {
+      "binding": {
+        "section": "372",
+        "text_sha256": "c619846563e67bea7794c7db16807e048016ece6c2923579273b9da480d15394"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3360.77,
+            "prompt_sha256": "5082f3e73e1ab9ff853700a3c7bed546113452eaf8d51b438d9317d94cf5a41a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 533,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 281,
+            "load_duration_ns": 130281998
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice_for_end_of_fixed_term",
+        "meaning": "true means the provider is allowed to give notice requiring the resident to leave at the end of the fixed term agreement",
+        "inputs": [
+          "is_fixed_term_agreement",
+          "is_approved_form",
+          "states_reason_for_leaving",
+          "states_day_to_leave",
+          "is_signed_by_provider",
+          "day_to_leave_not_earlier_than_14_days",
+          "day_to_leave_not_earlier_than_end_of_term"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_fixed_term_agreement",
+              "value": true
+            },
+            {
+              "input": "is_approved_form",
+              "value": true
+            },
+            {
+              "input": "states_reason_for_leaving",
+              "value": true
+            },
+            {
+              "input": "states_day_to_leave",
+              "value": true
+            },
+            {
+              "input": "is_signed_by_provider",
+              "value": true
+            },
+            {
+              "input": "day_to_leave_not_earlier_than_14_days",
+              "value": true
+            },
+            {
+              "input": "day_to_leave_not_earlier_than_end_of_term",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L8, L9, L11, L13, L14, L16, L17",
+        "limitations": [
+          "the notice must be given in accordance with the requirements of subsection (3) and (4)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_fixed_term_agreement"
+          },
+          {
+            "var": "is_approved_form"
+          },
+          {
+            "var": "states_reason_for_leaving"
+          },
+          {
+            "var": "states_day_to_leave"
+          },
+          {
+            "var": "is_signed_by_provider"
+          },
+          {
+            "var": "day_to_leave_not_earlier_than_14_days"
+          },
+          {
+            "var": "day_to_leave_not_earlier_than_end_of_term"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 183,
+        "end": 1019,
+        "sha256": "4cf730c7789bed830fdc17eb4a633cb4475ec6be0356b6b2ad4eebe6f8fc031d",
+        "truth_table_rows": 128,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L8",
+          "L9",
+          "L11",
+          "L13",
+          "L14",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice_for_end_of_fixed_term (arg_is_fixed_term_agreement arg_is_approved_form arg_states_reason_for_leaving arg_states_day_to_leave arg_is_signed_by_provider arg_day_to_leave_not_earlier_than_14_days arg_day_to_leave_not_earlier_than_end_of_term : Bool) : Bool :=\n  (arg_is_fixed_term_agreement && arg_is_approved_form && arg_states_reason_for_leaving && arg_states_day_to_leave && arg_is_signed_by_provider && arg_day_to_leave_not_earlier_than_14_days && arg_day_to_leave_not_earlier_than_end_of_term)\ntheorem candidate_may_give_notice_for_end_of_fixed_term_has_true_case : candidate_may_give_notice_for_end_of_fixed_term true true true true true true true = true := by decide\ntheorem candidate_may_give_notice_for_end_of_fixed_term_has_false_case : candidate_may_give_notice_for_end_of_fixed_term false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "374": {
+      "binding": {
+        "section": "374",
+        "text_sha256": "7fee57710e33b46f7b9aa6f71c1af833aea9bd91c3b9bc96e490817a16e35054"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4140.07,
+            "prompt_sha256": "d6b3eeac6cc479f145593b6e26ba2eef0b056bf4495b2b63e94101f65b6fc35e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 656,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 259,
+            "load_duration_ns": 130180204
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident a notice requiring them to leave the premises as per the conditions in subsection (1)",
+            "inputs": [
+              "employment_ends",
+              "entitlement_ends",
+              "notice_in_approved_form",
+              "reason_stated",
+              "leave_day_specified",
+              "signed_by_provider",
+              "leave_day_not_less_than_1_month"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "employment_ends",
+                  "value": true
+                },
+                {
+                  "input": "entitlement_ends",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26",
+            "limitations": [
+              "industrial_award_or_agreement_or_contract_of_employment",
+              "residential_tenancy_agreement_terms",
+              "residency_duration",
+              "residency_status"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2556.6,
+            "prompt_sha256": "3dc274fce9109ea448c7c249ac38f97a193c5c4dcf32fece6051a959483953f1",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 928,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 227,
+            "load_duration_ns": 132158257
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident a notice requiring them to leave the premises as per the conditions in subsection (1)",
+            "inputs": [
+              "employment_ends",
+              "entitlement_ends",
+              "notice_in_approved_form",
+              "reason_stated",
+              "leave_day_specified",
+              "signed_by_provider",
+              "leave_day_not_less_than_1_month"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "employment_ends",
+                  "value": true
+                },
+                {
+                  "input": "entitlement_ends",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26",
+            "limitations": [
+              "industrial_award_or_agreement_or_contract_of_employment",
+              "residential_tenancy_agreement_terms",
+              "residency_duration",
+              "residency_status"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3064.44,
+            "prompt_sha256": "3dc274fce9109ea448c7c249ac38f97a193c5c4dcf32fece6051a959483953f1",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 928,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 227,
+            "load_duration_ns": 129528199
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident a notice requiring them to leave the premises as per the conditions in subsection (1)",
+            "inputs": [
+              "employment_ends",
+              "entitlement_ends",
+              "notice_in_approved_form",
+              "reason_stated",
+              "leave_day_specified",
+              "signed_by_provider",
+              "leave_day_not_less_than_1_month"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "employment_ends",
+                  "value": true
+                },
+                {
+                  "input": "entitlement_ends",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26",
+            "limitations": [
+              "industrial_award_or_agreement_or_contract_of_employment",
+              "residential_tenancy_agreement_terms",
+              "residency_duration",
+              "residency_status"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1738.06,
+            "prompt_sha256": "027c06b73380046a072a1fc2d377362715d0a85c6e4b284f5d63a5ae3e9eb99a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 952,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 130891373
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident a notice requiring them to leave the premises as per the conditions in subsection (1)",
+            "inputs": [
+              "employment_ends",
+              "entitlement_ends",
+              "notice_in_approved_form",
+              "reason_stated",
+              "leave_day_specified",
+              "signed_by_provider",
+              "leave_day_not_less_than_1_month"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "employment_ends",
+                  "value": true
+                },
+                {
+                  "input": "entitlement_ends",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "industrial_award_or_agreement_or_contract_of_employment",
+              "residential_tenancy_agreement_terms",
+              "residency_duration",
+              "residency_status"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['leave_day_not_less_than_1_month', 'leave_day_specified', 'notice_in_approved_form', 'reason_stated', 'signed_by_provider']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1963.62,
+            "prompt_sha256": "d2b0d43b2fd51c89890e56834aa7a4ebcfc2a5294dc866a1b76e24ac35082fb6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 898,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 137261303
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident a notice requiring them to leave the premises as per the conditions in subsection (1)",
+            "inputs": [
+              "employment_ends",
+              "entitlement_ends",
+              "notice_in_approved_form",
+              "reason_stated",
+              "leave_day_specified",
+              "signed_by_provider",
+              "leave_day_not_less_than_1_month"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "employment_ends",
+                  "value": true
+                },
+                {
+                  "input": "entitlement_ends",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "industrial_award_or_agreement_or_contract_of_employment",
+              "residential_tenancy_agreement_terms",
+              "residency_duration",
+              "residency_status"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['leave_day_not_less_than_1_month', 'leave_day_specified', 'notice_in_approved_form', 'reason_stated', 'signed_by_provider']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2365.07,
+            "prompt_sha256": "d2b0d43b2fd51c89890e56834aa7a4ebcfc2a5294dc866a1b76e24ac35082fb6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 898,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 130949613
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident a notice requiring them to leave the premises as per the conditions in subsection (1)",
+            "inputs": [
+              "employment_ends",
+              "entitlement_ends",
+              "notice_in_approved_form",
+              "reason_stated",
+              "leave_day_specified",
+              "signed_by_provider",
+              "leave_day_not_less_than_1_month"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "employment_ends",
+                  "value": true
+                },
+                {
+                  "input": "entitlement_ends",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "industrial_award_or_agreement_or_contract_of_employment",
+              "residential_tenancy_agreement_terms",
+              "residency_duration",
+              "residency_status"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['leave_day_not_less_than_1_month', 'leave_day_specified', 'notice_in_approved_form', 'reason_stated', 'signed_by_provider']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2113.88,
+            "prompt_sha256": "0a76c4bc0e96843b73b745ce3fc10ef5ba77ff6737859f83ec6cebe55af42270",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 960,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 143,
+            "load_duration_ns": 128576112
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_may_be_given",
+        "meaning": "true means the provider may give notice requiring the resident to leave because the resident’s employment ends",
+        "inputs": [
+          "employment_ends"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "employment_ends",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "industrial_award_or_agreement_or_contract_of_employment",
+          "residential_tenancy_agreement_terms",
+          "residency_duration",
+          "residency_status",
+          "leave_day_not_less_than_1_month",
+          "notice_in_approved_form",
+          "reason_stated",
+          "leave_day_specified', 'signed_by_provider"
+        ]
+      },
+      "formula": {
+        "var": "employment_ends"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 179,
+        "sha256": "7442e7a2df558690260798bf52ccbfd9433c51ae1e45b0cc6028dcb01e0826e0",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_may_be_given (arg_employment_ends : Bool) : Bool :=\n  arg_employment_ends\ntheorem candidate_notice_may_be_given_has_true_case : candidate_notice_may_be_given true = true := by decide\ntheorem candidate_notice_may_be_given_has_false_case : candidate_notice_may_be_given false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "375": {
+      "binding": {
+        "section": "375",
+        "text_sha256": "aec3d4d45bf88ea795089f7d473550c558a64592662a5fa6939d7868e61fad93"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3480.98,
+            "prompt_sha256": "7dc49e7d8d049a83ceb7ac38d6c5583790a140c8efd9a8169ec7c15f46af9ccd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 822,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 129331223
+          }
+        }
+      ],
+      "candidate": {
+        "name": "subsection_375_1_applies",
+        "meaning": "true means the condition in subsection 375(1) is satisfied",
+        "inputs": [
+          "notice_given",
+          "due_day_passed",
+          "agreement_ended"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "due_day_passed",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "agreement_ended",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5, L6, L7, L8",
+        "limitations": [
+          "force_used",
+          "police_present",
+          "force_not_bodily_harm"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "due_day_passed"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "agreement_ended"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 75,
+        "end": 486,
+        "sha256": "81fd384accefb475b001bc8d8c64b99202063877d0d9ad1c6f05be0f5a0a29f2",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_subsection_375_1_applies (arg_notice_given arg_due_day_passed arg_agreement_ended : Bool) : Bool :=\n  ((arg_notice_given && arg_due_day_passed) || (arg_notice_given && arg_agreement_ended))\ntheorem candidate_subsection_375_1_applies_has_true_case : candidate_subsection_375_1_applies true false true = true := by decide\ntheorem candidate_subsection_375_1_applies_has_false_case : candidate_subsection_375_1_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "376": {
+      "binding": {
+        "section": "376",
+        "text_sha256": "0eac3b887e1fba0bc943234a016349a1ab795d547a441c7755f680805b815dee"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3559.91,
+            "prompt_sha256": "69dcd783479b2f416fccbb973c1d0ae2e0998b7366ff6c680293a96d9c24a461",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 720,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 266,
+            "load_duration_ns": 128913014
+          },
+          "candidate": {
+            "name": "can_apply_for_termination",
+            "meaning": "true means the provider may apply for termination for repeated breaches",
+            "inputs": [
+              "notice_given",
+              "separate_breaches",
+              "breaches_rem edied",
+              "further_breach",
+              "breaches_within_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "separate_breaches",
+                  "value": true
+                },
+                {
+                  "input": "breaches_rem edied",
+                  "value": true
+                },
+                {
+                  "input": "further_breach",
+                  "value": true
+                },
+                {
+                  "input": "breaches_within_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15",
+            "limitations": [
+              "the specific provision must be defined under subsection (4)",
+              "the period prescribed under regulation is not explicitly defined in the text",
+              "the definition of 'breach' is not provided in this subsection"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3532.67,
+            "prompt_sha256": "87e851a850e62b5149e82ca35305c5488d6558b2ee58b0b90e4d8c94cc3af597",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 999,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 246,
+            "load_duration_ns": 129484872
+          },
+          "candidate": {
+            "name": "can_apply_for_termination",
+            "meaning": "true means the provider may apply for termination for repeated breaches",
+            "inputs": [
+              "notice_given",
+              "separate_breaches",
+              "breaches_remedied",
+              "further_breach",
+              "breaches_within_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "separate_breaches",
+                  "value": true
+                },
+                {
+                  "input": "breaches_remedied",
+                  "value": true
+                },
+                {
+                  "input": "further_breach",
+                  "value": true
+                },
+                {
+                  "input": "breaches_within_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15",
+            "limitations": [
+              "the specific provision must be defined under subsection (4)",
+              "the period prescribed under regulation is not explicitly defined in the text",
+              "the definition of 'breach' is not provided in this subsection",
+              "the application must be made under subsection (2)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3956.19,
+            "prompt_sha256": "11f4e71516e7a1716e3c1e285b900a71078ebccc5c58cce20c065dbb1c0c68ac",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1010,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 138546024
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_for_termination",
+        "meaning": "true means the provider may apply for termination for repeated breaches",
+        "inputs": [
+          "notice_given",
+          "separate_breaches",
+          "breaches_remedied",
+          "further_breach",
+          "breaches_within_period"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "separate_breaches",
+              "value": true
+            },
+            {
+              "input": "breaches_remedied",
+              "value": true
+            },
+            {
+              "input": "further_breach",
+              "value": true
+            },
+            {
+              "input": "breaches_within_period",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L7, L11, L14, L15",
+        "limitations": [
+          "the specific provision must be defined under subsection (4)",
+          "the period prescribed under regulation is not explicitly defined in the text",
+          "the definition of 'breach' is not provided in this subsection",
+          "the application must be made under subsection (2)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "separate_breaches"
+          },
+          {
+            "var": "breaches_remedied"
+          },
+          {
+            "var": "further_breach"
+          },
+          {
+            "var": "breaches_within_period"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 129,
+        "end": 873,
+        "sha256": "d9c9be1eb85e79f36a00290d218361fbd8dd15dd6d557e5021074b9b24c1fb6d",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L7",
+          "L11",
+          "L14",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_for_termination (arg_notice_given arg_separate_breaches arg_breaches_remedied arg_further_breach arg_breaches_within_period : Bool) : Bool :=\n  (arg_notice_given && arg_separate_breaches && arg_breaches_remedied && arg_further_breach && arg_breaches_within_period)\ntheorem candidate_can_apply_for_termination_has_true_case : candidate_can_apply_for_termination true true true true true = true := by decide\ntheorem candidate_can_apply_for_termination_has_false_case : candidate_can_apply_for_termination false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "377": {
+      "binding": {
+        "section": "377",
+        "text_sha256": "9a0a3f0523bcf4a55d16950c88040d36fdaa44ed89ed20968c24f6d2aa7a19a2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2113.58,
+            "prompt_sha256": "9dee6adf7e69399871ba355c001472dc118a94974335e4b9aac40233e8119708",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 536,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 132684605
+          },
+          "candidate": {
+            "name": "excessive_hardship_ground",
+            "meaning": "true means the applicant would suffer excessive hardship if the agreement were not terminated",
+            "inputs": [
+              "notice_given"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "excessive_hardship_proven",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5, L6",
+            "limitations": [
+              "the tribunal's discretion to assess hardship is not modeled",
+              "the definition of 'excessive hardship' is not explicitly detailed in the text",
+              "the process of establishing the ground is not fully captured"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2292.54,
+            "prompt_sha256": "ebbcecafeba1fbb9e1c64041882579aeeb675f8c83a2eafcad7094e41ab2e7c8",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 711,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 163,
+            "load_duration_ns": 134675261
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_for_termination",
+        "meaning": "true means the provider may apply for termination due to excessive hardship",
+        "inputs": [
+          "notice_given",
+          "excessive_hardship_proven"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "excessive_hardship_proven",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "excessive_hardship_proven",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L5, L6",
+        "limitations": [
+          "the tribunal's discretion to assess hardship is not modeled",
+          "the definition of 'excessive hardship' is not explicitly detailed in the text",
+          "the process of establishing the ground is not fully captured"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "excessive_hardship_proven"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "excessive_hardship_proven"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 362,
+        "sha256": "a449033d16382d63f3110b7ee237be6e3f4cbb179075e9d8a4363873a3d32200",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_for_termination (arg_notice_given arg_excessive_hardship_proven : Bool) : Bool :=\n  ((arg_notice_given && arg_excessive_hardship_proven) || (arg_notice_given && arg_excessive_hardship_proven))\ntheorem candidate_can_apply_for_termination_has_true_case : candidate_can_apply_for_termination true true = true := by decide\ntheorem candidate_can_apply_for_termination_has_false_case : candidate_can_apply_for_termination false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "378": {
+      "binding": {
+        "section": "378",
+        "text_sha256": "eb2045a6b7c3deb3f7ec235abfa20d61f2037804155ea5d8a2f0348293566efc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2723.67,
+            "prompt_sha256": "a1097ec0d0755296d917ee3ed4a332008f180ae95d102a869d541314c46d38bb",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 481,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 125744387
+          },
+          "candidate": {
+            "name": "may_give_remedy_notice",
+            "meaning": "true means the resident has a reasonable belief that the provider has breached the rooming accommodation agreement and the breach has not been remedied",
+            "inputs": [
+              "reasonably_believes_breach",
+              "breach_not_rem edied"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reasonably_believes_breach",
+                  "value": true
+                },
+                {
+                  "input": "breach_not_rem edied",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "the notice must be in approved form",
+              "the notice must give particulars of the breach",
+              "the notice must state the due day not earlier than 5 days after the notice is given",
+              "the notice must be signed by the resident"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1766.76,
+            "prompt_sha256": "04a35e35b89082dddc6a3fe5906b4f527ab21835fddd34c23790bd07a63d4a48",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 694,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 153,
+            "load_duration_ns": 126991599
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_remedy_notice",
+        "meaning": "true means the resident has a reasonable belief that the provider has breached the rooming accommodation agreement",
+        "inputs": [
+          "reasonably_believes_breach"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonably_believes_breach",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "the breach has not been remedied",
+          "the notice must be in approved form",
+          "the notice must give particulars of the breach",
+          "the notice must state the due day not earlier than 5 days after the notice is given",
+          "the notice must be signed by the resident",
+          "the breach must be in the rooming accommodation agreement"
+        ]
+      },
+      "formula": {
+        "var": "reasonably_believes_breach"
+      },
+      "evidence": {
+        "start": 44,
+        "end": 179,
+        "sha256": "c822b06723df709b57937873e1a59c78daf5dc5a3d0dd7653adbeff0bcba6a84",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_remedy_notice (arg_reasonably_believes_breach : Bool) : Bool :=\n  arg_reasonably_believes_breach\ntheorem candidate_may_give_remedy_notice_has_true_case : candidate_may_give_remedy_notice true = true := by decide\ntheorem candidate_may_give_remedy_notice_has_false_case : candidate_may_give_remedy_notice false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "379": {
+      "binding": {
+        "section": "379",
+        "text_sha256": "777ef27cf0c304d943daa64b17de8e07b224699767956f80e19d04dcb1ee907f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3474.84,
+            "prompt_sha256": "13640feeced3586ee715ec97012f28dc23cfff15834bb6d8477557c8647c0d0a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 687,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 270,
+            "load_duration_ns": 129695403
+          }
+        }
+      ],
+      "candidate": {
+        "name": "terminate_fixed_term_for_breach",
+        "meaning": "true means the resident may terminate the fixed term agreement for failure to remedy breach",
+        "inputs": [
+          "notice_given_under_378",
+          "due_day_passed",
+          "breach_not_remedied",
+          "repeated_breach_not_remedied"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given_under_378",
+              "value": true
+            },
+            {
+              "input": "due_day_passed",
+              "value": true
+            },
+            {
+              "input": "breach_not_remedied",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_given_under_378",
+              "value": true
+            },
+            {
+              "input": "due_day_passed",
+              "value": true
+            },
+            {
+              "input": "repeated_breach_not_remedied",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L14, L16, L17, L18, L19, L20, L21",
+        "limitations": [
+          "reasonableness of belief is not modeled",
+          "form and signing requirements are not modeled",
+          "specific breach details are not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given_under_378"
+              },
+              {
+                "var": "due_day_passed"
+              },
+              {
+                "var": "breach_not_remedied"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_given_under_378"
+              },
+              {
+                "var": "due_day_passed"
+              },
+              {
+                "var": "repeated_breach_not_remedied"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 264,
+        "end": 1209,
+        "sha256": "17c560f045664622b5c593e79d3307304b55dcfc348509a8ff720e5ac1e53151",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L6",
+          "L14",
+          "L16",
+          "L17",
+          "L18",
+          "L19",
+          "L20",
+          "L21"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_terminate_fixed_term_for_breach (arg_notice_given_under_378 arg_due_day_passed arg_breach_not_remedied arg_repeated_breach_not_remedied : Bool) : Bool :=\n  ((arg_notice_given_under_378 && arg_due_day_passed && arg_breach_not_remedied) || (arg_notice_given_under_378 && arg_due_day_passed && arg_repeated_breach_not_remedied))\ntheorem candidate_terminate_fixed_term_for_breach_has_true_case : candidate_terminate_fixed_term_for_breach true true false true = true := by decide\ntheorem candidate_terminate_fixed_term_for_breach_has_false_case : candidate_terminate_fixed_term_for_breach false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "380": {
+      "binding": {
+        "section": "380",
+        "text_sha256": "9bb4203d6cfd7321807ec1bdf530fd8f95b587ac774b0498921e5e507650ea1e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5053.25,
+            "prompt_sha256": "aebd5457a8103706b1369291ecebb6411628649179077c85d1adb51e940a660d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 575,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 340,
+            "load_duration_ns": 131147227
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the resident has given the notice as required by the law",
+            "inputs": [
+              "event_occurred",
+              "within_one_month",
+              "form_approved",
+              "reason_stated",
+              "end_day_specified",
+              "signed_by_resident"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "event_occurred",
+                  "value": true
+                },
+                {
+                  "input": "within_one_month",
+                  "value": true
+                },
+                {
+                  "input": "form_approved",
+                  "value": true
+                },
+                {
+                  "input": "reason_stated",
+                  "value": true
+                },
+                {
+                  "input": "end_day_specified",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_resident",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "event_occurred",
+                  "value": true
+                },
+                {
+                  "input": "within_one_month",
+                  "value": true
+                },
+                {
+                  "input": "form_approved",
+                  "value": true
+                },
+                {
+                  "input": "reason_stated",
+                  "value": true
+                },
+                {
+                  "input": "end_day_specified",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_resident",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L8, L9, L10, L11, L12, L13, L14, L20",
+            "limitations": [
+              "the event must be destruction or making unfit, not due to breach by resident",
+              "the notice must be in approved form",
+              "the reason must be stated",
+              "the end day must be specified",
+              "must be signed by resident",
+              "must be given within 1 month of event"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5296.89,
+            "prompt_sha256": "e64f61803f4aec3da7a5cb1323bbbb3e189fc041aef40a7513291230664f08cb",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 959,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 363,
+            "load_duration_ns": 131041703
+          },
+          "candidate": {
+            "name": "notice_given_for_destroyed_or_unfit",
+            "meaning": "true means the resident has given the notice as required by the law for destroyed or unfit premises",
+            "inputs": [
+              "event_occurred",
+              "within_one_month",
+              "form_approved",
+              "reason_stated",
+              "end_day_specified",
+              "signed_by_resident"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "event_occurred",
+                  "value": true
+                },
+                {
+                  "input": "within_one_month",
+                  "value": true
+                },
+                {
+                  "input": "form_approved",
+                  "value": true
+                },
+                {
+                  "input": "reason_stated",
+                  "value": true
+                },
+                {
+                  "input": "end_day_specified",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_resident",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "event_occurred",
+                  "value": true
+                },
+                {
+                  "input": "within_one_month",
+                  "value": true
+                },
+                {
+                  "input": "form_approved",
+                  "value": true
+                },
+                {
+                  "input": "reason_stated",
+                  "value": true
+                },
+                {
+                  "input": "end_day_specified",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_resident",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L8, L9, L10, L11, L12, L13, L14, L20",
+            "limitations": [
+              "the event must be destruction or making unfit, not due to breach by resident",
+              "the notice must be in approved form",
+              "the reason must be stated",
+              "the end day must be specified",
+              "must be signed by resident",
+              "must be given within 1 month of event",
+              "the premises must be destroyed or made unfit to live in"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5331.87,
+            "prompt_sha256": "1602d69d60472a8750ad1273eea4f3b2ef0bc6fc63e9d1098a23325976b8da72",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 983,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 363,
+            "load_duration_ns": 132767252
+          },
+          "candidate": {
+            "name": "notice_given_for_destroyed_or_unfit",
+            "meaning": "true means the resident has given the notice as required by the law for destroyed or unfit premises",
+            "inputs": [
+              "event_occurred",
+              "within_one_month",
+              "form_approved",
+              "reason_stated",
+              "end_day_specified",
+              "signed_by_resident"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "event_occurred",
+                  "value": true
+                },
+                {
+                  "input": "within_one_month",
+                  "value": true
+                },
+                {
+                  "input": "form_approved",
+                  "value": true
+                },
+                {
+                  "input": "reason_stated",
+                  "value": true
+                },
+                {
+                  "input": "end_day_specified",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_resident",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "event_occurred",
+                  "value": true
+                },
+                {
+                  "input": "within_one_month",
+                  "value": true
+                },
+                {
+                  "input": "form_approved",
+                  "value": true
+                },
+                {
+                  "input": "reason_stated",
+                  "value": true
+                },
+                {
+                  "input": "end_day_specified",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_resident",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L8, L9, L10, L11, L12, L13, L14, L20",
+            "limitations": [
+              "the event must be destruction or making unfit, not due to breach by resident",
+              "the notice must be in approved form",
+              "the reason must be stated",
+              "the end day must be specified",
+              "must be signed by resident",
+              "must be given within 1 month of event",
+              "the premises must be destroyed or made unfit to live in"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4156.25,
+            "prompt_sha256": "5173b892429a54a5b8238f350170f9a9ac5081682203b09f0e445fd67390e6a6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1007,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 324,
+            "load_duration_ns": 128904695
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given_for_destroyed_or_unfit",
+        "meaning": "true means the resident has given the notice as required by the law for destroyed or unfit premises",
+        "inputs": [
+          "event_occurred",
+          "within_one_month",
+          "form_approved",
+          "reason_stated",
+          "end_day_specified",
+          "signed_by_resident"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "event_occurred",
+              "value": true
+            },
+            {
+              "input": "within_one_month",
+              "value": true
+            },
+            {
+              "input": "form_approved",
+              "value": true
+            },
+            {
+              "input": "reason_stated",
+              "value": true
+            },
+            {
+              "input": "end_day_specified",
+              "value": true
+            },
+            {
+              "input": "signed_by_resident",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "event_occurred",
+              "value": true
+            },
+            {
+              "input": "within_one_month",
+              "value": true
+            },
+            {
+              "input": "form_approved",
+              "value": true
+            },
+            {
+              "input": "reason_stated",
+              "value": true
+            },
+            {
+              "input": "end_day_specified",
+              "value": true
+            },
+            {
+              "input": "signed_by_resident",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the event must be destruction or making unfit, not due to breach by resident",
+          "the notice must be in approved form",
+          "the reason must be stated",
+          "the end day must be specified",
+          "must be signed by resident",
+          "must be given within 1 month of event",
+          "the premises must be destroyed or made unfit to live in"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "event_occurred"
+              },
+              {
+                "var": "within_one_month"
+              },
+              {
+                "var": "form_approved"
+              },
+              {
+                "var": "reason_stated"
+              },
+              {
+                "var": "end_day_specified"
+              },
+              {
+                "var": "signed_by_resident"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "event_occurred"
+              },
+              {
+                "var": "within_one_month"
+              },
+              {
+                "var": "form_approved"
+              },
+              {
+                "var": "reason_stated"
+              },
+              {
+                "var": "end_day_specified"
+              },
+              {
+                "var": "signed_by_resident"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 207,
+        "sha256": "9c99c2f704a1f90d246b258f57879571abcdf5ff29cabc5c8a33edd589f03b32",
+        "truth_table_rows": 64,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given_for_destroyed_or_unfit (arg_event_occurred arg_within_one_month arg_form_approved arg_reason_stated arg_end_day_specified arg_signed_by_resident : Bool) : Bool :=\n  ((arg_event_occurred && arg_within_one_month && arg_form_approved && arg_reason_stated && arg_end_day_specified && arg_signed_by_resident) || (arg_event_occurred && arg_within_one_month && arg_form_approved && arg_reason_stated && arg_end_day_specified && arg_signed_by_resident))\ntheorem candidate_notice_given_for_destroyed_or_unfit_has_true_case : candidate_notice_given_for_destroyed_or_unfit true true true true true true = true := by decide\ntheorem candidate_notice_given_for_destroyed_or_unfit_has_false_case : candidate_notice_given_for_destroyed_or_unfit false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "380A": {
+      "binding": {
+        "section": "380A",
+        "text_sha256": "8522454e785c8135548ca1c03a4e8090e9569e88573dc9472347aaad42d4a24b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5944.09,
+            "prompt_sha256": "0c0327b5936d05b16f2b1aa47d7ab9b92516d5c580ebf1ff24ae073b02023654",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 766,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 391,
+            "load_duration_ns": 131695630
+          },
+          "candidate": {
+            "name": "terminate_due_to_condition",
+            "meaning": "true means the resident may terminate the agreement due to the condition of the premises",
+            "inputs": [
+              "notice_given",
+              "breach_of_health_safety_law",
+              "room_not_fit_to_live_in",
+              "room_not_safe_or_in_good_repair",
+              "premises_do_not_meet_housing_standards",
+              "circumstances_not_caused_by_resident",
+              "notice_in_approved_form",
+              "reason_stated_in_notice"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "breach_of_health_safety_law",
+                  "value": true
+                },
+                {
+                  "input": "room_not_fit_to_live_in",
+                  "value": true
+                },
+                {
+                  "input": "room_not_safe_or_in_good_repair",
+                  "value": true
+                },
+                {
+                  "input": "premises_do_not_meet_housing_standards",
+                  "value": true
+                },
+                {
+                  "input": "circumstances_not_caused_by_resident",
+                  "value": true
+                },
+                {
+                  "input": "notice_in_approved_form",
+                  "value": true
+                },
+                {
+                  "input": "reason_stated_in_notice",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L7, L10, L12, L15, L17, L20, L21, L22, L23, L25, L26",
+            "limitations": [
+              "the notice must be given within the first 7 days of occupation",
+              "the notice must state the reason and the termination date",
+              "the notice must be signed by the resident",
+              "the termination day must be at least 2 days after notice is given"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5722.65,
+            "prompt_sha256": "e808238e147105ffefa278dcd8df0b9573703b54258846b2ab83a99c5da370c9",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1162,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 390,
+            "load_duration_ns": 137846448
+          },
+          "candidate": {
+            "name": "terminate_due_to_condition",
+            "meaning": "true means the resident may terminate the agreement due to the condition of the premises",
+            "inputs": [
+              "notice_given",
+              "breach_of_health_safety_law",
+              "room_not_fit_to_live_in",
+              "room_not_safe_or_in_good_repair",
+              "premises_do_not_meet_housing_standards",
+              "circumstances_not_caused_by_resident",
+              "notice_in_approved_form",
+              "reason_stated_in_notice"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "breach_of_health_safety_law",
+                  "value": true
+                },
+                {
+                  "input": "room_not_fit_to_live_in",
+                  "value": true
+                },
+                {
+                  "input": "room_not_safe_or_in_good_repair",
+                  "value": true
+                },
+                {
+                  "input": "premises_do_not_meet_housing_standards",
+                  "value": true
+                },
+                {
+                  "input": "circumstances_not_caused_by_resident",
+                  "value": true
+                },
+                {
+                  "input": "notice_in_approved_form",
+                  "value": true
+                },
+                {
+                  "input": "reason_stated_in_notice",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L7, L10, L12, L15, L17, L20, L21, L22, L23, L25, L26",
+            "limitations": [
+              "the notice must be given within the first 7 days of occupation",
+              "the notice must state the reason and the termination date",
+              "the notice must be signed by the resident",
+              "the termination day must be at least 2 days after notice is given"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5619.25,
+            "prompt_sha256": "e808238e147105ffefa278dcd8df0b9573703b54258846b2ab83a99c5da370c9",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1162,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 390,
+            "load_duration_ns": 136144866
+          },
+          "candidate": {
+            "name": "terminate_due_to_condition",
+            "meaning": "true means the resident may terminate the agreement due to the condition of the premises",
+            "inputs": [
+              "notice_given",
+              "breach_of_health_safety_law",
+              "room_not_fit_to_live_in",
+              "room_not_safe_or_in_good_repair",
+              "premises_do_not_meet_housing_standards",
+              "circumstances_not_caused_by_resident",
+              "notice_in_approved_form",
+              "reason_stated_in_notice"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "breach_of_health_safety_law",
+                  "value": true
+                },
+                {
+                  "input": "room_not_fit_to_live_in",
+                  "value": true
+                },
+                {
+                  "input": "room_not_safe_or_in_good_repair",
+                  "value": true
+                },
+                {
+                  "input": "premises_do_not_meet_housing_standards",
+                  "value": true
+                },
+                {
+                  "input": "circumstances_not_caused_by_resident",
+                  "value": true
+                },
+                {
+                  "input": "notice_in_approved_form",
+                  "value": true
+                },
+                {
+                  "input": "reason_stated_in_notice",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L7, L10, L12, L15, L17, L20, L21, L22, L23, L25, L26",
+            "limitations": [
+              "the notice must be given within the first 7 days of occupation",
+              "the notice must state the reason and the termination date",
+              "the notice must be signed by the resident",
+              "the termination day must be at least 2 days after notice is given"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4870.66,
+            "prompt_sha256": "7f5227ca4d13ad1b74c922ccce510512d9d8fc1c83e763d8524e4c88bc924e20",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1186,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 359,
+            "load_duration_ns": 138460364
+          }
+        }
+      ],
+      "candidate": {
+        "name": "terminate_due_to_condition",
+        "meaning": "true means the resident may terminate the agreement due to the condition of the premises",
+        "inputs": [
+          "notice_given_in_first_7_days",
+          "breach_of_health_safety_law",
+          "room_not_fit_to_live_in",
+          "room_not_safe_or_in_good_repair",
+          "premises_do_not_meet_housing_standards",
+          "circumstances_not_caused_by_resident",
+          "notice_in_approved_form",
+          "reason_stated_in_notice"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given_in_first_7_days",
+              "value": true
+            },
+            {
+              "input": "breach_of_health_safety_law",
+              "value": true
+            },
+            {
+              "input": "room_not_fit_to_live_in",
+              "value": true
+            },
+            {
+              "input": "room_not_safe_or_in_good_repair",
+              "value": true
+            },
+            {
+              "input": "premises_do_not_meet_housing_standards",
+              "value": true
+            },
+            {
+              "input": "circumstances_not_caused_by_resident",
+              "value": true
+            },
+            {
+              "input": "notice_in_approved_form",
+              "value": true
+            },
+            {
+              "input": "reason_stated_in_notice",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the notice must be given within the first 7 days of occupation",
+          "the notice must state the reason and the termination date",
+          "the notice must be signed by the resident",
+          "the termination day must be at least 2 days after notice is given"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_in_first_7_days"
+          },
+          {
+            "var": "breach_of_health_safety_law"
+          },
+          {
+            "var": "room_not_fit_to_live_in"
+          },
+          {
+            "var": "room_not_safe_or_in_good_repair"
+          },
+          {
+            "var": "premises_do_not_meet_housing_standards"
+          },
+          {
+            "var": "circumstances_not_caused_by_resident"
+          },
+          {
+            "var": "notice_in_approved_form"
+          },
+          {
+            "var": "reason_stated_in_notice"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 149,
+        "sha256": "7e89f4e73c03e14a20ccc2fcfa7bd6fa27885e07721fadacb556d343b50edbf4",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_terminate_due_to_condition (arg_notice_given_in_first_7_days arg_breach_of_health_safety_law arg_room_not_fit_to_live_in arg_room_not_safe_or_in_good_repair arg_premises_do_not_meet_housing_standards arg_circumstances_not_caused_by_resident arg_notice_in_approved_form arg_reason_stated_in_notice : Bool) : Bool :=\n  (arg_notice_given_in_first_7_days && arg_breach_of_health_safety_law && arg_room_not_fit_to_live_in && arg_room_not_safe_or_in_good_repair && arg_premises_do_not_meet_housing_standards && arg_circumstances_not_caused_by_resident && arg_notice_in_approved_form && arg_reason_stated_in_notice)\ntheorem candidate_terminate_due_to_condition_has_true_case : candidate_terminate_due_to_condition true true true true true true true true = true := by decide\ntheorem candidate_terminate_due_to_condition_has_false_case : candidate_terminate_due_to_condition false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "380B": {
+      "binding": {
+        "section": "380B",
+        "text_sha256": "c0616fb1fde9cdf813aa9c0f7f26b32bf010627bd559bcd60085e0e31b5182cb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2925.08,
+            "prompt_sha256": "e8f4c9d8ea05d60fd72b791316e2d0eaecf9eae5fc5a5e1ac002da4658bdd03d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 440,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 249,
+            "load_duration_ns": 131806675
+          },
+          "candidate": {
+            "name": "can_terminate_due_to_coresident_death",
+            "meaning": "true means the resident may give notice terminating the agreement because a coresident has died",
+            "inputs": [
+              "coresident_died"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_given",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_in_approved_form",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_states_reason",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_states_day",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_signed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4",
+            "limitations": [
+              "the notice must be given at least 7 days before the termination day",
+              "the notice must be in approved form",
+              "the notice must state the reason and day of termination",
+              "the notice must be signed by the resident"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5085.47,
+            "prompt_sha256": "be333745da50d17791e259eaf081d0fdda0bbdef075de8609cf55bfb97414636",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 737,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 320,
+            "load_duration_ns": 128141409
+          },
+          "candidate": {
+            "name": "can_terminate_due_to_coresident_death",
+            "meaning": "true means the resident may give notice terminating the agreement because a coresident has died",
+            "inputs": [
+              "coresident_died",
+              "notice_given",
+              "notice_in_approved_form",
+              "notice_states_reason",
+              "notice_states_day",
+              "notice_signed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_given",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_in_approved_form",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "cores, resident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_states_reason",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_states_day",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_signed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11",
+            "limitations": [
+              "the notice must be given at least 7 days before the termination day",
+              "the notice must be in approved form",
+              "the notice must state the reason and day of termination",
+              "the notice must be signed by the resident",
+              "the day stated in the notice must not be earlier than 7 days after the notice is given to the provider"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4544.14,
+            "prompt_sha256": "95758168e4407a3cd64e2edac6ff33c92359cf3520ce7779f4d63ba1bb62b5db",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 805,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 319,
+            "load_duration_ns": 137239869
+          },
+          "candidate": {
+            "name": "can_terminate_due_to_coresident_death",
+            "meaning": "true means the resident may give notice terminating the agreement because a coresident has died",
+            "inputs": [
+              "coresident_died",
+              "notice_given",
+              "notice_in_approved_form",
+              "notice_states_reason",
+              "notice_states_day",
+              "notice_signed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_given",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_in_approved_form",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_states_reason",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_states_day",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "coresident_died",
+                  "value": true
+                },
+                {
+                  "input": "notice_signed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11",
+            "limitations": [
+              "the notice must be given at least 7 days before the termination day",
+              "the notice must be in approved form",
+              "the notice must state the reason and day of termination",
+              "the notice must be signed by the resident",
+              "the day stated in the notice must not be earlier than 7 days after the notice is given to the provider"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3201.28,
+            "prompt_sha256": "0a2756bb6e128ec12375d59a53a3b664131b67aa35a00291e5e1de4965d1bb45",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 828,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 296,
+            "load_duration_ns": 133025676
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_terminate_due_to_coresident_death",
+        "meaning": "true means the resident may give notice terminating the agreement because a coresident has died",
+        "inputs": [
+          "coresident_died",
+          "notice_given",
+          "notice_in_approved_form",
+          "notice_states_reason",
+          "notice_states_day",
+          "notice_signed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "coresident_died",
+              "value": true
+            },
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "coresident_died",
+              "value": true
+            },
+            {
+              "input": "notice_in_approved_form",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "coresident_died",
+              "value": true
+            },
+            {
+              "input": "notice_states_reason",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "coresident_died",
+              "value": true
+            },
+            {
+              "input": "notice_states_day",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "coresident_died",
+              "value": true
+            },
+            {
+              "input": "notice_signed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the notice must be given at least 7 days before the termination day",
+          "the notice must be in approved form",
+          "the notice must state the reason and day of termination",
+          "the notice must be signed by the resident",
+          "the day stated in the notice must not be earlier than 7 days after the notice is given to the provider"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "coresident_died"
+              },
+              {
+                "var": "notice_given"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "coresident_died"
+              },
+              {
+                "var": "notice_in_approved_form"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "coresident_died"
+              },
+              {
+                "var": "notice_states_reason"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "coresident_died"
+              },
+              {
+                "var": "notice_states_day"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "coresident_died"
+              },
+              {
+                "var": "notice_signed"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 142,
+        "sha256": "c73b4d07aa49a4581b32694ba1a0bebeff108050945bd2c0dccbd32601e75895",
+        "truth_table_rows": 64,
+        "true_rows": 31,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_terminate_due_to_coresident_death (arg_coresident_died arg_notice_given arg_notice_in_approved_form arg_notice_states_reason arg_notice_states_day arg_notice_signed : Bool) : Bool :=\n  ((arg_coresident_died && arg_notice_given) || (arg_coresident_died && arg_notice_in_approved_form) || (arg_coresident_died && arg_notice_states_reason) || (arg_coresident_died && arg_notice_states_day) || (arg_coresident_died && arg_notice_signed))\ntheorem candidate_can_terminate_due_to_coresident_death_has_true_case : candidate_can_terminate_due_to_coresident_death true false false false false true = true := by decide\ntheorem candidate_can_terminate_due_to_coresident_death_has_false_case : candidate_can_terminate_due_to_coresident_death false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "380C": {
+      "binding": {
+        "section": "380C",
+        "text_sha256": "a9e3b78c84768642bee8a926c73582d77b372b63e3b8b81443f3f9e20a5c795b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2580.04,
+            "prompt_sha256": "439d67552da414841d51e13b1d14dbbe4d326cd7395924766382d0c770435365",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 739,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 141723868
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_terminate_due_to_student_entitlement_ending",
+        "meaning": "true means the resident is no longer a student and the termination is permitted under s 380C(2) of the Act",
+        "inputs": [
+          "entitlement_depends_on_being_student",
+          "resident_is_no_longer_student"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "entitlement_depends_on_being_student",
+              "value": true
+            },
+            {
+              "input": "resident_is_no_longer_student",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L6, L8",
+        "limitations": [
+          "does not model the form of notice",
+          "does not model the requirement to state the reason for termination",
+          "does not model the requirement to state the termination date",
+          "does not model the requirement for a signature",
+          "does not model the 1-month notice period"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "entitlement_depends_on_being_student"
+          },
+          {
+            "var": "resident_is_no_longer_student"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 444,
+        "sha256": "0ce818b9d0fec44b1034cc3e214eaa552d575abfca01e056eba1a644a76ee179",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L6",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_terminate_due_to_student_entitlement_ending (arg_entitlement_depends_on_being_student arg_resident_is_no_longer_student : Bool) : Bool :=\n  (arg_entitlement_depends_on_being_student && arg_resident_is_no_longer_student)\ntheorem candidate_can_terminate_due_to_student_entitlement_ending_has_true_case : candidate_can_terminate_due_to_student_entitlement_ending true true = true := by decide\ntheorem candidate_can_terminate_due_to_student_entitlement_ending_has_false_case : candidate_can_terminate_due_to_student_entitlement_ending false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "381": {
+      "binding": {
+        "section": "381",
+        "text_sha256": "07f826954cf2fa6b1a1b7c63aced703441c5f654590fc4abe4c28f08dbe49a87"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1648.89,
+            "prompt_sha256": "d3f351b8ef96cda6c9ec1d147619f6dc1ac99387e10c03314928ce76d6bedc23",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 383,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 131,
+            "load_duration_ns": 132918280
+          }
+        }
+      ],
+      "candidate": {
+        "name": "terminate_without_ground",
+        "meaning": "true means the resident may terminate the agreement without stating a ground",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3",
+        "limitations": [
+          "does not model the type of agreement (periodic or fixed term)",
+          "does not model the specific notice requirements for fixed term agreements",
+          "does not model the domestic violence subdivision"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 192,
+        "sha256": "5c804170bfbba0cb62fea27f4198ab7a2ba4448d934efc1e715e120da8e35c40",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_terminate_without_ground (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_terminate_without_ground_has_true_case : candidate_terminate_without_ground true = true := by decide\ntheorem candidate_terminate_without_ground_has_false_case : candidate_terminate_without_ground false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "381A": {
+      "binding": {
+        "section": "381A",
+        "text_sha256": "d3169adbca499f0b4f64c824d97518a451b4b80b6cbe32b795d8a69c425c4679"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1919.62,
+            "prompt_sha256": "1a5c3c05152e886d127b02559a6a3c5996a5da7de1fb5e3c582ed2527893a52d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 358,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 131603583
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the resident has provided the required notice to the provider as specified in the legislation",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7",
+        "limitations": [
+          "the notice must be given in accordance with the requirements set out in the legislation",
+          "the resident must have a valid reason as defined in the legislation",
+          "the notice must be given within the time frame specified"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 376,
+        "end": 414,
+        "sha256": "61cb5b95d1c67354edbc28c38fa9c753697e5ef803128ecd6fb19570c2026347",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "381B": {
+      "binding": {
+        "section": "381B",
+        "text_sha256": "3c1a80dc6ed6681da4d5b1febc717a1acc10617fbb7bc99a304e88b5b82909a2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2118.25,
+            "prompt_sha256": "a444163f1948d8ade1c3968ed0287dd3128942f0fe2649fd4efa2d355e325446",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 541,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 139336043
+          },
+          "original_name": "notice_ending_residency_interest_supported_by_prescribed_evidence",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_381b",
+        "meaning": "true means the notice is supported by the evidence prescribed by regulation",
+        "inputs": [
+          "copy_of_evidence_accompanies_notice",
+          "resident_allows_inspection_of_evidence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "copy_of_evidence_accompanies_notice",
+              "value": true
+            },
+            {
+              "input": "resident_allows_inspection_of_evidence",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L14, L15, L16",
+        "limitations": [
+          "the type of evidence prescribed by regulation is not modeled",
+          "the form of the notice is not modeled",
+          "the definition of 'provider' or 'provider’s agent' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "copy_of_evidence_accompanies_notice"
+          },
+          {
+            "var": "resident_allows_inspection_of_evidence"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 598,
+        "end": 918,
+        "sha256": "7d0dd370cd6e56d907ee75333120037c3951fafacdf61e3ad11a7b43945ca2ac",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L14",
+          "L15",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_381b (arg_copy_of_evidence_accompanies_notice arg_resident_allows_inspection_of_evidence : Bool) : Bool :=\n  (arg_copy_of_evidence_accompanies_notice && arg_resident_allows_inspection_of_evidence)\ntheorem candidate_qld_section_381b_has_true_case : candidate_qld_section_381b true true = true := by decide\ntheorem candidate_qld_section_381b_has_false_case : candidate_qld_section_381b false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "381C": {
+      "binding": {
+        "section": "381C",
+        "text_sha256": "ef7b4afe62d7c07fdbb0da9b6ede3a01609f94d64699507d4bfaf872455119b1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1576.43,
+            "prompt_sha256": "31c7afc3bbd3f8db9d7794710a665fb2f1877a2ee15109f2fec472a576da1ffc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 531,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 124,
+            "load_duration_ns": 130739178
+          },
+          "candidate": {
+            "name": "must_respond_within_7_days",
+            "meaning": "true means the provider must respond within 7 days after receiving the notice ending residency interest",
+            "inputs": [
+              "notice_given"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L4",
+            "limitations": [
+              "response_content_not_modeled",
+              "other_residents_notification_not_modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1211.61,
+            "prompt_sha256": "3c4b8ad2f6e64173b165c489fe051ddd064902f7c49838f880a780ea92ec562b",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 703,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 99,
+            "load_duration_ns": 136533279
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_respond_within_7_days",
+        "meaning": "true means the provider must respond within 7 days after receiving the notice ending residency interest",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "response_content_not_modeled",
+          "other_residents_notification_not_modeled",
+          "provider_intention_to_set_aside_not_modeled"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 205,
+        "end": 279,
+        "sha256": "7877523b105934cd0ce63c02e6ca0e88ac36c0d5552fc4b861c9a52277a4a1c9",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_respond_within_7_days (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_must_respond_within_7_days_has_true_case : candidate_must_respond_within_7_days true = true := by decide\ntheorem candidate_must_respond_within_7_days_has_false_case : candidate_must_respond_within_7_days false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "381D": {
+      "binding": {
+        "section": "381D",
+        "text_sha256": "fb10f034d6d8e46b61310b4dbf21583c3b96336f87ef6414536c0bef8e5f265b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2191.05,
+            "prompt_sha256": "593e80c4adb243ace232c45d700618c6eccb16059fbf3690617d8c29ba9ea053",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 572,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 130176874
+          }
+        }
+      ],
+      "candidate": {
+        "name": "agreement_ends_for_sole_resident",
+        "meaning": "true means the rooming accommodation agreement ends as per the conditions in subsection 381D(2) of the Residential Tenancies and Rooming Accommodation Act 2008",
+        "inputs": [
+          "notice_given",
+          "sole_resident"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "sole_resident",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L10",
+        "limitations": [
+          "the exact date of the agreement ending is not modeled",
+          "the note in L17 about the rental bond is not modeled",
+          "the reference to section 125 and other sections is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "sole_resident"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 708,
+        "sha256": "06864743fae5f9399bd1a2a50f7afb3cfb45e0c195b52795ce9906f42177d4f4",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_agreement_ends_for_sole_resident (arg_notice_given arg_sole_resident : Bool) : Bool :=\n  (arg_notice_given && arg_sole_resident)\ntheorem candidate_agreement_ends_for_sole_resident_has_true_case : candidate_agreement_ends_for_sole_resident true true = true := by decide\ntheorem candidate_agreement_ends_for_sole_resident_has_false_case : candidate_agreement_ends_for_sole_resident false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "381E": {
+      "binding": {
+        "section": "381E",
+        "text_sha256": "a5ab249e96f82812e614a4c7209adc849308b26725a4e5125ce3c5e9b3b13bc7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2024.16,
+            "prompt_sha256": "070b10c95bad728bc8a02ade767c642aeb4c2f616cdb6eeae2feb88fbfc37422",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1064,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 158,
+            "load_duration_ns": 136054481
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_give_continuing_interest_notice",
+        "meaning": "true means the provider must give the continuing interest notice as required by the law",
+        "inputs": [
+          "vacating_resident_interest_ends",
+          "remaining_residents_exist"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "vacating_resident_interest_ends",
+              "value": true
+            },
+            {
+              "input": "remaining_residents_exist",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L18, L27, L30, L41, L45",
+        "limitations": [
+          "the exact timing of notice is governed by subsection (3)(a) and (5) which are not modeled here",
+          "the content of the notice is not modeled here"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "vacating_resident_interest_ends"
+          },
+          {
+            "var": "remaining_residents_exist"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1006,
+        "end": 2727,
+        "sha256": "a335008ae6388bf5966fab629877ca94afd142b049c6768a355213d1aeea7b78",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L18",
+          "L27",
+          "L30",
+          "L41",
+          "L45"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_give_continuing_interest_notice (arg_vacating_resident_interest_ends arg_remaining_residents_exist : Bool) : Bool :=\n  (arg_vacating_resident_interest_ends && arg_remaining_residents_exist)\ntheorem candidate_must_give_continuing_interest_notice_has_true_case : candidate_must_give_continuing_interest_notice true true = true := by decide\ntheorem candidate_must_give_continuing_interest_notice_has_false_case : candidate_must_give_continuing_interest_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

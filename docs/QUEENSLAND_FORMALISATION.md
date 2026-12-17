@@ -638,3 +638,24 @@ Qwen3 8B recorded 26 attempts, 23,997 prompt tokens, 7,163 generated tokens
 and 101.15 seconds of model-call time. Six draft encodings differ on at
 least one assignment under the documented assumptions. These are draft
 differences, not findings of conflicting legislation.
+
+
+## Rooming provider and resident procedures
+
+[RoomingResidentAndProvider.lean](../LeanAuLaw/Queensland/RoomingResidentAndProvider.lean)
+models selected rules in sections 372–381E. It covers fixed-term and
+employment notices, termination applications, resident notices, and the
+ending of residency interests. Section 375 is limited to the context in
+subsection (1) and refusal to leave. It does not establish full removal
+authority. Section 381F top-ups and later provisions remain outside this model.
+
+Run `python3 tools/draft_queensland.py --source tenancies --rooming-resident`
+to generate local drafts. Add `--check` to validate the stored records.
+Run `python3 -m tools.compare_queensland_rooming_resident --check --verify-lean`
+for the [restricted comparisons](../reports/qld_rooming_resident_comparisons.json).
+
+Qwen3 8B recorded 37 attempts, 28,914 prompt tokens and 8,835 generated
+tokens. The exact usage is in the comparison report. Section 381A
+lacks independent findings for a meaningful comparison. Other comparisons
+use the assumptions recorded per section. Dates, statutory definitions,
+reasonable beliefs and employment instruments are supplied findings.

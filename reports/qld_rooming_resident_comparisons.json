@@ -1,0 +1,383 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "02a4cdaccaca7400e555349dede951622fb1b284f18621866046fbe0bbc3c0b9",
+  "lean_sha256": "13aaa5a84923c22b81ae85fe8de46080e9103c8338d54a3e3ee60b539666573b",
+  "usage": {
+    "attempts": 37,
+    "missing_usage": 0,
+    "prompt_tokens": 28914,
+    "generated_tokens": 8835,
+    "model_elapsed_ms": 121224.58
+  },
+  "comparisons": [
+    {
+      "section": "372",
+      "status": "unreviewed",
+      "assumptions": "The day comparisons use the same calendar. The model tests both statutory minimum dates.",
+      "assignments": 128,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "374",
+      "status": "unreviewed",
+      "assumptions": "The resident occupies under employment terms, no separate entitlement-ending route is relied on, and the employment instrument, form and month permit notice.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "375",
+      "status": "unreviewed",
+      "assumptions": "Compare subsection (1) only. A notice, if given, is valid for the relevant route. The resident refuses to leave. Other statutory limits are not tested.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "376",
+      "status": "unreviewed",
+      "assumptions": "The provision is in scope. Notice means two valid remedy notices, remedies are timely, and the further breach occurs after the first two.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "377",
+      "status": "unreviewed",
+      "assumptions": "The provider has a fixed term agreement and the hardship finding concerns non-termination. A notice is not a condition of applying.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": false,
+            "excessive_hardship_proven": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "378",
+      "status": "unreviewed",
+      "assumptions": "The provider's breach is unremedied and reasonably believed so. Form, particulars and timing are satisfied.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "379",
+      "status": "unreviewed",
+      "assumptions": "The agreement is fixed term, termination is before its end, and the resident reasonably believes the breach. Repetition is in the statutory window. Form and timing comply.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "380",
+      "status": "unreviewed",
+      "assumptions": "The event is destruction or unfitness of the room or common areas other than by resident breach.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "380A",
+      "status": "unreviewed",
+      "assumptions": "The stated day, signature and two-day minimum are satisfied. The occupancy period starts on day one.",
+      "assignments": 256,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given_in_first_7_days": true,
+            "breach_of_health_safety_law": false,
+            "room_not_fit_to_live_in": false,
+            "room_not_safe_or_in_good_repair": false,
+            "premises_do_not_meet_housing_standards": true,
+            "circumstances_not_caused_by_resident": true,
+            "notice_in_approved_form": true,
+            "reason_stated_in_notice": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_in_first_7_days": true,
+            "breach_of_health_safety_law": false,
+            "room_not_fit_to_live_in": false,
+            "room_not_safe_or_in_good_repair": true,
+            "premises_do_not_meet_housing_standards": false,
+            "circumstances_not_caused_by_resident": true,
+            "notice_in_approved_form": true,
+            "reason_stated_in_notice": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_in_first_7_days": true,
+            "breach_of_health_safety_law": false,
+            "room_not_fit_to_live_in": false,
+            "room_not_safe_or_in_good_repair": true,
+            "premises_do_not_meet_housing_standards": true,
+            "circumstances_not_caused_by_resident": true,
+            "notice_in_approved_form": true,
+            "reason_stated_in_notice": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_in_first_7_days": true,
+            "breach_of_health_safety_law": false,
+            "room_not_fit_to_live_in": true,
+            "room_not_safe_or_in_good_repair": false,
+            "premises_do_not_meet_housing_standards": false,
+            "circumstances_not_caused_by_resident": true,
+            "notice_in_approved_form": true,
+            "reason_stated_in_notice": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_in_first_7_days": true,
+            "breach_of_health_safety_law": false,
+            "room_not_fit_to_live_in": true,
+            "room_not_safe_or_in_good_repair": false,
+            "premises_do_not_meet_housing_standards": true,
+            "circumstances_not_caused_by_resident": true,
+            "notice_in_approved_form": true,
+            "reason_stated_in_notice": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_in_first_7_days": true,
+            "breach_of_health_safety_law": false,
+            "room_not_fit_to_live_in": true,
+            "room_not_safe_or_in_good_repair": true,
+            "premises_do_not_meet_housing_standards": false,
+            "circumstances_not_caused_by_resident": true,
+            "notice_in_approved_form": true,
+            "reason_stated_in_notice": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_in_first_7_days": true,
+            "breach_of_health_safety_law": false,
+            "room_not_fit_to_live_in": true,
+            "room_not_safe_or_in_good_repair": true,
+            "premises_do_not_meet_housing_standards": true,
+            "circumstances_not_caused_by_resident": true,
+            "notice_in_approved_form": true,
+            "reason_stated_in_notice": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_in_first_7_days": true,
+            "breach_of_health_safety_law": true,
+            "room_not_fit_to_live_in": false,
+            "room_not_safe_or_in_good_repair": false,
+            "premises_do_not_meet_housing_standards": false,
+            "circumstances_not_caused_by_resident": true,
+            "notice_in_approved_form": true,
+            "reason_stated_in_notice": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "380B",
+      "status": "unreviewed",
+      "assumptions": "Compare a notice actually given. The seven-day minimum is satisfied.",
+      "assignments": 32,
+      "differences": 15,
+      "counterexamples": [
+        {
+          "findings": {
+            "coresident_died": true,
+            "notice_given": true,
+            "notice_in_approved_form": false,
+            "notice_states_reason": false,
+            "notice_states_day": false,
+            "notice_signed": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "coresident_died": true,
+            "notice_given": true,
+            "notice_in_approved_form": false,
+            "notice_states_reason": false,
+            "notice_states_day": false,
+            "notice_signed": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "coresident_died": true,
+            "notice_given": true,
+            "notice_in_approved_form": false,
+            "notice_states_reason": false,
+            "notice_states_day": true,
+            "notice_signed": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "coresident_died": true,
+            "notice_given": true,
+            "notice_in_approved_form": false,
+            "notice_states_reason": false,
+            "notice_states_day": true,
+            "notice_signed": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "coresident_died": true,
+            "notice_given": true,
+            "notice_in_approved_form": false,
+            "notice_states_reason": true,
+            "notice_states_day": false,
+            "notice_signed": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "coresident_died": true,
+            "notice_given": true,
+            "notice_in_approved_form": false,
+            "notice_states_reason": true,
+            "notice_states_day": false,
+            "notice_signed": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "coresident_died": true,
+            "notice_given": true,
+            "notice_in_approved_form": false,
+            "notice_states_reason": true,
+            "notice_states_day": true,
+            "notice_signed": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "coresident_died": true,
+            "notice_given": true,
+            "notice_in_approved_form": false,
+            "notice_states_reason": true,
+            "notice_states_day": true,
+            "notice_signed": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "380C",
+      "status": "unreviewed",
+      "assumptions": "The premises are student accommodation, the moveable-dwelling exclusion does not apply, and form and timing comply.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "381",
+      "status": "unreviewed",
+      "assumptions": "The agreement is periodic. Any notice given is written and gives at least seven days.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "381A",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "381B",
+      "status": "unreviewed",
+      "assumptions": "The evidence is prescribed by regulation, the resident qualifies under section 381A, and the form is approved.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "copy_of_evidence_accompanies_notice": false,
+            "resident_allows_inspection_of_evidence": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "copy_of_evidence_accompanies_notice": true,
+            "resident_allows_inspection_of_evidence": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "381C",
+      "status": "unreviewed",
+      "assumptions": "A notice given is valid and received. Compare the response obligation at its seven-day deadline.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "381D",
+      "status": "unreviewed",
+      "assumptions": "A given notice is valid, and seven days have elapsed and the resident has vacated. No earlier ending is inferred.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "381E",
+      "status": "unreviewed",
+      "assumptions": "The interest ends under section 381E(2). Compare the obligation to give notice, not its content or timing.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

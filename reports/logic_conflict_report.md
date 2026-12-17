@@ -3667,3 +3667,13 @@ misrepresentation time limit and repeated-breach requirements. The
 [restricted comparisons](qld_tenant_applications_comparisons.json) identify
 draft differences in sections 311, 312 and 313. Section 312A has no validated
 draft. These differences do not establish a conflict between statutory provisions.
+
+
+## Queensland mortgagee tenancies
+
+The [mortgagee model](../LeanAuLaw/Queensland/MortgageeTenancies.lean)
+checks selected rules in sections 317–320. The
+[restricted comparisons](qld_mortgagees_comparisons.json) find six differing
+assignments in the section 318 draft. The other three drafts agree on the
+restricted domains. These results assume the relevant statutory scope and do
+not establish a conflict between provisions.

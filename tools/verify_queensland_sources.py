@@ -390,6 +390,15 @@ _rooming["pairs"].extend(zip(
     ["310", "311", "312", "312A", "313", "314", "315", "316"],
 ))
 
+_rooming["headings"].update({
+    "317": "Notice about proposed action of mortgagee",
+    "318": "Acceptance of rent does not operate as consent",
+    "319": "Tenant not liable for loss if tenant vacates or is removed",
+    "320": "Tenant not liable for loss if rent paid to mortgagee",
+    "321": "Application by tenant’s domestic associate for",
+})
+_rooming["pairs"].extend(zip(["317", "318", "319", "320"], ["318", "319", "320", "321"]))
+
 
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
@@ -452,7 +461,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "297": "objectionable", "297A": "behaviour in", "299": "for repeated",
                         "304": "noncompliance", "306": "frustrated", "307A": "condition of",
                         "307C": "student", "307D": "comply", "307E": "short",
-                        "309": "remedy", "312": "or", "313": "objectionable", "315": "repeated"})
+                        "309": "remedy", "312": "or", "313": "objectionable", "315": "repeated",
+                        "319": "removed", "321": "for"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

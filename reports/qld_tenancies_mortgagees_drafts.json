@@ -1,0 +1,323 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "317": "When must a mortgagee give notice before obtaining possession?",
+      "318": "When does a mortgagee's rent action not operate as consent?",
+      "319": "When is a tenant not liable merely for vacating after mortgagee notice?",
+      "320": "When is a tenant not liable merely for paying rent to the mortgagee?"
+    }
+  },
+  "drafts": {
+    "317": {
+      "binding": {
+        "section": "317",
+        "text_sha256": "758e1f3ecc213cabfd861f046febce0575eea191d1a42724f5ead35433bed329"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3080.93,
+            "prompt_sha256": "60373f4bdd0e1ba8db4a39d5f5f2e3790eb6e025d55f48a6cb7f7b3553ce7760",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 702,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 227,
+            "load_duration_ns": 133325625
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the mortgagee or appointed person has given the tenant notice in the approved form at least 2 months before obtaining possession",
+        "inputs": [
+          "mortgagee_or_appointed_person_gives_notice",
+          "notice_in_approved_form",
+          "at_least_2_months_before_obtaining_possession"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "mortgagee_or_appointed_person_gives_notice",
+              "value": true
+            },
+            {
+              "input": "notice_in_approved_form",
+              "value": true
+            },
+            {
+              "input": "at_least_2_months_before_obtaining_possession",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L15, L16",
+        "limitations": [
+          "does not model the specific circumstances under which the mortgagee becomes entitled to possession",
+          "does not model the definition of 'obtain' as 'take' from L30",
+          "does not model the penalty provisions"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "mortgagee_or_appointed_person_gives_notice"
+          },
+          {
+            "var": "notice_in_approved_form"
+          },
+          {
+            "var": "at_least_2_months_before_obtaining_possession"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 812,
+        "end": 988,
+        "sha256": "9712b20c9e87ca31a755fbe4826a2dab622f398b5a4df58ebb5f66aee66d7318",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L15",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_mortgagee_or_appointed_person_gives_notice arg_notice_in_approved_form arg_at_least_2_months_before_obtaining_possession : Bool) : Bool :=\n  (arg_mortgagee_or_appointed_person_gives_notice && arg_notice_in_approved_form && arg_at_least_2_months_before_obtaining_possession)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "318": {
+      "binding": {
+        "section": "318",
+        "text_sha256": "fa41c2b0a8bbde293638861bf7d4b582a68e5cf82b24764ec3a4728d73a2d589"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2436.73,
+            "prompt_sha256": "2a159af9198f3b7c0aeaf0b9572a5598ca391a114e27451fe48d95a42f967414",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 128816063
+          }
+        }
+      ],
+      "candidate": {
+        "name": "mortgagee_rent_action_not_consent",
+        "meaning": "true means the mortgagee's or appointed person's action of demanding, taking proceedings for, or accepting rent does not operate as consent to the tenancy",
+        "inputs": [
+          "mortgagee_demand_rent",
+          "mortgagee_proceedings_rent",
+          "mortgagee_accept_rent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "mortgagee_demand_rent",
+              "value": true
+            },
+            {
+              "input": "mortgagee_proceedings_rent",
+              "value": true
+            },
+            {
+              "input": "mortgagee_accept_rent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13",
+        "limitations": [
+          "does not model the conditions in L1, L3-L7 that must be met for this gate to be applicable",
+          "does not model the legal consequences of the mortgagee's action beyond the consent issue"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "mortgagee_demand_rent"
+          },
+          {
+            "var": "mortgagee_proceedings_rent"
+          },
+          {
+            "var": "mortgagee_accept_rent"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 739,
+        "end": 791,
+        "sha256": "aef445cbdfe2c3b45cb848ebe0adb59e2259876d1ca86be497e444fcfb1e86ed",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_mortgagee_rent_action_not_consent (arg_mortgagee_demand_rent arg_mortgagee_proceedings_rent arg_mortgagee_accept_rent : Bool) : Bool :=\n  (arg_mortgagee_demand_rent && arg_mortgagee_proceedings_rent && arg_mortgagee_accept_rent)\ntheorem candidate_mortgagee_rent_action_not_consent_has_true_case : candidate_mortgagee_rent_action_not_consent true true true = true := by decide\ntheorem candidate_mortgagee_rent_action_not_consent_has_false_case : candidate_mortgagee_rent_action_not_consent false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "319": {
+      "binding": {
+        "section": "319",
+        "text_sha256": "22ddb06adb1047e9de72a0f0c58cb8b5402403368ad8fcb9b76ece32ff012f16"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2495.03,
+            "prompt_sha256": "e8450f0ee66d4ac2db0be3b669f80e95d163c75cee311659aaf6402bb52d1ead",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 472,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 129351112
+          },
+          "original_name": "tenant_not_liable_for_vacating_after_mortgagee_notice",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_319",
+        "meaning": "true means the tenant is not liable for rent or other loss/expense due to vacating or being removed after mortgagee notice",
+        "inputs": [
+          "notice_given_by_mortgagee",
+          "tenant_vacates_or_is_removed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given_by_mortgagee",
+              "value": true
+            },
+            {
+              "input": "tenant_vacates_or_is_removed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4, L6, L7, L8",
+        "limitations": [
+          "does not model the conditions under which notice is given by mortgagee",
+          "does not model the definition of 'lessor' or 'premises'",
+          "does not model the exact nature of 'other loss or expense'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_by_mortgagee"
+          },
+          {
+            "var": "tenant_vacates_or_is_removed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 504,
+        "sha256": "e2f3a450633129d1dd81dd2358e80a3c82ce120b51f51732365676e8eb47bb5f",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_319 (arg_notice_given_by_mortgagee arg_tenant_vacates_or_is_removed : Bool) : Bool :=\n  (arg_notice_given_by_mortgagee && arg_tenant_vacates_or_is_removed)\ntheorem candidate_qld_section_319_has_true_case : candidate_qld_section_319 true true = true := by decide\ntheorem candidate_qld_section_319_has_false_case : candidate_qld_section_319 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "320": {
+      "binding": {
+        "section": "320",
+        "text_sha256": "454e69ace22cb5ade7d643a9f46b6debe3318ffb5a2efed85a5eb0261ab182f8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1622.42,
+            "prompt_sha256": "aa8a904bef21cd3deac54b541535e4b5dafa7c4467403918da82d38551a22f98",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 387,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 140,
+            "load_duration_ns": 134668035
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenant_not_liable_for_loss",
+        "meaning": "true means the tenant is not liable for rent or other loss or expense incurred by the lessor because the tenant paid rent to the mortgagee",
+        "inputs": [
+          "notice_given",
+          "rent_paid_to_mortgagee"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "rent_paid_to_mortgagee",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "the condition of the premises",
+          "the lessor's actions beyond the tenant's control"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "rent_paid_to_mortgagee"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 251,
+        "end": 453,
+        "sha256": "afc37a6a456e5eaec6a38fc250c95477095c5337f7c009a672c28d400d142b49",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenant_not_liable_for_loss (arg_notice_given arg_rent_paid_to_mortgagee : Bool) : Bool :=\n  (arg_notice_given && arg_rent_paid_to_mortgagee)\ntheorem candidate_tenant_not_liable_for_loss_has_true_case : candidate_tenant_not_liable_for_loss true true = true := by decide\ntheorem candidate_tenant_not_liable_for_loss_has_false_case : candidate_tenant_not_liable_for_loss false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

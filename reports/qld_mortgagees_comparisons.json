@@ -1,0 +1,101 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "1fb4a8e9c3663410f3a0e916574c44569b1d4aff27b2eb8bfd94ae4ea44a4f6b",
+  "lean_sha256": "e578704133d2d3a3488ff8f61643c09b01be0f2c1a6b7430a3aee6ff567a0444",
+  "usage": {
+    "attempts": 4,
+    "missing_usage": 0,
+    "prompt_tokens": 2025,
+    "generated_tokens": 814,
+    "model_elapsed_ms": 9635.11
+  },
+  "comparisons": [
+    {
+      "section": "317",
+      "status": "unreviewed",
+      "assumptions": "Section 317 applies, the obtainer is authorised and entitled, and notice informs the tenant of possession.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "318",
+      "status": "unreviewed",
+      "assumptions": "Section 318 applies; each action concerns rent payable under the agreement by an authorised actor.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "mortgagee_demand_rent": false,
+            "mortgagee_proceedings_rent": false,
+            "mortgagee_accept_rent": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "mortgagee_demand_rent": false,
+            "mortgagee_proceedings_rent": true,
+            "mortgagee_accept_rent": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "mortgagee_demand_rent": false,
+            "mortgagee_proceedings_rent": true,
+            "mortgagee_accept_rent": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "mortgagee_demand_rent": true,
+            "mortgagee_proceedings_rent": false,
+            "mortgagee_accept_rent": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "mortgagee_demand_rent": true,
+            "mortgagee_proceedings_rent": false,
+            "mortgagee_accept_rent": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "mortgagee_demand_rent": true,
+            "mortgagee_proceedings_rent": true,
+            "mortgagee_accept_rent": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "319",
+      "status": "unreviewed",
+      "assumptions": "Notice is under section 317 and liability is claimed merely because of vacating or removal.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "320",
+      "status": "unreviewed",
+      "assumptions": "Notice is the mortgagee's written direction and liability is claimed merely because rent was paid to it.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

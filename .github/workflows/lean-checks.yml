@@ -57,6 +57,7 @@ jobs:
           python3 -m tools.compare_queensland_termination_applications --check --verify-lean
           python3 -m tools.compare_queensland_tenant_remedies --check --verify-lean
           python3 -m tools.compare_queensland_tenant_applications --check --verify-lean
+          python3 -m tools.compare_queensland_mortgagees --check --verify-lean
       - name: Check Victorian draft comparisons against Lean
         run: python3 -m tools.compare_victoria_drafts --check --verify-lean
       - name: Check subsection pilot evidence

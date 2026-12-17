@@ -399,3 +399,13 @@ The [application comparisons](qld_tenant_applications_comparisons.json) cover
 seven drafts under supplied findings. Sections 311, 312 and 313 differ on some
 assignments. Section 312A failed candidate validation. The model assumes
 qualifying actors and people and does not decide whether an order should issue.
+
+
+## Queensland mortgagee tenancies
+
+The [mortgagee model](../LeanAuLaw/Queensland/MortgageeTenancies.lean)
+checks selected rules in sections 317–320. The
+[restricted comparisons](qld_mortgagees_comparisons.json) find six differing
+assignments in the section 318 draft. The other three drafts agree on the
+restricted domains. These results assume the relevant statutory scope and do
+not establish a conflict between provisions.

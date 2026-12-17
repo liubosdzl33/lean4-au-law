@@ -469,3 +469,26 @@ tokens and 41.88 seconds of model-call time. Seven candidates support restricted
 comparisons. Section 312A failed candidate validation. Sections 311, 312 and
 313 differ on some assignments. The comparison assumes qualifying people,
 serious damage where applicable, and the stated timing and notice conditions.
+
+
+## Mortgagee tenancies
+
+[MortgageeTenancies.lean](../LeanAuLaw/Queensland/MortgageeTenancies.lean)
+covers selected rules in sections 317–320. It distinguishes the possession
+notice requirement, rent actions that do not constitute consent, and liability
+arising merely from vacating or paying rent to the mortgagee. The caller supplies
+entitlement, calendar and causation findings. Other law may independently
+restrict possession or impose liability.
+
+Run `python3 tools/draft_queensland.py --source tenancies --mortgagees`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_mortgagees --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_mortgagees_comparisons.json).
+
+The recorded Qwen3 8B run used 2,025 prompt tokens and 814 generated tokens
+over 9.64 seconds of model-call time. Four candidates passed validation.
+Section 318 differs on six of eight assignments. The comparisons assume the
+relevant statutory scope, notice contents and causation findings. An earlier
+attempt stopped after one model request because Lean was missing from PATH.
+Its usage was not saved. The drafting tool now checks for Lean before requesting
+a model response.

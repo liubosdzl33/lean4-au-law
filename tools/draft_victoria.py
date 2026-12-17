@@ -87,10 +87,18 @@ PROVISION_JOBS = {
 }
 
 
+MAINTENANCE_JOBS = {
+    "67": "What steps must the provider take to ensure quiet enjoyment during the agreement?",
+    "68": "When does the good-repair exception in section 68(2) apply?",
+    "68AA": "When must the provider arrange smoke alarm repairs under section 68AA(4)?",
+    "68A": "When does the gas safety check fallback in section 68A(1B) apply?",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties", "provision"), default="interpretation")
+    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance"), default="interpretation")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true", help="verify recorded candidates without model calls")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed drafts, retaining prior attempts")
@@ -98,16 +106,16 @@ def main() -> None:
     import shutil
     if not shutil.which("lean"):
         parser.error("lean is required on PATH; add ~/.elan/bin")
-    if args.source in ("tenancies", "rent-orders", "utilities", "duties", "provision"):
+    if args.source in ("tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance"):
         from tools.verify_victoria_tenancies import KEY, PINS as TENANCY_PINS, evidence, section_texts as tenancy_texts
         source, payload = read_source(key=KEY)
         if evidence(source, payload) != json.loads(TENANCY_PINS.read_text()):
             raise ValueError("tenancy section fingerprints differ")
         sections = tenancy_texts(payload)
         jobs = {"tenancies": TENANCY_JOBS, "rent-orders": RENT_ORDER_JOBS, "utilities": UTILITY_JOBS,
-                "duties": DUTY_JOBS, "provision": PROVISION_JOBS}[args.source]
+                "duties": DUTY_JOBS, "provision": PROVISION_JOBS, "maintenance": MAINTENANCE_JOBS}[args.source]
         default_report = {"tenancies": "vic_tenancies_drafts.json", "rent-orders": "vic_rent_orders_drafts.json",
-                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json", "provision": "vic_provision_drafts.json"}[args.source]
+                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json", "provision": "vic_provision_drafts.json", "maintenance": "vic_maintenance_drafts.json"}[args.source]
         args.output = args.output or ROOT / "reports" / default_report
     else:
         source, payload = read_source()

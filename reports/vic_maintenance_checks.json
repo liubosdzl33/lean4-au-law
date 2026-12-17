@@ -1,0 +1,104 @@
+{
+  "model_sha256": "20aa9036b2cab2a6791143b5c48318f110280648e829829715052ddba6f2ce56",
+  "pins_sha256": "6f9dd9b3315ec110e1aaeaf165e8c74ee4bb4eeed887893745b45b57713d1c17",
+  "scope": "Finite supplied findings. Overlap alone does not establish a legal conflict.",
+  "checks": [
+    {
+      "name": "quiet-enjoyment",
+      "assignments": 4,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "repair-exception",
+      "assignments": 8,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "suitability-independent",
+      "assignments": 8,
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "caused": true,
+          "notice": true,
+          "suitable": false
+        }
+      ],
+      "expected": "overlap"
+    },
+    {
+      "name": "common-areas",
+      "assignments": 4,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "qualified-repair",
+      "assignments": 4,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "smoke-standard",
+      "assignments": 32,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "alarm-arrangement",
+      "assignments": 4,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "mains-qualification",
+      "assignments": 4,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "agreement-qualification",
+      "assignments": 16,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "gas-fallback",
+      "assignments": 4,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "periodic-check",
+      "assignments": 8,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "written-date",
+      "assignments": 8,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    },
+    {
+      "name": "initial-check",
+      "assignments": 4,
+      "overlaps": 0,
+      "witnesses": [],
+      "expected": "disjoint"
+    }
+  ]
+}

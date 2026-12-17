@@ -45,6 +45,10 @@ HEADINGS = {
     "65F": "Residential rental provider or provider's agent must",
     "66": "Residential rental provider must give renter certain",
     "67": "Quiet enjoyment",
+    "68": "Residential rental provider's duty to maintain",
+    "68AA": "Residential rental provider's duty in relation to",
+    "68A": "Residential rental provider's duty to comply with",
+    "68B": "Residential rental provider must keep and produce",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -54,6 +58,7 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("62", "63"), ("63", "63A"), ("63A", "64"), ("56", "57"),
     ("64", "65"), ("65", "65A"), ("65A", "65B"), ("65B", "65C"),
     ("65C", "65D"), ("65D", "65E"), ("65E", "65F"), ("65F", "66"), ("66", "67"),
+    ("67", "68"), ("68", "68AA"), ("68AA", "68A"), ("68A", "68B"),
 ]
 
 

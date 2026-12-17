@@ -1,0 +1,272 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "67": "What steps must the provider take to ensure quiet enjoyment during the agreement?",
+      "68": "When does the good-repair exception in section 68(2) apply?",
+      "68AA": "When must the provider arrange smoke alarm repairs under section 68AA(4)?",
+      "68A": "When does the gas safety check fallback in section 68A(1B) apply?"
+    }
+  },
+  "drafts": {
+    "67": {
+      "binding": {
+        "section": "67",
+        "text_sha256": "021b2d2d4f323d12600690b846c572ced7f14fb19d013d58a55a016c04244a29"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2163.09,
+            "prompt_sha256": "244cf8247717a7de869d8ed0594c51cbde130434940168680376f8caa104591a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 424,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 137645492
+          }
+        }
+      ],
+      "candidate": {
+        "name": "ensure_quiet_enjoyment",
+        "meaning": "true means the provider has taken all reasonable steps to ensure the renter has quiet enjoyment of the rented premises during the residential rental agreement",
+        "inputs": [
+          "provider_has_taken_reasonable_steps",
+          "renter_has_quiet_enjoyment"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provider_has_taken_reasonable_steps",
+              "value": true
+            },
+            {
+              "input": "renter_has_quiet_enjoyment",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7, L8",
+        "limitations": [
+          "reasonableness is not explicitly defined in the source text",
+          "the definition of 'quiet enjoyment' is not explicitly modeled",
+          "the duty provision and its enforcement are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "provider_has_taken_reasonable_steps"
+          },
+          {
+            "var": "renter_has_quiet_enjoyment"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 69,
+        "end": 347,
+        "sha256": "d6c0d35f2db0b514e03af4fb72cd4454d61f4265e84c80a4f891b39a3dbfdd6c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_ensure_quiet_enjoyment (arg_provider_has_taken_reasonable_steps arg_renter_has_quiet_enjoyment : Bool) : Bool :=\n  (arg_provider_has_taken_reasonable_steps && arg_renter_has_quiet_enjoyment)\ntheorem candidate_ensure_quiet_enjoyment_has_true_case : candidate_ensure_quiet_enjoyment true true = true := by decide\ntheorem candidate_ensure_quiet_enjoyment_has_false_case : candidate_ensure_quiet_enjoyment false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "68": {
+      "binding": {
+        "section": "68",
+        "text_sha256": "2d42e418815a5411719637ca3a62cc93a4d19672995fc48223ac6c7792bc3f16"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2748.56,
+            "prompt_sha256": "56ea72065dc4c90459b026152f14732b5618acb10305703de9824355b4516569",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1209,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 133835877
+          }
+        }
+      ],
+      "candidate": {
+        "name": "good_repair_exception_applies",
+        "meaning": "true means the residential rental provider is not in breach of the duty to maintain the rented premises in good repair",
+        "inputs": [
+          "damage_caused_by_renter_failure",
+          "notice_given_under_section_78"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "damage_caused_by_renter_failure",
+              "value": true
+            },
+            {
+              "input": "notice_given_under_section_78",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L33, L36, L37, L39, L40",
+        "limitations": [
+          "the specific nature of the damage is not modeled",
+          "the definition of 'care' is not modeled",
+          "the requirement for 'suitably qualified person' in repairs is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "damage_caused_by_renter_failure"
+          },
+          {
+            "var": "notice_given_under_section_78"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1512,
+        "end": 2235,
+        "sha256": "5b49d4ecb30eab8eae1263ff2da99f0aa23d05c21ff26453d05ab8499379cb85",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L33",
+          "L36",
+          "L37",
+          "L39",
+          "L40"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_good_repair_exception_applies (arg_damage_caused_by_renter_failure arg_notice_given_under_section_78 : Bool) : Bool :=\n  (arg_damage_caused_by_renter_failure && arg_notice_given_under_section_78)\ntheorem candidate_good_repair_exception_applies_has_true_case : candidate_good_repair_exception_applies true true = true := by decide\ntheorem candidate_good_repair_exception_applies_has_false_case : candidate_good_repair_exception_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "68AA": {
+      "binding": {
+        "section": "68AA",
+        "text_sha256": "181fd5222d71d7211b557be1caa1fd23025a077e1e037f888e6c24bb2e0ba2f3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1865.68,
+            "prompt_sha256": "2b434da9b6d47911089c3819a15bf06851e51fd7bced4cb4e5bb8dd86c335655",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 777,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 148,
+            "load_duration_ns": 139159759
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_arrange_repairs",
+        "meaning": "true means the provider must immediately arrange for the repairs to be carried out",
+        "inputs": [
+          "notice_received"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_received",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L30, L31, L32, L33",
+        "limitations": [
+          "does not model the conditions under which notice is received",
+          "does not model the definition of 'urgent repairs'",
+          "does not model the process of issuing a request under section 72AA"
+        ]
+      },
+      "formula": {
+        "var": "notice_received"
+      },
+      "evidence": {
+        "start": 1834,
+        "end": 2087,
+        "sha256": "911fcb6c6200fd75730bc9b70fdc1ad7b2ec626e51dd4dfacf1283e7d303b4ed",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L30",
+          "L31",
+          "L32",
+          "L33"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_arrange_repairs (arg_notice_received : Bool) : Bool :=\n  arg_notice_received\ntheorem candidate_must_arrange_repairs_has_true_case : candidate_must_arrange_repairs true = true := by decide\ntheorem candidate_must_arrange_repairs_has_false_case : candidate_must_arrange_repairs false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "68A": {
+      "binding": {
+        "section": "68A",
+        "text_sha256": "0e70a5f9f6f2b9064f4b3db5edc0713ebf55c7b79bc7c0a8ae36125f91b01a6e"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5270.65,
+            "prompt_sha256": "af8c622b925fb27908b9a901e98dedb16aeda8ebd7a77cc7755788d3482955d2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1225,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 400,
+            "load_duration_ns": 135372926
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4907.54,
+            "prompt_sha256": "c7038e7955546629f30910c631a45bc5c143de568513ccf0b202d97c55a6fb49",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1242,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 346,
+            "load_duration_ns": 138467872
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5529.15,
+            "prompt_sha256": "2f59094b0c902fc43ac4ce66caf9536b5afa4c777736b8b38fc255d7ea3dde4e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1241,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 400,
+            "load_duration_ns": 132600504
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    }
+  }
+}

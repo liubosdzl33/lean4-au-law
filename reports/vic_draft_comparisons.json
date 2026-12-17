@@ -41,6 +41,13 @@
       "generated_tokens": 5538,
       "model_elapsed_ms": 77559.32,
       "missing_usage_attempts": 1
+    },
+    "maintenance": {
+      "recorded_attempts": 6,
+      "prompt_tokens": 6118,
+      "generated_tokens": 1682,
+      "model_elapsed_ms": 22484.67,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -53,6 +60,11 @@
       "source": "provision",
       "section": "64",
       "status": "failed"
+    },
+    {
+      "source": "maintenance",
+      "section": "68A",
+      "status": "failed"
     }
   ],
   "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
@@ -63,7 +75,8 @@
     "rent_orders": "bb40f0102513b720bf2363bcd9254efc6408c9323b96323ed896b19fc4cf317b",
     "utilities": "ab8a4070652f66c0c68e413764b6030bf559b2bc694a8df70f02e58fa1f142c4",
     "duties": "cea196ae4cb6b04b908393e4d6e7920b1bf05b41c5f38609bb73771369b7fc68",
-    "provision": "3571a8035dca3d9604c28a121df77d33050825b75d87a5b05b25540546c8a4d6"
+    "provision": "3571a8035dca3d9604c28a121df77d33050825b75d87a5b05b25540546c8a4d6",
+    "maintenance": "0e2911d3b7f9a202b94ffe43291336cb22794571878097f4d630fa51fd13c446"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -71,7 +84,8 @@
     "ResidentialTenanciesRentOrders": "a874a213b9ae13a541c317b0befd077de8812ca564427f7aad8d259acd28554a",
     "ResidentialTenancyUtilities": "d1fc955377ad78fc669199e19b9d59c10cf5081aa83c056e3f2da964e1905857",
     "ResidentialTenancyDuties": "5e17ca82f6cf6526d1d238ebb8ea62c4109ac64e2a5ea338cc87e7e70424e921",
-    "ResidentialTenancyProvision": "bd09dc9f106c8dc284649e3ca32c158183310c35b3315288cb698be08f6f355b"
+    "ResidentialTenancyProvision": "bd09dc9f106c8dc284649e3ca32c158183310c35b3315288cb698be08f6f355b",
+    "ResidentialTenancyMaintenance": "20aa9036b2cab2a6791143b5c48318f110280648e829829715052ddba6f2ce56"
   },
   "comparisons": [
     {
@@ -1166,6 +1180,39 @@
           "lean_reference": true
         }
       ]
+    },
+    {
+      "source": "maintenance",
+      "section": "67",
+      "assumptions": "During the agreement, compare the reasonable-steps duty with actual enjoyment.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "steps": true,
+            "enjoyment": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "maintenance",
+      "section": "68",
+      "assumptions": "Renter failure means failure to ensure care was taken to avoid damage.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "maintenance",
+      "section": "68AA",
+      "assumptions": "Notice means a request under section 68AA(3).",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
     }
   ]
 }

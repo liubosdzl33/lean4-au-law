@@ -78,6 +78,7 @@ jobs:
           python3 tools/check_victoria_utilities.py --check --verify-lean
           python3 tools/check_victoria_duties.py --check --verify-lean
           python3 tools/check_victoria_provision.py --check --verify-lean
+          python3 tools/check_victoria_maintenance.py --check --verify-lean
       - name: Check Victorian draft comparisons against Lean
         run: python3 -m tools.compare_victoria_drafts --check --verify-lean
       - name: Check subsection pilot evidence
@@ -152,6 +153,7 @@ jobs:
           python3 tools/draft_victoria.py --source utilities --check
           python3 tools/draft_victoria.py --source duties --check
           python3 tools/draft_victoria.py --source provision --check
+          python3 tools/draft_victoria.py --source maintenance --check
       - name: Check recorded draft comparisons
         run: |
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/pay_service.json --output reports/pay_service_bindings.json --check

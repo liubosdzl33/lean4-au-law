@@ -103,3 +103,23 @@ generated tokens in 77.56 seconds of model-call time. Section 65D's draft
 conflates the production trigger with manner and timing, and section 65F omits
 the records condition. Section 66's draft combines provider status with
 compliance conditions. The comparison report records the assumptions.
+
+
+## Quiet enjoyment and maintenance
+
+The [maintenance model](../LeanAuLaw/Victoria/ResidentialTenancyMaintenance.lean)
+covers selected rules in sections 67–68A. The
+[13 checks](vic_maintenance_checks.json) distinguish the good-repair exception
+from the separate suitability duty, and the prescribed-term route from
+electrical and gas fallback duties. A good-repair exception and unsuitable
+premises can coexist on the supplied findings. Section 68(1A) excludes
+prior knowledge, rent, age and character as qualifications to subsection (1).
+The model does not determine actual suitability, qualifications or calendar dates.
+
+
+Three maintenance drafts were compared. Section 68A failed validation and
+remains uncompared. Six attempts recorded 6,118 prompt tokens, 1,682 generated
+tokens and 22.48 seconds of model-call time. Section 67's draft requires actual
+quiet enjoyment as well as reasonable steps, while the screen tests the
+reasonable-steps duty. Sections 68 and 68AA agree on the restricted findings
+recorded in the comparison report.

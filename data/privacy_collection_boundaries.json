@@ -1,0 +1,57 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "source_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+  "extractor_version": 5,
+  "sections": {
+    "3": {
+      "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 3 Australian Privacy Principle 3—collection of solicited personal information",
+      "text_sha256": "da777ec082edb3580614f9b8a7132702368fce2e63989dce41172331e7f29060",
+      "clauses": {
+        "3.1": "f3f1d2d397edc351b2e1880054ab979e7811a084aff42e45eaf91013ef348750",
+        "3.2": "e3bd2193aee17204001ac8e99f845290144dd96746841b9605d5c0ff4cfdde67",
+        "3.3": "6093e17a15a58e2261b187a5b8c295f50eb10346dd70b16ae6a95870fbd21391",
+        "3.4": "fd11a3935cf2ac17235a94cbbd7d14aced2ccf48335c248c2d42ab7c9728da0c",
+        "3.5": "c6117386ea34dd0acf4ea8a6d18e70328c0af5d48c1dd423a4b1200d7637689f",
+        "3.6": "d071c69011fe8ffa8720a6887c40cbbeacf32a166fc08a194f96bb9743b585f8",
+        "3.7": "49d220466d17a13df92843a4da423f86fb7a794ff191ffb1303c453864278c94"
+      }
+    },
+    "4": {
+      "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 4 Australian Privacy Principle 4—dealing with unsolicited personal information",
+      "text_sha256": "e1f768d0d2a9a8c7bbfabf3f022dae795a9566d858ec151b02e2cf4da4cbe7d2",
+      "clauses": {
+        "4.1": "469d448b22aff99d9b768ffdf331ef0204eea4371d264238dc9deefbd8b80b2a",
+        "4.2": "5bad6eadd7db127a61f0c52a8a71176e7c6fd6257511bf2989c2cc50e5aaa6e2",
+        "4.3": "f9a87805809fa2089ccb9d221ed6c746f21939760f70d783becb1c2b9d251f78",
+        "4.4": "a4dd9c9208094108476b0e7448a20ed41b8dcdcfc9ae841b13958906d8455924"
+      }
+    },
+    "5": {
+      "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 2 — Collection of personal information / section 5 Australian Privacy Principle 5—notification of the collection of personal information",
+      "text_sha256": "93b45b5d0506cb5619e27020c60e4295f268a378dadb3af0d972ab4b1322ad66",
+      "clauses": {
+        "5.1": "2bc649ed125d3b858c545f9cef0fc36f1e90de3ea5a073317b2bd002aadd9cef",
+        "5.2": "6f6851bb2bef64dc6df01c9fae692d01bd59fe097686be1401d30500e08c88f9"
+      }
+    },
+    "6": {
+      "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 6 Australian Privacy Principle 6—use or disclosure of personal information",
+      "text_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+      "clauses": {
+        "6.1": "4293f1f3d2d8885317bc52d0640098cf8179e456b5f0a505fdd12260cab8438f",
+        "6.2": "852dd11b7602a8f839812bc644f76ca581b3ad4a49deca85d755ad4d97ea5c1a",
+        "6.3": "292954f8197761fcb211e340f65ecf058163cd5c1c10810b46ca52e36b4abba9",
+        "6.4": "4556d47f66eaf0926c8137d617471532b9d41ccdd078bc892b50139c9b4f4f6f",
+        "6.5": "b52b2796a2f1e0721db12a6b308453812b62706cd06c5cb1af283a08fbe4c047",
+        "6.6": "f99ff326be852a898ba9c0e235d3d3b013cf248441d001030d6683f3943239ab",
+        "6.7": "a8b9b4fd1adf5771da370a6855c8ab930c27daa8fd5e37aede5b6908f5abb529"
+      }
+    }
+  }
+}

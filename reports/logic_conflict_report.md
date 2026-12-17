@@ -3947,3 +3947,13 @@ The [APP 12 and 13 model](../docs/PRIVACY_ACCESS_CORRECTION.md) adds
 correction and notification. The [draft comparisons](privacy_access_comparisons.json)
 found differences in clauses 13.2 and 13.4 under the stated bindings.
 These are encoding differences and do not establish a conflict in the Act.
+
+
+## Privacy collection and use
+
+The [APP 3–6 model](../docs/PRIVACY_COLLECTION_USE.md) adds 24 configured
+checks of collection, notice and secondary-use conditions. The
+[comparisons](privacy_collection_comparisons.json) find differences in
+six of the ten targeted drafts under the recorded bindings. These include
+mis-scoped alternatives in 3.1, 6.1 and 6.7. The checks concern supplied
+findings and do not establish a conflict in the legislation.

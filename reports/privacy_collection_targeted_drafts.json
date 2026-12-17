@@ -1,0 +1,907 @@
+{
+  "config": {
+    "source_key": "privacy-act-1988",
+    "version_id": "C2026C00555",
+    "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+    "model": "qwen3:8b",
+    "jobs": {
+      "3.1": "When may an agency collect non-sensitive information under 3.1? Model the basis only.",
+      "3.2": "When may an organisation collect non-sensitive information under 3.2? Model the basis only.",
+      "3.3": "When does the consent route permit sensitive collection under 3.3(a)?",
+      "3.6": "When may an organisation collect from someone other than the individual under 3.6?",
+      "4.3": "When does the destruction rule in 4.3 apply? Model the trigger only.",
+      "5.1": "When must the entity take reasonable notification steps under 5.1?",
+      "6.1": "When is secondary use or disclosure permitted by 6.1? Assume no other exception.",
+      "6.2": "When does the reasonable expectation route in 6.2(a) apply?",
+      "6.3": "When does the disclosure ground in 6.3 apply?",
+      "6.7": "When does 6.7 exclude an organisation's use or disclosure?"
+    }
+  },
+  "drafts": {
+    "3.1": {
+      "binding": {
+        "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+        "clause_sha256": "f3f1d2d397edc351b2e1880054ab979e7811a084aff42e45eaf91013ef348750"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1798.29,
+            "prompt_sha256": "96a99fd47975545fe4c555674edebdafc53997c71dd71522e24e81d5ce502303",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 347,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 135610713
+          }
+        }
+      ],
+      "candidate": {
+        "name": "collect_non_sensitive",
+        "meaning": "true means the information is reasonably necessary for, or directly related to, one or more of the entity’s functions or activities",
+        "inputs": [
+          "reasonably_necessary",
+          "directly_related"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonably_necessary",
+              "value": true
+            },
+            {
+              "input": "directly_related",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "reasonably_necessary",
+              "value": true
+            },
+            {
+              "input": "directly_related",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "reasonably necessary is determined by the context and purpose of collection",
+          "directly related is subject to interpretation based on the entity’s functions or activities"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "reasonably_necessary"
+              },
+              {
+                "var": "directly_related"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "reasonably_necessary"
+              },
+              {
+                "var": "directly_related"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 247,
+        "sha256": "f3f1d2d397edc351b2e1880054ab979e7811a084aff42e45eaf91013ef348750",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_collect_non_sensitive (arg_reasonably_necessary arg_directly_related : Bool) : Bool :=\n  ((arg_reasonably_necessary && arg_directly_related) || (arg_reasonably_necessary && arg_directly_related))\ntheorem candidate_collect_non_sensitive_has_true_case : candidate_collect_non_sensitive true true = true := by decide\ntheorem candidate_collect_non_sensitive_has_false_case : candidate_collect_non_sensitive false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "3.2": {
+      "binding": {
+        "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+        "clause_sha256": "e3bd2193aee17204001ac8e99f845290144dd96746841b9605d5c0ff4cfdde67"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1167.53,
+            "prompt_sha256": "68cb55a4fdd05e102d081a77f05d02fb475605e91cda100588c18f47797470c9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 348,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 98,
+            "load_duration_ns": 127355240
+          }
+        }
+      ],
+      "candidate": {
+        "name": "collect_non_sensitive",
+        "meaning": "true means the organisation collects non-sensitive information that is reasonably necessary for one or more of its functions or activities.",
+        "inputs": [
+          "reasonably_necessary"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonably_necessary",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "reasonably_necessary is determined by the context and purpose of collection, which is not explicitly modeled here."
+        ]
+      },
+      "formula": {
+        "var": "reasonably_necessary"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 228,
+        "sha256": "31966212b046cccdbcaebbd8f95a9fbe8c8f44ef3d2d9717fb934b5669756171",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_collect_non_sensitive (arg_reasonably_necessary : Bool) : Bool :=\n  arg_reasonably_necessary\ntheorem candidate_collect_non_sensitive_has_true_case : candidate_collect_non_sensitive true = true := by decide\ntheorem candidate_collect_non_sensitive_has_false_case : candidate_collect_non_sensitive false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "3.3": {
+      "binding": {
+        "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+        "clause_sha256": "6093e17a15a58e2261b187a5b8c295f50eb10346dd70b16ae6a95870fbd21391"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2936.97,
+            "prompt_sha256": "516db3aef7eff732055a9a800f67e9d09b77bb8e2bdf33217639220075e8fc98",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 416,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 264,
+            "load_duration_ns": 128468587
+          },
+          "error": "formula must reference every declared input; unused inputs: ['information_directly_related_to_functions']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3969.63,
+            "prompt_sha256": "112612f734e3b91cb154bf86b29e79569831ccf82e6334a36a78d97f65a4c3e0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 671,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 228,
+            "load_duration_ns": 134555825
+          }
+        }
+      ],
+      "candidate": {
+        "name": "consent_route_permits_sensitive_collection",
+        "meaning": "true means the consent route permits sensitive collection under 3.3(a) as defined.",
+        "inputs": [
+          "consent_given",
+          "entity_is_agency",
+          "information_reasonably_necessary_for_functions",
+          "entity_is_organisation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consent_given",
+              "value": true
+            },
+            {
+              "input": "entity_is_agency",
+              "value": true
+            },
+            {
+              "input": "information_reasonably_necessary_for_functions",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "consent_given",
+              "value": true
+            },
+            {
+              "input": "entity_is_organisation",
+              "value": true
+            },
+            {
+              "input": "information_reasonably_necessary_for_functions",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "reasonably_necessary is not quantified",
+          "directly_related_to_functions is not defined",
+          "entity_is_agency or entity_is_organisation may overlap",
+          "consent_given is not qualified",
+          "information_directly_related_to_functions is unmodeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "consent_given"
+              },
+              {
+                "var": "entity_is_agency"
+              },
+              {
+                "var": "information_reasonably_necessary_for_functions"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "consent_given"
+              },
+              {
+                "var": "entity_is_organisation"
+              },
+              {
+                "var": "information_reasonably_necessary_for_functions"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 310,
+        "sha256": "1b71e452644022f7ab19dfb315ee906fc502379edb62d20f242b3b1329bd2426",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_consent_route_permits_sensitive_collection (arg_consent_given arg_entity_is_agency arg_information_reasonably_necessary_for_functions arg_entity_is_organisation : Bool) : Bool :=\n  ((arg_consent_given && arg_entity_is_agency && arg_information_reasonably_necessary_for_functions) || (arg_consent_given && arg_entity_is_organisation && arg_information_reasonably_necessary_for_functions))\ntheorem candidate_consent_route_permits_sensitive_collection_has_true_case : candidate_consent_route_permits_sensitive_collection true false true true = true := by decide\ntheorem candidate_consent_route_permits_sensitive_collection_has_false_case : candidate_consent_route_permits_sensitive_collection false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "3.6": {
+      "binding": {
+        "provision_key": "v3:194a90b519067cd07b01a112b720e6be36ee59ba6eb54c8ef7c334e226be64f7",
+        "clause_sha256": "d071c69011fe8ffa8720a6887c40cbbeacf32a166fc08a194f96bb9743b585f8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1673.8,
+            "prompt_sha256": "b1e2a5837c99ee78fd07f04f0b09b5eacbe1607234fc52d241cd2b33b69371d9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 419,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 131264384
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_collect_from_third_party",
+        "meaning": "true means the organisation is allowed to collect personal information from someone other than the individual",
+        "inputs": [
+          "consent_given",
+          "legal_authority",
+          "unreasonable_or_impracticable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consent_given",
+              "value": true
+            },
+            {
+              "input": "legal_authority",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "unreasonable_or_impracticable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "consent type and scope not modeled",
+          "specific law not modeled",
+          "definition of unreasonable or impracticable not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "consent_given"
+              },
+              {
+                "var": "legal_authority"
+              }
+            ]
+          },
+          {
+            "var": "unreasonable_or_impracticable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 137,
+        "end": 464,
+        "sha256": "4b8408aa7b06f74842f6bba4f89f9d73246b9622ac93e3cdf5c583c9abd52c17",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_collect_from_third_party (arg_consent_given arg_legal_authority arg_unreasonable_or_impracticable : Bool) : Bool :=\n  ((arg_consent_given && arg_legal_authority) || arg_unreasonable_or_impracticable)\ntheorem candidate_can_collect_from_third_party_has_true_case : candidate_can_collect_from_third_party false false true = true := by decide\ntheorem candidate_can_collect_from_third_party_has_false_case : candidate_can_collect_from_third_party false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "4.3": {
+      "binding": {
+        "provision_key": "v3:cad8aabca620b6f4a4f8e0ee52bb319cdcd3e117298e29b6e094c036f1600701",
+        "clause_sha256": "f9a87805809fa2089ccb9d221ed6c746f21939760f70d783becb1c2b9d251f78"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1670.52,
+            "prompt_sha256": "b704132f094e0d90b54b4f18ceaf9f80e33ecb3f07b8abc2bc3c063a54962de5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 380,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 156,
+            "load_duration_ns": 128275428
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_destruction_rule_applies",
+        "meaning": "true means the destruction rule in 4.3 applies",
+        "inputs": [
+          "could_not_have_collected",
+          "not_in_commonwealth_record"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "could_not_have_collected",
+              "value": true
+            },
+            {
+              "input": "not_in_commonwealth_record",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "reasonableness is not modeled as a separate input",
+          "lawfulness is not modeled as a separate input",
+          "practicability is not modeled as a separate input"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "could_not_have_collected"
+          },
+          {
+            "var": "not_in_commonwealth_record"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 8,
+        "end": 171,
+        "sha256": "494ec33e9667f9090aa8db1a012117da91335d81a59dc228d8f2a7081c9ddfbc",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_destruction_rule_applies (arg_could_not_have_collected arg_not_in_commonwealth_record : Bool) : Bool :=\n  (arg_could_not_have_collected && arg_not_in_commonwealth_record)\ntheorem candidate_gate_destruction_rule_applies_has_true_case : candidate_gate_destruction_rule_applies true true = true := by decide\ntheorem candidate_gate_destruction_rule_applies_has_false_case : candidate_gate_destruction_rule_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "5.1": {
+      "binding": {
+        "provision_key": "v3:0f93cc0783e92199d5243860068b498d6a310c3582982eeac50022bcb4c78059",
+        "clause_sha256": "2bc649ed125d3b858c545f9cef0fc36f1e90de3ea5a073317b2bd002aadd9cef"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1528.12,
+            "prompt_sha256": "c8df6d549a9c724965684e69f8ac5822af5c1abcdd323ba4022cf82002694c4b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 396,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 138,
+            "load_duration_ns": 129812735
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_take_reasonable_notification_steps",
+        "meaning": "true means the entity is required to notify the individual as per the reasonable steps in 5.1",
+        "inputs": [
+          "notice_given",
+          "collection_practicable",
+          "reasonable_steps_defined"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": false
+            },
+            {
+              "input": "collection_practicable",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "reasonable_steps_defined",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "reasonableness is not quantified",
+          "context of 'practicable' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "notice_given"
+                }
+              },
+              {
+                "var": "collection_practicable"
+              }
+            ]
+          },
+          {
+            "var": "reasonable_steps_defined"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 424,
+        "sha256": "2bc649ed125d3b858c545f9cef0fc36f1e90de3ea5a073317b2bd002aadd9cef",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_take_reasonable_notification_steps (arg_notice_given arg_collection_practicable arg_reasonable_steps_defined : Bool) : Bool :=\n  (((!arg_notice_given) && arg_collection_practicable) || arg_reasonable_steps_defined)\ntheorem candidate_must_take_reasonable_notification_steps_has_true_case : candidate_must_take_reasonable_notification_steps false false true = true := by decide\ntheorem candidate_must_take_reasonable_notification_steps_has_false_case : candidate_must_take_reasonable_notification_steps false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6.1": {
+      "binding": {
+        "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+        "clause_sha256": "4293f1f3d2d8885317bc52d0640098cf8179e456b5f0a505fdd12260cab8438f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2761.32,
+            "prompt_sha256": "8ed51bf3187f13b1d596f5333ca2fe20dd733ae65cda8426e7fa9cb52d176428",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 426,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 130352761
+          }
+        }
+      ],
+      "candidate": {
+        "name": "secondary_use_permitted",
+        "meaning": "true means the secondary use or disclosure is permitted under 6.1",
+        "inputs": [
+          "consent_given",
+          "subclause_6_2_applies",
+          "subclause_6_3_applies"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consent_given",
+              "value": true
+            },
+            {
+              "input": "subclause_6_2_applies",
+              "value": true
+            },
+            {
+              "input": "subclause_6_3_applies",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the requirements of Australian Privacy Principle 8",
+          "does not model the definition of personal information",
+          "does not model the definition of APP entity"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consent_given"
+          },
+          {
+            "var": "subclause_6_2_applies"
+          },
+          {
+            "var": "subclause_6_3_applies"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 411,
+        "sha256": "259e59599d5f9570f5081bc7043fcfbecba48231cff46482d1bf658442d8dd42",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_secondary_use_permitted (arg_consent_given arg_subclause_6_2_applies arg_subclause_6_3_applies : Bool) : Bool :=\n  (arg_consent_given && arg_subclause_6_2_applies && arg_subclause_6_3_applies)\ntheorem candidate_secondary_use_permitted_has_true_case : candidate_secondary_use_permitted true true true = true := by decide\ntheorem candidate_secondary_use_permitted_has_false_case : candidate_secondary_use_permitted false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6.2": {
+      "binding": {
+        "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+        "clause_sha256": "852dd11b7602a8f839812bc644f76ca581b3ad4a49deca85d755ad4d97ea5c1a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2408.19,
+            "prompt_sha256": "2c21d35d2727cb4cb57efa8846cb6659487eb5a7614261d647142266ccf5d274",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 558,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 127509074
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reasonable_expectation_route",
+        "meaning": "true means the individual would reasonably expect the APP entity to use or disclose the information for the secondary purpose",
+        "inputs": [
+          "sensitive_information",
+          "directly_related",
+          "not_sensitive_information",
+          "related"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "sensitive_information",
+              "value": true
+            },
+            {
+              "input": "directly_related",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "not_sensitive_information",
+              "value": true
+            },
+            {
+              "input": "related",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "the secondary purpose must be for a use or disclosure that is not otherwise prohibited",
+          "the expectation must be reasonable in the context of the primary purpose",
+          "the individual's expectation is not necessarily based on explicit communication"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "sensitive_information"
+              },
+              {
+                "var": "directly_related"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "not_sensitive_information"
+              },
+              {
+                "var": "related"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 112,
+        "end": 440,
+        "sha256": "15818f9e4e36159f3bc4a5f43763b9968095300da5f1042b32f401b22ffb8c7b",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reasonable_expectation_route (arg_sensitive_information arg_directly_related arg_not_sensitive_information arg_related : Bool) : Bool :=\n  ((arg_sensitive_information && arg_directly_related) || (arg_not_sensitive_information && arg_related))\ntheorem candidate_reasonable_expectation_route_has_true_case : candidate_reasonable_expectation_route false false true true = true := by decide\ntheorem candidate_reasonable_expectation_route_has_false_case : candidate_reasonable_expectation_route false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6.3": {
+      "binding": {
+        "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+        "clause_sha256": "292954f8197761fcb211e340f65ecf058163cd5c1c10810b46ca52e36b4abba9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2336.92,
+            "prompt_sha256": "8fbd34cf1689e6c10babb53867bad1f1db47cac84a4b7cc5eb96daf277eaecab",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 133149870
+          }
+        }
+      ],
+      "candidate": {
+        "name": "disclosure_ground_applies",
+        "meaning": "true means the disclosure ground in 6.3 applies",
+        "inputs": [
+          "agency_not_enforcement_body",
+          "information_biometric",
+          "recipient_enforcement_body",
+          "disclosure_complies_guidelines"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agency_not_enforcement_body",
+              "value": true
+            },
+            {
+              "input": "information_biometric",
+              "value": true
+            },
+            {
+              "input": "recipient_enforcement_body",
+              "value": true
+            },
+            {
+              "input": "disclosure_complies_guidelines",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'enforcement body'",
+          "does not model the definition of 'biometric information'",
+          "does not model the definition of 'biometric templates'",
+          "does not model the content of the guidelines"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agency_not_enforcement_body"
+          },
+          {
+            "var": "information_biometric"
+          },
+          {
+            "var": "recipient_enforcement_body"
+          },
+          {
+            "var": "disclosure_complies_guidelines"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 259,
+        "sha256": "557f00d0c7740caaa6c5def3b70ffabfb268f292df7fc3eda0395a53bb58c5c3",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_disclosure_ground_applies (arg_agency_not_enforcement_body arg_information_biometric arg_recipient_enforcement_body arg_disclosure_complies_guidelines : Bool) : Bool :=\n  (arg_agency_not_enforcement_body && arg_information_biometric && arg_recipient_enforcement_body && arg_disclosure_complies_guidelines)\ntheorem candidate_disclosure_ground_applies_has_true_case : candidate_disclosure_ground_applies true true true true = true := by decide\ntheorem candidate_disclosure_ground_applies_has_false_case : candidate_disclosure_ground_applies false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6.7": {
+      "binding": {
+        "provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+        "clause_sha256": "a8b9b4fd1adf5771da370a6855c8ab930c27daa8fd5e37aede5b6908f5abb529"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1957.58,
+            "prompt_sha256": "b6c1151bf30210bb8d096127ee3a0a70c23d5219c127bd0edbf1ed779d382ce7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 340,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 136382307
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excludes_use_or_disclosure",
+        "meaning": "true means the use or disclosure is excluded by 6.7",
+        "inputs": [
+          "purpose_direct_marketing",
+          "government_related_identifiers"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "purpose_direct_marketing",
+              "value": true
+            },
+            {
+              "input": "government_related_identifiers",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "purpose_direct_marketing",
+              "value": true
+            },
+            {
+              "input": "government_related_identifiers",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of direct marketing or government related identifiers",
+          "does not model the conditions under which the exclusion may be subject to other laws or exceptions"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "purpose_direct_marketing"
+              },
+              {
+                "var": "government_related_identifiers"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "purpose_direct_marketing"
+              },
+              {
+                "var": "government_related_identifiers"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 182,
+        "sha256": "a8b9b4fd1adf5771da370a6855c8ab930c27daa8fd5e37aede5b6908f5abb529",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excludes_use_or_disclosure (arg_purpose_direct_marketing arg_government_related_identifiers : Bool) : Bool :=\n  ((arg_purpose_direct_marketing && arg_government_related_identifiers) || (arg_purpose_direct_marketing && arg_government_related_identifiers))\ntheorem candidate_excludes_use_or_disclosure_has_true_case : candidate_excludes_use_or_disclosure true true = true := by decide\ntheorem candidate_excludes_use_or_disclosure_has_false_case : candidate_excludes_use_or_disclosure false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

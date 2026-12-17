@@ -1,0 +1,105 @@
+{
+  "model_sha256": "adbc94a0c28708ed3473216c8ca60f9f3a76669d3c78c3fbedca9391e3d32dfb",
+  "pins_sha256": "fb40a14143f354ed98e8125483212b1fc24133c5628e5dfaeb83ee7aadb40fe7",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "checks": [
+    {
+      "name": "sensitive-exceptions",
+      "assignments": 354,
+      "scope": "All singletons, pairs, triples and all true for both entities."
+    },
+    {
+      "name": "collection-basis",
+      "assignments": 64
+    },
+    {
+      "name": "secondary-grounds",
+      "assignments": 512
+    },
+    {
+      "name": "solicited-collection",
+      "assignments": 32
+    },
+    {
+      "name": "unsolicited-assessment",
+      "assignments": 4
+    },
+    {
+      "name": "assessment-use",
+      "assignments": 4
+    },
+    {
+      "name": "destruction-rule",
+      "assignments": 4
+    },
+    {
+      "name": "destruction-due",
+      "assignments": 32
+    },
+    {
+      "name": "destruction-action",
+      "assignments": 16
+    },
+    {
+      "name": "deidentification-action",
+      "assignments": 4
+    },
+    {
+      "name": "written-note",
+      "assignments": 4
+    },
+    {
+      "name": "later-apps",
+      "assignments": 8
+    },
+    {
+      "name": "notice-timing",
+      "assignments": 8
+    },
+    {
+      "name": "notice-matter",
+      "assignments": 8
+    },
+    {
+      "name": "notice-steps",
+      "assignments": 4
+    },
+    {
+      "name": "note-required",
+      "assignments": 2
+    },
+    {
+      "name": "related-body",
+      "assignments": 4
+    },
+    {
+      "name": "purpose-match",
+      "assignments": 16
+    },
+    {
+      "name": "direct-collection",
+      "assignments": 32
+    },
+    {
+      "name": "secondary-permission",
+      "assignments": 512
+    },
+    {
+      "name": "biometric-disclosure",
+      "assignments": 32
+    },
+    {
+      "name": "deidentification",
+      "assignments": 8
+    },
+    {
+      "name": "related-purpose-ground",
+      "assignments": 16
+    },
+    {
+      "name": "notification-matters",
+      "assignments": 1280
+    }
+  ],
+  "limits": "Supplied legal findings; finite checks do not establish legal fidelity."
+}

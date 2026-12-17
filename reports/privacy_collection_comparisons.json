@@ -1,0 +1,198 @@
+{
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "model_sha256": "adbc94a0c28708ed3473216c8ca60f9f3a76669d3c78c3fbedca9391e3d32dfb",
+  "pins_sha256": "fb40a14143f354ed98e8125483212b1fc24133c5628e5dfaeb83ee7aadb40fe7",
+  "drafts_sha256": "69e6203b6a7a3004c07789e60524dbdff178b3f0493bdcccde5035d4a226cea2",
+  "comparisons": [
+    {
+      "clause": "3.1",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "Agency, non-sensitive information. Necessity and direct relation are alternatives.",
+      "counterexamples": [
+        {
+          "findings": {
+            "necessary": false,
+            "related": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "necessary": true,
+            "related": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "3.2",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Organisation, non-sensitive information. Compare the basis only.",
+      "counterexamples": []
+    },
+    {
+      "clause": "3.3",
+      "assignments": 16,
+      "differences": 1,
+      "assumptions": "Compare only the consent route. Direct relation is an additional agency alternative.",
+      "counterexamples": [
+        {
+          "findings": {
+            "consent": true,
+            "agency": true,
+            "necessary": false,
+            "related": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "3.6",
+      "assignments": 8,
+      "differences": 1,
+      "assumptions": "Assume an organisation collecting from someone other than the individual.",
+      "counterexamples": [
+        {
+          "findings": {
+            "consent": true,
+            "authority": true,
+            "unreasonable": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "4.3",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Compare the trigger, before the lawful and reasonable action conditions.",
+      "counterexamples": []
+    },
+    {
+      "clause": "5.1",
+      "assignments": 8,
+      "differences": 1,
+      "assumptions": "Assume collection and the statutory time. Interpret reasonable_steps_defined as reasonable steps taken.",
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": false,
+            "practicable": true,
+            "steps": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "6.1",
+      "assignments": 8,
+      "differences": 6,
+      "assumptions": "Assume an agency's secondary disclosure of held information within APP 6.",
+      "counterexamples": [
+        {
+          "findings": {
+            "consent": false,
+            "ground62": false,
+            "ground63": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "consent": false,
+            "ground62": true,
+            "ground63": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "consent": false,
+            "ground62": true,
+            "ground63": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "consent": true,
+            "ground62": false,
+            "ground63": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "consent": true,
+            "ground62": false,
+            "ground63": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "6.2",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "Assume reasonable expectation; compare paragraph 6.2(a) only.",
+      "counterexamples": []
+    },
+    {
+      "clause": "6.3",
+      "assignments": 16,
+      "differences": 0,
+      "assumptions": "Assume the APP entity is an agency and the action is disclosure.",
+      "counterexamples": []
+    },
+    {
+      "clause": "6.7",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "Assume an organisation and the relevant use or disclosure. Either exception can apply.",
+      "counterexamples": [
+        {
+          "findings": {
+            "marketing": false,
+            "identifier": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "marketing": true,
+            "identifier": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ],
+  "uncompared": [],
+  "usage": {
+    "attempts": 11,
+    "missing_usage": 0,
+    "prompt_tokens": 4701,
+    "generated_tokens": 1956,
+    "elapsed_ms": 24208.87
+  },
+  "limits": "Finite supplied bindings do not establish legal fidelity. Drafts remain unreviewed."
+}

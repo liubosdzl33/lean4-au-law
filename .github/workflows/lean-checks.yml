@@ -38,6 +38,8 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check criminal hearsay source links
+        run: python3 tools/check_review_spec_links.py data/review_specs/evidence_crim_*.json
       - name: Check Fair Work wage source links
         run: python3 tools/check_review_spec_links.py data/review_specs/fw_wage_*.json
       - name: Check privacy direction source links

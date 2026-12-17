@@ -29618,6 +29618,98 @@
               "sha256": "7fb31bf71f02e9fd4589b11eb375d71ef9e24ea2b6ebb5e02e1c6830bee11a18"
             }
           }
+        },
+        "65": {
+          "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+          "text_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+          "passages": {
+            "65": {
+              "start": 0,
+              "end": 4063,
+              "sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3"
+            },
+            "65(1)": {
+              "start": 58,
+              "end": 212,
+              "sha256": "443e40a8639bb6a63fe42367a5231e97fd7316679c22474fa15f63121764183c"
+            },
+            "65(2)": {
+              "start": 213,
+              "end": 1002,
+              "sha256": "f4aa8e48027400aaac178fd1f02b8fa376dee51410c4d266c714eb74e2ad99db"
+            },
+            "65(3)": {
+              "start": 1003,
+              "end": 1501,
+              "sha256": "d24c077fc87b1af60c0c0d2bfc847cd2391c8f1004bd97fa42c988c267901b28"
+            },
+            "65(4)": {
+              "start": 1502,
+              "end": 1918,
+              "sha256": "b300f432e53384ee314f31d22ec04631ff2e2cc1ba599a919169ca2c40d86a5b"
+            },
+            "65(5)": {
+              "start": 1919,
+              "end": 2280,
+              "sha256": "447042142f1343e52c1077ac87c4830ef9c597007a1c5e89e277cf6dcb34bcd9"
+            },
+            "65(6)": {
+              "start": 2281,
+              "end": 2761,
+              "sha256": "312945f7b92a7d759956b0828303b2c0ebfaedc379bd1c6dbeaa8d46f17c9ff0"
+            },
+            "65(7)": {
+              "start": 2762,
+              "end": 3135,
+              "sha256": "d332c8c2625e6b702596affa19c70ab67aa0c111dbc372371c3a82d3d011569b"
+            },
+            "65(8)": {
+              "start": 3136,
+              "end": 3637,
+              "sha256": "b242a6a6fd8610874b8cbb84461ae826763d9b1cc0b5d93e51ed53a759655367"
+            },
+            "65(9)": {
+              "start": 3638,
+              "end": 4063,
+              "sha256": "92994ecec2115b80f063fc9492833a663aef9fdaeb02a61e536af9583afa1a45"
+            }
+          }
+        },
+        "66": {
+          "provision_key": "v3:58b4be951ac353fea465e36018e9c60180cd5931f4bd186908295c9a2be53e59",
+          "text_sha256": "a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f",
+          "passages": {
+            "66": {
+              "start": 0,
+              "end": 1762,
+              "sha256": "a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f"
+            },
+            "66(1)": {
+              "start": 54,
+              "end": 204,
+              "sha256": "1f37fb7152a45ab326334fc4ae3ffe203870072813042ef05bbd3dafd11abcb2"
+            },
+            "66(2)": {
+              "start": 205,
+              "end": 596,
+              "sha256": "505698b0a3e67c38d098492ff570ebaeaefe9122c8489a7c538525b42f47ad24"
+            },
+            "66(2A)": {
+              "start": 597,
+              "end": 1128,
+              "sha256": "b9edd1d6b1a257e52ff6be51e7cc1e81146216a198c455f3fbfda95ea9a36a27"
+            },
+            "66(3)": {
+              "start": 1129,
+              "end": 1462,
+              "sha256": "6a046031553ab1d5e876cf9e8542329fc7bc75bf1c7723913222849d7f5d82fe"
+            },
+            "66(4)": {
+              "start": 1463,
+              "end": 1762,
+              "sha256": "768ecb4e8408fe08d064ac6c1b9486059837759e29cfd7fc4c3b9ab6107b9760"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -29767,6 +29859,51 @@
         ],
         "evidence_partial_consent_bar": [
           "83(3)"
+        ],
+        "ev_crim_unavailable": [
+          "65(1)"
+        ],
+        "ev_crim_firsthand": [
+          "65(2)"
+        ],
+        "ev_crim_prior_proceeding": [
+          "65(3)"
+        ],
+        "ev_crim_other_defendant_bar": [
+          "65(4)"
+        ],
+        "ev_crim_deemed_opportunity": [
+          "65(5)"
+        ],
+        "ev_crim_authenticated_record": [
+          "65(6)"
+        ],
+        "ev_crim_interest_examples": [
+          "65(7)"
+        ],
+        "ev_crim_defendant_witness": [
+          "65(8)"
+        ],
+        "ev_crim_defendant_document": [
+          "65(8)"
+        ],
+        "ev_crim_response": [
+          "65(9)"
+        ],
+        "ev_crim_available": [
+          "66(1)"
+        ],
+        "ev_crim_called": [
+          "66(2)"
+        ],
+        "ev_crim_freshness_factors": [
+          "66(2A)"
+        ],
+        "ev_crim_prosecutor_bar": [
+          "66(3)"
+        ],
+        "ev_crim_document_bar": [
+          "66(4)"
         ]
       }
     },

@@ -149763,6 +149763,528 @@
       "excerpt_sha256": "ada287483ab3ab52df6b31c948e9304128a2b8468db6fc3ad57376364117176f",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages / section 2.12A Employee authorised deductions—authorisation requirements / subsection (3)"
+    },
+    {
+      "id": "ev_crim_unavailable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 65 applies in a criminal proceeding if the maker is unavailable about the asserted fact.",
+      "boolean_inputs": [
+        "criminal",
+        "makerUnavailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "makerUnavailable"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "65",
+      "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (1)"
+    },
+    {
+      "id": "ev_crim_firsthand",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The witness must have perceived the representation and one of the four paragraph conditions must hold.",
+      "boolean_inputs": [
+        "witnessPerceived",
+        "duty",
+        "whenOrShortlyAfter",
+        "unlikelyFabrication",
+        "highlyProbableReliable",
+        "againstInterestAtTime",
+        "likelyReliable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "witnessPerceived"
+          },
+          {
+            "or": [
+              {
+                "var": "duty"
+              },
+              {
+                "and": [
+                  {
+                    "var": "whenOrShortlyAfter"
+                  },
+                  {
+                    "var": "unlikelyFabrication"
+                  }
+                ]
+              },
+              {
+                "var": "highlyProbableReliable"
+              },
+              {
+                "and": [
+                  {
+                    "var": "againstInterestAtTime"
+                  },
+                  {
+                    "var": "likelyReliable"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "65",
+      "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (2)"
+    },
+    {
+      "id": "ev_crim_prior_proceeding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prior proceeding representation qualifies if this defendant cross-examined or had a reasonable opportunity.",
+      "boolean_inputs": [
+        "givenInProceeding",
+        "defendantCrossExamined",
+        "reasonableOpportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenInProceeding"
+          },
+          {
+            "or": [
+              {
+                "var": "defendantCrossExamined"
+              },
+              {
+                "var": "reasonableOpportunity"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "65",
+      "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (3)"
+    },
+    {
+      "id": "ev_crim_other_defendant_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prior proceeding evidence cannot be used against a defendant lacking cross-examination and reasonable opportunity.",
+      "boolean_inputs": [
+        "multipleDefendants",
+        "admittedUnder3",
+        "didNotCross",
+        "noReasonableOpportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleDefendants"
+          },
+          {
+            "var": "admittedUnder3"
+          },
+          {
+            "var": "didNotCross"
+          },
+          {
+            "var": "noReasonableOpportunity"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "65",
+      "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (4)"
+    },
+    {
+      "id": "ev_crim_deemed_opportunity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absence with reasonable ability to attend and cross-examine is deemed a reasonable opportunity.",
+      "boolean_inputs": [
+        "absent",
+        "couldReasonablyAttend",
+        "couldCrossIfPresent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "absent"
+          },
+          {
+            "var": "couldReasonablyAttend"
+          },
+          {
+            "var": "couldCrossIfPresent"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "65",
+      "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (5)"
+    },
+    {
+      "id": "ev_crim_authenticated_record",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A transcript or recording authenticated by an authorised source may adduce the making of a subsection (3) representation.",
+      "boolean_inputs": [
+        "transcriptOrRecording",
+        "authenticatedByRecipient",
+        "authenticatedByOfficer",
+        "authenticatedByProducer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transcriptOrRecording"
+          },
+          {
+            "or": [
+              {
+                "var": "authenticatedByRecipient"
+              },
+              {
+                "var": "authenticatedByOfficer"
+              },
+              {
+                "var": "authenticatedByProducer"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "65",
+      "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (6)"
+    },
+    {
+      "id": "ev_crim_interest_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These are non-exhaustive examples of a representation against the maker’s interests.",
+      "boolean_inputs": [
+        "damagesLiability",
+        "unconvictedOffence",
+        "reputationDamage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "damagesLiability"
+          },
+          {
+            "var": "unconvictedOffence"
+          },
+          {
+            "var": "reputationDamage"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "65",
+      "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (7)"
+    },
+    {
+      "id": "ev_crim_defendant_witness",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A defendant may adduce evidence of the representation through a person who perceived it.",
+      "boolean_inputs": [
+        "adducedByDefendant",
+        "witnessPerceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adducedByDefendant"
+          },
+          {
+            "var": "witnessPerceived"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "65",
+      "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (8)"
+    },
+    {
+      "id": "ev_crim_defendant_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A defendant-tendered document may contain the representation or one reasonably necessary to understand it.",
+      "boolean_inputs": [
+        "documentTenderedByDefendant",
+        "containsRepresentation",
+        "necessaryToUnderstand"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "documentTenderedByDefendant"
+          },
+          {
+            "or": [
+              {
+                "var": "containsRepresentation"
+              },
+              {
+                "var": "necessaryToUnderstand"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "65",
+      "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (8)"
+    },
+    {
+      "id": "ev_crim_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After a defendant’s representation is admitted, another party may adduce a perceived representation about the same matter.",
+      "boolean_inputs": [
+        "defendantEvidenceAdmitted",
+        "otherRepresentationSameMatter",
+        "otherParty",
+        "witnessPerceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defendantEvidenceAdmitted"
+          },
+          {
+            "var": "otherRepresentationSameMatter"
+          },
+          {
+            "var": "otherParty"
+          },
+          {
+            "var": "witnessPerceived"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "65",
+      "provision_key": "v3:fe389102fc08691e7cc2dce87cf6111666db71a4a0786283a8684bb889658249",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (9)"
+    },
+    {
+      "id": "ev_crim_available",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 66 applies in a criminal proceeding if the maker is available about the asserted fact.",
+      "boolean_inputs": [
+        "criminal",
+        "makerAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "makerAvailable"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "66",
+      "provision_key": "v3:58b4be951ac353fea465e36018e9c60180cd5931f4bd186908295c9a2be53e59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (1)"
+    },
+    {
+      "id": "ev_crim_called",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The maker must be called or to be called, the evidence must come from the maker or a perceiver, and the fact must have been fresh when the representation was made.",
+      "boolean_inputs": [
+        "makerCalled",
+        "makerToBeCalled",
+        "makerGivesEvidence",
+        "witnessPerceived",
+        "freshWhenMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "makerCalled"
+              },
+              {
+                "var": "makerToBeCalled"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "makerGivesEvidence"
+              },
+              {
+                "var": "witnessPerceived"
+              }
+            ]
+          },
+          {
+            "var": "freshWhenMade"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "66",
+      "provision_key": "v3:58b4be951ac353fea465e36018e9c60180cd5931f4bd186908295c9a2be53e59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (2)"
+    },
+    {
+      "id": "ev_crim_freshness_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These factors may be considered in assessing freshness. They are not mandatory or exhaustive.",
+      "boolean_inputs": [
+        "eventNature",
+        "ageHealth",
+        "elapsedTime",
+        "otherRelevant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "eventNature"
+          },
+          {
+            "var": "ageHealth"
+          },
+          {
+            "var": "elapsedTime"
+          },
+          {
+            "var": "otherRelevant"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "66",
+      "provision_key": "v3:58b4be951ac353fea465e36018e9c60180cd5931f4bd186908295c9a2be53e59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (2A)"
+    },
+    {
+      "id": "ev_crim_prosecutor_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subsection (2) route is unavailable to the prosecutor for an evidence-indication representation except concerning identity of a person, place or thing.",
+      "boolean_inputs": [
+        "purposeIndicateEvidence",
+        "prosecutorAdduces",
+        "identityPersonPlaceThing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "purposeIndicateEvidence"
+              },
+              {
+                "var": "prosecutorAdduces"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "identityPersonPlaceThing"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "66",
+      "provision_key": "v3:58b4be951ac353fea465e36018e9c60180cd5931f4bd186908295c9a2be53e59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (3)"
+    },
+    {
+      "id": "ev_crim_document_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A document within subsection (2) must not be tendered before the maker’s examination in chief ends without leave.",
+      "boolean_inputs": [
+        "documentUnder2",
+        "beforeChiefEnds",
+        "leaveGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "documentUnder2"
+              },
+              {
+                "var": "beforeChiefEnds"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "leaveGiven"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "66",
+      "provision_key": "v3:58b4be951ac353fea465e36018e9c60180cd5931f4bd186908295c9a2be53e59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (4)"
     }
   ]
 }

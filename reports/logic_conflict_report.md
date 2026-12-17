@@ -4415,3 +4415,15 @@ The local section 325 draft incorrectly applied the benefit requirement
 to spending as well as payment. The source distinguishes them. The encoded
 checks preserve that distinction. Legal reasonableness and instrument
 effectiveness remain supplied findings.
+
+## Criminal hearsay
+
+The [criminal hearsay model](../docs/CRIMINAL_HEARSAY.md) checks the
+relationship between the section 65 prior-proceeding route and use against
+a particular defendant. It distinguishes notice-required routes from the
+section 65(9) response and checks the section 66 prosecutor and document
+restrictions. Relevance and independent exclusions remain separate.
+
+The local drafts overstated the general cross-examination condition and
+omitted some section 66 conditions. No contradiction was found in the encoded
+properties. The court's legal and factual findings remain supplied inputs.

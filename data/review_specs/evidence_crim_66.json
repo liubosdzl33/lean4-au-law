@@ -1,0 +1,207 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "66",
+  "provision_key": "v3:58b4be951ac353fea465e36018e9c60180cd5931f4bd186908295c9a2be53e59",
+  "provision_sha256": "a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "66": {
+      "start": 0,
+      "end": 1762,
+      "sha256": "a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f"
+    },
+    "66(1)": {
+      "start": 54,
+      "end": 204,
+      "sha256": "1f37fb7152a45ab326334fc4ae3ffe203870072813042ef05bbd3dafd11abcb2"
+    },
+    "66(2)": {
+      "start": 205,
+      "end": 596,
+      "sha256": "505698b0a3e67c38d098492ff570ebaeaefe9122c8489a7c538525b42f47ad24"
+    },
+    "66(2A)": {
+      "start": 597,
+      "end": 1128,
+      "sha256": "b9edd1d6b1a257e52ff6be51e7cc1e81146216a198c455f3fbfda95ea9a36a27"
+    },
+    "66(3)": {
+      "start": 1129,
+      "end": 1462,
+      "sha256": "6a046031553ab1d5e876cf9e8542329fc7bc75bf1c7723913222849d7f5d82fe"
+    },
+    "66(4)": {
+      "start": 1463,
+      "end": 1762,
+      "sha256": "768ecb4e8408fe08d064ac6c1b9486059837759e29cfd7fc4c3b9ab6107b9760"
+    }
+  },
+  "rules": [
+    {
+      "id": "ev_crim_available",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "criminal",
+        "makerAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "makerAvailable"
+          }
+        ]
+      },
+      "review_note": "Section 66 applies in a criminal proceeding if the maker is available about the asserted fact.",
+      "passage_ids": [
+        "66(1)"
+      ]
+    },
+    {
+      "id": "ev_crim_called",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "makerCalled",
+        "makerToBeCalled",
+        "makerGivesEvidence",
+        "witnessPerceived",
+        "freshWhenMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "makerCalled"
+              },
+              {
+                "var": "makerToBeCalled"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "makerGivesEvidence"
+              },
+              {
+                "var": "witnessPerceived"
+              }
+            ]
+          },
+          {
+            "var": "freshWhenMade"
+          }
+        ]
+      },
+      "review_note": "The maker must be called or to be called, the evidence must come from the maker or a perceiver, and the fact must have been fresh when the representation was made.",
+      "passage_ids": [
+        "66(2)"
+      ]
+    },
+    {
+      "id": "ev_crim_freshness_factors",
+      "subsection": "2A",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "eventNature",
+        "ageHealth",
+        "elapsedTime",
+        "otherRelevant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "eventNature"
+          },
+          {
+            "var": "ageHealth"
+          },
+          {
+            "var": "elapsedTime"
+          },
+          {
+            "var": "otherRelevant"
+          }
+        ]
+      },
+      "review_note": "These factors may be considered in assessing freshness. They are not mandatory or exhaustive.",
+      "passage_ids": [
+        "66(2A)"
+      ]
+    },
+    {
+      "id": "ev_crim_prosecutor_bar",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "purposeIndicateEvidence",
+        "prosecutorAdduces",
+        "identityPersonPlaceThing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "purposeIndicateEvidence"
+              },
+              {
+                "var": "prosecutorAdduces"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "identityPersonPlaceThing"
+            }
+          }
+        ]
+      },
+      "review_note": "The subsection (2) route is unavailable to the prosecutor for an evidence-indication representation except concerning identity of a person, place or thing.",
+      "passage_ids": [
+        "66(3)"
+      ]
+    },
+    {
+      "id": "ev_crim_document_bar",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "documentUnder2",
+        "beforeChiefEnds",
+        "leaveGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "documentUnder2"
+              },
+              {
+                "var": "beforeChiefEnds"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "leaveGiven"
+            }
+          }
+        ]
+      },
+      "review_note": "A document within subsection (2) must not be tendered before the maker\u2019s examination in chief ends without leave.",
+      "passage_ids": [
+        "66(4)"
+      ]
+    }
+  ]
+}

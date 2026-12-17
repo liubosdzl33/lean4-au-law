@@ -5266,6 +5266,342 @@ theorem evidence_partial_consent_bar_depends_on_consentOnlyToPart :
 theorem evidence_partial_consent_bar_rejecting_assignment :
     evidence_partial_consent_bar false = false := rfl
 
+/- Reviewed on 2026-12-18. Section 65 applies in a criminal proceeding if the maker is unavailable about the asserted fact.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3. -/
+def ev_crim_unavailable (criminal makerUnavailable : Bool) : Bool :=
+  (criminal && makerUnavailable)
+theorem ev_crim_unavailable_satisfying_assignment :
+    ev_crim_unavailable true true = true := rfl
+theorem ev_crim_unavailable_depends_on_criminal :
+    (ev_crim_unavailable false true = false) ∧
+      ev_crim_unavailable true true = true := by constructor <;> rfl
+theorem ev_crim_unavailable_depends_on_makerUnavailable :
+    (ev_crim_unavailable true false = false) ∧
+      ev_crim_unavailable true true = true := by constructor <;> rfl
+theorem ev_crim_unavailable_rejecting_assignment :
+    ev_crim_unavailable false false = false := rfl
+
+/- Reviewed on 2026-12-18. The witness must have perceived the representation and one of the four paragraph conditions must hold.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3. -/
+def ev_crim_firsthand (witnessPerceived duty whenOrShortlyAfter unlikelyFabrication highlyProbableReliable againstInterestAtTime likelyReliable : Bool) : Bool :=
+  (witnessPerceived && (duty || (whenOrShortlyAfter && unlikelyFabrication) || highlyProbableReliable || (againstInterestAtTime && likelyReliable)))
+theorem ev_crim_firsthand_satisfying_assignment :
+    ev_crim_firsthand true false false false false true true = true := rfl
+theorem ev_crim_firsthand_depends_on_witnessPerceived :
+    (ev_crim_firsthand false false false false false true true = false) ∧
+      ev_crim_firsthand true false false false false true true = true := by constructor <;> rfl
+theorem ev_crim_firsthand_depends_on_duty :
+    (ev_crim_firsthand true false false false false false false = false) ∧
+      ev_crim_firsthand true true false false false false false = true := by constructor <;> rfl
+theorem ev_crim_firsthand_depends_on_whenOrShortlyAfter :
+    (ev_crim_firsthand true false false true false false false = false) ∧
+      ev_crim_firsthand true false true true false false false = true := by constructor <;> rfl
+theorem ev_crim_firsthand_depends_on_unlikelyFabrication :
+    (ev_crim_firsthand true false true false false false false = false) ∧
+      ev_crim_firsthand true false true true false false false = true := by constructor <;> rfl
+theorem ev_crim_firsthand_depends_on_highlyProbableReliable :
+    (ev_crim_firsthand true false false false false false false = false) ∧
+      ev_crim_firsthand true false false false true false false = true := by constructor <;> rfl
+theorem ev_crim_firsthand_depends_on_againstInterestAtTime :
+    (ev_crim_firsthand true false false false false false true = false) ∧
+      ev_crim_firsthand true false false false false true true = true := by constructor <;> rfl
+theorem ev_crim_firsthand_depends_on_likelyReliable :
+    (ev_crim_firsthand true false false false false true false = false) ∧
+      ev_crim_firsthand true false false false false true true = true := by constructor <;> rfl
+theorem ev_crim_firsthand_rejecting_assignment :
+    ev_crim_firsthand false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A prior proceeding representation qualifies if this defendant cross-examined or had a reasonable opportunity.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3. -/
+def ev_crim_prior_proceeding (givenInProceeding defendantCrossExamined reasonableOpportunity : Bool) : Bool :=
+  (givenInProceeding && (defendantCrossExamined || reasonableOpportunity))
+theorem ev_crim_prior_proceeding_satisfying_assignment :
+    ev_crim_prior_proceeding true false true = true := rfl
+theorem ev_crim_prior_proceeding_depends_on_givenInProceeding :
+    (ev_crim_prior_proceeding false false true = false) ∧
+      ev_crim_prior_proceeding true false true = true := by constructor <;> rfl
+theorem ev_crim_prior_proceeding_depends_on_defendantCrossExamined :
+    (ev_crim_prior_proceeding true false false = false) ∧
+      ev_crim_prior_proceeding true true false = true := by constructor <;> rfl
+theorem ev_crim_prior_proceeding_depends_on_reasonableOpportunity :
+    (ev_crim_prior_proceeding true false false = false) ∧
+      ev_crim_prior_proceeding true false true = true := by constructor <;> rfl
+theorem ev_crim_prior_proceeding_rejecting_assignment :
+    ev_crim_prior_proceeding false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The prior proceeding evidence cannot be used against a defendant lacking cross-examination and reasonable opportunity.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3. -/
+def ev_crim_other_defendant_bar (multipleDefendants admittedUnder3 didNotCross noReasonableOpportunity : Bool) : Bool :=
+  (multipleDefendants && admittedUnder3 && didNotCross && noReasonableOpportunity)
+theorem ev_crim_other_defendant_bar_satisfying_assignment :
+    ev_crim_other_defendant_bar true true true true = true := rfl
+theorem ev_crim_other_defendant_bar_depends_on_multipleDefendants :
+    (ev_crim_other_defendant_bar false true true true = false) ∧
+      ev_crim_other_defendant_bar true true true true = true := by constructor <;> rfl
+theorem ev_crim_other_defendant_bar_depends_on_admittedUnder3 :
+    (ev_crim_other_defendant_bar true false true true = false) ∧
+      ev_crim_other_defendant_bar true true true true = true := by constructor <;> rfl
+theorem ev_crim_other_defendant_bar_depends_on_didNotCross :
+    (ev_crim_other_defendant_bar true true false true = false) ∧
+      ev_crim_other_defendant_bar true true true true = true := by constructor <;> rfl
+theorem ev_crim_other_defendant_bar_depends_on_noReasonableOpportunity :
+    (ev_crim_other_defendant_bar true true true false = false) ∧
+      ev_crim_other_defendant_bar true true true true = true := by constructor <;> rfl
+theorem ev_crim_other_defendant_bar_rejecting_assignment :
+    ev_crim_other_defendant_bar false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Absence with reasonable ability to attend and cross-examine is deemed a reasonable opportunity.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3. -/
+def ev_crim_deemed_opportunity (absent couldReasonablyAttend couldCrossIfPresent : Bool) : Bool :=
+  (absent && couldReasonablyAttend && couldCrossIfPresent)
+theorem ev_crim_deemed_opportunity_satisfying_assignment :
+    ev_crim_deemed_opportunity true true true = true := rfl
+theorem ev_crim_deemed_opportunity_depends_on_absent :
+    (ev_crim_deemed_opportunity false true true = false) ∧
+      ev_crim_deemed_opportunity true true true = true := by constructor <;> rfl
+theorem ev_crim_deemed_opportunity_depends_on_couldReasonablyAttend :
+    (ev_crim_deemed_opportunity true false true = false) ∧
+      ev_crim_deemed_opportunity true true true = true := by constructor <;> rfl
+theorem ev_crim_deemed_opportunity_depends_on_couldCrossIfPresent :
+    (ev_crim_deemed_opportunity true true false = false) ∧
+      ev_crim_deemed_opportunity true true true = true := by constructor <;> rfl
+theorem ev_crim_deemed_opportunity_rejecting_assignment :
+    ev_crim_deemed_opportunity false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A transcript or recording authenticated by an authorised source may adduce the making of a subsection (3) representation.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3. -/
+def ev_crim_authenticated_record (transcriptOrRecording authenticatedByRecipient authenticatedByOfficer authenticatedByProducer : Bool) : Bool :=
+  (transcriptOrRecording && (authenticatedByRecipient || authenticatedByOfficer || authenticatedByProducer))
+theorem ev_crim_authenticated_record_satisfying_assignment :
+    ev_crim_authenticated_record true false false true = true := rfl
+theorem ev_crim_authenticated_record_depends_on_transcriptOrRecording :
+    (ev_crim_authenticated_record false false false true = false) ∧
+      ev_crim_authenticated_record true false false true = true := by constructor <;> rfl
+theorem ev_crim_authenticated_record_depends_on_authenticatedByRecipient :
+    (ev_crim_authenticated_record true false false false = false) ∧
+      ev_crim_authenticated_record true true false false = true := by constructor <;> rfl
+theorem ev_crim_authenticated_record_depends_on_authenticatedByOfficer :
+    (ev_crim_authenticated_record true false false false = false) ∧
+      ev_crim_authenticated_record true false true false = true := by constructor <;> rfl
+theorem ev_crim_authenticated_record_depends_on_authenticatedByProducer :
+    (ev_crim_authenticated_record true false false false = false) ∧
+      ev_crim_authenticated_record true false false true = true := by constructor <;> rfl
+theorem ev_crim_authenticated_record_rejecting_assignment :
+    ev_crim_authenticated_record false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. These are non-exhaustive examples of a representation against the maker’s interests.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3. -/
+def ev_crim_interest_examples (damagesLiability unconvictedOffence reputationDamage : Bool) : Bool :=
+  (damagesLiability || unconvictedOffence || reputationDamage)
+theorem ev_crim_interest_examples_satisfying_assignment :
+    ev_crim_interest_examples false false true = true := rfl
+theorem ev_crim_interest_examples_depends_on_damagesLiability :
+    (ev_crim_interest_examples false false false = false) ∧
+      ev_crim_interest_examples true false false = true := by constructor <;> rfl
+theorem ev_crim_interest_examples_depends_on_unconvictedOffence :
+    (ev_crim_interest_examples false false false = false) ∧
+      ev_crim_interest_examples false true false = true := by constructor <;> rfl
+theorem ev_crim_interest_examples_depends_on_reputationDamage :
+    (ev_crim_interest_examples false false false = false) ∧
+      ev_crim_interest_examples false false true = true := by constructor <;> rfl
+theorem ev_crim_interest_examples_rejecting_assignment :
+    ev_crim_interest_examples false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A defendant may adduce evidence of the representation through a person who perceived it.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3. -/
+def ev_crim_defendant_witness (adducedByDefendant witnessPerceived : Bool) : Bool :=
+  (adducedByDefendant && witnessPerceived)
+theorem ev_crim_defendant_witness_satisfying_assignment :
+    ev_crim_defendant_witness true true = true := rfl
+theorem ev_crim_defendant_witness_depends_on_adducedByDefendant :
+    (ev_crim_defendant_witness false true = false) ∧
+      ev_crim_defendant_witness true true = true := by constructor <;> rfl
+theorem ev_crim_defendant_witness_depends_on_witnessPerceived :
+    (ev_crim_defendant_witness true false = false) ∧
+      ev_crim_defendant_witness true true = true := by constructor <;> rfl
+theorem ev_crim_defendant_witness_rejecting_assignment :
+    ev_crim_defendant_witness false false = false := rfl
+
+/- Reviewed on 2026-12-18. A defendant-tendered document may contain the representation or one reasonably necessary to understand it.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3. -/
+def ev_crim_defendant_document (documentTenderedByDefendant containsRepresentation necessaryToUnderstand : Bool) : Bool :=
+  (documentTenderedByDefendant && (containsRepresentation || necessaryToUnderstand))
+theorem ev_crim_defendant_document_satisfying_assignment :
+    ev_crim_defendant_document true false true = true := rfl
+theorem ev_crim_defendant_document_depends_on_documentTenderedByDefendant :
+    (ev_crim_defendant_document false false true = false) ∧
+      ev_crim_defendant_document true false true = true := by constructor <;> rfl
+theorem ev_crim_defendant_document_depends_on_containsRepresentation :
+    (ev_crim_defendant_document true false false = false) ∧
+      ev_crim_defendant_document true true false = true := by constructor <;> rfl
+theorem ev_crim_defendant_document_depends_on_necessaryToUnderstand :
+    (ev_crim_defendant_document true false false = false) ∧
+      ev_crim_defendant_document true false true = true := by constructor <;> rfl
+theorem ev_crim_defendant_document_rejecting_assignment :
+    ev_crim_defendant_document false false false = false := rfl
+
+/- Reviewed on 2026-12-18. After a defendant’s representation is admitted, another party may adduce a perceived representation about the same matter.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 65 Exception: criminal proceedings if maker not available / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f070552a52af566b95f38bd70da763d73b0908bf04201254f99a797f309a4e3. -/
+def ev_crim_response (defendantEvidenceAdmitted otherRepresentationSameMatter otherParty witnessPerceived : Bool) : Bool :=
+  (defendantEvidenceAdmitted && otherRepresentationSameMatter && otherParty && witnessPerceived)
+theorem ev_crim_response_satisfying_assignment :
+    ev_crim_response true true true true = true := rfl
+theorem ev_crim_response_depends_on_defendantEvidenceAdmitted :
+    (ev_crim_response false true true true = false) ∧
+      ev_crim_response true true true true = true := by constructor <;> rfl
+theorem ev_crim_response_depends_on_otherRepresentationSameMatter :
+    (ev_crim_response true false true true = false) ∧
+      ev_crim_response true true true true = true := by constructor <;> rfl
+theorem ev_crim_response_depends_on_otherParty :
+    (ev_crim_response true true false true = false) ∧
+      ev_crim_response true true true true = true := by constructor <;> rfl
+theorem ev_crim_response_depends_on_witnessPerceived :
+    (ev_crim_response true true true false = false) ∧
+      ev_crim_response true true true true = true := by constructor <;> rfl
+theorem ev_crim_response_rejecting_assignment :
+    ev_crim_response false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 66 applies in a criminal proceeding if the maker is available about the asserted fact.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f. -/
+def ev_crim_available (criminal makerAvailable : Bool) : Bool :=
+  (criminal && makerAvailable)
+theorem ev_crim_available_satisfying_assignment :
+    ev_crim_available true true = true := rfl
+theorem ev_crim_available_depends_on_criminal :
+    (ev_crim_available false true = false) ∧
+      ev_crim_available true true = true := by constructor <;> rfl
+theorem ev_crim_available_depends_on_makerAvailable :
+    (ev_crim_available true false = false) ∧
+      ev_crim_available true true = true := by constructor <;> rfl
+theorem ev_crim_available_rejecting_assignment :
+    ev_crim_available false false = false := rfl
+
+/- Reviewed on 2026-12-18. The maker must be called or to be called, the evidence must come from the maker or a perceiver, and the fact must have been fresh when the representation was made.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f. -/
+def ev_crim_called (makerCalled makerToBeCalled makerGivesEvidence witnessPerceived freshWhenMade : Bool) : Bool :=
+  ((makerCalled || makerToBeCalled) && (makerGivesEvidence || witnessPerceived) && freshWhenMade)
+theorem ev_crim_called_satisfying_assignment :
+    ev_crim_called false true false true true = true := rfl
+theorem ev_crim_called_depends_on_makerCalled :
+    (ev_crim_called false false false true true = false) ∧
+      ev_crim_called true false false true true = true := by constructor <;> rfl
+theorem ev_crim_called_depends_on_makerToBeCalled :
+    (ev_crim_called false false false true true = false) ∧
+      ev_crim_called false true false true true = true := by constructor <;> rfl
+theorem ev_crim_called_depends_on_makerGivesEvidence :
+    (ev_crim_called false true false false true = false) ∧
+      ev_crim_called false true true false true = true := by constructor <;> rfl
+theorem ev_crim_called_depends_on_witnessPerceived :
+    (ev_crim_called false true false false true = false) ∧
+      ev_crim_called false true false true true = true := by constructor <;> rfl
+theorem ev_crim_called_depends_on_freshWhenMade :
+    (ev_crim_called false true false true false = false) ∧
+      ev_crim_called false true false true true = true := by constructor <;> rfl
+theorem ev_crim_called_rejecting_assignment :
+    ev_crim_called false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. These factors may be considered in assessing freshness. They are not mandatory or exhaustive.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f. -/
+def ev_crim_freshness_factors (eventNature ageHealth elapsedTime otherRelevant : Bool) : Bool :=
+  (eventNature || ageHealth || elapsedTime || otherRelevant)
+theorem ev_crim_freshness_factors_satisfying_assignment :
+    ev_crim_freshness_factors false false false true = true := rfl
+theorem ev_crim_freshness_factors_depends_on_eventNature :
+    (ev_crim_freshness_factors false false false false = false) ∧
+      ev_crim_freshness_factors true false false false = true := by constructor <;> rfl
+theorem ev_crim_freshness_factors_depends_on_ageHealth :
+    (ev_crim_freshness_factors false false false false = false) ∧
+      ev_crim_freshness_factors false true false false = true := by constructor <;> rfl
+theorem ev_crim_freshness_factors_depends_on_elapsedTime :
+    (ev_crim_freshness_factors false false false false = false) ∧
+      ev_crim_freshness_factors false false true false = true := by constructor <;> rfl
+theorem ev_crim_freshness_factors_depends_on_otherRelevant :
+    (ev_crim_freshness_factors false false false false = false) ∧
+      ev_crim_freshness_factors false false false true = true := by constructor <;> rfl
+theorem ev_crim_freshness_factors_rejecting_assignment :
+    ev_crim_freshness_factors false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The subsection (2) route is unavailable to the prosecutor for an evidence-indication representation except concerning identity of a person, place or thing.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f. -/
+def ev_crim_prosecutor_bar (purposeIndicateEvidence prosecutorAdduces identityPersonPlaceThing : Bool) : Bool :=
+  ((purposeIndicateEvidence && prosecutorAdduces) && (!identityPersonPlaceThing))
+theorem ev_crim_prosecutor_bar_satisfying_assignment :
+    ev_crim_prosecutor_bar true true false = true := rfl
+theorem ev_crim_prosecutor_bar_depends_on_purposeIndicateEvidence :
+    (ev_crim_prosecutor_bar false true false = false) ∧
+      ev_crim_prosecutor_bar true true false = true := by constructor <;> rfl
+theorem ev_crim_prosecutor_bar_depends_on_prosecutorAdduces :
+    (ev_crim_prosecutor_bar true false false = false) ∧
+      ev_crim_prosecutor_bar true true false = true := by constructor <;> rfl
+theorem ev_crim_prosecutor_bar_depends_on_identityPersonPlaceThing :
+    (ev_crim_prosecutor_bar true true false = true) ∧
+      ev_crim_prosecutor_bar true true true = false := by constructor <;> rfl
+theorem ev_crim_prosecutor_bar_rejecting_assignment :
+    ev_crim_prosecutor_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A document within subsection (2) must not be tendered before the maker’s examination in chief ends without leave.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f. -/
+def ev_crim_document_bar (documentUnder2 beforeChiefEnds leaveGiven : Bool) : Bool :=
+  ((documentUnder2 && beforeChiefEnds) && (!leaveGiven))
+theorem ev_crim_document_bar_satisfying_assignment :
+    ev_crim_document_bar true true false = true := rfl
+theorem ev_crim_document_bar_depends_on_documentUnder2 :
+    (ev_crim_document_bar false true false = false) ∧
+      ev_crim_document_bar true true false = true := by constructor <;> rfl
+theorem ev_crim_document_bar_depends_on_beforeChiefEnds :
+    (ev_crim_document_bar true false false = false) ∧
+      ev_crim_document_bar true true false = true := by constructor <;> rfl
+theorem ev_crim_document_bar_depends_on_leaveGiven :
+    (ev_crim_document_bar true true false = true) ∧
+      ev_crim_document_bar true true true = false := by constructor <;> rfl
+theorem ev_crim_document_bar_rejecting_assignment :
+    ev_crim_document_bar false false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -8037,5 +8373,185 @@ theorem evidence_partial_consent_bar_input_assignments_are_distinct : (booleanAs
 theorem evidence_partial_consent_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem evidence_partial_consent_bar_truth_table_true_count : booleanTrueCount evidence_partial_consent_bar_truth_table = 1 := by decide
 theorem evidence_partial_consent_bar_truth_table_false_count : booleanFalseCount evidence_partial_consent_bar_truth_table = 1 := by decide
+
+def ev_crim_unavailable_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [criminal, makerUnavailable] =>
+        ev_crim_unavailable criminal makerUnavailable
+    | _ => false)
+theorem ev_crim_unavailable_truth_table_row_count : ev_crim_unavailable_truth_table.length = 4 := by simp [ev_crim_unavailable_truth_table, booleanAssignments_length]
+theorem ev_crim_unavailable_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ev_crim_unavailable_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ev_crim_unavailable_truth_table_true_count : booleanTrueCount ev_crim_unavailable_truth_table = 1 := by decide
+theorem ev_crim_unavailable_truth_table_false_count : booleanFalseCount ev_crim_unavailable_truth_table = 3 := by decide
+
+def ev_crim_firsthand_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [witnessPerceived, duty, whenOrShortlyAfter, unlikelyFabrication, highlyProbableReliable, againstInterestAtTime, likelyReliable] =>
+        ev_crim_firsthand witnessPerceived duty whenOrShortlyAfter unlikelyFabrication highlyProbableReliable againstInterestAtTime likelyReliable
+    | _ => false)
+theorem ev_crim_firsthand_truth_table_row_count : ev_crim_firsthand_truth_table.length = 128 := by simp [ev_crim_firsthand_truth_table, booleanAssignments_length]
+theorem ev_crim_firsthand_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ev_crim_firsthand_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ev_crim_firsthand_truth_table_true_count : booleanTrueCount ev_crim_firsthand_truth_table = 55 := by decide
+theorem ev_crim_firsthand_truth_table_false_count : booleanFalseCount ev_crim_firsthand_truth_table = 73 := by decide
+
+def ev_crim_prior_proceeding_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [givenInProceeding, defendantCrossExamined, reasonableOpportunity] =>
+        ev_crim_prior_proceeding givenInProceeding defendantCrossExamined reasonableOpportunity
+    | _ => false)
+theorem ev_crim_prior_proceeding_truth_table_row_count : ev_crim_prior_proceeding_truth_table.length = 8 := by simp [ev_crim_prior_proceeding_truth_table, booleanAssignments_length]
+theorem ev_crim_prior_proceeding_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ev_crim_prior_proceeding_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ev_crim_prior_proceeding_truth_table_true_count : booleanTrueCount ev_crim_prior_proceeding_truth_table = 3 := by decide
+theorem ev_crim_prior_proceeding_truth_table_false_count : booleanFalseCount ev_crim_prior_proceeding_truth_table = 5 := by decide
+
+def ev_crim_other_defendant_bar_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [multipleDefendants, admittedUnder3, didNotCross, noReasonableOpportunity] =>
+        ev_crim_other_defendant_bar multipleDefendants admittedUnder3 didNotCross noReasonableOpportunity
+    | _ => false)
+theorem ev_crim_other_defendant_bar_truth_table_row_count : ev_crim_other_defendant_bar_truth_table.length = 16 := by simp [ev_crim_other_defendant_bar_truth_table, booleanAssignments_length]
+theorem ev_crim_other_defendant_bar_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ev_crim_other_defendant_bar_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ev_crim_other_defendant_bar_truth_table_true_count : booleanTrueCount ev_crim_other_defendant_bar_truth_table = 1 := by decide
+theorem ev_crim_other_defendant_bar_truth_table_false_count : booleanFalseCount ev_crim_other_defendant_bar_truth_table = 15 := by decide
+
+def ev_crim_deemed_opportunity_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [absent, couldReasonablyAttend, couldCrossIfPresent] =>
+        ev_crim_deemed_opportunity absent couldReasonablyAttend couldCrossIfPresent
+    | _ => false)
+theorem ev_crim_deemed_opportunity_truth_table_row_count : ev_crim_deemed_opportunity_truth_table.length = 8 := by simp [ev_crim_deemed_opportunity_truth_table, booleanAssignments_length]
+theorem ev_crim_deemed_opportunity_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ev_crim_deemed_opportunity_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ev_crim_deemed_opportunity_truth_table_true_count : booleanTrueCount ev_crim_deemed_opportunity_truth_table = 1 := by decide
+theorem ev_crim_deemed_opportunity_truth_table_false_count : booleanFalseCount ev_crim_deemed_opportunity_truth_table = 7 := by decide
+
+def ev_crim_authenticated_record_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [transcriptOrRecording, authenticatedByRecipient, authenticatedByOfficer, authenticatedByProducer] =>
+        ev_crim_authenticated_record transcriptOrRecording authenticatedByRecipient authenticatedByOfficer authenticatedByProducer
+    | _ => false)
+theorem ev_crim_authenticated_record_truth_table_row_count : ev_crim_authenticated_record_truth_table.length = 16 := by simp [ev_crim_authenticated_record_truth_table, booleanAssignments_length]
+theorem ev_crim_authenticated_record_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ev_crim_authenticated_record_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ev_crim_authenticated_record_truth_table_true_count : booleanTrueCount ev_crim_authenticated_record_truth_table = 7 := by decide
+theorem ev_crim_authenticated_record_truth_table_false_count : booleanFalseCount ev_crim_authenticated_record_truth_table = 9 := by decide
+
+def ev_crim_interest_examples_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [damagesLiability, unconvictedOffence, reputationDamage] =>
+        ev_crim_interest_examples damagesLiability unconvictedOffence reputationDamage
+    | _ => false)
+theorem ev_crim_interest_examples_truth_table_row_count : ev_crim_interest_examples_truth_table.length = 8 := by simp [ev_crim_interest_examples_truth_table, booleanAssignments_length]
+theorem ev_crim_interest_examples_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ev_crim_interest_examples_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ev_crim_interest_examples_truth_table_true_count : booleanTrueCount ev_crim_interest_examples_truth_table = 7 := by decide
+theorem ev_crim_interest_examples_truth_table_false_count : booleanFalseCount ev_crim_interest_examples_truth_table = 1 := by decide
+
+def ev_crim_defendant_witness_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [adducedByDefendant, witnessPerceived] =>
+        ev_crim_defendant_witness adducedByDefendant witnessPerceived
+    | _ => false)
+theorem ev_crim_defendant_witness_truth_table_row_count : ev_crim_defendant_witness_truth_table.length = 4 := by simp [ev_crim_defendant_witness_truth_table, booleanAssignments_length]
+theorem ev_crim_defendant_witness_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ev_crim_defendant_witness_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ev_crim_defendant_witness_truth_table_true_count : booleanTrueCount ev_crim_defendant_witness_truth_table = 1 := by decide
+theorem ev_crim_defendant_witness_truth_table_false_count : booleanFalseCount ev_crim_defendant_witness_truth_table = 3 := by decide
+
+def ev_crim_defendant_document_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [documentTenderedByDefendant, containsRepresentation, necessaryToUnderstand] =>
+        ev_crim_defendant_document documentTenderedByDefendant containsRepresentation necessaryToUnderstand
+    | _ => false)
+theorem ev_crim_defendant_document_truth_table_row_count : ev_crim_defendant_document_truth_table.length = 8 := by simp [ev_crim_defendant_document_truth_table, booleanAssignments_length]
+theorem ev_crim_defendant_document_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ev_crim_defendant_document_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ev_crim_defendant_document_truth_table_true_count : booleanTrueCount ev_crim_defendant_document_truth_table = 3 := by decide
+theorem ev_crim_defendant_document_truth_table_false_count : booleanFalseCount ev_crim_defendant_document_truth_table = 5 := by decide
+
+def ev_crim_response_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [defendantEvidenceAdmitted, otherRepresentationSameMatter, otherParty, witnessPerceived] =>
+        ev_crim_response defendantEvidenceAdmitted otherRepresentationSameMatter otherParty witnessPerceived
+    | _ => false)
+theorem ev_crim_response_truth_table_row_count : ev_crim_response_truth_table.length = 16 := by simp [ev_crim_response_truth_table, booleanAssignments_length]
+theorem ev_crim_response_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ev_crim_response_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ev_crim_response_truth_table_true_count : booleanTrueCount ev_crim_response_truth_table = 1 := by decide
+theorem ev_crim_response_truth_table_false_count : booleanFalseCount ev_crim_response_truth_table = 15 := by decide
+
+def ev_crim_available_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [criminal, makerAvailable] =>
+        ev_crim_available criminal makerAvailable
+    | _ => false)
+theorem ev_crim_available_truth_table_row_count : ev_crim_available_truth_table.length = 4 := by simp [ev_crim_available_truth_table, booleanAssignments_length]
+theorem ev_crim_available_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ev_crim_available_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ev_crim_available_truth_table_true_count : booleanTrueCount ev_crim_available_truth_table = 1 := by decide
+theorem ev_crim_available_truth_table_false_count : booleanFalseCount ev_crim_available_truth_table = 3 := by decide
+
+def ev_crim_called_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [makerCalled, makerToBeCalled, makerGivesEvidence, witnessPerceived, freshWhenMade] =>
+        ev_crim_called makerCalled makerToBeCalled makerGivesEvidence witnessPerceived freshWhenMade
+    | _ => false)
+theorem ev_crim_called_truth_table_row_count : ev_crim_called_truth_table.length = 32 := by simp [ev_crim_called_truth_table, booleanAssignments_length]
+theorem ev_crim_called_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ev_crim_called_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ev_crim_called_truth_table_true_count : booleanTrueCount ev_crim_called_truth_table = 9 := by decide
+theorem ev_crim_called_truth_table_false_count : booleanFalseCount ev_crim_called_truth_table = 23 := by decide
+
+def ev_crim_freshness_factors_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [eventNature, ageHealth, elapsedTime, otherRelevant] =>
+        ev_crim_freshness_factors eventNature ageHealth elapsedTime otherRelevant
+    | _ => false)
+theorem ev_crim_freshness_factors_truth_table_row_count : ev_crim_freshness_factors_truth_table.length = 16 := by simp [ev_crim_freshness_factors_truth_table, booleanAssignments_length]
+theorem ev_crim_freshness_factors_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ev_crim_freshness_factors_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ev_crim_freshness_factors_truth_table_true_count : booleanTrueCount ev_crim_freshness_factors_truth_table = 15 := by decide
+theorem ev_crim_freshness_factors_truth_table_false_count : booleanFalseCount ev_crim_freshness_factors_truth_table = 1 := by decide
+
+def ev_crim_prosecutor_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [purposeIndicateEvidence, prosecutorAdduces, identityPersonPlaceThing] =>
+        ev_crim_prosecutor_bar purposeIndicateEvidence prosecutorAdduces identityPersonPlaceThing
+    | _ => false)
+theorem ev_crim_prosecutor_bar_truth_table_row_count : ev_crim_prosecutor_bar_truth_table.length = 8 := by simp [ev_crim_prosecutor_bar_truth_table, booleanAssignments_length]
+theorem ev_crim_prosecutor_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ev_crim_prosecutor_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ev_crim_prosecutor_bar_truth_table_true_count : booleanTrueCount ev_crim_prosecutor_bar_truth_table = 1 := by decide
+theorem ev_crim_prosecutor_bar_truth_table_false_count : booleanFalseCount ev_crim_prosecutor_bar_truth_table = 7 := by decide
+
+def ev_crim_document_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [documentUnder2, beforeChiefEnds, leaveGiven] =>
+        ev_crim_document_bar documentUnder2 beforeChiefEnds leaveGiven
+    | _ => false)
+theorem ev_crim_document_bar_truth_table_row_count : ev_crim_document_bar_truth_table.length = 8 := by simp [ev_crim_document_bar_truth_table, booleanAssignments_length]
+theorem ev_crim_document_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ev_crim_document_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ev_crim_document_bar_truth_table_true_count : booleanTrueCount ev_crim_document_bar_truth_table = 1 := by decide
+theorem ev_crim_document_bar_truth_table_false_count : booleanFalseCount ev_crim_document_bar_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -638,6 +638,25 @@ _rooming["pairs"].extend(zip(
 ))
 
 
+_rooming["headings"].update({
+    "435": "Appointment", "436": "Limitation of authorised person’s powers",
+    "437": "Authorised person’s conditions of appointment",
+    "438": "Authorised person’s identity card",
+    "439": "Production or display of authorised person’s identity",
+    "440": "Entry to places", "441": "Warrants for entry",
+    "442": "Warrants—applications made other than in person",
+    "443": "Authorised person’s general powers for places",
+    "444": "Procedure after document seized",
+    "445": "Power to require information from certain persons",
+    "446": "False or misleading information", "447": "False or misleading documents",
+    "448": "Authorised person to give notice of damage", "449": "Compensation",
+    "450": "Agreement to entry", "451": "Evidence of agreement",
+    "452": "Obstruction of authorised person", "453": "Impersonation of authorised person",
+    "454": "Behaviour in moveable dwelling park causing serious",
+})
+_rooming["pairs"].extend((str(n), str(n + 1)) for n in range(434, 454))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])
@@ -709,7 +728,7 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "381J": "of", "382": "repeated", "383": "term", "386": "is",
                         "396AA": "requiring", "396B": "after", "396C": "after", "406": "not",
                         "416": "to", "417": "includes", "421": "for", "428": "of",
-                        "429": "or", "430": "rental", "433": "a"})
+                        "429": "or", "430": "rental", "433": "a", "439": "identity"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

@@ -115,3 +115,48 @@ At the 17 December check, this computer had no SSH host alias configured and
 Tailscale was logged out. No connection to the second PC was verified. Once the alias is available, the worker can be prepared and measured
 using the steps above. Assign disjoint sources before starting both workers.
 The plan assumes equal speeds until a second measurement is available.
+
+## Enable SSH on Ubuntu
+
+On the second PC, boot Ubuntu and run
+
+```bash
+sudo apt update
+sudo apt install openssh-server
+sudo systemctl enable --now ssh
+whoami
+hostname
+hostname -I
+nvidia-smi
+```
+
+If UFW is already enabled, allow SSH from the primary computer's private
+address before connecting. Replace the example address with the primary's
+LAN or VPN address.
+
+```bash
+sudo ufw allow from 192.168.1.10 to any port 22 proto tcp
+sudo ufw status
+```
+
+Use a private LAN or VPN. Do not forward port 22 or expose Ollama to the
+public internet. For a VPN, see the [Tailscale quickstart](https://tailscale.com/kb/1017/install).
+Verify the SSH host fingerprint on the PC before accepting it on the primary.
+
+Share the Ubuntu username and reachable private IP or VPN hostname with
+the project operator. The operator can provide the primary's public SSH key
+for installation in the account's `~/.ssh/authorized_keys`. Never share a
+private key or password in chat. Test key access before disabling password
+authentication. Once connected, verify `nvidia-smi` and `ollama ps` on the
+worker, then follow the ownership and checkpoint handoff above.
+
+## Compute Module 5
+
+A Raspberry Pi CM5 can run lightweight Python source checks, inventory and
+checkpoint processing. Its VideoCore graphics do not provide the CUDA GPU
+used by the RTX 3080. Its RAM varies by model. Use the same OpenSSH setup on
+Raspberry Pi OS or Ubuntu, and identify the device by its private address.
+Check its architecture and memory with `uname -m` and `free -h` before
+assigning Lean builds. Keep large model inference on the RTX workers unless
+a measured CPU trial demonstrates a useful contribution. See the
+[Raspberry Pi hardware specifications](https://www.raspberrypi.com/documentation/computers/compute-module.html).

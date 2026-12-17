@@ -719,3 +719,22 @@ Qwen3 8B recorded 33 attempts, 23,735 prompt tokens and 7,860 generated tokens.
 The comparisons found 46 differences in 218 assignments. Sections 415, 425
 and 433 lack sufficiently distinct findings for comparison. These results
 concern draft encodings, and do not establish conflicts in the Act.
+
+## Enforcement
+
+[Enforcement.lean](../LeanAuLaw/Queensland/Enforcement.lean) models selected
+rules in sections 434–453, including appointment, identity cards, entry,
+warrants, document handling and compensation. Reasonableness, satisfaction,
+legal classifications and dates are supplied. The predicates do not decide
+whether an official or court should exercise a discretion.
+
+Run `python3 tools/draft_queensland.py --source tenancies --enforcement`
+to generate drafts, and add `--check` to validate the stored evidence.
+Run `python3 -m tools.compare_queensland_enforcement --check --verify-lean`
+for the [restricted comparisons](../reports/qld_enforcement_comparisons.json).
+
+Qwen3 8B recorded 31 attempts, 19,518 prompt tokens and 5,873 generated
+tokens. The comparisons found 25 differences in 136 assignments.
+Sections 434, 437, 450 and 453 lack suitable comparable findings in the
+drafts. Section 452 did not produce a validated draft. The differences
+concern candidate encodings and do not establish conflicts in the Act.

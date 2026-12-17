@@ -3814,3 +3814,13 @@ and conflating notice requirements with tribunal findings. Sections 415, 425
 and 433 lack sufficiently distinct findings for comparison. These are
 differences in draft encodings under supplied assumptions, and do not
 establish conflicts in the Act.
+
+## Queensland enforcement
+
+[The enforcement model](../LeanAuLaw/Queensland/Enforcement.lean) covers
+selected rules in sections 434–453. The
+[restricted comparisons](qld_enforcement_comparisons.json) found 25 draft
+differences in 136 assignments. Sections 434, 437, 450 and 453 lack suitable
+comparable findings, and section 452 has no validated draft. The results
+concern draft encodings under supplied assumptions and do not establish
+conflicts in the Act.

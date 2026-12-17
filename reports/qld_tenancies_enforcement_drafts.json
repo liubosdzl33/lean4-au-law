@@ -1,0 +1,2141 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "434": "What is the purpose of the authorised person provisions?",
+      "435": "When may the authority appoint an authorised person?",
+      "436": "When must an oral notice limiting powers be confirmed?",
+      "437": "When may an authorised person resign from the secondary office?",
+      "438": "When must a former authorised person return their identity card?",
+      "439": "When must an authorised person produce their identity card if initial production is impracticable?",
+      "440": "When may an authorised person enter a place without agreement or a warrant?",
+      "441": "When may a magistrate issue a warrant?",
+      "442": "When may an authorised person apply for a warrant by remote communication?",
+      "443": "When may an authorised person seize a document?",
+      "444": "When must a seized document be returned early?",
+      "445": "When does a nominated person commit an offence by failing to give information?",
+      "446": "When is a statement to an authorised person prohibited?",
+      "447": "When does the exception for giving a false document apply?",
+      "448": "When does the damage notice requirement apply?",
+      "449": "When may a court order compensation?",
+      "450": "What must an authorised person explain when seeking agreement to entry?",
+      "451": "When may a court presume the occupier did not agree to entry?",
+      "452": "When is obstruction prohibited?",
+      "453": "What conduct is prohibited by this section?"
+    }
+  },
+  "drafts": {
+    "434": {
+      "binding": {
+        "section": "434",
+        "text_sha256": "66d2734bde6ba71eea1b73f381c684e698a9eb40eed296206b11b45ce76d8102"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2058.84,
+            "prompt_sha256": "c8f6e90322c2d36bd32c16b8797c2df1aac2c89d6a4c3f29a02efb25c0b291d5",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 362,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 129935881
+          },
+          "input_renames": {
+            "persons_can_help_authority_deal_with_compliance_issues": "persons_can_help_authority_deal_with_co_77e4a639"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "purpose_of_provisions",
+        "meaning": "true means the provisions are intended to ensure the authority has suitably qualified persons to deal with compliance issues",
+        "inputs": [
+          "authority_has_suitably_qualified_persons",
+          "persons_can_help_authority_deal_with_co_77e4a639"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "authority_has_suitably_qualified_persons",
+              "value": true
+            },
+            {
+              "input": "persons_can_help_authority_deal_with_co_77e4a639",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L7",
+        "limitations": [
+          "the definition of 'suitably qualified' is not modeled",
+          "the process for appointment of authorised persons is not modeled",
+          "the specific powers granted to authorised persons are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "authority_has_suitably_qualified_persons"
+          },
+          {
+            "var": "persons_can_help_authority_deal_with_co_77e4a639"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 211,
+        "end": 443,
+        "sha256": "2408ad170808ee9b1497002def1b62f04a3a0da0e3f45ffcdbfdebdf39daa242",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_purpose_of_provisions (arg_authority_has_suitably_qualified_persons arg_persons_can_help_authority_deal_with_co_77e4a639 : Bool) : Bool :=\n  (arg_authority_has_suitably_qualified_persons && arg_persons_can_help_authority_deal_with_co_77e4a639)\ntheorem candidate_purpose_of_provisions_has_true_case : candidate_purpose_of_provisions true true = true := by decide\ntheorem candidate_purpose_of_provisions_has_false_case : candidate_purpose_of_provisions false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "435": {
+      "binding": {
+        "section": "435",
+        "text_sha256": "4c439ee19eea44065232501bc979b7fbad78e7e9071bc8d0ba40b23fcd89e2aa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2884.19,
+            "prompt_sha256": "2a5655c04aaca5ccdf16d14ab45ac15b458e9e660931a97f43d94f5485b87ef0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 501,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 252,
+            "load_duration_ns": 134617435
+          },
+          "candidate": {
+            "name": "may_appoint_authorised_person",
+            "meaning": "true means the authority is permitted to appoint a person as an authorised person under the conditions specified",
+            "inputs": [
+              "is_officer_of_authority",
+              "evidence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "is_officer_of_authority",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "is_officer_or_employee_of_department",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "is_other_person_prescribed_by_regulation",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L4, L10, L11, L12, L14, L15, L16, L17",
+            "limitations": [
+              "expertise_or_experience",
+              "training_approved_by_authority"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3436.54,
+            "prompt_sha256": "8145433430271f3de4f05381046a2db8767d91ead3b48fb1b2bf47664f022f13",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 780,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 131213081
+          },
+          "candidate": {
+            "name": "may_appoint_authorised_person",
+            "meaning": "true means the authority is permitted to appoint a person as an authorised person under the conditions specified",
+            "inputs": [
+              "is_officer_of_authority",
+              "is_officer_or_employee_of_department",
+              "is_other_person_prescribed_by_regulation",
+              "has_expertise_or_experience",
+              "has_training_approved_by_authority"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "is_officer_of_authority",
+                  "value": true
+                },
+                {
+                  "input": "has_expertise_or_experience",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "is_officer_or_employee_of_department",
+                  "value": true
+                },
+                {
+                  "input": "has_training_approved_by_authority",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "is_other_person_prescribed_by_regulation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L4, L10, L11, L12, L14, L15, L16, L17",
+            "limitations": [
+              "expertise_or_experience",
+              "training_approved_by_authority"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2321.09,
+            "prompt_sha256": "3a45b8689b27b379fa12325792caf2732608e6099a6513f154ebe2c5e29bd47d",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 771,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 226,
+            "load_duration_ns": 131013017
+          },
+          "candidate": {
+            "name": "may_appoint_authorised_person",
+            "meaning": "true means the authority is permitted to appoint a person as an authorised person under the conditions specified",
+            "inputs": [
+              "is_officer_of_authority",
+              "is_officer_or_employee_of_department",
+              "is_other_person_prescribed_by_regulation",
+              "has_expertise_or_experience",
+              "has_training_approved_by_authority"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "is_officer_of_authority",
+                  "value": true
+                },
+                {
+                  "input": "has_expert,ise_or_experience",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "is_officer_or_employee_of_department",
+                  "value": true
+                },
+                {
+                  "input": "has_training_approved_by_authority",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "is_other_person_prescribed_by_regulation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L4, L10, L11, L12, L14, L15, L16, L17",
+            "limitations": [
+              "expertise_or_experience",
+              "training_approved_by_authority"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2526.83,
+            "prompt_sha256": "d9a67f091d0ddbadede3eb323632dd694f7b8cda2c7b8d3bc5a5edf1d7a0b627",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 827,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 227,
+            "load_duration_ns": 138846096
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_appoint_authorised_person",
+        "meaning": "true means the authority is permitted to appoint a person as an authorised person under the conditions specified",
+        "inputs": [
+          "is_officer_of_authority",
+          "is_officer_or_employee_of_department",
+          "is_other_person_prescribed_by_regulation",
+          "has_expertise_or_experience",
+          "has_training_approved_by_authority"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_officer_of_authority",
+              "value": true
+            },
+            {
+              "input": "has_expertise_or_experience",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "is_officer_or_employee_of_department",
+              "value": true
+            },
+            {
+              "input": "has_training_approved_by_authority",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "is_other_person_prescribed_by_regulation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "expertise_or_experience",
+          "training_approved_by_authority",
+          "is_officer_of_authority",
+          "is_officer_or_employee_of_department",
+          "is_other_person_prescribed_by_regulation"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "is_officer_of_authority"
+              },
+              {
+                "var": "has_expertise_or_experience"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "is_officer_or_employee_of_department"
+              },
+              {
+                "var": "has_training_approved_by_authority"
+              }
+            ]
+          },
+          {
+            "var": "is_other_person_prescribed_by_regulation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 23,
+        "end": 176,
+        "sha256": "c29bd9758c22da015b92f7a39791bed5a159742808b1ae656d1e68557fba252c",
+        "truth_table_rows": 32,
+        "true_rows": 23,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_appoint_authorised_person (arg_is_officer_of_authority arg_is_officer_or_employee_of_department arg_is_other_person_prescribed_by_regulation arg_has_expertise_or_experience arg_has_training_approved_by_authority : Bool) : Bool :=\n  ((arg_is_officer_of_authority && arg_has_expertise_or_experience) || (arg_is_officer_or_employee_of_department && arg_has_training_approved_by_authority) || arg_is_other_person_prescribed_by_regulation)\ntheorem candidate_may_appoint_authorised_person_has_true_case : candidate_may_appoint_authorised_person false false true false false = true := by decide\ntheorem candidate_may_appoint_authorised_person_has_false_case : candidate_may_appoint_authorised_person false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "436": {
+      "binding": {
+        "section": "436",
+        "text_sha256": "f58d6038a58b8ade5bb8d8b0a028e89b5602bcbdbb0704356511f548c4f279b1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2322.86,
+            "prompt_sha256": "7f641f42be5f6dd3535d705ee90fe25dfa25efece49f9c8ff28746670c59ec8b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 382,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 128191173
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_confirmed",
+        "meaning": "true means the oral notice has been confirmed in writing as soon as practicable",
+        "inputs": [
+          "notice_given_orally",
+          "confirmation_in_writing",
+          "as_soon_as_practicable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given_orally",
+              "value": true
+            },
+            {
+              "input": "confirmation_in_writing",
+              "value": true
+            },
+            {
+              "input": "as_soon_as_practicable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8",
+        "limitations": [
+          "the requirement to confirm in writing is not explicitly tied to a specific time frame beyond 'as soon as practicable'",
+          "the condition of appointment and regulation are not modeled as they relate to other methods of limiting powers",
+          "the exact nature of 'as soon as practicable' is not quantified in the source text"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_orally"
+          },
+          {
+            "var": "confirmation_in_writing"
+          },
+          {
+            "var": "as_soon_as_practicable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 397,
+        "end": 456,
+        "sha256": "072609d8ca967f1e3da6e49d776e1f2a067e28932520f100241d9eea22d5530f",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_confirmed (arg_notice_given_orally arg_confirmation_in_writing arg_as_soon_as_practicable : Bool) : Bool :=\n  (arg_notice_given_orally && arg_confirmation_in_writing && arg_as_soon_as_practicable)\ntheorem candidate_notice_confirmed_has_true_case : candidate_notice_confirmed true true true = true := by decide\ntheorem candidate_notice_confirmed_has_false_case : candidate_notice_confirmed false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "437": {
+      "binding": {
+        "section": "437",
+        "text_sha256": "bc7bb58f004258f85a5214e775516ddd3cee8fdcca019dde831809a823e91ab9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2113.11,
+            "prompt_sha256": "464d045ffa0429e21953d0a7496b380f1529cc87ae94cced62fbb1215a7fcf52",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 594,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 130156974
+          },
+          "input_renames": {
+            "term_of_employment_to_main_office_does_not_require_holding_secondary_office": "term_of_employment_to_main_office_does__b105a7c5"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_resign_from_secondary_office",
+        "meaning": "true means the authorised person is permitted to resign from the secondary office",
+        "inputs": [
+          "notice_given",
+          "term_of_employment_to_main_office_does__b105a7c5"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "term_of_employment_to_main_office_does__b105a7c5",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L21, L22, L23",
+        "limitations": [
+          "the conditions of appointment are not explicitly modeled",
+          "the term of employment to the main office is not fully defined",
+          "the relationship between the main office and secondary office is not fully modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "term_of_employment_to_main_office_does__b105a7c5"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1128,
+        "end": 1315,
+        "sha256": "542a724ac19e47e23c67ffe3c572eafa57cbf21ee78e9009ae118526775b331d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L21",
+          "L22",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_resign_from_secondary_office (arg_notice_given arg_term_of_employment_to_main_office_does__b105a7c5 : Bool) : Bool :=\n  (arg_notice_given && arg_term_of_employment_to_main_office_does__b105a7c5)\ntheorem candidate_may_resign_from_secondary_office_has_true_case : candidate_may_resign_from_secondary_office true true = true := by decide\ntheorem candidate_may_resign_from_secondary_office_has_false_case : candidate_may_resign_from_secondary_office false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "438": {
+      "binding": {
+        "section": "438",
+        "text_sha256": "36bc76f11abc1faca06fc457c0ff295d0914274dd48163cce6449350a0066896"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2420.46,
+            "prompt_sha256": "59822b815f43d7b85ed721836100ce493de21e9b102b4ff542a6a0c7b44e488e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 521,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 138115669
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_return_identity_card",
+        "meaning": "true means the person has ceased to be an authorised person and has not returned the identity card within 21 days, unless they have a reasonable excuse",
+        "inputs": [
+          "ceased_to_be_authorised_person",
+          "not_returned_identity_card",
+          "no_reasonable_excuse"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "ceased_to_be_authorised_person",
+              "value": true
+            },
+            {
+              "input": "not_returned_identity_card",
+              "value": true
+            },
+            {
+              "input": "no_reasonable_excuse",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11, L12, L13, L14",
+        "limitations": [
+          "does not model the definition of 'reasonable excuse'",
+          "does not model the exact timeline for returning the card",
+          "does not model the penalty for non-compliance"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "ceased_to_be_authorised_person"
+          },
+          {
+            "var": "not_returned_identity_card"
+          },
+          {
+            "var": "no_reasonable_excuse"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 488,
+        "end": 775,
+        "sha256": "5b2f32886aa539a033db9a2ceb213a04552954f9c74513b08fd871a0f6d37d51",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L11",
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_return_identity_card (arg_ceased_to_be_authorised_person arg_not_returned_identity_card arg_no_reasonable_excuse : Bool) : Bool :=\n  (arg_ceased_to_be_authorised_person && arg_not_returned_identity_card && arg_no_reasonable_excuse)\ntheorem candidate_must_return_identity_card_has_true_case : candidate_must_return_identity_card true true true = true := by decide\ntheorem candidate_must_return_identity_card_has_false_case : candidate_must_return_identity_card false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "439": {
+      "binding": {
+        "section": "439",
+        "text_sha256": "98043746dbb1a518ded1fcaff45379c480afc1933fbb93fc65ceaae9a1395f75"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2087.17,
+            "prompt_sha256": "e1e19b8278416f6e1f42dca25267c357431b22e95d01960ad3277ae46489856d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 550,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 128749101
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_produce_identity_card",
+        "meaning": "true means the authorised person must produce the identity card for the other person’s inspection at the first reasonable opportunity",
+        "inputs": [
+          "initial_production_impracticable",
+          "reasonable_opportunity_exists"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "initial_production_impracticable",
+              "value": true
+            },
+            {
+              "input": "reasonable_opportunity_exists",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15, L17",
+        "limitations": [
+          "the definition of 'reasonable opportunity' is not modeled",
+          "the determination of what constitutes 'impracticable' is not modeled",
+          "the context of 'first reasonable opportunity' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "initial_production_impracticable"
+          },
+          {
+            "var": "reasonable_opportunity_exists"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 912,
+        "end": 1128,
+        "sha256": "f9d7c5cb40741ed203f8a1e956a95ea60b2712ec83375d193486e7ff6bed3150",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L15",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_produce_identity_card (arg_initial_production_impracticable arg_reasonable_opportunity_exists : Bool) : Bool :=\n  (arg_initial_production_impracticable && arg_reasonable_opportunity_exists)\ntheorem candidate_must_produce_identity_card_has_true_case : candidate_must_produce_identity_card true true = true := by decide\ntheorem candidate_must_produce_identity_card_has_false_case : candidate_must_produce_identity_card false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "440": {
+      "binding": {
+        "section": "440",
+        "text_sha256": "33ce7bc701a8c4f2b6def29521d4737a6cd311b9612c42f48a2310e7e72cd9f8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1926.92,
+            "prompt_sha256": "1e28a805adb3e329f07704abb5596dd52d439f4639f95a0fc9271c52f2952c88",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 460,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 126125350
+          }
+        }
+      ],
+      "candidate": {
+        "name": "entry_without_agreement_or_warrant",
+        "meaning": "true means the authorised person may enter the place without agreement or a warrant",
+        "inputs": [
+          "entry_open_to_public",
+          "entry_land_to_ask_for_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "entry_open_to_public",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "entry_land_to_ask_for_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9, L10, L11, L12",
+        "limitations": [
+          "entry_must_be_at_reasonable_time",
+          "entry_must_not_be_under_warrant"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "entry_open_to_public"
+          },
+          {
+            "var": "entry_land_to_ask_for_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 310,
+        "end": 714,
+        "sha256": "67984744a5b5acb26b0322969704e8cdb428009c8eeecc6b36affcedb10e052f",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9",
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_entry_without_agreement_or_warrant (arg_entry_open_to_public arg_entry_land_to_ask_for_agreement : Bool) : Bool :=\n  (arg_entry_open_to_public || arg_entry_land_to_ask_for_agreement)\ntheorem candidate_entry_without_agreement_or_warrant_has_true_case : candidate_entry_without_agreement_or_warrant false true = true := by decide\ntheorem candidate_entry_without_agreement_or_warrant_has_false_case : candidate_entry_without_agreement_or_warrant false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "441": {
+      "binding": {
+        "section": "441",
+        "text_sha256": "58abac3c101605a586bfd14d345ad767299393fffe46797d7814fdd96461c101"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2114.01,
+            "prompt_sha256": "10c730c7abb211cc6f998e82d4d66a71216bf20a99f9b5e47b2e8b28e986e1f5",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 774,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 130267206
+          }
+        }
+      ],
+      "candidate": {
+        "name": "magistrate_issue_warrant",
+        "meaning": "true means the magistrate is satisfied there are reasonable grounds for suspecting the evidence is at the place or may be at the place within the next 7 days",
+        "inputs": [
+          "evidence_at_place",
+          "evidence_may_be_at_place_within_7_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "evidence_at_place",
+              "value": true
+            },
+            {
+              "input": "evidence_may_be_at_place_within_7_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L18, L20, L21, L22, L23, L24",
+        "limitations": [
+          "the magistrate must be satisfied",
+          "reasonable grounds",
+          "the evidence must be relevant to an offence against this Act"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "evidence_at_place"
+          },
+          {
+            "var": "evidence_may_be_at_place_within_7_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 902,
+        "end": 1362,
+        "sha256": "c761f4effc9bb51457ea35c0325265e9374462d94bd5bc48e669028b559ca43f",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L18",
+          "L20",
+          "L21",
+          "L22",
+          "L23",
+          "L24"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_magistrate_issue_warrant (arg_evidence_at_place arg_evidence_may_be_at_place_within_7_days : Bool) : Bool :=\n  (arg_evidence_at_place && arg_evidence_may_be_at_place_within_7_days)\ntheorem candidate_magistrate_issue_warrant_has_true_case : candidate_magistrate_issue_warrant true true = true := by decide\ntheorem candidate_magistrate_issue_warrant_has_false_case : candidate_magistrate_issue_warrant false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "442": {
+      "binding": {
+        "section": "442",
+        "text_sha256": "9c9f69b6d969996c0c9f3f982b8fdda041981488985a01cdc079058dedb958e1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2937.96,
+            "prompt_sha256": "57bb265df2006899486b1030cf24d9d74bff71e3c80454ee785012278bfae683",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1111,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 133024858
+          }
+        }
+      ],
+      "candidate": {
+        "name": "apply_for_warrant_by_remote",
+        "meaning": "true means the authorised person may apply for a warrant by remote communication",
+        "inputs": [
+          "urgent_circumstances",
+          "special_circumstances",
+          "remote_location"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "urgent_circumstances",
+              "value": true
+            },
+            {
+              "input": "special_circumstances",
+              "value": true
+            },
+            {
+              "input": "remote_location",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L5, L6",
+        "limitations": [
+          "the authorised person must prepare an application stating the grounds",
+          "the application must be sworn before the warrant is issued",
+          "the magistrate must fax the warrant if reasonably practicable",
+          "the warrant must be properly completed and sent to the magistrate"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "urgent_circumstances"
+          },
+          {
+            "var": "special_circumstances"
+          },
+          {
+            "var": "remote_location"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 59,
+        "end": 404,
+        "sha256": "02796a5a67bd71d912ec67ef1a966b81a775f72e5723b57051ed3803739b4592",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_apply_for_warrant_by_remote (arg_urgent_circumstances arg_special_circumstances arg_remote_location : Bool) : Bool :=\n  (arg_urgent_circumstances && arg_special_circumstances && arg_remote_location)\ntheorem candidate_apply_for_warrant_by_remote_has_true_case : candidate_apply_for_warrant_by_remote true true true = true := by decide\ntheorem candidate_apply_for_warrant_by_remote_has_false_case : candidate_apply_for_warrant_by_remote false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "443": {
+      "binding": {
+        "section": "443",
+        "text_sha256": "c0a42238d3ac62228e58472a83da8fa2fe7dd1877d68846c5753b4aa07eb38f9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4118.59,
+            "prompt_sha256": "6578f72e318b8ce244e82ff0e7359ae5bb7896473e2f5ffe12928e0cb29aed54",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 937,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 316,
+            "load_duration_ns": 133480415
+          },
+          "input_renames": {
+            "seizure_necessary_to_prevent_document_hidden_lost_destroyed": "seizure_necessary_to_prevent_document_h_9389b929",
+            "seizure_necessary_to_prevent_document_used_offence": "seizure_necessary_to_prevent_document_u_4809fc24"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "seize_document",
+        "meaning": "true means the authorised person reasonably believes the document is evidence of an offence against this Act and the seizure is necessary to prevent the document from being hidden, lost, destroyed, or used to commit, continue or repeat the offence",
+        "inputs": [
+          "reasonably_believes_document_evidence_offence",
+          "seizure_necessary_to_prevent_document_h_9389b929",
+          "seizure_necessary_to_prevent_document_u_4809fc24"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonably_believes_document_evidence_offence",
+              "value": true
+            },
+            {
+              "input": "seizure_necessary_to_prevent_document_h_9389b929",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "reasonably_believes_document_evidence_offence",
+              "value": true
+            },
+            {
+              "input": "seizure_necessary_to_prevent_document_u_4809fc24",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L12, L13",
+        "limitations": [
+          "the definition of 'document' is not modeled",
+          "the definition of 'evidence of an offence' is not modeled",
+          "the definition of 'reasonably believes' is not modeled",
+          "the definition of 'necessary to prevent' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "reasonably_believes_document_evidence_offence"
+              },
+              {
+                "var": "seizure_necessary_to_prevent_document_h_9389b929"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "reasonably_believes_document_evidence_offence"
+              },
+              {
+                "var": "seizure_necessary_to_prevent_document_u_4809fc24"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 365,
+        "end": 767,
+        "sha256": "ca7013e45be6a19da52c0f02ce9ba7edf68f91257a78495a45470e88e42be96f",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L8",
+          "L12",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_seize_document (arg_reasonably_believes_document_evidence_offence arg_seizure_necessary_to_prevent_document_h_9389b929 arg_seizure_necessary_to_prevent_document_u_4809fc24 : Bool) : Bool :=\n  ((arg_reasonably_believes_document_evidence_offence && arg_seizure_necessary_to_prevent_document_h_9389b929) || (arg_reasonably_believes_document_evidence_offence && arg_seizure_necessary_to_prevent_document_u_4809fc24))\ntheorem candidate_seize_document_has_true_case : candidate_seize_document true false true = true := by decide\ntheorem candidate_seize_document_has_false_case : candidate_seize_document false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "444": {
+      "binding": {
+        "section": "444",
+        "text_sha256": "7d5c7d1efc5661d6b58e227a3d0ec87efe30c6883a918ff0f2ae9b3bb745686d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2611.72,
+            "prompt_sha256": "c69772a7ce88b21b90a2780a8f672ff2c3a44381f5eca097eabb1124314a2408",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 644,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 230,
+            "load_duration_ns": 130995376
+          }
+        }
+      ],
+      "candidate": {
+        "name": "return_early",
+        "meaning": "true means the seized document must be returned before the end of 1 year, and the authorised person is no longer satisfied its continued retention as evidence is necessary, and is satisfied its return is not likely to result in its use in repeating the offence",
+        "inputs": [
+          "proceeding_started",
+          "retention_necessary",
+          "return_safe"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "proceeding_started",
+              "value": false
+            },
+            {
+              "input": "retention_necessary",
+              "value": false
+            },
+            {
+              "input": "return_safe",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L17, L19, L20",
+        "limitations": [
+          "the exact timing of the return is not modeled",
+          "the definition of 'proceeding' is not modeled",
+          "the definition of 'repeating the offence' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "proceeding_started"
+            }
+          },
+          {
+            "not": {
+              "var": "retention_necessary"
+            }
+          },
+          {
+            "var": "return_safe"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 968,
+        "end": 1212,
+        "sha256": "36838c25a2fb454d5b3b5eddd2f500e61c0a9ec92462789f33bd8208bff862ad",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L17",
+          "L19",
+          "L20"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_return_early (arg_proceeding_started arg_retention_necessary arg_return_safe : Bool) : Bool :=\n  ((!arg_proceeding_started) && (!arg_retention_necessary) && arg_return_safe)\ntheorem candidate_return_early_has_true_case : candidate_return_early false false true = true := by decide\ntheorem candidate_return_early_has_false_case : candidate_return_early false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "445": {
+      "binding": {
+        "section": "445",
+        "text_sha256": "d2db5d63872761aecfbea8cf28be24542f25a3d7e5bf72fdd232f7fa2339addc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2951.76,
+            "prompt_sha256": "1534f6a28942c23a5ce56fd10644fc42a1f81fda3685782520b3647d434d5670",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 637,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 139490279
+          }
+        }
+      ],
+      "candidate": {
+        "name": "nominated_person_does_not_commit_offence",
+        "meaning": "true means the nominated person is not required to give information, or the information is not relevant, or an offence is not proved",
+        "inputs": [
+          "information_sought_not_relevant",
+          "offence_not_proved"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "information_sought_not_relevant",
+              "value": true
+            },
+            {
+              "input": "offence_not_proved",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L20, L22, L24",
+        "limitations": [
+          "does not model the definition of 'reasonable excuse' in L17",
+          "does not model the context of 'reasonable grounds' in L2",
+          "does not model the requirement to give information in L8"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "information_sought_not_relevant"
+          },
+          {
+            "var": "offence_not_proved"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1225,
+        "end": 1528,
+        "sha256": "3517738a6457d1d3565a76f0a366d4b721bfe5eb4eb16d3e2fdb1cb83a0786e2",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L20",
+          "L22",
+          "L24"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_nominated_person_does_not_commit_offence (arg_information_sought_not_relevant arg_offence_not_proved : Bool) : Bool :=\n  (arg_information_sought_not_relevant && arg_offence_not_proved)\ntheorem candidate_nominated_person_does_not_commit_offence_has_true_case : candidate_nominated_person_does_not_commit_offence true true = true := by decide\ntheorem candidate_nominated_person_does_not_commit_offence_has_false_case : candidate_nominated_person_does_not_commit_offence false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "446": {
+      "binding": {
+        "section": "446",
+        "text_sha256": "1d085f5c2fe07915ac1b89da34c60fcb407974bb89f8d1715119d120e5d4f668"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1757.05,
+            "prompt_sha256": "ff74d177a9aaf50dd9d20cd14ecb3f10be2dc3b2449f031cb6297ce3c145ca4f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 505,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 131253729
+          }
+        }
+      ],
+      "candidate": {
+        "name": "statement_prohibited",
+        "meaning": "true means the statement is false or misleading in a material particular, and the person knows this",
+        "inputs": [
+          "knows_false",
+          "knows_misleading"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "knows_false",
+              "value": true
+            },
+            {
+              "input": "knows_misleading",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L5",
+        "limitations": [
+          "material_particular_not_modelled",
+          "intent_not_modelled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "knows_false"
+          },
+          {
+            "var": "knows_misleading"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 76,
+        "end": 297,
+        "sha256": "eb71626a4fd470d15a2716e5e11cf53150804ce962820da325769241f643d935",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_statement_prohibited (arg_knows_false arg_knows_misleading : Bool) : Bool :=\n  (arg_knows_false && arg_knows_misleading)\ntheorem candidate_statement_prohibited_has_true_case : candidate_statement_prohibited true true = true := by decide\ntheorem candidate_statement_prohibited_has_false_case : candidate_statement_prohibited false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "447": {
+      "binding": {
+        "section": "447",
+        "text_sha256": "e535a9f984cc78d212c626a32e27260cce5e064cc7d1a8a56a56c293dc3188e2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2175.64,
+            "prompt_sha256": "319fad2bff3dd9f81f13db55370477fa6a52d54dc00c57276529e3ab0ffcf5ff",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 501,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 137996105
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exception_for_false_document",
+        "meaning": "true means the person informs the authorised person or the authority, to the best of their ability, how the document is false or misleading, and gives the correct information if they have or can reasonably obtain it",
+        "inputs": [
+          "informs_false_misleading",
+          "gives_correct_information"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "informs_false_misleading",
+              "value": true
+            },
+            {
+              "input": "gives_correct_information",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L12, L13",
+        "limitations": [
+          "the person's knowledge of the falsity",
+          "the person's ability to provide correct information",
+          "the definition of 'material particular'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "informs_false_misleading"
+          },
+          {
+            "var": "gives_correct_information"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 420,
+        "end": 807,
+        "sha256": "7eb96ceee9ca8987e28cf9c619dd3961a3c196aa93d5d66b446d5927136250d6",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L12",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exception_for_false_document (arg_informs_false_misleading arg_gives_correct_information : Bool) : Bool :=\n  (arg_informs_false_misleading && arg_gives_correct_information)\ntheorem candidate_exception_for_false_document_has_true_case : candidate_exception_for_false_document true true = true := by decide\ntheorem candidate_exception_for_false_document_has_false_case : candidate_exception_for_false_document false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "448": {
+      "binding": {
+        "section": "448",
+        "text_sha256": "a66591afd7ede0f00aa416261ce2f1eac5ae242f261ae9faebef594fe490d9da"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2228.33,
+            "prompt_sha256": "d3493e6a3b4f0cdd3337830204b622ad5fb45bff4196af06052b1363dbec5399",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 668,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 128596737
+          },
+          "input_renames": {
+            "person_authorized_by_authorised_person_damages_thing": "person_authorized_by_authorised_person__ced8b2c5"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "damage_notice_requirement_applies",
+        "meaning": "true means the authorised person is required to give notice of damage as per the Act",
+        "inputs": [
+          "authorised_person_damages_thing",
+          "person_authorized_by_authorised_person__ced8b2c5"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "authorised_person_damages_thing",
+              "value": true
+            },
+            {
+              "input": "person_authorized_by_authorised_person__ced8b2c5",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L5",
+        "limitations": [
+          "damage_is_trivial",
+          "damage_caused_by_latent_defect_or_other_circumstances",
+          "notice_left_in_reasonably_secured_way"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "authorised_person_damages_thing"
+          },
+          {
+            "var": "person_authorized_by_authorised_person__ced8b2c5"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 89,
+        "end": 287,
+        "sha256": "c137408027ecc4da35ed6d83fe707431d39b6df57b2d241a5c2fe241207a88c5",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_damage_notice_requirement_applies (arg_authorised_person_damages_thing arg_person_authorized_by_authorised_person__ced8b2c5 : Bool) : Bool :=\n  (arg_authorised_person_damages_thing && arg_person_authorized_by_authorised_person__ced8b2c5)\ntheorem candidate_damage_notice_requirement_applies_has_true_case : candidate_damage_notice_requirement_applies true true = true := by decide\ntheorem candidate_damage_notice_requirement_applies_has_false_case : candidate_damage_notice_requirement_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "449": {
+      "binding": {
+        "section": "449",
+        "text_sha256": "48c7f1cb0857b55d61d1768567a7f94660a8d6098c9254c2588fbc386824955c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2909.98,
+            "prompt_sha256": "76bdb4ef64b2d00e8bfed43d38336ccb8301906887d44db439807ab8f99ec615",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 583,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 242,
+            "load_duration_ns": 129189477
+          }
+        }
+      ],
+      "candidate": {
+        "name": "court_order_compensation",
+        "meaning": "true means the court may order compensation to be paid",
+        "inputs": [
+          "claim_made",
+          "loss_incurred",
+          "power_exercised",
+          "court_has_jurisdiction",
+          "just_order"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "claim_made",
+              "value": true
+            },
+            {
+              "input": "loss_incurred",
+              "value": true
+            },
+            {
+              "input": "power_exercised",
+              "value": true
+            },
+            {
+              "input": "court_has_jurisdiction",
+              "value": true
+            },
+            {
+              "input": "just_order",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13, L14, L2, L4, L6, L10",
+        "limitations": [
+          "the specific nature of the loss or expense is not modeled",
+          "the definition of 'just' is not quantified",
+          "the scope of 'part 2' is not explicitly defined",
+          "the effect of 'regulation' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "claim_made"
+          },
+          {
+            "var": "loss_incurred"
+          },
+          {
+            "var": "power_exercised"
+          },
+          {
+            "var": "court_has_jurisdiction"
+          },
+          {
+            "var": "just_order"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 24,
+        "end": 817,
+        "sha256": "02bf54ad6d2232fd30c68313b18307981bfe871818205a9b71130164317438a2",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L6",
+          "L10",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_court_order_compensation (arg_claim_made arg_loss_incurred arg_power_exercised arg_court_has_jurisdiction arg_just_order : Bool) : Bool :=\n  (arg_claim_made && arg_loss_incurred && arg_power_exercised && arg_court_has_jurisdiction && arg_just_order)\ntheorem candidate_court_order_compensation_has_true_case : candidate_court_order_compensation true true true true true = true := by decide\ntheorem candidate_court_order_compensation_has_false_case : candidate_court_order_compensation false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "450": {
+      "binding": {
+        "section": "450",
+        "text_sha256": "e917e6918f942a62b3c034a46a24548c60afde99f3129afde40fe8ee730618d6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2192.28,
+            "prompt_sha256": "bf994f8a0c77d33fd96746bc323a7e45267d33f856ec5187050bbc82a50c6bcc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 668,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 128154261
+          },
+          "candidate": {
+            "name": "must_explain_purpose_of_entry",
+            "meaning": "true means the authorised person must inform the occupier of the purpose of the entry",
+            "inputs": [
+              "purpose_of_entry_informed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "purpose_of_entry_informed",
+                  "value": true
+                },
+                {
+                  "input": "evidence_line",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L7, L16(i)",
+            "limitations": [
+              "the requirement to explain the purpose of the entry does not cover other obligations such as informing about use of information in court or the occupier's right not to agree",
+              "the exact nature of the purpose is not modeled",
+              "the legal consequences of not explaining the purpose are not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2244.71,
+            "prompt_sha256": "0b630c41babf5950ecfeb2e5cc47867ff693e9df83808a3322a8b65f6c927040",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 865,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 126864680
+          },
+          "candidate": {
+            "name": "must_explain_purpose_of_entry",
+            "meaning": "true means the authorised person must inform the occupier of the purpose of the entry",
+            "inputs": [
+              "purpose_of_entry_informed",
+              "evidence_line"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "purpose_of_entry_informed",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "evidence_line",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L7, L16(i)",
+            "limitations": [
+              "the requirement to explain the purpose of the entry does not cover other obligations such as informing about use of information in court or the occupier's right not to agree",
+              "the exact nature of the purpose is not modeled",
+              "the legal consequences of not explaining the purpose are not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2546.88,
+            "prompt_sha256": "1455c3b8aed2fc4704b87459ad02ca191fe549c39618e60c42176616717fa47b",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 870,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 132687522
+          },
+          "candidate": {
+            "name": "must_explain_purpose_of_entry",
+            "meaning": "true means the authorised person must inform the occupier of the purpose of the entry",
+            "inputs": [
+              "purpose_of_entry_informed",
+              "evidence_line"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "purpose_of_entry_informed",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "evidence_line",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L7, L16(i)",
+            "limitations": [
+              "the requirement to explain the purpose of the entry does not cover other obligations such as informing about use of information in court or the occupier's right not to agree",
+              "the exact nature of the purpose is not modeled",
+              "the legal consequences of not explaining the purpose are not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1776.1,
+            "prompt_sha256": "cdf9efe22fa32592a203f9b2adddd60cb98047330b4ba21c27d365c072187744",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 917,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 158,
+            "load_duration_ns": 131683664
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_explain_purpose_of_entry",
+        "meaning": "true means the authorised person must inform the occupier of the purpose of the entry",
+        "inputs": [
+          "purpose_of_entry_informed",
+          "evidence_line"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "purpose_of_entry_informed",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "evidence_line",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "the requirement to explain the purpose of the entry does not cover other obligations such as informing about use of information in court or the occupier's right not to agree",
+          "the exact nature of the purpose is not modeled",
+          "the legal consequences of not explaining the purpose are not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "purpose_of_entry_informed"
+          },
+          {
+            "var": "evidence_line"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 310,
+        "end": 494,
+        "sha256": "09a8fd44ffa2ceb2e0b617c56fb082eedfa4fc7efa6ff8efeb4fbf4200923b31",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_explain_purpose_of_entry (arg_purpose_of_entry_informed arg_evidence_line : Bool) : Bool :=\n  (arg_purpose_of_entry_informed || arg_evidence_line)\ntheorem candidate_must_explain_purpose_of_entry_has_true_case : candidate_must_explain_purpose_of_entry false true = true := by decide\ntheorem candidate_must_explain_purpose_of_entry_has_false_case : candidate_must_explain_purpose_of_entry false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "451": {
+      "binding": {
+        "section": "451",
+        "text_sha256": "464fa99bc46f9e988ae61c7520159e14da5c21f5f54980abb0ef0a0a5d9d5b3b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1817.67,
+            "prompt_sha256": "6440c036cba0f7dc5434b66ed2ad177fb5c2b857d5ce7b075fb0cf36d0fd5bd2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 489,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 127941496
+          }
+        }
+      ],
+      "candidate": {
+        "name": "court_presume_no_agreement",
+        "meaning": "true means the court may presume the occupier did not agree to the entry",
+        "inputs": [
+          "acknowledgement_produced",
+          "question_arises"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "acknowledgement_produced",
+              "value": false
+            },
+            {
+              "input": "question_arises",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14",
+        "limitations": [
+          "the court may presume, but the contrary may be proved",
+          "the section applies only if a question arises and an acknowledgement is not produced"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "acknowledgement_produced"
+            }
+          },
+          {
+            "var": "question_arises"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 740,
+        "end": 813,
+        "sha256": "c344df1f3fe03de7a92eb5c855a7c21fe4f3fd4c64e5aaaebf607db3d5c53c45",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_court_presume_no_agreement (arg_acknowledgement_produced arg_question_arises : Bool) : Bool :=\n  ((!arg_acknowledgement_produced) && arg_question_arises)\ntheorem candidate_court_presume_no_agreement_has_true_case : candidate_court_presume_no_agreement false true = true := by decide\ntheorem candidate_court_presume_no_agreement_has_false_case : candidate_court_presume_no_agreement false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "452": {
+      "binding": {
+        "section": "452",
+        "text_sha256": "a76f52fd6b7883e24c27ce3b529974deb91a59cdc52b60d90f22d12cb81f7e7e"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2043.61,
+            "prompt_sha256": "b207beafb6b473fcfea90208fa6e014a6f0c67e7b0e04c925aa2ea2a6f4a21cc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 361,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 129992819
+          },
+          "candidate": {
+            "name": "obstruction_prohibited",
+            "meaning": "true means the person is not allowed to obstruct an authorised person in the exercise of a power under this Act",
+            "inputs": [
+              "has_reasonable_excuse",
+              "evidence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": false
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L5, L7",
+            "limitations": [
+              "reasonable_excuse is not defined in the source text",
+              "the definition of authorised person is referenced but not fully modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2047.41,
+            "prompt_sha256": "9ce75c443d783fc19002cd2506ace6f68e0533b322d794c8474c1c9c27c60f8f",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 583,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 129334489
+          },
+          "candidate": {
+            "name": "obstruction_prohibited",
+            "meaning": "true means the person is not allowed to obstruct an authorised person in the exercise of a power under this Act",
+            "inputs": [
+              "has_reasonable_excuse",
+              "evidence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": false
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5, L7",
+            "limitations": [
+              "reasonable_excuse is not defined in the source text",
+              "the definition of authorised person is referenced but not fully modeled"
+            ]
+          },
+          "error": "input does not affect the predicate: has_reasonable_excuse"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2260.72,
+            "prompt_sha256": "b5342612f7ebf0a702bb7933d9df38b3e4b2fa97ab854d25fa5bc2b1382ffb4d",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 561,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 126057137
+          },
+          "candidate": {
+            "name": "obstruction_prohibited",
+            "meaning": "true means the person is not allowed to obstruct an authorised person in the exercise of a power under this Act",
+            "inputs": [
+              "has_reasonable_excuse",
+              "evidence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": false
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5, L7",
+            "limitations": [
+              "reasonable_excuse is not defined in the source text",
+              "the definition of authorised person is referenced but not fully modeled"
+            ]
+          },
+          "error": "input does not affect the predicate: has_reasonable_excuse"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1836.26,
+            "prompt_sha256": "e1fff466390342a328344b634c5cea2b7a4a010c3d69856a1ad12d5f241b0e13",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 613,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 131613703
+          },
+          "candidate": {
+            "name": "obstruction_prohibited",
+            "meaning": "true means the person is not allowed to obstruct an authorised person in the exercise of a power under this Act",
+            "inputs": [
+              "obstructs_authorised_person",
+              "has_reasonable_excuse"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "obstructs_authorised_person",
+                  "value": true
+                },
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "obstructs_authorised_person",
+                  "value": true
+                },
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5, L6, L7",
+            "limitations": [
+              "reasonable_excuse is not defined in the source text",
+              "the definition of authorised person is referenced but not fully modeled"
+            ]
+          },
+          "error": "input does not affect the predicate: has_reasonable_excuse"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2050.21,
+            "prompt_sha256": "d6df5357c67ebf860f4c399f6642776d6c189b47c364b5a49c22285f8c71b9e7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 576,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 132585798
+          },
+          "candidate": {
+            "name": "obstruction_prohibited",
+            "meaning": "true means the person is not allowed to obstruct an authorised person in the exercise of a power under this Act",
+            "inputs": [
+              "obstructs_authorised_person",
+              "has_reasonable_excuse"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "obstructs_authorised_person",
+                  "value": true
+                },
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "obstructs_authorised_perso",
+                  "value": true
+                },
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5, L6, L7",
+            "limitations": [
+              "reasonable_excuse is not defined in the source text",
+              "the definition of authorised person is referenced but not fully modeled",
+              "obstructs_authorised_perso is a truncated identifier"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2859.43,
+            "prompt_sha256": "175810ef5a31ee075f78f93041d55ce2b03f734b1be39949c72456287e9f48b9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 590,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 130093979
+          },
+          "candidate": {
+            "name": "obstruction_prohibited",
+            "meaning": "true means the person is not allowed to obstruct an authorised person in the exercise of a power under this Act",
+            "inputs": [
+              "obstructs_authorised_person",
+              "has_reasonable_excuse"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "obstructs_authorised_person",
+                  "value": true
+                },
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "obstructs_authorised_person",
+                  "value": true
+                },
+                {
+                  "input": "has_reasonable_excuse",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5, L6, L7",
+            "limitations": [
+              "reasonable_excuse is not defined in the source text",
+              "the definition of authorised person is referenced but not fully modeled"
+            ]
+          },
+          "error": "input does not affect the predicate: has_reasonable_excuse"
+        }
+      ]
+    },
+    "453": {
+      "binding": {
+        "section": "453",
+        "text_sha256": "c6926ac28635b566677578dc1a67a0a3b86b07cb3dc5c5477f7c8ac8a5861594"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1338.51,
+            "prompt_sha256": "f5147ac66089b0491469802755df722882365fb4386ac9e7afebba9e6765de2d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 317,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 120,
+            "load_duration_ns": 126704797
+          }
+        }
+      ],
+      "candidate": {
+        "name": "impersonation_of_authorised_person",
+        "meaning": "true means the person pretends to be an authorised person",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "intent to deceive not explicitly modeled",
+          "definition of authorised person not included",
+          "penalty units not modeled as a consequence"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "notice_given"
+        }
+      },
+      "evidence": {
+        "start": 46,
+        "end": 114,
+        "sha256": "af7de2febd320a154b7e4210459b035fafd6bb3c34f262bbfb619184e18fccc5",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_impersonation_of_authorised_person (arg_notice_given : Bool) : Bool :=\n  (!arg_notice_given)\ntheorem candidate_impersonation_of_authorised_person_has_true_case : candidate_impersonation_of_authorised_person false = true := by decide\ntheorem candidate_impersonation_of_authorised_person_has_false_case : candidate_impersonation_of_authorised_person true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

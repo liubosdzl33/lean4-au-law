@@ -1,0 +1,396 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "4058cd4d077fd71c6b49a1135c5a4ae2a4abccb4bbb86fc094bf2b03569b380c",
+  "lean_sha256": "115b2dd8c9003853855f5c27357965daadb98c4ae9c4a112013e853fde0ea30a",
+  "usage": {
+    "attempts": 31,
+    "missing_usage": 0,
+    "prompt_tokens": 19518,
+    "generated_tokens": 5873,
+    "model_elapsed_ms": 72916.84
+  },
+  "comparisons": [
+    {
+      "section": "434",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "435",
+      "status": "unreviewed",
+      "assumptions": "Expertise or experience is established in the authority's opinion.",
+      "assignments": 32,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_officer_of_authority": false,
+            "is_officer_or_employee_of_department": false,
+            "is_other_person_prescribed_by_regulation": true,
+            "has_expertise_or_experience": false,
+            "has_training_approved_by_authority": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_officer_of_authority": false,
+            "is_officer_or_employee_of_department": true,
+            "is_other_person_prescribed_by_regulation": false,
+            "has_expertise_or_experience": true,
+            "has_training_approved_by_authority": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_officer_of_authority": false,
+            "is_officer_or_employee_of_department": true,
+            "is_other_person_prescribed_by_regulation": true,
+            "has_expertise_or_experience": false,
+            "has_training_approved_by_authority": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_officer_of_authority": true,
+            "is_officer_or_employee_of_department": false,
+            "is_other_person_prescribed_by_regulation": false,
+            "has_expertise_or_experience": false,
+            "has_training_approved_by_authority": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_officer_of_authority": true,
+            "is_officer_or_employee_of_department": false,
+            "is_other_person_prescribed_by_regulation": true,
+            "has_expertise_or_experience": false,
+            "has_training_approved_by_authority": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_officer_of_authority": true,
+            "is_officer_or_employee_of_department": true,
+            "is_other_person_prescribed_by_regulation": true,
+            "has_expertise_or_experience": false,
+            "has_training_approved_by_authority": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "436",
+      "status": "unreviewed",
+      "assumptions": "The notice limits powers under subsection (1)(c). Non-oral notice is already in writing.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given_orally": false,
+            "confirmation_in_writing": false,
+            "as_soon_as_practicable": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_orally": false,
+            "confirmation_in_writing": false,
+            "as_soon_as_practicable": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_orally": false,
+            "confirmation_in_writing": true,
+            "as_soon_as_practicable": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_orally": false,
+            "confirmation_in_writing": true,
+            "as_soon_as_practicable": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "437",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "438",
+      "status": "unreviewed",
+      "assumptions": "The 21-day deadline has elapsed. Any returned card was returned on time.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "439",
+      "status": "unreviewed",
+      "assumptions": "The question is whether production is due at the first reasonable opportunity.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "440",
+      "status": "unreviewed",
+      "assumptions": "Entry is at a reasonable time. Land entry is solely to seek agreement.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "441",
+      "status": "unreviewed",
+      "assumptions": "The magistrate is satisfied of reasonable grounds for suspecting evidence of an offence.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "evidence_at_place": false,
+            "evidence_may_be_at_place_within_7_days": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "evidence_at_place": true,
+            "evidence_may_be_at_place_within_7_days": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "442",
+      "status": "unreviewed",
+      "assumptions": "The authorised person considers remote application necessary on the stated ground. Grounds are prepared. Remote location is an example of special circumstances.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "urgent_circumstances": false,
+            "special_circumstances": false,
+            "remote_location": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "urgent_circumstances": false,
+            "special_circumstances": true,
+            "remote_location": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "urgent_circumstances": false,
+            "special_circumstances": true,
+            "remote_location": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "urgent_circumstances": true,
+            "special_circumstances": false,
+            "remote_location": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "urgent_circumstances": true,
+            "special_circumstances": false,
+            "remote_location": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "urgent_circumstances": true,
+            "special_circumstances": true,
+            "remote_location": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "443",
+      "status": "unreviewed",
+      "assumptions": "Entry under part 2 is established. Hiding includes loss or destruction; use includes continuing or repeating the offence.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "444",
+      "status": "unreviewed",
+      "assumptions": "The question concerns early return before one year, not the ordinary end-of-proceedings deadline.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "proceeding_started": true,
+            "retention_necessary": false,
+            "return_safe": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "445",
+      "status": "unreviewed",
+      "assumptions": "The requirement and warning are valid and the person fails without reasonable excuse. Compare the statutory offence exceptions.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "information_sought_not_relevant": false,
+            "offence_not_proved": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "information_sought_not_relevant": true,
+            "offence_not_proved": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "446",
+      "status": "unreviewed",
+      "assumptions": "The statement is to an authorised person and each finding concerns a material particular, including any omission.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "knows_false": false,
+            "knows_misleading": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "knows_false": true,
+            "knows_misleading": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "447",
+      "status": "unreviewed",
+      "assumptions": "The person has or can reasonably obtain the correct information.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "448",
+      "status": "unreviewed",
+      "assumptions": "The action is under the Act and the damage is not reasonably believed trivial.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "authorised_person_damages_thing": false,
+            "person_authorized_by_authorised_person__ced8b2c5": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "authorised_person_damages_thing": true,
+            "person_authorized_by_authorised_person__ced8b2c5": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "449",
+      "status": "unreviewed",
+      "assumptions": "Loss is caused by exercise or purported exercise of a part 2 power. The proceeding is for compensation.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "450",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "451",
+      "status": "unreviewed",
+      "assumptions": "The contrary has not been proved. The court has a discretion to presume.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "452",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "453",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    }
+  ]
+}

@@ -15715,6 +15715,142 @@
               "sha256": "69d37b17c4ca948f397b479f67f10340766333da4b7527445add134e33f9e694"
             }
           }
+        },
+        "328": {
+          "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+          "text_sha256": "9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044",
+          "passages": {
+            "328": {
+              "start": 0,
+              "end": 2102,
+              "sha256": "9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044"
+            },
+            "328(1)": {
+              "start": 105,
+              "end": 842,
+              "sha256": "6fda23034a122c4dfd9a1394cf00c0027f454db0a13cfc74642d8bcd4624997f"
+            },
+            "328(2)": {
+              "start": 843,
+              "end": 1687,
+              "sha256": "75619b38b408288b181dc700138a4c50a288bebdbb6755cdbf64407c57be58c4"
+            },
+            "328(3)": {
+              "start": 1688,
+              "end": 2102,
+              "sha256": "3eb18e3d6ec30d606ef2a27c6f48825203a791fd53df74e87da498fefa2c562b"
+            }
+          }
+        },
+        "329": {
+          "provision_key": "v3:69661b629d03a6849e0e03985398d1a8b832317713b0e118534344a745786e0a",
+          "text_sha256": "cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b",
+          "passages": {
+            "329": {
+              "start": 0,
+              "end": 959,
+              "sha256": "cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b"
+            },
+            "329(1)": {
+              "start": 25,
+              "end": 336,
+              "sha256": "21458371adadb601a0f91f97ad17a59e82adb5e082a393eb84aed66727314d34"
+            },
+            "329(2)": {
+              "start": 337,
+              "end": 767,
+              "sha256": "40dd0dff38b8d46fb480beda5d058a9276107cb7736cc4a4f4012a3be7104c1f"
+            },
+            "329(3)": {
+              "start": 768,
+              "end": 959,
+              "sha256": "3d3f52f8cdcbdab8f7547ae06b48bf7e9dee8606f6d10d1fb0648621f2e39b0b"
+            }
+          }
+        },
+        "330": {
+          "provision_key": "v3:7dd7c9d24462177bef475bce9de11c0012f78794ce99054dda92e43deec1e973",
+          "text_sha256": "f279755bb649fe2dfa2782806527d567aff6942e7dde953177c9eb7f9d236d06",
+          "passages": {
+            "330": {
+              "start": 0,
+              "end": 1226,
+              "sha256": "f279755bb649fe2dfa2782806527d567aff6942e7dde953177c9eb7f9d236d06"
+            },
+            "330(1)": {
+              "start": 62,
+              "end": 874,
+              "sha256": "e887af4381dfbd405f56a1119717f8a04cea3a58cad57a93d7cec80194feb06e"
+            },
+            "330(2)": {
+              "start": 875,
+              "end": 1107,
+              "sha256": "71e73b197ccd0309fd59cd3887c4e7d03081cbcffafc1892695335c3e579fec0"
+            }
+          }
+        },
+        "331": {
+          "provision_key": "v3:bb752b76767caf82e23dd599730c7e2fecb29e3d96434b5dd73d446feccd337d",
+          "text_sha256": "c014f96953813dc58deafaa6a433100e5f641432343f01260bb8c7fc169be0fb",
+          "passages": {
+            "331": {
+              "start": 0,
+              "end": 446,
+              "sha256": "c014f96953813dc58deafaa6a433100e5f641432343f01260bb8c7fc169be0fb"
+            }
+          }
+        },
+        "332": {
+          "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+          "text_sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243",
+          "passages": {
+            "332": {
+              "start": 0,
+              "end": 1805,
+              "sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243"
+            },
+            "332(1)": {
+              "start": 13,
+              "end": 294,
+              "sha256": "fdc5229f48e74349753bac4549a04f0d1e68067e4471d297ea763d188a5cfab6"
+            },
+            "332(2)": {
+              "start": 295,
+              "end": 771,
+              "sha256": "32c3a214ca4082341c25a75057dd4226457ee7e7c72cdc211010a70713f6c57c"
+            },
+            "332(3)": {
+              "start": 772,
+              "end": 1093,
+              "sha256": "045079a7d549f3058280ddaf522cf1c7c94be88b76d80d22c8a1041c700b18a7"
+            },
+            "332(4)": {
+              "start": 1094,
+              "end": 1805,
+              "sha256": "c5494086dc30d63a96b13ae4e574ef9a91dd9f89a7b2508b0a630178a8be56d8"
+            }
+          }
+        },
+        "333": {
+          "provision_key": "v3:6329bb589d25499a6b7cd4f9a8b58f627c107a7b87e8235520d0c4579493d4a3",
+          "text_sha256": "1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b",
+          "passages": {
+            "333": {
+              "start": 0,
+              "end": 859,
+              "sha256": "1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b"
+            },
+            "333(2)": {
+              "start": 170,
+              "end": 337,
+              "sha256": "ae94bd02eb271edfaaba548d23c5a4ef143664baa04986a9865f0627c2c701f8"
+            },
+            "333(3)": {
+              "start": 338,
+              "end": 859,
+              "sha256": "bf700bb42e556f39e41bb6bd94a9c74dc0d1be9f1a7e045158b44a7b7547e872"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -18072,6 +18208,51 @@
         ],
         "fw_recovery_deduction": [
           "327"
+        ],
+        "fw_guarantee_comply": [
+          "328(1)"
+        ],
+        "fw_guarantee_termination": [
+          "328(2)"
+        ],
+        "fw_guarantee_notice": [
+          "328(3)"
+        ],
+        "fw_guarantee_full_time": [
+          "329(1)"
+        ],
+        "fw_guarantee_other_employee": [
+          "329(2)"
+        ],
+        "fw_guarantee_revoked": [
+          "329(3)"
+        ],
+        "fw_guarantee_valid": [
+          "330(1)"
+        ],
+        "fw_guarantee_short_period": [
+          "330(2)"
+        ],
+        "fw_guarantee_ends": [
+          "331"
+        ],
+        "fw_guarantee_included": [
+          "332(1)"
+        ],
+        "fw_guarantee_excluded": [
+          "332(2)"
+        ],
+        "fw_guarantee_non_money": [
+          "332(3)"
+        ],
+        "fw_guarantee_super": [
+          "332(4)"
+        ],
+        "fw_guarantee_reg_reduction": [
+          "333(2)"
+        ],
+        "fw_guarantee_changed_matter": [
+          "333(3)"
         ]
       }
     },

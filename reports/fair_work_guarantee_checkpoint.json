@@ -1,0 +1,72 @@
+{
+  "updated_at_utc": "2026-12-17T20:08:19.402218+00:00",
+  "jobs_sha256": "9adbb612f2b6add73e0e29f5d323747a84f172ec99efb37fbba5cb28b4ca084a",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fw-guarantee-328-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "37d2b645f9316a097432a72045c83cfd4f3daddfcf6d06a919b5e9538af6fe26"
+    },
+    {
+      "name": "fw-guarantee-328-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "606e2f3b9cd3b7d737fd9cc5863545982297ac318d40fed5b75aa6edb29036f9"
+    },
+    {
+      "name": "fw-guarantee-328-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "97f93ead8080df52e1d1823512871f89bf6478e1fcf7985730256f2167eff978"
+    },
+    {
+      "name": "fw-guarantee-329-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "84f0c4c034a04d32f856334fd669472e88d062f1b50822102ae82454af658292"
+    },
+    {
+      "name": "fw-guarantee-329-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fdf5b0eb062b1ce3452525b7632ccc4c3611c2f69cf66ee8f91557a03eed43df"
+    },
+    {
+      "name": "fw-guarantee-330-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5daecfd0aea1947abec06e8ef448813e2634f6a4c7c87dff9707e5254774cefd"
+    },
+    {
+      "name": "fw-guarantee-330-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "50fd4c0f0ef018460846279414b8ddb197ab661df2d4921cbeff7ea9d4a1d5d8"
+    },
+    {
+      "name": "fw-guarantee-331",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3d20c7be2b771a495dcd27765d1fa260ed9388477e748e06590d13090ed8abc5"
+    },
+    {
+      "name": "fw-guarantee-332-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "94796b65135cfb565cf1d48fe9b2ac222567f45223aaf5b2289fe8bd46804212"
+    },
+    {
+      "name": "fw-guarantee-332-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2c754695d3e5f9d57f79cce2b575755ffc66ca9ffa54de26c41aee0d772b91e8"
+    },
+    {
+      "name": "fw-guarantee-332-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "77666f6ba4b641e2bd0805596ed8d10883a6a09b58803c9305b872acf3460b80"
+    },
+    {
+      "name": "fw-guarantee-333-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1c2883c707cda368a356621f150dd72f17211a89b199a3604eed8d75b8e6fffa"
+    },
+    {
+      "name": "fw-guarantee-333-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e5f3b57a9833dbe07e0e7d52d23b2f2550ae1ab104f632b7cc331487a98a6a7b"
+    }
+  ]
+}

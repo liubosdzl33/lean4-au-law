@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_excluded_superannuation_contributions (arg_employer_liability_superannuation_charge arg_employer_required_contribution_defined_benefit arg_employer_required_contribution_under_law : Bool) : Bool :=
+  (arg_employer_liability_superannuation_charge && arg_employer_required_contribution_defined_benefit && arg_employer_required_contribution_under_law)
+theorem candidate_excluded_superannuation_contributions_has_true_case : candidate_excluded_superannuation_contributions true true true = true := by decide
+theorem candidate_excluded_superannuation_contributions_has_false_case : candidate_excluded_superannuation_contributions false false false = false := by decide
+end LeanAuLawCandidate

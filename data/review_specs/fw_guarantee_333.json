@@ -1,0 +1,67 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "333",
+  "provision_key": "v3:6329bb589d25499a6b7cd4f9a8b58f627c107a7b87e8235520d0c4579493d4a3",
+  "provision_sha256": "1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "333": {
+      "start": 0,
+      "end": 859,
+      "sha256": "1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b"
+    },
+    "333(2)": {
+      "start": 170,
+      "end": 337,
+      "sha256": "ae94bd02eb271edfaaba548d23c5a4ef143664baa04986a9865f0627c2c701f8"
+    },
+    "333(3)": {
+      "start": 338,
+      "end": 859,
+      "sha256": "bf700bb42e556f39e41bb6bd94a9c74dc0d1be9f1a7e045158b44a7b7547e872"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_guarantee_reg_reduction",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "reducesThreshold"
+      ],
+      "formula": {
+        "var": "reducesThreshold"
+      },
+      "review_note": "A regulation has no effect to the extent it would reduce the high income threshold.",
+      "passage_ids": [
+        "333(2)"
+      ]
+    },
+    {
+      "id": "fw_guarantee_changed_matter",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "specifiedMatterChanged",
+        "wouldReduceFromLastUnaffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedMatterChanged"
+          },
+          {
+            "var": "wouldReduceFromLastUnaffected"
+          }
+        ]
+      },
+      "review_note": "A specified change that would reduce the threshold below the last unaffected amount is disregarded for that calculation.",
+      "passage_ids": [
+        "333(3)"
+      ]
+    }
+  ]
+}

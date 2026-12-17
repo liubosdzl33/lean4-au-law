@@ -1,0 +1,46 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "331",
+  "provision_key": "v3:bb752b76767caf82e23dd599730c7e2fecb29e3d96434b5dd73d446feccd337d",
+  "provision_sha256": "c014f96953813dc58deafaa6a433100e5f641432343f01260bb8c7fc169be0fb",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "331": {
+      "start": 0,
+      "end": 446,
+      "sha256": "c014f96953813dc58deafaa6a433100e5f641432343f01260bb8c7fc169be0fb"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_guarantee_ends",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "undertakingEnds",
+        "enterpriseStarts",
+        "agreedRevocation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "undertakingEnds"
+          },
+          {
+            "var": "enterpriseStarts"
+          },
+          {
+            "var": "agreedRevocation"
+          }
+        ]
+      },
+      "review_note": "The guaranteed period ends at the earliest of the undertaking end, an enterprise agreement starting to apply, or agreed revocation.",
+      "passage_ids": [
+        "331"
+      ]
+    }
+  ]
+}

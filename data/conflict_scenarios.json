@@ -25524,6 +25524,232 @@
           }
         ]
       }
+    },
+    {
+      "id": "fw-guarantee-compliance-without-high-income",
+      "variables": [
+        "given",
+        "guaranteed",
+        "period",
+        "exceeds",
+        "award"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_guarantee_comply",
+          "inputs": {
+            "guaranteeGiven": {
+              "var": "given"
+            },
+            "highIncome": {
+              "rule": {
+                "id": "fw_guarantee_full_time",
+                "inputs": {
+                  "guaranteed": {
+                    "var": "guaranteed"
+                  },
+                  "inPeriod": {
+                    "var": "period"
+                  },
+                  "fullTimeRateExceeds": {
+                    "var": "exceeds"
+                  }
+                }
+              }
+            },
+            "awardOperative": {
+              "var": "award"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "fw_guarantee_full_time",
+            "inputs": {
+              "guaranteed": {
+                "var": "guaranteed"
+              },
+              "inPeriod": {
+                "var": "period"
+              },
+              "fullTimeRateExceeds": {
+                "var": "exceeds"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 328(1) compliance requires high-income status under section 329(1) on the supplied full-time facts."
+    },
+    {
+      "id": "fw-guarantee-termination-without-high-income",
+      "variables": [
+        "guaranteed",
+        "period",
+        "exceeds",
+        "before",
+        "employer",
+        "transfer",
+        "award"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_guarantee_termination",
+          "inputs": {
+            "highIncome": {
+              "rule": {
+                "id": "fw_guarantee_full_time",
+                "inputs": {
+                  "guaranteed": {
+                    "var": "guaranteed"
+                  },
+                  "inPeriod": {
+                    "var": "period"
+                  },
+                  "fullTimeRateExceeds": {
+                    "var": "exceeds"
+                  }
+                }
+              }
+            },
+            "beforeEnd": {
+              "var": "before"
+            },
+            "employerTerminates": {
+              "var": "employer"
+            },
+            "transferContinuesGuarantee": {
+              "var": "transfer"
+            },
+            "awardAtTermination": {
+              "var": "award"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "fw_guarantee_full_time",
+            "inputs": {
+              "guaranteed": {
+                "var": "guaranteed"
+              },
+              "inPeriod": {
+                "var": "period"
+              },
+              "fullTimeRateExceeds": {
+                "var": "exceeds"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 328(2) termination route requires a high-income employee. Transfer means a qualifying section 316(2) continuation."
+    },
+    {
+      "id": "fw-guarantee-later-enterprise",
+      "variables": [
+        "award",
+        "written",
+        "work",
+        "duration",
+        "accepts",
+        "amount",
+        "before",
+        "timely",
+        "enterpriseAtStart",
+        "enterpriseLater"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_guarantee_valid",
+          "inputs": {
+            "awardOperative": {
+              "var": "award"
+            },
+            "written": {
+              "var": "written"
+            },
+            "workEarnings": {
+              "var": "work"
+            },
+            "durationQualifies": {
+              "var": "duration"
+            },
+            "employeeAccepts": {
+              "var": "accepts"
+            },
+            "amountAgreed": {
+              "var": "amount"
+            },
+            "beforePeriod": {
+              "var": "before"
+            },
+            "withinFourteenDays": {
+              "var": "timely"
+            },
+            "noEnterpriseAgreement": {
+              "not": {
+                "var": "enterpriseAtStart"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fw_guarantee_ends",
+          "inputs": {
+            "undertakingEnds": false,
+            "enterpriseStarts": {
+              "var": "enterpriseLater"
+            },
+            "agreedRevocation": false
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An agreement may begin after a valid guarantee starts and end its guaranteed period under section 331."
+    },
+    {
+      "id": "fw-guarantee-earnings-exclusion-priority",
+      "variables": [
+        "onBehalf",
+        "uncertain"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_guarantee_included",
+          "inputs": {
+            "wages": false,
+            "dealtOnBehalf": {
+              "var": "onBehalf"
+            },
+            "agreedNonMoneyValue": false,
+            "prescribedAmount": false
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fw_guarantee_excluded",
+          "inputs": {
+            "undeterminedInAdvance": {
+              "var": "uncertain"
+            },
+            "reimbursement": false,
+            "excludedSuper": false,
+            "prescribedExclusion": false
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 332(2) overrides inclusion to the relevant extent when an amount cannot be determined in advance."
     }
   ]
 }

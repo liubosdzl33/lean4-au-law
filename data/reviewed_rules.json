@@ -150285,6 +150285,486 @@
       "excerpt_sha256": "a9d442765ec6885361427d94e6e1d0346e70638937e1e998177a397541ff691f",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 66 Exception: criminal proceedings if maker available / subsection (4)"
+    },
+    {
+      "id": "fw_guarantee_comply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A guarantee must be complied with during high-income and operative award coverage periods, subject to required or permitted earnings reductions.",
+      "boolean_inputs": [
+        "guaranteeGiven",
+        "highIncome",
+        "awardOperative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "guaranteeGiven"
+          },
+          {
+            "var": "highIncome"
+          },
+          {
+            "var": "awardOperative"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "328",
+      "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 328 Employer obligations in relation to guarantee of annual earnings / subsection (1)"
+    },
+    {
+      "id": "fw_guarantee_termination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The pre-termination payment duty requires a high-income employee, termination before period end, employer termination or a qualifying transfer under 316(2), and an operative award at termination.",
+      "boolean_inputs": [
+        "highIncome",
+        "beforeEnd",
+        "employerTerminates",
+        "transferContinuesGuarantee",
+        "awardAtTermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "highIncome"
+          },
+          {
+            "var": "beforeEnd"
+          },
+          {
+            "or": [
+              {
+                "var": "employerTerminates"
+              },
+              {
+                "var": "transferContinuesGuarantee"
+              }
+            ]
+          },
+          {
+            "var": "awardAtTermination"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "328",
+      "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 328 Employer obligations in relation to guarantee of annual earnings / subsection (2)"
+    },
+    {
+      "id": "fw_guarantee_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer gives written notice before or at the guarantee to an employee covered by an operative award. The notice concerns non-application while the guarantee rate exceeds the threshold.",
+      "boolean_inputs": [
+        "written",
+        "byTime",
+        "covered",
+        "awardOperative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "byTime"
+          },
+          {
+            "var": "covered"
+          },
+          {
+            "var": "awardOperative"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "328",
+      "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 328 Employer obligations in relation to guarantee of annual earnings / subsection (3)"
+    },
+    {
+      "id": "fw_guarantee_full_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a full-time employee, the annual guarantee rate must exceed the threshold at the time within the guaranteed period.",
+      "boolean_inputs": [
+        "guaranteed",
+        "inPeriod",
+        "fullTimeRateExceeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "guaranteed"
+          },
+          {
+            "var": "inPeriod"
+          },
+          {
+            "var": "fullTimeRateExceeds"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "329",
+      "provision_key": "v3:69661b629d03a6849e0e03985398d1a8b832317713b0e118534344a745786e0a",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 329 High income employee / subsection (1)"
+    },
+    {
+      "id": "fw_guarantee_other_employee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a non-full-time employee, compare the full-time equivalent annual rate at the same earnings rate.",
+      "boolean_inputs": [
+        "guaranteed",
+        "inPeriod",
+        "fullTimeEquivalentExceeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "guaranteed"
+          },
+          {
+            "var": "inPeriod"
+          },
+          {
+            "var": "fullTimeEquivalentExceeds"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "329",
+      "provision_key": "v3:69661b629d03a6849e0e03985398d1a8b832317713b0e118534344a745786e0a",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 329 High income employee / subsection (2)"
+    },
+    {
+      "id": "fw_guarantee_revoked",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Revocation with employee agreement ends the guarantee.",
+      "boolean_inputs": [
+        "employerRevokes",
+        "employeeAgrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employerRevokes"
+          },
+          {
+            "var": "employeeAgrees"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "329",
+      "provision_key": "v3:69661b629d03a6849e0e03985398d1a8b832317713b0e118534344a745786e0a",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 329 High income employee / subsection (3)"
+    },
+    {
+      "id": "fw_guarantee_valid",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written work-earnings undertaking needs operative award coverage, qualifying duration, acceptance and agreed amount, timely undertaking and agreement, and no enterprise agreement at period start.",
+      "boolean_inputs": [
+        "awardOperative",
+        "written",
+        "workEarnings",
+        "durationQualifies",
+        "employeeAccepts",
+        "amountAgreed",
+        "beforePeriod",
+        "withinFourteenDays",
+        "noEnterpriseAgreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awardOperative"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "workEarnings"
+          },
+          {
+            "var": "durationQualifies"
+          },
+          {
+            "var": "employeeAccepts"
+          },
+          {
+            "var": "amountAgreed"
+          },
+          {
+            "var": "beforePeriod"
+          },
+          {
+            "var": "withinFourteenDays"
+          },
+          {
+            "var": "noEnterpriseAgreement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "330",
+      "provision_key": "v3:7dd7c9d24462177bef475bce9de11c0012f78794ce99054dda92e43deec1e973",
+      "extractor_version": 5,
+      "excerpt_sha256": "f279755bb649fe2dfa2782806527d567aff6942e7dde953177c9eb7f9d236d06",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 330 Guarantee of annual earnings and annual rate of guarantee / subsection (1)"
+    },
+    {
+      "id": "fw_guarantee_short_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A shorter period is permitted where employment or the particular duties are for less than 12 months.",
+      "boolean_inputs": [
+        "employmentShorter",
+        "dutiesShorter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employmentShorter"
+          },
+          {
+            "var": "dutiesShorter"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "330",
+      "provision_key": "v3:7dd7c9d24462177bef475bce9de11c0012f78794ce99054dda92e43deec1e973",
+      "extractor_version": 5,
+      "excerpt_sha256": "f279755bb649fe2dfa2782806527d567aff6942e7dde953177c9eb7f9d236d06",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 330 Guarantee of annual earnings and annual rate of guarantee / subsection (2)"
+    },
+    {
+      "id": "fw_guarantee_ends",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The guaranteed period ends at the earliest of the undertaking end, an enterprise agreement starting to apply, or agreed revocation.",
+      "boolean_inputs": [
+        "undertakingEnds",
+        "enterpriseStarts",
+        "agreedRevocation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "undertakingEnds"
+          },
+          {
+            "var": "enterpriseStarts"
+          },
+          {
+            "var": "agreedRevocation"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "331",
+      "provision_key": "v3:bb752b76767caf82e23dd599730c7e2fecb29e3d96434b5dd73d446feccd337d",
+      "extractor_version": 5,
+      "excerpt_sha256": "c014f96953813dc58deafaa6a433100e5f641432343f01260bb8c7fc169be0fb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 331 Guaranteed period"
+    },
+    {
+      "id": "fw_guarantee_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Earnings include wages, amounts dealt with on the employee’s behalf or direction, agreed non-monetary value, and prescribed amounts, subject to subsection (2).",
+      "boolean_inputs": [
+        "wages",
+        "dealtOnBehalf",
+        "agreedNonMoneyValue",
+        "prescribedAmount"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "wages"
+          },
+          {
+            "var": "dealtOnBehalf"
+          },
+          {
+            "var": "agreedNonMoneyValue"
+          },
+          {
+            "var": "prescribedAmount"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "332",
+      "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings / subsection (1)"
+    },
+    {
+      "id": "fw_guarantee_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Payments not determinable in advance, reimbursements, qualifying superannuation contributions and prescribed amounts are excluded to the relevant extent.",
+      "boolean_inputs": [
+        "undeterminedInAdvance",
+        "reimbursement",
+        "excludedSuper",
+        "prescribedExclusion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "undeterminedInAdvance"
+          },
+          {
+            "var": "reimbursement"
+          },
+          {
+            "var": "excludedSuper"
+          },
+          {
+            "var": "prescribedExclusion"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "332",
+      "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings / subsection (2)"
+    },
+    {
+      "id": "fw_guarantee_non_money",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Non-monetary benefits are non-money entitlements for work with an agreed reasonable money value, excluding prescribed benefits.",
+      "boolean_inputs": [
+        "notMoneyEntitlement",
+        "forWork",
+        "reasonableValueAgreed",
+        "prescribedBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notMoneyEntitlement"
+          },
+          {
+            "var": "forWork"
+          },
+          {
+            "var": "reasonableValueAgreed"
+          },
+          {
+            "not": {
+              "var": "prescribedBenefit"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "332",
+      "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings / subsection (3)"
+    },
+    {
+      "id": "fw_guarantee_super",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Employer superannuation contributions are excluded to the extent the charge would otherwise apply or contributions are required for a defined benefit or under law.",
+      "boolean_inputs": [
+        "sgChargeOtherwise",
+        "definedBenefitRequired",
+        "lawRequires"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sgChargeOtherwise"
+          },
+          {
+            "var": "definedBenefitRequired"
+          },
+          {
+            "var": "lawRequires"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "332",
+      "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings / subsection (4)"
+    },
+    {
+      "id": "fw_guarantee_reg_reduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A regulation has no effect to the extent it would reduce the high income threshold.",
+      "boolean_inputs": [
+        "reducesThreshold"
+      ],
+      "formula": {
+        "var": "reducesThreshold"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "333",
+      "provision_key": "v3:6329bb589d25499a6b7cd4f9a8b58f627c107a7b87e8235520d0c4579493d4a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 333 High income threshold / subsection (2)"
+    },
+    {
+      "id": "fw_guarantee_changed_matter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A specified change that would reduce the threshold below the last unaffected amount is disregarded for that calculation.",
+      "boolean_inputs": [
+        "specifiedMatterChanged",
+        "wouldReduceFromLastUnaffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedMatterChanged"
+          },
+          {
+            "var": "wouldReduceFromLastUnaffected"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "333",
+      "provision_key": "v3:6329bb589d25499a6b7cd4f9a8b58f627c107a7b87e8235520d0c4579493d4a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 333 High income threshold / subsection (3)"
     }
   ]
 }

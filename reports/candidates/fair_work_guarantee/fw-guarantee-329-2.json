@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:07:00.395146+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "329",
+  "provision_key": "v3:69661b629d03a6849e0e03985398d1a8b832317713b0e118534344a745786e0a",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 329 High income employee",
+  "extractor_version": 5,
+  "provision_sha256": "cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b",
+  "focus": "2",
+  "focus_span": {
+    "start": 337,
+    "end": 768,
+    "sha256": "a62f431b4c1abb0673876e99555763420cfafefbf4a1d6846fa67527e61c62b9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the full-time equivalent threshold test for other employees.",
+  "usage": {
+    "elapsed_ms": 2335.5,
+    "prompt_sha256": "37b81875da5a0927409001e91cce3af61eed1940b21decbebf829ec56e65d49a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 409,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 133285703
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2335.5,
+        "prompt_sha256": "37b81875da5a0927409001e91cce3af61eed1940b21decbebf829ec56e65d49a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 409,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 133285703
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "high_income_employee_test",
+    "meaning": "true means the employee meets the full-time equivalent threshold test for other employees",
+    "inputs": [
+      "guarantee_of_annual_earnings",
+      "time_occurs_during_period",
+      "annual_rate_exceeds_threshold"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "guarantee_of_annual_earnings",
+          "value": true
+        },
+        {
+          "input": "time_occurs_during_period",
+          "value": true
+        },
+        {
+          "input": "annual_rate_exceeds_threshold",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the definition of 'full-time employee' or 'high income threshold'",
+      "does not model the 'guaranteed period' or the 'rate of earnings'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "guarantee_of_annual_earnings"
+      },
+      {
+        "var": "time_occurs_during_period"
+      },
+      {
+        "var": "annual_rate_exceeds_threshold"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 337,
+    "end": 767,
+    "sha256": "40dd0dff38b8d46fb480beda5d058a9276107cb7736cc4a4f4012a3be7104c1f"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

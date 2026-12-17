@@ -1,0 +1,111 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "329",
+  "provision_key": "v3:69661b629d03a6849e0e03985398d1a8b832317713b0e118534344a745786e0a",
+  "provision_sha256": "cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "329": {
+      "start": 0,
+      "end": 959,
+      "sha256": "cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b"
+    },
+    "329(1)": {
+      "start": 25,
+      "end": 336,
+      "sha256": "21458371adadb601a0f91f97ad17a59e82adb5e082a393eb84aed66727314d34"
+    },
+    "329(2)": {
+      "start": 337,
+      "end": 767,
+      "sha256": "40dd0dff38b8d46fb480beda5d058a9276107cb7736cc4a4f4012a3be7104c1f"
+    },
+    "329(3)": {
+      "start": 768,
+      "end": 959,
+      "sha256": "3d3f52f8cdcbdab8f7547ae06b48bf7e9dee8606f6d10d1fb0648621f2e39b0b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_guarantee_full_time",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "guaranteed",
+        "inPeriod",
+        "fullTimeRateExceeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "guaranteed"
+          },
+          {
+            "var": "inPeriod"
+          },
+          {
+            "var": "fullTimeRateExceeds"
+          }
+        ]
+      },
+      "review_note": "For a full-time employee, the annual guarantee rate must exceed the threshold at the time within the guaranteed period.",
+      "passage_ids": [
+        "329(1)"
+      ]
+    },
+    {
+      "id": "fw_guarantee_other_employee",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "guaranteed",
+        "inPeriod",
+        "fullTimeEquivalentExceeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "guaranteed"
+          },
+          {
+            "var": "inPeriod"
+          },
+          {
+            "var": "fullTimeEquivalentExceeds"
+          }
+        ]
+      },
+      "review_note": "For a non-full-time employee, compare the full-time equivalent annual rate at the same earnings rate.",
+      "passage_ids": [
+        "329(2)"
+      ]
+    },
+    {
+      "id": "fw_guarantee_revoked",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "employerRevokes",
+        "employeeAgrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employerRevokes"
+          },
+          {
+            "var": "employeeAgrees"
+          }
+        ]
+      },
+      "review_note": "Revocation with employee agreement ends the guarantee.",
+      "passage_ids": [
+        "329(3)"
+      ]
+    }
+  ]
+}

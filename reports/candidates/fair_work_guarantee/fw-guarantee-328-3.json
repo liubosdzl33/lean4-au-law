@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:06:39.811310+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "328",
+  "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 328 Employer obligations in relation to guarantee of annual earnings",
+  "extractor_version": 5,
+  "provision_sha256": "9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044",
+  "focus": "3",
+  "focus_span": {
+    "start": 1688,
+    "end": 2102,
+    "sha256": "3eb18e3d6ec30d606ef2a27c6f48825203a791fd53df74e87da498fefa2c562b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the written notice duty on giving a guarantee.",
+  "usage": {
+    "elapsed_ms": 1537.12,
+    "prompt_sha256": "b60abb0004ad9cfdad7c2e0a0b56755876aa6181d969fbd5ce78fcd1551ea980",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 394,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 141,
+    "load_duration_ns": 132291033
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1537.12,
+        "prompt_sha256": "b60abb0004ad9cfdad7c2e0a0b56755876aa6181d969fbd5ce78fcd1551ea980",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 394,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 141,
+        "load_duration_ns": 132291033
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notice_of_non_applicability",
+    "meaning": "true means the employer must provide written notice that a modern award will not apply during the period the guarantee exceeds the high income threshold",
+    "inputs": [
+      "modern_award_in_operation",
+      "guarantee_exceeds_threshold"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "modern_award_in_operation",
+          "value": true
+        },
+        {
+          "input": "guarantee_exceeds_threshold",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the obligation is conditional on the employee being covered by a modern award",
+      "the notice must be given before or at the time of giving the guarantee"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "modern_award_in_operation"
+      },
+      {
+        "var": "guarantee_exceeds_threshold"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1688,
+    "end": 2034,
+    "sha256": "c96a0c951ac2215665cc9be12f7c90600f5451d15d863ba35b5720421bda7ba6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

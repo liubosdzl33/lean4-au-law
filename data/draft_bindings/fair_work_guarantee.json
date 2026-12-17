@@ -1,0 +1,501 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-328-1.json",
+      "reviewed_rule": "fw_guarantee_comply",
+      "variables": [
+        "notice",
+        "guarantee",
+        "high",
+        "covered",
+        "operative"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "high_income_employee": {
+          "var": "high"
+        },
+        "covered_by_modern_award": {
+          "var": "covered"
+        }
+      },
+      "reviewed_bindings": {
+        "guaranteeGiven": {
+          "var": "guarantee"
+        },
+        "highIncome": {
+          "var": "high"
+        },
+        "awardOperative": {
+          "and": [
+            {
+              "var": "covered"
+            },
+            {
+              "var": "operative"
+            }
+          ]
+        }
+      },
+      "assumptions": "Notice and the giving of a guarantee are distinct. Award coverage must be of an operative award."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-328-2.json",
+      "reviewed_rule": "fw_guarantee_termination",
+      "variables": [
+        "high",
+        "before",
+        "employer",
+        "transfer",
+        "continues",
+        "covered",
+        "operative"
+      ],
+      "candidate_bindings": {
+        "termination_before_period_ends": {
+          "var": "before"
+        },
+        "employer_terminates": {
+          "var": "employer"
+        },
+        "employee_transferring": {
+          "var": "transfer"
+        },
+        "modern_award_in_operation": {
+          "var": "operative"
+        }
+      },
+      "reviewed_bindings": {
+        "highIncome": {
+          "var": "high"
+        },
+        "beforeEnd": {
+          "var": "before"
+        },
+        "employerTerminates": {
+          "var": "employer"
+        },
+        "transferContinuesGuarantee": {
+          "and": [
+            {
+              "var": "transfer"
+            },
+            {
+              "var": "continues"
+            }
+          ]
+        },
+        "awardAtTermination": {
+          "and": [
+            {
+              "var": "covered"
+            },
+            {
+              "var": "operative"
+            }
+          ]
+        }
+      },
+      "assumptions": "A qualifying transfer includes the section 316(2) continuation. Award coverage and high-income status are supplied separately."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-328-3.json",
+      "reviewed_rule": "fw_guarantee_notice",
+      "variables": [
+        "given",
+        "covered",
+        "operative",
+        "exceeds"
+      ],
+      "candidate_bindings": {
+        "modern_award_in_operation": {
+          "var": "operative"
+        },
+        "guarantee_exceeds_threshold": {
+          "var": "exceeds"
+        }
+      },
+      "reviewed_bindings": {
+        "written": true,
+        "byTime": true,
+        "covered": {
+          "and": [
+            {
+              "var": "given"
+            },
+            {
+              "var": "covered"
+            }
+          ]
+        },
+        "awardOperative": {
+          "var": "operative"
+        }
+      },
+      "assumptions": "Assume any required notice is written and timely. The duty arises when a guarantee is given to a covered employee, regardless of the rate at that time."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-329-1.json",
+      "reviewed_rule": "fw_guarantee_full_time",
+      "variables": [
+        "valid",
+        "period",
+        "exceeds"
+      ],
+      "candidate_bindings": {
+        "guarantee_of_annual_earnings": {
+          "var": "valid"
+        },
+        "time_during_period": {
+          "var": "period"
+        },
+        "annual_rate_exceeds_threshold": {
+          "var": "exceeds"
+        }
+      },
+      "reviewed_bindings": {
+        "guaranteed": {
+          "var": "valid"
+        },
+        "inPeriod": {
+          "var": "period"
+        },
+        "fullTimeRateExceeds": {
+          "var": "exceeds"
+        }
+      },
+      "assumptions": "Assume full-time employment and compare the actual annual guarantee rate strictly with the threshold."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-329-2.json",
+      "reviewed_rule": "fw_guarantee_other_employee",
+      "variables": [
+        "valid",
+        "period",
+        "exceeds"
+      ],
+      "candidate_bindings": {
+        "guarantee_of_annual_earnings": {
+          "var": "valid"
+        },
+        "time_occurs_during_period": {
+          "var": "period"
+        },
+        "annual_rate_exceeds_threshold": {
+          "var": "exceeds"
+        }
+      },
+      "reviewed_bindings": {
+        "guaranteed": {
+          "var": "valid"
+        },
+        "inPeriod": {
+          "var": "period"
+        },
+        "fullTimeEquivalentExceeds": {
+          "var": "exceeds"
+        }
+      },
+      "assumptions": "Assume part-time or other non-full-time employment and interpret the candidate rate as the full-time equivalent."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-330-1.json",
+      "reviewed_rule": "fw_guarantee_valid",
+      "variables": [
+        "award",
+        "written",
+        "work",
+        "duration",
+        "accepts",
+        "amount",
+        "before",
+        "agreementBefore",
+        "timely",
+        "noEnterprise"
+      ],
+      "candidate_bindings": {
+        "modern_award_in_operation": {
+          "var": "award"
+        },
+        "written_undertaking_to_pay": {
+          "var": "written"
+        },
+        "employee_agrees_to_undertaking": {
+          "var": "accepts"
+        },
+        "undertaking_given_before_period": {
+          "var": "before"
+        },
+        "enterprise_agreement_does_not_apply": {
+          "var": "noEnterprise"
+        }
+      },
+      "reviewed_bindings": {
+        "awardOperative": {
+          "var": "award"
+        },
+        "written": {
+          "var": "written"
+        },
+        "workEarnings": {
+          "var": "work"
+        },
+        "durationQualifies": {
+          "var": "duration"
+        },
+        "employeeAccepts": {
+          "var": "accepts"
+        },
+        "amountAgreed": {
+          "var": "amount"
+        },
+        "beforePeriod": {
+          "and": [
+            {
+              "var": "before"
+            },
+            {
+              "var": "agreementBefore"
+            }
+          ]
+        },
+        "withinFourteenDays": {
+          "var": "timely"
+        },
+        "noEnterpriseAgreement": {
+          "var": "noEnterprise"
+        }
+      },
+      "assumptions": "Both undertaking and agreement must precede the period and meet the 14-day window. Duration includes the shorter-period exception."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-330-2.json",
+      "reviewed_rule": "fw_guarantee_short_period",
+      "variables": [
+        "employment",
+        "duties"
+      ],
+      "candidate_bindings": {
+        "employment_period_shorter_than_12_months": {
+          "var": "employment"
+        },
+        "duties_period_shorter_than_12_months": {
+          "var": "duties"
+        }
+      },
+      "reviewed_bindings": {
+        "employmentShorter": {
+          "var": "employment"
+        },
+        "dutiesShorter": {
+          "var": "duties"
+        }
+      },
+      "assumptions": "Compare whether the shorter-period exception is available, not whether a particular shorter undertaking matches that period."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-331.json",
+      "reviewed_rule": "fw_guarantee_ends",
+      "variables": [
+        "end",
+        "enterprise",
+        "revocation"
+      ],
+      "candidate_bindings": {
+        "end_of_period": {
+          "var": "end"
+        },
+        "enterprise_agreement_starts": {
+          "var": "enterprise"
+        },
+        "employer_revokes_with_agreement": {
+          "var": "revocation"
+        }
+      },
+      "reviewed_bindings": {
+        "undertakingEnds": {
+          "var": "end"
+        },
+        "enterpriseStarts": {
+          "var": "enterprise"
+        },
+        "agreedRevocation": {
+          "var": "revocation"
+        }
+      },
+      "assumptions": "Compare whether an ending event occurs at the supplied time. The numeric model separately selects the earliest event."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-332-2.json",
+      "reviewed_rule": "fw_guarantee_excluded",
+      "variables": [
+        "uncertain",
+        "reimbursement",
+        "superAmount",
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "payment_amount_uncertain": {
+          "var": "uncertain"
+        },
+        "reimbursement": {
+          "var": "reimbursement"
+        },
+        "super_contribution_sub4": {
+          "var": "superAmount"
+        },
+        "amount_prescribed": {
+          "var": "prescribed"
+        }
+      },
+      "reviewed_bindings": {
+        "undeterminedInAdvance": {
+          "var": "uncertain"
+        },
+        "reimbursement": {
+          "var": "reimbursement"
+        },
+        "excludedSuper": {
+          "var": "superAmount"
+        },
+        "prescribedExclusion": {
+          "var": "prescribed"
+        }
+      },
+      "assumptions": "Each input describes an exclusion for the same component, to the extent applicable."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-332-3.json",
+      "reviewed_rule": "fw_guarantee_non_money",
+      "variables": [
+        "money",
+        "work",
+        "agreed",
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "entitled_to_payment": {
+          "var": "money"
+        },
+        "reasonable_value_agreed": {
+          "var": "agreed"
+        },
+        "not_prescribed": {
+          "not": {
+            "var": "prescribed"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "notMoneyEntitlement": {
+          "not": {
+            "var": "money"
+          }
+        },
+        "forWork": {
+          "var": "work"
+        },
+        "reasonableValueAgreed": {
+          "var": "agreed"
+        },
+        "prescribedBenefit": {
+          "var": "prescribed"
+        }
+      },
+      "assumptions": "The candidate omits entitlement in return for work. Money denotes an entitlement to payment of money."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-332-4.json",
+      "reviewed_rule": "fw_guarantee_super",
+      "variables": [
+        "charge",
+        "defined",
+        "law"
+      ],
+      "candidate_bindings": {
+        "employer_liability_superannuation_charge": {
+          "var": "charge"
+        },
+        "employer_required_contribution_defined_benefit": {
+          "var": "defined"
+        },
+        "employer_required_contribution_under_law": {
+          "var": "law"
+        }
+      },
+      "reviewed_bindings": {
+        "sgChargeOtherwise": {
+          "var": "charge"
+        },
+        "definedBenefitRequired": {
+          "var": "defined"
+        },
+        "lawRequires": {
+          "var": "law"
+        }
+      },
+      "assumptions": "Assume employer contributions to a superannuation fund and compare the qualifying alternatives."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-333-2.json",
+      "reviewed_rule": "fw_guarantee_reg_reduction",
+      "variables": [
+        "regulation",
+        "reduces"
+      ],
+      "candidate_bindings": {
+        "regulation_made_for_purposes_of_subsection_1": {
+          "var": "regulation"
+        },
+        "reduces_high_income_threshold": {
+          "var": "reduces"
+        }
+      },
+      "reviewed_bindings": {
+        "reducesThreshold": {
+          "and": [
+            {
+              "var": "regulation"
+            },
+            {
+              "var": "reduces"
+            }
+          ]
+        }
+      },
+      "assumptions": "The rule applies to a regulation made for subsection (1). Compare no effect to the extent of a reduction."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-333-3.json",
+      "reviewed_rule": "fw_guarantee_changed_matter",
+      "variables": [
+        "specified",
+        "drop",
+        "lastUnaffected",
+        "priorApplied"
+      ],
+      "candidate_bindings": {
+        "regulations_specify_matter": {
+          "var": "specified"
+        },
+        "change_causes_threshold_drop": {
+          "var": "drop"
+        },
+        "subsection_applied_before": {
+          "var": "priorApplied"
+        }
+      },
+      "reviewed_bindings": {
+        "specifiedMatterChanged": {
+          "var": "specified"
+        },
+        "wouldReduceFromLastUnaffected": {
+          "var": "lastUnaffected"
+        }
+      },
+      "assumptions": "The last unaffected threshold is the comparator. Prior application of subsection (3) is a separate fact and is not a prerequisite."
+    }
+  ]
+}

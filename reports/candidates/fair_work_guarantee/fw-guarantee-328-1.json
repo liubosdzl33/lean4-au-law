@@ -1,0 +1,134 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:06:28.502311+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "328",
+  "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 328 Employer obligations in relation to guarantee of annual earnings",
+  "extractor_version": 5,
+  "provision_sha256": "9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044",
+  "focus": "1",
+  "focus_span": {
+    "start": 105,
+    "end": 843,
+    "sha256": "f3395d4ca805e35f3930aa74b051670e0fc502c3e13ca03e965dc621a403913a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when an employer must comply with a guarantee of annual earnings.",
+  "usage": {
+    "elapsed_ms": 2102.65,
+    "prompt_sha256": "d236a8c388732a1570f849dd4ed0a1436a7f01cdbf4006890e613c13469a7fa6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 481,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 133187814
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2102.65,
+        "prompt_sha256": "d236a8c388732a1570f849dd4ed0a1436a7f01cdbf4006890e613c13469a7fa6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 481,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 133187814
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_comply_with_guarantee",
+    "meaning": "true means the employer is required to comply with the guarantee of annual earnings during the period the employee meets the conditions",
+    "inputs": [
+      "notice_given",
+      "high_income_employee",
+      "covered_by_modern_award"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "high_income_employee",
+          "value": true
+        },
+        {
+          "input": "covered_by_modern_award",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "high_income_employee",
+          "value": true
+        },
+        {
+          "input": "covered_by_modern_award",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reductions_from_circumstances",
+      "unmodeled_legal_context",
+      "unmodeled_time_period"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "high_income_employee"
+          },
+          {
+            "var": "covered_by_modern_award"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "high_income_employee"
+          },
+          {
+            "var": "covered_by_modern_award"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 105,
+    "end": 392,
+    "sha256": "241aa448ec9c2404b759a4c1a050b366f7d24f8678596f242d71c579d20cc991"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

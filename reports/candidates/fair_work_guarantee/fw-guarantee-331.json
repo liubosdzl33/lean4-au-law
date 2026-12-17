@@ -1,0 +1,101 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:07:35.035009+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "331",
+  "provision_key": "v3:bb752b76767caf82e23dd599730c7e2fecb29e3d96434b5dd73d446feccd337d",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 331 Guaranteed period",
+  "extractor_version": 5,
+  "provision_sha256": "c014f96953813dc58deafaa6a433100e5f641432343f01260bb8c7fc169be0fb",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 446,
+    "sha256": "c014f96953813dc58deafaa6a433100e5f641432343f01260bb8c7fc169be0fb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the earliest events ending a guaranteed period.",
+  "usage": {
+    "elapsed_ms": 1980.88,
+    "prompt_sha256": "fe0ae280744095db0fc3a8f2e0ad6cb23fe586e390c8de172f39335da5de855b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 414,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 135633216
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1980.88,
+        "prompt_sha256": "fe0ae280744095db0fc3a8f2e0ad6cb23fe586e390c8de172f39335da5de855b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 414,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 135633216
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "earliest_events_ending_guaranteed_period",
+    "meaning": "true means the guaranteed period ends due to one of the earliest events listed in the subsection.",
+    "inputs": [
+      "end_of_period",
+      "enterprise_agreement_starts",
+      "employer_revokes_with_agreement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "end_of_period",
+          "value": true
+        },
+        {
+          "input": "enterprise_agreement_starts",
+          "value": true
+        },
+        {
+          "input": "employer_revokes_with_agreement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5, L6, L7",
+    "limitations": [
+      "The subsection does not model the timing or sequence of events beyond identifying the earliest event."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "end_of_period"
+      },
+      {
+        "var": "enterprise_agreement_starts"
+      },
+      {
+        "var": "employer_revokes_with_agreement"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 245,
+    "end": 446,
+    "sha256": "46688187b6cafc35aef4919e26efa63652ee162289dbae808ec8e756025faa01"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

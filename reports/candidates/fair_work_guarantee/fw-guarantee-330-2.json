@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:07:29.221323+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "330",
+  "provision_key": "v3:7dd7c9d24462177bef475bce9de11c0012f78794ce99054dda92e43deec1e973",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 330 Guarantee of annual earnings and annual rate of guarantee",
+  "extractor_version": 5,
+  "provision_sha256": "f279755bb649fe2dfa2782806527d567aff6942e7dde953177c9eb7f9d236d06",
+  "focus": "2",
+  "focus_span": {
+    "start": 875,
+    "end": 1108,
+    "sha256": "b90fa1e55cee18efaa70b071aa38914766f7584e42c3e65521a279ed046780e9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the shorter-period exception to the 12 month requirement.",
+  "usage": {
+    "elapsed_ms": 2385.36,
+    "prompt_sha256": "92a136566fa60370b23e066d075440ef96cea2dbc6a9ac0399775ec7ffcd348d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 376,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 136390806
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2385.36,
+        "prompt_sha256": "92a136566fa60370b23e066d075440ef96cea2dbc6a9ac0399775ec7ffcd348d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 376,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 136390806
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "shorter_period_exception",
+    "meaning": "true means the exception applies when the employee's employment period is shorter than 12 months",
+    "inputs": [
+      "employment_period_shorter_than_12_months",
+      "duties_period_shorter_than_12_months"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employment_period_shorter_than_12_months",
+          "value": true
+        },
+        {
+          "input": "duties_period_shorter_than_12_months",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "does not model the specific duration of the shorter period",
+      "does not model the nature of the duties in (b)",
+      "does not model the conditions under which the exception may be given"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "employment_period_shorter_than_12_months"
+      },
+      {
+        "var": "duties_period_shorter_than_12_months"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 892,
+    "end": 1053,
+    "sha256": "6d77ff3e0865022e4c41ae359e198564ebdc08e20427f5f189d772d70d7bd3d1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

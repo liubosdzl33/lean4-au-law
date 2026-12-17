@@ -1,0 +1,95 @@
+{
+  "jobs": [
+    {
+      "name": "fw-guarantee-328-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+      "focus": "1",
+      "task": "Identify when an employer must comply with a guarantee of annual earnings."
+    },
+    {
+      "name": "fw-guarantee-328-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+      "focus": "2",
+      "task": "Identify when the pre-termination guaranteed earnings payment obligation applies."
+    },
+    {
+      "name": "fw-guarantee-328-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+      "focus": "3",
+      "task": "Identify the written notice duty on giving a guarantee."
+    },
+    {
+      "name": "fw-guarantee-329-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:69661b629d03a6849e0e03985398d1a8b832317713b0e118534344a745786e0a",
+      "focus": "1",
+      "task": "Identify when a full-time employee is a high income employee."
+    },
+    {
+      "name": "fw-guarantee-329-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:69661b629d03a6849e0e03985398d1a8b832317713b0e118534344a745786e0a",
+      "focus": "2",
+      "task": "Identify the full-time equivalent threshold test for other employees."
+    },
+    {
+      "name": "fw-guarantee-330-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7dd7c9d24462177bef475bce9de11c0012f78794ce99054dda92e43deec1e973",
+      "focus": "1",
+      "task": "Identify the conditions for a guarantee of annual earnings."
+    },
+    {
+      "name": "fw-guarantee-330-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7dd7c9d24462177bef475bce9de11c0012f78794ce99054dda92e43deec1e973",
+      "focus": "2",
+      "task": "Identify the shorter-period exception to the 12 month requirement."
+    },
+    {
+      "name": "fw-guarantee-331",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bb752b76767caf82e23dd599730c7e2fecb29e3d96434b5dd73d446feccd337d",
+      "focus": "",
+      "task": "Identify the earliest events ending a guaranteed period."
+    },
+    {
+      "name": "fw-guarantee-332-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+      "focus": "2",
+      "task": "Identify the exclusions from earnings."
+    },
+    {
+      "name": "fw-guarantee-332-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+      "focus": "3",
+      "task": "Identify the definition of non-monetary benefits."
+    },
+    {
+      "name": "fw-guarantee-332-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+      "focus": "4",
+      "task": "Identify the excluded superannuation contributions."
+    },
+    {
+      "name": "fw-guarantee-333-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:6329bb589d25499a6b7cd4f9a8b58f627c107a7b87e8235520d0c4579493d4a3",
+      "focus": "2",
+      "task": "Identify when a threshold regulation has no effect."
+    },
+    {
+      "name": "fw-guarantee-333-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:6329bb589d25499a6b7cd4f9a8b58f627c107a7b87e8235520d0c4579493d4a3",
+      "focus": "3",
+      "task": "Identify the protection against a threshold reduction caused by a changed specified matter."
+    }
+  ]
+}

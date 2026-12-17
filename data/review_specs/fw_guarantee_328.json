@@ -1,0 +1,131 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "328",
+  "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+  "provision_sha256": "9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "328": {
+      "start": 0,
+      "end": 2102,
+      "sha256": "9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044"
+    },
+    "328(1)": {
+      "start": 105,
+      "end": 842,
+      "sha256": "6fda23034a122c4dfd9a1394cf00c0027f454db0a13cfc74642d8bcd4624997f"
+    },
+    "328(2)": {
+      "start": 843,
+      "end": 1687,
+      "sha256": "75619b38b408288b181dc700138a4c50a288bebdbb6755cdbf64407c57be58c4"
+    },
+    "328(3)": {
+      "start": 1688,
+      "end": 2102,
+      "sha256": "3eb18e3d6ec30d606ef2a27c6f48825203a791fd53df74e87da498fefa2c562b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_guarantee_comply",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "guaranteeGiven",
+        "highIncome",
+        "awardOperative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "guaranteeGiven"
+          },
+          {
+            "var": "highIncome"
+          },
+          {
+            "var": "awardOperative"
+          }
+        ]
+      },
+      "review_note": "A guarantee must be complied with during high-income and operative award coverage periods, subject to required or permitted earnings reductions.",
+      "passage_ids": [
+        "328(1)"
+      ]
+    },
+    {
+      "id": "fw_guarantee_termination",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "highIncome",
+        "beforeEnd",
+        "employerTerminates",
+        "transferContinuesGuarantee",
+        "awardAtTermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "highIncome"
+          },
+          {
+            "var": "beforeEnd"
+          },
+          {
+            "or": [
+              {
+                "var": "employerTerminates"
+              },
+              {
+                "var": "transferContinuesGuarantee"
+              }
+            ]
+          },
+          {
+            "var": "awardAtTermination"
+          }
+        ]
+      },
+      "review_note": "The pre-termination payment duty requires a high-income employee, termination before period end, employer termination or a qualifying transfer under 316(2), and an operative award at termination.",
+      "passage_ids": [
+        "328(2)"
+      ]
+    },
+    {
+      "id": "fw_guarantee_notice",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "written",
+        "byTime",
+        "covered",
+        "awardOperative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "byTime"
+          },
+          {
+            "var": "covered"
+          },
+          {
+            "var": "awardOperative"
+          }
+        ]
+      },
+      "review_note": "The employer gives written notice before or at the guarantee to an employee covered by an operative award. The notice concerns non-application while the guarantee rate exceeds the threshold.",
+      "passage_ids": [
+        "328(3)"
+      ]
+    }
+  ]
+}

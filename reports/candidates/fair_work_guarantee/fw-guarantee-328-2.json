@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:06:34.412654+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "328",
+  "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 328 Employer obligations in relation to guarantee of annual earnings",
+  "extractor_version": 5,
+  "provision_sha256": "9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044",
+  "focus": "2",
+  "focus_span": {
+    "start": 843,
+    "end": 1688,
+    "sha256": "239d10a0760adb13a15623842f2bae347c80c26a5e42aace822330b49ad4e7e0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when the pre-termination guaranteed earnings payment obligation applies.",
+  "usage": {
+    "elapsed_ms": 2226.86,
+    "prompt_sha256": "b658e5bb89179017d38a171d1bacf778dd48f521bdc3e78f292a2efab719ebca",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 515,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 181,
+    "load_duration_ns": 135953206
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2226.86,
+        "prompt_sha256": "b658e5bb89179017d38a171d1bacf778dd48f521bdc3e78f292a2efab719ebca",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 515,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 135953206
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "payment_obligation_applies",
+    "meaning": "the employer must pay the pre-termination guaranteed earnings payment",
+    "inputs": [
+      "termination_before_period_ends",
+      "employer_terminates",
+      "employee_transferring",
+      "modern_award_in_operation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "termination_before_period_ends",
+          "value": true
+        },
+        {
+          "input": "employer_terminates",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "employee_transferring",
+          "value": true
+        },
+        {
+          "input": "modern_award_in_operation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4, L5, L6",
+    "limitations": [
+      "the guarantee of annual earnings has effect under subsection 316(2)",
+      "the employee is covered by a modern award that is in operation at the time of the termination"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "termination_before_period_ends"
+          },
+          {
+            "var": "employer_terminates"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "employee_transferring"
+          },
+          {
+            "var": "modern_award_in_operation"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 851,
+    "end": 1402,
+    "sha256": "4dfb91a8836915596f52317796fa0c3a29ff0e50cdc23397aa83e51e7ac7d92b"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

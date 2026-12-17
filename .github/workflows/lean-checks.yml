@@ -40,6 +40,12 @@ jobs:
           python3 -m tools.check_corporate_meetings --check --verify-lean
       - name: Check criminal hearsay source links
         run: python3 tools/check_review_spec_links.py data/review_specs/evidence_crim_*.json
+      - name: Check Fair Work guaranteed earnings
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/fw_guarantee_*.json
+          python3 tools/check_fair_work_guaranteed_earnings.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/fair_work_guarantee.json --output reports/fair_work_guarantee_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/fair_work_guarantee_checkpoint.json,reports/candidates/fair_work_guarantee --output reports/fair_work_guarantee_usage.json --check
       - name: Check Fair Work wage source links
         run: python3 tools/check_review_spec_links.py data/review_specs/fw_wage_*.json
       - name: Check privacy direction source links

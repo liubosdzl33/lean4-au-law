@@ -1,0 +1,78 @@
+{
+  "model_sha256": "c237786e97e9acec275c720a351be4c4610db0f9c981931418d01a9048e0435a",
+  "spec_sha256": {
+    "328": "c72e6f3fd605d5e9768969b6e78981bf8fecff35f75a319ab2f6c4ff0824065d",
+    "329": "cec9c20ad138cee2f923cbb1d667bc661dd0b6b7f05eb72257835c92a511bfd2",
+    "330": "fa6b6beb5ab854bb6fadd558b71519d3497abbaabc7c71e4ef77bf5ac5aef1e0",
+    "331": "9bf49ff58829db056f361600223e2ba14e8b6ec3b0964068e81b17b9297fa06a",
+    "332": "7086a6c1325b2971a031330d99692a902a4c80ce1652edace2dd45645e35da51",
+    "333": "28ed4fd334ae971fb953a7e463a0ba28dcf39cbb60f2bcbb3ff95d31450d43ba"
+  },
+  "scope": "Sections 328–333. Day ordinals, exclusive end boundaries and legal classifications are supplied.",
+  "checks": [
+    {
+      "scenario": "fourteen-day-window",
+      "assignments": 18
+    },
+    {
+      "scenario": "undertaking-window",
+      "assignments": 40
+    },
+    {
+      "scenario": "undertaking-conditions",
+      "assignments": 512
+    },
+    {
+      "scenario": "undertaking-timing",
+      "assignments": 96
+    },
+    {
+      "scenario": "earliest-end",
+      "assignments": 32
+    },
+    {
+      "scenario": "period-membership",
+      "assignments": 288
+    },
+    {
+      "scenario": "high-income-threshold",
+      "assignments": 144
+    },
+    {
+      "scenario": "compliance-duty",
+      "assignments": 8
+    },
+    {
+      "scenario": "termination-duty",
+      "assignments": 32
+    },
+    {
+      "scenario": "notice-duty",
+      "assignments": 8
+    },
+    {
+      "scenario": "notice-content",
+      "assignments": 32
+    },
+    {
+      "scenario": "earnings",
+      "assignments": 256
+    },
+    {
+      "scenario": "non-money",
+      "assignments": 16
+    },
+    {
+      "scenario": "super",
+      "assignments": 16
+    },
+    {
+      "scenario": "threshold-regulation",
+      "assignments": 15
+    },
+    {
+      "scenario": "threshold-change",
+      "assignments": 4
+    }
+  ]
+}

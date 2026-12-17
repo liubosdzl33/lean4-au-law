@@ -4753,3 +4753,19 @@ with a report. Sections 94F, 94G, 94H and 97 remain unbound because the
 drafts omit necessary findings or combine distinct duties. Twelve recorded
 attempts used 8,217 prompt and 2,389 generated tokens. These differences
 concern the draft encodings. No conflict in the legislation was established.
+
+## Fair Work guaranteed earnings
+
+The [guaranteed earnings model](../docs/FAIR_WORK_GUARANTEED_EARNINGS.md)
+checks sections 328–333. Four configured interactions check the high-income
+prerequisite for compliance and termination payments, a later enterprise
+agreement, and the priority of exclusions over earnings inclusion.
+The latter two overlaps are intended interactions. The
+[rule checks](rule_conflict_checks.json) do not establish an actual
+statutory contradiction.
+
+The [local comparisons](fair_work_guarantee_bindings.json) found differences
+in the termination route, notice duty, undertaking conditions, alternative
+short-period and superannuation routes, and threshold-change comparator.
+The full-time and other-employee section 329 drafts agreed under the supplied
+rate interpretations. These are encoding findings.

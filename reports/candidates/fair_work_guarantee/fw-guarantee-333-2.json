@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:08:09.847459+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "333",
+  "provision_key": "v3:6329bb589d25499a6b7cd4f9a8b58f627c107a7b87e8235520d0c4579493d4a3",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 333 High income threshold",
+  "extractor_version": 5,
+  "provision_sha256": "1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b",
+  "focus": "2",
+  "focus_span": {
+    "start": 170,
+    "end": 338,
+    "sha256": "fc71daca910f1dab16c423a0e6e42a4f03b5536e43599dfe8b384e5d83413471"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when a threshold regulation has no effect.",
+  "usage": {
+    "elapsed_ms": 1694.11,
+    "prompt_sha256": "b01b37791dc4418fe1deccff1d937442eddb3037c129eb834844ec3c76c1a870",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 335,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 132,
+    "load_duration_ns": 137678984
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1694.11,
+        "prompt_sha256": "b01b37791dc4418fe1deccff1d937442eddb3037c129eb834844ec3c76c1a870",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 335,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 132,
+        "load_duration_ns": 137678984
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "threshold_regulation_has_no_effect",
+    "meaning": "true means the regulation reduces the high income threshold",
+    "inputs": [
+      "regulation_made_for_purposes_of_subsection_1",
+      "reduces_high_income_threshold"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "regulation_made_for_purposes_of_subsection_1",
+          "value": true
+        },
+        {
+          "input": "reduces_high_income_threshold",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the regulation must be made for the purposes of subsection (1)",
+      "the reduction must be actual and not potential"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "regulation_made_for_purposes_of_subsection_1"
+      },
+      {
+        "var": "reduces_high_income_threshold"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 170,
+    "end": 337,
+    "sha256": "ae94bd02eb271edfaaba548d23c5a4ef143664baa04986a9865f0627c2c701f8"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

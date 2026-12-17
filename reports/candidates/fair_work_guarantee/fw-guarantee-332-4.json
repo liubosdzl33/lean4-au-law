@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:08:00.669380+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "332",
+  "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings",
+  "extractor_version": 5,
+  "provision_sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243",
+  "focus": "4",
+  "focus_span": {
+    "start": 1094,
+    "end": 1805,
+    "sha256": "c5494086dc30d63a96b13ae4e574ef9a91dd9f89a7b2508b0a630178a8be56d8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the excluded superannuation contributions.",
+  "usage": {
+    "elapsed_ms": 3087.33,
+    "prompt_sha256": "c5c09811e2a1bf60c736e2be59dce9b8d6fa79d102c7b80ce44ab32d59fa0a55",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 465,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 219,
+    "load_duration_ns": 130653547
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3087.33,
+        "prompt_sha256": "c5c09811e2a1bf60c736e2be59dce9b8d6fa79d102c7b80ce44ab32d59fa0a55",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 465,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 219,
+        "load_duration_ns": 130653547
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excluded_superannuation_contributions",
+    "meaning": "true means the contribution is excluded under subsection (4) of section 332",
+    "inputs": [
+      "employer_liability_superannuation_charge",
+      "employer_required_contribution_defined_benefit",
+      "employer_required_contribution_under_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employer_liability_superannuation_charge",
+          "value": true
+        },
+        {
+          "input": "employer_required_contribution_defined_benefit",
+          "value": true
+        },
+        {
+          "input": "employer_required_contribution_under_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the specific laws referenced in L2 and L4",
+      "does not model the definition of 'defined benefit interest' in L3",
+      "does not model the interaction between subsections of section 332"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "employer_liability_superannuation_charge"
+      },
+      {
+        "var": "employer_required_contribution_defined_benefit"
+      },
+      {
+        "var": "employer_required_contribution_under_law"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1094,
+    "end": 1805,
+    "sha256": "c5494086dc30d63a96b13ae4e574ef9a91dd9f89a7b2508b0a630178a8be56d8"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

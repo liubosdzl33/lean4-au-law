@@ -1,0 +1,103 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "330",
+  "provision_key": "v3:7dd7c9d24462177bef475bce9de11c0012f78794ce99054dda92e43deec1e973",
+  "provision_sha256": "f279755bb649fe2dfa2782806527d567aff6942e7dde953177c9eb7f9d236d06",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "330": {
+      "start": 0,
+      "end": 1226,
+      "sha256": "f279755bb649fe2dfa2782806527d567aff6942e7dde953177c9eb7f9d236d06"
+    },
+    "330(1)": {
+      "start": 62,
+      "end": 874,
+      "sha256": "e887af4381dfbd405f56a1119717f8a04cea3a58cad57a93d7cec80194feb06e"
+    },
+    "330(2)": {
+      "start": 875,
+      "end": 1107,
+      "sha256": "71e73b197ccd0309fd59cd3887c4e7d03081cbcffafc1892695335c3e579fec0"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_guarantee_valid",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "awardOperative",
+        "written",
+        "workEarnings",
+        "durationQualifies",
+        "employeeAccepts",
+        "amountAgreed",
+        "beforePeriod",
+        "withinFourteenDays",
+        "noEnterpriseAgreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awardOperative"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "workEarnings"
+          },
+          {
+            "var": "durationQualifies"
+          },
+          {
+            "var": "employeeAccepts"
+          },
+          {
+            "var": "amountAgreed"
+          },
+          {
+            "var": "beforePeriod"
+          },
+          {
+            "var": "withinFourteenDays"
+          },
+          {
+            "var": "noEnterpriseAgreement"
+          }
+        ]
+      },
+      "review_note": "A written work-earnings undertaking needs operative award coverage, qualifying duration, acceptance and agreed amount, timely undertaking and agreement, and no enterprise agreement at period start.",
+      "passage_ids": [
+        "330(1)"
+      ]
+    },
+    {
+      "id": "fw_guarantee_short_period",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "employmentShorter",
+        "dutiesShorter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employmentShorter"
+          },
+          {
+            "var": "dutiesShorter"
+          }
+        ]
+      },
+      "review_note": "A shorter period is permitted where employment or the particular duties are for less than 12 months.",
+      "passage_ids": [
+        "330(2)"
+      ]
+    }
+  ]
+}

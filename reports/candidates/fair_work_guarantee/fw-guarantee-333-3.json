@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:08:19.387344+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "333",
+  "provision_key": "v3:6329bb589d25499a6b7cd4f9a8b58f627c107a7b87e8235520d0c4579493d4a3",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 333 High income threshold",
+  "extractor_version": 5,
+  "provision_sha256": "1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b",
+  "focus": "3",
+  "focus_span": {
+    "start": 338,
+    "end": 859,
+    "sha256": "bf700bb42e556f39e41bb6bd94a9c74dc0d1be9f1a7e045158b44a7b7547e872"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the protection against a threshold reduction caused by a changed specified matter.",
+  "usage": {
+    "elapsed_ms": 2289.1,
+    "prompt_sha256": "a10a91133c49bd5b325165bb1f52738415f496d317a91de4d24b98ded4fd3cd5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 427,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 192,
+    "load_duration_ns": 134541089
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2289.1,
+        "prompt_sha256": "a10a91133c49bd5b325165bb1f52738415f496d317a91de4d24b98ded4fd3cd5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 427,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 134541089
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "protection_against_threshold_reduction",
+    "meaning": "true means the high income threshold is maintained at its previous level despite a change in a specified matter",
+    "inputs": [
+      "regulations_specify_matter",
+      "change_causes_threshold_drop",
+      "subsection_applied_before"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "regulations_specify_matter",
+          "value": true
+        },
+        {
+          "input": "change_causes_threshold_drop",
+          "value": true
+        },
+        {
+          "input": "subsection_applied_before",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4",
+    "limitations": [
+      "does not model the actual calculation of the high income threshold",
+      "does not model the specific matter or state of affairs",
+      "does not model the historical threshold value"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "regulations_specify_matter"
+      },
+      {
+        "var": "change_causes_threshold_drop"
+      },
+      {
+        "var": "subsection_applied_before"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 346,
+    "end": 859,
+    "sha256": "80567fa05431ef8fa887578c0071ddb6ba2fa192201457be21050fd7c7c5dbd8"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

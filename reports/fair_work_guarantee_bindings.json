@@ -1,0 +1,2241 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-328-1.json",
+      "candidate_sha256": "37d2b645f9316a097432a72045c83cfd4f3daddfcf6d06a919b5e9538af6fe26",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+      "reviewed_rule": "fw_guarantee_comply",
+      "reviewed_formula_sha256": "acbfb0f6b4543310174d13652f62e6929b9f7280073bab2abbc7d4e87837fce3",
+      "assumptions": "Notice and the giving of a guarantee are distinct. Award coverage must be of an operative award.",
+      "assignments": 32,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "guarantee": true,
+            "high": true,
+            "covered": true,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "high_income_employee": true,
+            "covered_by_modern_award": true
+          },
+          "reviewed_inputs": {
+            "guaranteeGiven": true,
+            "highIncome": true,
+            "awardOperative": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "guarantee": false,
+            "high": true,
+            "covered": true,
+            "operative": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "high_income_employee": true,
+            "covered_by_modern_award": true
+          },
+          "reviewed_inputs": {
+            "guaranteeGiven": false,
+            "highIncome": true,
+            "awardOperative": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "guarantee": false,
+            "high": true,
+            "covered": true,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "high_income_employee": true,
+            "covered_by_modern_award": true
+          },
+          "reviewed_inputs": {
+            "guaranteeGiven": false,
+            "highIncome": true,
+            "awardOperative": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "guarantee": true,
+            "high": true,
+            "covered": true,
+            "operative": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "high_income_employee": true,
+            "covered_by_modern_award": true
+          },
+          "reviewed_inputs": {
+            "guaranteeGiven": true,
+            "highIncome": true,
+            "awardOperative": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-328-2.json",
+      "candidate_sha256": "606e2f3b9cd3b7d737fd9cc5863545982297ac318d40fed5b75aa6edb29036f9",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+      "reviewed_rule": "fw_guarantee_termination",
+      "reviewed_formula_sha256": "dfdff3d9d3ee45bb93348f8d037009c2888fcaef767bded6eef0c14616c831a9",
+      "assumptions": "A qualifying transfer includes the section 316(2) continuation. Award coverage and high-income status are supplied separately.",
+      "assignments": 128,
+      "differences": 51,
+      "counterexamples": [
+        {
+          "assignment": {
+            "high": false,
+            "before": false,
+            "employer": false,
+            "transfer": true,
+            "continues": false,
+            "covered": false,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": false,
+            "employer_terminates": false,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": false,
+            "employerTerminates": false,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": false,
+            "employer": false,
+            "transfer": true,
+            "continues": false,
+            "covered": true,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": false,
+            "employer_terminates": false,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": false,
+            "employerTerminates": false,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": false,
+            "employer": false,
+            "transfer": true,
+            "continues": true,
+            "covered": false,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": false,
+            "employer_terminates": false,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": false,
+            "employerTerminates": false,
+            "transferContinuesGuarantee": true,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": false,
+            "employer": false,
+            "transfer": true,
+            "continues": true,
+            "covered": true,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": false,
+            "employer_terminates": false,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": false,
+            "employerTerminates": false,
+            "transferContinuesGuarantee": true,
+            "awardAtTermination": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": false,
+            "employer": true,
+            "transfer": true,
+            "continues": false,
+            "covered": false,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": false,
+            "employer_terminates": true,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": false,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": false,
+            "employer": true,
+            "transfer": true,
+            "continues": false,
+            "covered": true,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": false,
+            "employer_terminates": true,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": false,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": false,
+            "employer": true,
+            "transfer": true,
+            "continues": true,
+            "covered": false,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": false,
+            "employer_terminates": true,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": false,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": true,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": false,
+            "employer": true,
+            "transfer": true,
+            "continues": true,
+            "covered": true,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": false,
+            "employer_terminates": true,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": false,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": true,
+            "awardAtTermination": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": false,
+            "transfer": true,
+            "continues": false,
+            "covered": false,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": false,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": false,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": false,
+            "transfer": true,
+            "continues": false,
+            "covered": true,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": false,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": false,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": false,
+            "transfer": true,
+            "continues": true,
+            "covered": false,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": false,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": false,
+            "transferContinuesGuarantee": true,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": false,
+            "transfer": true,
+            "continues": true,
+            "covered": true,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": false,
+            "employee_transferring": true,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": false,
+            "transferContinuesGuarantee": true,
+            "awardAtTermination": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": true,
+            "transfer": false,
+            "continues": false,
+            "covered": false,
+            "operative": false
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": true,
+            "employee_transferring": false,
+            "modern_award_in_operation": false
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": true,
+            "transfer": false,
+            "continues": false,
+            "covered": false,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": true,
+            "employee_transferring": false,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": true,
+            "transfer": false,
+            "continues": false,
+            "covered": true,
+            "operative": false
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": true,
+            "employee_transferring": false,
+            "modern_award_in_operation": false
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": true,
+            "transfer": false,
+            "continues": false,
+            "covered": true,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": true,
+            "employee_transferring": false,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": true,
+            "transfer": false,
+            "continues": true,
+            "covered": false,
+            "operative": false
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": true,
+            "employee_transferring": false,
+            "modern_award_in_operation": false
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": true,
+            "transfer": false,
+            "continues": true,
+            "covered": false,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": true,
+            "employee_transferring": false,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": true,
+            "transfer": false,
+            "continues": true,
+            "covered": true,
+            "operative": false
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": true,
+            "employee_transferring": false,
+            "modern_award_in_operation": false
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "high": false,
+            "before": true,
+            "employer": true,
+            "transfer": false,
+            "continues": true,
+            "covered": true,
+            "operative": true
+          },
+          "candidate_inputs": {
+            "termination_before_period_ends": true,
+            "employer_terminates": true,
+            "employee_transferring": false,
+            "modern_award_in_operation": true
+          },
+          "reviewed_inputs": {
+            "highIncome": false,
+            "beforeEnd": true,
+            "employerTerminates": true,
+            "transferContinuesGuarantee": false,
+            "awardAtTermination": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-328-3.json",
+      "candidate_sha256": "97f93ead8080df52e1d1823512871f89bf6478e1fcf7985730256f2167eff978",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:de43e6c044901082bd1aeab81663bc62fd45e310cf01846c41a3f2ff56a3fff1",
+      "reviewed_rule": "fw_guarantee_notice",
+      "reviewed_formula_sha256": "6406161b5b0d020944dc9797c7ad60ffd8478b13e553774711348884f6973d38",
+      "assumptions": "Assume any required notice is written and timely. The duty arises when a guarantee is given to a covered employee, regardless of the rate at that time.",
+      "assignments": 16,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "given": false,
+            "covered": false,
+            "operative": true,
+            "exceeds": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "guarantee_exceeds_threshold": true
+          },
+          "reviewed_inputs": {
+            "written": true,
+            "byTime": true,
+            "covered": false,
+            "awardOperative": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "given": false,
+            "covered": true,
+            "operative": true,
+            "exceeds": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "guarantee_exceeds_threshold": true
+          },
+          "reviewed_inputs": {
+            "written": true,
+            "byTime": true,
+            "covered": false,
+            "awardOperative": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "given": true,
+            "covered": false,
+            "operative": true,
+            "exceeds": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "guarantee_exceeds_threshold": true
+          },
+          "reviewed_inputs": {
+            "written": true,
+            "byTime": true,
+            "covered": false,
+            "awardOperative": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "given": true,
+            "covered": true,
+            "operative": true,
+            "exceeds": false
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "guarantee_exceeds_threshold": false
+          },
+          "reviewed_inputs": {
+            "written": true,
+            "byTime": true,
+            "covered": true,
+            "awardOperative": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-329-1.json",
+      "candidate_sha256": "84f0c4c034a04d32f856334fd669472e88d062f1b50822102ae82454af658292",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:69661b629d03a6849e0e03985398d1a8b832317713b0e118534344a745786e0a",
+      "reviewed_rule": "fw_guarantee_full_time",
+      "reviewed_formula_sha256": "db858edb81a365e23654b8882f9a712aff31124fac09524f55c747c41e03872f",
+      "assumptions": "Assume full-time employment and compare the actual annual guarantee rate strictly with the threshold.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-329-2.json",
+      "candidate_sha256": "fdf5b0eb062b1ce3452525b7632ccc4c3611c2f69cf66ee8f91557a03eed43df",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:69661b629d03a6849e0e03985398d1a8b832317713b0e118534344a745786e0a",
+      "reviewed_rule": "fw_guarantee_other_employee",
+      "reviewed_formula_sha256": "2b69bd9504483449d942ec56dbf0450f64aaf47e315c88cee48a538040b9de1f",
+      "assumptions": "Assume part-time or other non-full-time employment and interpret the candidate rate as the full-time equivalent.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-330-1.json",
+      "candidate_sha256": "5daecfd0aea1947abec06e8ef448813e2634f6a4c7c87dff9707e5254774cefd",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7dd7c9d24462177bef475bce9de11c0012f78794ce99054dda92e43deec1e973",
+      "reviewed_rule": "fw_guarantee_valid",
+      "reviewed_formula_sha256": "8227fcc275030d27f970a0b2b45c27c7c7b0280e00586682024f31ed5de38900",
+      "assumptions": "Both undertaking and agreement must precede the period and meet the 14-day window. Duration includes the shorter-period exception.",
+      "assignments": 1024,
+      "differences": 31,
+      "counterexamples": [
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": false,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": false,
+            "timely": false,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": false,
+            "withinFourteenDays": false,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": false,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": false,
+            "timely": true,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": false,
+            "withinFourteenDays": true,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": false,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": true,
+            "timely": false,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": true,
+            "withinFourteenDays": false,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": false,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": true,
+            "timely": true,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": true,
+            "withinFourteenDays": true,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": false,
+            "accepts": true,
+            "amount": true,
+            "before": true,
+            "agreementBefore": false,
+            "timely": false,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": true,
+            "beforePeriod": false,
+            "withinFourteenDays": false,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": false,
+            "accepts": true,
+            "amount": true,
+            "before": true,
+            "agreementBefore": false,
+            "timely": true,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": true,
+            "beforePeriod": false,
+            "withinFourteenDays": true,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": false,
+            "accepts": true,
+            "amount": true,
+            "before": true,
+            "agreementBefore": true,
+            "timely": false,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": true,
+            "beforePeriod": true,
+            "withinFourteenDays": false,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": false,
+            "accepts": true,
+            "amount": true,
+            "before": true,
+            "agreementBefore": true,
+            "timely": true,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": true,
+            "beforePeriod": true,
+            "withinFourteenDays": true,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": true,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": false,
+            "timely": false,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": true,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": false,
+            "withinFourteenDays": false,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": true,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": false,
+            "timely": true,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": true,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": false,
+            "withinFourteenDays": true,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": true,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": true,
+            "timely": false,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": true,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": true,
+            "withinFourteenDays": false,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": true,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": true,
+            "timely": true,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": true,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": true,
+            "withinFourteenDays": true,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": true,
+            "accepts": true,
+            "amount": true,
+            "before": true,
+            "agreementBefore": false,
+            "timely": false,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": true,
+            "employeeAccepts": true,
+            "amountAgreed": true,
+            "beforePeriod": false,
+            "withinFourteenDays": false,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": true,
+            "accepts": true,
+            "amount": true,
+            "before": true,
+            "agreementBefore": false,
+            "timely": true,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": true,
+            "employeeAccepts": true,
+            "amountAgreed": true,
+            "beforePeriod": false,
+            "withinFourteenDays": true,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": true,
+            "accepts": true,
+            "amount": true,
+            "before": true,
+            "agreementBefore": true,
+            "timely": false,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": true,
+            "employeeAccepts": true,
+            "amountAgreed": true,
+            "beforePeriod": true,
+            "withinFourteenDays": false,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": false,
+            "duration": true,
+            "accepts": true,
+            "amount": true,
+            "before": true,
+            "agreementBefore": true,
+            "timely": true,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": false,
+            "durationQualifies": true,
+            "employeeAccepts": true,
+            "amountAgreed": true,
+            "beforePeriod": true,
+            "withinFourteenDays": true,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": true,
+            "duration": false,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": false,
+            "timely": false,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": true,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": false,
+            "withinFourteenDays": false,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": true,
+            "duration": false,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": false,
+            "timely": true,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": true,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": false,
+            "withinFourteenDays": true,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": true,
+            "duration": false,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": true,
+            "timely": false,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": true,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": true,
+            "withinFourteenDays": false,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "award": true,
+            "written": true,
+            "work": true,
+            "duration": false,
+            "accepts": true,
+            "amount": false,
+            "before": true,
+            "agreementBefore": true,
+            "timely": true,
+            "noEnterprise": true
+          },
+          "candidate_inputs": {
+            "modern_award_in_operation": true,
+            "written_undertaking_to_pay": true,
+            "employee_agrees_to_undertaking": true,
+            "undertaking_given_before_period": true,
+            "enterprise_agreement_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "awardOperative": true,
+            "written": true,
+            "workEarnings": true,
+            "durationQualifies": false,
+            "employeeAccepts": true,
+            "amountAgreed": false,
+            "beforePeriod": true,
+            "withinFourteenDays": true,
+            "noEnterpriseAgreement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-330-2.json",
+      "candidate_sha256": "50fd4c0f0ef018460846279414b8ddb197ab661df2d4921cbeff7ea9d4a1d5d8",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7dd7c9d24462177bef475bce9de11c0012f78794ce99054dda92e43deec1e973",
+      "reviewed_rule": "fw_guarantee_short_period",
+      "reviewed_formula_sha256": "934b6b18592cd1bdd667065aa96038ce7546ae0fb54353407ad0aea23ce8e8a6",
+      "assumptions": "Compare whether the shorter-period exception is available, not whether a particular shorter undertaking matches that period.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "employment": false,
+            "duties": true
+          },
+          "candidate_inputs": {
+            "employment_period_shorter_than_12_months": false,
+            "duties_period_shorter_than_12_months": true
+          },
+          "reviewed_inputs": {
+            "employmentShorter": false,
+            "dutiesShorter": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employment": true,
+            "duties": false
+          },
+          "candidate_inputs": {
+            "employment_period_shorter_than_12_months": true,
+            "duties_period_shorter_than_12_months": false
+          },
+          "reviewed_inputs": {
+            "employmentShorter": true,
+            "dutiesShorter": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-331.json",
+      "candidate_sha256": "3d20c7be2b771a495dcd27765d1fa260ed9388477e748e06590d13090ed8abc5",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:bb752b76767caf82e23dd599730c7e2fecb29e3d96434b5dd73d446feccd337d",
+      "reviewed_rule": "fw_guarantee_ends",
+      "reviewed_formula_sha256": "36fe811677025e466fc5c72c2bb076103c6eb9647e6eb2e69a8cb94c9f5520a1",
+      "assumptions": "Compare whether an ending event occurs at the supplied time. The numeric model separately selects the earliest event.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "end": false,
+            "enterprise": false,
+            "revocation": true
+          },
+          "candidate_inputs": {
+            "end_of_period": false,
+            "enterprise_agreement_starts": false,
+            "employer_revokes_with_agreement": true
+          },
+          "reviewed_inputs": {
+            "undertakingEnds": false,
+            "enterpriseStarts": false,
+            "agreedRevocation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "end": false,
+            "enterprise": true,
+            "revocation": false
+          },
+          "candidate_inputs": {
+            "end_of_period": false,
+            "enterprise_agreement_starts": true,
+            "employer_revokes_with_agreement": false
+          },
+          "reviewed_inputs": {
+            "undertakingEnds": false,
+            "enterpriseStarts": true,
+            "agreedRevocation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "end": false,
+            "enterprise": true,
+            "revocation": true
+          },
+          "candidate_inputs": {
+            "end_of_period": false,
+            "enterprise_agreement_starts": true,
+            "employer_revokes_with_agreement": true
+          },
+          "reviewed_inputs": {
+            "undertakingEnds": false,
+            "enterpriseStarts": true,
+            "agreedRevocation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "end": true,
+            "enterprise": false,
+            "revocation": false
+          },
+          "candidate_inputs": {
+            "end_of_period": true,
+            "enterprise_agreement_starts": false,
+            "employer_revokes_with_agreement": false
+          },
+          "reviewed_inputs": {
+            "undertakingEnds": true,
+            "enterpriseStarts": false,
+            "agreedRevocation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "end": true,
+            "enterprise": false,
+            "revocation": true
+          },
+          "candidate_inputs": {
+            "end_of_period": true,
+            "enterprise_agreement_starts": false,
+            "employer_revokes_with_agreement": true
+          },
+          "reviewed_inputs": {
+            "undertakingEnds": true,
+            "enterpriseStarts": false,
+            "agreedRevocation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "end": true,
+            "enterprise": true,
+            "revocation": false
+          },
+          "candidate_inputs": {
+            "end_of_period": true,
+            "enterprise_agreement_starts": true,
+            "employer_revokes_with_agreement": false
+          },
+          "reviewed_inputs": {
+            "undertakingEnds": true,
+            "enterpriseStarts": true,
+            "agreedRevocation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-332-2.json",
+      "candidate_sha256": "94796b65135cfb565cf1d48fe9b2ac222567f45223aaf5b2289fe8bd46804212",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+      "reviewed_rule": "fw_guarantee_excluded",
+      "reviewed_formula_sha256": "e7e9a1d378558635f7acbf1bd244fd1353d87d69cb25e1945eb05f0f72973540",
+      "assumptions": "Each input describes an exclusion for the same component, to the extent applicable.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "assignment": {
+            "uncertain": false,
+            "reimbursement": false,
+            "superAmount": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": false,
+            "reimbursement": false,
+            "super_contribution_sub4": false,
+            "amount_prescribed": true
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": false,
+            "reimbursement": false,
+            "excludedSuper": false,
+            "prescribedExclusion": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": false,
+            "reimbursement": false,
+            "superAmount": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": false,
+            "reimbursement": false,
+            "super_contribution_sub4": true,
+            "amount_prescribed": false
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": false,
+            "reimbursement": false,
+            "excludedSuper": true,
+            "prescribedExclusion": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": false,
+            "reimbursement": false,
+            "superAmount": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": false,
+            "reimbursement": false,
+            "super_contribution_sub4": true,
+            "amount_prescribed": true
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": false,
+            "reimbursement": false,
+            "excludedSuper": true,
+            "prescribedExclusion": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": false,
+            "reimbursement": true,
+            "superAmount": false,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": false,
+            "reimbursement": true,
+            "super_contribution_sub4": false,
+            "amount_prescribed": false
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": false,
+            "reimbursement": true,
+            "excludedSuper": false,
+            "prescribedExclusion": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": false,
+            "reimbursement": true,
+            "superAmount": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": false,
+            "reimbursement": true,
+            "super_contribution_sub4": false,
+            "amount_prescribed": true
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": false,
+            "reimbursement": true,
+            "excludedSuper": false,
+            "prescribedExclusion": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": false,
+            "reimbursement": true,
+            "superAmount": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": false,
+            "reimbursement": true,
+            "super_contribution_sub4": true,
+            "amount_prescribed": false
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": false,
+            "reimbursement": true,
+            "excludedSuper": true,
+            "prescribedExclusion": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": false,
+            "reimbursement": true,
+            "superAmount": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": false,
+            "reimbursement": true,
+            "super_contribution_sub4": true,
+            "amount_prescribed": true
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": false,
+            "reimbursement": true,
+            "excludedSuper": true,
+            "prescribedExclusion": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": true,
+            "reimbursement": false,
+            "superAmount": false,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": true,
+            "reimbursement": false,
+            "super_contribution_sub4": false,
+            "amount_prescribed": false
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": true,
+            "reimbursement": false,
+            "excludedSuper": false,
+            "prescribedExclusion": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": true,
+            "reimbursement": false,
+            "superAmount": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": true,
+            "reimbursement": false,
+            "super_contribution_sub4": false,
+            "amount_prescribed": true
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": true,
+            "reimbursement": false,
+            "excludedSuper": false,
+            "prescribedExclusion": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": true,
+            "reimbursement": false,
+            "superAmount": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": true,
+            "reimbursement": false,
+            "super_contribution_sub4": true,
+            "amount_prescribed": false
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": true,
+            "reimbursement": false,
+            "excludedSuper": true,
+            "prescribedExclusion": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": true,
+            "reimbursement": false,
+            "superAmount": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": true,
+            "reimbursement": false,
+            "super_contribution_sub4": true,
+            "amount_prescribed": true
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": true,
+            "reimbursement": false,
+            "excludedSuper": true,
+            "prescribedExclusion": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": true,
+            "reimbursement": true,
+            "superAmount": false,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": true,
+            "reimbursement": true,
+            "super_contribution_sub4": false,
+            "amount_prescribed": false
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": true,
+            "reimbursement": true,
+            "excludedSuper": false,
+            "prescribedExclusion": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": true,
+            "reimbursement": true,
+            "superAmount": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": true,
+            "reimbursement": true,
+            "super_contribution_sub4": false,
+            "amount_prescribed": true
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": true,
+            "reimbursement": true,
+            "excludedSuper": false,
+            "prescribedExclusion": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "uncertain": true,
+            "reimbursement": true,
+            "superAmount": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "payment_amount_uncertain": true,
+            "reimbursement": true,
+            "super_contribution_sub4": true,
+            "amount_prescribed": false
+          },
+          "reviewed_inputs": {
+            "undeterminedInAdvance": true,
+            "reimbursement": true,
+            "excludedSuper": true,
+            "prescribedExclusion": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-332-3.json",
+      "candidate_sha256": "2c754695d3e5f9d57f79cce2b575755ffc66ca9ffa54de26c41aee0d772b91e8",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+      "reviewed_rule": "fw_guarantee_non_money",
+      "reviewed_formula_sha256": "464d82c6aaf2ef5e34be73769cf807538b6e28a70888bc234496e2bbb9f23334",
+      "assumptions": "The candidate omits entitlement in return for work. Money denotes an entitlement to payment of money.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "money": false,
+            "work": false,
+            "agreed": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "entitled_to_payment": false,
+            "reasonable_value_agreed": true,
+            "not_prescribed": true
+          },
+          "reviewed_inputs": {
+            "notMoneyEntitlement": true,
+            "forWork": false,
+            "reasonableValueAgreed": true,
+            "prescribedBenefit": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-332-4.json",
+      "candidate_sha256": "77666f6ba4b641e2bd0805596ed8d10883a6a09b58803c9305b872acf3460b80",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+      "reviewed_rule": "fw_guarantee_super",
+      "reviewed_formula_sha256": "e46665c30bfc155d04fcea112b42ac402bce9d8dbe31802a93324c27d2e03b7a",
+      "assumptions": "Assume employer contributions to a superannuation fund and compare the qualifying alternatives.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "charge": false,
+            "defined": false,
+            "law": true
+          },
+          "candidate_inputs": {
+            "employer_liability_superannuation_charge": false,
+            "employer_required_contribution_defined_benefit": false,
+            "employer_required_contribution_under_law": true
+          },
+          "reviewed_inputs": {
+            "sgChargeOtherwise": false,
+            "definedBenefitRequired": false,
+            "lawRequires": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "charge": false,
+            "defined": true,
+            "law": false
+          },
+          "candidate_inputs": {
+            "employer_liability_superannuation_charge": false,
+            "employer_required_contribution_defined_benefit": true,
+            "employer_required_contribution_under_law": false
+          },
+          "reviewed_inputs": {
+            "sgChargeOtherwise": false,
+            "definedBenefitRequired": true,
+            "lawRequires": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "charge": false,
+            "defined": true,
+            "law": true
+          },
+          "candidate_inputs": {
+            "employer_liability_superannuation_charge": false,
+            "employer_required_contribution_defined_benefit": true,
+            "employer_required_contribution_under_law": true
+          },
+          "reviewed_inputs": {
+            "sgChargeOtherwise": false,
+            "definedBenefitRequired": true,
+            "lawRequires": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "charge": true,
+            "defined": false,
+            "law": false
+          },
+          "candidate_inputs": {
+            "employer_liability_superannuation_charge": true,
+            "employer_required_contribution_defined_benefit": false,
+            "employer_required_contribution_under_law": false
+          },
+          "reviewed_inputs": {
+            "sgChargeOtherwise": true,
+            "definedBenefitRequired": false,
+            "lawRequires": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "charge": true,
+            "defined": false,
+            "law": true
+          },
+          "candidate_inputs": {
+            "employer_liability_superannuation_charge": true,
+            "employer_required_contribution_defined_benefit": false,
+            "employer_required_contribution_under_law": true
+          },
+          "reviewed_inputs": {
+            "sgChargeOtherwise": true,
+            "definedBenefitRequired": false,
+            "lawRequires": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "charge": true,
+            "defined": true,
+            "law": false
+          },
+          "candidate_inputs": {
+            "employer_liability_superannuation_charge": true,
+            "employer_required_contribution_defined_benefit": true,
+            "employer_required_contribution_under_law": false
+          },
+          "reviewed_inputs": {
+            "sgChargeOtherwise": true,
+            "definedBenefitRequired": true,
+            "lawRequires": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-333-2.json",
+      "candidate_sha256": "1c2883c707cda368a356621f150dd72f17211a89b199a3604eed8d75b8e6fffa",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:6329bb589d25499a6b7cd4f9a8b58f627c107a7b87e8235520d0c4579493d4a3",
+      "reviewed_rule": "fw_guarantee_reg_reduction",
+      "reviewed_formula_sha256": "7132bad8c4d6b24b95e337813217f79d5aec30060ff7008b077276104db64ee3",
+      "assumptions": "The rule applies to a regulation made for subsection (1). Compare no effect to the extent of a reduction.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_guarantee/fw-guarantee-333-3.json",
+      "candidate_sha256": "e5f3b57a9833dbe07e0e7d52d23b2f2550ae1ab104f632b7cc331487a98a6a7b",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:6329bb589d25499a6b7cd4f9a8b58f627c107a7b87e8235520d0c4579493d4a3",
+      "reviewed_rule": "fw_guarantee_changed_matter",
+      "reviewed_formula_sha256": "ed968e954708b13f322f7ddaba918e594ebdf902a6e0841c6b334b46cb578054",
+      "assumptions": "The last unaffected threshold is the comparator. Prior application of subsection (3) is a separate fact and is not a prerequisite.",
+      "assignments": 16,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "specified": true,
+            "drop": false,
+            "lastUnaffected": true,
+            "priorApplied": false
+          },
+          "candidate_inputs": {
+            "regulations_specify_matter": true,
+            "change_causes_threshold_drop": false,
+            "subsection_applied_before": false
+          },
+          "reviewed_inputs": {
+            "specifiedMatterChanged": true,
+            "wouldReduceFromLastUnaffected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "specified": true,
+            "drop": false,
+            "lastUnaffected": true,
+            "priorApplied": true
+          },
+          "candidate_inputs": {
+            "regulations_specify_matter": true,
+            "change_causes_threshold_drop": false,
+            "subsection_applied_before": true
+          },
+          "reviewed_inputs": {
+            "specifiedMatterChanged": true,
+            "wouldReduceFromLastUnaffected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "specified": true,
+            "drop": true,
+            "lastUnaffected": false,
+            "priorApplied": true
+          },
+          "candidate_inputs": {
+            "regulations_specify_matter": true,
+            "change_causes_threshold_drop": true,
+            "subsection_applied_before": true
+          },
+          "reviewed_inputs": {
+            "specifiedMatterChanged": true,
+            "wouldReduceFromLastUnaffected": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "specified": true,
+            "drop": true,
+            "lastUnaffected": true,
+            "priorApplied": false
+          },
+          "candidate_inputs": {
+            "regulations_specify_matter": true,
+            "change_causes_threshold_drop": true,
+            "subsection_applied_before": false
+          },
+          "reviewed_inputs": {
+            "specifiedMatterChanged": true,
+            "wouldReduceFromLastUnaffected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "cb1a26fb2707809cb39735b2e39774dddd67b0d910ad5605321a6c304891773f"
+}

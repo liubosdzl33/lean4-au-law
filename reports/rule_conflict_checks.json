@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b8f42135f2fa454794967db61f71f983921fcd0b64f4c91f522b208818f100f5",
+  "scenarios_sha256": "6fb32a5bec8e3d3a0b892e57050603838b4987534248a2a1614c4da251030bd0",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -15150,6 +15150,124 @@
           "source_key": "privacy-act-1988",
           "provision": "26WQ",
           "sha256": "d6b249e2cc00afb3b109630e169d96072e9c6dfcdc755b5c5a40f06b0c5552dc"
+        }
+      ]
+    },
+    {
+      "id": "fw-guarantee-compliance-without-high-income",
+      "interpretation": "Section 328(1) compliance requires high-income status under section 329(1) on the supplied full-time facts.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 28,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_guarantee_comply",
+          "source_key": "fair-work-act-2009",
+          "provision": "328",
+          "sha256": "c59a4fa9fb3a70c6fc309b3c1c78c39dab6969ddb6b726e67d3f336cd3d6eba7"
+        },
+        {
+          "id": "fw_guarantee_full_time",
+          "source_key": "fair-work-act-2009",
+          "provision": "329",
+          "sha256": "6fc9fb79be67627329913fcce3478da934587debd594ecbce54e4c46ec137cd2"
+        }
+      ]
+    },
+    {
+      "id": "fw-guarantee-termination-without-high-income",
+      "interpretation": "The section 328(2) termination route requires a high-income employee. Transfer means a qualifying section 316(2) continuation.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 3,
+      "barred": 112,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_guarantee_full_time",
+          "source_key": "fair-work-act-2009",
+          "provision": "329",
+          "sha256": "6fc9fb79be67627329913fcce3478da934587debd594ecbce54e4c46ec137cd2"
+        },
+        {
+          "id": "fw_guarantee_termination",
+          "source_key": "fair-work-act-2009",
+          "provision": "328",
+          "sha256": "ae073cc37b27c74b8e680b4135dea3ab48668c0c14dd73790987e73474c8ac40"
+        }
+      ]
+    },
+    {
+      "id": "fw-guarantee-later-enterprise",
+      "interpretation": "An agreement may begin after a valid guarantee starts and end its guaranteed period under section 331.",
+      "expect": "overlap",
+      "assignments": 1024,
+      "enabled": 2,
+      "barred": 512,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "award": true,
+          "written": true,
+          "work": true,
+          "duration": true,
+          "accepts": true,
+          "amount": true,
+          "before": true,
+          "timely": true,
+          "enterpriseAtStart": false,
+          "enterpriseLater": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_guarantee_ends",
+          "source_key": "fair-work-act-2009",
+          "provision": "331",
+          "sha256": "8568a22f06bbcf32e5ab14d5c0ebf7a8b6d2db1cf634041af03e2bbfb4a26a52"
+        },
+        {
+          "id": "fw_guarantee_valid",
+          "source_key": "fair-work-act-2009",
+          "provision": "330",
+          "sha256": "9d417945f71232dcefc4056470654826509269480419c9ae24236f755176c061"
+        }
+      ]
+    },
+    {
+      "id": "fw-guarantee-earnings-exclusion-priority",
+      "interpretation": "Section 332(2) overrides inclusion to the relevant extent when an amount cannot be determined in advance.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "onBehalf": true,
+          "uncertain": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_guarantee_excluded",
+          "source_key": "fair-work-act-2009",
+          "provision": "332",
+          "sha256": "38456d7db619d7d290eb4681d1c82dd13098b64f1d8e7eee28fe97f469ccd775"
+        },
+        {
+          "id": "fw_guarantee_included",
+          "source_key": "fair-work-act-2009",
+          "provision": "332",
+          "sha256": "30adce8a3a427979e18f20486b2e30c5e113b9c8a1bffe557db696c76b388f31"
         }
       ]
     }

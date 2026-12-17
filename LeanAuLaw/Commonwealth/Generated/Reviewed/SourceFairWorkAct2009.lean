@@ -14468,6 +14468,342 @@ theorem fw_recovery_deduction_depends_on_termUnder3263 :
 theorem fw_recovery_deduction_rejecting_assignment :
     fw_recovery_deduction false false false = false := rfl
 
+/- Reviewed on 2026-12-18. A guarantee must be complied with during high-income and operative award coverage periods, subject to required or permitted earnings reductions.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 328 Employer obligations in relation to guarantee of annual earnings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044. -/
+def fw_guarantee_comply (guaranteeGiven highIncome awardOperative : Bool) : Bool :=
+  (guaranteeGiven && highIncome && awardOperative)
+theorem fw_guarantee_comply_satisfying_assignment :
+    fw_guarantee_comply true true true = true := rfl
+theorem fw_guarantee_comply_depends_on_guaranteeGiven :
+    (fw_guarantee_comply false true true = false) ∧
+      fw_guarantee_comply true true true = true := by constructor <;> rfl
+theorem fw_guarantee_comply_depends_on_highIncome :
+    (fw_guarantee_comply true false true = false) ∧
+      fw_guarantee_comply true true true = true := by constructor <;> rfl
+theorem fw_guarantee_comply_depends_on_awardOperative :
+    (fw_guarantee_comply true true false = false) ∧
+      fw_guarantee_comply true true true = true := by constructor <;> rfl
+theorem fw_guarantee_comply_rejecting_assignment :
+    fw_guarantee_comply false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The pre-termination payment duty requires a high-income employee, termination before period end, employer termination or a qualifying transfer under 316(2), and an operative award at termination.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 328 Employer obligations in relation to guarantee of annual earnings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044. -/
+def fw_guarantee_termination (highIncome beforeEnd employerTerminates transferContinuesGuarantee awardAtTermination : Bool) : Bool :=
+  (highIncome && beforeEnd && (employerTerminates || transferContinuesGuarantee) && awardAtTermination)
+theorem fw_guarantee_termination_satisfying_assignment :
+    fw_guarantee_termination true true false true true = true := rfl
+theorem fw_guarantee_termination_depends_on_highIncome :
+    (fw_guarantee_termination false true false true true = false) ∧
+      fw_guarantee_termination true true false true true = true := by constructor <;> rfl
+theorem fw_guarantee_termination_depends_on_beforeEnd :
+    (fw_guarantee_termination true false false true true = false) ∧
+      fw_guarantee_termination true true false true true = true := by constructor <;> rfl
+theorem fw_guarantee_termination_depends_on_employerTerminates :
+    (fw_guarantee_termination true true false false true = false) ∧
+      fw_guarantee_termination true true true false true = true := by constructor <;> rfl
+theorem fw_guarantee_termination_depends_on_transferContinuesGuarantee :
+    (fw_guarantee_termination true true false false true = false) ∧
+      fw_guarantee_termination true true false true true = true := by constructor <;> rfl
+theorem fw_guarantee_termination_depends_on_awardAtTermination :
+    (fw_guarantee_termination true true false true false = false) ∧
+      fw_guarantee_termination true true false true true = true := by constructor <;> rfl
+theorem fw_guarantee_termination_rejecting_assignment :
+    fw_guarantee_termination false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The employer gives written notice before or at the guarantee to an employee covered by an operative award. The notice concerns non-application while the guarantee rate exceeds the threshold.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 328 Employer obligations in relation to guarantee of annual earnings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9c7222d8df186574d8834201b8dfbb51685832b787439bc526086ee2b3cde044. -/
+def fw_guarantee_notice (written byTime covered awardOperative : Bool) : Bool :=
+  (written && byTime && covered && awardOperative)
+theorem fw_guarantee_notice_satisfying_assignment :
+    fw_guarantee_notice true true true true = true := rfl
+theorem fw_guarantee_notice_depends_on_written :
+    (fw_guarantee_notice false true true true = false) ∧
+      fw_guarantee_notice true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_notice_depends_on_byTime :
+    (fw_guarantee_notice true false true true = false) ∧
+      fw_guarantee_notice true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_notice_depends_on_covered :
+    (fw_guarantee_notice true true false true = false) ∧
+      fw_guarantee_notice true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_notice_depends_on_awardOperative :
+    (fw_guarantee_notice true true true false = false) ∧
+      fw_guarantee_notice true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_notice_rejecting_assignment :
+    fw_guarantee_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a full-time employee, the annual guarantee rate must exceed the threshold at the time within the guaranteed period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 329 High income employee / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b. -/
+def fw_guarantee_full_time (guaranteed inPeriod fullTimeRateExceeds : Bool) : Bool :=
+  (guaranteed && inPeriod && fullTimeRateExceeds)
+theorem fw_guarantee_full_time_satisfying_assignment :
+    fw_guarantee_full_time true true true = true := rfl
+theorem fw_guarantee_full_time_depends_on_guaranteed :
+    (fw_guarantee_full_time false true true = false) ∧
+      fw_guarantee_full_time true true true = true := by constructor <;> rfl
+theorem fw_guarantee_full_time_depends_on_inPeriod :
+    (fw_guarantee_full_time true false true = false) ∧
+      fw_guarantee_full_time true true true = true := by constructor <;> rfl
+theorem fw_guarantee_full_time_depends_on_fullTimeRateExceeds :
+    (fw_guarantee_full_time true true false = false) ∧
+      fw_guarantee_full_time true true true = true := by constructor <;> rfl
+theorem fw_guarantee_full_time_rejecting_assignment :
+    fw_guarantee_full_time false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a non-full-time employee, compare the full-time equivalent annual rate at the same earnings rate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 329 High income employee / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b. -/
+def fw_guarantee_other_employee (guaranteed inPeriod fullTimeEquivalentExceeds : Bool) : Bool :=
+  (guaranteed && inPeriod && fullTimeEquivalentExceeds)
+theorem fw_guarantee_other_employee_satisfying_assignment :
+    fw_guarantee_other_employee true true true = true := rfl
+theorem fw_guarantee_other_employee_depends_on_guaranteed :
+    (fw_guarantee_other_employee false true true = false) ∧
+      fw_guarantee_other_employee true true true = true := by constructor <;> rfl
+theorem fw_guarantee_other_employee_depends_on_inPeriod :
+    (fw_guarantee_other_employee true false true = false) ∧
+      fw_guarantee_other_employee true true true = true := by constructor <;> rfl
+theorem fw_guarantee_other_employee_depends_on_fullTimeEquivalentExceeds :
+    (fw_guarantee_other_employee true true false = false) ∧
+      fw_guarantee_other_employee true true true = true := by constructor <;> rfl
+theorem fw_guarantee_other_employee_rejecting_assignment :
+    fw_guarantee_other_employee false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Revocation with employee agreement ends the guarantee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 329 High income employee / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cc27e0b9551e1f30a914cb8905323a1d486f2e230029ff8c7fa9637fb540f94b. -/
+def fw_guarantee_revoked (employerRevokes employeeAgrees : Bool) : Bool :=
+  (employerRevokes && employeeAgrees)
+theorem fw_guarantee_revoked_satisfying_assignment :
+    fw_guarantee_revoked true true = true := rfl
+theorem fw_guarantee_revoked_depends_on_employerRevokes :
+    (fw_guarantee_revoked false true = false) ∧
+      fw_guarantee_revoked true true = true := by constructor <;> rfl
+theorem fw_guarantee_revoked_depends_on_employeeAgrees :
+    (fw_guarantee_revoked true false = false) ∧
+      fw_guarantee_revoked true true = true := by constructor <;> rfl
+theorem fw_guarantee_revoked_rejecting_assignment :
+    fw_guarantee_revoked false false = false := rfl
+
+/- Reviewed on 2026-12-18. A written work-earnings undertaking needs operative award coverage, qualifying duration, acceptance and agreed amount, timely undertaking and agreement, and no enterprise agreement at period start.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 330 Guarantee of annual earnings and annual rate of guarantee / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f279755bb649fe2dfa2782806527d567aff6942e7dde953177c9eb7f9d236d06. -/
+def fw_guarantee_valid (awardOperative written workEarnings durationQualifies employeeAccepts amountAgreed beforePeriod withinFourteenDays noEnterpriseAgreement : Bool) : Bool :=
+  (awardOperative && written && workEarnings && durationQualifies && employeeAccepts && amountAgreed && beforePeriod && withinFourteenDays && noEnterpriseAgreement)
+theorem fw_guarantee_valid_satisfying_assignment :
+    fw_guarantee_valid true true true true true true true true true = true := rfl
+theorem fw_guarantee_valid_depends_on_awardOperative :
+    (fw_guarantee_valid false true true true true true true true true = false) ∧
+      fw_guarantee_valid true true true true true true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_valid_depends_on_written :
+    (fw_guarantee_valid true false true true true true true true true = false) ∧
+      fw_guarantee_valid true true true true true true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_valid_depends_on_workEarnings :
+    (fw_guarantee_valid true true false true true true true true true = false) ∧
+      fw_guarantee_valid true true true true true true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_valid_depends_on_durationQualifies :
+    (fw_guarantee_valid true true true false true true true true true = false) ∧
+      fw_guarantee_valid true true true true true true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_valid_depends_on_employeeAccepts :
+    (fw_guarantee_valid true true true true false true true true true = false) ∧
+      fw_guarantee_valid true true true true true true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_valid_depends_on_amountAgreed :
+    (fw_guarantee_valid true true true true true false true true true = false) ∧
+      fw_guarantee_valid true true true true true true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_valid_depends_on_beforePeriod :
+    (fw_guarantee_valid true true true true true true false true true = false) ∧
+      fw_guarantee_valid true true true true true true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_valid_depends_on_withinFourteenDays :
+    (fw_guarantee_valid true true true true true true true false true = false) ∧
+      fw_guarantee_valid true true true true true true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_valid_depends_on_noEnterpriseAgreement :
+    (fw_guarantee_valid true true true true true true true true false = false) ∧
+      fw_guarantee_valid true true true true true true true true true = true := by constructor <;> rfl
+theorem fw_guarantee_valid_rejecting_assignment :
+    fw_guarantee_valid false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A shorter period is permitted where employment or the particular duties are for less than 12 months.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 330 Guarantee of annual earnings and annual rate of guarantee / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f279755bb649fe2dfa2782806527d567aff6942e7dde953177c9eb7f9d236d06. -/
+def fw_guarantee_short_period (employmentShorter dutiesShorter : Bool) : Bool :=
+  (employmentShorter || dutiesShorter)
+theorem fw_guarantee_short_period_satisfying_assignment :
+    fw_guarantee_short_period false true = true := rfl
+theorem fw_guarantee_short_period_depends_on_employmentShorter :
+    (fw_guarantee_short_period false false = false) ∧
+      fw_guarantee_short_period true false = true := by constructor <;> rfl
+theorem fw_guarantee_short_period_depends_on_dutiesShorter :
+    (fw_guarantee_short_period false false = false) ∧
+      fw_guarantee_short_period false true = true := by constructor <;> rfl
+theorem fw_guarantee_short_period_rejecting_assignment :
+    fw_guarantee_short_period false false = false := rfl
+
+/- Reviewed on 2026-12-18. The guaranteed period ends at the earliest of the undertaking end, an enterprise agreement starting to apply, or agreed revocation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 331 Guaranteed period.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c014f96953813dc58deafaa6a433100e5f641432343f01260bb8c7fc169be0fb. -/
+def fw_guarantee_ends (undertakingEnds enterpriseStarts agreedRevocation : Bool) : Bool :=
+  (undertakingEnds || enterpriseStarts || agreedRevocation)
+theorem fw_guarantee_ends_satisfying_assignment :
+    fw_guarantee_ends false false true = true := rfl
+theorem fw_guarantee_ends_depends_on_undertakingEnds :
+    (fw_guarantee_ends false false false = false) ∧
+      fw_guarantee_ends true false false = true := by constructor <;> rfl
+theorem fw_guarantee_ends_depends_on_enterpriseStarts :
+    (fw_guarantee_ends false false false = false) ∧
+      fw_guarantee_ends false true false = true := by constructor <;> rfl
+theorem fw_guarantee_ends_depends_on_agreedRevocation :
+    (fw_guarantee_ends false false false = false) ∧
+      fw_guarantee_ends false false true = true := by constructor <;> rfl
+theorem fw_guarantee_ends_rejecting_assignment :
+    fw_guarantee_ends false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Earnings include wages, amounts dealt with on the employee’s behalf or direction, agreed non-monetary value, and prescribed amounts, subject to subsection (2).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243. -/
+def fw_guarantee_included (wages dealtOnBehalf agreedNonMoneyValue prescribedAmount : Bool) : Bool :=
+  (wages || dealtOnBehalf || agreedNonMoneyValue || prescribedAmount)
+theorem fw_guarantee_included_satisfying_assignment :
+    fw_guarantee_included false false false true = true := rfl
+theorem fw_guarantee_included_depends_on_wages :
+    (fw_guarantee_included false false false false = false) ∧
+      fw_guarantee_included true false false false = true := by constructor <;> rfl
+theorem fw_guarantee_included_depends_on_dealtOnBehalf :
+    (fw_guarantee_included false false false false = false) ∧
+      fw_guarantee_included false true false false = true := by constructor <;> rfl
+theorem fw_guarantee_included_depends_on_agreedNonMoneyValue :
+    (fw_guarantee_included false false false false = false) ∧
+      fw_guarantee_included false false true false = true := by constructor <;> rfl
+theorem fw_guarantee_included_depends_on_prescribedAmount :
+    (fw_guarantee_included false false false false = false) ∧
+      fw_guarantee_included false false false true = true := by constructor <;> rfl
+theorem fw_guarantee_included_rejecting_assignment :
+    fw_guarantee_included false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Payments not determinable in advance, reimbursements, qualifying superannuation contributions and prescribed amounts are excluded to the relevant extent.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243. -/
+def fw_guarantee_excluded (undeterminedInAdvance reimbursement excludedSuper prescribedExclusion : Bool) : Bool :=
+  (undeterminedInAdvance || reimbursement || excludedSuper || prescribedExclusion)
+theorem fw_guarantee_excluded_satisfying_assignment :
+    fw_guarantee_excluded false false false true = true := rfl
+theorem fw_guarantee_excluded_depends_on_undeterminedInAdvance :
+    (fw_guarantee_excluded false false false false = false) ∧
+      fw_guarantee_excluded true false false false = true := by constructor <;> rfl
+theorem fw_guarantee_excluded_depends_on_reimbursement :
+    (fw_guarantee_excluded false false false false = false) ∧
+      fw_guarantee_excluded false true false false = true := by constructor <;> rfl
+theorem fw_guarantee_excluded_depends_on_excludedSuper :
+    (fw_guarantee_excluded false false false false = false) ∧
+      fw_guarantee_excluded false false true false = true := by constructor <;> rfl
+theorem fw_guarantee_excluded_depends_on_prescribedExclusion :
+    (fw_guarantee_excluded false false false false = false) ∧
+      fw_guarantee_excluded false false false true = true := by constructor <;> rfl
+theorem fw_guarantee_excluded_rejecting_assignment :
+    fw_guarantee_excluded false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Non-monetary benefits are non-money entitlements for work with an agreed reasonable money value, excluding prescribed benefits.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243. -/
+def fw_guarantee_non_money (notMoneyEntitlement forWork reasonableValueAgreed prescribedBenefit : Bool) : Bool :=
+  (notMoneyEntitlement && forWork && reasonableValueAgreed && (!prescribedBenefit))
+theorem fw_guarantee_non_money_satisfying_assignment :
+    fw_guarantee_non_money true true true false = true := rfl
+theorem fw_guarantee_non_money_depends_on_notMoneyEntitlement :
+    (fw_guarantee_non_money false true true false = false) ∧
+      fw_guarantee_non_money true true true false = true := by constructor <;> rfl
+theorem fw_guarantee_non_money_depends_on_forWork :
+    (fw_guarantee_non_money true false true false = false) ∧
+      fw_guarantee_non_money true true true false = true := by constructor <;> rfl
+theorem fw_guarantee_non_money_depends_on_reasonableValueAgreed :
+    (fw_guarantee_non_money true true false false = false) ∧
+      fw_guarantee_non_money true true true false = true := by constructor <;> rfl
+theorem fw_guarantee_non_money_depends_on_prescribedBenefit :
+    (fw_guarantee_non_money true true true false = true) ∧
+      fw_guarantee_non_money true true true true = false := by constructor <;> rfl
+theorem fw_guarantee_non_money_rejecting_assignment :
+    fw_guarantee_non_money false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Employer superannuation contributions are excluded to the extent the charge would otherwise apply or contributions are required for a defined benefit or under law.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243. -/
+def fw_guarantee_super (sgChargeOtherwise definedBenefitRequired lawRequires : Bool) : Bool :=
+  (sgChargeOtherwise || definedBenefitRequired || lawRequires)
+theorem fw_guarantee_super_satisfying_assignment :
+    fw_guarantee_super false false true = true := rfl
+theorem fw_guarantee_super_depends_on_sgChargeOtherwise :
+    (fw_guarantee_super false false false = false) ∧
+      fw_guarantee_super true false false = true := by constructor <;> rfl
+theorem fw_guarantee_super_depends_on_definedBenefitRequired :
+    (fw_guarantee_super false false false = false) ∧
+      fw_guarantee_super false true false = true := by constructor <;> rfl
+theorem fw_guarantee_super_depends_on_lawRequires :
+    (fw_guarantee_super false false false = false) ∧
+      fw_guarantee_super false false true = true := by constructor <;> rfl
+theorem fw_guarantee_super_rejecting_assignment :
+    fw_guarantee_super false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A regulation has no effect to the extent it would reduce the high income threshold.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 333 High income threshold / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b. -/
+def fw_guarantee_reg_reduction (reducesThreshold : Bool) : Bool :=
+  reducesThreshold
+theorem fw_guarantee_reg_reduction_satisfying_assignment :
+    fw_guarantee_reg_reduction true = true := rfl
+theorem fw_guarantee_reg_reduction_depends_on_reducesThreshold :
+    (fw_guarantee_reg_reduction false = false) ∧
+      fw_guarantee_reg_reduction true = true := by constructor <;> rfl
+theorem fw_guarantee_reg_reduction_rejecting_assignment :
+    fw_guarantee_reg_reduction false = false := rfl
+
+/- Reviewed on 2026-12-18. A specified change that would reduce the threshold below the last unaffected amount is disregarded for that calculation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 333 High income threshold / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b. -/
+def fw_guarantee_changed_matter (specifiedMatterChanged wouldReduceFromLastUnaffected : Bool) : Bool :=
+  (specifiedMatterChanged && wouldReduceFromLastUnaffected)
+theorem fw_guarantee_changed_matter_satisfying_assignment :
+    fw_guarantee_changed_matter true true = true := rfl
+theorem fw_guarantee_changed_matter_depends_on_specifiedMatterChanged :
+    (fw_guarantee_changed_matter false true = false) ∧
+      fw_guarantee_changed_matter true true = true := by constructor <;> rfl
+theorem fw_guarantee_changed_matter_depends_on_wouldReduceFromLastUnaffected :
+    (fw_guarantee_changed_matter true false = false) ∧
+      fw_guarantee_changed_matter true true = true := by constructor <;> rfl
+theorem fw_guarantee_changed_matter_rejecting_assignment :
+    fw_guarantee_changed_matter false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -22771,5 +23107,185 @@ theorem fw_recovery_deduction_input_assignments_are_distinct : (booleanAssignmen
 theorem fw_recovery_deduction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem fw_recovery_deduction_truth_table_true_count : booleanTrueCount fw_recovery_deduction_truth_table = 3 := by decide
 theorem fw_recovery_deduction_truth_table_false_count : booleanFalseCount fw_recovery_deduction_truth_table = 5 := by decide
+
+def fw_guarantee_comply_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [guaranteeGiven, highIncome, awardOperative] =>
+        fw_guarantee_comply guaranteeGiven highIncome awardOperative
+    | _ => false)
+theorem fw_guarantee_comply_truth_table_row_count : fw_guarantee_comply_truth_table.length = 8 := by simp [fw_guarantee_comply_truth_table, booleanAssignments_length]
+theorem fw_guarantee_comply_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_guarantee_comply_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_guarantee_comply_truth_table_true_count : booleanTrueCount fw_guarantee_comply_truth_table = 1 := by decide
+theorem fw_guarantee_comply_truth_table_false_count : booleanFalseCount fw_guarantee_comply_truth_table = 7 := by decide
+
+def fw_guarantee_termination_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [highIncome, beforeEnd, employerTerminates, transferContinuesGuarantee, awardAtTermination] =>
+        fw_guarantee_termination highIncome beforeEnd employerTerminates transferContinuesGuarantee awardAtTermination
+    | _ => false)
+theorem fw_guarantee_termination_truth_table_row_count : fw_guarantee_termination_truth_table.length = 32 := by simp [fw_guarantee_termination_truth_table, booleanAssignments_length]
+theorem fw_guarantee_termination_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_guarantee_termination_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_guarantee_termination_truth_table_true_count : booleanTrueCount fw_guarantee_termination_truth_table = 3 := by decide
+theorem fw_guarantee_termination_truth_table_false_count : booleanFalseCount fw_guarantee_termination_truth_table = 29 := by decide
+
+def fw_guarantee_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [written, byTime, covered, awardOperative] =>
+        fw_guarantee_notice written byTime covered awardOperative
+    | _ => false)
+theorem fw_guarantee_notice_truth_table_row_count : fw_guarantee_notice_truth_table.length = 16 := by simp [fw_guarantee_notice_truth_table, booleanAssignments_length]
+theorem fw_guarantee_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_guarantee_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_guarantee_notice_truth_table_true_count : booleanTrueCount fw_guarantee_notice_truth_table = 1 := by decide
+theorem fw_guarantee_notice_truth_table_false_count : booleanFalseCount fw_guarantee_notice_truth_table = 15 := by decide
+
+def fw_guarantee_full_time_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [guaranteed, inPeriod, fullTimeRateExceeds] =>
+        fw_guarantee_full_time guaranteed inPeriod fullTimeRateExceeds
+    | _ => false)
+theorem fw_guarantee_full_time_truth_table_row_count : fw_guarantee_full_time_truth_table.length = 8 := by simp [fw_guarantee_full_time_truth_table, booleanAssignments_length]
+theorem fw_guarantee_full_time_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_guarantee_full_time_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_guarantee_full_time_truth_table_true_count : booleanTrueCount fw_guarantee_full_time_truth_table = 1 := by decide
+theorem fw_guarantee_full_time_truth_table_false_count : booleanFalseCount fw_guarantee_full_time_truth_table = 7 := by decide
+
+def fw_guarantee_other_employee_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [guaranteed, inPeriod, fullTimeEquivalentExceeds] =>
+        fw_guarantee_other_employee guaranteed inPeriod fullTimeEquivalentExceeds
+    | _ => false)
+theorem fw_guarantee_other_employee_truth_table_row_count : fw_guarantee_other_employee_truth_table.length = 8 := by simp [fw_guarantee_other_employee_truth_table, booleanAssignments_length]
+theorem fw_guarantee_other_employee_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_guarantee_other_employee_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_guarantee_other_employee_truth_table_true_count : booleanTrueCount fw_guarantee_other_employee_truth_table = 1 := by decide
+theorem fw_guarantee_other_employee_truth_table_false_count : booleanFalseCount fw_guarantee_other_employee_truth_table = 7 := by decide
+
+def fw_guarantee_revoked_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employerRevokes, employeeAgrees] =>
+        fw_guarantee_revoked employerRevokes employeeAgrees
+    | _ => false)
+theorem fw_guarantee_revoked_truth_table_row_count : fw_guarantee_revoked_truth_table.length = 4 := by simp [fw_guarantee_revoked_truth_table, booleanAssignments_length]
+theorem fw_guarantee_revoked_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_guarantee_revoked_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_guarantee_revoked_truth_table_true_count : booleanTrueCount fw_guarantee_revoked_truth_table = 1 := by decide
+theorem fw_guarantee_revoked_truth_table_false_count : booleanFalseCount fw_guarantee_revoked_truth_table = 3 := by decide
+
+def fw_guarantee_valid_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [awardOperative, written, workEarnings, durationQualifies, employeeAccepts, amountAgreed, beforePeriod, withinFourteenDays, noEnterpriseAgreement] =>
+        fw_guarantee_valid awardOperative written workEarnings durationQualifies employeeAccepts amountAgreed beforePeriod withinFourteenDays noEnterpriseAgreement
+    | _ => false)
+theorem fw_guarantee_valid_truth_table_row_count : fw_guarantee_valid_truth_table.length = 512 := by simp [fw_guarantee_valid_truth_table, booleanAssignments_length]
+theorem fw_guarantee_valid_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem fw_guarantee_valid_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem fw_guarantee_valid_truth_table_true_count : booleanTrueCount fw_guarantee_valid_truth_table = 1 := by decide
+theorem fw_guarantee_valid_truth_table_false_count : booleanFalseCount fw_guarantee_valid_truth_table = 511 := by decide
+
+def fw_guarantee_short_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employmentShorter, dutiesShorter] =>
+        fw_guarantee_short_period employmentShorter dutiesShorter
+    | _ => false)
+theorem fw_guarantee_short_period_truth_table_row_count : fw_guarantee_short_period_truth_table.length = 4 := by simp [fw_guarantee_short_period_truth_table, booleanAssignments_length]
+theorem fw_guarantee_short_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_guarantee_short_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_guarantee_short_period_truth_table_true_count : booleanTrueCount fw_guarantee_short_period_truth_table = 3 := by decide
+theorem fw_guarantee_short_period_truth_table_false_count : booleanFalseCount fw_guarantee_short_period_truth_table = 1 := by decide
+
+def fw_guarantee_ends_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [undertakingEnds, enterpriseStarts, agreedRevocation] =>
+        fw_guarantee_ends undertakingEnds enterpriseStarts agreedRevocation
+    | _ => false)
+theorem fw_guarantee_ends_truth_table_row_count : fw_guarantee_ends_truth_table.length = 8 := by simp [fw_guarantee_ends_truth_table, booleanAssignments_length]
+theorem fw_guarantee_ends_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_guarantee_ends_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_guarantee_ends_truth_table_true_count : booleanTrueCount fw_guarantee_ends_truth_table = 7 := by decide
+theorem fw_guarantee_ends_truth_table_false_count : booleanFalseCount fw_guarantee_ends_truth_table = 1 := by decide
+
+def fw_guarantee_included_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [wages, dealtOnBehalf, agreedNonMoneyValue, prescribedAmount] =>
+        fw_guarantee_included wages dealtOnBehalf agreedNonMoneyValue prescribedAmount
+    | _ => false)
+theorem fw_guarantee_included_truth_table_row_count : fw_guarantee_included_truth_table.length = 16 := by simp [fw_guarantee_included_truth_table, booleanAssignments_length]
+theorem fw_guarantee_included_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_guarantee_included_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_guarantee_included_truth_table_true_count : booleanTrueCount fw_guarantee_included_truth_table = 15 := by decide
+theorem fw_guarantee_included_truth_table_false_count : booleanFalseCount fw_guarantee_included_truth_table = 1 := by decide
+
+def fw_guarantee_excluded_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [undeterminedInAdvance, reimbursement, excludedSuper, prescribedExclusion] =>
+        fw_guarantee_excluded undeterminedInAdvance reimbursement excludedSuper prescribedExclusion
+    | _ => false)
+theorem fw_guarantee_excluded_truth_table_row_count : fw_guarantee_excluded_truth_table.length = 16 := by simp [fw_guarantee_excluded_truth_table, booleanAssignments_length]
+theorem fw_guarantee_excluded_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_guarantee_excluded_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_guarantee_excluded_truth_table_true_count : booleanTrueCount fw_guarantee_excluded_truth_table = 15 := by decide
+theorem fw_guarantee_excluded_truth_table_false_count : booleanFalseCount fw_guarantee_excluded_truth_table = 1 := by decide
+
+def fw_guarantee_non_money_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notMoneyEntitlement, forWork, reasonableValueAgreed, prescribedBenefit] =>
+        fw_guarantee_non_money notMoneyEntitlement forWork reasonableValueAgreed prescribedBenefit
+    | _ => false)
+theorem fw_guarantee_non_money_truth_table_row_count : fw_guarantee_non_money_truth_table.length = 16 := by simp [fw_guarantee_non_money_truth_table, booleanAssignments_length]
+theorem fw_guarantee_non_money_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_guarantee_non_money_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_guarantee_non_money_truth_table_true_count : booleanTrueCount fw_guarantee_non_money_truth_table = 1 := by decide
+theorem fw_guarantee_non_money_truth_table_false_count : booleanFalseCount fw_guarantee_non_money_truth_table = 15 := by decide
+
+def fw_guarantee_super_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sgChargeOtherwise, definedBenefitRequired, lawRequires] =>
+        fw_guarantee_super sgChargeOtherwise definedBenefitRequired lawRequires
+    | _ => false)
+theorem fw_guarantee_super_truth_table_row_count : fw_guarantee_super_truth_table.length = 8 := by simp [fw_guarantee_super_truth_table, booleanAssignments_length]
+theorem fw_guarantee_super_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_guarantee_super_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_guarantee_super_truth_table_true_count : booleanTrueCount fw_guarantee_super_truth_table = 7 := by decide
+theorem fw_guarantee_super_truth_table_false_count : booleanFalseCount fw_guarantee_super_truth_table = 1 := by decide
+
+def fw_guarantee_reg_reduction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reducesThreshold] =>
+        fw_guarantee_reg_reduction reducesThreshold
+    | _ => false)
+theorem fw_guarantee_reg_reduction_truth_table_row_count : fw_guarantee_reg_reduction_truth_table.length = 2 := by simp [fw_guarantee_reg_reduction_truth_table, booleanAssignments_length]
+theorem fw_guarantee_reg_reduction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_guarantee_reg_reduction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_guarantee_reg_reduction_truth_table_true_count : booleanTrueCount fw_guarantee_reg_reduction_truth_table = 1 := by decide
+theorem fw_guarantee_reg_reduction_truth_table_false_count : booleanFalseCount fw_guarantee_reg_reduction_truth_table = 1 := by decide
+
+def fw_guarantee_changed_matter_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedMatterChanged, wouldReduceFromLastUnaffected] =>
+        fw_guarantee_changed_matter specifiedMatterChanged wouldReduceFromLastUnaffected
+    | _ => false)
+theorem fw_guarantee_changed_matter_truth_table_row_count : fw_guarantee_changed_matter_truth_table.length = 4 := by simp [fw_guarantee_changed_matter_truth_table, booleanAssignments_length]
+theorem fw_guarantee_changed_matter_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_guarantee_changed_matter_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_guarantee_changed_matter_truth_table_true_count : booleanTrueCount fw_guarantee_changed_matter_truth_table = 1 := by decide
+theorem fw_guarantee_changed_matter_truth_table_false_count : booleanFalseCount fw_guarantee_changed_matter_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

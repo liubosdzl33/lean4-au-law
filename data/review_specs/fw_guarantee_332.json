@@ -1,0 +1,161 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "332",
+  "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+  "provision_sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "332": {
+      "start": 0,
+      "end": 1805,
+      "sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243"
+    },
+    "332(1)": {
+      "start": 13,
+      "end": 294,
+      "sha256": "fdc5229f48e74349753bac4549a04f0d1e68067e4471d297ea763d188a5cfab6"
+    },
+    "332(2)": {
+      "start": 295,
+      "end": 771,
+      "sha256": "32c3a214ca4082341c25a75057dd4226457ee7e7c72cdc211010a70713f6c57c"
+    },
+    "332(3)": {
+      "start": 772,
+      "end": 1093,
+      "sha256": "045079a7d549f3058280ddaf522cf1c7c94be88b76d80d22c8a1041c700b18a7"
+    },
+    "332(4)": {
+      "start": 1094,
+      "end": 1805,
+      "sha256": "c5494086dc30d63a96b13ae4e574ef9a91dd9f89a7b2508b0a630178a8be56d8"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_guarantee_included",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "wages",
+        "dealtOnBehalf",
+        "agreedNonMoneyValue",
+        "prescribedAmount"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "wages"
+          },
+          {
+            "var": "dealtOnBehalf"
+          },
+          {
+            "var": "agreedNonMoneyValue"
+          },
+          {
+            "var": "prescribedAmount"
+          }
+        ]
+      },
+      "review_note": "Earnings include wages, amounts dealt with on the employee’s behalf or direction, agreed non-monetary value, and prescribed amounts, subject to subsection (2).",
+      "passage_ids": [
+        "332(1)"
+      ]
+    },
+    {
+      "id": "fw_guarantee_excluded",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "undeterminedInAdvance",
+        "reimbursement",
+        "excludedSuper",
+        "prescribedExclusion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "undeterminedInAdvance"
+          },
+          {
+            "var": "reimbursement"
+          },
+          {
+            "var": "excludedSuper"
+          },
+          {
+            "var": "prescribedExclusion"
+          }
+        ]
+      },
+      "review_note": "Payments not determinable in advance, reimbursements, qualifying superannuation contributions and prescribed amounts are excluded to the relevant extent.",
+      "passage_ids": [
+        "332(2)"
+      ]
+    },
+    {
+      "id": "fw_guarantee_non_money",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "notMoneyEntitlement",
+        "forWork",
+        "reasonableValueAgreed",
+        "prescribedBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notMoneyEntitlement"
+          },
+          {
+            "var": "forWork"
+          },
+          {
+            "var": "reasonableValueAgreed"
+          },
+          {
+            "not": {
+              "var": "prescribedBenefit"
+            }
+          }
+        ]
+      },
+      "review_note": "Non-monetary benefits are non-money entitlements for work with an agreed reasonable money value, excluding prescribed benefits.",
+      "passage_ids": [
+        "332(3)"
+      ]
+    },
+    {
+      "id": "fw_guarantee_super",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "sgChargeOtherwise",
+        "definedBenefitRequired",
+        "lawRequires"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sgChargeOtherwise"
+          },
+          {
+            "var": "definedBenefitRequired"
+          },
+          {
+            "var": "lawRequires"
+          }
+        ]
+      },
+      "review_note": "Employer superannuation contributions are excluded to the extent the charge would otherwise apply or contributions are required for a defined benefit or under law.",
+      "passage_ids": [
+        "332(4)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:07:45.431543+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "332",
+  "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings",
+  "extractor_version": 5,
+  "provision_sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243",
+  "focus": "2",
+  "focus_span": {
+    "start": 295,
+    "end": 772,
+    "sha256": "d6dd64aa73ddd46405290f4c49e1318000b79b1060e68e1a86e710d39b62f4b4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the exclusions from earnings.",
+  "usage": {
+    "elapsed_ms": 3347.09,
+    "prompt_sha256": "03d324708e7d2276b6f2c04adf3f3d048a5a4f1b88531b49216ca5a0dfa6edcf",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 412,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 135483865
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3347.09,
+        "prompt_sha256": "03d324708e7d2276b6f2c04adf3f3d048a5a4f1b88531b49216ca5a0dfa6edcf",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 412,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 135483865
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exclusions_from_earnings",
+    "meaning": "true means the payment is excluded from earnings as per the subsection",
+    "inputs": [
+      "payment_amount_uncertain",
+      "reimbursement",
+      "super_contribution_sub4",
+      "amount_prescribed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_amount_uncertain",
+          "value": true
+        },
+        {
+          "input": "reimbursement",
+          "value": true
+        },
+        {
+          "input": "super_contribution_sub4",
+          "value": true
+        },
+        {
+          "input": "amount_prescribed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "exclusions not explicitly listed",
+      "interpretation of 'reimbursements' not defined",
+      "contextual factors not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "payment_amount_uncertain"
+      },
+      {
+        "var": "reimbursement"
+      },
+      {
+        "var": "super_contribution_sub4"
+      },
+      {
+        "var": "amount_prescribed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 295,
+    "end": 771,
+    "sha256": "32c3a214ca4082341c25a75057dd4226457ee7e7c72cdc211010a70713f6c57c"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:07:22.795054+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "330",
+  "provision_key": "v3:7dd7c9d24462177bef475bce9de11c0012f78794ce99054dda92e43deec1e973",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 330 Guarantee of annual earnings and annual rate of guarantee",
+  "extractor_version": 5,
+  "provision_sha256": "f279755bb649fe2dfa2782806527d567aff6942e7dde953177c9eb7f9d236d06",
+  "focus": "1",
+  "focus_span": {
+    "start": 62,
+    "end": 875,
+    "sha256": "e90cf0e9da971447619545fdef32e8c6c56332c84a424e691e5f65df2b0b57ad"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for a guarantee of annual earnings.",
+  "usage": {
+    "elapsed_ms": 3411.63,
+    "prompt_sha256": "ddd8ab51b70ba0f2c38008b4a6c1469762513e9c933591da5c9cd4b29ecbfdd5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 511,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 289,
+    "load_duration_ns": 140401113
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3411.63,
+        "prompt_sha256": "ddd8ab51b70ba0f2c38008b4a6c1469762513e9c933591da5c9cd4b29ecbfdd5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 511,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 289,
+        "load_duration_ns": 140401113
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "guarantee_of_annual_earnings",
+    "meaning": "true means the conditions for a guarantee of annual earnings are met",
+    "inputs": [
+      "modern_award_in_operation",
+      "written_undertaking_to_pay",
+      "employee_agrees_to_undertaking",
+      "undertaking_given_before_period",
+      "enterprise_agreement_does_not_apply"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "modern_award_in_operation",
+          "value": true
+        },
+        {
+          "input": "written_undertaking_to_pay",
+          "value": true
+        },
+        {
+          "input": "employee_agrees_to_undertaking",
+          "value": true
+        },
+        {
+          "input": "undertaking_given_before_period",
+          "value": true
+        },
+        {
+          "input": "enterprise_agreement_does_not_apply",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "the timing of the agreement relative to the start of the period is not modeled",
+      "the exact nature of the 'undertaking' is not modeled",
+      "the 'amount of earnings' is not modeled",
+      "the 'modern award' is not modeled as a specific entity"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "modern_award_in_operation"
+      },
+      {
+        "var": "written_undertaking_to_pay"
+      },
+      {
+        "var": "employee_agrees_to_undertaking"
+      },
+      {
+        "var": "undertaking_given_before_period"
+      },
+      {
+        "var": "enterprise_agreement_does_not_apply"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 62,
+    "end": 874,
+    "sha256": "e887af4381dfbd405f56a1119717f8a04cea3a58cad57a93d7cec80194feb06e"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

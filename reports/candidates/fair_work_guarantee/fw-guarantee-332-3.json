@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:07:53.175426+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "332",
+  "provision_key": "v3:4142209b0200ea3c60238e42fee523b0884692c3401f60ea71702e788bf0eea3",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 332 Earnings",
+  "extractor_version": 5,
+  "provision_sha256": "2eb4d6ee41eb6277267a6df8128eb41b4c885d48cd39705b1ccc7b045fef9243",
+  "focus": "3",
+  "focus_span": {
+    "start": 772,
+    "end": 1094,
+    "sha256": "45089662ea83aad34d5ec151f7cc7b5f880191e1239abe72a20e71d67337d958"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the definition of non-monetary benefits.",
+  "usage": {
+    "elapsed_ms": 2455.66,
+    "prompt_sha256": "13383d4ea7c2d6f456c912562315e808c6af317afa588e8d39befc6bf991c76a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 376,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 198,
+    "load_duration_ns": 134282549
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2455.66,
+        "prompt_sha256": "13383d4ea7c2d6f456c912562315e808c6af317afa588e8d39befc6bf991c76a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 376,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 134282549
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "non_monetary_benefits",
+    "meaning": "true means the benefit is not a payment of money and meets the criteria in subsection (3) of section 332",
+    "inputs": [
+      "entitled_to_payment",
+      "reasonable_value_agreed",
+      "not_prescribed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entitled_to_payment",
+          "value": false
+        },
+        {
+          "input": "reasonable_value_agreed",
+          "value": true
+        },
+        {
+          "input": "not_prescribed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the definition of 'reasonable money value'",
+      "does not model the definition of 'entitled to payment of money'",
+      "does not model the definition of 'prescribed by the regulations'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "entitled_to_payment"
+        }
+      },
+      {
+        "var": "reasonable_value_agreed"
+      },
+      {
+        "var": "not_prescribed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 772,
+    "end": 1093,
+    "sha256": "045079a7d549f3058280ddaf522cf1c7c94be88b76d80d22c8a1041c700b18a7"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

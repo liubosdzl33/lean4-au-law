@@ -471,3 +471,5 @@ import LeanAuLaw.Commonwealth.TaxLossCalculation
 import LeanAuLaw.Victoria.RoomingHouseRent
 
 import LeanAuLaw.Victoria.RoomingHouseServicesAndDuties
+
+import LeanAuLaw.Victoria.RoomingHouseOperatorDuties

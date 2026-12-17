@@ -172,3 +172,19 @@ conditions. The [draft comparisons](vic_rooming_services_comparisons.json)
 record differences in six of twelve mapped drafts. Two further drafts remain
 unbound because they use the duty as an input. These results do not establish
 a contradiction in the Act.
+
+## Rooming-house operator duties
+
+The [operator model](../LeanAuLaw/Victoria/RoomingHouseOperatorDuties.lean)
+checks selected rules in sections 120AA, 120AAB, 120, 120A and 121.
+The [finite checks](vic_rooming_operator_checks.json) cover 206 assignments.
+Service-provider property excludes operator charge liability and diagnosis
+reimbursement under the supplied fault classification. The notification
+conditions for charge liability are assessed separately from diagnosis costs.
+The access screen distinguishes 24-hour access from reasonable-hours access.
+
+The [draft comparison](vic_rooming_operator_comparisons.json) finds two
+differences in four assignments for the Tribunal applicant draft. The excess
+charge draft matches four assignments under the stated assumptions. Three
+drafts cannot be mapped reliably to the model. These are differences in draft
+encodings. No conflict between statutory provisions is established.

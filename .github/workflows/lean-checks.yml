@@ -334,8 +334,13 @@ jobs:
           python3 tools/check_victoria_rooming_disclosure.py --check --verify-lean
           python3 tools/check_victoria_rooming_rent.py --check --verify-lean
           python3 tools/check_victoria_rooming_services.py --check --verify-lean
+          python3 tools/check_victoria_rooming_operator.py --check --verify-lean
       - name: Check Victorian rooming rent draft comparisons
         run: python3 -m tools.compare_vic_rooming_rent_drafts --check --verify-lean
+      - name: Check Victorian rooming operator draft comparisons
+        run: |
+          python3 -m tools.compare_vic_rooming_operator_drafts --check --verify-lean
+          python3 -m tools.draft_victoria --source rooming-operator --check
       - name: Check Victorian rooming services draft comparisons
         run: python3 -m tools.compare_vic_rooming_services_drafts --check --verify-lean
       - name: Check Victorian draft comparisons against Lean

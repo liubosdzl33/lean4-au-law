@@ -1,0 +1,56 @@
+{
+  "draft_sha256": "60467526dfe209ae7383c60f806ed8c8dc63baa59ee7af04945fab3d69a6aefa",
+  "model_sha256": "b072ea3047343108e8934ba298fd0d7d0ac4d92e254f3e88ed5d3c374e0c316e",
+  "scope_pins_sha256": "464985ea1122305fde7c304814f2fe32cb84b9af9c65349a63eef17e1913601b",
+  "limits": "Finite comparisons under supplied findings do not establish legal fidelity. Drafts remain unreviewed.",
+  "comparisons": [
+    {
+      "section": "120AA",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assumes a qualifying charge, timely charge notification and no service-provider property fault. Fault notification is timely."
+    },
+    {
+      "section": "120AAB",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 2,
+      "examples": [
+        {
+          "findings": {
+            "operator": false,
+            "resident": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "operator": true,
+            "resident": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "The inputs describe the applicant's roles in the rooming house."
+    },
+    {
+      "section": "120",
+      "status": "unbound",
+      "reason": "The draft mixes the repair trigger and performance of duties and omits whether substitutes are necessary."
+    },
+    {
+      "section": "120A",
+      "status": "unbound",
+      "reason": "The draft inputs describe provision of items, without their compliance with applicable standards."
+    },
+    {
+      "section": "121",
+      "status": "unbound",
+      "reason": "The draft does not distinguish the facilities requiring 24-hour access from those requiring reasonable-hours access."
+    }
+  ]
+}

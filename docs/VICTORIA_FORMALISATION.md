@@ -636,3 +636,34 @@ python3 tools/check_victoria_rooming_services.py --check --verify-lean
 python3 -m tools.compare_vic_rooming_services_drafts --check --verify-lean
 python3 -m tools.draft_victoria --source rooming-services --check
 ```
+
+## Rooming-house operator duties
+
+[RoomingHouseOperatorDuties](../LeanAuLaw/Victoria/RoomingHouseOperatorDuties.lean)
+models selected rules in sections 120AA, 120AAB, 120, 120A and 121 of
+authorised version 115. The source orders these sections as printed here.
+The earlier section 119 fingerprint retains its original boundary at 120,
+which also spans the intervening sections. The new fingerprints bind those
+intervening sections separately.
+
+The model separates repair duties, temporary substitutes, excess usage
+liability, diagnosis reimbursement, Tribunal considerations, applicable
+standards and access. It uses exact rational amounts in consistent units.
+The caller supplies findings about faults, timely notification, responsibility
+and applicable standards. Tribunal factors do not determine an award.
+Section 121 distinguishes 24-hour access to rooms, toilets and bathrooms
+from reasonable-hours access to other facilities.
+
+The [finite checks](../reports/vic_rooming_operator_checks.json) cover 206
+assignments. The [local draft comparisons](../reports/vic_rooming_operator_comparisons.json)
+map two of five drafts. One differs on two of four assignments. Three remain
+unbound because their inputs do not express the required distinctions.
+The [draft record](../reports/vic_rooming_operator_drafts.json) contains six
+Qwen3 8B attempts, 4,383 prompt tokens and 1,076 generated tokens. All drafts
+remain unreviewed.
+
+```sh
+python3 tools/check_victoria_rooming_operator.py --check --verify-lean
+python3 -m tools.compare_vic_rooming_operator_drafts --check --verify-lean
+python3 -m tools.draft_victoria --source rooming-operator --check
+```

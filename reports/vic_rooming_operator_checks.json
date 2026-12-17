@@ -1,0 +1,51 @@
+{
+  "model_sha256": "b072ea3047343108e8934ba298fd0d7d0ac4d92e254f3e88ed5d3c374e0c316e",
+  "scope_pins_sha256": "464985ea1122305fde7c304814f2fe32cb84b9af9c65349a63eef17e1913601b",
+  "scope": "Selected sections 120, 120AA, 120AAB, 120A and 121. Legal classifications and findings are supplied.",
+  "checks": [
+    {
+      "scenario": "repair",
+      "assignments": 4
+    },
+    {
+      "scenario": "renovation",
+      "assignments": 16
+    },
+    {
+      "scenario": "fault-scope",
+      "assignments": 32
+    },
+    {
+      "scenario": "charge-liability",
+      "assignments": 32
+    },
+    {
+      "scenario": "diagnosis",
+      "assignments": 16
+    },
+    {
+      "scenario": "application",
+      "assignments": 4
+    },
+    {
+      "scenario": "standards",
+      "assignments": 8
+    },
+    {
+      "scenario": "excess",
+      "assignments": 32
+    },
+    {
+      "scenario": "allocated-excess",
+      "assignments": 32
+    },
+    {
+      "scenario": "access",
+      "assignments": 16
+    },
+    {
+      "scenario": "tribunal-factor",
+      "assignments": 14
+    }
+  ]
+}

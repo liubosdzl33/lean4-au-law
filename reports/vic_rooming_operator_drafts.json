@@ -1,0 +1,428 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "120AA": "When is the operator liable for excess usage charges under subsection 120AA(1)?",
+      "120AAB": "Who may apply to the Tribunal under subsection 120AAB(1)?",
+      "120": "What must the operator do when repairing or renovating residents' facilities?",
+      "120A": "What must comply with applicable rooming house standards?",
+      "121": "What access must an operator provide to a resident?"
+    }
+  },
+  "drafts": {
+    "120AA": {
+      "binding": {
+        "section": "120AA",
+        "text_sha256": "d551332fdb6b16ff0986a181eb1a5a144c41afb30f56acb97e904a66fe4a31b0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1840.32,
+            "prompt_sha256": "e2fd7d24f6086e3e31a6a654421f42f33fc8cfdf06a0274f438ffbf63a73eff9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 897,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 143,
+            "load_duration_ns": 138191363
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excess_usage_liability",
+        "meaning": "true means the operator is liable for the additional excessive charge",
+        "inputs": [
+          "resident_notified_fault",
+          "fault_not_resident_cause"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resident_notified_fault",
+              "value": true
+            },
+            {
+              "input": "fault_not_resident_cause",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L19, L20, L21",
+        "limitations": [
+          "excessive_usage_charges_defined",
+          "operator_not_responsible_for_service_provider_property"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "resident_notified_fault"
+          },
+          {
+            "var": "fault_not_resident_cause"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1153,
+        "end": 1342,
+        "sha256": "e9bd2d39a589a6918a50d303d0ce3fdbeaa0b32704032992234f5a4361e6898d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L19",
+          "L20",
+          "L21"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excess_usage_liability (arg_resident_notified_fault arg_fault_not_resident_cause : Bool) : Bool :=\n  (arg_resident_notified_fault && arg_fault_not_resident_cause)\ntheorem candidate_excess_usage_liability_has_true_case : candidate_excess_usage_liability true true = true := by decide\ntheorem candidate_excess_usage_liability_has_false_case : candidate_excess_usage_liability false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "120AAB": {
+      "binding": {
+        "section": "120AAB",
+        "text_sha256": "0a976e5b3508ca209e26ca029d06028143363f4ca6b6622a1adeec4b9355f7e4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1712.33,
+            "prompt_sha256": "efa7e65292b627d91e3ea78f843436444c8b59d71a5556ec8decaddadfbede88",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 741,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 135509012
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply",
+        "meaning": "true means the applicant is a rooming house operator or a resident",
+        "inputs": [
+          "rooming_house_operator",
+          "resident"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rooming_house_operator",
+              "value": true
+            },
+            {
+              "input": "resident",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model the conditions under subsection (2) that affect liability determination",
+          "does not model the specific definitions of 'rooming house operator' or 'resident'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rooming_house_operator"
+          },
+          {
+            "var": "resident"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 354,
+        "end": 414,
+        "sha256": "b68988bb9ee766236155e08dc632c18efab46a2eb2a9d04de81d8632977ee75e",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply (arg_rooming_house_operator arg_resident : Bool) : Bool :=\n  (arg_rooming_house_operator && arg_resident)\ntheorem candidate_may_apply_has_true_case : candidate_may_apply true true = true := by decide\ntheorem candidate_may_apply_has_false_case : candidate_may_apply false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "120": {
+      "binding": {
+        "section": "120",
+        "text_sha256": "fc8b51e210f1954271e0ad0582c40e1ef167e856955aa7cae77e058af49acba5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2580.1,
+            "prompt_sha256": "6c9ddd6a26a7128074be338d0464b57657dbb4bfb3f9042645414d5caf405075",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 722,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 139344431
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_minimise_inconvenience",
+        "meaning": "true means the operator must take reasonable steps to reduce disturbance to residents during repairs or renovations",
+        "inputs": [
+          "repairing_or_renovating",
+          "minimise_inconvenience",
+          "provide_temporary_facilities"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "repairing_or_renovating",
+              "value": true
+            },
+            {
+              "input": "minimise_inconvenience",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "repairing_or_renovating",
+              "value": true
+            },
+            {
+              "input": "provide_temporary_facilities",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14",
+        "limitations": [
+          "does not model the definition of 'reasonable steps'",
+          "does not model the definition of 'temporary substitute facilities'",
+          "does not model the definition of 'inconvenience'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "repairing_or_renovating"
+              },
+              {
+                "var": "minimise_inconvenience"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "repairing_or_renovating"
+              },
+              {
+                "var": "provide_temporary_facilities"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 477,
+        "end": 630,
+        "sha256": "9f9b1e9449e934323c4586e6aba185d4419db08a94b1d58474d1bcdd77306b08",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_minimise_inconvenience (arg_repairing_or_renovating arg_minimise_inconvenience arg_provide_temporary_facilities : Bool) : Bool :=\n  ((arg_repairing_or_renovating && arg_minimise_inconvenience) || (arg_repairing_or_renovating && arg_provide_temporary_facilities))\ntheorem candidate_must_minimise_inconvenience_has_true_case : candidate_must_minimise_inconvenience true false true = true := by decide\ntheorem candidate_must_minimise_inconvenience_has_false_case : candidate_must_minimise_inconvenience false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "120A": {
+      "binding": {
+        "section": "120A",
+        "text_sha256": "9744e58af48bd1f843905122c1606637b6914f12b06307b1d1e05d469fddb3a5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2402.17,
+            "prompt_sha256": "ca2e28baf4ee46cc33f24bc6cc6d08903b288647cff3a0a832ec9eb0ba9712b3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 667,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 212,
+            "load_duration_ns": 143423713
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2484.86,
+            "prompt_sha256": "7db314364127d4a830882dfa618c3e5e7db4b1a8cd0ec85e21f64fdedc2a1b78",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 684,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 136183505
+          }
+        }
+      ],
+      "candidate": {
+        "name": "complies_with_standards",
+        "meaning": "true means the rooming house operator ensures compliance with applicable rooming house standards as required by the Act",
+        "inputs": [
+          "room_provided",
+          "facility_service_provided",
+          "common_area_access"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "room_provided",
+              "value": true
+            },
+            {
+              "input": "facility_service_provided",
+              "value": true
+            },
+            {
+              "input": "common_area_access",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "does not model the specific standards or their content",
+          "does not model the amendment history or legislative context",
+          "does not model the legal consequences of non-compliance"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "room_provided"
+          },
+          {
+            "var": "facility_service_provided"
+          },
+          {
+            "var": "common_area_access"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 783,
+        "end": 1047,
+        "sha256": "7944835bbe03815c4554c02a87b7252317f11c538b083c0d1281dff879097441",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_complies_with_standards (arg_room_provided arg_facility_service_provided arg_common_area_access : Bool) : Bool :=\n  (arg_room_provided && arg_facility_service_provided && arg_common_area_access)\ntheorem candidate_complies_with_standards_has_true_case : candidate_complies_with_standards true true true = true := by decide\ntheorem candidate_complies_with_standards_has_false_case : candidate_complies_with_standards false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "121": {
+      "binding": {
+        "section": "121",
+        "text_sha256": "ef644c00e83e6b79fd44074c9483853a9cd40c0adc3127aa4bdd580b88191737"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2176.06,
+            "prompt_sha256": "e0e944bcc84e2826687c08e3adc9b12ccdaedd4425361bb534776021af919e41",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 672,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 145497605
+          }
+        }
+      ],
+      "candidate": {
+        "name": "access_provided",
+        "meaning": "true means the operator provides access as required by the law",
+        "inputs": [
+          "access_24_hours",
+          "access_reasonable_hours",
+          "facilities_available"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "access_24_hours",
+              "value": true
+            },
+            {
+              "input": "access_reasonable_hours",
+              "value": true
+            },
+            {
+              "input": "facilities_available",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "does not model the definition of 'reasonable hours'",
+          "does not model the definition of 'facilities for the resident's use'",
+          "does not model the legal consequences of non-compliance"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "access_24_hours"
+          },
+          {
+            "var": "access_reasonable_hours"
+          },
+          {
+            "var": "facilities_available"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 788,
+        "end": 1051,
+        "sha256": "2ae196f63693b3973cfd94d0c4babe7cd67a09341a8d02f7b32f45b36ba03873",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_access_provided (arg_access_24_hours arg_access_reasonable_hours arg_facilities_available : Bool) : Bool :=\n  (arg_access_24_hours && arg_access_reasonable_hours && arg_facilities_available)\ntheorem candidate_access_provided_has_true_case : candidate_access_provided true true true = true := by decide\ntheorem candidate_access_provided_has_false_case : candidate_access_provided false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

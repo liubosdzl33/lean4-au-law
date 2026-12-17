@@ -2,7 +2,7 @@
 
 ## Latest queue and coverage observation — 17 December, 23:20 Melbourne
 
-The [live checkpoint estimate](../reports/segment_campaign_estimate.json)
+The [live checkpoint estimate](../reports/segment_campaign_estimate_20261217_2320.json)
 covers 29 pinned Commonwealth sources and 33,526 segments. It records
 15,302 unreviewed drafts, 2,065 failures and 16,159 pending segments.
 The common-cohort first-pass rate was about 660 segments per hour over

@@ -23,3 +23,5 @@ complete legal fidelity.
 
 For eligible data breaches, remedial action and assessment, see
 [Notifiable data breaches](NOTIFIABLE_DATA_BREACHES.md).
+
+For access and correction duties, see [APPs 12 and 13](PRIVACY_ACCESS_CORRECTION.md).

@@ -1,0 +1,85 @@
+{
+  "model_sha256": "a5517f9600d84d6661459dc235c7cfa570f5a641e71ba258f1e4a8e8ac162781",
+  "pins_sha256": "f311a3fa732e640ede6553013d11173b74913bed5bb86e5a48192a2668fa3968",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "checks": [
+    {
+      "name": "organisation-grounds",
+      "assignments": 80,
+      "scope": "All singletons and pairs, plus all true."
+    },
+    {
+      "name": "entity-specific-access",
+      "assignments": 32
+    },
+    {
+      "name": "requested-manner",
+      "assignments": 4
+    },
+    {
+      "name": "alternative-trigger",
+      "assignments": 4
+    },
+    {
+      "name": "intermediary",
+      "assignments": 4
+    },
+    {
+      "name": "commercial-explanation",
+      "assignments": 2
+    },
+    {
+      "name": "alternative-steps",
+      "assignments": 4
+    },
+    {
+      "name": "refusal-trigger",
+      "assignments": 4
+    },
+    {
+      "name": "refusal-notice",
+      "assignments": 64
+    },
+    {
+      "name": "correction-trigger",
+      "assignments": 8
+    },
+    {
+      "name": "correction-steps",
+      "assignments": 4
+    },
+    {
+      "name": "notification",
+      "assignments": 32
+    },
+    {
+      "name": "correction-refusal",
+      "assignments": 2
+    },
+    {
+      "name": "correction-refusal-notice",
+      "assignments": 64
+    },
+    {
+      "name": "association-compliance",
+      "assignments": 4
+    },
+    {
+      "name": "association",
+      "assignments": 4
+    },
+    {
+      "name": "correction-charges",
+      "assignments": 8
+    },
+    {
+      "name": "access-charges",
+      "assignments": 16
+    },
+    {
+      "name": "response-boundary",
+      "assignments": 16
+    }
+  ],
+  "limits": "Supplied findings and selected cases only. No determination of legal applicability or conflict."
+}

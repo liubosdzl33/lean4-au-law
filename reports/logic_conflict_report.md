@@ -3938,3 +3938,12 @@ found three differences across seven restricted comparisons, including
 the section 32 provider alternatives and the section 36 location
 restriction. These are encoding discrepancies under supplied assumptions.
 They do not establish a conflict in the Act.
+
+
+## Privacy access and correction
+
+The [APP 12 and 13 model](../docs/PRIVACY_ACCESS_CORRECTION.md) adds
+19 configured checks covering access exceptions, response timing, charges,
+correction and notification. The [draft comparisons](privacy_access_comparisons.json)
+found differences in clauses 13.2 and 13.4 under the stated bindings.
+These are encoding differences and do not establish a conflict in the Act.

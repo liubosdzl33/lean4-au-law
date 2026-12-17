@@ -1,0 +1,38 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "source_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+  "extractor_version": 5,
+  "sections": {
+    "12": {
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information",
+      "text_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "clauses": {
+        "12.1": "8b996aadb32eaa88d775f49e2c1026e1e459099b845110df8db68805f0f25055",
+        "12.2": "43c0cecc08d883f450c544797b2456b3318619114a7f3a08ac9ece4e9c68f284",
+        "12.3": "d2fb25b39933accca0da3625c85bbc3297833ec3b8330fe0b3e360b8a8a20f8c",
+        "12.4": "50a4fac24a70150524de4f7af0e5d1b8706e913e68c0d657a5f8cdf704fa5626",
+        "12.5": "e0679fdf226f33f7a57862bfe3d9e63fba25d0b677a26ba2aa87f13e44e51cc7",
+        "12.6": "5a4efd943dd0a334d9f921f82a75cf44cb860e30ea89d25f5ecd390c4dc86b40",
+        "12.7": "6b193e9b1e867992501cb568d98ede048e4e521e2f07703e6cf09efae31522e3",
+        "12.8": "688542bed6401e069127cd6ec474087560b329c9d7e5e3a622c43fc708e62abe",
+        "12.9": "3e0c458b8005910d33ac7822847ec8bc63d4f8b3e25f23058d1d77f5317c1741",
+        "12.10": "be3be2b06611dcce69ceaa0a1b1e2e88b4e1fcb412976608e90a0c3ccb6744a8"
+      }
+    },
+    "13": {
+      "provision_key": "v3:44aa32d4942b586cb4c1b152b5e46f6acc01534bcda154b7e0217ccd26f90f7c",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information",
+      "text_sha256": "f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59",
+      "clauses": {
+        "13.1": "5d334a7d1c0fe44f23eef3bb0bd55d3dc70a4cfd7f12dd17f14919486bcf0e96",
+        "13.2": "6860d086f045fdbdb77761c681880e6f2c0c7ba675a383046c54c519c031f419",
+        "13.3": "666dd4370f79ffeeccadb97c129a971091398c8de88adb7a903f3076326c4a8d",
+        "13.4": "03c189e2d556e3357013b04162a3cd99729b8a045d48c89ce59048a9d439e3f1",
+        "13.5": "c0e74e10afceea63ad6ed4a3200fc42fc51add3a5b38eabdac9fecd84fbe2dff"
+      }
+    }
+  }
+}

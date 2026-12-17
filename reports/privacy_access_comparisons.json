@@ -1,0 +1,89 @@
+{
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "model_sha256": "a5517f9600d84d6661459dc235c7cfa570f5a641e71ba258f1e4a8e8ac162781",
+  "pins_sha256": "f311a3fa732e640ede6553013d11173b74913bed5bb86e5a48192a2668fa3968",
+  "drafts_sha256": "29644ec4690037938f505d93297c42059c0f8b4029a6f841d736b3dbb6747506",
+  "generic_sha256": "49c0097a28cef7b512ac6b61d8bb8c8e7072aaefade123c28a0261054b305cc9",
+  "usage": {
+    "targeted": {
+      "attempts": 8,
+      "missing_usage": 0,
+      "prompt_tokens": 3939,
+      "generated_tokens": 1418,
+      "elapsed_ms": 17320.0
+    },
+    "generic": {
+      "attempts": 6,
+      "missing_usage": 0,
+      "prompt_tokens": 7325,
+      "generated_tokens": 2393,
+      "elapsed_ms": 32476.12
+    }
+  },
+  "comparisons": [
+    {
+      "clause": "12.1",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Assume the agency holds the information and exception means the applicable access-law ground.",
+      "counterexamples": []
+    },
+    {
+      "clause": "12.2",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Assume the ground covers the relevant information under an applicable access law.",
+      "counterexamples": []
+    },
+    {
+      "clause": "13.2",
+      "assignments": 64,
+      "differences": 1,
+      "assumptions": "Disclosure is to another APP entity. The statutory trigger calls for reasonable steps, if any.",
+      "counterexamples": [
+        {
+          "findings": {
+            "corrected": true,
+            "disclosed": true,
+            "requested": true,
+            "steps": false,
+            "impracticable": false,
+            "unlawful": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "13.4",
+      "assignments": 8,
+      "differences": 2,
+      "assumptions": "The request is to associate a statement after a requested correction was refused. Notice is a separate fact.",
+      "counterexamples": [
+        {
+          "findings": {
+            "refused": false,
+            "notice": true,
+            "requested": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "refused": true,
+            "notice": false,
+            "requested": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ],
+  "uncompared": [
+    "13.1"
+  ],
+  "limits": "Finite bindings are assumptions. Drafts remain unreviewed and agreement does not prove legal fidelity."
+}

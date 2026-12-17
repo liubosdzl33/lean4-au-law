@@ -38,6 +38,11 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check AGM participation
+        run: |
+          python3 tools/check_agm_participation.py --check --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/agm_participation --sections 250PA 250R 250RA 250S 250SA 250T --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/agm_participation.json --output reports/agm_participation_bindings.json --check
       - name: Check annual general meetings
         run: |
           python3 tools/check_annual_general_meetings.py --check --verify-lean

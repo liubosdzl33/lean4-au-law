@@ -1,0 +1,170 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:40:51.625818+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250R",
+  "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM",
+  "extractor_version": 5,
+  "provision_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+  "focus": "5",
+  "focus_span": {
+    "start": 1108,
+    "end": 1843,
+    "sha256": "576653b15fc39eb8d2593e829093af32107b8f272a51a2e1b554330936a337ed"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name proxy_exception. Model the section 250R(5) exception. Inputs voter_restricted, as_proxy, on_behalf_restricted, written_direction, chair, undirected, express_remuneration_authority. Require voter_restricted and as_proxy and not on_behalf_restricted and either written_direction or all of chair, undirected, express_remuneration_authority.",
+  "usage": {
+    "elapsed_ms": 6150.06,
+    "prompt_sha256": "0eb07dc52fc03d87a0663d41e783baec84cba304d32d719f05d71c3f410105cb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 546,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 401,
+    "load_duration_ns": 133735898
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 6150.06,
+        "prompt_sha256": "0eb07dc52fc03d87a0663d41e783baec84cba304d32d719f05d71c3f410105cb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 546,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 401,
+        "load_duration_ns": 133735898
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "proxy_exception",
+    "meaning": "true means the voter is eligible to cast a vote as a proxy under the exception in section 250R(5) of the Corporations Act 2001.",
+    "inputs": [
+      "voter_restricted",
+      "as_proxy",
+      "on_behalf_restricted",
+      "written_direction",
+      "chair",
+      "undirected",
+      "express_remuneration_authority"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "voter_restricted",
+          "value": true
+        },
+        {
+          "input": "as_proxy",
+          "value": true
+        },
+        {
+          "input": "on_behalf_restricted",
+          "value": false
+        },
+        {
+          "input": "written_direction",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "voter_restricted",
+          "value": true
+        },
+        {
+          "input": "as_proxy",
+          "value": true
+        },
+        {
+          "input": "on_behalf_restricted",
+          "value": false
+        },
+        {
+          "input": "chair",
+          "value": true
+        },
+        {
+          "input": "undirected",
+          "value": true
+        },
+        {
+          "input": "express_remuneration_authority",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "The model does not account for the specific content of the written direction or the nature of the resolution.",
+      "It does not model the relationship between the voter and the person they are voting for.",
+      "It does not model the implications of the resolution being connected to remuneration."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "voter_restricted"
+          },
+          {
+            "var": "as_proxy"
+          },
+          {
+            "not": {
+              "var": "on_behalf_restricted"
+            }
+          },
+          {
+            "var": "written_direction"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "voter_restricted"
+          },
+          {
+            "var": "as_proxy"
+          },
+          {
+            "not": {
+              "var": "on_behalf_restricted"
+            }
+          },
+          {
+            "var": "chair"
+          },
+          {
+            "var": "undirected"
+          },
+          {
+            "var": "express_remuneration_authority"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1108,
+    "end": 1842,
+    "sha256": "661dee6ecf8a5f481d056bb6d6b61f921cbcfef4c722f603467a96563ae5f7bd"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 9,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

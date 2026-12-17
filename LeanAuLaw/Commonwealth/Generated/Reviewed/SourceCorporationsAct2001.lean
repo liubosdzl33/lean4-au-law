@@ -9552,6 +9552,522 @@ theorem corp_agm_individual_gazette_depends_on_copyPublishedGazette :
 theorem corp_agm_individual_gazette_rejecting_assignment :
     corp_agm_individual_gazette false false = false := rfl
 
+/- Reviewed on 2026-12-18. An eligible listed-company member may submit a relevant written question by the fifth business day before the AGM.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25. -/
+def corp_aq_submit (listed entitled written relevant timely : Bool) : Bool :=
+  (listed && entitled && written && relevant && timely)
+theorem corp_aq_submit_satisfying_assignment :
+    corp_aq_submit true true true true true = true := rfl
+theorem corp_aq_submit_depends_on_listed :
+    (corp_aq_submit false true true true true = false) ∧
+      corp_aq_submit true true true true true = true := by constructor <;> rfl
+theorem corp_aq_submit_depends_on_entitled :
+    (corp_aq_submit true false true true true = false) ∧
+      corp_aq_submit true true true true true = true := by constructor <;> rfl
+theorem corp_aq_submit_depends_on_written :
+    (corp_aq_submit true true false true true = false) ∧
+      corp_aq_submit true true true true true = true := by constructor <;> rfl
+theorem corp_aq_submit_depends_on_relevant :
+    (corp_aq_submit true true true false true = false) ∧
+      corp_aq_submit true true true true true = true := by constructor <;> rfl
+theorem corp_aq_submit_depends_on_timely :
+    (corp_aq_submit true true true true false = false) ∧
+      corp_aq_submit true true true true true = true := by constructor <;> rfl
+theorem corp_aq_submit_rejecting_assignment :
+    corp_aq_submit false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed company must forward the question as soon as practicable even if it considers it irrelevant.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25. -/
+def corp_aq_forward (questionReceived listed : Bool) : Bool :=
+  (questionReceived && listed)
+theorem corp_aq_forward_satisfying_assignment :
+    corp_aq_forward true true = true := rfl
+theorem corp_aq_forward_depends_on_questionReceived :
+    (corp_aq_forward false true = false) ∧
+      corp_aq_forward true true = true := by constructor <;> rfl
+theorem corp_aq_forward_depends_on_listed :
+    (corp_aq_forward true false = false) ∧
+      corp_aq_forward true true = true := by constructor <;> rfl
+theorem corp_aq_forward_rejecting_assignment :
+    corp_aq_forward false false = false := rfl
+
+/- Reviewed on 2026-12-18. An individual auditor contravenes subsection (4) if the required list is not prepared and given as required.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25. -/
+def corp_aq_individual (individualAuditor requiredListNotProvided : Bool) : Bool :=
+  (individualAuditor && requiredListNotProvided)
+theorem corp_aq_individual_satisfying_assignment :
+    corp_aq_individual true true = true := rfl
+theorem corp_aq_individual_depends_on_individualAuditor :
+    (corp_aq_individual false true = false) ∧
+      corp_aq_individual true true = true := by constructor <;> rfl
+theorem corp_aq_individual_depends_on_requiredListNotProvided :
+    (corp_aq_individual true false = false) ∧
+      corp_aq_individual true true = true := by constructor <;> rfl
+theorem corp_aq_individual_rejecting_assignment :
+    corp_aq_individual false false = false := rfl
+
+/- Reviewed on 2026-12-18. The lead auditor of a firm or company contravenes subsection (6) if the required list is not provided.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25. -/
+def corp_aq_lead (firmOrCompany leadAuditor requiredListNotProvided : Bool) : Bool :=
+  (firmOrCompany && leadAuditor && requiredListNotProvided)
+theorem corp_aq_lead_satisfying_assignment :
+    corp_aq_lead true true true = true := rfl
+theorem corp_aq_lead_depends_on_firmOrCompany :
+    (corp_aq_lead false true true = false) ∧
+      corp_aq_lead true true true = true := by constructor <;> rfl
+theorem corp_aq_lead_depends_on_leadAuditor :
+    (corp_aq_lead true false true = false) ∧
+      corp_aq_lead true true true = true := by constructor <;> rfl
+theorem corp_aq_lead_depends_on_requiredListNotProvided :
+    (corp_aq_lead true true false = false) ∧
+      corp_aq_lead true true true = true := by constructor <;> rfl
+theorem corp_aq_lead_rejecting_assignment :
+    corp_aq_lead false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A question may be omitted if a substantively equivalent question is included or forwarding time makes inclusion or decision impracticable.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25. -/
+def corp_aq_omit (sameSubstanceIncluded impracticableDueToForwardingTime : Bool) : Bool :=
+  (sameSubstanceIncluded || impracticableDueToForwardingTime)
+theorem corp_aq_omit_satisfying_assignment :
+    corp_aq_omit false true = true := rfl
+theorem corp_aq_omit_depends_on_sameSubstanceIncluded :
+    (corp_aq_omit false false = false) ∧
+      corp_aq_omit true false = true := by constructor <;> rfl
+theorem corp_aq_omit_depends_on_impracticableDueToForwardingTime :
+    (corp_aq_omit false false = false) ∧
+      corp_aq_omit false true = true := by constructor <;> rfl
+theorem corp_aq_omit_rejecting_assignment :
+    corp_aq_omit false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed company must make copies reasonably available to attending members at or before the AGM starts.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25. -/
+def corp_aq_available (listed availableByStart reasonablyAvailable : Bool) : Bool :=
+  (listed && availableByStart && reasonablyAvailable)
+theorem corp_aq_available_satisfying_assignment :
+    corp_aq_available true true true = true := rfl
+theorem corp_aq_available_depends_on_listed :
+    (corp_aq_available false true true = false) ∧
+      corp_aq_available true true true = true := by constructor <;> rfl
+theorem corp_aq_available_depends_on_availableByStart :
+    (corp_aq_available true false true = false) ∧
+      corp_aq_available true true true = true := by constructor <;> rfl
+theorem corp_aq_available_depends_on_reasonablyAvailable :
+    (corp_aq_available true true false = false) ∧
+      corp_aq_available true true true = true := by constructor <;> rfl
+theorem corp_aq_available_rejecting_assignment :
+    corp_aq_available false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed categories may be AGM business even if not in the notice. The list is non-exhaustive.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_business (listedBusinessType : Bool) : Bool :=
+  listedBusinessType
+theorem corp_rem_business_satisfying_assignment :
+    corp_rem_business true = true := rfl
+theorem corp_rem_business_depends_on_listedBusinessType :
+    (corp_rem_business false = false) ∧
+      corp_rem_business true = true := by constructor <;> rfl
+theorem corp_rem_business_rejecting_assignment :
+    corp_rem_business false = false := rfl
+
+/- Reviewed on 2026-12-18. A listed company must put the remuneration adoption resolution at its AGM.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_put (listed agm : Bool) : Bool :=
+  (listed && agm)
+theorem corp_rem_put_satisfying_assignment :
+    corp_rem_put true true = true := rfl
+theorem corp_rem_put_depends_on_listed :
+    (corp_rem_put false true = false) ∧
+      corp_rem_put true true = true := by constructor <;> rfl
+theorem corp_rem_put_depends_on_agm :
+    (corp_rem_put true false = false) ∧
+      corp_rem_put true true = true := by constructor <;> rfl
+theorem corp_rem_put_rejecting_assignment :
+    corp_rem_put false false = false := rfl
+
+/- Reviewed on 2026-12-18. The adoption vote is advisory and does not bind directors or the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_advisory (resolutionUnder2 : Bool) : Bool :=
+  resolutionUnder2
+theorem corp_rem_advisory_satisfying_assignment :
+    corp_rem_advisory true = true := rfl
+theorem corp_rem_advisory_depends_on_resolutionUnder2 :
+    (corp_rem_advisory false = false) ∧
+      corp_rem_advisory true = true := by constructor <;> rfl
+theorem corp_rem_advisory_rejecting_assignment :
+    corp_rem_advisory false = false := rfl
+
+/- Reviewed on 2026-12-18. The voting restriction covers included key management personnel and closely related parties.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_restricted (includedKmp closelyRelated : Bool) : Bool :=
+  (includedKmp || closelyRelated)
+theorem corp_rem_restricted_satisfying_assignment :
+    corp_rem_restricted false true = true := rfl
+theorem corp_rem_restricted_depends_on_includedKmp :
+    (corp_rem_restricted false false = false) ∧
+      corp_rem_restricted true false = true := by constructor <;> rfl
+theorem corp_rem_restricted_depends_on_closelyRelated :
+    (corp_rem_restricted false false = false) ∧
+      corp_rem_restricted false true = true := by constructor <;> rfl
+theorem corp_rem_restricted_rejecting_assignment :
+    corp_rem_restricted false false = false := rfl
+
+/- Reviewed on 2026-12-18. A restricted voter may act as proxy only off behalf of a restricted person and with a written direction or the specified chair authorisation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_proxy_exception (voterRestricted asProxy onBehalfRestricted writtenDirection chair undirected expressRemunerationAuthority : Bool) : Bool :=
+  (voterRestricted && asProxy && (!onBehalfRestricted) && (writtenDirection || (chair && undirected && expressRemunerationAuthority)))
+theorem corp_rem_proxy_exception_satisfying_assignment :
+    corp_rem_proxy_exception true true false false true true true = true := rfl
+theorem corp_rem_proxy_exception_depends_on_voterRestricted :
+    (corp_rem_proxy_exception false true false false true true true = false) ∧
+      corp_rem_proxy_exception true true false false true true true = true := by constructor <;> rfl
+theorem corp_rem_proxy_exception_depends_on_asProxy :
+    (corp_rem_proxy_exception true false false false true true true = false) ∧
+      corp_rem_proxy_exception true true false false true true true = true := by constructor <;> rfl
+theorem corp_rem_proxy_exception_depends_on_onBehalfRestricted :
+    (corp_rem_proxy_exception true true false false true true true = true) ∧
+      corp_rem_proxy_exception true true true false true true true = false := by constructor <;> rfl
+theorem corp_rem_proxy_exception_depends_on_writtenDirection :
+    (corp_rem_proxy_exception true true false false false false false = false) ∧
+      corp_rem_proxy_exception true true false true false false false = true := by constructor <;> rfl
+theorem corp_rem_proxy_exception_depends_on_chair :
+    (corp_rem_proxy_exception true true false false false true true = false) ∧
+      corp_rem_proxy_exception true true false false true true true = true := by constructor <;> rfl
+theorem corp_rem_proxy_exception_depends_on_undirected :
+    (corp_rem_proxy_exception true true false false true false true = false) ∧
+      corp_rem_proxy_exception true true false false true true true = true := by constructor <;> rfl
+theorem corp_rem_proxy_exception_depends_on_expressRemunerationAuthority :
+    (corp_rem_proxy_exception true true false false true true false = false) ∧
+      corp_rem_proxy_exception true true false false true true true = true := by constructor <;> rfl
+theorem corp_rem_proxy_exception_rejecting_assignment :
+    corp_rem_proxy_exception false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An ASIC written declaration requires satisfaction of no unfair prejudice and must cover the resolution or specified entity and vote.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_asic (writtenDeclaration satisfiedNoUnfairPrejudice resolutionOrEntityWithinScope : Bool) : Bool :=
+  (writtenDeclaration && satisfiedNoUnfairPrejudice && resolutionOrEntityWithinScope)
+theorem corp_rem_asic_satisfying_assignment :
+    corp_rem_asic true true true = true := rfl
+theorem corp_rem_asic_depends_on_writtenDeclaration :
+    (corp_rem_asic false true true = false) ∧
+      corp_rem_asic true true true = true := by constructor <;> rfl
+theorem corp_rem_asic_depends_on_satisfiedNoUnfairPrejudice :
+    (corp_rem_asic true false true = false) ∧
+      corp_rem_asic true true true = true := by constructor <;> rfl
+theorem corp_rem_asic_depends_on_resolutionOrEntityWithinScope :
+    (corp_rem_asic true true false = false) ∧
+      corp_rem_asic true true true = true := by constructor <;> rfl
+theorem corp_rem_asic_rejecting_assignment :
+    corp_rem_asic false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The subsection (4) prohibition applies to votes by or on behalf of restricted persons unless an applicable exception or declaration applies.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_prohibited (byOrOnBehalfRestricted proxyException asicDeclaration : Bool) : Bool :=
+  (byOrOnBehalfRestricted && (!proxyException) && (!asicDeclaration))
+theorem corp_rem_prohibited_satisfying_assignment :
+    corp_rem_prohibited true false false = true := rfl
+theorem corp_rem_prohibited_depends_on_byOrOnBehalfRestricted :
+    (corp_rem_prohibited false false false = false) ∧
+      corp_rem_prohibited true false false = true := by constructor <;> rfl
+theorem corp_rem_prohibited_depends_on_proxyException :
+    (corp_rem_prohibited true false false = true) ∧
+      corp_rem_prohibited true true false = false := by constructor <;> rfl
+theorem corp_rem_prohibited_depends_on_asicDeclaration :
+    (corp_rem_prohibited true false false = true) ∧
+      corp_rem_prohibited true false true = false := by constructor <;> rfl
+theorem corp_rem_prohibited_rejecting_assignment :
+    corp_rem_prohibited false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A restricted person contravenes subsection (7) if a vote is cast by or on their behalf contrary to (4), regardless of passage.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_contravention (personRestricted voteByOrOnBehalfPerson voteContravenes4 : Bool) : Bool :=
+  (personRestricted && voteByOrOnBehalfPerson && voteContravenes4)
+theorem corp_rem_contravention_satisfying_assignment :
+    corp_rem_contravention true true true = true := rfl
+theorem corp_rem_contravention_depends_on_personRestricted :
+    (corp_rem_contravention false true true = false) ∧
+      corp_rem_contravention true true true = true := by constructor <;> rfl
+theorem corp_rem_contravention_depends_on_voteByOrOnBehalfPerson :
+    (corp_rem_contravention true false true = false) ∧
+      corp_rem_contravention true true true = true := by constructor <;> rfl
+theorem corp_rem_contravention_depends_on_voteContravenes4 :
+    (corp_rem_contravention true true false = false) ∧
+      corp_rem_contravention true true true = true := by constructor <;> rfl
+theorem corp_rem_contravention_rejecting_assignment :
+    corp_rem_contravention false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A prohibited vote is deemed uncast for purposes other than the exceptions listed in subsection (8).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_ignored (contravenes4 ordinaryPurpose : Bool) : Bool :=
+  (contravenes4 && ordinaryPurpose)
+theorem corp_rem_ignored_satisfying_assignment :
+    corp_rem_ignored true true = true := rfl
+theorem corp_rem_ignored_depends_on_contravenes4 :
+    (corp_rem_ignored false true = false) ∧
+      corp_rem_ignored true true = true := by constructor <;> rfl
+theorem corp_rem_ignored_depends_on_ordinaryPurpose :
+    (corp_rem_ignored true false = false) ∧
+      corp_rem_ignored true true = true := by constructor <;> rfl
+theorem corp_rem_ignored_rejecting_assignment :
+    corp_rem_ignored false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (9) includes proxy, other representation and specified voting powers.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_on_behalf (asProxy otherwiseOnBehalf powerToVote powerToExerciseOrControl : Bool) : Bool :=
+  (asProxy || otherwiseOnBehalf || powerToVote || powerToExerciseOrControl)
+theorem corp_rem_on_behalf_satisfying_assignment :
+    corp_rem_on_behalf false false false true = true := rfl
+theorem corp_rem_on_behalf_depends_on_asProxy :
+    (corp_rem_on_behalf false false false false = false) ∧
+      corp_rem_on_behalf true false false false = true := by constructor <;> rfl
+theorem corp_rem_on_behalf_depends_on_otherwiseOnBehalf :
+    (corp_rem_on_behalf false false false false = false) ∧
+      corp_rem_on_behalf false true false false = true := by constructor <;> rfl
+theorem corp_rem_on_behalf_depends_on_powerToVote :
+    (corp_rem_on_behalf false false false false = false) ∧
+      corp_rem_on_behalf false false true false = true := by constructor <;> rfl
+theorem corp_rem_on_behalf_depends_on_powerToExerciseOrControl :
+    (corp_rem_on_behalf false false false false = false) ∧
+      corp_rem_on_behalf false false false true = true := by constructor <;> rfl
+theorem corp_rem_on_behalf_rejecting_assignment :
+    corp_rem_on_behalf false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A representative must be a suitably qualified member of the audit team and able to answer audit questions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250RA Auditor required to attend listed company’s AGM / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ded2fa7d24f97af681502de8adc23c7d5da12ab5e35f6991bfc99ba34f46ca52. -/
+def corp_aud_rep (qualifiedTeamMember positionToAnswer : Bool) : Bool :=
+  (qualifiedTeamMember && positionToAnswer)
+theorem corp_aud_rep_satisfying_assignment :
+    corp_aud_rep true true = true := rfl
+theorem corp_aud_rep_depends_on_qualifiedTeamMember :
+    (corp_aud_rep false true = false) ∧
+      corp_aud_rep true true = true := by constructor <;> rfl
+theorem corp_aud_rep_depends_on_positionToAnswer :
+    (corp_aud_rep true false = false) ∧
+      corp_aud_rep true true = true := by constructor <;> rfl
+theorem corp_aud_rep_rejecting_assignment :
+    corp_aud_rep false false = false := rfl
+
+/- Reviewed on 2026-12-18. An individual auditor contravenes if neither attending nor arranging qualified representation at the relevant AGM.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250RA Auditor required to attend listed company’s AGM / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ded2fa7d24f97af681502de8adc23c7d5da12ab5e35f6991bfc99ba34f46ca52. -/
+def corp_aud_individual_breach (listed individual reportConsidered attends qualifiedRepresentation : Bool) : Bool :=
+  (listed && individual && reportConsidered && (!attends) && (!qualifiedRepresentation))
+theorem corp_aud_individual_breach_satisfying_assignment :
+    corp_aud_individual_breach true true true false false = true := rfl
+theorem corp_aud_individual_breach_depends_on_listed :
+    (corp_aud_individual_breach false true true false false = false) ∧
+      corp_aud_individual_breach true true true false false = true := by constructor <;> rfl
+theorem corp_aud_individual_breach_depends_on_individual :
+    (corp_aud_individual_breach true false true false false = false) ∧
+      corp_aud_individual_breach true true true false false = true := by constructor <;> rfl
+theorem corp_aud_individual_breach_depends_on_reportConsidered :
+    (corp_aud_individual_breach true true false false false = false) ∧
+      corp_aud_individual_breach true true true false false = true := by constructor <;> rfl
+theorem corp_aud_individual_breach_depends_on_attends :
+    (corp_aud_individual_breach true true true false false = true) ∧
+      corp_aud_individual_breach true true true true false = false := by constructor <;> rfl
+theorem corp_aud_individual_breach_depends_on_qualifiedRepresentation :
+    (corp_aud_individual_breach true true true false false = true) ∧
+      corp_aud_individual_breach true true true false true = false := by constructor <;> rfl
+theorem corp_aud_individual_breach_rejecting_assignment :
+    corp_aud_individual_breach false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A lead auditor for a firm or company contravenes if not represented by a qualified person at the relevant AGM.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250RA Auditor required to attend listed company’s AGM / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ded2fa7d24f97af681502de8adc23c7d5da12ab5e35f6991bfc99ba34f46ca52. -/
+def corp_aud_lead_breach (listed firmOrCompany lead reportConsidered qualifiedRepresentation : Bool) : Bool :=
+  (listed && firmOrCompany && lead && reportConsidered && (!qualifiedRepresentation))
+theorem corp_aud_lead_breach_satisfying_assignment :
+    corp_aud_lead_breach true true true true false = true := rfl
+theorem corp_aud_lead_breach_depends_on_listed :
+    (corp_aud_lead_breach false true true true false = false) ∧
+      corp_aud_lead_breach true true true true false = true := by constructor <;> rfl
+theorem corp_aud_lead_breach_depends_on_firmOrCompany :
+    (corp_aud_lead_breach true false true true false = false) ∧
+      corp_aud_lead_breach true true true true false = true := by constructor <;> rfl
+theorem corp_aud_lead_breach_depends_on_lead :
+    (corp_aud_lead_breach true true false true false = false) ∧
+      corp_aud_lead_breach true true true true false = true := by constructor <;> rfl
+theorem corp_aud_lead_breach_depends_on_reportConsidered :
+    (corp_aud_lead_breach true true true false false = false) ∧
+      corp_aud_lead_breach true true true true false = true := by constructor <;> rfl
+theorem corp_aud_lead_breach_depends_on_qualifiedRepresentation :
+    (corp_aud_lead_breach true true true true false = true) ∧
+      corp_aud_lead_breach true true true true true = false := by constructor <;> rfl
+theorem corp_aud_lead_breach_rejecting_assignment :
+    corp_aud_lead_breach false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The chair must allow members as a whole a reasonable opportunity for management questions and comments at the AGM.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250S Questions and comments by members on company management at AGM / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a843818957888888809f32dbb5b3c03d4f725048b9e2891f559ce8f7b809f7fa. -/
+def corp_agm_management_opportunity (agm reasonableOpportunity : Bool) : Bool :=
+  (agm && reasonableOpportunity)
+theorem corp_agm_management_opportunity_satisfying_assignment :
+    corp_agm_management_opportunity true true = true := rfl
+theorem corp_agm_management_opportunity_depends_on_agm :
+    (corp_agm_management_opportunity false true = false) ∧
+      corp_agm_management_opportunity true true = true := by constructor <;> rfl
+theorem corp_agm_management_opportunity_depends_on_reasonableOpportunity :
+    (corp_agm_management_opportunity true false = false) ∧
+      corp_agm_management_opportunity true true = true := by constructor <;> rfl
+theorem corp_agm_management_opportunity_rejecting_assignment :
+    corp_agm_management_opportunity false false = false := rfl
+
+/- Reviewed on 2026-12-18. A listed company AGM must allow reasonable opportunity for remuneration-report questions and comments, without limiting section 250S.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250SA Listed company—remuneration report / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1f294380ed534273da5ab4d7ed7774385e43cdd8ef6c88ce228697eaeb7a9505. -/
+def corp_agm_rem_opportunity (listed agm reasonableOpportunity : Bool) : Bool :=
+  (listed && agm && reasonableOpportunity)
+theorem corp_agm_rem_opportunity_satisfying_assignment :
+    corp_agm_rem_opportunity true true true = true := rfl
+theorem corp_agm_rem_opportunity_depends_on_listed :
+    (corp_agm_rem_opportunity false true true = false) ∧
+      corp_agm_rem_opportunity true true true = true := by constructor <;> rfl
+theorem corp_agm_rem_opportunity_depends_on_agm :
+    (corp_agm_rem_opportunity true false true = false) ∧
+      corp_agm_rem_opportunity true true true = true := by constructor <;> rfl
+theorem corp_agm_rem_opportunity_depends_on_reasonableOpportunity :
+    (corp_agm_rem_opportunity true true false = false) ∧
+      corp_agm_rem_opportunity true true true = true := by constructor <;> rfl
+theorem corp_agm_rem_opportunity_rejecting_assignment :
+    corp_agm_rem_opportunity false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where the auditor or representative attends, the chair must allow reasonable opportunities under subsection (1).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250T Questions by members of auditors at AGM / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d0b792f039eafea8143b01e1e8e627e18ffb199905d8dfb0a637406bbd47d26. -/
+def corp_aud_question_opportunity (auditorOrRepresentativePresent reasonableOpportunity : Bool) : Bool :=
+  (auditorOrRepresentativePresent && reasonableOpportunity)
+theorem corp_aud_question_opportunity_satisfying_assignment :
+    corp_aud_question_opportunity true true = true := rfl
+theorem corp_aud_question_opportunity_depends_on_auditorOrRepresentativePresent :
+    (corp_aud_question_opportunity false true = false) ∧
+      corp_aud_question_opportunity true true = true := by constructor <;> rfl
+theorem corp_aud_question_opportunity_depends_on_reasonableOpportunity :
+    (corp_aud_question_opportunity true false = false) ∧
+      corp_aud_question_opportunity true true = true := by constructor <;> rfl
+theorem corp_aud_question_opportunity_rejecting_assignment :
+    corp_aud_question_opportunity false false = false := rfl
+
+/- Reviewed on 2026-12-18. The chair may permit tabling a prepared written answer to a section 250PA question when the auditor or representative attends.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250T Questions by members of auditors at AGM / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d0b792f039eafea8143b01e1e8e627e18ffb199905d8dfb0a637406bbd47d26. -/
+def corp_aud_table (auditorOrRepresentativePresent writtenAnswerPrepared questionUnder250PA : Bool) : Bool :=
+  (auditorOrRepresentativePresent && writtenAnswerPrepared && questionUnder250PA)
+theorem corp_aud_table_satisfying_assignment :
+    corp_aud_table true true true = true := rfl
+theorem corp_aud_table_depends_on_auditorOrRepresentativePresent :
+    (corp_aud_table false true true = false) ∧
+      corp_aud_table true true true = true := by constructor <;> rfl
+theorem corp_aud_table_depends_on_writtenAnswerPrepared :
+    (corp_aud_table true false true = false) ∧
+      corp_aud_table true true true = true := by constructor <;> rfl
+theorem corp_aud_table_depends_on_questionUnder250PA :
+    (corp_aud_table true true false = false) ∧
+      corp_aud_table true true true = true := by constructor <;> rfl
+theorem corp_aud_table_rejecting_assignment :
+    corp_aud_table false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed company must make a tabled written answer reasonably available as soon as practicable after the AGM.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250T Questions by members of auditors at AGM / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d0b792f039eafea8143b01e1e8e627e18ffb199905d8dfb0a637406bbd47d26. -/
+def corp_aud_answer_available (listed answerTabled reasonablyAvailableAsap : Bool) : Bool :=
+  (listed && answerTabled && reasonablyAvailableAsap)
+theorem corp_aud_answer_available_satisfying_assignment :
+    corp_aud_answer_available true true true = true := rfl
+theorem corp_aud_answer_available_depends_on_listed :
+    (corp_aud_answer_available false true true = false) ∧
+      corp_aud_answer_available true true true = true := by constructor <;> rfl
+theorem corp_aud_answer_available_depends_on_answerTabled :
+    (corp_aud_answer_available true false true = false) ∧
+      corp_aud_answer_available true true true = true := by constructor <;> rfl
+theorem corp_aud_answer_available_depends_on_reasonablyAvailableAsap :
+    (corp_aud_answer_available true true false = false) ∧
+      corp_aud_answer_available true true true = true := by constructor <;> rfl
+theorem corp_aud_answer_available_rejecting_assignment :
+    corp_aud_answer_available false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The priority of subsections (4)–(9) over other laws and the constitution is subject to Part 1.1A. The effect of that Part is supplied.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557. -/
+def corp_rem_priority (coveredProvision part11ALimitsPriority : Bool) : Bool :=
+  (coveredProvision && (!part11ALimitsPriority))
+theorem corp_rem_priority_satisfying_assignment :
+    corp_rem_priority true false = true := rfl
+theorem corp_rem_priority_depends_on_coveredProvision :
+    (corp_rem_priority false false = false) ∧
+      corp_rem_priority true false = true := by constructor <;> rfl
+theorem corp_rem_priority_depends_on_part11ALimitsPriority :
+    (corp_rem_priority true false = true) ∧
+      corp_rem_priority true true = false := by constructor <;> rfl
+theorem corp_rem_priority_rejecting_assignment :
+    corp_rem_priority false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -15611,5 +16127,305 @@ theorem corp_agm_individual_gazette_input_assignments_are_distinct : (booleanAss
 theorem corp_agm_individual_gazette_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corp_agm_individual_gazette_truth_table_true_count : booleanTrueCount corp_agm_individual_gazette_truth_table = 1 := by decide
 theorem corp_agm_individual_gazette_truth_table_false_count : booleanFalseCount corp_agm_individual_gazette_truth_table = 3 := by decide
+
+def corp_aq_submit_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [listed, entitled, written, relevant, timely] =>
+        corp_aq_submit listed entitled written relevant timely
+    | _ => false)
+theorem corp_aq_submit_truth_table_row_count : corp_aq_submit_truth_table.length = 32 := by simp [corp_aq_submit_truth_table, booleanAssignments_length]
+theorem corp_aq_submit_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_aq_submit_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_aq_submit_truth_table_true_count : booleanTrueCount corp_aq_submit_truth_table = 1 := by decide
+theorem corp_aq_submit_truth_table_false_count : booleanFalseCount corp_aq_submit_truth_table = 31 := by decide
+
+def corp_aq_forward_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [questionReceived, listed] =>
+        corp_aq_forward questionReceived listed
+    | _ => false)
+theorem corp_aq_forward_truth_table_row_count : corp_aq_forward_truth_table.length = 4 := by simp [corp_aq_forward_truth_table, booleanAssignments_length]
+theorem corp_aq_forward_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_aq_forward_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_aq_forward_truth_table_true_count : booleanTrueCount corp_aq_forward_truth_table = 1 := by decide
+theorem corp_aq_forward_truth_table_false_count : booleanFalseCount corp_aq_forward_truth_table = 3 := by decide
+
+def corp_aq_individual_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [individualAuditor, requiredListNotProvided] =>
+        corp_aq_individual individualAuditor requiredListNotProvided
+    | _ => false)
+theorem corp_aq_individual_truth_table_row_count : corp_aq_individual_truth_table.length = 4 := by simp [corp_aq_individual_truth_table, booleanAssignments_length]
+theorem corp_aq_individual_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_aq_individual_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_aq_individual_truth_table_true_count : booleanTrueCount corp_aq_individual_truth_table = 1 := by decide
+theorem corp_aq_individual_truth_table_false_count : booleanFalseCount corp_aq_individual_truth_table = 3 := by decide
+
+def corp_aq_lead_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [firmOrCompany, leadAuditor, requiredListNotProvided] =>
+        corp_aq_lead firmOrCompany leadAuditor requiredListNotProvided
+    | _ => false)
+theorem corp_aq_lead_truth_table_row_count : corp_aq_lead_truth_table.length = 8 := by simp [corp_aq_lead_truth_table, booleanAssignments_length]
+theorem corp_aq_lead_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_aq_lead_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_aq_lead_truth_table_true_count : booleanTrueCount corp_aq_lead_truth_table = 1 := by decide
+theorem corp_aq_lead_truth_table_false_count : booleanFalseCount corp_aq_lead_truth_table = 7 := by decide
+
+def corp_aq_omit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sameSubstanceIncluded, impracticableDueToForwardingTime] =>
+        corp_aq_omit sameSubstanceIncluded impracticableDueToForwardingTime
+    | _ => false)
+theorem corp_aq_omit_truth_table_row_count : corp_aq_omit_truth_table.length = 4 := by simp [corp_aq_omit_truth_table, booleanAssignments_length]
+theorem corp_aq_omit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_aq_omit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_aq_omit_truth_table_true_count : booleanTrueCount corp_aq_omit_truth_table = 3 := by decide
+theorem corp_aq_omit_truth_table_false_count : booleanFalseCount corp_aq_omit_truth_table = 1 := by decide
+
+def corp_aq_available_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [listed, availableByStart, reasonablyAvailable] =>
+        corp_aq_available listed availableByStart reasonablyAvailable
+    | _ => false)
+theorem corp_aq_available_truth_table_row_count : corp_aq_available_truth_table.length = 8 := by simp [corp_aq_available_truth_table, booleanAssignments_length]
+theorem corp_aq_available_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_aq_available_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_aq_available_truth_table_true_count : booleanTrueCount corp_aq_available_truth_table = 1 := by decide
+theorem corp_aq_available_truth_table_false_count : booleanFalseCount corp_aq_available_truth_table = 7 := by decide
+
+def corp_rem_business_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [listedBusinessType] =>
+        corp_rem_business listedBusinessType
+    | _ => false)
+theorem corp_rem_business_truth_table_row_count : corp_rem_business_truth_table.length = 2 := by simp [corp_rem_business_truth_table, booleanAssignments_length]
+theorem corp_rem_business_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_rem_business_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_rem_business_truth_table_true_count : booleanTrueCount corp_rem_business_truth_table = 1 := by decide
+theorem corp_rem_business_truth_table_false_count : booleanFalseCount corp_rem_business_truth_table = 1 := by decide
+
+def corp_rem_put_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listed, agm] =>
+        corp_rem_put listed agm
+    | _ => false)
+theorem corp_rem_put_truth_table_row_count : corp_rem_put_truth_table.length = 4 := by simp [corp_rem_put_truth_table, booleanAssignments_length]
+theorem corp_rem_put_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_rem_put_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_rem_put_truth_table_true_count : booleanTrueCount corp_rem_put_truth_table = 1 := by decide
+theorem corp_rem_put_truth_table_false_count : booleanFalseCount corp_rem_put_truth_table = 3 := by decide
+
+def corp_rem_advisory_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [resolutionUnder2] =>
+        corp_rem_advisory resolutionUnder2
+    | _ => false)
+theorem corp_rem_advisory_truth_table_row_count : corp_rem_advisory_truth_table.length = 2 := by simp [corp_rem_advisory_truth_table, booleanAssignments_length]
+theorem corp_rem_advisory_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_rem_advisory_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_rem_advisory_truth_table_true_count : booleanTrueCount corp_rem_advisory_truth_table = 1 := by decide
+theorem corp_rem_advisory_truth_table_false_count : booleanFalseCount corp_rem_advisory_truth_table = 1 := by decide
+
+def corp_rem_restricted_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [includedKmp, closelyRelated] =>
+        corp_rem_restricted includedKmp closelyRelated
+    | _ => false)
+theorem corp_rem_restricted_truth_table_row_count : corp_rem_restricted_truth_table.length = 4 := by simp [corp_rem_restricted_truth_table, booleanAssignments_length]
+theorem corp_rem_restricted_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_rem_restricted_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_rem_restricted_truth_table_true_count : booleanTrueCount corp_rem_restricted_truth_table = 3 := by decide
+theorem corp_rem_restricted_truth_table_false_count : booleanFalseCount corp_rem_restricted_truth_table = 1 := by decide
+
+def corp_rem_proxy_exception_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [voterRestricted, asProxy, onBehalfRestricted, writtenDirection, chair, undirected, expressRemunerationAuthority] =>
+        corp_rem_proxy_exception voterRestricted asProxy onBehalfRestricted writtenDirection chair undirected expressRemunerationAuthority
+    | _ => false)
+theorem corp_rem_proxy_exception_truth_table_row_count : corp_rem_proxy_exception_truth_table.length = 128 := by simp [corp_rem_proxy_exception_truth_table, booleanAssignments_length]
+theorem corp_rem_proxy_exception_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem corp_rem_proxy_exception_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem corp_rem_proxy_exception_truth_table_true_count : booleanTrueCount corp_rem_proxy_exception_truth_table = 9 := by decide
+theorem corp_rem_proxy_exception_truth_table_false_count : booleanFalseCount corp_rem_proxy_exception_truth_table = 119 := by decide
+
+def corp_rem_asic_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [writtenDeclaration, satisfiedNoUnfairPrejudice, resolutionOrEntityWithinScope] =>
+        corp_rem_asic writtenDeclaration satisfiedNoUnfairPrejudice resolutionOrEntityWithinScope
+    | _ => false)
+theorem corp_rem_asic_truth_table_row_count : corp_rem_asic_truth_table.length = 8 := by simp [corp_rem_asic_truth_table, booleanAssignments_length]
+theorem corp_rem_asic_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_rem_asic_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_rem_asic_truth_table_true_count : booleanTrueCount corp_rem_asic_truth_table = 1 := by decide
+theorem corp_rem_asic_truth_table_false_count : booleanFalseCount corp_rem_asic_truth_table = 7 := by decide
+
+def corp_rem_prohibited_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [byOrOnBehalfRestricted, proxyException, asicDeclaration] =>
+        corp_rem_prohibited byOrOnBehalfRestricted proxyException asicDeclaration
+    | _ => false)
+theorem corp_rem_prohibited_truth_table_row_count : corp_rem_prohibited_truth_table.length = 8 := by simp [corp_rem_prohibited_truth_table, booleanAssignments_length]
+theorem corp_rem_prohibited_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_rem_prohibited_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_rem_prohibited_truth_table_true_count : booleanTrueCount corp_rem_prohibited_truth_table = 1 := by decide
+theorem corp_rem_prohibited_truth_table_false_count : booleanFalseCount corp_rem_prohibited_truth_table = 7 := by decide
+
+def corp_rem_contravention_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [personRestricted, voteByOrOnBehalfPerson, voteContravenes4] =>
+        corp_rem_contravention personRestricted voteByOrOnBehalfPerson voteContravenes4
+    | _ => false)
+theorem corp_rem_contravention_truth_table_row_count : corp_rem_contravention_truth_table.length = 8 := by simp [corp_rem_contravention_truth_table, booleanAssignments_length]
+theorem corp_rem_contravention_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_rem_contravention_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_rem_contravention_truth_table_true_count : booleanTrueCount corp_rem_contravention_truth_table = 1 := by decide
+theorem corp_rem_contravention_truth_table_false_count : booleanFalseCount corp_rem_contravention_truth_table = 7 := by decide
+
+def corp_rem_ignored_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contravenes4, ordinaryPurpose] =>
+        corp_rem_ignored contravenes4 ordinaryPurpose
+    | _ => false)
+theorem corp_rem_ignored_truth_table_row_count : corp_rem_ignored_truth_table.length = 4 := by simp [corp_rem_ignored_truth_table, booleanAssignments_length]
+theorem corp_rem_ignored_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_rem_ignored_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_rem_ignored_truth_table_true_count : booleanTrueCount corp_rem_ignored_truth_table = 1 := by decide
+theorem corp_rem_ignored_truth_table_false_count : booleanFalseCount corp_rem_ignored_truth_table = 3 := by decide
+
+def corp_rem_on_behalf_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [asProxy, otherwiseOnBehalf, powerToVote, powerToExerciseOrControl] =>
+        corp_rem_on_behalf asProxy otherwiseOnBehalf powerToVote powerToExerciseOrControl
+    | _ => false)
+theorem corp_rem_on_behalf_truth_table_row_count : corp_rem_on_behalf_truth_table.length = 16 := by simp [corp_rem_on_behalf_truth_table, booleanAssignments_length]
+theorem corp_rem_on_behalf_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_rem_on_behalf_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_rem_on_behalf_truth_table_true_count : booleanTrueCount corp_rem_on_behalf_truth_table = 15 := by decide
+theorem corp_rem_on_behalf_truth_table_false_count : booleanFalseCount corp_rem_on_behalf_truth_table = 1 := by decide
+
+def corp_aud_rep_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualifiedTeamMember, positionToAnswer] =>
+        corp_aud_rep qualifiedTeamMember positionToAnswer
+    | _ => false)
+theorem corp_aud_rep_truth_table_row_count : corp_aud_rep_truth_table.length = 4 := by simp [corp_aud_rep_truth_table, booleanAssignments_length]
+theorem corp_aud_rep_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_aud_rep_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_aud_rep_truth_table_true_count : booleanTrueCount corp_aud_rep_truth_table = 1 := by decide
+theorem corp_aud_rep_truth_table_false_count : booleanFalseCount corp_aud_rep_truth_table = 3 := by decide
+
+def corp_aud_individual_breach_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [listed, individual, reportConsidered, attends, qualifiedRepresentation] =>
+        corp_aud_individual_breach listed individual reportConsidered attends qualifiedRepresentation
+    | _ => false)
+theorem corp_aud_individual_breach_truth_table_row_count : corp_aud_individual_breach_truth_table.length = 32 := by simp [corp_aud_individual_breach_truth_table, booleanAssignments_length]
+theorem corp_aud_individual_breach_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_aud_individual_breach_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_aud_individual_breach_truth_table_true_count : booleanTrueCount corp_aud_individual_breach_truth_table = 1 := by decide
+theorem corp_aud_individual_breach_truth_table_false_count : booleanFalseCount corp_aud_individual_breach_truth_table = 31 := by decide
+
+def corp_aud_lead_breach_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [listed, firmOrCompany, lead, reportConsidered, qualifiedRepresentation] =>
+        corp_aud_lead_breach listed firmOrCompany lead reportConsidered qualifiedRepresentation
+    | _ => false)
+theorem corp_aud_lead_breach_truth_table_row_count : corp_aud_lead_breach_truth_table.length = 32 := by simp [corp_aud_lead_breach_truth_table, booleanAssignments_length]
+theorem corp_aud_lead_breach_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_aud_lead_breach_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_aud_lead_breach_truth_table_true_count : booleanTrueCount corp_aud_lead_breach_truth_table = 1 := by decide
+theorem corp_aud_lead_breach_truth_table_false_count : booleanFalseCount corp_aud_lead_breach_truth_table = 31 := by decide
+
+def corp_agm_management_opportunity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agm, reasonableOpportunity] =>
+        corp_agm_management_opportunity agm reasonableOpportunity
+    | _ => false)
+theorem corp_agm_management_opportunity_truth_table_row_count : corp_agm_management_opportunity_truth_table.length = 4 := by simp [corp_agm_management_opportunity_truth_table, booleanAssignments_length]
+theorem corp_agm_management_opportunity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_agm_management_opportunity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_agm_management_opportunity_truth_table_true_count : booleanTrueCount corp_agm_management_opportunity_truth_table = 1 := by decide
+theorem corp_agm_management_opportunity_truth_table_false_count : booleanFalseCount corp_agm_management_opportunity_truth_table = 3 := by decide
+
+def corp_agm_rem_opportunity_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [listed, agm, reasonableOpportunity] =>
+        corp_agm_rem_opportunity listed agm reasonableOpportunity
+    | _ => false)
+theorem corp_agm_rem_opportunity_truth_table_row_count : corp_agm_rem_opportunity_truth_table.length = 8 := by simp [corp_agm_rem_opportunity_truth_table, booleanAssignments_length]
+theorem corp_agm_rem_opportunity_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_agm_rem_opportunity_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_agm_rem_opportunity_truth_table_true_count : booleanTrueCount corp_agm_rem_opportunity_truth_table = 1 := by decide
+theorem corp_agm_rem_opportunity_truth_table_false_count : booleanFalseCount corp_agm_rem_opportunity_truth_table = 7 := by decide
+
+def corp_aud_question_opportunity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [auditorOrRepresentativePresent, reasonableOpportunity] =>
+        corp_aud_question_opportunity auditorOrRepresentativePresent reasonableOpportunity
+    | _ => false)
+theorem corp_aud_question_opportunity_truth_table_row_count : corp_aud_question_opportunity_truth_table.length = 4 := by simp [corp_aud_question_opportunity_truth_table, booleanAssignments_length]
+theorem corp_aud_question_opportunity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_aud_question_opportunity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_aud_question_opportunity_truth_table_true_count : booleanTrueCount corp_aud_question_opportunity_truth_table = 1 := by decide
+theorem corp_aud_question_opportunity_truth_table_false_count : booleanFalseCount corp_aud_question_opportunity_truth_table = 3 := by decide
+
+def corp_aud_table_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [auditorOrRepresentativePresent, writtenAnswerPrepared, questionUnder250PA] =>
+        corp_aud_table auditorOrRepresentativePresent writtenAnswerPrepared questionUnder250PA
+    | _ => false)
+theorem corp_aud_table_truth_table_row_count : corp_aud_table_truth_table.length = 8 := by simp [corp_aud_table_truth_table, booleanAssignments_length]
+theorem corp_aud_table_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_aud_table_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_aud_table_truth_table_true_count : booleanTrueCount corp_aud_table_truth_table = 1 := by decide
+theorem corp_aud_table_truth_table_false_count : booleanFalseCount corp_aud_table_truth_table = 7 := by decide
+
+def corp_aud_answer_available_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [listed, answerTabled, reasonablyAvailableAsap] =>
+        corp_aud_answer_available listed answerTabled reasonablyAvailableAsap
+    | _ => false)
+theorem corp_aud_answer_available_truth_table_row_count : corp_aud_answer_available_truth_table.length = 8 := by simp [corp_aud_answer_available_truth_table, booleanAssignments_length]
+theorem corp_aud_answer_available_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_aud_answer_available_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_aud_answer_available_truth_table_true_count : booleanTrueCount corp_aud_answer_available_truth_table = 1 := by decide
+theorem corp_aud_answer_available_truth_table_false_count : booleanFalseCount corp_aud_answer_available_truth_table = 7 := by decide
+
+def corp_rem_priority_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [coveredProvision, part11ALimitsPriority] =>
+        corp_rem_priority coveredProvision part11ALimitsPriority
+    | _ => false)
+theorem corp_rem_priority_truth_table_row_count : corp_rem_priority_truth_table.length = 4 := by simp [corp_rem_priority_truth_table, booleanAssignments_length]
+theorem corp_rem_priority_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_rem_priority_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_rem_priority_truth_table_true_count : booleanTrueCount corp_rem_priority_truth_table = 1 := by decide
+theorem corp_rem_priority_truth_table_false_count : booleanFalseCount corp_rem_priority_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

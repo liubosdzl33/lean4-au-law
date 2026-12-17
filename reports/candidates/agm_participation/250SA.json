@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:42:23.801782+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250SA",
+  "provision_key": "v3:b5d1420b9809bc36a5341d7a34f43e00c118f082caa16c7c898a3a8841d3f615",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250SA Listed company—remuneration report",
+  "extractor_version": 5,
+  "provision_sha256": "1f294380ed534273da5ab4d7ed7774385e43cdd8ef6c88ce228697eaeb7a9505",
+  "focus": "1",
+  "focus_span": {
+    "start": 41,
+    "end": 257,
+    "sha256": "aa9fe6e7fd9927ff0397f9648607415709beb110b42373431e386b73ef488b60"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name report_opportunity. Inputs listed_agm and remuneration_questions_allowed. The first means a listed company AGM. The second means the chair allows reasonable opportunity for members as a whole to ask questions or comment on the remuneration report. Both required.",
+  "usage": {
+    "elapsed_ms": 2542.41,
+    "prompt_sha256": "7eab10743a7ca393d8f6b3c0ab6dd7a381109c7ac3a1d9e71248b1c943f96b7a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 397,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 178,
+    "load_duration_ns": 136416501
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2542.41,
+        "prompt_sha256": "7eab10743a7ca393d8f6b3c0ab6dd7a381109c7ac3a1d9e71248b1c943f96b7a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 397,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 136416501
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "report_opportunity",
+    "meaning": "true means the chair allows a reasonable opportunity for members as a whole to ask questions about, or make comments on, the remuneration report.",
+    "inputs": [
+      "listed_agm",
+      "remuneration_questions_allowed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "listed_agm",
+          "value": true
+        },
+        {
+          "input": "remuneration_questions_allowed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The requirement is only applicable at a listed company’s AGM.",
+      "The section does not limit section 250S, which may contain additional requirements.",
+      "The term 'reasonable opportunity' is not explicitly defined in the text."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "listed_agm"
+      },
+      {
+        "var": "remuneration_questions_allowed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 41,
+    "end": 256,
+    "sha256": "de2b874229b4a2ff2b044fb73a934a1d33471b18f43fe9532005cd73e9fbcdb3"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

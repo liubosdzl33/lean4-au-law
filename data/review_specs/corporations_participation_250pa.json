@@ -1,0 +1,217 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250PA",
+  "provision_key": "v3:0576cab1f3b67f568496f8032933d60b10d7bd36b0f284f38e0630966f660d52",
+  "provision_sha256": "afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250PA(1)": {
+      "start": 112,
+      "end": 667,
+      "sha256": "232421946a2b6b0b931fb9c3a98f39fad4f096d45e81f28f41803cf442ed0a53"
+    },
+    "250PA(2)": {
+      "start": 668,
+      "end": 878,
+      "sha256": "5f60964393c686599ddd76164613f48d3c7ff286e7841402d51f8a53012926fb"
+    },
+    "250PA(3)": {
+      "start": 879,
+      "end": 1215,
+      "sha256": "1c9898fc0d77fb89860cc6062f4ddb15f263e981918e1bab5bc4f0e540befcdd"
+    },
+    "250PA(4)": {
+      "start": 1216,
+      "end": 1717,
+      "sha256": "95ce5bb09306f1f4b066854989c900723110af68b31dc3a273ae959604a23fd6"
+    },
+    "250PA(5)": {
+      "start": 1718,
+      "end": 1889,
+      "sha256": "21d2d3fd6a06fabd6368855503046e9a2e8c992f067d40d951dfb49a482e036b"
+    },
+    "250PA(6)": {
+      "start": 1890,
+      "end": 2459,
+      "sha256": "6c9678b19cd1b2fd75bd9d62f23cd930eb3578a89234ab2ac28d392e43d76e30"
+    },
+    "250PA(7)": {
+      "start": 2460,
+      "end": 2663,
+      "sha256": "96b640af59bf3ad5ea9914819e7792bf7cb42180ea1a4b5b09fb1d828ba8d5f1"
+    },
+    "250PA(8)": {
+      "start": 2664,
+      "end": 3143,
+      "sha256": "9d30598c68bd8c8bd05a2dbb5272b174cae1c9472983b697838094c9c4ae15b5"
+    },
+    "250PA(9)": {
+      "start": 3144,
+      "end": 3295,
+      "sha256": "ccb0b0502c55a53c51443cf1c102e3f38c7b62f7db121d36fc834c975f891f5d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_aq_submit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listed",
+        "entitled",
+        "written",
+        "relevant",
+        "timely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "entitled"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "relevant"
+          },
+          {
+            "var": "timely"
+          }
+        ]
+      },
+      "review_note": "An eligible listed-company member may submit a relevant written question by the fifth business day before the AGM.",
+      "passage_ids": [
+        "250PA(1)"
+      ]
+    },
+    {
+      "id": "corp_aq_forward",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "questionReceived",
+        "listed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionReceived"
+          },
+          {
+            "var": "listed"
+          }
+        ]
+      },
+      "review_note": "The listed company must forward the question as soon as practicable even if it considers it irrelevant.",
+      "passage_ids": [
+        "250PA(3)"
+      ]
+    },
+    {
+      "id": "corp_aq_individual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "individualAuditor",
+        "requiredListNotProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individualAuditor"
+          },
+          {
+            "var": "requiredListNotProvided"
+          }
+        ]
+      },
+      "review_note": "An individual auditor contravenes subsection (4) if the required list is not prepared and given as required.",
+      "passage_ids": [
+        "250PA(4)"
+      ]
+    },
+    {
+      "id": "corp_aq_lead",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "firmOrCompany",
+        "leadAuditor",
+        "requiredListNotProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firmOrCompany"
+          },
+          {
+            "var": "leadAuditor"
+          },
+          {
+            "var": "requiredListNotProvided"
+          }
+        ]
+      },
+      "review_note": "The lead auditor of a firm or company contravenes subsection (6) if the required list is not provided.",
+      "passage_ids": [
+        "250PA(6)"
+      ]
+    },
+    {
+      "id": "corp_aq_omit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "sameSubstanceIncluded",
+        "impracticableDueToForwardingTime"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sameSubstanceIncluded"
+          },
+          {
+            "var": "impracticableDueToForwardingTime"
+          }
+        ]
+      },
+      "review_note": "A question may be omitted if a substantively equivalent question is included or forwarding time makes inclusion or decision impracticable.",
+      "passage_ids": [
+        "250PA(8)"
+      ]
+    },
+    {
+      "id": "corp_aq_available",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "listed",
+        "availableByStart",
+        "reasonablyAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "availableByStart"
+          },
+          {
+            "var": "reasonablyAvailable"
+          }
+        ]
+      },
+      "review_note": "The listed company must make copies reasonably available to attending members at or before the AGM starts.",
+      "passage_ids": [
+        "250PA(9)"
+      ]
+    }
+  ]
+}

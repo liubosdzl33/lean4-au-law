@@ -1,0 +1,51 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250SA",
+  "provision_key": "v3:b5d1420b9809bc36a5341d7a34f43e00c118f082caa16c7c898a3a8841d3f615",
+  "provision_sha256": "1f294380ed534273da5ab4d7ed7774385e43cdd8ef6c88ce228697eaeb7a9505",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250SA(1)": {
+      "start": 41,
+      "end": 256,
+      "sha256": "de2b874229b4a2ff2b044fb73a934a1d33471b18f43fe9532005cd73e9fbcdb3"
+    },
+    "250SA(2)": {
+      "start": 257,
+      "end": 330,
+      "sha256": "0597de23df02cd037156a31595bd8f203e3d281f2b148c5ca94a4942d528440d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_agm_rem_opportunity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listed",
+        "agm",
+        "reasonableOpportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "agm"
+          },
+          {
+            "var": "reasonableOpportunity"
+          }
+        ]
+      },
+      "review_note": "A listed company AGM must allow reasonable opportunity for remuneration-report questions and comments, without limiting section 250S.",
+      "passage_ids": [
+        "250SA(1)"
+      ]
+    }
+  ]
+}

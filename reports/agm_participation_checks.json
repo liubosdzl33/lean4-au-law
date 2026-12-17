@@ -1,0 +1,29 @@
+{
+  "module": "LeanAuLaw.Commonwealth.AGMParticipation",
+  "finite_comparisons": {
+    "submission": 192,
+    "requiredList": 16,
+    "declaration": 16,
+    "personBreach": 16,
+    "proxyException": 128,
+    "onBehalf": 16,
+    "voteBreach": 16,
+    "asic": 8,
+    "auditorOpportunity": 8,
+    "table": 8,
+    "remOpportunity": 8,
+    "availability": 8,
+    "individualAttendance": 32,
+    "leadAttendance": 32,
+    "countedVotes": 20,
+    "priority": 4,
+    "forward": 4,
+    "listBreach": 4,
+    "qualified": 4,
+    "management": 4,
+    "requiredResolution": 4,
+    "auditorTopics": 12
+  },
+  "generated_lean_sha256": "42436269eebd4e48c7b3b8532f3a56bdd01b5baa97795c465857c5b452cc51f6",
+  "limits": "Supplied legal findings and statutory purpose classifications. Proxy directions and other voting rules require separate checks."
+}

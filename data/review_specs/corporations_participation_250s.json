@@ -1,0 +1,47 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250S",
+  "provision_key": "v3:0df606fb47602dc53b9864980dec130611165078c5189a0f160850b66e2eed9b",
+  "provision_sha256": "a843818957888888809f32dbb5b3c03d4f725048b9e2891f559ce8f7b809f7fa",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250S(1)": {
+      "start": 68,
+      "end": 243,
+      "sha256": "8cd00b2b12a46654cbb95471cf2dbf033d2a116ad51a5bc9e5749391cdd94ba0"
+    },
+    "250S(2)": {
+      "start": 244,
+      "end": 385,
+      "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_agm_management_opportunity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "agm",
+        "reasonableOpportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agm"
+          },
+          {
+            "var": "reasonableOpportunity"
+          }
+        ]
+      },
+      "review_note": "The chair must allow members as a whole a reasonable opportunity for management questions and comments at the AGM.",
+      "passage_ids": [
+        "250S(1)"
+      ]
+    }
+  ]
+}

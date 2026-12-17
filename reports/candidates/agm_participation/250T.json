@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:41:32.008315+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250T",
+  "provision_key": "v3:bdb6e36312d864b2bf8587f82bd864e1859f1ee8b549fddc28b358cff84d17a7",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250T Questions by members of auditors at AGM",
+  "extractor_version": 5,
+  "provision_sha256": "3d0b792f039eafea8143b01e1e8e627e18ffb199905d8dfb0a637406bbd47d26",
+  "focus": "3",
+  "focus_span": {
+    "start": 1019,
+    "end": 1336,
+    "sha256": "45780f46345bcb2ee6f884d18d79097c4e7e3b89ba8223fbfb5dd2e86b722b0c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name table. Model when the chair may permit a written answer to be tabled. Inputs present, prepared, question_under_250pa. All required.",
+  "usage": {
+    "elapsed_ms": 3096.13,
+    "prompt_sha256": "f003c1d52be4ff28b58eb39399035f1a34d6cac9f5823068089c6a381cf59e05",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 407,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 198,
+    "load_duration_ns": 142730578
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3096.13,
+        "prompt_sha256": "f003c1d52be4ff28b58eb39399035f1a34d6cac9f5823068089c6a381cf59e05",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 407,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 142730578
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_table_written_answer",
+    "meaning": "true means the chair may permit the auditor or their representative to table the written answer",
+    "inputs": [
+      "auditor_present",
+      "answer_prepared",
+      "question_under_250pa"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "auditor_present",
+          "value": true
+        },
+        {
+          "input": "answer_prepared",
+          "value": true
+        },
+        {
+          "input": "question_under_250pa",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the chair's discretion beyond the stated conditions",
+      "does not model the requirement that the question must be under section 250PA",
+      "does not model the requirement that the answer must be prepared by the auditor"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "auditor_present"
+      },
+      {
+        "var": "answer_prepared"
+      },
+      {
+        "var": "question_under_250pa"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1019,
+    "end": 1335,
+    "sha256": "99d728a6f8927cb12294801a3c4a8e18797df0766c6c9624352b7c6d12572a2e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

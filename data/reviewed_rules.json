@@ -138931,6 +138931,758 @@
       "excerpt_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PAB Exemptions by ASIC—individual externally ‑ administered companies / subsection (6)"
+    },
+    {
+      "id": "corp_aq_submit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An eligible listed-company member may submit a relevant written question by the fifth business day before the AGM.",
+      "boolean_inputs": [
+        "listed",
+        "entitled",
+        "written",
+        "relevant",
+        "timely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "entitled"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "relevant"
+          },
+          {
+            "var": "timely"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PA",
+      "provision_key": "v3:0576cab1f3b67f568496f8032933d60b10d7bd36b0f284f38e0630966f660d52",
+      "extractor_version": 5,
+      "excerpt_sha256": "afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (1)"
+    },
+    {
+      "id": "corp_aq_forward",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed company must forward the question as soon as practicable even if it considers it irrelevant.",
+      "boolean_inputs": [
+        "questionReceived",
+        "listed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionReceived"
+          },
+          {
+            "var": "listed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PA",
+      "provision_key": "v3:0576cab1f3b67f568496f8032933d60b10d7bd36b0f284f38e0630966f660d52",
+      "extractor_version": 5,
+      "excerpt_sha256": "afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (3)"
+    },
+    {
+      "id": "corp_aq_individual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An individual auditor contravenes subsection (4) if the required list is not prepared and given as required.",
+      "boolean_inputs": [
+        "individualAuditor",
+        "requiredListNotProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individualAuditor"
+          },
+          {
+            "var": "requiredListNotProvided"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PA",
+      "provision_key": "v3:0576cab1f3b67f568496f8032933d60b10d7bd36b0f284f38e0630966f660d52",
+      "extractor_version": 5,
+      "excerpt_sha256": "afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (4)"
+    },
+    {
+      "id": "corp_aq_lead",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The lead auditor of a firm or company contravenes subsection (6) if the required list is not provided.",
+      "boolean_inputs": [
+        "firmOrCompany",
+        "leadAuditor",
+        "requiredListNotProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firmOrCompany"
+          },
+          {
+            "var": "leadAuditor"
+          },
+          {
+            "var": "requiredListNotProvided"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PA",
+      "provision_key": "v3:0576cab1f3b67f568496f8032933d60b10d7bd36b0f284f38e0630966f660d52",
+      "extractor_version": 5,
+      "excerpt_sha256": "afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (6)"
+    },
+    {
+      "id": "corp_aq_omit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A question may be omitted if a substantively equivalent question is included or forwarding time makes inclusion or decision impracticable.",
+      "boolean_inputs": [
+        "sameSubstanceIncluded",
+        "impracticableDueToForwardingTime"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sameSubstanceIncluded"
+          },
+          {
+            "var": "impracticableDueToForwardingTime"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PA",
+      "provision_key": "v3:0576cab1f3b67f568496f8032933d60b10d7bd36b0f284f38e0630966f660d52",
+      "extractor_version": 5,
+      "excerpt_sha256": "afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (8)"
+    },
+    {
+      "id": "corp_aq_available",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed company must make copies reasonably available to attending members at or before the AGM starts.",
+      "boolean_inputs": [
+        "listed",
+        "availableByStart",
+        "reasonablyAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "availableByStart"
+          },
+          {
+            "var": "reasonablyAvailable"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250PA",
+      "provision_key": "v3:0576cab1f3b67f568496f8032933d60b10d7bd36b0f284f38e0630966f660d52",
+      "extractor_version": 5,
+      "excerpt_sha256": "afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250PA Written questions to auditor submitted by members of listed company before AGM / subsection (9)"
+    },
+    {
+      "id": "corp_rem_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed categories may be AGM business even if not in the notice. The list is non-exhaustive.",
+      "boolean_inputs": [
+        "listedBusinessType"
+      ],
+      "formula": {
+        "var": "listedBusinessType"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (1)"
+    },
+    {
+      "id": "corp_rem_put",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A listed company must put the remuneration adoption resolution at its AGM.",
+      "boolean_inputs": [
+        "listed",
+        "agm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "agm"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (2)"
+    },
+    {
+      "id": "corp_rem_advisory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The adoption vote is advisory and does not bind directors or the company.",
+      "boolean_inputs": [
+        "resolutionUnder2"
+      ],
+      "formula": {
+        "var": "resolutionUnder2"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (3)"
+    },
+    {
+      "id": "corp_rem_restricted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The voting restriction covers included key management personnel and closely related parties.",
+      "boolean_inputs": [
+        "includedKmp",
+        "closelyRelated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "includedKmp"
+          },
+          {
+            "var": "closelyRelated"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (4)"
+    },
+    {
+      "id": "corp_rem_proxy_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A restricted voter may act as proxy only off behalf of a restricted person and with a written direction or the specified chair authorisation.",
+      "boolean_inputs": [
+        "voterRestricted",
+        "asProxy",
+        "onBehalfRestricted",
+        "writtenDirection",
+        "chair",
+        "undirected",
+        "expressRemunerationAuthority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "voterRestricted"
+          },
+          {
+            "var": "asProxy"
+          },
+          {
+            "not": {
+              "var": "onBehalfRestricted"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "writtenDirection"
+              },
+              {
+                "and": [
+                  {
+                    "var": "chair"
+                  },
+                  {
+                    "var": "undirected"
+                  },
+                  {
+                    "var": "expressRemunerationAuthority"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (5)"
+    },
+    {
+      "id": "corp_rem_asic",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An ASIC written declaration requires satisfaction of no unfair prejudice and must cover the resolution or specified entity and vote.",
+      "boolean_inputs": [
+        "writtenDeclaration",
+        "satisfiedNoUnfairPrejudice",
+        "resolutionOrEntityWithinScope"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenDeclaration"
+          },
+          {
+            "var": "satisfiedNoUnfairPrejudice"
+          },
+          {
+            "var": "resolutionOrEntityWithinScope"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (6)"
+    },
+    {
+      "id": "corp_rem_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subsection (4) prohibition applies to votes by or on behalf of restricted persons unless an applicable exception or declaration applies.",
+      "boolean_inputs": [
+        "byOrOnBehalfRestricted",
+        "proxyException",
+        "asicDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "byOrOnBehalfRestricted"
+          },
+          {
+            "not": {
+              "var": "proxyException"
+            }
+          },
+          {
+            "not": {
+              "var": "asicDeclaration"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (4)"
+    },
+    {
+      "id": "corp_rem_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A restricted person contravenes subsection (7) if a vote is cast by or on their behalf contrary to (4), regardless of passage.",
+      "boolean_inputs": [
+        "personRestricted",
+        "voteByOrOnBehalfPerson",
+        "voteContravenes4"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personRestricted"
+          },
+          {
+            "var": "voteByOrOnBehalfPerson"
+          },
+          {
+            "var": "voteContravenes4"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (7)"
+    },
+    {
+      "id": "corp_rem_ignored",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prohibited vote is deemed uncast for purposes other than the exceptions listed in subsection (8).",
+      "boolean_inputs": [
+        "contravenes4",
+        "ordinaryPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contravenes4"
+          },
+          {
+            "var": "ordinaryPurpose"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (8)"
+    },
+    {
+      "id": "corp_rem_on_behalf",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (9) includes proxy, other representation and specified voting powers.",
+      "boolean_inputs": [
+        "asProxy",
+        "otherwiseOnBehalf",
+        "powerToVote",
+        "powerToExerciseOrControl"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "asProxy"
+          },
+          {
+            "var": "otherwiseOnBehalf"
+          },
+          {
+            "var": "powerToVote"
+          },
+          {
+            "var": "powerToExerciseOrControl"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (9)"
+    },
+    {
+      "id": "corp_aud_rep",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A representative must be a suitably qualified member of the audit team and able to answer audit questions.",
+      "boolean_inputs": [
+        "qualifiedTeamMember",
+        "positionToAnswer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifiedTeamMember"
+          },
+          {
+            "var": "positionToAnswer"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250RA",
+      "provision_key": "v3:65e1bb54b575573ee9447bf06587aa1ea98f3f224d31a5b4124d035ff6706146",
+      "extractor_version": 5,
+      "excerpt_sha256": "ded2fa7d24f97af681502de8adc23c7d5da12ab5e35f6991bfc99ba34f46ca52",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250RA Auditor required to attend listed company’s AGM / subsection (1)"
+    },
+    {
+      "id": "corp_aud_individual_breach",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An individual auditor contravenes if neither attending nor arranging qualified representation at the relevant AGM.",
+      "boolean_inputs": [
+        "listed",
+        "individual",
+        "reportConsidered",
+        "attends",
+        "qualifiedRepresentation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "individual"
+          },
+          {
+            "var": "reportConsidered"
+          },
+          {
+            "not": {
+              "var": "attends"
+            }
+          },
+          {
+            "not": {
+              "var": "qualifiedRepresentation"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250RA",
+      "provision_key": "v3:65e1bb54b575573ee9447bf06587aa1ea98f3f224d31a5b4124d035ff6706146",
+      "extractor_version": 5,
+      "excerpt_sha256": "ded2fa7d24f97af681502de8adc23c7d5da12ab5e35f6991bfc99ba34f46ca52",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250RA Auditor required to attend listed company’s AGM / subsection (1)"
+    },
+    {
+      "id": "corp_aud_lead_breach",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A lead auditor for a firm or company contravenes if not represented by a qualified person at the relevant AGM.",
+      "boolean_inputs": [
+        "listed",
+        "firmOrCompany",
+        "lead",
+        "reportConsidered",
+        "qualifiedRepresentation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "firmOrCompany"
+          },
+          {
+            "var": "lead"
+          },
+          {
+            "var": "reportConsidered"
+          },
+          {
+            "not": {
+              "var": "qualifiedRepresentation"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250RA",
+      "provision_key": "v3:65e1bb54b575573ee9447bf06587aa1ea98f3f224d31a5b4124d035ff6706146",
+      "extractor_version": 5,
+      "excerpt_sha256": "ded2fa7d24f97af681502de8adc23c7d5da12ab5e35f6991bfc99ba34f46ca52",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250RA Auditor required to attend listed company’s AGM / subsection (3)"
+    },
+    {
+      "id": "corp_agm_management_opportunity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The chair must allow members as a whole a reasonable opportunity for management questions and comments at the AGM.",
+      "boolean_inputs": [
+        "agm",
+        "reasonableOpportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agm"
+          },
+          {
+            "var": "reasonableOpportunity"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250S",
+      "provision_key": "v3:0df606fb47602dc53b9864980dec130611165078c5189a0f160850b66e2eed9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "a843818957888888809f32dbb5b3c03d4f725048b9e2891f559ce8f7b809f7fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250S Questions and comments by members on company management at AGM / subsection (1)"
+    },
+    {
+      "id": "corp_agm_rem_opportunity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A listed company AGM must allow reasonable opportunity for remuneration-report questions and comments, without limiting section 250S.",
+      "boolean_inputs": [
+        "listed",
+        "agm",
+        "reasonableOpportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "agm"
+          },
+          {
+            "var": "reasonableOpportunity"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250SA",
+      "provision_key": "v3:b5d1420b9809bc36a5341d7a34f43e00c118f082caa16c7c898a3a8841d3f615",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f294380ed534273da5ab4d7ed7774385e43cdd8ef6c88ce228697eaeb7a9505",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250SA Listed company—remuneration report / subsection (1)"
+    },
+    {
+      "id": "corp_aud_question_opportunity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the auditor or representative attends, the chair must allow reasonable opportunities under subsection (1).",
+      "boolean_inputs": [
+        "auditorOrRepresentativePresent",
+        "reasonableOpportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "auditorOrRepresentativePresent"
+          },
+          {
+            "var": "reasonableOpportunity"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250T",
+      "provision_key": "v3:bdb6e36312d864b2bf8587f82bd864e1859f1ee8b549fddc28b358cff84d17a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d0b792f039eafea8143b01e1e8e627e18ffb199905d8dfb0a637406bbd47d26",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250T Questions by members of auditors at AGM / subsection (1)"
+    },
+    {
+      "id": "corp_aud_table",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The chair may permit tabling a prepared written answer to a section 250PA question when the auditor or representative attends.",
+      "boolean_inputs": [
+        "auditorOrRepresentativePresent",
+        "writtenAnswerPrepared",
+        "questionUnder250PA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "auditorOrRepresentativePresent"
+          },
+          {
+            "var": "writtenAnswerPrepared"
+          },
+          {
+            "var": "questionUnder250PA"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250T",
+      "provision_key": "v3:bdb6e36312d864b2bf8587f82bd864e1859f1ee8b549fddc28b358cff84d17a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d0b792f039eafea8143b01e1e8e627e18ffb199905d8dfb0a637406bbd47d26",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250T Questions by members of auditors at AGM / subsection (3)"
+    },
+    {
+      "id": "corp_aud_answer_available",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed company must make a tabled written answer reasonably available as soon as practicable after the AGM.",
+      "boolean_inputs": [
+        "listed",
+        "answerTabled",
+        "reasonablyAvailableAsap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "answerTabled"
+          },
+          {
+            "var": "reasonablyAvailableAsap"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250T",
+      "provision_key": "v3:bdb6e36312d864b2bf8587f82bd864e1859f1ee8b549fddc28b358cff84d17a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d0b792f039eafea8143b01e1e8e627e18ffb199905d8dfb0a637406bbd47d26",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250T Questions by members of auditors at AGM / subsection (4)"
+    },
+    {
+      "id": "corp_rem_priority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The priority of subsections (4)–(9) over other laws and the constitution is subject to Part 1.1A. The effect of that Part is supplied.",
+      "boolean_inputs": [
+        "coveredProvision",
+        "part11ALimitsPriority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProvision"
+          },
+          {
+            "not": {
+              "var": "part11ALimitsPriority"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250R",
+      "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (10)"
     }
   ]
 }

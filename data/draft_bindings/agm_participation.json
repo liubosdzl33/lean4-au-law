@@ -1,0 +1,228 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/agm_participation/250PA.json",
+      "reviewed_rule": "corp_aq_submit",
+      "variables": [
+        "entitled",
+        "listed",
+        "relevant",
+        "timely",
+        "written"
+      ],
+      "candidate_bindings": {
+        "listed": {
+          "var": "listed"
+        },
+        "entitled": {
+          "var": "entitled"
+        },
+        "written": {
+          "var": "written"
+        },
+        "relevant": {
+          "var": "relevant"
+        },
+        "timely": {
+          "var": "timely"
+        }
+      },
+      "reviewed_bindings": {
+        "listed": {
+          "var": "listed"
+        },
+        "entitled": {
+          "var": "entitled"
+        },
+        "written": {
+          "var": "written"
+        },
+        "relevant": {
+          "var": "relevant"
+        },
+        "timely": {
+          "var": "timely"
+        }
+      },
+      "assumptions": "Relevance and timing are supplied under section 250PA(1)."
+    },
+    {
+      "candidate": "reports/candidates/agm_participation/250R.json",
+      "reviewed_rule": "corp_rem_proxy_exception",
+      "variables": [
+        "authority",
+        "behalf",
+        "chair",
+        "directed",
+        "proxy",
+        "restricted",
+        "undirected"
+      ],
+      "candidate_bindings": {
+        "voter_restricted": {
+          "var": "restricted"
+        },
+        "as_proxy": {
+          "var": "proxy"
+        },
+        "on_behalf_restricted": {
+          "var": "behalf"
+        },
+        "written_direction": {
+          "var": "directed"
+        },
+        "chair": {
+          "var": "chair"
+        },
+        "undirected": {
+          "var": "undirected"
+        },
+        "express_remuneration_authority": {
+          "var": "authority"
+        }
+      },
+      "reviewed_bindings": {
+        "voterRestricted": {
+          "var": "restricted"
+        },
+        "asProxy": {
+          "var": "proxy"
+        },
+        "onBehalfRestricted": {
+          "var": "behalf"
+        },
+        "writtenDirection": {
+          "var": "directed"
+        },
+        "chair": {
+          "var": "chair"
+        },
+        "undirected": {
+          "var": "undirected"
+        },
+        "expressRemunerationAuthority": {
+          "var": "authority"
+        }
+      },
+      "assumptions": "This checks the subsection (5) exception only. Other proxy voting duties remain applicable."
+    },
+    {
+      "candidate": "reports/candidates/agm_participation/250RA.json",
+      "reviewed_rule": "corp_aud_rep",
+      "variables": [
+        "answer",
+        "qualified"
+      ],
+      "candidate_bindings": {
+        "qualified_team_member": {
+          "var": "qualified"
+        },
+        "position_to_answer": {
+          "var": "answer"
+        }
+      },
+      "reviewed_bindings": {
+        "qualifiedTeamMember": {
+          "var": "qualified"
+        },
+        "positionToAnswer": {
+          "var": "answer"
+        }
+      },
+      "assumptions": "The representative is a member of the team that conducted the audit."
+    },
+    {
+      "candidate": "reports/candidates/agm_participation/250S.json",
+      "reviewed_rule": "corp_agm_management_opportunity",
+      "variables": [
+        "agm",
+        "opportunity"
+      ],
+      "candidate_bindings": {
+        "agm_in_session": {
+          "var": "agm"
+        },
+        "reasonable_management_discussion_opportunity": {
+          "var": "opportunity"
+        }
+      },
+      "reviewed_bindings": {
+        "agm": {
+          "var": "agm"
+        },
+        "reasonableOpportunity": {
+          "var": "opportunity"
+        }
+      },
+      "assumptions": "The opportunity concerns members as a whole and company management."
+    },
+    {
+      "candidate": "reports/candidates/agm_participation/250SA.json",
+      "reviewed_rule": "corp_agm_rem_opportunity",
+      "variables": [
+        "listed",
+        "agm",
+        "opportunity"
+      ],
+      "candidate_bindings": {
+        "listed_agm": {
+          "and": [
+            {
+              "var": "listed"
+            },
+            {
+              "var": "agm"
+            }
+          ]
+        },
+        "remuneration_questions_allowed": {
+          "var": "opportunity"
+        }
+      },
+      "reviewed_bindings": {
+        "listed": {
+          "var": "listed"
+        },
+        "agm": {
+          "var": "agm"
+        },
+        "reasonableOpportunity": {
+          "var": "opportunity"
+        }
+      },
+      "assumptions": "Listed AGM means listed company and AGM; reasonable opportunity includes questions and comments."
+    },
+    {
+      "candidate": "reports/candidates/agm_participation/250T.json",
+      "reviewed_rule": "corp_aud_table",
+      "variables": [
+        "prepared",
+        "present",
+        "question"
+      ],
+      "candidate_bindings": {
+        "auditor_present": {
+          "var": "present"
+        },
+        "answer_prepared": {
+          "var": "prepared"
+        },
+        "question_under_250pa": {
+          "var": "question"
+        }
+      },
+      "reviewed_bindings": {
+        "auditorOrRepresentativePresent": {
+          "var": "present"
+        },
+        "writtenAnswerPrepared": {
+          "var": "prepared"
+        },
+        "questionUnder250PA": {
+          "var": "question"
+        }
+      },
+      "assumptions": "Presence includes the auditor\u2019s representative and the answer is written."
+    }
+  ]
+}

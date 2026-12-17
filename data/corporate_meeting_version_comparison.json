@@ -215,6 +215,36 @@
       "text_sha256": "4d0aae95ad6bbeaf6e156df33e2d00f0865d551d8e15026b4bda128388800a7d",
       "old_provision_key": "v3:94cf82479ff4ff0c15482c2e59884c8a9b5055f4e64daea6e573bf42257782a6",
       "new_provision_key": "v3:219b5081f57d1a80674b4367ce03380285e27a5ef75744bf42bffeb3b7b3b889"
+    },
+    "250PA": {
+      "text_sha256": "afde0ad2d9973dfcd1705493e8506eca390a7c6b16625a6e235e2d9a2dcc8b25",
+      "old_provision_key": "v3:0576cab1f3b67f568496f8032933d60b10d7bd36b0f284f38e0630966f660d52",
+      "new_provision_key": "v3:4c2f49953577fa508caf50b8cc49039ad2cc6a0b1e598b52ddbc44637b5f9123"
+    },
+    "250R": {
+      "text_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+      "old_provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+      "new_provision_key": "v3:1fa1122e4a47923dd281fe5604872c5602be4052c2818a9942f3eb2dbc01d086"
+    },
+    "250RA": {
+      "text_sha256": "ded2fa7d24f97af681502de8adc23c7d5da12ab5e35f6991bfc99ba34f46ca52",
+      "old_provision_key": "v3:65e1bb54b575573ee9447bf06587aa1ea98f3f224d31a5b4124d035ff6706146",
+      "new_provision_key": "v3:754013fd886622ceb0b3a09ab191cc7b93f39326c17f680af8b4fece1caa431f"
+    },
+    "250S": {
+      "text_sha256": "a843818957888888809f32dbb5b3c03d4f725048b9e2891f559ce8f7b809f7fa",
+      "old_provision_key": "v3:0df606fb47602dc53b9864980dec130611165078c5189a0f160850b66e2eed9b",
+      "new_provision_key": "v3:cb221a5a737387547507291a65542570a9013a6164e3ac6e5ea29fee74c88224"
+    },
+    "250SA": {
+      "text_sha256": "1f294380ed534273da5ab4d7ed7774385e43cdd8ef6c88ce228697eaeb7a9505",
+      "old_provision_key": "v3:b5d1420b9809bc36a5341d7a34f43e00c118f082caa16c7c898a3a8841d3f615",
+      "new_provision_key": "v3:b2d03b440a38af13c19b25648a678439af1d43790e5a01287750e79e483266c0"
+    },
+    "250T": {
+      "text_sha256": "3d0b792f039eafea8143b01e1e8e627e18ffb199905d8dfb0a637406bbd47d26",
+      "old_provision_key": "v3:bdb6e36312d864b2bf8587f82bd864e1859f1ee8b549fddc28b358cff84d17a7",
+      "new_provision_key": "v3:dd9d24f62fac0f013165d9e21e7036ab6f45cc31f50c1b4f2745753ef52dbaf0"
     }
   },
   "limits": "Exact normalized extracted text for these provisions only. Other provisions and legal context may change."

@@ -4232,3 +4232,13 @@ permit separate applications. The effect of that omission requires legal
 review. It is not treated as proof that a grant is impossible.
 The [four local drafts](annual_general_meetings_bindings.json) agree under
 the supplied mappings. This does not establish full legal interpretation.
+
+## AGM participation and remuneration voting
+
+The [participation model](../docs/AGM_PARTICIPATION.md) checks 560 synthetic
+cases. Section 250R(8) excludes prohibited votes from ordinary counting while
+preserving them for specified enforcement purposes. The proxy exception
+requires no restricted principal and a written direction or the specified
+chair authorisation. The [local comparisons](agm_participation_bindings.json)
+agree on 184 assignments under supplied bindings. Earlier 250S and 250SA
+drafts failed validation. These results do not establish full legal fidelity.

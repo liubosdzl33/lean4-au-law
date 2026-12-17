@@ -1,0 +1,133 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250RA",
+  "provision_key": "v3:65e1bb54b575573ee9447bf06587aa1ea98f3f224d31a5b4124d035ff6706146",
+  "provision_sha256": "ded2fa7d24f97af681502de8adc23c7d5da12ab5e35f6991bfc99ba34f46ca52",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250RA(1)": {
+      "start": 90,
+      "end": 560,
+      "sha256": "0c354723ef78486448d1cf526664280f1b51bc6456d2e3303da7dd6adc7a67f0"
+    },
+    "250RA(2)": {
+      "start": 561,
+      "end": 732,
+      "sha256": "54d90437b0c8f511be47461d5a26b8db566b4de4f281e8df95b9a19e0b29a614"
+    },
+    "250RA(3)": {
+      "start": 733,
+      "end": 1198,
+      "sha256": "b1aed6abdebd408e9d6786f049c636546711bfd62df2aeec02ad63c15205f3e9"
+    },
+    "250RA(4)": {
+      "start": 1199,
+      "end": 1340,
+      "sha256": "1fe05a5e4a1dc28d240eca96e1031bc3e6f5b56058884a536b8b04981476441d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_aud_rep",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "qualifiedTeamMember",
+        "positionToAnswer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifiedTeamMember"
+          },
+          {
+            "var": "positionToAnswer"
+          }
+        ]
+      },
+      "review_note": "A representative must be a suitably qualified member of the audit team and able to answer audit questions.",
+      "passage_ids": [
+        "250RA(1)"
+      ]
+    },
+    {
+      "id": "corp_aud_individual_breach",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listed",
+        "individual",
+        "reportConsidered",
+        "attends",
+        "qualifiedRepresentation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "individual"
+          },
+          {
+            "var": "reportConsidered"
+          },
+          {
+            "not": {
+              "var": "attends"
+            }
+          },
+          {
+            "not": {
+              "var": "qualifiedRepresentation"
+            }
+          }
+        ]
+      },
+      "review_note": "An individual auditor contravenes if neither attending nor arranging qualified representation at the relevant AGM.",
+      "passage_ids": [
+        "250RA(1)"
+      ]
+    },
+    {
+      "id": "corp_aud_lead_breach",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "listed",
+        "firmOrCompany",
+        "lead",
+        "reportConsidered",
+        "qualifiedRepresentation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "firmOrCompany"
+          },
+          {
+            "var": "lead"
+          },
+          {
+            "var": "reportConsidered"
+          },
+          {
+            "not": {
+              "var": "qualifiedRepresentation"
+            }
+          }
+        ]
+      },
+      "review_note": "A lead auditor for a firm or company contravenes if not represented by a qualified person at the relevant AGM.",
+      "passage_ids": [
+        "250RA(3)"
+      ]
+    }
+  ]
+}

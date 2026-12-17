@@ -1,0 +1,111 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250T",
+  "provision_key": "v3:bdb6e36312d864b2bf8587f82bd864e1859f1ee8b549fddc28b358cff84d17a7",
+  "provision_sha256": "3d0b792f039eafea8143b01e1e8e627e18ffb199905d8dfb0a637406bbd47d26",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250T(1)": {
+      "start": 45,
+      "end": 876,
+      "sha256": "e8011dcfafbe14c9a1bbb4c3bf180e6cb791f41d7bf854e63a117c0a81bbe84b"
+    },
+    "250T(2)": {
+      "start": 877,
+      "end": 1018,
+      "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+    },
+    "250T(3)": {
+      "start": 1019,
+      "end": 1335,
+      "sha256": "99d728a6f8927cb12294801a3c4a8e18797df0766c6c9624352b7c6d12572a2e"
+    },
+    "250T(4)": {
+      "start": 1336,
+      "end": 1485,
+      "sha256": "483fb7f7f8a719cd8588114533a7e9d2db47f7ada67e066fa8b9bc986163ba9f"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_aud_question_opportunity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "auditorOrRepresentativePresent",
+        "reasonableOpportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "auditorOrRepresentativePresent"
+          },
+          {
+            "var": "reasonableOpportunity"
+          }
+        ]
+      },
+      "review_note": "Where the auditor or representative attends, the chair must allow reasonable opportunities under subsection (1).",
+      "passage_ids": [
+        "250T(1)"
+      ]
+    },
+    {
+      "id": "corp_aud_table",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "auditorOrRepresentativePresent",
+        "writtenAnswerPrepared",
+        "questionUnder250PA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "auditorOrRepresentativePresent"
+          },
+          {
+            "var": "writtenAnswerPrepared"
+          },
+          {
+            "var": "questionUnder250PA"
+          }
+        ]
+      },
+      "review_note": "The chair may permit tabling a prepared written answer to a section 250PA question when the auditor or representative attends.",
+      "passage_ids": [
+        "250T(3)"
+      ]
+    },
+    {
+      "id": "corp_aud_answer_available",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "listed",
+        "answerTabled",
+        "reasonablyAvailableAsap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "answerTabled"
+          },
+          {
+            "var": "reasonablyAvailableAsap"
+          }
+        ]
+      },
+      "review_note": "The listed company must make a tabled written answer reasonably available as soon as practicable after the AGM.",
+      "passage_ids": [
+        "250T(4)"
+      ]
+    }
+  ]
+}

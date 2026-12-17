@@ -1,0 +1,357 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250R",
+  "provision_key": "v3:389edd92260cc257889dd228d04042f55d3d3bfd078a96373ea45f0c7aa90baa",
+  "provision_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250R(1)": {
+      "start": 21,
+      "end": 418,
+      "sha256": "83c5234305dd474e2188e8109323090a760d117d2394e0c355182b7c5f8239e3"
+    },
+    "250R(2)": {
+      "start": 419,
+      "end": 648,
+      "sha256": "e68f2c3b8ffb49ffdf802b71d23fbda670df8dc38b373c5b1e1637e05a64be30"
+    },
+    "250R(3)": {
+      "start": 649,
+      "end": 829,
+      "sha256": "cf2d9b6f330e46e1383a849c058e8efd0599d92c24b2a758c8f0b2ce6c8a1f1a"
+    },
+    "250R(4)": {
+      "start": 830,
+      "end": 1107,
+      "sha256": "3913512e2eb81f2ae50f211a4e2fc6953a0629ac6187494609a12f29544d0371"
+    },
+    "250R(5)": {
+      "start": 1108,
+      "end": 1842,
+      "sha256": "661dee6ecf8a5f481d056bb6d6b61f921cbcfef4c722f603467a96563ae5f7bd"
+    },
+    "250R(6)": {
+      "start": 1843,
+      "end": 2297,
+      "sha256": "2a9a1e2722aa2ed7a5e4d0f3d41fa73322ecd666bcca867e3496a1b459778f62"
+    },
+    "250R(7)": {
+      "start": 2298,
+      "end": 2591,
+      "sha256": "52c8da4289aba3cc523fec1ee31fef5f188d822cd2f564721fb5ed4f601c0b3a"
+    },
+    "250R(8)": {
+      "start": 2592,
+      "end": 3041,
+      "sha256": "75819fae29ba0766648e137d4c3d520fa909697c207bd24b49a5f3def90524bf"
+    },
+    "250R(9)": {
+      "start": 3042,
+      "end": 3372,
+      "sha256": "906a05d5613c7d09fd30052ddf83115686bad70a8ce8831199f9c916194f7865"
+    },
+    "250R(10)": {
+      "start": 3373,
+      "end": 3623,
+      "sha256": "61cbac2ca12b3268a51255d175bab5820f38e9f8005eab9c8ee24d2166f7c713"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_rem_business",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listedBusinessType"
+      ],
+      "formula": {
+        "var": "listedBusinessType"
+      },
+      "review_note": "The listed categories may be AGM business even if not in the notice. The list is non-exhaustive.",
+      "passage_ids": [
+        "250R(1)"
+      ]
+    },
+    {
+      "id": "corp_rem_put",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listed",
+        "agm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "agm"
+          }
+        ]
+      },
+      "review_note": "A listed company must put the remuneration adoption resolution at its AGM.",
+      "passage_ids": [
+        "250R(2)"
+      ]
+    },
+    {
+      "id": "corp_rem_advisory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "resolutionUnder2"
+      ],
+      "formula": {
+        "var": "resolutionUnder2"
+      },
+      "review_note": "The adoption vote is advisory and does not bind directors or the company.",
+      "passage_ids": [
+        "250R(3)"
+      ]
+    },
+    {
+      "id": "corp_rem_restricted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "includedKmp",
+        "closelyRelated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "includedKmp"
+          },
+          {
+            "var": "closelyRelated"
+          }
+        ]
+      },
+      "review_note": "The voting restriction covers included key management personnel and closely related parties.",
+      "passage_ids": [
+        "250R(4)"
+      ]
+    },
+    {
+      "id": "corp_rem_proxy_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "voterRestricted",
+        "asProxy",
+        "onBehalfRestricted",
+        "writtenDirection",
+        "chair",
+        "undirected",
+        "expressRemunerationAuthority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "voterRestricted"
+          },
+          {
+            "var": "asProxy"
+          },
+          {
+            "not": {
+              "var": "onBehalfRestricted"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "writtenDirection"
+              },
+              {
+                "and": [
+                  {
+                    "var": "chair"
+                  },
+                  {
+                    "var": "undirected"
+                  },
+                  {
+                    "var": "expressRemunerationAuthority"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A restricted voter may act as proxy only off behalf of a restricted person and with a written direction or the specified chair authorisation.",
+      "passage_ids": [
+        "250R(5)"
+      ]
+    },
+    {
+      "id": "corp_rem_asic",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "writtenDeclaration",
+        "satisfiedNoUnfairPrejudice",
+        "resolutionOrEntityWithinScope"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenDeclaration"
+          },
+          {
+            "var": "satisfiedNoUnfairPrejudice"
+          },
+          {
+            "var": "resolutionOrEntityWithinScope"
+          }
+        ]
+      },
+      "review_note": "An ASIC written declaration requires satisfaction of no unfair prejudice and must cover the resolution or specified entity and vote.",
+      "passage_ids": [
+        "250R(6)"
+      ]
+    },
+    {
+      "id": "corp_rem_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "byOrOnBehalfRestricted",
+        "proxyException",
+        "asicDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "byOrOnBehalfRestricted"
+          },
+          {
+            "not": {
+              "var": "proxyException"
+            }
+          },
+          {
+            "not": {
+              "var": "asicDeclaration"
+            }
+          }
+        ]
+      },
+      "review_note": "The subsection (4) prohibition applies to votes by or on behalf of restricted persons unless an applicable exception or declaration applies.",
+      "passage_ids": [
+        "250R(4)"
+      ]
+    },
+    {
+      "id": "corp_rem_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "personRestricted",
+        "voteByOrOnBehalfPerson",
+        "voteContravenes4"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personRestricted"
+          },
+          {
+            "var": "voteByOrOnBehalfPerson"
+          },
+          {
+            "var": "voteContravenes4"
+          }
+        ]
+      },
+      "review_note": "A restricted person contravenes subsection (7) if a vote is cast by or on their behalf contrary to (4), regardless of passage.",
+      "passage_ids": [
+        "250R(7)"
+      ]
+    },
+    {
+      "id": "corp_rem_ignored",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "contravenes4",
+        "ordinaryPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contravenes4"
+          },
+          {
+            "var": "ordinaryPurpose"
+          }
+        ]
+      },
+      "review_note": "A prohibited vote is deemed uncast for purposes other than the exceptions listed in subsection (8).",
+      "passage_ids": [
+        "250R(8)"
+      ]
+    },
+    {
+      "id": "corp_rem_on_behalf",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "asProxy",
+        "otherwiseOnBehalf",
+        "powerToVote",
+        "powerToExerciseOrControl"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "asProxy"
+          },
+          {
+            "var": "otherwiseOnBehalf"
+          },
+          {
+            "var": "powerToVote"
+          },
+          {
+            "var": "powerToExerciseOrControl"
+          }
+        ]
+      },
+      "review_note": "Subsection (9) includes proxy, other representation and specified voting powers.",
+      "passage_ids": [
+        "250R(9)"
+      ]
+    },
+    {
+      "id": "corp_rem_priority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "coveredProvision",
+        "part11ALimitsPriority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProvision"
+          },
+          {
+            "not": {
+              "var": "part11ALimitsPriority"
+            }
+          }
+        ]
+      },
+      "review_note": "The priority of subsections (4)–(9) over other laws and the constitution is subject to Part 1.1A. The effect of that Part is supplied.",
+      "passage_ids": [
+        "250R(10)"
+      ]
+    }
+  ]
+}

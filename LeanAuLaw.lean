@@ -377,3 +377,5 @@ import LeanAuLaw.Commonwealth.MemberVoting
 import LeanAuLaw.Commonwealth.PollProcedure
 
 import LeanAuLaw.Commonwealth.AnnualGeneralMeetings
+
+import LeanAuLaw.Commonwealth.AGMParticipation

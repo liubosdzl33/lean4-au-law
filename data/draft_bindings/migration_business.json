@@ -1,0 +1,232 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-134-2.json",
+      "reviewed_rule": "migration_business_effort_bar_s134",
+      "variables": [
+        "ownership",
+        "management",
+        "continuing"
+      ],
+      "candidate_bindings": {
+        "genuine_effort_ownership_interest": {
+          "var": "ownership"
+        },
+        "genuine_effort_skills_participation": {
+          "var": "management"
+        },
+        "intends_continue_genuine_efforts": {
+          "var": "continuing"
+        }
+      },
+      "reviewed_bindings": {
+        "genuineOwnershipEffort": {
+          "var": "ownership"
+        },
+        "genuineManagementEffort": {
+          "var": "management"
+        },
+        "intendsContinueEfforts": {
+          "var": "continuing"
+        }
+      },
+      "assumptions": "Effort means the Minister is satisfied of the relevant genuine effort. This compares the subsection (2) bar only."
+    },
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-134-3a.json",
+      "reviewed_rule": "migration_business_investment_s134",
+      "variables": [
+        "ceased",
+        "within",
+        "satisfied"
+      ],
+      "candidate_bindings": {
+        "investment_ceased": {
+          "var": "ceased"
+        },
+        "within_3_years": {
+          "var": "within"
+        },
+        "minister_satisfied": {
+          "var": "satisfied"
+        }
+      },
+      "reviewed_bindings": {
+        "investmentLinked": true,
+        "familyVisa": false,
+        "holderCeasedRelevantInvestment": {
+          "and": [
+            {
+              "var": "ceased"
+            },
+            {
+              "var": "satisfied"
+            }
+          ]
+        },
+        "withinThreeYearsOfInvestment": {
+          "var": "within"
+        }
+      },
+      "assumptions": "The visa is investment-linked and is not a family visa. Cessation concerns the relevant investment held at grant."
+    },
+    {
+      "candidate": "reports/candidates/migration_business_retry/migration-business-134-4-retry.json",
+      "reviewed_rule": "migration_business_family_trigger_s134",
+      "variables": [
+        "primary",
+        "membership",
+        "counterfactual"
+      ],
+      "candidate_bindings": {
+        "minister_cancels_visa": {
+          "var": "primary"
+        },
+        "other_person_family_member": {
+          "var": "membership"
+        },
+        "other_person_would_not_have_visa": {
+          "var": "counterfactual"
+        }
+      },
+      "reviewed_bindings": {
+        "primaryCancelledUnder1Or3A": {
+          "var": "primary"
+        },
+        "familyBusinessVisa": true,
+        "familyMembershipNowOrPast": {
+          "var": "membership"
+        },
+        "wouldNotHoldButForFamily": {
+          "var": "counterfactual"
+        }
+      },
+      "assumptions": "The other person holds a business visa. Primary cancellation is under subsection (1) or (3A). Hardship and procedure are separate."
+    },
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-134-9.json",
+      "reviewed_rule": "migration_business_notice_limit_s134",
+      "variables": [
+        "notice",
+        "inAustralia",
+        "entered",
+        "grantWindow",
+        "entryWindow"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "holder_in_australia_first_granted": {
+          "var": "inAustralia"
+        },
+        "holder_entered_australia_after_first_granted": {
+          "var": "entered"
+        }
+      },
+      "reviewed_bindings": {
+        "notice135Given": {
+          "var": "notice"
+        },
+        "withinThreeYearsFromFirstGrant": {
+          "var": "grantWindow"
+        },
+        "withinThreeYearsFromFirstEntry": {
+          "var": "entryWindow"
+        },
+        "inAustraliaAtFirstGrant": {
+          "var": "inAustralia"
+        }
+      },
+      "assumptions": "EntryWindow implies entry occurred. Notice is under section 135. The draft has no separate three-year timing test.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "entryWindow"
+            }
+          },
+          {
+            "var": "entered"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-135-4.json",
+      "reviewed_rule": "migration_business_stop_s135",
+      "variables": [
+        "late",
+        "noDecision"
+      ],
+      "candidate_bindings": {
+        "notice_ends_after_134_9": {
+          "var": "late"
+        },
+        "minister_has_not_decided_within_90_days": {
+          "var": "noDecision"
+        }
+      },
+      "reviewed_bindings": {
+        "noticePeriodEndsAfterThreeYears": {
+          "var": "late"
+        },
+        "noDecisionAtEndOf90Days": {
+          "var": "noDecision"
+        }
+      },
+      "assumptions": "The 90 days commence at the time specified in the notice."
+    },
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-137-3.json",
+      "reviewed_rule": "migration_business_info_limit_s137",
+      "variables": [
+        "inAustralia",
+        "grantWindow",
+        "entryWindow"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "holder_in_australia_first_granted": {
+          "var": "inAustralia"
+        },
+        "first_granted_date": {
+          "var": "grantWindow"
+        },
+        "first_entry_date_after_granted": {
+          "var": "entryWindow"
+        }
+      },
+      "reviewed_bindings": {
+        "inAustraliaAtFirstGrant": {
+          "var": "inAustralia"
+        },
+        "withinThreeYearsFromFirstGrant": {
+          "var": "grantWindow"
+        },
+        "withinThreeYearsFromFirstEntry": {
+          "var": "entryWindow"
+        }
+      },
+      "assumptions": "A notice is given. The candidate date inputs are interpreted as membership in the corresponding three-year windows."
+    },
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-137-7a.json",
+      "reviewed_rule": "migration_business_info_excuse_s137",
+      "variables": [
+        "excuse"
+      ],
+      "candidate_bindings": {
+        "reasonable_excuse": {
+          "var": "excuse"
+        }
+      },
+      "reviewed_bindings": {
+        "reasonableExcuse": {
+          "var": "excuse"
+        }
+      },
+      "assumptions": "The comparison concerns the reasonable-excuse exception alone."
+    }
+  ]
+}

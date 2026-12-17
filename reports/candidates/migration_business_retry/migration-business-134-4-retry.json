@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:01:41.379152+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "134",
+  "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas",
+  "extractor_version": 5,
+  "provision_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+  "focus": "4",
+  "focus_span": {
+    "start": 2966,
+    "end": 3464,
+    "sha256": "36b3c021e1c25c018df1946e13493566246ac5d35bee8098c33b74c3c17ad881"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express only the subsection 134(4) family cancellation trigger, with the primary cancellation, family membership and counterfactual visa conditions. Name the rule draft_migration_business_134_4_retry.",
+  "usage": {
+    "elapsed_ms": 2307.47,
+    "prompt_sha256": "d9800a7d661dac36b87823cc279953edcaad6310e4a105a66c0649321ec4c321",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 468,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 218,
+    "load_duration_ns": 126506097
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2307.47,
+        "prompt_sha256": "d9800a7d661dac36b87823cc279953edcaad6310e4a105a66c0649321ec4c321",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 468,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 218,
+        "load_duration_ns": 126506097
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_business_134_4_retry",
+    "meaning": "true means the Minister must cancel the other person’s business permit or business visa",
+    "inputs": [
+      "minister_cancels_visa",
+      "other_person_family_member",
+      "other_person_would_not_have_visa"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_cancels_visa",
+          "value": true
+        },
+        {
+          "input": "other_person_family_member",
+          "value": true
+        },
+        {
+          "input": "other_person_would_not_have_visa",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model the application of subsection (5) and section 135",
+      "does not model the specific conditions of subsection (1) or (3A)",
+      "does not model the definition of 'family unit'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "minister_cancels_visa"
+      },
+      {
+        "var": "other_person_family_member"
+      },
+      {
+        "var": "other_person_would_not_have_visa"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2966,
+    "end": 3463,
+    "sha256": "48b786719959e89d3d911fc83bc9e655308ad8c909ae15ef5c19fc4801f273a8"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

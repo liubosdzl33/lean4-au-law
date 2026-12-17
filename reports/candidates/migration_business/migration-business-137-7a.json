@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:01:17.785912+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "137",
+  "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas",
+  "extractor_version": 5,
+  "provision_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+  "focus": "7A",
+  "focus_span": {
+    "start": 1952,
+    "end": 2164,
+    "sha256": "e42c4240fdbf564ca0ababf4a7f983b5e644f336ee4a20aa45de048d08b75e00"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What exception applies to the information offence? Name the rule draft_migration_business_137_7a.",
+  "usage": {
+    "elapsed_ms": 1513.16,
+    "prompt_sha256": "7159977c5825df4198c98d82c4f599642ce5db7a901dc3f860f236c8d1765e2a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 376,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 129,
+    "load_duration_ns": 136192079
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1513.16,
+        "prompt_sha256": "7159977c5825df4198c98d82c4f599642ce5db7a901dc3f860f236c8d1765e2a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 376,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 129,
+        "load_duration_ns": 136192079
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_business_137_7a",
+    "meaning": "true means the exception applies when the person has a reasonable excuse",
+    "inputs": [
+      "reasonable_excuse"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonable_excuse",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the definition of 'reasonable excuse' is not modeled",
+      "the evidential burden is not modeled",
+      "the interaction with other subsections is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "reasonable_excuse"
+  },
+  "evidence_span": {
+    "start": 1952,
+    "end": 2025,
+    "sha256": "b9567dfc815949ca1501d7fddbb9b43934a915506e1f938742a378d83f483dd9"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

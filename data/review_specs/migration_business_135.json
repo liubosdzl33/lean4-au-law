@@ -1,0 +1,160 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "135",
+  "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+  "provision_sha256": "bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "135": {
+      "start": 0,
+      "end": 1230,
+      "sha256": "bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248"
+    },
+    "135(1)": {
+      "start": 61,
+      "end": 511,
+      "sha256": "15ff7b6277ff35f7e9ce4a1c70f451b696ed2ca4b68c1009b07162b8017b0619"
+    },
+    "135(2)": {
+      "start": 511,
+      "end": 613,
+      "sha256": "3c494a511ecc1f7c36c73879f8e5ca7b3e17bb47e101d2470b4e5674c4008512"
+    },
+    "135(3)": {
+      "start": 613,
+      "end": 682,
+      "sha256": "20ba2c70869d10ccc604244cc801840de50202daa2ecf19e4a06eda64383241c"
+    },
+    "135(4)": {
+      "start": 682,
+      "end": 1022,
+      "sha256": "e98382c307ec117418f7e4358b6a57b335883332c74d5d079fa849de37c85437"
+    },
+    "135(5)": {
+      "start": 1022,
+      "end": 1153,
+      "sha256": "38c09bac04451be551479c2a283697c4610ba074f7e91934fa5bd854cb2f6d28"
+    },
+    "135(6)": {
+      "start": 1153,
+      "end": 1230,
+      "sha256": "32805acdb1f95d4bc4f57c197552e05a183029855f44eaa1d70c7a696e19ee77"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_business_prior_notice_s135",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "beforeCancellationUnder1_3AOr4",
+        "writtenNotice",
+        "proposalStated",
+        "invitationGiven",
+        "correctPeriod",
+        "prescribedMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeCancellationUnder1_3AOr4"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "proposalStated"
+          },
+          {
+            "var": "invitationGiven"
+          },
+          {
+            "var": "correctPeriod"
+          },
+          {
+            "var": "prescribedMethod"
+          }
+        ]
+      },
+      "review_note": "Before cancellation under the listed routes, written notice states the proposal and invites representations in the applicable 28- or 70-day period, given in the prescribed way.",
+      "passage_ids": [
+        "135(1)"
+      ]
+    },
+    {
+      "id": "migration_business_representations_s135",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "representationsMade",
+        "dueConsiderationGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representationsMade"
+          },
+          {
+            "var": "dueConsiderationGiven"
+          }
+        ]
+      },
+      "review_note": "The Minister must give due consideration to any representations. The rule records compliance where representations are made.",
+      "passage_ids": [
+        "135(3)"
+      ]
+    },
+    {
+      "id": "migration_business_stop_s135",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "noticePeriodEndsAfterThreeYears",
+        "noDecisionAtEndOf90Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticePeriodEndsAfterThreeYears"
+          },
+          {
+            "var": "noDecisionAtEndOf90Days"
+          }
+        ]
+      },
+      "review_note": "If the notice period ends after the section 134(9) period and no decision is made by the end of 90 days from the specified time, the Minister must not proceed.",
+      "passage_ids": [
+        "135(4)"
+      ]
+    },
+    {
+      "id": "migration_business_no_proceed_notice_s135",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "decidedNotProceed",
+        "writtenNotice",
+        "prescribedMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decidedNotProceed"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "prescribedMethod"
+          }
+        ]
+      },
+      "review_note": "A decision not to proceed requires written notice to the holder in the prescribed way.",
+      "passage_ids": [
+        "135(5)"
+      ]
+    }
+  ]
+}

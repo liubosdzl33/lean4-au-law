@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "136",
+  "provision_key": "v3:e45f1a1118bbb2e4fc599e4b715012008b13b53a2ad83bf7816a34fa9a01764e",
+  "provision_sha256": "b52a9c9a006d9f21f12ab5733dc085c1f3d730d9cbe12f8eb21da77e41a0cb9a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "136": {
+      "start": 0,
+      "end": 140,
+      "sha256": "b52a9c9a006d9f21f12ab5733dc085c1f3d730d9cbe12f8eb21da77e41a0cb9a"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_business_review_s136",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "decisionUnder1_3AOr4"
+      ],
+      "formula": {
+        "var": "decisionUnder1_3AOr4"
+      },
+      "review_note": "An application may be made to the ART for review of a decision under section 134(1), (3A) or (4).",
+      "passage_ids": [
+        "136"
+      ]
+    }
+  ]
+}

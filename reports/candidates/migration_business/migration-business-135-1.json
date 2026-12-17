@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:00:59.692206+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "135",
+  "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa",
+  "extractor_version": 5,
+  "provision_sha256": "bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248",
+  "focus": "1",
+  "focus_span": {
+    "start": 61,
+    "end": 511,
+    "sha256": "15ff7b6277ff35f7e9ce4a1c70f451b696ed2ca4b68c1009b07162b8017b0619"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What notice and representation periods are required before cancellation? Name the rule draft_migration_business_135_1.",
+  "usage": {
+    "elapsed_ms": 1736.42,
+    "prompt_sha256": "8fd50a5ba6fa89d30b5c03bcce96f5dfa47e93b70181ab664514fe3824e3ecf6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 437,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 161,
+    "load_duration_ns": 132693358
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1736.42,
+        "prompt_sha256": "8fd50a5ba6fa89d30b5c03bcce96f5dfa47e93b70181ab664514fe3824e3ecf6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 437,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 132693358
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_business_135_1",
+    "meaning": "true means the notice and representation period is satisfied for cancellation",
+    "inputs": [
+      "notice_given",
+      "representation_period_met"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "representation_period_met",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4, L5",
+    "limitations": [
+      "does not model the content of the notice",
+      "does not model the specific circumstances of when the notice is given in or outside Australia",
+      "does not model the content of the representations made"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "representation_period_met"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 61,
+    "end": 510,
+    "sha256": "1d9cc023c20be46ae2dc72c90e115da3d3da9cd786def00df7df564984d2eda8"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

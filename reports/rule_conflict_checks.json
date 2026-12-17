@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "1775328cae2da7a0c086597715d51016b74062097fc2adb89ef939a6f97faed7",
+  "scenarios_sha256": "964a85f09262cdfbe0d2f08cfb0af2eae21ee360f4d208ed8f3877e9be4ddcc8",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -13633,6 +13633,144 @@
           "source_key": "migration-act-1958",
           "provision": "129",
           "sha256": "a1fdecb7c28e5e839edf0981b231cf250043a160783103512f20fe7bf90d3033"
+        }
+      ]
+    },
+    {
+      "id": "business-134-effort-bar",
+      "interpretation": "The ordinary cancellation route is unavailable when all genuine-effort findings hold.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 49,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_business_effort_bar_s134",
+          "source_key": "migration-act-1958",
+          "provision": "134",
+          "sha256": "3a75d44da161b9c0974d35f034873794c3773c89485cfb3b6a286acf85b92f50"
+        },
+        {
+          "id": "migration_business_ground_s134",
+          "source_key": "migration-act-1958",
+          "provision": "134",
+          "sha256": "6e9cae18679622ab7c5e3a7226fb7092c7e86d5df884c0ac637def2fedf68370"
+        },
+        {
+          "id": "migration_business_scope_s134",
+          "source_key": "migration-act-1958",
+          "provision": "134",
+          "sha256": "bb3921fd3bbd01a163e7d361294e31620cbd4e1f1d4d7a45b6de5f938220265f"
+        }
+      ]
+    },
+    {
+      "id": "business-134-family-hardship",
+      "interpretation": "Extreme hardship bars a dependent cancellation under subsection 134(4).",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_business_family_trigger_s134",
+          "source_key": "migration-act-1958",
+          "provision": "134",
+          "sha256": "c9bd4b5dfc30c2e251d1d19b27bba1322babc65a66bacbde8ba8213b76d7eabe"
+        },
+        {
+          "id": "migration_business_hardship_bar_s134",
+          "source_key": "migration-act-1958",
+          "provision": "134",
+          "sha256": "1b2716468eeba18f5407bd7181b766a41aa46a4754b55a0f4a39fa05c1914d1d"
+        }
+      ]
+    },
+    {
+      "id": "business-135-stop",
+      "interpretation": "The section 135(4) stop prevents proceeding even if the notice was timely.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_business_stop_s135",
+          "source_key": "migration-act-1958",
+          "provision": "135",
+          "sha256": "bca798af5afa4d3ab9ac842551eccd72125751a83c2b4e3b9523e615bd64d6f1"
+        }
+      ]
+    },
+    {
+      "id": "business-137-excuse",
+      "interpretation": "A reasonable excuse excludes the section 137(7) offence screen.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_business_info_excuse_s137",
+          "source_key": "migration-act-1958",
+          "provision": "137",
+          "sha256": "d95b061c7cee23e0b20e3edb0f9beb02043211d34d843ac4025f177d5c3d3aba"
+        },
+        {
+          "id": "migration_business_info_offence_s137",
+          "source_key": "migration-act-1958",
+          "provision": "137",
+          "sha256": "3dd709d066bdd84726614f1a29bad6668ce938884f26b765a96b38f4bf145f4d"
+        }
+      ]
+    },
+    {
+      "id": "business-134-investment-family-exclusion",
+      "interpretation": "The investment-linked route excludes family member visas.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_business_investment_s134",
+          "source_key": "migration-act-1958",
+          "provision": "134",
+          "sha256": "39d8de4edf5dbfa227bafd15cf04f6dada4c7905b354ea1df4e0eb29c9b516a3"
+        }
+      ]
+    },
+    {
+      "id": "business-134-late-notice",
+      "interpretation": "When the first grant occurred in Australia the grant-based three-year limit applies.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_business_notice_limit_s134",
+          "source_key": "migration-act-1958",
+          "provision": "134",
+          "sha256": "e9c42e86efcaf01c0344eb7963790d06c4f647712b0d1e80ebcc0c945cd56e2f"
         }
       ]
     }

@@ -268,3 +268,6 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/migration_revocation.json --output reports/migration_revocation_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/migration_revocation_checkpoint.json,reports/candidates/migration_revocation --output reports/migration_revocation_usage.json --check
           for candidate in reports/candidates/migration_revocation/*.lean; do lake env lean "$candidate"; done
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/migration_business.json --output reports/migration_business_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/migration_business_checkpoint.json,reports/candidates/migration_business --batch reports/migration_business_retry_checkpoint.json,reports/candidates/migration_business_retry --output reports/migration_business_usage.json --check
+          for candidate in reports/candidates/migration_business/*.lean reports/candidates/migration_business_retry/*.lean; do lake env lean "$candidate"; done

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:00:22.253322+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "134",
+  "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas",
+  "extractor_version": 5,
+  "provision_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+  "focus": "1",
+  "focus_span": {
+    "start": 35,
+    "end": 746,
+    "sha256": "72f01d47eac8562a8e0c83b00acade3b8f3a72d33bbf377e6ee029c2dd62b423"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may an ordinary business visa be cancelled? Name the rule draft_migration_business_134_1.",
+  "usage": {
+    "elapsed_ms": 1699.37,
+    "prompt_sha256": "1a73bcb4417bd0ec14f9b38643ce54a5370c9b9f6b0c83506dba03b8b41a81cb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 495,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 152,
+    "load_duration_ns": 131954435
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1699.37,
+        "prompt_sha256": "1a73bcb4417bd0ec14f9b38643ce54a5370c9b9f6b0c83506dba03b8b41a81cb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 495,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 131954435
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_business_134_1",
+    "meaning": "true means the visa may be cancelled",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the holder must not have obtained a substantial ownership interest in an eligible business in Australia",
+      "the holder must not be utilising his or her skills in actively participating at a senior level in the day-to-day management of that business",
+      "the holder must not intend to continue to hold a substantial ownership interest and utilise his or her skills in actively participating at a senior level in the day-to-day management of an eligible business in Australia"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 35,
+    "end": 280,
+    "sha256": "e7c569aac745af99da75eaad1ac1c288b6edf255ddba6ab01c9660a8b8d53e29"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

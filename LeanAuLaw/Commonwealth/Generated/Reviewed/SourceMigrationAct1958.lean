@@ -5495,6 +5495,615 @@ theorem migration_revoke_variation_s133_depends_on_subjectToSubsection1 :
 theorem migration_revoke_variation_s133_rejecting_assignment :
     migration_revoke_variation_s133 false false = false := rfl
 
+/- Reviewed on 2026-12-17. The ordinary business cancellation route excludes established-business, investment-linked and family member visas.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_scope_s134 (businessVisa establishedVisa investmentLinked familyVisa : Bool) : Bool :=
+  (businessVisa && (!establishedVisa) && (!investmentLinked) && (!familyVisa))
+theorem migration_business_scope_s134_satisfying_assignment :
+    migration_business_scope_s134 true false false false = true := rfl
+theorem migration_business_scope_s134_depends_on_businessVisa :
+    (migration_business_scope_s134 false false false false = false) ∧
+      migration_business_scope_s134 true false false false = true := by constructor <;> rfl
+theorem migration_business_scope_s134_depends_on_establishedVisa :
+    (migration_business_scope_s134 true false false false = true) ∧
+      migration_business_scope_s134 true true false false = false := by constructor <;> rfl
+theorem migration_business_scope_s134_depends_on_investmentLinked :
+    (migration_business_scope_s134 true false false false = true) ∧
+      migration_business_scope_s134 true false true false = false := by constructor <;> rfl
+theorem migration_business_scope_s134_depends_on_familyVisa :
+    (migration_business_scope_s134 true false false false = true) ∧
+      migration_business_scope_s134 true false false true = false := by constructor <;> rfl
+theorem migration_business_scope_s134_rejecting_assignment :
+    migration_business_scope_s134 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister must be satisfied of at least one paragraph (1) ground. The final input denotes lack of intention to continue both required activities.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_ground_s134 (noSubstantialOwnership noSeniorManagement noIntentContinueBoth : Bool) : Bool :=
+  (noSubstantialOwnership || noSeniorManagement || noIntentContinueBoth)
+theorem migration_business_ground_s134_satisfying_assignment :
+    migration_business_ground_s134 false false true = true := rfl
+theorem migration_business_ground_s134_depends_on_noSubstantialOwnership :
+    (migration_business_ground_s134 false false false = false) ∧
+      migration_business_ground_s134 true false false = true := by constructor <;> rfl
+theorem migration_business_ground_s134_depends_on_noSeniorManagement :
+    (migration_business_ground_s134 false false false = false) ∧
+      migration_business_ground_s134 false true false = true := by constructor <;> rfl
+theorem migration_business_ground_s134_depends_on_noIntentContinueBoth :
+    (migration_business_ground_s134 false false false = false) ∧
+      migration_business_ground_s134 false false true = true := by constructor <;> rfl
+theorem migration_business_ground_s134_rejecting_assignment :
+    migration_business_ground_s134 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. All three findings in subsection (2) prohibit cancellation under subsection (1).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_effort_bar_s134 (genuineOwnershipEffort genuineManagementEffort intendsContinueEfforts : Bool) : Bool :=
+  (genuineOwnershipEffort && genuineManagementEffort && intendsContinueEfforts)
+theorem migration_business_effort_bar_s134_satisfying_assignment :
+    migration_business_effort_bar_s134 true true true = true := rfl
+theorem migration_business_effort_bar_s134_depends_on_genuineOwnershipEffort :
+    (migration_business_effort_bar_s134 false true true = false) ∧
+      migration_business_effort_bar_s134 true true true = true := by constructor <;> rfl
+theorem migration_business_effort_bar_s134_depends_on_genuineManagementEffort :
+    (migration_business_effort_bar_s134 true false true = false) ∧
+      migration_business_effort_bar_s134 true true true = true := by constructor <;> rfl
+theorem migration_business_effort_bar_s134_depends_on_intendsContinueEfforts :
+    (migration_business_effort_bar_s134 true true false = false) ∧
+      migration_business_effort_bar_s134 true true true = true := by constructor <;> rfl
+theorem migration_business_effort_bar_s134_rejecting_assignment :
+    migration_business_effort_bar_s134 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The investment-linked route excludes family member visas. The relevant holder or holders must have ceased holding the designated investment within three years of its being made.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_investment_s134 (investmentLinked familyVisa holderCeasedRelevantInvestment withinThreeYearsOfInvestment : Bool) : Bool :=
+  (investmentLinked && (!familyVisa) && holderCeasedRelevantInvestment && withinThreeYearsOfInvestment)
+theorem migration_business_investment_s134_satisfying_assignment :
+    migration_business_investment_s134 true false true true = true := rfl
+theorem migration_business_investment_s134_depends_on_investmentLinked :
+    (migration_business_investment_s134 false false true true = false) ∧
+      migration_business_investment_s134 true false true true = true := by constructor <;> rfl
+theorem migration_business_investment_s134_depends_on_familyVisa :
+    (migration_business_investment_s134 true false true true = true) ∧
+      migration_business_investment_s134 true true true true = false := by constructor <;> rfl
+theorem migration_business_investment_s134_depends_on_holderCeasedRelevantInvestment :
+    (migration_business_investment_s134 true false false true = false) ∧
+      migration_business_investment_s134 true false true true = true := by constructor <;> rfl
+theorem migration_business_investment_s134_depends_on_withinThreeYearsOfInvestment :
+    (migration_business_investment_s134 true false true false = false) ∧
+      migration_business_investment_s134 true false true true = true := by constructor <;> rfl
+theorem migration_business_investment_s134_rejecting_assignment :
+    migration_business_investment_s134 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) requires cancellation of the dependent business permit or visa when all family and counterfactual conditions hold, subject to subsections (5), (6) and section 135.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_family_trigger_s134 (primaryCancelledUnder1Or3A familyBusinessVisa familyMembershipNowOrPast wouldNotHoldButForFamily : Bool) : Bool :=
+  (primaryCancelledUnder1Or3A && familyBusinessVisa && familyMembershipNowOrPast && wouldNotHoldButForFamily)
+theorem migration_business_family_trigger_s134_satisfying_assignment :
+    migration_business_family_trigger_s134 true true true true = true := rfl
+theorem migration_business_family_trigger_s134_depends_on_primaryCancelledUnder1Or3A :
+    (migration_business_family_trigger_s134 false true true true = false) ∧
+      migration_business_family_trigger_s134 true true true true = true := by constructor <;> rfl
+theorem migration_business_family_trigger_s134_depends_on_familyBusinessVisa :
+    (migration_business_family_trigger_s134 true false true true = false) ∧
+      migration_business_family_trigger_s134 true true true true = true := by constructor <;> rfl
+theorem migration_business_family_trigger_s134_depends_on_familyMembershipNowOrPast :
+    (migration_business_family_trigger_s134 true true false true = false) ∧
+      migration_business_family_trigger_s134 true true true true = true := by constructor <;> rfl
+theorem migration_business_family_trigger_s134_depends_on_wouldNotHoldButForFamily :
+    (migration_business_family_trigger_s134 true true true false = false) ∧
+      migration_business_family_trigger_s134 true true true true = true := by constructor <;> rfl
+theorem migration_business_family_trigger_s134_rejecting_assignment :
+    migration_business_family_trigger_s134 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Extreme hardship prohibits the dependent business visa cancellation under subsection (4).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_hardship_bar_s134 (extremeHardship : Bool) : Bool :=
+  extremeHardship
+theorem migration_business_hardship_bar_s134_satisfying_assignment :
+    migration_business_hardship_bar_s134 true = true := rfl
+theorem migration_business_hardship_bar_s134_depends_on_extremeHardship :
+    (migration_business_hardship_bar_s134 false = false) ∧
+      migration_business_hardship_bar_s134 true = true := by constructor <;> rfl
+theorem migration_business_hardship_bar_s134_rejecting_assignment :
+    migration_business_hardship_bar_s134 false = false := rfl
+
+/- Reviewed on 2026-12-17. A subsection (4) cancellation is taken not to have occurred if the ART sets aside the relevant primary cancellation.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_setaside_s134 (cancelledUnder4 primaryDecisionSetAsideByART : Bool) : Bool :=
+  (cancelledUnder4 && primaryDecisionSetAsideByART)
+theorem migration_business_setaside_s134_satisfying_assignment :
+    migration_business_setaside_s134 true true = true := rfl
+theorem migration_business_setaside_s134_depends_on_cancelledUnder4 :
+    (migration_business_setaside_s134 false true = false) ∧
+      migration_business_setaside_s134 true true = true := by constructor <;> rfl
+theorem migration_business_setaside_s134_depends_on_primaryDecisionSetAsideByART :
+    (migration_business_setaside_s134 true false = false) ∧
+      migration_business_setaside_s134 true true = true := by constructor <;> rfl
+theorem migration_business_setaside_s134_rejecting_assignment :
+    migration_business_setaside_s134 false false = false := rfl
+
+/- Reviewed on 2026-12-17. A cancellation under this section requires written notice with reasons and the 28-day ART review statement. Subsection (7A) prescribes delivery.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_notice_s134 (cancelledUnderSection writtenNotice reasonIncluded reviewStatement28DaysAfterReceipt : Bool) : Bool :=
+  (cancelledUnderSection && writtenNotice && reasonIncluded && reviewStatement28DaysAfterReceipt)
+theorem migration_business_notice_s134_satisfying_assignment :
+    migration_business_notice_s134 true true true true = true := rfl
+theorem migration_business_notice_s134_depends_on_cancelledUnderSection :
+    (migration_business_notice_s134 false true true true = false) ∧
+      migration_business_notice_s134 true true true true = true := by constructor <;> rfl
+theorem migration_business_notice_s134_depends_on_writtenNotice :
+    (migration_business_notice_s134 true false true true = false) ∧
+      migration_business_notice_s134 true true true true = true := by constructor <;> rfl
+theorem migration_business_notice_s134_depends_on_reasonIncluded :
+    (migration_business_notice_s134 true true false true = false) ∧
+      migration_business_notice_s134 true true true true = true := by constructor <;> rfl
+theorem migration_business_notice_s134_depends_on_reviewStatement28DaysAfterReceipt :
+    (migration_business_notice_s134 true true true false = false) ∧
+      migration_business_notice_s134 true true true true = true := by constructor <;> rfl
+theorem migration_business_notice_s134_rejecting_assignment :
+    migration_business_notice_s134 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A section 135 notice must be given within the three-year period starting at first grant if in Australia then, otherwise first subsequent entry.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (9).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_notice_limit_s134 (notice135Given withinThreeYearsFromFirstGrant withinThreeYearsFromFirstEntry inAustraliaAtFirstGrant : Bool) : Bool :=
+  (notice135Given && ((inAustraliaAtFirstGrant && withinThreeYearsFromFirstGrant) || ((!inAustraliaAtFirstGrant) && withinThreeYearsFromFirstEntry)))
+theorem migration_business_notice_limit_s134_satisfying_assignment :
+    migration_business_notice_limit_s134 true false true false = true := rfl
+theorem migration_business_notice_limit_s134_depends_on_notice135Given :
+    (migration_business_notice_limit_s134 false false true false = false) ∧
+      migration_business_notice_limit_s134 true false true false = true := by constructor <;> rfl
+theorem migration_business_notice_limit_s134_depends_on_withinThreeYearsFromFirstGrant :
+    (migration_business_notice_limit_s134 true false false true = false) ∧
+      migration_business_notice_limit_s134 true true false true = true := by constructor <;> rfl
+theorem migration_business_notice_limit_s134_depends_on_withinThreeYearsFromFirstEntry :
+    (migration_business_notice_limit_s134 true false false false = false) ∧
+      migration_business_notice_limit_s134 true false true false = true := by constructor <;> rfl
+theorem migration_business_notice_limit_s134_depends_on_inAustraliaAtFirstGrant :
+    (migration_business_notice_limit_s134 true false true false = true) ∧
+      migration_business_notice_limit_s134 true false true true = false := by constructor <;> rfl
+theorem migration_business_notice_limit_s134_rejecting_assignment :
+    migration_business_notice_limit_s134 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The definition has three routes and a 17 February 1992 grant cutoff. Prescribed classes and kinds are supplied.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (10).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_visa_definition_s134 (businessSkillsClass prescribedClass transitionalProvision prescribedKind returnVisa formerOrCurrentBusinessPermitOrVisa grantedOnOrAfterCutoff : Bool) : Bool :=
+  (grantedOnOrAfterCutoff && ((businessSkillsClass && prescribedClass) || (transitionalProvision && prescribedKind) || (returnVisa && formerOrCurrentBusinessPermitOrVisa)))
+theorem migration_business_visa_definition_s134_satisfying_assignment :
+    migration_business_visa_definition_s134 false false false false true true true = true := rfl
+theorem migration_business_visa_definition_s134_depends_on_businessSkillsClass :
+    (migration_business_visa_definition_s134 false true false false false false true = false) ∧
+      migration_business_visa_definition_s134 true true false false false false true = true := by constructor <;> rfl
+theorem migration_business_visa_definition_s134_depends_on_prescribedClass :
+    (migration_business_visa_definition_s134 true false false false false false true = false) ∧
+      migration_business_visa_definition_s134 true true false false false false true = true := by constructor <;> rfl
+theorem migration_business_visa_definition_s134_depends_on_transitionalProvision :
+    (migration_business_visa_definition_s134 false false false true false false true = false) ∧
+      migration_business_visa_definition_s134 false false true true false false true = true := by constructor <;> rfl
+theorem migration_business_visa_definition_s134_depends_on_prescribedKind :
+    (migration_business_visa_definition_s134 false false true false false false true = false) ∧
+      migration_business_visa_definition_s134 false false true true false false true = true := by constructor <;> rfl
+theorem migration_business_visa_definition_s134_depends_on_returnVisa :
+    (migration_business_visa_definition_s134 false false false false false true true = false) ∧
+      migration_business_visa_definition_s134 false false false false true true true = true := by constructor <;> rfl
+theorem migration_business_visa_definition_s134_depends_on_formerOrCurrentBusinessPermitOrVisa :
+    (migration_business_visa_definition_s134 false false false false true false true = false) ∧
+      migration_business_visa_definition_s134 false false false false true true true = true := by constructor <;> rfl
+theorem migration_business_visa_definition_s134_depends_on_grantedOnOrAfterCutoff :
+    (migration_business_visa_definition_s134 false false false false true true false = false) ∧
+      migration_business_visa_definition_s134 false false false false true true true = true := by constructor <;> rfl
+theorem migration_business_visa_definition_s134_rejecting_assignment :
+    migration_business_visa_definition_s134 false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An eligible business is one the Minister reasonably believes results or will result in at least one listed Australian economic outcome.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (10).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_eligible_s134 (reasonableMinisterBelief internationalLinks employment exports importReplacement technology commercialCompetition : Bool) : Bool :=
+  (reasonableMinisterBelief && (internationalLinks || employment || exports || importReplacement || technology || commercialCompetition))
+theorem migration_business_eligible_s134_satisfying_assignment :
+    migration_business_eligible_s134 true false false false false false true = true := rfl
+theorem migration_business_eligible_s134_depends_on_reasonableMinisterBelief :
+    (migration_business_eligible_s134 false false false false false false true = false) ∧
+      migration_business_eligible_s134 true false false false false false true = true := by constructor <;> rfl
+theorem migration_business_eligible_s134_depends_on_internationalLinks :
+    (migration_business_eligible_s134 true false false false false false false = false) ∧
+      migration_business_eligible_s134 true true false false false false false = true := by constructor <;> rfl
+theorem migration_business_eligible_s134_depends_on_employment :
+    (migration_business_eligible_s134 true false false false false false false = false) ∧
+      migration_business_eligible_s134 true false true false false false false = true := by constructor <;> rfl
+theorem migration_business_eligible_s134_depends_on_exports :
+    (migration_business_eligible_s134 true false false false false false false = false) ∧
+      migration_business_eligible_s134 true false false true false false false = true := by constructor <;> rfl
+theorem migration_business_eligible_s134_depends_on_importReplacement :
+    (migration_business_eligible_s134 true false false false false false false = false) ∧
+      migration_business_eligible_s134 true false false false true false false = true := by constructor <;> rfl
+theorem migration_business_eligible_s134_depends_on_technology :
+    (migration_business_eligible_s134 true false false false false false false = false) ∧
+      migration_business_eligible_s134 true false false false false true false = true := by constructor <;> rfl
+theorem migration_business_eligible_s134_depends_on_commercialCompetition :
+    (migration_business_eligible_s134 true false false false false false false = false) ∧
+      migration_business_eligible_s134 true false false false false false true = true := by constructor <;> rfl
+theorem migration_business_eligible_s134_rejecting_assignment :
+    migration_business_eligible_s134 false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Before cancellation under the listed routes, written notice states the proposal and invites representations in the applicable 28- or 70-day period, given in the prescribed way.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248. -/
+def migration_business_prior_notice_s135 (beforeCancellationUnder1_3AOr4 writtenNotice proposalStated invitationGiven correctPeriod prescribedMethod : Bool) : Bool :=
+  (beforeCancellationUnder1_3AOr4 && writtenNotice && proposalStated && invitationGiven && correctPeriod && prescribedMethod)
+theorem migration_business_prior_notice_s135_satisfying_assignment :
+    migration_business_prior_notice_s135 true true true true true true = true := rfl
+theorem migration_business_prior_notice_s135_depends_on_beforeCancellationUnder1_3AOr4 :
+    (migration_business_prior_notice_s135 false true true true true true = false) ∧
+      migration_business_prior_notice_s135 true true true true true true = true := by constructor <;> rfl
+theorem migration_business_prior_notice_s135_depends_on_writtenNotice :
+    (migration_business_prior_notice_s135 true false true true true true = false) ∧
+      migration_business_prior_notice_s135 true true true true true true = true := by constructor <;> rfl
+theorem migration_business_prior_notice_s135_depends_on_proposalStated :
+    (migration_business_prior_notice_s135 true true false true true true = false) ∧
+      migration_business_prior_notice_s135 true true true true true true = true := by constructor <;> rfl
+theorem migration_business_prior_notice_s135_depends_on_invitationGiven :
+    (migration_business_prior_notice_s135 true true true false true true = false) ∧
+      migration_business_prior_notice_s135 true true true true true true = true := by constructor <;> rfl
+theorem migration_business_prior_notice_s135_depends_on_correctPeriod :
+    (migration_business_prior_notice_s135 true true true true false true = false) ∧
+      migration_business_prior_notice_s135 true true true true true true = true := by constructor <;> rfl
+theorem migration_business_prior_notice_s135_depends_on_prescribedMethod :
+    (migration_business_prior_notice_s135 true true true true true false = false) ∧
+      migration_business_prior_notice_s135 true true true true true true = true := by constructor <;> rfl
+theorem migration_business_prior_notice_s135_rejecting_assignment :
+    migration_business_prior_notice_s135 false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister must give due consideration to any representations. The rule records compliance where representations are made.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248. -/
+def migration_business_representations_s135 (representationsMade dueConsiderationGiven : Bool) : Bool :=
+  (representationsMade && dueConsiderationGiven)
+theorem migration_business_representations_s135_satisfying_assignment :
+    migration_business_representations_s135 true true = true := rfl
+theorem migration_business_representations_s135_depends_on_representationsMade :
+    (migration_business_representations_s135 false true = false) ∧
+      migration_business_representations_s135 true true = true := by constructor <;> rfl
+theorem migration_business_representations_s135_depends_on_dueConsiderationGiven :
+    (migration_business_representations_s135 true false = false) ∧
+      migration_business_representations_s135 true true = true := by constructor <;> rfl
+theorem migration_business_representations_s135_rejecting_assignment :
+    migration_business_representations_s135 false false = false := rfl
+
+/- Reviewed on 2026-12-17. If the notice period ends after the section 134(9) period and no decision is made by the end of 90 days from the specified time, the Minister must not proceed.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248. -/
+def migration_business_stop_s135 (noticePeriodEndsAfterThreeYears noDecisionAtEndOf90Days : Bool) : Bool :=
+  (noticePeriodEndsAfterThreeYears && noDecisionAtEndOf90Days)
+theorem migration_business_stop_s135_satisfying_assignment :
+    migration_business_stop_s135 true true = true := rfl
+theorem migration_business_stop_s135_depends_on_noticePeriodEndsAfterThreeYears :
+    (migration_business_stop_s135 false true = false) ∧
+      migration_business_stop_s135 true true = true := by constructor <;> rfl
+theorem migration_business_stop_s135_depends_on_noDecisionAtEndOf90Days :
+    (migration_business_stop_s135 true false = false) ∧
+      migration_business_stop_s135 true true = true := by constructor <;> rfl
+theorem migration_business_stop_s135_rejecting_assignment :
+    migration_business_stop_s135 false false = false := rfl
+
+/- Reviewed on 2026-12-17. A decision not to proceed requires written notice to the holder in the prescribed way.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248. -/
+def migration_business_no_proceed_notice_s135 (decidedNotProceed writtenNotice prescribedMethod : Bool) : Bool :=
+  (decidedNotProceed && writtenNotice && prescribedMethod)
+theorem migration_business_no_proceed_notice_s135_satisfying_assignment :
+    migration_business_no_proceed_notice_s135 true true true = true := rfl
+theorem migration_business_no_proceed_notice_s135_depends_on_decidedNotProceed :
+    (migration_business_no_proceed_notice_s135 false true true = false) ∧
+      migration_business_no_proceed_notice_s135 true true true = true := by constructor <;> rfl
+theorem migration_business_no_proceed_notice_s135_depends_on_writtenNotice :
+    (migration_business_no_proceed_notice_s135 true false true = false) ∧
+      migration_business_no_proceed_notice_s135 true true true = true := by constructor <;> rfl
+theorem migration_business_no_proceed_notice_s135_depends_on_prescribedMethod :
+    (migration_business_no_proceed_notice_s135 true true false = false) ∧
+      migration_business_no_proceed_notice_s135 true true true = true := by constructor <;> rfl
+theorem migration_business_no_proceed_notice_s135_rejecting_assignment :
+    migration_business_no_proceed_notice_s135 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An application may be made to the ART for review of a decision under section 134(1), (3A) or (4).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 136 Review of decisions.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: b52a9c9a006d9f21f12ab5733dc085c1f3d730d9cbe12f8eb21da77e41a0cb9a. -/
+def migration_business_review_s136 (decisionUnder1_3AOr4 : Bool) : Bool :=
+  decisionUnder1_3AOr4
+theorem migration_business_review_s136_satisfying_assignment :
+    migration_business_review_s136 true = true := rfl
+theorem migration_business_review_s136_depends_on_decisionUnder1_3AOr4 :
+    (migration_business_review_s136 false = false) ∧
+      migration_business_review_s136 true = true := by constructor <;> rfl
+theorem migration_business_review_s136_rejecting_assignment :
+    migration_business_review_s136 false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary or Australian Border Force Commissioner may require specified information from a business visa holder by written notice, subject to subsections (2) and (3).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff. -/
+def migration_business_info_power_s137 (authorisedOfficer businessVisa writtenNotice informationSpecified : Bool) : Bool :=
+  (authorisedOfficer && businessVisa && writtenNotice && informationSpecified)
+theorem migration_business_info_power_s137_satisfying_assignment :
+    migration_business_info_power_s137 true true true true = true := rfl
+theorem migration_business_info_power_s137_depends_on_authorisedOfficer :
+    (migration_business_info_power_s137 false true true true = false) ∧
+      migration_business_info_power_s137 true true true true = true := by constructor <;> rfl
+theorem migration_business_info_power_s137_depends_on_businessVisa :
+    (migration_business_info_power_s137 true false true true = false) ∧
+      migration_business_info_power_s137 true true true true = true := by constructor <;> rfl
+theorem migration_business_info_power_s137_depends_on_writtenNotice :
+    (migration_business_info_power_s137 true true false true = false) ∧
+      migration_business_info_power_s137 true true true true = true := by constructor <;> rfl
+theorem migration_business_info_power_s137_depends_on_informationSpecified :
+    (migration_business_info_power_s137 true true true false = false) ∧
+      migration_business_info_power_s137 true true true true = true := by constructor <;> rfl
+theorem migration_business_info_power_s137_rejecting_assignment :
+    migration_business_info_power_s137 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Information may only be required for administration of the Act or its regulations by the specified officials.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff. -/
+def migration_business_info_purpose_s137 (administrationOfActOrRegulations : Bool) : Bool :=
+  administrationOfActOrRegulations
+theorem migration_business_info_purpose_s137_satisfying_assignment :
+    migration_business_info_purpose_s137 true = true := rfl
+theorem migration_business_info_purpose_s137_depends_on_administrationOfActOrRegulations :
+    (migration_business_info_purpose_s137 false = false) ∧
+      migration_business_info_purpose_s137 true = true := by constructor <;> rfl
+theorem migration_business_info_purpose_s137_rejecting_assignment :
+    migration_business_info_purpose_s137 false = false := rfl
+
+/- Reviewed on 2026-12-17. A notice is valid only during the three-year period starting on first business visa grant in Australia or first subsequent entry otherwise.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff. -/
+def migration_business_info_limit_s137 (withinThreeYearsFromFirstGrant withinThreeYearsFromFirstEntry inAustraliaAtFirstGrant : Bool) : Bool :=
+  ((inAustraliaAtFirstGrant && withinThreeYearsFromFirstGrant) || ((!inAustraliaAtFirstGrant) && withinThreeYearsFromFirstEntry))
+theorem migration_business_info_limit_s137_satisfying_assignment :
+    migration_business_info_limit_s137 false true false = true := rfl
+theorem migration_business_info_limit_s137_depends_on_withinThreeYearsFromFirstGrant :
+    (migration_business_info_limit_s137 false false true = false) ∧
+      migration_business_info_limit_s137 true false true = true := by constructor <;> rfl
+theorem migration_business_info_limit_s137_depends_on_withinThreeYearsFromFirstEntry :
+    (migration_business_info_limit_s137 false false false = false) ∧
+      migration_business_info_limit_s137 false true false = true := by constructor <;> rfl
+theorem migration_business_info_limit_s137_depends_on_inAustraliaAtFirstGrant :
+    (migration_business_info_limit_s137 false true false = true) ∧
+      migration_business_info_limit_s137 false true true = false := by constructor <;> rfl
+theorem migration_business_info_limit_s137_rejecting_assignment :
+    migration_business_info_limit_s137 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The notice must state that information must be provided within 28 days commencing on a specified day.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff. -/
+def migration_business_info_period_s137 (noticeStates28Days startDaySpecified : Bool) : Bool :=
+  (noticeStates28Days && startDaySpecified)
+theorem migration_business_info_period_s137_satisfying_assignment :
+    migration_business_info_period_s137 true true = true := rfl
+theorem migration_business_info_period_s137_depends_on_noticeStates28Days :
+    (migration_business_info_period_s137 false true = false) ∧
+      migration_business_info_period_s137 true true = true := by constructor <;> rfl
+theorem migration_business_info_period_s137_depends_on_startDaySpecified :
+    (migration_business_info_period_s137 true false = false) ∧
+      migration_business_info_period_s137 true true = true := by constructor <;> rfl
+theorem migration_business_info_period_s137_rejecting_assignment :
+    migration_business_info_period_s137 false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified start may be the issue day, a later particular day, or the day a specified event occurs.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff. -/
+def migration_business_info_start_s137 (issueDay laterParticularDay specifiedEventDay : Bool) : Bool :=
+  (issueDay || laterParticularDay || specifiedEventDay)
+theorem migration_business_info_start_s137_satisfying_assignment :
+    migration_business_info_start_s137 false false true = true := rfl
+theorem migration_business_info_start_s137_depends_on_issueDay :
+    (migration_business_info_start_s137 false false false = false) ∧
+      migration_business_info_start_s137 true false false = true := by constructor <;> rfl
+theorem migration_business_info_start_s137_depends_on_laterParticularDay :
+    (migration_business_info_start_s137 false false false = false) ∧
+      migration_business_info_start_s137 false true false = true := by constructor <;> rfl
+theorem migration_business_info_start_s137_depends_on_specifiedEventDay :
+    (migration_business_info_start_s137 false false false = false) ∧
+      migration_business_info_start_s137 false false true = true := by constructor <;> rfl
+theorem migration_business_info_start_s137_rejecting_assignment :
+    migration_business_info_start_s137 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The offence provision operates at the end of each complete successive 28-day period of noncompliance, subject to the reasonable-excuse exception.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff. -/
+def migration_business_info_offence_s137 (noticeUnder1 failureAtPeriodEnd successive28DayPeriod : Bool) : Bool :=
+  (noticeUnder1 && failureAtPeriodEnd && successive28DayPeriod)
+theorem migration_business_info_offence_s137_satisfying_assignment :
+    migration_business_info_offence_s137 true true true = true := rfl
+theorem migration_business_info_offence_s137_depends_on_noticeUnder1 :
+    (migration_business_info_offence_s137 false true true = false) ∧
+      migration_business_info_offence_s137 true true true = true := by constructor <;> rfl
+theorem migration_business_info_offence_s137_depends_on_failureAtPeriodEnd :
+    (migration_business_info_offence_s137 true false true = false) ∧
+      migration_business_info_offence_s137 true true true = true := by constructor <;> rfl
+theorem migration_business_info_offence_s137_depends_on_successive28DayPeriod :
+    (migration_business_info_offence_s137 true true false = false) ∧
+      migration_business_info_offence_s137 true true true = true := by constructor <;> rfl
+theorem migration_business_info_offence_s137_rejecting_assignment :
+    migration_business_info_offence_s137 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A reasonable excuse excludes application of subsection (7). Subsection (7B) specifies strict liability.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (7A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff. -/
+def migration_business_info_excuse_s137 (reasonableExcuse : Bool) : Bool :=
+  reasonableExcuse
+theorem migration_business_info_excuse_s137_satisfying_assignment :
+    migration_business_info_excuse_s137 true = true := rfl
+theorem migration_business_info_excuse_s137_depends_on_reasonableExcuse :
+    (migration_business_info_excuse_s137 false = false) ∧
+      migration_business_info_excuse_s137 true = true := by constructor <;> rfl
+theorem migration_business_info_excuse_s137_rejecting_assignment :
+    migration_business_info_excuse_s137 false = false := rfl
+
+/- Reviewed on 2026-12-17. Notice under subsection (7) must be given in the prescribed way.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (7A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_notice_method_s134 (prescribedMethod : Bool) : Bool :=
+  prescribedMethod
+theorem migration_business_notice_method_s134_satisfying_assignment :
+    migration_business_notice_method_s134 true = true := rfl
+theorem migration_business_notice_method_s134_depends_on_prescribedMethod :
+    (migration_business_notice_method_s134 false = false) ∧
+      migration_business_notice_method_s134 true = true := by constructor <;> rfl
+theorem migration_business_notice_method_s134_rejecting_assignment :
+    migration_business_notice_method_s134 false = false := rfl
+
+/- Reviewed on 2026-12-17. ART Act section 267 does not apply to a notice under subsection (7).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (7B).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_art267_excluded_s134 (noticeUnder7 : Bool) : Bool :=
+  noticeUnder7
+theorem migration_business_art267_excluded_s134_satisfying_assignment :
+    migration_business_art267_excluded_s134 true = true := rfl
+theorem migration_business_art267_excluded_s134_depends_on_noticeUnder7 :
+    (migration_business_art267_excluded_s134 false = false) ∧
+      migration_business_art267_excluded_s134 true = true := by constructor <;> rfl
+theorem migration_business_art267_excluded_s134_rejecting_assignment :
+    migration_business_art267_excluded_s134 false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (8)(a) uses the 28th day after the ART decision on the holder’s review.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (8).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_holder_review_date_s134 (holderAppliedForReview : Bool) : Bool :=
+  holderAppliedForReview
+theorem migration_business_holder_review_date_s134_satisfying_assignment :
+    migration_business_holder_review_date_s134 true = true := rfl
+theorem migration_business_holder_review_date_s134_depends_on_holderAppliedForReview :
+    (migration_business_holder_review_date_s134 false = false) ∧
+      migration_business_holder_review_date_s134 true = true := by constructor <;> rfl
+theorem migration_business_holder_review_date_s134_rejecting_assignment :
+    migration_business_holder_review_date_s134 false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (8)(b) uses the 28th day after the ART decision on the primary holder’s review for a subsection (4) cancellation.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (8).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_primary_review_date_s134 (dependentCancelledUnder4 primaryAppliedForReview : Bool) : Bool :=
+  (dependentCancelledUnder4 && primaryAppliedForReview)
+theorem migration_business_primary_review_date_s134_satisfying_assignment :
+    migration_business_primary_review_date_s134 true true = true := rfl
+theorem migration_business_primary_review_date_s134_depends_on_dependentCancelledUnder4 :
+    (migration_business_primary_review_date_s134 false true = false) ∧
+      migration_business_primary_review_date_s134 true true = true := by constructor <;> rfl
+theorem migration_business_primary_review_date_s134_depends_on_primaryAppliedForReview :
+    (migration_business_primary_review_date_s134 true false = false) ∧
+      migration_business_primary_review_date_s134 true true = true := by constructor <;> rfl
+theorem migration_business_primary_review_date_s134_rejecting_assignment :
+    migration_business_primary_review_date_s134 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (8)(c) uses the 28th day after notice is given, subject to the latest applicable date.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (8).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072. -/
+def migration_business_notice_date_s134 (noticeGiven : Bool) : Bool :=
+  noticeGiven
+theorem migration_business_notice_date_s134_satisfying_assignment :
+    migration_business_notice_date_s134 true = true := rfl
+theorem migration_business_notice_date_s134_depends_on_noticeGiven :
+    (migration_business_notice_date_s134 false = false) ∧
+      migration_business_notice_date_s134 true = true := by constructor <;> rfl
+theorem migration_business_notice_date_s134_rejecting_assignment :
+    migration_business_notice_date_s134 false = false := rfl
+
+/- Reviewed on 2026-12-17. Notices under subsection (1) or (5) must be given in the prescribed way.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248. -/
+def migration_business_notice_method_s135 (prescribedMethod : Bool) : Bool :=
+  prescribedMethod
+theorem migration_business_notice_method_s135_satisfying_assignment :
+    migration_business_notice_method_s135 true = true := rfl
+theorem migration_business_notice_method_s135_depends_on_prescribedMethod :
+    (migration_business_notice_method_s135 false = false) ∧
+      migration_business_notice_method_s135 true = true := by constructor <;> rfl
+theorem migration_business_notice_method_s135_rejecting_assignment :
+    migration_business_notice_method_s135 false = false := rfl
+
+/- Reviewed on 2026-12-17. The information power includes a written request to advise of address changes during a specified period.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff. -/
+def migration_business_address_info_s137 (writtenAddressChangeRequest specifiedPeriod : Bool) : Bool :=
+  (writtenAddressChangeRequest && specifiedPeriod)
+theorem migration_business_address_info_s137_satisfying_assignment :
+    migration_business_address_info_s137 true true = true := rfl
+theorem migration_business_address_info_s137_depends_on_writtenAddressChangeRequest :
+    (migration_business_address_info_s137 false true = false) ∧
+      migration_business_address_info_s137 true true = true := by constructor <;> rfl
+theorem migration_business_address_info_s137_depends_on_specifiedPeriod :
+    (migration_business_address_info_s137 true false = false) ∧
+      migration_business_address_info_s137 true true = true := by constructor <;> rfl
+theorem migration_business_address_info_s137_rejecting_assignment :
+    migration_business_address_info_s137 false false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -9050,5 +9659,365 @@ theorem migration_revoke_variation_s133_input_assignments_are_distinct : (boolea
 theorem migration_revoke_variation_s133_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem migration_revoke_variation_s133_truth_table_true_count : booleanTrueCount migration_revoke_variation_s133_truth_table = 1 := by decide
 theorem migration_revoke_variation_s133_truth_table_false_count : booleanFalseCount migration_revoke_variation_s133_truth_table = 3 := by decide
+
+def migration_business_scope_s134_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [businessVisa, establishedVisa, investmentLinked, familyVisa] =>
+        migration_business_scope_s134 businessVisa establishedVisa investmentLinked familyVisa
+    | _ => false)
+theorem migration_business_scope_s134_truth_table_row_count : migration_business_scope_s134_truth_table.length = 16 := by simp [migration_business_scope_s134_truth_table, booleanAssignments_length]
+theorem migration_business_scope_s134_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_business_scope_s134_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_business_scope_s134_truth_table_true_count : booleanTrueCount migration_business_scope_s134_truth_table = 1 := by decide
+theorem migration_business_scope_s134_truth_table_false_count : booleanFalseCount migration_business_scope_s134_truth_table = 15 := by decide
+
+def migration_business_ground_s134_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noSubstantialOwnership, noSeniorManagement, noIntentContinueBoth] =>
+        migration_business_ground_s134 noSubstantialOwnership noSeniorManagement noIntentContinueBoth
+    | _ => false)
+theorem migration_business_ground_s134_truth_table_row_count : migration_business_ground_s134_truth_table.length = 8 := by simp [migration_business_ground_s134_truth_table, booleanAssignments_length]
+theorem migration_business_ground_s134_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_business_ground_s134_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_business_ground_s134_truth_table_true_count : booleanTrueCount migration_business_ground_s134_truth_table = 7 := by decide
+theorem migration_business_ground_s134_truth_table_false_count : booleanFalseCount migration_business_ground_s134_truth_table = 1 := by decide
+
+def migration_business_effort_bar_s134_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [genuineOwnershipEffort, genuineManagementEffort, intendsContinueEfforts] =>
+        migration_business_effort_bar_s134 genuineOwnershipEffort genuineManagementEffort intendsContinueEfforts
+    | _ => false)
+theorem migration_business_effort_bar_s134_truth_table_row_count : migration_business_effort_bar_s134_truth_table.length = 8 := by simp [migration_business_effort_bar_s134_truth_table, booleanAssignments_length]
+theorem migration_business_effort_bar_s134_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_business_effort_bar_s134_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_business_effort_bar_s134_truth_table_true_count : booleanTrueCount migration_business_effort_bar_s134_truth_table = 1 := by decide
+theorem migration_business_effort_bar_s134_truth_table_false_count : booleanFalseCount migration_business_effort_bar_s134_truth_table = 7 := by decide
+
+def migration_business_investment_s134_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [investmentLinked, familyVisa, holderCeasedRelevantInvestment, withinThreeYearsOfInvestment] =>
+        migration_business_investment_s134 investmentLinked familyVisa holderCeasedRelevantInvestment withinThreeYearsOfInvestment
+    | _ => false)
+theorem migration_business_investment_s134_truth_table_row_count : migration_business_investment_s134_truth_table.length = 16 := by simp [migration_business_investment_s134_truth_table, booleanAssignments_length]
+theorem migration_business_investment_s134_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_business_investment_s134_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_business_investment_s134_truth_table_true_count : booleanTrueCount migration_business_investment_s134_truth_table = 1 := by decide
+theorem migration_business_investment_s134_truth_table_false_count : booleanFalseCount migration_business_investment_s134_truth_table = 15 := by decide
+
+def migration_business_family_trigger_s134_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [primaryCancelledUnder1Or3A, familyBusinessVisa, familyMembershipNowOrPast, wouldNotHoldButForFamily] =>
+        migration_business_family_trigger_s134 primaryCancelledUnder1Or3A familyBusinessVisa familyMembershipNowOrPast wouldNotHoldButForFamily
+    | _ => false)
+theorem migration_business_family_trigger_s134_truth_table_row_count : migration_business_family_trigger_s134_truth_table.length = 16 := by simp [migration_business_family_trigger_s134_truth_table, booleanAssignments_length]
+theorem migration_business_family_trigger_s134_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_business_family_trigger_s134_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_business_family_trigger_s134_truth_table_true_count : booleanTrueCount migration_business_family_trigger_s134_truth_table = 1 := by decide
+theorem migration_business_family_trigger_s134_truth_table_false_count : booleanFalseCount migration_business_family_trigger_s134_truth_table = 15 := by decide
+
+def migration_business_hardship_bar_s134_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [extremeHardship] =>
+        migration_business_hardship_bar_s134 extremeHardship
+    | _ => false)
+theorem migration_business_hardship_bar_s134_truth_table_row_count : migration_business_hardship_bar_s134_truth_table.length = 2 := by simp [migration_business_hardship_bar_s134_truth_table, booleanAssignments_length]
+theorem migration_business_hardship_bar_s134_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_business_hardship_bar_s134_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_business_hardship_bar_s134_truth_table_true_count : booleanTrueCount migration_business_hardship_bar_s134_truth_table = 1 := by decide
+theorem migration_business_hardship_bar_s134_truth_table_false_count : booleanFalseCount migration_business_hardship_bar_s134_truth_table = 1 := by decide
+
+def migration_business_setaside_s134_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [cancelledUnder4, primaryDecisionSetAsideByART] =>
+        migration_business_setaside_s134 cancelledUnder4 primaryDecisionSetAsideByART
+    | _ => false)
+theorem migration_business_setaside_s134_truth_table_row_count : migration_business_setaside_s134_truth_table.length = 4 := by simp [migration_business_setaside_s134_truth_table, booleanAssignments_length]
+theorem migration_business_setaside_s134_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_business_setaside_s134_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_business_setaside_s134_truth_table_true_count : booleanTrueCount migration_business_setaside_s134_truth_table = 1 := by decide
+theorem migration_business_setaside_s134_truth_table_false_count : booleanFalseCount migration_business_setaside_s134_truth_table = 3 := by decide
+
+def migration_business_notice_s134_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [cancelledUnderSection, writtenNotice, reasonIncluded, reviewStatement28DaysAfterReceipt] =>
+        migration_business_notice_s134 cancelledUnderSection writtenNotice reasonIncluded reviewStatement28DaysAfterReceipt
+    | _ => false)
+theorem migration_business_notice_s134_truth_table_row_count : migration_business_notice_s134_truth_table.length = 16 := by simp [migration_business_notice_s134_truth_table, booleanAssignments_length]
+theorem migration_business_notice_s134_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_business_notice_s134_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_business_notice_s134_truth_table_true_count : booleanTrueCount migration_business_notice_s134_truth_table = 1 := by decide
+theorem migration_business_notice_s134_truth_table_false_count : booleanFalseCount migration_business_notice_s134_truth_table = 15 := by decide
+
+def migration_business_notice_limit_s134_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notice135Given, withinThreeYearsFromFirstGrant, withinThreeYearsFromFirstEntry, inAustraliaAtFirstGrant] =>
+        migration_business_notice_limit_s134 notice135Given withinThreeYearsFromFirstGrant withinThreeYearsFromFirstEntry inAustraliaAtFirstGrant
+    | _ => false)
+theorem migration_business_notice_limit_s134_truth_table_row_count : migration_business_notice_limit_s134_truth_table.length = 16 := by simp [migration_business_notice_limit_s134_truth_table, booleanAssignments_length]
+theorem migration_business_notice_limit_s134_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_business_notice_limit_s134_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_business_notice_limit_s134_truth_table_true_count : booleanTrueCount migration_business_notice_limit_s134_truth_table = 4 := by decide
+theorem migration_business_notice_limit_s134_truth_table_false_count : booleanFalseCount migration_business_notice_limit_s134_truth_table = 12 := by decide
+
+def migration_business_visa_definition_s134_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [businessSkillsClass, prescribedClass, transitionalProvision, prescribedKind, returnVisa, formerOrCurrentBusinessPermitOrVisa, grantedOnOrAfterCutoff] =>
+        migration_business_visa_definition_s134 businessSkillsClass prescribedClass transitionalProvision prescribedKind returnVisa formerOrCurrentBusinessPermitOrVisa grantedOnOrAfterCutoff
+    | _ => false)
+theorem migration_business_visa_definition_s134_truth_table_row_count : migration_business_visa_definition_s134_truth_table.length = 128 := by simp [migration_business_visa_definition_s134_truth_table, booleanAssignments_length]
+theorem migration_business_visa_definition_s134_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem migration_business_visa_definition_s134_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem migration_business_visa_definition_s134_truth_table_true_count : booleanTrueCount migration_business_visa_definition_s134_truth_table = 37 := by decide
+theorem migration_business_visa_definition_s134_truth_table_false_count : booleanFalseCount migration_business_visa_definition_s134_truth_table = 91 := by decide
+
+def migration_business_eligible_s134_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [reasonableMinisterBelief, internationalLinks, employment, exports, importReplacement, technology, commercialCompetition] =>
+        migration_business_eligible_s134 reasonableMinisterBelief internationalLinks employment exports importReplacement technology commercialCompetition
+    | _ => false)
+theorem migration_business_eligible_s134_truth_table_row_count : migration_business_eligible_s134_truth_table.length = 128 := by simp [migration_business_eligible_s134_truth_table, booleanAssignments_length]
+theorem migration_business_eligible_s134_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem migration_business_eligible_s134_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem migration_business_eligible_s134_truth_table_true_count : booleanTrueCount migration_business_eligible_s134_truth_table = 63 := by decide
+theorem migration_business_eligible_s134_truth_table_false_count : booleanFalseCount migration_business_eligible_s134_truth_table = 65 := by decide
+
+def migration_business_prior_notice_s135_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [beforeCancellationUnder1_3AOr4, writtenNotice, proposalStated, invitationGiven, correctPeriod, prescribedMethod] =>
+        migration_business_prior_notice_s135 beforeCancellationUnder1_3AOr4 writtenNotice proposalStated invitationGiven correctPeriod prescribedMethod
+    | _ => false)
+theorem migration_business_prior_notice_s135_truth_table_row_count : migration_business_prior_notice_s135_truth_table.length = 64 := by simp [migration_business_prior_notice_s135_truth_table, booleanAssignments_length]
+theorem migration_business_prior_notice_s135_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem migration_business_prior_notice_s135_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem migration_business_prior_notice_s135_truth_table_true_count : booleanTrueCount migration_business_prior_notice_s135_truth_table = 1 := by decide
+theorem migration_business_prior_notice_s135_truth_table_false_count : booleanFalseCount migration_business_prior_notice_s135_truth_table = 63 := by decide
+
+def migration_business_representations_s135_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [representationsMade, dueConsiderationGiven] =>
+        migration_business_representations_s135 representationsMade dueConsiderationGiven
+    | _ => false)
+theorem migration_business_representations_s135_truth_table_row_count : migration_business_representations_s135_truth_table.length = 4 := by simp [migration_business_representations_s135_truth_table, booleanAssignments_length]
+theorem migration_business_representations_s135_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_business_representations_s135_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_business_representations_s135_truth_table_true_count : booleanTrueCount migration_business_representations_s135_truth_table = 1 := by decide
+theorem migration_business_representations_s135_truth_table_false_count : booleanFalseCount migration_business_representations_s135_truth_table = 3 := by decide
+
+def migration_business_stop_s135_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticePeriodEndsAfterThreeYears, noDecisionAtEndOf90Days] =>
+        migration_business_stop_s135 noticePeriodEndsAfterThreeYears noDecisionAtEndOf90Days
+    | _ => false)
+theorem migration_business_stop_s135_truth_table_row_count : migration_business_stop_s135_truth_table.length = 4 := by simp [migration_business_stop_s135_truth_table, booleanAssignments_length]
+theorem migration_business_stop_s135_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_business_stop_s135_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_business_stop_s135_truth_table_true_count : booleanTrueCount migration_business_stop_s135_truth_table = 1 := by decide
+theorem migration_business_stop_s135_truth_table_false_count : booleanFalseCount migration_business_stop_s135_truth_table = 3 := by decide
+
+def migration_business_no_proceed_notice_s135_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [decidedNotProceed, writtenNotice, prescribedMethod] =>
+        migration_business_no_proceed_notice_s135 decidedNotProceed writtenNotice prescribedMethod
+    | _ => false)
+theorem migration_business_no_proceed_notice_s135_truth_table_row_count : migration_business_no_proceed_notice_s135_truth_table.length = 8 := by simp [migration_business_no_proceed_notice_s135_truth_table, booleanAssignments_length]
+theorem migration_business_no_proceed_notice_s135_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_business_no_proceed_notice_s135_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_business_no_proceed_notice_s135_truth_table_true_count : booleanTrueCount migration_business_no_proceed_notice_s135_truth_table = 1 := by decide
+theorem migration_business_no_proceed_notice_s135_truth_table_false_count : booleanFalseCount migration_business_no_proceed_notice_s135_truth_table = 7 := by decide
+
+def migration_business_review_s136_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decisionUnder1_3AOr4] =>
+        migration_business_review_s136 decisionUnder1_3AOr4
+    | _ => false)
+theorem migration_business_review_s136_truth_table_row_count : migration_business_review_s136_truth_table.length = 2 := by simp [migration_business_review_s136_truth_table, booleanAssignments_length]
+theorem migration_business_review_s136_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_business_review_s136_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_business_review_s136_truth_table_true_count : booleanTrueCount migration_business_review_s136_truth_table = 1 := by decide
+theorem migration_business_review_s136_truth_table_false_count : booleanFalseCount migration_business_review_s136_truth_table = 1 := by decide
+
+def migration_business_info_power_s137_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [authorisedOfficer, businessVisa, writtenNotice, informationSpecified] =>
+        migration_business_info_power_s137 authorisedOfficer businessVisa writtenNotice informationSpecified
+    | _ => false)
+theorem migration_business_info_power_s137_truth_table_row_count : migration_business_info_power_s137_truth_table.length = 16 := by simp [migration_business_info_power_s137_truth_table, booleanAssignments_length]
+theorem migration_business_info_power_s137_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_business_info_power_s137_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_business_info_power_s137_truth_table_true_count : booleanTrueCount migration_business_info_power_s137_truth_table = 1 := by decide
+theorem migration_business_info_power_s137_truth_table_false_count : booleanFalseCount migration_business_info_power_s137_truth_table = 15 := by decide
+
+def migration_business_info_purpose_s137_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [administrationOfActOrRegulations] =>
+        migration_business_info_purpose_s137 administrationOfActOrRegulations
+    | _ => false)
+theorem migration_business_info_purpose_s137_truth_table_row_count : migration_business_info_purpose_s137_truth_table.length = 2 := by simp [migration_business_info_purpose_s137_truth_table, booleanAssignments_length]
+theorem migration_business_info_purpose_s137_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_business_info_purpose_s137_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_business_info_purpose_s137_truth_table_true_count : booleanTrueCount migration_business_info_purpose_s137_truth_table = 1 := by decide
+theorem migration_business_info_purpose_s137_truth_table_false_count : booleanFalseCount migration_business_info_purpose_s137_truth_table = 1 := by decide
+
+def migration_business_info_limit_s137_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [withinThreeYearsFromFirstGrant, withinThreeYearsFromFirstEntry, inAustraliaAtFirstGrant] =>
+        migration_business_info_limit_s137 withinThreeYearsFromFirstGrant withinThreeYearsFromFirstEntry inAustraliaAtFirstGrant
+    | _ => false)
+theorem migration_business_info_limit_s137_truth_table_row_count : migration_business_info_limit_s137_truth_table.length = 8 := by simp [migration_business_info_limit_s137_truth_table, booleanAssignments_length]
+theorem migration_business_info_limit_s137_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_business_info_limit_s137_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_business_info_limit_s137_truth_table_true_count : booleanTrueCount migration_business_info_limit_s137_truth_table = 4 := by decide
+theorem migration_business_info_limit_s137_truth_table_false_count : booleanFalseCount migration_business_info_limit_s137_truth_table = 4 := by decide
+
+def migration_business_info_period_s137_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeStates28Days, startDaySpecified] =>
+        migration_business_info_period_s137 noticeStates28Days startDaySpecified
+    | _ => false)
+theorem migration_business_info_period_s137_truth_table_row_count : migration_business_info_period_s137_truth_table.length = 4 := by simp [migration_business_info_period_s137_truth_table, booleanAssignments_length]
+theorem migration_business_info_period_s137_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_business_info_period_s137_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_business_info_period_s137_truth_table_true_count : booleanTrueCount migration_business_info_period_s137_truth_table = 1 := by decide
+theorem migration_business_info_period_s137_truth_table_false_count : booleanFalseCount migration_business_info_period_s137_truth_table = 3 := by decide
+
+def migration_business_info_start_s137_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [issueDay, laterParticularDay, specifiedEventDay] =>
+        migration_business_info_start_s137 issueDay laterParticularDay specifiedEventDay
+    | _ => false)
+theorem migration_business_info_start_s137_truth_table_row_count : migration_business_info_start_s137_truth_table.length = 8 := by simp [migration_business_info_start_s137_truth_table, booleanAssignments_length]
+theorem migration_business_info_start_s137_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_business_info_start_s137_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_business_info_start_s137_truth_table_true_count : booleanTrueCount migration_business_info_start_s137_truth_table = 7 := by decide
+theorem migration_business_info_start_s137_truth_table_false_count : booleanFalseCount migration_business_info_start_s137_truth_table = 1 := by decide
+
+def migration_business_info_offence_s137_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeUnder1, failureAtPeriodEnd, successive28DayPeriod] =>
+        migration_business_info_offence_s137 noticeUnder1 failureAtPeriodEnd successive28DayPeriod
+    | _ => false)
+theorem migration_business_info_offence_s137_truth_table_row_count : migration_business_info_offence_s137_truth_table.length = 8 := by simp [migration_business_info_offence_s137_truth_table, booleanAssignments_length]
+theorem migration_business_info_offence_s137_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_business_info_offence_s137_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_business_info_offence_s137_truth_table_true_count : booleanTrueCount migration_business_info_offence_s137_truth_table = 1 := by decide
+theorem migration_business_info_offence_s137_truth_table_false_count : booleanFalseCount migration_business_info_offence_s137_truth_table = 7 := by decide
+
+def migration_business_info_excuse_s137_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonableExcuse] =>
+        migration_business_info_excuse_s137 reasonableExcuse
+    | _ => false)
+theorem migration_business_info_excuse_s137_truth_table_row_count : migration_business_info_excuse_s137_truth_table.length = 2 := by simp [migration_business_info_excuse_s137_truth_table, booleanAssignments_length]
+theorem migration_business_info_excuse_s137_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_business_info_excuse_s137_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_business_info_excuse_s137_truth_table_true_count : booleanTrueCount migration_business_info_excuse_s137_truth_table = 1 := by decide
+theorem migration_business_info_excuse_s137_truth_table_false_count : booleanFalseCount migration_business_info_excuse_s137_truth_table = 1 := by decide
+
+def migration_business_notice_method_s134_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prescribedMethod] =>
+        migration_business_notice_method_s134 prescribedMethod
+    | _ => false)
+theorem migration_business_notice_method_s134_truth_table_row_count : migration_business_notice_method_s134_truth_table.length = 2 := by simp [migration_business_notice_method_s134_truth_table, booleanAssignments_length]
+theorem migration_business_notice_method_s134_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_business_notice_method_s134_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_business_notice_method_s134_truth_table_true_count : booleanTrueCount migration_business_notice_method_s134_truth_table = 1 := by decide
+theorem migration_business_notice_method_s134_truth_table_false_count : booleanFalseCount migration_business_notice_method_s134_truth_table = 1 := by decide
+
+def migration_business_art267_excluded_s134_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeUnder7] =>
+        migration_business_art267_excluded_s134 noticeUnder7
+    | _ => false)
+theorem migration_business_art267_excluded_s134_truth_table_row_count : migration_business_art267_excluded_s134_truth_table.length = 2 := by simp [migration_business_art267_excluded_s134_truth_table, booleanAssignments_length]
+theorem migration_business_art267_excluded_s134_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_business_art267_excluded_s134_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_business_art267_excluded_s134_truth_table_true_count : booleanTrueCount migration_business_art267_excluded_s134_truth_table = 1 := by decide
+theorem migration_business_art267_excluded_s134_truth_table_false_count : booleanFalseCount migration_business_art267_excluded_s134_truth_table = 1 := by decide
+
+def migration_business_holder_review_date_s134_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [holderAppliedForReview] =>
+        migration_business_holder_review_date_s134 holderAppliedForReview
+    | _ => false)
+theorem migration_business_holder_review_date_s134_truth_table_row_count : migration_business_holder_review_date_s134_truth_table.length = 2 := by simp [migration_business_holder_review_date_s134_truth_table, booleanAssignments_length]
+theorem migration_business_holder_review_date_s134_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_business_holder_review_date_s134_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_business_holder_review_date_s134_truth_table_true_count : booleanTrueCount migration_business_holder_review_date_s134_truth_table = 1 := by decide
+theorem migration_business_holder_review_date_s134_truth_table_false_count : booleanFalseCount migration_business_holder_review_date_s134_truth_table = 1 := by decide
+
+def migration_business_primary_review_date_s134_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dependentCancelledUnder4, primaryAppliedForReview] =>
+        migration_business_primary_review_date_s134 dependentCancelledUnder4 primaryAppliedForReview
+    | _ => false)
+theorem migration_business_primary_review_date_s134_truth_table_row_count : migration_business_primary_review_date_s134_truth_table.length = 4 := by simp [migration_business_primary_review_date_s134_truth_table, booleanAssignments_length]
+theorem migration_business_primary_review_date_s134_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_business_primary_review_date_s134_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_business_primary_review_date_s134_truth_table_true_count : booleanTrueCount migration_business_primary_review_date_s134_truth_table = 1 := by decide
+theorem migration_business_primary_review_date_s134_truth_table_false_count : booleanFalseCount migration_business_primary_review_date_s134_truth_table = 3 := by decide
+
+def migration_business_notice_date_s134_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeGiven] =>
+        migration_business_notice_date_s134 noticeGiven
+    | _ => false)
+theorem migration_business_notice_date_s134_truth_table_row_count : migration_business_notice_date_s134_truth_table.length = 2 := by simp [migration_business_notice_date_s134_truth_table, booleanAssignments_length]
+theorem migration_business_notice_date_s134_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_business_notice_date_s134_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_business_notice_date_s134_truth_table_true_count : booleanTrueCount migration_business_notice_date_s134_truth_table = 1 := by decide
+theorem migration_business_notice_date_s134_truth_table_false_count : booleanFalseCount migration_business_notice_date_s134_truth_table = 1 := by decide
+
+def migration_business_notice_method_s135_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prescribedMethod] =>
+        migration_business_notice_method_s135 prescribedMethod
+    | _ => false)
+theorem migration_business_notice_method_s135_truth_table_row_count : migration_business_notice_method_s135_truth_table.length = 2 := by simp [migration_business_notice_method_s135_truth_table, booleanAssignments_length]
+theorem migration_business_notice_method_s135_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_business_notice_method_s135_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_business_notice_method_s135_truth_table_true_count : booleanTrueCount migration_business_notice_method_s135_truth_table = 1 := by decide
+theorem migration_business_notice_method_s135_truth_table_false_count : booleanFalseCount migration_business_notice_method_s135_truth_table = 1 := by decide
+
+def migration_business_address_info_s137_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writtenAddressChangeRequest, specifiedPeriod] =>
+        migration_business_address_info_s137 writtenAddressChangeRequest specifiedPeriod
+    | _ => false)
+theorem migration_business_address_info_s137_truth_table_row_count : migration_business_address_info_s137_truth_table.length = 4 := by simp [migration_business_address_info_s137_truth_table, booleanAssignments_length]
+theorem migration_business_address_info_s137_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_business_address_info_s137_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_business_address_info_s137_truth_table_true_count : booleanTrueCount migration_business_address_info_s137_truth_table = 1 := by decide
+theorem migration_business_address_info_s137_truth_table_false_count : booleanFalseCount migration_business_address_info_s137_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

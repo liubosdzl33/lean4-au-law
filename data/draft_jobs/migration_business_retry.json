@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "migration-business-134-4-retry",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "focus": "4",
+      "task": "Express only the subsection 134(4) family cancellation trigger, with the primary cancellation, family membership and counterfactual visa conditions. Name the rule draft_migration_business_134_4_retry."
+    }
+  ]
+}

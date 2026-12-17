@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:00:33.692401+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "134",
+  "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas",
+  "extractor_version": 5,
+  "provision_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+  "focus": "2",
+  "focus_span": {
+    "start": 746,
+    "end": 1189,
+    "sha256": "06145c8d40c59ae4fa691b10eae8bdb130aae3a15a4eabe0026e60adb087a053"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What genuine effort findings prohibit cancellation under subsection 134(1)? Name the rule draft_migration_business_134_2.",
+  "usage": {
+    "elapsed_ms": 3343.31,
+    "prompt_sha256": "215199aef33f1de2170e87df929b9633985ac6e11b953b20cd4de6d097146397",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 425,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 288,
+    "load_duration_ns": 137370986
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3343.31,
+        "prompt_sha256": "215199aef33f1de2170e87df929b9633985ac6e11b953b20cd4de6d097146397",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 425,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 288,
+        "load_duration_ns": 137370986
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_business_134_2",
+    "meaning": "true means the Minister is satisfied that the holder has made a genuine effort to obtain a substantial ownership interest in an eligible business in Australia, and has made a genuine effort to utilise his or her skills in actively participating at a senior level in the day-to-day management of that business, and intends to continue to make such genuine efforts",
+    "inputs": [
+      "genuine_effort_ownership_interest",
+      "genuine_effort_skills_participation",
+      "intends_continue_genuine_efforts"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "genuine_effort_ownership_interest",
+          "value": true
+        },
+        {
+          "input": "genuine_effort_skills_participation",
+          "value": true
+        },
+        {
+          "input": "intends_continue_genuine_efforts",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the interpretation of 'genuine effort' is not explicitly defined in the text",
+      "the definition of 'substantial ownership interest' is not provided",
+      "the criteria for 'actively participating at a senior level' are not quantified",
+      "the expectation of 'continuing to make such genuine efforts' is not specified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "genuine_effort_ownership_interest"
+      },
+      {
+        "var": "genuine_effort_skills_participation"
+      },
+      {
+        "var": "intends_continue_genuine_efforts"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 746,
+    "end": 1188,
+    "sha256": "24e566ac2ab045b22cb8958b82603ff15e78ff6e16e3b53743cbdb74f7ee2cc1"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

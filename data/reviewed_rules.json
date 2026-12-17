@@ -130985,6 +130985,900 @@
       "excerpt_sha256": "e7a6ce1380944810a5c053692ad57bdd845f9741e10f6a73e06953676f1c5947",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 133 Effect of revocation of cancellation / subsection (2)"
+    },
+    {
+      "id": "migration_business_scope_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ordinary business cancellation route excludes established-business, investment-linked and family member visas.",
+      "boolean_inputs": [
+        "businessVisa",
+        "establishedVisa",
+        "investmentLinked",
+        "familyVisa"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "businessVisa"
+          },
+          {
+            "not": {
+              "var": "establishedVisa"
+            }
+          },
+          {
+            "not": {
+              "var": "investmentLinked"
+            }
+          },
+          {
+            "not": {
+              "var": "familyVisa"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (1)"
+    },
+    {
+      "id": "migration_business_ground_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must be satisfied of at least one paragraph (1) ground. The final input denotes lack of intention to continue both required activities.",
+      "boolean_inputs": [
+        "noSubstantialOwnership",
+        "noSeniorManagement",
+        "noIntentContinueBoth"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "noSubstantialOwnership"
+          },
+          {
+            "var": "noSeniorManagement"
+          },
+          {
+            "var": "noIntentContinueBoth"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (1)"
+    },
+    {
+      "id": "migration_business_effort_bar_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All three findings in subsection (2) prohibit cancellation under subsection (1).",
+      "boolean_inputs": [
+        "genuineOwnershipEffort",
+        "genuineManagementEffort",
+        "intendsContinueEfforts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "genuineOwnershipEffort"
+          },
+          {
+            "var": "genuineManagementEffort"
+          },
+          {
+            "var": "intendsContinueEfforts"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (2)"
+    },
+    {
+      "id": "migration_business_investment_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The investment-linked route excludes family member visas. The relevant holder or holders must have ceased holding the designated investment within three years of its being made.",
+      "boolean_inputs": [
+        "investmentLinked",
+        "familyVisa",
+        "holderCeasedRelevantInvestment",
+        "withinThreeYearsOfInvestment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "investmentLinked"
+          },
+          {
+            "not": {
+              "var": "familyVisa"
+            }
+          },
+          {
+            "var": "holderCeasedRelevantInvestment"
+          },
+          {
+            "var": "withinThreeYearsOfInvestment"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (3A)"
+    },
+    {
+      "id": "migration_business_family_trigger_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) requires cancellation of the dependent business permit or visa when all family and counterfactual conditions hold, subject to subsections (5), (6) and section 135.",
+      "boolean_inputs": [
+        "primaryCancelledUnder1Or3A",
+        "familyBusinessVisa",
+        "familyMembershipNowOrPast",
+        "wouldNotHoldButForFamily"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "primaryCancelledUnder1Or3A"
+          },
+          {
+            "var": "familyBusinessVisa"
+          },
+          {
+            "var": "familyMembershipNowOrPast"
+          },
+          {
+            "var": "wouldNotHoldButForFamily"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (4)"
+    },
+    {
+      "id": "migration_business_hardship_bar_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Extreme hardship prohibits the dependent business visa cancellation under subsection (4).",
+      "boolean_inputs": [
+        "extremeHardship"
+      ],
+      "formula": {
+        "var": "extremeHardship"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (5)"
+    },
+    {
+      "id": "migration_business_setaside_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A subsection (4) cancellation is taken not to have occurred if the ART sets aside the relevant primary cancellation.",
+      "boolean_inputs": [
+        "cancelledUnder4",
+        "primaryDecisionSetAsideByART"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cancelledUnder4"
+          },
+          {
+            "var": "primaryDecisionSetAsideByART"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (6)"
+    },
+    {
+      "id": "migration_business_notice_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A cancellation under this section requires written notice with reasons and the 28-day ART review statement. Subsection (7A) prescribes delivery.",
+      "boolean_inputs": [
+        "cancelledUnderSection",
+        "writtenNotice",
+        "reasonIncluded",
+        "reviewStatement28DaysAfterReceipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cancelledUnderSection"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "reasonIncluded"
+          },
+          {
+            "var": "reviewStatement28DaysAfterReceipt"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (7)"
+    },
+    {
+      "id": "migration_business_notice_limit_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A section 135 notice must be given within the three-year period starting at first grant if in Australia then, otherwise first subsequent entry.",
+      "boolean_inputs": [
+        "notice135Given",
+        "withinThreeYearsFromFirstGrant",
+        "withinThreeYearsFromFirstEntry",
+        "inAustraliaAtFirstGrant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice135Given"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "inAustraliaAtFirstGrant"
+                  },
+                  {
+                    "var": "withinThreeYearsFromFirstGrant"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "inAustraliaAtFirstGrant"
+                    }
+                  },
+                  {
+                    "var": "withinThreeYearsFromFirstEntry"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (9)"
+    },
+    {
+      "id": "migration_business_visa_definition_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The definition has three routes and a 17 February 1992 grant cutoff. Prescribed classes and kinds are supplied.",
+      "boolean_inputs": [
+        "businessSkillsClass",
+        "prescribedClass",
+        "transitionalProvision",
+        "prescribedKind",
+        "returnVisa",
+        "formerOrCurrentBusinessPermitOrVisa",
+        "grantedOnOrAfterCutoff"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "grantedOnOrAfterCutoff"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "businessSkillsClass"
+                  },
+                  {
+                    "var": "prescribedClass"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "transitionalProvision"
+                  },
+                  {
+                    "var": "prescribedKind"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "returnVisa"
+                  },
+                  {
+                    "var": "formerOrCurrentBusinessPermitOrVisa"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (10)"
+    },
+    {
+      "id": "migration_business_eligible_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An eligible business is one the Minister reasonably believes results or will result in at least one listed Australian economic outcome.",
+      "boolean_inputs": [
+        "reasonableMinisterBelief",
+        "internationalLinks",
+        "employment",
+        "exports",
+        "importReplacement",
+        "technology",
+        "commercialCompetition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableMinisterBelief"
+          },
+          {
+            "or": [
+              {
+                "var": "internationalLinks"
+              },
+              {
+                "var": "employment"
+              },
+              {
+                "var": "exports"
+              },
+              {
+                "var": "importReplacement"
+              },
+              {
+                "var": "technology"
+              },
+              {
+                "var": "commercialCompetition"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (10)"
+    },
+    {
+      "id": "migration_business_prior_notice_s135",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before cancellation under the listed routes, written notice states the proposal and invites representations in the applicable 28- or 70-day period, given in the prescribed way.",
+      "boolean_inputs": [
+        "beforeCancellationUnder1_3AOr4",
+        "writtenNotice",
+        "proposalStated",
+        "invitationGiven",
+        "correctPeriod",
+        "prescribedMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeCancellationUnder1_3AOr4"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "proposalStated"
+          },
+          {
+            "var": "invitationGiven"
+          },
+          {
+            "var": "correctPeriod"
+          },
+          {
+            "var": "prescribedMethod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "135",
+      "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+      "extractor_version": 5,
+      "excerpt_sha256": "bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa / subsection (1)"
+    },
+    {
+      "id": "migration_business_representations_s135",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must give due consideration to any representations. The rule records compliance where representations are made.",
+      "boolean_inputs": [
+        "representationsMade",
+        "dueConsiderationGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representationsMade"
+          },
+          {
+            "var": "dueConsiderationGiven"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "135",
+      "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+      "extractor_version": 5,
+      "excerpt_sha256": "bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa / subsection (3)"
+    },
+    {
+      "id": "migration_business_stop_s135",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the notice period ends after the section 134(9) period and no decision is made by the end of 90 days from the specified time, the Minister must not proceed.",
+      "boolean_inputs": [
+        "noticePeriodEndsAfterThreeYears",
+        "noDecisionAtEndOf90Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticePeriodEndsAfterThreeYears"
+          },
+          {
+            "var": "noDecisionAtEndOf90Days"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "135",
+      "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+      "extractor_version": 5,
+      "excerpt_sha256": "bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa / subsection (4)"
+    },
+    {
+      "id": "migration_business_no_proceed_notice_s135",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A decision not to proceed requires written notice to the holder in the prescribed way.",
+      "boolean_inputs": [
+        "decidedNotProceed",
+        "writtenNotice",
+        "prescribedMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decidedNotProceed"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "prescribedMethod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "135",
+      "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+      "extractor_version": 5,
+      "excerpt_sha256": "bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa / subsection (5)"
+    },
+    {
+      "id": "migration_business_review_s136",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An application may be made to the ART for review of a decision under section 134(1), (3A) or (4).",
+      "boolean_inputs": [
+        "decisionUnder1_3AOr4"
+      ],
+      "formula": {
+        "var": "decisionUnder1_3AOr4"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "136",
+      "provision_key": "v3:e45f1a1118bbb2e4fc599e4b715012008b13b53a2ad83bf7816a34fa9a01764e",
+      "extractor_version": 5,
+      "excerpt_sha256": "b52a9c9a006d9f21f12ab5733dc085c1f3d730d9cbe12f8eb21da77e41a0cb9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 136 Review of decisions"
+    },
+    {
+      "id": "migration_business_info_power_s137",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary or Australian Border Force Commissioner may require specified information from a business visa holder by written notice, subject to subsections (2) and (3).",
+      "boolean_inputs": [
+        "authorisedOfficer",
+        "businessVisa",
+        "writtenNotice",
+        "informationSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedOfficer"
+          },
+          {
+            "var": "businessVisa"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "informationSpecified"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (1)"
+    },
+    {
+      "id": "migration_business_info_purpose_s137",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Information may only be required for administration of the Act or its regulations by the specified officials.",
+      "boolean_inputs": [
+        "administrationOfActOrRegulations"
+      ],
+      "formula": {
+        "var": "administrationOfActOrRegulations"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (2)"
+    },
+    {
+      "id": "migration_business_info_limit_s137",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice is valid only during the three-year period starting on first business visa grant in Australia or first subsequent entry otherwise.",
+      "boolean_inputs": [
+        "withinThreeYearsFromFirstGrant",
+        "withinThreeYearsFromFirstEntry",
+        "inAustraliaAtFirstGrant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "inAustraliaAtFirstGrant"
+              },
+              {
+                "var": "withinThreeYearsFromFirstGrant"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "inAustraliaAtFirstGrant"
+                }
+              },
+              {
+                "var": "withinThreeYearsFromFirstEntry"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (3)"
+    },
+    {
+      "id": "migration_business_info_period_s137",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must state that information must be provided within 28 days commencing on a specified day.",
+      "boolean_inputs": [
+        "noticeStates28Days",
+        "startDaySpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeStates28Days"
+          },
+          {
+            "var": "startDaySpecified"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (5)"
+    },
+    {
+      "id": "migration_business_info_start_s137",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified start may be the issue day, a later particular day, or the day a specified event occurs.",
+      "boolean_inputs": [
+        "issueDay",
+        "laterParticularDay",
+        "specifiedEventDay"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "issueDay"
+          },
+          {
+            "var": "laterParticularDay"
+          },
+          {
+            "var": "specifiedEventDay"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (6)"
+    },
+    {
+      "id": "migration_business_info_offence_s137",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence provision operates at the end of each complete successive 28-day period of noncompliance, subject to the reasonable-excuse exception.",
+      "boolean_inputs": [
+        "noticeUnder1",
+        "failureAtPeriodEnd",
+        "successive28DayPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeUnder1"
+          },
+          {
+            "var": "failureAtPeriodEnd"
+          },
+          {
+            "var": "successive28DayPeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (7)"
+    },
+    {
+      "id": "migration_business_info_excuse_s137",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reasonable excuse excludes application of subsection (7). Subsection (7B) specifies strict liability.",
+      "boolean_inputs": [
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "var": "reasonableExcuse"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (7A)"
+    },
+    {
+      "id": "migration_business_notice_method_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice under subsection (7) must be given in the prescribed way.",
+      "boolean_inputs": [
+        "prescribedMethod"
+      ],
+      "formula": {
+        "var": "prescribedMethod"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (7A)"
+    },
+    {
+      "id": "migration_business_art267_excluded_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ART Act section 267 does not apply to a notice under subsection (7).",
+      "boolean_inputs": [
+        "noticeUnder7"
+      ],
+      "formula": {
+        "var": "noticeUnder7"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (7B)"
+    },
+    {
+      "id": "migration_business_holder_review_date_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (8)(a) uses the 28th day after the ART decision on the holder’s review.",
+      "boolean_inputs": [
+        "holderAppliedForReview"
+      ],
+      "formula": {
+        "var": "holderAppliedForReview"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (8)"
+    },
+    {
+      "id": "migration_business_primary_review_date_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (8)(b) uses the 28th day after the ART decision on the primary holder’s review for a subsection (4) cancellation.",
+      "boolean_inputs": [
+        "dependentCancelledUnder4",
+        "primaryAppliedForReview"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dependentCancelledUnder4"
+          },
+          {
+            "var": "primaryAppliedForReview"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (8)"
+    },
+    {
+      "id": "migration_business_notice_date_s134",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (8)(c) uses the 28th day after notice is given, subject to the latest applicable date.",
+      "boolean_inputs": [
+        "noticeGiven"
+      ],
+      "formula": {
+        "var": "noticeGiven"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "134",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas / subsection (8)"
+    },
+    {
+      "id": "migration_business_notice_method_s135",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notices under subsection (1) or (5) must be given in the prescribed way.",
+      "boolean_inputs": [
+        "prescribedMethod"
+      ],
+      "formula": {
+        "var": "prescribedMethod"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "135",
+      "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+      "extractor_version": 5,
+      "excerpt_sha256": "bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa / subsection (6)"
+    },
+    {
+      "id": "migration_business_address_info_s137",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The information power includes a written request to advise of address changes during a specified period.",
+      "boolean_inputs": [
+        "writtenAddressChangeRequest",
+        "specifiedPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenAddressChangeRequest"
+          },
+          {
+            "var": "specifiedPeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "137",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas / subsection (4)"
     }
   ]
 }

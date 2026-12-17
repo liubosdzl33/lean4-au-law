@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:00:55.224062+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "134",
+  "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas",
+  "extractor_version": 5,
+  "provision_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+  "focus": "9",
+  "focus_span": {
+    "start": 5124,
+    "end": 5620,
+    "sha256": "480e2ef65c5520fa21d6e1323ca2ad03791f7ca398b823be19ed74253d0d4350"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What three-year notice limit applies to cancellation? Name the rule draft_migration_business_134_9.",
+  "usage": {
+    "elapsed_ms": 2264.56,
+    "prompt_sha256": "4d7d5cdb85a7913eeece91e0d883f9d83ed0fed252b88c9af126d6e256e879a1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 438,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 218,
+    "load_duration_ns": 131788485
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2264.56,
+        "prompt_sha256": "4d7d5cdb85a7913eeece91e0d883f9d83ed0fed252b88c9af126d6e256e879a1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 438,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 218,
+        "load_duration_ns": 131788485
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_business_134_9",
+    "meaning": "true means the three-year notice limit applies to cancellation",
+    "inputs": [
+      "notice_given",
+      "holder_in_australia_first_granted",
+      "holder_entered_australia_after_first_granted"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "holder_in_australia_first_granted",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "holder_entered_australia_after_first_granted",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the exact timing of the notice",
+      "does not model the conditions under which the notice was given",
+      "does not model the consequences of not giving notice"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "holder_in_australia_first_granted"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "holder_entered_australia_after_first_granted"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 5124,
+    "end": 5619,
+    "sha256": "551610b78a9eb1bb127804392e14cc39853fbf75cd94c4c9e98e228a73aaf760"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

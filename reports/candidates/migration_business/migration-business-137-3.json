@@ -1,0 +1,137 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:01:13.686018+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "137",
+  "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 137 Provision of information—holders of business visas",
+  "extractor_version": 5,
+  "provision_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+  "focus": "3",
+  "focus_span": {
+    "start": 591,
+    "end": 990,
+    "sha256": "8ef7b92fb423308447ad7804d53b10bebc367373170c7b85f4b16fda67acb037"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a business visa information notice valid in time? Name the rule draft_migration_business_137_3.",
+  "usage": {
+    "elapsed_ms": 2732.12,
+    "prompt_sha256": "fa1428af757b8cdcc53f9074d35f4d7397bb25b9d5ca8f9f6fedd89dcd5abb75",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 418,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 268,
+    "load_duration_ns": 129404833
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2732.12,
+        "prompt_sha256": "fa1428af757b8cdcc53f9074d35f4d7397bb25b9d5ca8f9f6fedd89dcd5abb75",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 418,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 268,
+        "load_duration_ns": 129404833
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_business_137_3",
+    "meaning": "true means the notice is valid in time",
+    "inputs": [
+      "notice_given",
+      "holder_in_australia_first_granted",
+      "first_granted_date",
+      "first_entry_date_after_granted"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "holder_in_australia_first_granted",
+          "value": true
+        },
+        {
+          "input": "first_granted_date",
+          "value": true
+        },
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "holder_in_australia_first_granted",
+          "value": false
+        },
+        {
+          "input": "first_entry_date_after_granted",
+          "value": true
+        },
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the exact date calculation for the 3-year period",
+      "does not model the condition of the visa being valid at the time of notice",
+      "does not model the condition of the holder being the same person at the time of first grant and first entry"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "holder_in_australia_first_granted"
+          },
+          {
+            "var": "first_granted_date"
+          },
+          {
+            "var": "notice_given"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "holder_in_australia_first_granted"
+            }
+          },
+          {
+            "var": "first_entry_date_after_granted"
+          },
+          {
+            "var": "notice_given"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 591,
+    "end": 989,
+    "sha256": "7162000d6ac6639ec895c1cbcd74cb0e67751038e0f87bd024a43c6569356fa0"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 4,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

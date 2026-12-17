@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:01:04.065801+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "135",
+  "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 135 Representations concerning cancellation of business visa",
+  "extractor_version": 5,
+  "provision_sha256": "bee634992de0929aa2aaaf06da5086d27a2c88c64411ded1223997cd83dd1248",
+  "focus": "4",
+  "focus_span": {
+    "start": 682,
+    "end": 1022,
+    "sha256": "e98382c307ec117418f7e4358b6a57b335883332c74d5d079fa849de37c85437"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the Minister stop proceeding with cancellation? Name the rule draft_migration_business_135_4.",
+  "usage": {
+    "elapsed_ms": 2084.71,
+    "prompt_sha256": "6df517b59284f3824f45e7ea2fe07c4b7bd93ab60bb00ae4744a9cfd53de42ac",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 407,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 125783413
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2084.71,
+        "prompt_sha256": "6df517b59284f3824f45e7ea2fe07c4b7bd93ab60bb00ae4744a9cfd53de42ac",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 407,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 125783413
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_business_135_4",
+    "meaning": "the Minister must stop proceeding with cancellation",
+    "inputs": [
+      "notice_ends_after_134_9",
+      "minister_has_not_decided_within_90_days"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_ends_after_134_9",
+          "value": true
+        },
+        {
+          "input": "minister_has_not_decided_within_90_days",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "the exact timing of the notice is not modeled",
+      "the content of the notice is not modeled",
+      "the definition of 'period referred to in subsection 134(9)' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_ends_after_134_9"
+      },
+      {
+        "var": "minister_has_not_decided_within_90_days"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 690,
+    "end": 967,
+    "sha256": "d4b04f42a03043e79c37555ee0be3d49d576634bd7719c5d1239a10dfd5ed37c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

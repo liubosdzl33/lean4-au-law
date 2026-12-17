@@ -1,0 +1,251 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "137",
+  "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+  "provision_sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "137": {
+      "start": 0,
+      "end": 2476,
+      "sha256": "d981e53b770edebbb397b5fee5c6f441a7887453ab95052a295e2dca025146ff"
+    },
+    "137(1)": {
+      "start": 55,
+      "end": 283,
+      "sha256": "3c458693e98600644ac3229e0df4af47196616d92d034e83339d5ea4e0d15195"
+    },
+    "137(2)": {
+      "start": 283,
+      "end": 591,
+      "sha256": "4de1196645f7e0094554db8d04962759c22481f4fa92f61ede201456b34adc9e"
+    },
+    "137(3)": {
+      "start": 591,
+      "end": 990,
+      "sha256": "8ef7b92fb423308447ad7804d53b10bebc367373170c7b85f4b16fda67acb037"
+    },
+    "137(4)": {
+      "start": 990,
+      "end": 1324,
+      "sha256": "dcbb0503a54a50813942c30b4d6026953165c6738382035ef8d714a10e34a0d5"
+    },
+    "137(5)": {
+      "start": 1324,
+      "end": 1479,
+      "sha256": "7102b18557b8cd367de14714f70215997951003006292d589f62d5c196472dac"
+    },
+    "137(6)": {
+      "start": 1479,
+      "end": 1662,
+      "sha256": "35a0df4271655b9e5a0d9917391ad179044809373e86e14c6c829ed260d5213d"
+    },
+    "137(7)": {
+      "start": 1662,
+      "end": 1952,
+      "sha256": "89e775d225d1dc109ac8ba5e4fe0b0342ec3e319bc63f4da2a3d267f5b192a01"
+    },
+    "137(7A)": {
+      "start": 1952,
+      "end": 2164,
+      "sha256": "e42c4240fdbf564ca0ababf4a7f983b5e644f336ee4a20aa45de048d08b75e00"
+    },
+    "137(7B)": {
+      "start": 2164,
+      "end": 2306,
+      "sha256": "7c33609f88267dfafbc50063d18791acb5af36dbb1622577b9db9e75d534617b"
+    },
+    "137(8)": {
+      "start": 2306,
+      "end": 2401,
+      "sha256": "cc2418ffdb7028655db34f0ba017eb054f8b658c3bf8c5167a5826d5ba14c0cb"
+    },
+    "137(10)": {
+      "start": 2401,
+      "end": 2476,
+      "sha256": "1081e6d3d215e18ca83a4b304c4b30c33b90218034d1d56a24eb944db35cfbb9"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_business_info_power_s137",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "authorisedOfficer",
+        "businessVisa",
+        "writtenNotice",
+        "informationSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedOfficer"
+          },
+          {
+            "var": "businessVisa"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "informationSpecified"
+          }
+        ]
+      },
+      "review_note": "The Secretary or Australian Border Force Commissioner may require specified information from a business visa holder by written notice, subject to subsections (2) and (3).",
+      "passage_ids": [
+        "137(1)"
+      ]
+    },
+    {
+      "id": "migration_business_info_purpose_s137",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "administrationOfActOrRegulations"
+      ],
+      "formula": {
+        "var": "administrationOfActOrRegulations"
+      },
+      "review_note": "Information may only be required for administration of the Act or its regulations by the specified officials.",
+      "passage_ids": [
+        "137(2)"
+      ]
+    },
+    {
+      "id": "migration_business_info_limit_s137",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "withinThreeYearsFromFirstGrant",
+        "withinThreeYearsFromFirstEntry",
+        "inAustraliaAtFirstGrant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "inAustraliaAtFirstGrant"
+              },
+              {
+                "var": "withinThreeYearsFromFirstGrant"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "inAustraliaAtFirstGrant"
+                }
+              },
+              {
+                "var": "withinThreeYearsFromFirstEntry"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A notice is valid only during the three-year period starting on first business visa grant in Australia or first subsequent entry otherwise.",
+      "passage_ids": [
+        "137(3)"
+      ]
+    },
+    {
+      "id": "migration_business_info_period_s137",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "noticeStates28Days",
+        "startDaySpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeStates28Days"
+          },
+          {
+            "var": "startDaySpecified"
+          }
+        ]
+      },
+      "review_note": "The notice must state that information must be provided within 28 days commencing on a specified day.",
+      "passage_ids": [
+        "137(5)"
+      ]
+    },
+    {
+      "id": "migration_business_info_start_s137",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "issueDay",
+        "laterParticularDay",
+        "specifiedEventDay"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "issueDay"
+          },
+          {
+            "var": "laterParticularDay"
+          },
+          {
+            "var": "specifiedEventDay"
+          }
+        ]
+      },
+      "review_note": "The specified start may be the issue day, a later particular day, or the day a specified event occurs.",
+      "passage_ids": [
+        "137(6)"
+      ]
+    },
+    {
+      "id": "migration_business_info_offence_s137",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "noticeUnder1",
+        "failureAtPeriodEnd",
+        "successive28DayPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeUnder1"
+          },
+          {
+            "var": "failureAtPeriodEnd"
+          },
+          {
+            "var": "successive28DayPeriod"
+          }
+        ]
+      },
+      "review_note": "The offence provision operates at the end of each complete successive 28-day period of noncompliance, subject to the reasonable-excuse exception.",
+      "passage_ids": [
+        "137(7)"
+      ]
+    },
+    {
+      "id": "migration_business_info_excuse_s137",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7A",
+      "boolean_inputs": [
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "var": "reasonableExcuse"
+      },
+      "review_note": "A reasonable excuse excludes application of subsection (7). Subsection (7B) specifies strict liability.",
+      "passage_ids": [
+        "137(7A)"
+      ]
+    }
+  ]
+}

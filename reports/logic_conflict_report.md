@@ -5,6 +5,10 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Business visas
+
+The [business visa increment](../docs/MIGRATION_BUSINESS_VISAS.md) adds six checks for effort, hardship, timing, reasonable excuse and notice limits. One restricted draft comparison differs on the three-year notice window.
+
 ## Migration revocation
 
 The [revocation increment](../docs/MIGRATION_REVOCATION.md) adds five checks for notice, location, revocation and variation. One restricted local draft comparison differs on conditional review details.

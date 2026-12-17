@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-17T07:01:41.392996+00:00",
+  "jobs_sha256": "19d1dceaf4974ae4f1f18272c94ead07a866acb9ecc31074cd65bd98829ffa47",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "migration-business-134-4-retry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4189931b7a9730bffea7a53cbe71d7e3e0b04957ec57467e104f997918fc11f4"
+    }
+  ]
+}

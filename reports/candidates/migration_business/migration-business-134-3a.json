@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:00:36.580732+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "134",
+  "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision G — Cancellation of business visas / section 134 Cancellation of business visas",
+  "extractor_version": 5,
+  "provision_sha256": "8e2def4751b0b7249fab2b51b844e83804193939c5efd5318e1c19ebd7172072",
+  "focus": "3A",
+  "focus_span": {
+    "start": 2604,
+    "end": 2966,
+    "sha256": "71ffc9f177f61c68c8c2ddc05b7404110d6365a82d4701571d502be0defd0911"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may an investment-linked visa be cancelled? Name the rule draft_migration_business_134_3a.",
+  "usage": {
+    "elapsed_ms": 1846.97,
+    "prompt_sha256": "c99cbbd24b8a74f79f0a95ea8271bf6662bad2ff528607ad66439a3f376de43b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 395,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 133397903
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1846.97,
+        "prompt_sha256": "c99cbbd24b8a74f79f0a95ea8271bf6662bad2ff528607ad66439a3f376de43b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 395,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 133397903
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_business_134_3a",
+    "meaning": "true means the investment-linked visa may be cancelled",
+    "inputs": [
+      "investment_ceased",
+      "within_3_years",
+      "minister_satisfied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "investment_ceased",
+          "value": true
+        },
+        {
+          "input": "within_3_years",
+          "value": true
+        },
+        {
+          "input": "minister_satisfied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the effect of section 135",
+      "does not model the definition of 'relevant designated investment'",
+      "does not model the criteria for 'minister is satisfied'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "investment_ceased"
+      },
+      {
+        "var": "within_3_years"
+      },
+      {
+        "var": "minister_satisfied"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2604,
+    "end": 2965,
+    "sha256": "25e44a990f21d0e1090450bc0dbd8768f9e20490d72dde2dc8f63140900b6105"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

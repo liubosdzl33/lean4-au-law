@@ -22535,6 +22535,319 @@
       },
       "expect": "disjoint",
       "interpretation": "The section 129 notice must state that cancellation will be revoked if absence of the ground is shown in time."
+    },
+    {
+      "id": "business-134-effort-bar",
+      "variables": [
+        "business",
+        "established",
+        "investment",
+        "family",
+        "ownership",
+        "management",
+        "intent",
+        "effortOwnership",
+        "effortManagement",
+        "continueEfforts"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "migration_business_scope_s134",
+              "inputs": {
+                "businessVisa": {
+                  "var": "business"
+                },
+                "establishedVisa": {
+                  "var": "established"
+                },
+                "investmentLinked": {
+                  "var": "investment"
+                },
+                "familyVisa": {
+                  "var": "family"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "migration_business_ground_s134",
+              "inputs": {
+                "noSubstantialOwnership": {
+                  "var": "ownership"
+                },
+                "noSeniorManagement": {
+                  "var": "management"
+                },
+                "noIntentContinueBoth": {
+                  "var": "intent"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "migration_business_effort_bar_s134",
+                "inputs": {
+                  "genuineOwnershipEffort": {
+                    "var": "effortOwnership"
+                  },
+                  "genuineManagementEffort": {
+                    "var": "effortManagement"
+                  },
+                  "intendsContinueEfforts": {
+                    "var": "continueEfforts"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_business_effort_bar_s134",
+          "inputs": {
+            "genuineOwnershipEffort": {
+              "var": "effortOwnership"
+            },
+            "genuineManagementEffort": {
+              "var": "effortManagement"
+            },
+            "intendsContinueEfforts": {
+              "var": "continueEfforts"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The ordinary cancellation route is unavailable when all genuine-effort findings hold."
+    },
+    {
+      "id": "business-134-family-hardship",
+      "variables": [
+        "primary",
+        "familyVisa",
+        "membership",
+        "counterfactual",
+        "hardship"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "migration_business_family_trigger_s134",
+              "inputs": {
+                "primaryCancelledUnder1Or3A": {
+                  "var": "primary"
+                },
+                "familyBusinessVisa": {
+                  "var": "familyVisa"
+                },
+                "familyMembershipNowOrPast": {
+                  "var": "membership"
+                },
+                "wouldNotHoldButForFamily": {
+                  "var": "counterfactual"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "migration_business_hardship_bar_s134",
+                "inputs": {
+                  "extremeHardship": {
+                    "var": "hardship"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "hardship"
+      },
+      "expect": "disjoint",
+      "interpretation": "Extreme hardship bars a dependent cancellation under subsection 134(4)."
+    },
+    {
+      "id": "business-135-stop",
+      "variables": [
+        "late",
+        "noDecision",
+        "noticeTimely",
+        "procedure"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "var": "noticeTimely"
+          },
+          {
+            "var": "procedure"
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "migration_business_stop_s135",
+                "inputs": {
+                  "noticePeriodEndsAfterThreeYears": {
+                    "var": "late"
+                  },
+                  "noDecisionAtEndOf90Days": {
+                    "var": "noDecision"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_business_stop_s135",
+          "inputs": {
+            "noticePeriodEndsAfterThreeYears": {
+              "var": "late"
+            },
+            "noDecisionAtEndOf90Days": {
+              "var": "noDecision"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 135(4) stop prevents proceeding even if the notice was timely."
+    },
+    {
+      "id": "business-137-excuse",
+      "variables": [
+        "valid",
+        "failure",
+        "complete",
+        "excuse"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "var": "valid"
+          },
+          {
+            "rule": {
+              "id": "migration_business_info_offence_s137",
+              "inputs": {
+                "noticeUnder1": {
+                  "var": "valid"
+                },
+                "failureAtPeriodEnd": {
+                  "var": "failure"
+                },
+                "successive28DayPeriod": {
+                  "var": "complete"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "migration_business_info_excuse_s137",
+                "inputs": {
+                  "reasonableExcuse": {
+                    "var": "excuse"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "excuse"
+      },
+      "expect": "disjoint",
+      "interpretation": "A reasonable excuse excludes the section 137(7) offence screen."
+    },
+    {
+      "id": "business-134-investment-family-exclusion",
+      "variables": [
+        "investment",
+        "family",
+        "ceased",
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_business_investment_s134",
+          "inputs": {
+            "investmentLinked": {
+              "var": "investment"
+            },
+            "familyVisa": {
+              "var": "family"
+            },
+            "holderCeasedRelevantInvestment": {
+              "var": "ceased"
+            },
+            "withinThreeYearsOfInvestment": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "family"
+      },
+      "expect": "disjoint",
+      "interpretation": "The investment-linked route excludes family member visas."
+    },
+    {
+      "id": "business-134-late-notice",
+      "variables": [
+        "notice",
+        "grantWindow",
+        "entryWindow",
+        "inAustralia"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_business_notice_limit_s134",
+          "inputs": {
+            "notice135Given": {
+              "var": "notice"
+            },
+            "withinThreeYearsFromFirstGrant": {
+              "var": "grantWindow"
+            },
+            "withinThreeYearsFromFirstEntry": {
+              "var": "entryWindow"
+            },
+            "inAustraliaAtFirstGrant": {
+              "var": "inAustralia"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "inAustralia"
+          },
+          {
+            "not": {
+              "var": "grantWindow"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "When the first grant occurred in Australia the grant-based three-year limit applies."
     }
   ]
 }

@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "name": "migration-business-134-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "focus": "1",
+      "task": "When may an ordinary business visa be cancelled? Name the rule draft_migration_business_134_1."
+    },
+    {
+      "name": "migration-business-134-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "focus": "2",
+      "task": "What genuine effort findings prohibit cancellation under subsection 134(1)? Name the rule draft_migration_business_134_2."
+    },
+    {
+      "name": "migration-business-134-3a",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "focus": "3A",
+      "task": "When may an investment-linked visa be cancelled? Name the rule draft_migration_business_134_3a."
+    },
+    {
+      "name": "migration-business-134-4",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "focus": "4",
+      "task": "When must a dependent business visa be cancelled? Name the rule draft_migration_business_134_4."
+    },
+    {
+      "name": "migration-business-134-9",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "focus": "9",
+      "task": "What three-year notice limit applies to cancellation? Name the rule draft_migration_business_134_9."
+    },
+    {
+      "name": "migration-business-135-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+      "focus": "1",
+      "task": "What notice and representation periods are required before cancellation? Name the rule draft_migration_business_135_1."
+    },
+    {
+      "name": "migration-business-135-4",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+      "focus": "4",
+      "task": "When must the Minister stop proceeding with cancellation? Name the rule draft_migration_business_135_4."
+    },
+    {
+      "name": "migration-business-137-3",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "focus": "3",
+      "task": "When is a business visa information notice valid in time? Name the rule draft_migration_business_137_3."
+    },
+    {
+      "name": "migration-business-137-7a",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "focus": "7A",
+      "task": "What exception applies to the information offence? Name the rule draft_migration_business_137_7a."
+    }
+  ]
+}

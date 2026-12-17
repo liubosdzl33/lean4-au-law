@@ -1,0 +1,223 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-134-2.json",
+      "candidate_sha256": "995983c76286d34c2237aeed2c6cf28321c6eae0d20decef448003edd5163f67",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "reviewed_rule": "migration_business_effort_bar_s134",
+      "reviewed_formula_sha256": "50a30ff94c90f6e8b9a42c9956223d80bf23506a81f217c8a67c89fd34e4b078",
+      "assumptions": "Effort means the Minister is satisfied of the relevant genuine effort. This compares the subsection (2) bar only.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-134-3a.json",
+      "candidate_sha256": "39a31d1b0fa8393f1c6defcc1d896590bd935f27f233ea563035c50fe630cc4e",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "reviewed_rule": "migration_business_investment_s134",
+      "reviewed_formula_sha256": "78f9a070395cbe6c020713b7177bfee1ad4cf146c5701a67f4157f74a2a1a2c2",
+      "assumptions": "The visa is investment-linked and is not a family visa. Cessation concerns the relevant investment held at grant.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_business_retry/migration-business-134-4-retry.json",
+      "candidate_sha256": "4189931b7a9730bffea7a53cbe71d7e3e0b04957ec57467e104f997918fc11f4",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "reviewed_rule": "migration_business_family_trigger_s134",
+      "reviewed_formula_sha256": "d1c962da080362a9b5789f8ef6ea418014992437261affe237eaff23c76e604a",
+      "assumptions": "The other person holds a business visa. Primary cancellation is under subsection (1) or (3A). Hardship and procedure are separate.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-134-9.json",
+      "candidate_sha256": "985d7ccddbe172c35894b3c41550bbb66edef6b0323d97a36d087bd4eaf2c708",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:b30d17a4e5c7da45543aae94ac6c5870d40cfae7a8544842b819fabf339de8da",
+      "reviewed_rule": "migration_business_notice_limit_s134",
+      "reviewed_formula_sha256": "4cf513ed4693ce50401ca8752f4162239e992c8b34c986bb11e590abb23a4a9c",
+      "assumptions": "EntryWindow implies entry occurred. Notice is under section 135. The draft has no separate three-year timing test.",
+      "assignments": 24,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": true,
+            "inAustralia": false,
+            "entered": true,
+            "grantWindow": false,
+            "entryWindow": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "holder_in_australia_first_granted": false,
+            "holder_entered_australia_after_first_granted": true
+          },
+          "reviewed_inputs": {
+            "notice135Given": true,
+            "withinThreeYearsFromFirstGrant": false,
+            "withinThreeYearsFromFirstEntry": false,
+            "inAustraliaAtFirstGrant": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "inAustralia": false,
+            "entered": true,
+            "grantWindow": true,
+            "entryWindow": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "holder_in_australia_first_granted": false,
+            "holder_entered_australia_after_first_granted": true
+          },
+          "reviewed_inputs": {
+            "notice135Given": true,
+            "withinThreeYearsFromFirstGrant": true,
+            "withinThreeYearsFromFirstEntry": false,
+            "inAustraliaAtFirstGrant": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "inAustralia": true,
+            "entered": false,
+            "grantWindow": false,
+            "entryWindow": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "holder_in_australia_first_granted": true,
+            "holder_entered_australia_after_first_granted": false
+          },
+          "reviewed_inputs": {
+            "notice135Given": true,
+            "withinThreeYearsFromFirstGrant": false,
+            "withinThreeYearsFromFirstEntry": false,
+            "inAustraliaAtFirstGrant": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "inAustralia": true,
+            "entered": true,
+            "grantWindow": false,
+            "entryWindow": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "holder_in_australia_first_granted": true,
+            "holder_entered_australia_after_first_granted": true
+          },
+          "reviewed_inputs": {
+            "notice135Given": true,
+            "withinThreeYearsFromFirstGrant": false,
+            "withinThreeYearsFromFirstEntry": false,
+            "inAustraliaAtFirstGrant": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "inAustralia": true,
+            "entered": true,
+            "grantWindow": false,
+            "entryWindow": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "holder_in_australia_first_granted": true,
+            "holder_entered_australia_after_first_granted": true
+          },
+          "reviewed_inputs": {
+            "notice135Given": true,
+            "withinThreeYearsFromFirstGrant": false,
+            "withinThreeYearsFromFirstEntry": true,
+            "inAustraliaAtFirstGrant": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-135-4.json",
+      "candidate_sha256": "dfdbe7d38462fb1ad18f41ae62f0748bf2b1939a3052052fc49e9d59f02a8027",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:a3c5267a134c2ec0288ba9115277270d046604e57e2e092974af443948f61ea0",
+      "reviewed_rule": "migration_business_stop_s135",
+      "reviewed_formula_sha256": "2912439e44855b7b26d6839a86466bc3b57a7d6491c2a43d3be40b255d6fa259",
+      "assumptions": "The 90 days commence at the time specified in the notice.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-137-3.json",
+      "candidate_sha256": "c4796d38d3baf4dacb639dc642ca8ba35490fcafa2b0d1dbd7915740ebd3b525",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "reviewed_rule": "migration_business_info_limit_s137",
+      "reviewed_formula_sha256": "e9893bf62a2915f65ae00e1bc477e2e7ff71a9d9d7c165783f8ba1a3df678719",
+      "assumptions": "A notice is given. The candidate date inputs are interpreted as membership in the corresponding three-year windows.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_business/migration-business-137-7a.json",
+      "candidate_sha256": "49777c3ddd9d8dcc14a3591afeacc8b7345a2e87e51347a536af4fcba18f1491",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:2cfb77f6e64ff94afe0ea20e731d2ac0c46d4e1f23049de7340ede2f4509600f",
+      "reviewed_rule": "migration_business_info_excuse_s137",
+      "reviewed_formula_sha256": "27e4aac58cfbcdc9e28968f347528e2938c11acb6bc5524616a999712848ef43",
+      "assumptions": "The comparison concerns the reasonable-excuse exception alone.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "442cd54904976af904f2e9a3252daa6561544bd7a680425d716e36c2d6a35536"
+}

@@ -1,0 +1,1521 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "293": "When may a lessor apply for termination for failure to leave?",
+      "294": "When may a lessor apply for failure to leave as intended?",
+      "295": "When may a lessor apply for termination for excessive hardship?",
+      "296": "When may an ordinary lessor apply for damage or injury?",
+      "296A": "When may a public or community lessor apply for damage or injury?",
+      "297": "When may an ordinary lessor apply for objectionable behaviour?",
+      "297A": "When may a public or community lessor apply for objectionable behaviour?",
+      "297B": "When may a lessor apply for serious breach?",
+      "298": "When may a lessor apply for incompatibility?",
+      "299": "When may a lessor apply for repeated breaches?"
+    }
+  },
+  "drafts": {
+    "293": {
+      "binding": {
+        "section": "293",
+        "text_sha256": "a6ae86450a40bdc86bdafe1646e64205bd0f8909a891eed5ca73b968bf0fb635"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1816.68,
+            "prompt_sha256": "bc7b0d095d1ce1d674a9b3576c62aa82c6b53ecb7296731f6e2e75ea56abc6d6",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 427,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 130989338
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_lessor_apply_for_termination",
+        "meaning": "true means the lessor may apply to a tribunal for a termination order",
+        "inputs": [
+          "notice_given",
+          "tenant_failed_to_hand_over"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "tenant_failed_to_hand_over",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L6, L7",
+        "limitations": [
+          "application_must_be_within_two_weeks",
+          "failure_to_leave_must_be_cause_of_handover"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "tenant_failed_to_hand_over"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 405,
+        "sha256": "20f74e9de968583f3edaaf24f3550ac6ddec12d40ba3a883ad8a696590d8cbc8",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_lessor_apply_for_termination (arg_notice_given arg_tenant_failed_to_hand_over : Bool) : Bool :=\n  (arg_notice_given && arg_tenant_failed_to_hand_over)\ntheorem candidate_can_lessor_apply_for_termination_has_true_case : candidate_can_lessor_apply_for_termination true true = true := by decide\ntheorem candidate_can_lessor_apply_for_termination_has_false_case : candidate_can_lessor_apply_for_termination false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "294": {
+      "binding": {
+        "section": "294",
+        "text_sha256": "4efaed80e58d022b8fed0f11e4d2797732b2be194aceb95c38416002611b9f1f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3241.11,
+            "prompt_sha256": "5dbb969eb1c5dc32ce3cb68397104c3a1b06438c7481ed48c628da186c0657b2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 576,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 256,
+            "load_duration_ns": 132369859
+          },
+          "candidate": {
+            "name": "may_apply_for_termination",
+            "meaning": "true means the lessor has met all the conditions in subsection (1) and the application is made within 2 weeks after the handover day.",
+            "inputs": [
+              "notice_given",
+              "did_not_withdraw",
+              "failed_to_hand_over",
+              "within_two_weeks"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "did_not_withdraw",
+                  "value": true
+                },
+                {
+                  "input": "failed_to_hand_over",
+                  "value": true
+                },
+                {
+                  "input": "within_two_weeks",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L5, L6, L7, L8, L9, L10, L16, L18, L19",
+            "limitations": [
+              "does not model the tribunal's discretion in accepting the application",
+              "does not model the requirement for the notice to be valid under other provisions",
+              "does not model the effect of other sections such as 335(1) and 342"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2775.61,
+            "prompt_sha256": "7254b8dece85aded325b09d3995e2e3e89a78e15fa3a09d316df5d3606772ac4",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 846,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 140740648
+          },
+          "candidate": {
+            "name": "may_apply_for_termination",
+            "meaning": "true means the lessor has met all the conditions in subsection (1) and the application is made within 2 weeks after the handover day.",
+            "inputs": [
+              "notice_given",
+              "did_not_withdraw",
+              "failed_to_hand_over",
+              "within_two_weeks"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "did_not_withdraw",
+                  "value": true
+                },
+                {
+                  "input": "failed_to_hand_over",
+                  "value": true
+                },
+                {
+                  "input": "within_two_weeks",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L5, L6, L7, L8, L9, L10, L16, L18, L19",
+            "limitations": [
+              "does not model the tribunal's discretion in accepting the application",
+              "does not model the requirement for the notice to be valid under other provisions",
+              "does not model the effect of other sections such as 335(1) and 342"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4138.98,
+            "prompt_sha256": "7254b8dece85aded325b09d3995e2e3e89a78e15fa3a09d316df5d3606772ac4",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 846,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 135907353
+          },
+          "candidate": {
+            "name": "may_apply_for_termination",
+            "meaning": "true means the lessor has met all the conditions in subsection (1) and the application is made within 2 weeks after the handover day.",
+            "inputs": [
+              "notice_given",
+              "did_not_withdraw",
+              "failed_to_hand_over",
+              "within_two_weeks"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "did_not_withdraw",
+                  "value": true
+                },
+                {
+                  "input": "failed_to_hand_over",
+                  "value": true
+                },
+                {
+                  "input": "within_two_weeks",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L5, L6, L7, L8, L9, L10, L16, L18, L19",
+            "limitations": [
+              "does not model the tribunal's discretion in accepting the application",
+              "does not model the requirement for the notice to be valid under other provisions",
+              "does not model the effect of other sections such as 335(1) and 342"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2845.31,
+            "prompt_sha256": "76e0350b45b4ba3e2bd6c7adbeaf8b9ca623c3c8b54d11d2e4c0d9c0c3bf0231",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 870,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 133291355
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_termination",
+        "meaning": "true means the lessor has met all the conditions in subsection (1) and the application is made within 2 weeks after the handover day.",
+        "inputs": [
+          "notice_given",
+          "did_not_withdraw",
+          "failed_to_hand_over",
+          "within_two_weeks"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "did_not_withdraw",
+              "value": true
+            },
+            {
+              "input": "failed_to_hand_over",
+              "value": true
+            },
+            {
+              "input": "within_two_weeks",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "does not model the tribunal's discretion in accepting the application",
+          "does not model the requirement for the notice to be valid under other provisions",
+          "does not model the effect of other sections such as 335(1) and 342"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "did_not_withdraw"
+          },
+          {
+            "var": "failed_to_hand_over"
+          },
+          {
+            "var": "within_two_weeks"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 83,
+        "end": 266,
+        "sha256": "7b85a5add21fefd3186d6d1051f8bc6fd8d8f36cbc359cfdaf7da31fa431ee30",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_termination (arg_notice_given arg_did_not_withdraw arg_failed_to_hand_over arg_within_two_weeks : Bool) : Bool :=\n  (arg_notice_given && arg_did_not_withdraw && arg_failed_to_hand_over && arg_within_two_weeks)\ntheorem candidate_may_apply_for_termination_has_true_case : candidate_may_apply_for_termination true true true true = true := by decide\ntheorem candidate_may_apply_for_termination_has_false_case : candidate_may_apply_for_termination false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "295": {
+      "binding": {
+        "section": "295",
+        "text_sha256": "05a0d3f4fbc7c5775ad4094029d1e83c026cb5118f6a084ccdc67457f74d8153"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3306.67,
+            "prompt_sha256": "7a6c587d77e54c24ab9849371e36403e8c463b0f0d49839396bd99433c55b603",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 376,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 127905570
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_termination_for_excessive_hardship",
+        "meaning": "true means the lessor may apply to a tribunal for a termination order because the lessor would suffer excessive hardship if the agreement were not terminated.",
+        "inputs": [
+          "excessive_hardship_exists",
+          "tribunal_available"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "excessive_hardship_exists",
+              "value": true
+            },
+            {
+              "input": "tribunal_available",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "excessive_hardship is not defined in the subsection",
+          "tribunal availability is not explicitly confirmed in the subsection",
+          "the criteria for what constitutes excessive hardship are not specified"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "excessive_hardship_exists"
+          },
+          {
+            "var": "tribunal_available"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 60,
+        "end": 243,
+        "sha256": "b1aabdb5bd944d054a0c18cd302c1db1a8843a45f687b0a418f5e73863a195c2",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_termination_for_excessive_hardship (arg_excessive_hardship_exists arg_tribunal_available : Bool) : Bool :=\n  (arg_excessive_hardship_exists && arg_tribunal_available)\ntheorem candidate_may_apply_for_termination_for_excessive_hardship_has_true_case : candidate_may_apply_for_termination_for_excessive_hardship true true = true := by decide\ntheorem candidate_may_apply_for_termination_for_excessive_hardship_has_false_case : candidate_may_apply_for_termination_for_excessive_hardship false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "296": {
+      "binding": {
+        "section": "296",
+        "text_sha256": "2c61c386f27d99fc6b5f64f5ec664bdc7a911f548178c0b3a28b8248e2970a9a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2680.23,
+            "prompt_sha256": "6b0e700b8f6a0ac72b31c75d9bcfd726f6d489918c2f91816e85c4a4d8941f1b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 765,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 239,
+            "load_duration_ns": 137590810
+          },
+          "candidate": {
+            "name": "may_apply_for_damage_or_injury",
+            "meaning": "true means the lessor has a legal right to apply for termination due to damage or injury as per the Act",
+            "inputs": [
+              "tenant_caused_damage_or_injury",
+              "not_excluded_lessor"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_caused_damage_or_injury",
+                  "value": true
+                },
+                {
+                  "input": "not_excluded_lessor",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L5, L6, L7, L8, L9, L10, L22, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33",
+            "limitations": [
+              "excluded_lessor",
+              "injury_to_spouse_or_cotenant",
+              "injury_to_person_nearby"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4320.96,
+            "prompt_sha256": "fd179c8c73f77798475c7431b2db0d81181926290aff9f8f8ded2929b76cab77",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1013,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 284,
+            "load_duration_ns": 130450290
+          },
+          "candidate": {
+            "name": "may_apply_for_damage_or_injury",
+            "meaning": "true means the lessor has a legal right to apply for termination due to damage or injury as per the Act",
+            "inputs": [
+              "tenant_caused_damage_or_injury",
+              "not_excluded_lessor",
+              "not_injured_spouse_or_cotenant",
+              "not_injured_person_nearby"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_caused_damage_or_injury",
+                  "value": true
+                },
+                {
+                  "input": "not_excluded_lessor",
+                  "value": true
+                },
+                {
+                  "input": "not_injured_spouse_or_cotenant",
+                  "value": true
+                },
+                {
+                  "input": "not_injured_person_nearby",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L5, L6, L7, L8, L9, L10, L12, L13, L14, L15, L22, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33",
+            "limitations": [
+              "excluded_lessor",
+              "injury_to_spouse_or_cotenant",
+              "injury_to_person_nearby",
+              "not_tenant_caused_damage_or_injury"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3823.69,
+            "prompt_sha256": "ac5dee90619658d3176239e9fcd4450d904be79b828f546e20c94e76cfaa9e44",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1094,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 284,
+            "load_duration_ns": 141393280
+          },
+          "candidate": {
+            "name": "may_apply_for_damage_or_injury",
+            "meaning": "true means the lessor has a legal right to apply for termination due to damage or injury as per the Act",
+            "inputs": [
+              "tenant_caused_damage_or_injury",
+              "not_excluded_lessor",
+              "not_injured_spouse_or_cotenant",
+              "not_injured_person_nearby"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_caused_damage_or_injury",
+                  "value": true
+                },
+                {
+                  "input": "not_excluded_lessor",
+                  "value": true
+                },
+                {
+                  "input": "not_injected_spouse_or_cotenant",
+                  "value": true
+                },
+                {
+                  "input": "not_injured_person_nearby",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L5, L6, L7, L8, L9, L10, L12, L13, L14, L15, L22, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33",
+            "limitations": [
+              "excluded_lessor",
+              "injury_to_spouse_or_cotenant",
+              "injury_to_person_nearby",
+              "not_tenant_caused_damage_or_injury"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2894.9,
+            "prompt_sha256": "a189d63c20b7443108b7e979770f756aa517cd3ecc72d0327bc0ca66d243ac96",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1118,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 129934510
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_damage_or_injury",
+        "meaning": "true means the lessor has a legal right to apply for termination due to damage or injury as per the Act",
+        "inputs": [
+          "tenant_caused_damage_or_injury",
+          "not_excluded_lessor",
+          "not_injured_spouse_or_cotenant",
+          "not_injured_person_nearby"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_caused_damage_or_injury",
+              "value": true
+            },
+            {
+              "input": "not_excluded_lessor",
+              "value": true
+            },
+            {
+              "input": "not_injured_spouse_or_cotenant",
+              "value": true
+            },
+            {
+              "input": "not_injured_person_nearby",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "excluded_lessor",
+          "injury_to_spouse_or_cotenant",
+          "injury_to_person_nearby",
+          "not_tenant_caused_damage_or_injury"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tenant_caused_damage_or_injury"
+          },
+          {
+            "var": "not_excluded_lessor"
+          },
+          {
+            "var": "not_injured_spouse_or_cotenant"
+          },
+          {
+            "var": "not_injured_person_nearby"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 58,
+        "end": 262,
+        "sha256": "9f227d851f512b6abe7638fd3538da524a5ba13b37fe08269c33ca164fa05fed",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_damage_or_injury (arg_tenant_caused_damage_or_injury arg_not_excluded_lessor arg_not_injured_spouse_or_cotenant arg_not_injured_person_nearby : Bool) : Bool :=\n  (arg_tenant_caused_damage_or_injury && arg_not_excluded_lessor && arg_not_injured_spouse_or_cotenant && arg_not_injured_person_nearby)\ntheorem candidate_may_apply_for_damage_or_injury_has_true_case : candidate_may_apply_for_damage_or_injury true true true true = true := by decide\ntheorem candidate_may_apply_for_damage_or_injury_has_false_case : candidate_may_apply_for_damage_or_injury false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "296A": {
+      "binding": {
+        "section": "296A",
+        "text_sha256": "bec2c408ec19f448e41adf004481b83c20095f2e9457c9003eae073213d662d2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3776.9,
+            "prompt_sha256": "ece878e31eda9bcfe1871b63124b5d3757b92b93df2685f01c7755e744d20d0e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 779,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 297,
+            "load_duration_ns": 126192294
+          },
+          "input_renames": {
+            "intentionally_or_recklessly_caused_serious_damage": "intentionally_or_recklessly_caused_seri_c35a0b73",
+            "likely_to_intentionally_or_recklessly_cause_serious_damage": "likely_to_intentionally_or_recklessly_c_55744b68"
+          },
+          "candidate": {
+            "name": "may_apply_for_damage_or_injury",
+            "meaning": "true means the lessor has a legal right to apply for termination due to damage or injury as defined in the subsection",
+            "inputs": [
+              "intentionally_or_recklessly_caused_seri_c35a0b73",
+              "likely_to_intentionally_or_recklessly_c_55744b68",
+              "injury_to_lessor_or_agent_or_allowed_person",
+              "injury_to_person_occupying_nearby_premises"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "intentionally_or_recklessly_caused_seri_c35a0b73",
+                  "value": true
+                },
+                {
+                  "input": "likely_to_intentionally_or_recklessly_c_55744b68",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "injury_to_lessor_or_agent_or_allowed_person",
+                  "value": true
+                },
+                {
+                  "input": "injury_to_person_occupying_nearby_premises",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L8, L9, L10, L12, L13, L25, L27, L28",
+            "limitations": [
+              "excluded_injury_to_spouse_of_tenant",
+              "excluded_injury_to_cotenant_spouse_or_other_cotenant"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3650.38,
+            "prompt_sha256": "7c8b813349ffe1e3949e7179fa7cdd10eac4f5ffeb8078cf636f20495317680b",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1112,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 288,
+            "load_duration_ns": 135836324
+          },
+          "candidate": {
+            "name": "may_apply_for_damage_or_injury",
+            "meaning": "true means the lessor has a legal right to apply for termination due to damage or injury as defined in the subsection",
+            "inputs": [
+              "intentionally_or_recklessly_caused_seri_c35a0b73",
+              "likely_to_intentionally_or_recklessly_c_55744b68",
+              "injury_to_lessor_or_agent_or_allowed_person",
+              "injury_to_person_occupying_nearby_premises"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "intentionally_or_recklessly_caused_seri_c35a0b73",
+                  "value": true
+                },
+                {
+                  "input": "likely_to_intentionally_or_recklessly_c_55744b68",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "injury_to_lessor_or_agent_or_allowed_person",
+                  "value": true
+                },
+                {
+                  "input": "injury_to_person_occupying_nearby_premises",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L8, L9, L10, L12, L13, L25, L27, L28",
+            "limitations": [
+              "excluded_injury_to_spouse_of_tenant",
+              "excluded_injury_to_cotenant_spouse_or_other_cotenant"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5016.3,
+            "prompt_sha256": "7c8b813349ffe1e3949e7179fa7cdd10eac4f5ffeb8078cf636f20495317680b",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1112,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 288,
+            "load_duration_ns": 133494717
+          },
+          "candidate": {
+            "name": "may_apply_for_damage_or_injury",
+            "meaning": "true means the lessor has a legal right to apply for termination due to damage or injury as defined in the subsection",
+            "inputs": [
+              "intentionally_or_recklessly_caused_seri_c35a0b73",
+              "likely_to_intentionally_or_recklessly_c_55744b68",
+              "injury_to_lessor_or_agent_or_allowed_person",
+              "injury_to_person_occupying_nearby_premises"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "intentionally_or_recklessly_caused_seri_c35a0b73",
+                  "value": true
+                },
+                {
+                  "input": "likely_to_intentionally_or_recklessly_c_55744b68",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "injury_to_lessor_or_agent_or_allowed_person",
+                  "value": true
+                },
+                {
+                  "input": "injury_to_person_occupying_nearby_premises",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L8, L9, L10, L12, L13, L25, L27, L28",
+            "limitations": [
+              "excluded_injury_to_spouse_of_tenant",
+              "excluded_injury_to_cotenant_spouse_or_other_cotenant"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2952.2,
+            "prompt_sha256": "03fa35fb9e4a30e9c4ba6f9295a2c0f26795ce899aac61f46ace2cbce7d53670",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1136,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 264,
+            "load_duration_ns": 128334493
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_damage_or_injury",
+        "meaning": "true means the lessor has a legal right to apply for termination due to damage or injury as defined in the subsection",
+        "inputs": [
+          "intentionally_or_recklessly_caused_seri_c35a0b73",
+          "likely_to_intentionally_or_recklessly_c_55744b68",
+          "injury_to_lessor_or_agent_or_allowed_person",
+          "injury_to_person_occupying_nearby_premises"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "intentionally_or_recklessly_caused_seri_c35a0b73",
+              "value": true
+            },
+            {
+              "input": "likely_to_intentionally_or_recklessly_c_55744b68",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "injury_to_lessor_or_agent_or_allowed_person",
+              "value": true
+            },
+            {
+              "input": "injury_to_person_occupying_nearby_premises",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "excluded_injury_to_spouse_of_tenant",
+          "excluded_injury_to_cotenant_spouse_or_other_cotenant"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "intentionally_or_recklessly_caused_seri_c35a0b73"
+              },
+              {
+                "var": "likely_to_intentionally_or_recklessly_c_55744b68"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "injury_to_lessor_or_agent_or_allowed_person"
+              },
+              {
+                "var": "injury_to_person_occupying_nearby_premises"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 90,
+        "end": 303,
+        "sha256": "303798cd2c08670c09b9f1e79f1fce9d99d2dcee6dc1cc5269c2d84cdd786118",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_damage_or_injury (arg_intentionally_or_recklessly_caused_seri_c35a0b73 arg_likely_to_intentionally_or_recklessly_c_55744b68 arg_injury_to_lessor_or_agent_or_allowed_person arg_injury_to_person_occupying_nearby_premises : Bool) : Bool :=\n  ((arg_intentionally_or_recklessly_caused_seri_c35a0b73 && arg_likely_to_intentionally_or_recklessly_c_55744b68) || (arg_injury_to_lessor_or_agent_or_allowed_person && arg_injury_to_person_occupying_nearby_premises))\ntheorem candidate_may_apply_for_damage_or_injury_has_true_case : candidate_may_apply_for_damage_or_injury false false true true = true := by decide\ntheorem candidate_may_apply_for_damage_or_injury_has_false_case : candidate_may_apply_for_damage_or_injury false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "297": {
+      "binding": {
+        "section": "297",
+        "text_sha256": "1c3fb3f29dd5373183126a6cae038d66b6e3f87011832b4d4c25906f9a6c1173"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2550.27,
+            "prompt_sha256": "ccaa27d98e9710a3a2b32af19b390be39718f837ea8f602a279005b411558642",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 630,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 132763026
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_termination",
+        "meaning": "true means the lessor has a legal right to apply for termination due to the tenant's objectionable behaviour as defined in the subsection",
+        "inputs": [
+          "has_harassed_lessor_or_agent",
+          "has_harassed_person_nearby",
+          "has_caused_serious_nuisance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "has_harassed_lessor_or_agent",
+              "value": true
+            },
+            {
+              "input": "has_harassed_person_nearby",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "has_caused_serious_nuisance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L5, L9",
+        "limitations": [
+          "does_not_include_chief_executive",
+          "does_not_include_community_housing_provider"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "has_harassed_lessor_or_agent"
+              },
+              {
+                "var": "has_harassed_person_nearby"
+              }
+            ]
+          },
+          {
+            "var": "has_caused_serious_nuisance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 83,
+        "end": 497,
+        "sha256": "e54ee4c5c1165f7793914bfee204839efa6303ecf98f37681867240d3e810be2",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L3",
+          "L5",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_termination (arg_has_harassed_lessor_or_agent arg_has_harassed_person_nearby arg_has_caused_serious_nuisance : Bool) : Bool :=\n  ((arg_has_harassed_lessor_or_agent && arg_has_harassed_person_nearby) || arg_has_caused_serious_nuisance)\ntheorem candidate_may_apply_for_termination_has_true_case : candidate_may_apply_for_termination false false true = true := by decide\ntheorem candidate_may_apply_for_termination_has_false_case : candidate_may_apply_for_termination false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "297A": {
+      "binding": {
+        "section": "297A",
+        "text_sha256": "957b5b6e49691946947c6deec1d7d7dda2afd9896e6fb6dc08527ecfd21acbc7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4807.09,
+            "prompt_sha256": "ce4461a88bcc570e7daa9e5314296ef42fd5c7766217b15d9b848b7d6c80a96f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 649,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 329,
+            "load_duration_ns": 131715220
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_termination",
+        "meaning": "true means the lessor has a legal right to apply for termination due to objectionable behaviour as defined in the subsection",
+        "inputs": [
+          "has_harassed_intimidated_or_verbally_abused",
+          "has_caused_serious_nuisance",
+          "has_endangered_or_interfered_with_peace"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "has_harassed_intimidated_or_verbally_abused",
+              "value": true
+            },
+            {
+              "input": "has_caused_serious_nuisance",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "has_endangered_or_interfered_with_peace",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L6, L10, L12, L14",
+        "limitations": [
+          "does_not_model_the_definition_of_what_constitutes_harassment_intimidation_or_verbally_abused",
+          "does_not_model_the_definition_of_what_constitutes_serious_nuisance",
+          "does_not_model_the_definition_of_what_constitutes_endangering_or_interfering_with_peace",
+          "does_not_model_the_definition_of_what_constitutes_a_person_allowed_on_the_premises",
+          "does_not_model_the_definition_of_what_constitutes_a_guest_of_the_tenant"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "has_harassed_intimidated_or_verbally_abused"
+              },
+              {
+                "var": "has_caused_serious_nuisance"
+              }
+            ]
+          },
+          {
+            "var": "has_endangered_or_interfered_with_peace"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 97,
+        "end": 897,
+        "sha256": "3fc6cd4a04b58f9a3a86fec8beccb5040990c2995404ebd933bf97d0c357e98d",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L3",
+          "L6",
+          "L10",
+          "L12",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_termination (arg_has_harassed_intimidated_or_verbally_abused arg_has_caused_serious_nuisance arg_has_endangered_or_interfered_with_peace : Bool) : Bool :=\n  ((arg_has_harassed_intimidated_or_verbally_abused && arg_has_caused_serious_nuisance) || arg_has_endangered_or_interfered_with_peace)\ntheorem candidate_may_apply_for_termination_has_true_case : candidate_may_apply_for_termination false false true = true := by decide\ntheorem candidate_may_apply_for_termination_has_false_case : candidate_may_apply_for_termination false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "297B": {
+      "binding": {
+        "section": "297B",
+        "text_sha256": "cdd038ee37416edbc335af98717a517f7b37426c49d3436d196d8ece8363fedb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4339.05,
+            "prompt_sha256": "54a2743574a313fc17e24f267bdad0c52dc3066951fc58d5cdc9c58c2b3acca3",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 770,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 307,
+            "load_duration_ns": 139441061
+          },
+          "input_renames": {
+            "intentionally_or_recklessly_destroyed_or_seriously_damaged_premises": "intentionally_or_recklessly_destroyed_o_2bab4ab1",
+            "intentionally_or_recklessly_interfered_with_peace_comfort_privacy": "intentionally_or_recklessly_interfered__c1e94cb5"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_termination",
+        "meaning": "true means the lessor has a reasonable belief that the tenant, an occupant, a guest of the tenant, or a person allowed on the premises by the tenant has committed one of the listed serious breaches",
+        "inputs": [
+          "used_premises_for_illegal_activity",
+          "intentionally_or_recklessly_destroyed_o_2bab4ab1",
+          "intentionally_or_recklessly_endangered_person",
+          "intentionally_or_recklessly_interfered__c1e94cb5"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "used_premises_for_illegal_activity",
+              "value": true
+            },
+            {
+              "input": "intentionally_or_recklessly_destroyed_o_2bab4ab1",
+              "value": true
+            },
+            {
+              "input": "intentionally_or_recklessly_endangered_person",
+              "value": true
+            },
+            {
+              "input": "intentionally_or_recklessly_interfered__c1e94cb5",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L11, L15, L16, L18, L21, L23",
+        "limitations": [
+          "does_not_apply_to_chief_executive_of_housing_department",
+          "does_not_apply_to_community_housing_provider"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "used_premises_for_illegal_activity"
+          },
+          {
+            "var": "intentionally_or_recklessly_destroyed_o_2bab4ab1"
+          },
+          {
+            "var": "intentionally_or_recklessly_endangered_person"
+          },
+          {
+            "var": "intentionally_or_recklessly_interfered__c1e94cb5"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 59,
+        "end": 1577,
+        "sha256": "39675c27c8b0a04d04da309e71b10dc2a83d395c9e6aff5c9767d1cd11c4bf11",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L11",
+          "L15",
+          "L16",
+          "L18",
+          "L21",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_termination (arg_used_premises_for_illegal_activity arg_intentionally_or_recklessly_destroyed_o_2bab4ab1 arg_intentionally_or_recklessly_endangered_person arg_intentionally_or_recklessly_interfered__c1e94cb5 : Bool) : Bool :=\n  (arg_used_premises_for_illegal_activity && arg_intentionally_or_recklessly_destroyed_o_2bab4ab1 && arg_intentionally_or_recklessly_endangered_person && arg_intentionally_or_recklessly_interfered__c1e94cb5)\ntheorem candidate_may_apply_for_termination_has_true_case : candidate_may_apply_for_termination true true true true = true := by decide\ntheorem candidate_may_apply_for_termination_has_false_case : candidate_may_apply_for_termination false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "298": {
+      "binding": {
+        "section": "298",
+        "text_sha256": "778d6d9afcf6ea0d4fde1429d14a98774d087d43893598e2591a5f7243348fc8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2584.01,
+            "prompt_sha256": "085fa94cae09c0a83c8f800813cdef1ca285ff94dfd3d08cebd9139cc801bc81",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 506,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 139038047
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_incompatibility",
+        "meaning": "true means the lessor has a valid reason to believe incompatibility exists and it is in the interests of both parties for the agreement to end",
+        "inputs": [
+          "is_short_tenancy",
+          "is_incompatible",
+          "is_in_interests_of_both_parties"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_short_tenancy",
+              "value": true
+            },
+            {
+              "input": "is_incompatible",
+              "value": true
+            },
+            {
+              "input": "is_in_interests_of_both_parties",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L4, L5, L6, L7",
+        "limitations": [
+          "does not model the definition of 'incompatibility' or 'interests of both parties'",
+          "does not model the tribunal's discretion or the specific criteria for incompatibility",
+          "does not model the procedural requirements for making an application"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_short_tenancy"
+          },
+          {
+            "var": "is_incompatible"
+          },
+          {
+            "var": "is_in_interests_of_both_parties"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 424,
+        "sha256": "36527ed19bd0cf99d1df7486fb2880329ad86379b0de6fc462c52f5eebb50015",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L4",
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_incompatibility (arg_is_short_tenancy arg_is_incompatible arg_is_in_interests_of_both_parties : Bool) : Bool :=\n  (arg_is_short_tenancy && arg_is_incompatible && arg_is_in_interests_of_both_parties)\ntheorem candidate_may_apply_for_incompatibility_has_true_case : candidate_may_apply_for_incompatibility true true true = true := by decide\ntheorem candidate_may_apply_for_incompatibility_has_false_case : candidate_may_apply_for_incompatibility false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "299": {
+      "binding": {
+        "section": "299",
+        "text_sha256": "a865f9d5db142cb896956925df110f981687300f97e21cf2984cd77966c9c48d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5715.16,
+            "prompt_sha256": "e81f731feccc0e601b83c7ed2fb4ed2043069ec569adb5423474177033e8d698",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 843,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 397,
+            "load_duration_ns": 134916599
+          },
+          "candidate": {
+            "name": "can_lessor_apply_for_termination",
+            "meaning": "true means the lessor may apply for termination under the conditions in subsection (1) of s 299",
+            "inputs": [
+              "notice_given",
+              "separate_breaches",
+              "breaches_rem edied",
+              "further_breach",
+              "breaches_within_period",
+              "provision_specified"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "separate_breaches",
+                  "value": true
+                },
+                {
+                  "input": "breaches_rem edied",
+                  "value": true
+                },
+                {
+                  "input": "further_breach",
+                  "value": true
+                },
+                {
+                  "input": "breaches_within_period",
+                  "value": true
+                },
+                {
+                  "input": "provision_specified",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38",
+            "limitations": [
+              "the exact provision must be specified as per subsection (4)",
+              "the tribunal must be involved as per subsection (2)",
+              "the application must be called an application made because of repeated breaches as per subsection (3)"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4907.73,
+            "prompt_sha256": "3d794e498760e107f01ea88aa2f1891600cbf75b91d23e3d07925fc3e79a7d6f",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1252,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 338,
+            "load_duration_ns": 130613997
+          },
+          "candidate": {
+            "name": "can_lessor_apply_for_termination",
+            "meaning": "true means the lessor may apply for termination under the conditions in subsection (1) of s 299",
+            "inputs": [
+              "notice_given",
+              "separate_breaches",
+              "breaches_remied",
+              "further_breach",
+              "breaches_within_period",
+              "provision_specified"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "separate_breaches",
+                  "value": true
+                },
+                {
+                  "input": "breaches_remied",
+                  "value": true
+                },
+                {
+                  "input": "further_breach",
+                  "value": true
+                },
+                {
+                  "input": "breaches_within_period",
+                  "value": true
+                },
+                {
+                  "input": "provision_specified",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15",
+            "limitations": [
+              "the exact provision must be specified as per subsection (4)",
+              "the tribunal must be involved as per subsection (2)",
+              "the application must be called an application made because of repeated breaches as per subsection (3)",
+              "the tenant must remedy each breach within the relevant allowed remedy period",
+              "each notice relates to a separate breach of the particular provision",
+              "all breaches happen within the period prescribed under a regulation for this section"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4618.41,
+            "prompt_sha256": "321b51e6590c150db1260db159b62115787361d6e399824f52aba3a2a60b70d9",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1198,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 338,
+            "load_duration_ns": 137672191
+          },
+          "candidate": {
+            "name": "can_lessor_apply_for_termination",
+            "meaning": "true means the lessor may apply for termination under the conditions in subsection (1) of s 299",
+            "inputs": [
+              "notice_given",
+              "separate_breaches",
+              "breaches_remied",
+              "further_breach",
+              "breaches_within_period",
+              "provision_specified"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "separate_breaches",
+                  "value": true
+                },
+                {
+                  "input": "breaches_remied",
+                  "value": true
+                },
+                {
+                  "input": "further_breach",
+                  "value": true
+                },
+                {
+                  "input": "breaches_within_period",
+                  "value": true
+                },
+                {
+                  "input": "provision_specified",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15",
+            "limitations": [
+              "the exact provision must be specified as per subsection (4)",
+              "the tribunal must be involved as per subsection (2)",
+              "the application must be called an application made because of repeated breaches as per subsection (3)",
+              "the tenant must remedy each breach within the relevant allowed remedy period",
+              "each notice relates to a separate breach of the particular provision",
+              "all breaches happen within the period prescribed under a regulation for this section"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2897.8,
+            "prompt_sha256": "56998c8a6ab4e2487f68c43fd45765b1570355227677094fbb5b29b5f2e26d11",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1222,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 270,
+            "load_duration_ns": 134381038
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_lessor_apply_for_termination",
+        "meaning": "true means the lessor may apply for termination under subsection (1) of s 299",
+        "inputs": [
+          "notice_given",
+          "separate_breaches",
+          "breaches_remedied",
+          "further_breach",
+          "breaches_within_period",
+          "provision_specified"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "separate_breaches",
+              "value": true
+            },
+            {
+              "input": "breaches_remedied",
+              "value": true
+            },
+            {
+              "input": "further_breach",
+              "value": true
+            },
+            {
+              "input": "breaches_within_period",
+              "value": true
+            },
+            {
+              "input": "provision_specified",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the exact provision must be specified as per subsection (4)",
+          "the tribunal must be involved as per subsection (2)",
+          "the application must be called an application made because of repeated breaches as per subsection (3)",
+          "the tenant must remedy each breach within the relevant allowed remedy period",
+          "each notice relates to a separate breach of the particular provision",
+          "all breaches happen within the period prescribed under a regulation for this section"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "separate_breaches"
+          },
+          {
+            "var": "breaches_remedied"
+          },
+          {
+            "var": "further_breach"
+          },
+          {
+            "var": "breaches_within_period"
+          },
+          {
+            "var": "provision_specified"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 130,
+        "sha256": "f17475c61ddbd998c4eeea1d0c51c0fc4efc23b6d9cdd743895b0a03a3e46233",
+        "truth_table_rows": 64,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_lessor_apply_for_termination (arg_notice_given arg_separate_breaches arg_breaches_remedied arg_further_breach arg_breaches_within_period arg_provision_specified : Bool) : Bool :=\n  (arg_notice_given && arg_separate_breaches && arg_breaches_remedied && arg_further_breach && arg_breaches_within_period && arg_provision_specified)\ntheorem candidate_can_lessor_apply_for_termination_has_true_case : candidate_can_lessor_apply_for_termination true true true true true true = true := by decide\ntheorem candidate_can_lessor_apply_for_termination_has_false_case : candidate_can_lessor_apply_for_termination false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

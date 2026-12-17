@@ -3638,3 +3638,14 @@ renovations, and the fixed-term retaliation bar. The model requires supplied
 legal findings and does not determine whether a particular notice is valid.
 The [draft comparisons](qld_notice_grounds_comparisons.json) examine selected
 local encodings under stated assumptions.
+
+## Queensland lessor termination applications
+
+The [termination application model](../LeanAuLaw/Queensland/TerminationApplications.lean)
+checks selected rules in sections 293–299. Lean proves the ordinary and
+public housing damage routes are disjoint, that the specified injury
+exception does not remove the damage route, and that repeated breaches
+require separate breaches and the prescribed period. The
+[local comparisons](qld_termination_applications_comparisons.json) concern
+supplied findings. They do not determine whether a tribunal should make an
+order or establish consistency across all termination provisions.

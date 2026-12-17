@@ -332,6 +332,25 @@ _rooming["pairs"].extend(zip(
 ))
 
 
+# Applications for termination by a lessor.
+_rooming["headings"].update({
+    "294": "Application for termination for failure to leave as",
+    "295": "Application for termination for excessive hardship",
+    "296": "Application for termination for damage or injury",
+    "296A": "Application for termination for damage or injury in public",
+    "297": "Application for termination for tenant’s objectionable",
+    "297A": "Application for termination for objectionable behaviour in",
+    "297B": "Application for termination because of serious breach",
+    "298": "Application for termination for incompatibility",
+    "299": "Application by lessor for termination for repeated",
+    "300": "Application for interim order about damage or injury",
+})
+_rooming["pairs"].extend(zip(
+    ["293", "294", "295", "296", "296A", "297", "297A", "297B", "298", "299"],
+    ["294", "295", "296", "296A", "297", "297A", "297B", "298", "299", "300"],
+))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])
@@ -389,7 +408,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "259A": "notice to", "264": "order of",
                         "278": "tenant’s", "279": "of", "282": "tribunal", "283": "dwelling",
                         "285": "moveable", "287": "park", "288": "occupy",
-                        "288": "ends or", "289": "supported", "290": "affordable", "290A": "public or"})
+                        "288": "ends or", "289": "supported", "290": "affordable", "290A": "public or", "294": "leave as", "296A": "in public",
+                        "297": "objectionable", "297A": "behaviour in", "299": "for repeated"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

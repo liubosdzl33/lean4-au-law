@@ -404,3 +404,28 @@ tokens and 114.34 seconds of model-call time. Eleven candidates were checked.
 Section 289 failed candidate validation. Section 292 lacks a timing input
 for a comparable gate. Eleven drafts support restricted comparisons, with
 differences in sections 290A, 290D and 290G.
+
+## Lessor termination applications
+
+[TerminationApplications.lean](../LeanAuLaw/Queensland/TerminationApplications.lean)
+covers selected grounds in sections 293–299. It distinguishes failure to
+leave, hardship, damage or injury, objectionable behaviour, serious breach,
+incompatibility and repeated breaches. Public and community housing routes
+are separate from ordinary lessor routes. The model treats the injury-person
+exception separately from damage to premises.
+
+The caller supplies qualifying actors, relevant persons, reasonableness,
+mental elements and prescribed periods. The model establishes grounds to
+apply and leaves the tribunal's decision and other procedural requirements
+open. Section 300 is a boundary for this increment.
+
+Run `python3 tools/draft_queensland.py --source tenancies --termination-applications`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_termination_applications --check --verify-lean`
+to reproduce the restricted comparisons.
+
+The Qwen3 8B run recorded 22 attempts, 19,140 prompt tokens, 5,818 generated
+tokens and 79.66 seconds of model-call time. All ten candidates support
+restricted comparisons. Sections 296, 296A, 297, 297A and 297B differ on
+some supplied findings. The comparison assumptions include timely filing
+where the draft lacks a date and qualifying actors and mental elements.

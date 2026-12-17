@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules within 279 pinned section boundaries across two Acts. The boundaries
+rules within 289 pinned section boundaries across two Acts. The boundaries
 do not establish complete formalisation of each section. These are separate
 from the Commonwealth heading totals.
 
@@ -373,3 +373,12 @@ on some assignments. Section 289 failed candidate validation and section 292
 lacks a timing input. The comparison for section 290A assumes a qualifying
 lessor and reasonable belief about the specified conduct.
 These differences concern draft encodings.
+
+## Lessor termination applications
+
+The [termination application comparisons](qld_termination_applications_comparisons.json)
+cover ten drafts on restricted findings. Sections 296, 296A, 297, 297A and
+297B differ on some assignments. The assumptions include timely filing where
+the draft lacks a date, qualifying actors and relevant mental elements.
+These are differences between draft gates and the reference model, not
+established conflicts between statutory provisions.

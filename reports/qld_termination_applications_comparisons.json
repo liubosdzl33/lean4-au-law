@@ -1,0 +1,305 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "b265f2d121b3def27bb224e0ce7473ce41305324e8f86df654cdc6dde5f296f8",
+  "lean_sha256": "01502ac86a7b1580557155cd40a59f737f3ead5d83eb314b31b5c7ea91173649",
+  "usage": {
+    "attempts": 22,
+    "missing_usage": 0,
+    "prompt_tokens": 19140,
+    "generated_tokens": 5818,
+    "model_elapsed_ms": 79659.44
+  },
+  "comparisons": [
+    {
+      "section": "293",
+      "status": "unreviewed",
+      "assumptions": "The notice is the lessor's notice to leave, and failure is on the handover day. Application is timely.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "294",
+      "status": "unreviewed",
+      "assumptions": "Notice is the tenant's notice; withdrawal and handover are measured on the statutory days.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "295",
+      "status": "unreviewed",
+      "assumptions": "A tribunal is available. Hardship is to the lessor if the agreement is not terminated.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "296",
+      "status": "unreviewed",
+      "assumptions": "Only injury is considered, with the required mental element. Both onsite and nearby people qualify, and the spouse flag denotes the precise statutory exception.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "tenant_caused_damage_or_injury": true,
+            "not_excluded_lessor": true,
+            "not_injured_spouse_or_cotenant": true,
+            "not_injured_person_nearby": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "296A",
+      "status": "unreviewed",
+      "assumptions": "The actor and lessor qualify. Injury flags include the mental element and no injury exception applies.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "intentionally_or_recklessly_caused_seri_c35a0b73": false,
+            "likely_to_intentionally_or_recklessly_c_55744b68": false,
+            "injury_to_lessor_or_agent_or_allowed_person": false,
+            "injury_to_person_occupying_nearby_premises": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "intentionally_or_recklessly_caused_seri_c35a0b73": false,
+            "likely_to_intentionally_or_recklessly_c_55744b68": false,
+            "injury_to_lessor_or_agent_or_allowed_person": true,
+            "injury_to_person_occupying_nearby_premises": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "intentionally_or_recklessly_caused_seri_c35a0b73": false,
+            "likely_to_intentionally_or_recklessly_c_55744b68": true,
+            "injury_to_lessor_or_agent_or_allowed_person": false,
+            "injury_to_person_occupying_nearby_premises": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "intentionally_or_recklessly_caused_seri_c35a0b73": false,
+            "likely_to_intentionally_or_recklessly_c_55744b68": true,
+            "injury_to_lessor_or_agent_or_allowed_person": false,
+            "injury_to_person_occupying_nearby_premises": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "intentionally_or_recklessly_caused_seri_c35a0b73": false,
+            "likely_to_intentionally_or_recklessly_c_55744b68": true,
+            "injury_to_lessor_or_agent_or_allowed_person": true,
+            "injury_to_person_occupying_nearby_premises": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "intentionally_or_recklessly_caused_seri_c35a0b73": true,
+            "likely_to_intentionally_or_recklessly_c_55744b68": false,
+            "injury_to_lessor_or_agent_or_allowed_person": false,
+            "injury_to_person_occupying_nearby_premises": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "intentionally_or_recklessly_caused_seri_c35a0b73": true,
+            "likely_to_intentionally_or_recklessly_c_55744b68": false,
+            "injury_to_lessor_or_agent_or_allowed_person": false,
+            "injury_to_person_occupying_nearby_premises": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "intentionally_or_recklessly_caused_seri_c35a0b73": true,
+            "likely_to_intentionally_or_recklessly_c_55744b68": false,
+            "injury_to_lessor_or_agent_or_allowed_person": true,
+            "injury_to_person_occupying_nearby_premises": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "297",
+      "status": "unreviewed",
+      "assumptions": "The actor is the tenant and each person or nuisance meets the statutory qualifications.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "has_harassed_lessor_or_agent": false,
+            "has_harassed_person_nearby": true,
+            "has_caused_serious_nuisance": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "has_harassed_lessor_or_agent": true,
+            "has_harassed_person_nearby": false,
+            "has_caused_serious_nuisance": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "297A",
+      "status": "unreviewed",
+      "assumptions": "The lessor and actor qualify. The final flag denotes a qualifying paragraph (1)(c) finding.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "has_harassed_intimidated_or_verbally_abused": false,
+            "has_caused_serious_nuisance": true,
+            "has_endangered_or_interfered_with_peace": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "has_harassed_intimidated_or_verbally_abused": true,
+            "has_caused_serious_nuisance": false,
+            "has_endangered_or_interfered_with_peace": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "297B",
+      "status": "unreviewed",
+      "assumptions": "The lessor reasonably believes a qualifying actor acted. Each flag includes the statutory qualifications.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_o_2bab4ab1": false,
+            "intentionally_or_recklessly_endangered_person": false,
+            "intentionally_or_recklessly_interfered__c1e94cb5": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_o_2bab4ab1": false,
+            "intentionally_or_recklessly_endangered_person": true,
+            "intentionally_or_recklessly_interfered__c1e94cb5": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_o_2bab4ab1": false,
+            "intentionally_or_recklessly_endangered_person": true,
+            "intentionally_or_recklessly_interfered__c1e94cb5": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_o_2bab4ab1": true,
+            "intentionally_or_recklessly_endangered_person": false,
+            "intentionally_or_recklessly_interfered__c1e94cb5": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_o_2bab4ab1": true,
+            "intentionally_or_recklessly_endangered_person": false,
+            "intentionally_or_recklessly_interfered__c1e94cb5": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_o_2bab4ab1": true,
+            "intentionally_or_recklessly_endangered_person": true,
+            "intentionally_or_recklessly_interfered__c1e94cb5": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_o_2bab4ab1": true,
+            "intentionally_or_recklessly_endangered_person": true,
+            "intentionally_or_recklessly_interfered__c1e94cb5": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "used_premises_for_illegal_activity": true,
+            "intentionally_or_recklessly_destroyed_o_2bab4ab1": false,
+            "intentionally_or_recklessly_endangered_person": false,
+            "intentionally_or_recklessly_interfered__c1e94cb5": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "298",
+      "status": "unreviewed",
+      "assumptions": "The short tenancy is a moveable dwelling tenancy.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "299",
+      "status": "unreviewed",
+      "assumptions": "Notice means two notices for the same provision. Remedies are timely and the further breach follows both.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

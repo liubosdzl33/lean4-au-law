@@ -50,7 +50,7 @@ exceptions, cross-references and assumptions before accepting a rule.
 
 ## Current queue
 
-The [current worklist](../reports/next_subsection_batch.json) binds the current ledger and 19 sources. Its [first 20 runnable jobs](../data/draft_jobs/next_subsection.json) use the source-bound builder.
+The [current worklist](../reports/next_subsection_batch.json) binds the current ledger and 20 sources. Its [first 20 runnable jobs](../data/draft_jobs/next_subsection.json) use the source-bound builder.
 
 The [previous worklist](../reports/subsection_next_worklist_20261217.json) and
 [job snapshot](../data/draft_jobs/subsection_next_20261217.json) preserve the

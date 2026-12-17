@@ -553,3 +553,26 @@ interpretation of boundary cases need review.
 python3 tools/check_victoria_rooming_terms.py --check --verify-lean
 python3 -m tools.draft_victoria --source rooming-terms --check
 ```
+
+## Rooming-house disclosures, bonds and condition reports
+
+[RoomingHouseDisclosureAndReports](../LeanAuLaw/Victoria/RoomingHouseDisclosureAndReports.lean)
+covers sections 94E–94I and 95–98. The disclosure rules include the
+specified-entity exceptions and the distinction between refusing occupancy
+and instructing an agent. External Equal Opportunity Act findings and
+Housing Act qualifications are supplied.
+
+The model checks information-use and request restrictions, conditional
+pre-occupancy disclosures, the 28-day and 14-day bond limits, electronic
+condition reports, return and amendment deadlines, and the exceptions to
+conclusive evidence. A report can give notice of a defect without being
+conclusive evidence of its condition.
+
+Business-day counts and factual classifications are supplied. The
+condition-report rules also preserve the Australian Consumer Law provisions
+identified in section 97A(3).
+
+```sh
+python3 tools/check_victoria_rooming_disclosure.py --check --verify-lean
+python3 -m tools.draft_victoria --source rooming-disclosure --check
+```

@@ -444,3 +444,4 @@ import LeanAuLaw.Victoria.ResidentialTenancyChallenges
 
 import LeanAuLaw.Victoria.RoomingHouseResidency
 import LeanAuLaw.Victoria.RoomingHouseTermsAndConsent
+import LeanAuLaw.Victoria.RoomingHouseDisclosureAndReports

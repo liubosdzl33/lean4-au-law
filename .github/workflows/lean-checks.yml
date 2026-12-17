@@ -254,6 +254,7 @@ jobs:
           python3 tools/check_victoria_challenges.py --check --verify-lean
           python3 tools/check_victoria_rooming.py --check --verify-lean
           python3 tools/check_victoria_rooming_terms.py --check --verify-lean
+          python3 tools/check_victoria_rooming_disclosure.py --check --verify-lean
       - name: Check Victorian draft comparisons against Lean
         run: python3 -m tools.compare_victoria_drafts --check --verify-lean
       - name: Check subsection pilot evidence

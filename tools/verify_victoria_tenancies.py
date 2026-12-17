@@ -163,6 +163,13 @@ HEADINGS = {
     "94B": "Consent required for increase in room capacity",
     "94C": "Notice of increase in room capacity", "94D": "Consent of resident to increased room capacity",
     "94E": "Occupancy application forms must include",
+    "94F": "Rooming house operator must not unlawfully",
+    "94G": "Restriction on use of personal information provided",
+    "94H": "Rooming house operator must not request",
+    "94I": "Information that rooming house operators must",
+    "95": "Payment of bond", "96": "What is the maximum bond?",
+    "97": "Condition report", "97A": "Rooming house operator or resident may apply to",
+    "98": "Condition report is evidence of state of repair", "99": "Limit on rent in advance",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -204,6 +211,8 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("93", "93A"), ("93A", "94"), ("94", "94A"), ("94A", "94AB"),
     ("94AB", "94ABA"), ("94ABA", "94AC"), ("94AC", "94AD"), ("94AD", "94AE"),
     ("94AE", "94AF"), ("94AF", "94B"), ("94B", "94C"), ("94C", "94D"), ("94D", "94E"),
+    ("94E", "94F"), ("94F", "94G"), ("94G", "94H"), ("94H", "94I"), ("94I", "95"),
+    ("95", "96"), ("96", "97"), ("97", "97A"), ("97A", "98"), ("98", "99"),
 ]
 
 

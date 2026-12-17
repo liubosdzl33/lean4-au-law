@@ -181,6 +181,13 @@
       "generated_tokens": 3362,
       "model_elapsed_ms": 43998.46,
       "missing_usage_attempts": 0
+    },
+    "rooming_disclosure": {
+      "recorded_attempts": 12,
+      "prompt_tokens": 8217,
+      "generated_tokens": 2389,
+      "model_elapsed_ms": 32017.97,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -203,6 +210,30 @@
       "source": "safety_records",
       "section": "68C",
       "status": "failed"
+    },
+    {
+      "source": "rooming_disclosure",
+      "section": "94F",
+      "status": "unbound",
+      "reason": "The draft omits the section 52 finding and agent instruction route, and uses a legal conclusion as an input."
+    },
+    {
+      "source": "rooming_disclosure",
+      "section": "94G",
+      "status": "unbound",
+      "reason": "The draft inputs do not identify the purpose of the use or another purpose required by the Act."
+    },
+    {
+      "source": "rooming_disclosure",
+      "section": "94H",
+      "status": "unbound",
+      "reason": "The draft equates permission with whether a request was actually made."
+    },
+    {
+      "source": "rooming_disclosure",
+      "section": "97",
+      "status": "unbound",
+      "reason": "The draft combines several distinct duties and omits their time boundaries."
     },
     {
       "source": "rooming",
@@ -287,7 +318,8 @@
     "notice_procedure": "a08379af307576525b927635859c80863c7236d132e452f5d4c8c81648bf266c",
     "challenges": "814d6cfbd85ebeb3c3f266f821cbf4be5fbaf1b1f204826afd69218d41b89c7b",
     "rooming": "f618ce91e17330b5461aa93e49726b8e636a68d640d057cac325c382f8948c95",
-    "rooming_terms": "6ad005afd36e4ac5ad5e8741664965ee01d8292943968ce680cf4b00ebc0c720"
+    "rooming_terms": "6ad005afd36e4ac5ad5e8741664965ee01d8292943968ce680cf4b00ebc0c720",
+    "rooming_disclosure": "66e4a057ad74fa453af60ac63baa1d5eb593f97c00c75668af58badda92725f4"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -316,7 +348,8 @@
     "ResidentialTenancyNoticeProcedure": "04ba977aed1eab8007babf4189a991649ca8975937eb3680b1041e7bf26fcf51",
     "ResidentialTenancyChallenges": "17bc5659cc00e65d199a5d6a7499fc44327a52770ba43382b9572aed7584f77c",
     "RoomingHouseResidency": "0466e274a669a3200a5eb73a8b3226343980f7c2128907e0046fab63dee1c5b1",
-    "RoomingHouseTermsAndConsent": "272f47fcb9732d83d3c6f2803f07c728a5fb57353ce1e05cc1649375bcca3381"
+    "RoomingHouseTermsAndConsent": "272f47fcb9732d83d3c6f2803f07c728a5fb57353ce1e05cc1649375bcca3381",
+    "RoomingHouseDisclosureAndReports": "d80ee4871489b0a66fa5e457bd1488d651a74b36f837c96c70dac1ee9f625fa8"
   },
   "comparisons": [
     {
@@ -6311,6 +6344,276 @@
             "within": true,
             "toOperator": false,
             "waiting": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rooming_disclosure",
+      "section": "94E",
+      "assumptions": "The form must include a statement containing the prescribed information.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "info": true,
+            "statement": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rooming_disclosure",
+      "section": "94I",
+      "assumptions": "Compare whether any disclosure is required before occupancy. A sale trigger means an engaged agent or prepared contract.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "sale": false,
+            "mortgage": false,
+            "nonowner": false,
+            "other": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "sale": false,
+            "mortgage": false,
+            "nonowner": true,
+            "other": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "sale": false,
+            "mortgage": false,
+            "nonowner": true,
+            "other": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "sale": false,
+            "mortgage": true,
+            "nonowner": false,
+            "other": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "sale": false,
+            "mortgage": true,
+            "nonowner": false,
+            "other": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "sale": false,
+            "mortgage": true,
+            "nonowner": true,
+            "other": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "sale": false,
+            "mortgage": true,
+            "nonowner": true,
+            "other": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "sale": true,
+            "mortgage": false,
+            "nonowner": false,
+            "other": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "rooming_disclosure",
+      "section": "95",
+      "assumptions": "Compare the pre-occupation bond power. Completion implies occupation has started.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "started": true,
+            "ended": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rooming_disclosure",
+      "section": "96",
+      "assumptions": "Amounts are represented by boundary examples. Exceeding 28 days necessarily exceeds 14 days.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "rooming_disclosure",
+      "section": "97A",
+      "assumptions": "Start means commencement of the agreement. Actor means operator or resident; notice is not a prerequisite.",
+      "assignments": 32,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": false,
+            "started": true,
+            "inaccurate": true,
+            "actor": true,
+            "timely": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "started": true,
+            "inaccurate": true,
+            "actor": false,
+            "timely": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "started": true,
+            "inaccurate": true,
+            "actor": false,
+            "timely": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "started": true,
+            "inaccurate": true,
+            "actor": true,
+            "timely": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rooming_disclosure",
+      "section": "98",
+      "assumptions": "Operator signature includes signing on its behalf. Disagreements are the specific written comments in section 98(2).",
+      "assignments": 32,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "findings": {
+            "operator": true,
+            "resident": true,
+            "discoverable": false,
+            "disagreeR": false,
+            "disagreeO": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "operator": true,
+            "resident": true,
+            "discoverable": false,
+            "disagreeR": false,
+            "disagreeO": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "operator": true,
+            "resident": true,
+            "discoverable": false,
+            "disagreeR": true,
+            "disagreeO": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "operator": true,
+            "resident": true,
+            "discoverable": false,
+            "disagreeR": true,
+            "disagreeO": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "operator": true,
+            "resident": true,
+            "discoverable": true,
+            "disagreeR": false,
+            "disagreeO": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "operator": true,
+            "resident": true,
+            "discoverable": true,
+            "disagreeR": true,
+            "disagreeO": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "operator": true,
+            "resident": true,
+            "discoverable": true,
+            "disagreeR": true,
+            "disagreeO": true
           },
           "draft": true,
           "lean_reference": false

@@ -1,0 +1,897 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "94E": "When may an operator or agent provide an occupancy application form?",
+      "94F": "What discrimination is prohibited and what entities or determinations are excepted?",
+      "94G": "For what purposes may an operator or agent use personal information on an application?",
+      "94H": "What information may an operator or agent request from an applicant?",
+      "94I": "What must an operator disclose before occupancy commences?",
+      "95": "When may an operator require payment of a bond?",
+      "96": "What is the maximum bond an operator may demand or accept?",
+      "97": "What condition report duties and deadlines apply to operators and residents?",
+      "97A": "When may an operator or resident apply to amend a condition report and what may the Tribunal order?",
+      "98": "When is a condition report conclusive evidence and when does it give notice of defects?"
+    }
+  },
+  "drafts": {
+    "94E": {
+      "binding": {
+        "section": "94E",
+        "text_sha256": "52b416b378844cb521ddab5ee339e95bbb8fb676a8c57c439680e6a05b55448a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1842.73,
+            "prompt_sha256": "ad418595e7a87a2623336fe279a9cc4cb469326423967f7e9c03cc8ed5fa1e92",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 410,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 139406304
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_provide_occupancy_form",
+        "meaning": "true means the operator or agent is permitted to provide the occupancy application form",
+        "inputs": [
+          "application_form_includes_prescribed_info"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_form_includes_prescribed_info",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11",
+        "limitations": [
+          "the requirement to include prescribed information is not explicitly defined in the source",
+          "the legal consequences of non-compliance are not modeled",
+          "the definition of 'rooming house operator' or 'agent' is not included"
+        ]
+      },
+      "formula": {
+        "var": "application_form_includes_prescribed_info"
+      },
+      "evidence": {
+        "start": 361,
+        "end": 490,
+        "sha256": "1b2cb1b13e6c14ba9d3812526bcc81a8bb291b8065bd571d1ff790d15e6632c2",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_provide_occupancy_form (arg_application_form_includes_prescribed_info : Bool) : Bool :=\n  arg_application_form_includes_prescribed_info\ntheorem candidate_may_provide_occupancy_form_has_true_case : candidate_may_provide_occupancy_form true = true := by decide\ntheorem candidate_may_provide_occupancy_form_has_false_case : candidate_may_provide_occupancy_form false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94F": {
+      "binding": {
+        "section": "94F",
+        "text_sha256": "a2e95018a3a32d0fdaf5b4d939e905161b5ae989e532178c66e3498b94333070"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3133.33,
+            "prompt_sha256": "d2035081c18023b6927c98c981454fe05b1c53a13994b7b02c7726f0b909ba32",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1404,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 248,
+            "load_duration_ns": 136974016
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_discrimination",
+        "meaning": "true means discrimination is prohibited by the Act",
+        "inputs": [
+          "refuses_occupancy",
+          "based_on_attribute",
+          "attribute_in_section_6",
+          "entity_specified_in_4",
+          "determination_under_142e",
+          "not_a_contra"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "refuses_occupancy",
+              "value": true
+            },
+            {
+              "input": "based_on_attribute",
+              "value": true
+            },
+            {
+              "input": "attribute_in_section_6",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "entity_specified_in_4",
+              "value": true
+            },
+            {
+              "input": "determination_under_142e",
+              "value": true
+            },
+            {
+              "input": "not_a_contra",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "does_not_model_specific_attributes",
+          "does_not_model_specific_entities",
+          "does_not_model_specific_determinations"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "refuses_occupancy"
+              },
+              {
+                "var": "based_on_attribute"
+              },
+              {
+                "var": "attribute_in_section_6"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "entity_specified_in_4"
+              },
+              {
+                "var": "determination_under_142e"
+              },
+              {
+                "var": "not_a_contra"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 340,
+        "end": 520,
+        "sha256": "2c76c285b7a5252ef7adfd234aac5c09ef03a13ed9deb9c234d7a322b1d97857",
+        "truth_table_rows": 64,
+        "true_rows": 15,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_discrimination (arg_refuses_occupancy arg_based_on_attribute arg_attribute_in_section_6 arg_entity_specified_in_4 arg_determination_under_142e arg_not_a_contra : Bool) : Bool :=\n  ((arg_refuses_occupancy && arg_based_on_attribute && arg_attribute_in_section_6) || (arg_entity_specified_in_4 && arg_determination_under_142e && arg_not_a_contra))\ntheorem candidate_prohibited_discrimination_has_true_case : candidate_prohibited_discrimination false false false true true true = true := by decide\ntheorem candidate_prohibited_discrimination_has_false_case : candidate_prohibited_discrimination false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94G": {
+      "binding": {
+        "section": "94G",
+        "text_sha256": "c6c90dddf46fe0a3af42b7bd43816e41052d0dfacb0ad6bce8999b893f3b2456"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2066.02,
+            "prompt_sha256": "abb0962515ca7be1a880687f98e57602ddb00a7cb75b7b54800f6d15c47736bc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 450,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 136749470
+          }
+        }
+      ],
+      "candidate": {
+        "name": "use_for_residency_purpose",
+        "meaning": "true means the use of personal information is for the purposes of assessing the person's suitability as a resident",
+        "inputs": [
+          "personal_information_disclosed",
+          "application_form_submitted",
+          "residency_right_applied_for"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "personal_information_disclosed",
+              "value": true
+            },
+            {
+              "input": "application_form_submitted",
+              "value": true
+            },
+            {
+              "input": "residency_right_applied_for",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11",
+        "limitations": [
+          "use_for_other_purpose",
+          "use_for_non_residency_purpose"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "personal_information_disclosed"
+          },
+          {
+            "var": "application_form_submitted"
+          },
+          {
+            "var": "residency_right_applied_for"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 381,
+        "end": 517,
+        "sha256": "761fcbd223bd84807b82a030c1e7fd78a3c91d1034c5eb6fde88cb181eccc2b9",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_use_for_residency_purpose (arg_personal_information_disclosed arg_application_form_submitted arg_residency_right_applied_for : Bool) : Bool :=\n  (arg_personal_information_disclosed && arg_application_form_submitted && arg_residency_right_applied_for)\ntheorem candidate_use_for_residency_purpose_has_true_case : candidate_use_for_residency_purpose true true true = true := by decide\ntheorem candidate_use_for_residency_purpose_has_false_case : candidate_use_for_residency_purpose false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94H": {
+      "binding": {
+        "section": "94H",
+        "text_sha256": "041d58c197fbb7cf93245cab9b36f977da6804e9dbe52677ceef45e2e766f04f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1779.52,
+            "prompt_sha256": "b905e42b9c9892cf84275b32a7de1b175324d09cb4cfbf02b5b3738ad2cb6489",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 397,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 131132688
+          }
+        }
+      ],
+      "candidate": {
+        "name": "request_prescribed_information",
+        "meaning": "true means the operator or agent may request prescribed information from the applicant",
+        "inputs": [
+          "prescribed_information_requested"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "prescribed_information_requested",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "the act does not specify what constitutes prescribed information",
+          "the act does not specify the conditions under which information may be requested",
+          "the act does not specify the consequences of requesting non-prescribed information"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "prescribed_information_requested"
+        }
+      },
+      "evidence": {
+        "start": 72,
+        "end": 215,
+        "sha256": "4fe515b2cfa2e81e6f824385c336fdfdcae51f5f3664af630d507597338cdbef",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_request_prescribed_information (arg_prescribed_information_requested : Bool) : Bool :=\n  (!arg_prescribed_information_requested)\ntheorem candidate_request_prescribed_information_has_true_case : candidate_request_prescribed_information false = true := by decide\ntheorem candidate_request_prescribed_information_has_false_case : candidate_request_prescribed_information true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94I": {
+      "binding": {
+        "section": "94I",
+        "text_sha256": "51cc5301d33db31ffa580162ec22016d522bce401d14137189a3ae8dbc185ef3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3223.51,
+            "prompt_sha256": "a61f114c60b3235e35fbf660045171be92273b21fec28f693fed555dae72439a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 673,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 251,
+            "load_duration_ns": 133070451
+          },
+          "error": "formula must reference every declared input; unused inputs: ['notice_given']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2700.87,
+            "prompt_sha256": "4717e1a9323ed44b94af47ba8815f6c399fa4a3e3f1e12f6bbd00bd99067fbd8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 696,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 131155185
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_disclose_before_occupancy",
+        "meaning": "true means the operator must disclose the information as specified",
+        "inputs": [
+          "proposal_to_sell",
+          "mortgagee_action",
+          "operator_not_owner",
+          "other_prescribed_info"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "proposal_to_sell",
+              "value": true
+            },
+            {
+              "input": "mortgagee_action",
+              "value": true
+            },
+            {
+              "input": "operator_not_owner",
+              "value": true
+            },
+            {
+              "input": "other_prescribed_info",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "does not model the requirement to disclose in relation to the room",
+          "does not model the requirement to disclose any other prescribed information",
+          "does not model the requirement to disclose if the rooming house operator is not the owner"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "proposal_to_sell"
+          },
+          {
+            "var": "mortgagee_action"
+          },
+          {
+            "var": "operator_not_owner"
+          },
+          {
+            "var": "other_prescribed_info"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 366,
+        "end": 586,
+        "sha256": "f60b1a04dad610b3d0a59c6f7270fe4ddddb02bed27ea34ac366b867c68b9455",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_disclose_before_occupancy (arg_proposal_to_sell arg_mortgagee_action arg_operator_not_owner arg_other_prescribed_info : Bool) : Bool :=\n  (arg_proposal_to_sell && arg_mortgagee_action && arg_operator_not_owner && arg_other_prescribed_info)\ntheorem candidate_must_disclose_before_occupancy_has_true_case : candidate_must_disclose_before_occupancy true true true true = true := by decide\ntheorem candidate_must_disclose_before_occupancy_has_false_case : candidate_must_disclose_before_occupancy false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "95": {
+      "binding": {
+        "section": "95",
+        "text_sha256": "b89993b7555a338c02b0dd34eae65d730e4705bbc44fa31ecc7877ad38873129"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1351.38,
+            "prompt_sha256": "73955655f3d836027cc9c1a6f5f455dc5adadb4e76d1f7022f65ee919ef8b918",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 369,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 118,
+            "load_duration_ns": 135128035
+          }
+        }
+      ],
+      "candidate": {
+        "name": "bond_payment_required",
+        "meaning": "true means the operator may require payment of a bond",
+        "inputs": [
+          "resident_completes_occupation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resident_completes_occupation",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L7",
+        "limitations": [
+          "bond_amount_not_stated",
+          "bond_duration_not_stated",
+          "bond_conditions_not_stated"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "resident_completes_occupation"
+        }
+      },
+      "evidence": {
+        "start": 416,
+        "end": 434,
+        "sha256": "0882218c2f84437d84e68c3cfe7442dc12014ff464c6bb0d57130da9555dfc78",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_bond_payment_required (arg_resident_completes_occupation : Bool) : Bool :=\n  (!arg_resident_completes_occupation)\ntheorem candidate_bond_payment_required_has_true_case : candidate_bond_payment_required false = true := by decide\ntheorem candidate_bond_payment_required_has_false_case : candidate_bond_payment_required true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "96": {
+      "binding": {
+        "section": "96",
+        "text_sha256": "d7ba61077fb80550002bdb2516c1daf929633491635a0c75d9af3d513282a088"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3008.97,
+            "prompt_sha256": "4fc1758d77e741a7d749c93352942a998d6e948217e399612b0ebd9ea2fb7e66",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 436,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 246,
+            "load_duration_ns": 132678554
+          },
+          "error": "input does not affect the predicate: fixed_term_agreement"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3672.7,
+            "prompt_sha256": "3a534256c3270e5872b9ec9fa4b343d2b6a32df3851b7917834db743f4a03704",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 457,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 133382815
+          }
+        }
+      ],
+      "candidate": {
+        "name": "max_bond_allowed",
+        "meaning": "true means the bond amount does not exceed the specified limit",
+        "inputs": [
+          "fixed_term_agreement",
+          "bond_exceeds_28_days_rent",
+          "bond_exceeds_14_days_rent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "fixed_term_agreement",
+              "value": true
+            },
+            {
+              "input": "bond_exceeds_28_days_rent",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "bond_exceeds_14_days_rent",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "does not model the penalty for exceeding the bond limit",
+          "does not model the legal effect of the amendment dates (L3, L6)",
+          "does not model the penalty units (L11)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "fixed_term_agreement"
+              },
+              {
+                "not": {
+                  "var": "bond_exceeds_28_days_rent"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "bond_exceeds_14_days_rent"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 505,
+        "end": 643,
+        "sha256": "2abd5d6e7aa5d7e03968ee00be7b48d020375ec49d64ad0bcebc07982be3ec11",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_max_bond_allowed (arg_fixed_term_agreement arg_bond_exceeds_28_days_rent arg_bond_exceeds_14_days_rent : Bool) : Bool :=\n  ((arg_fixed_term_agreement && (!arg_bond_exceeds_28_days_rent)) || (!arg_bond_exceeds_14_days_rent))\ntheorem candidate_max_bond_allowed_has_true_case : candidate_max_bond_allowed false false false = true := by decide\ntheorem candidate_max_bond_allowed_has_false_case : candidate_max_bond_allowed false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "97": {
+      "binding": {
+        "section": "97",
+        "text_sha256": "74f1c07a150d97049fd2d2842bbbb54ee53134a196622b211f0a9b1d309e52f8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4645.74,
+            "prompt_sha256": "4780ba4f0311b9ea5a8e8b7562e58c524ea3468dfe9d65646705e7b9718e9486",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1495,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 299,
+            "load_duration_ns": 142113332
+          }
+        }
+      ],
+      "candidate": {
+        "name": "condition_report_duties_deadlines",
+        "meaning": "the rooming house operator must give 2 copies of a condition report to the resident or proposed resident",
+        "inputs": [
+          "notice_given",
+          "copies_provided",
+          "electronic_copy_given",
+          "report_signed",
+          "report_returned",
+          "report_retained",
+          "report_completed",
+          "report_submitted"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "copies_provided",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "electronic_copy_given",
+              "value": true
+            },
+            {
+              "input": "report_signed",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "report_returned",
+              "value": true
+            },
+            {
+              "input": "report_retained",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "report_completed",
+              "value": true
+            },
+            {
+              "input": "report_submitted",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exact timing of the 5 business days or 10 days",
+          "does not model the specific content of the condition report",
+          "does not model the consequences of not fulfilling the duties"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "copies_provided"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "electronic_copy_given"
+              },
+              {
+                "var": "report_signed"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "report_returned"
+              },
+              {
+                "var": "report_retained"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "report_completed"
+              },
+              {
+                "var": "report_submitted"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 163,
+        "sha256": "677d3062ee3529d24478a09f3828d7464298f2a5f1a68ec3a4c5e04f73bf0473",
+        "truth_table_rows": 256,
+        "true_rows": 175,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_condition_report_duties_deadlines (arg_notice_given arg_copies_provided arg_electronic_copy_given arg_report_signed arg_report_returned arg_report_retained arg_report_completed arg_report_submitted : Bool) : Bool :=\n  ((arg_notice_given && arg_copies_provided) || (arg_electronic_copy_given && arg_report_signed) || (arg_report_returned && arg_report_retained) || (arg_report_completed && arg_report_submitted))\ntheorem candidate_condition_report_duties_deadlines_has_true_case : candidate_condition_report_duties_deadlines false false false false false false true true = true := by decide\ntheorem candidate_condition_report_duties_deadlines_has_false_case : candidate_condition_report_duties_deadlines false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "97A": {
+      "binding": {
+        "section": "97A",
+        "text_sha256": "5c77948ddde8cf3fa431ee6d0a167647ce453bbe0518754ff0b04de51db4127f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2627.45,
+            "prompt_sha256": "58cee5a7dec55cf8880572a9c720024ef6f30479d3ea75dcd6986b514e93ccf8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 565,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 135571955
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_to_amend_condition_report",
+        "meaning": "true means the applicant has the right to apply to amend a condition report under subsection (1) of s 97A",
+        "inputs": [
+          "notice_given",
+          "residency_right_started",
+          "statement_inaccurate_or_incomplete"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "residency_right_started",
+              "value": true
+            },
+            {
+              "input": "statement_inaccurate_or_incomplete",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does_not_limit_other_laws",
+          "application_must_be_within_30_days",
+          "only_for_inaccurate_or_incomplete_statements"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "residency_right_started"
+          },
+          {
+            "var": "statement_inaccurate_or_incomplete"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 225,
+        "sha256": "739089c8d7712738d1572715da2c7b0d76a49eb885915bd217451219133adcd2",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_to_amend_condition_report (arg_notice_given arg_residency_right_started arg_statement_inaccurate_or_incomplete : Bool) : Bool :=\n  (arg_notice_given && arg_residency_right_started && arg_statement_inaccurate_or_incomplete)\ntheorem candidate_can_apply_to_amend_condition_report_has_true_case : candidate_can_apply_to_amend_condition_report true true true = true := by decide\ntheorem candidate_can_apply_to_amend_condition_report_has_false_case : candidate_can_apply_to_amend_condition_report false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "98": {
+      "binding": {
+        "section": "98",
+        "text_sha256": "b48d9b3ed7df4d03825978bb950727aeae04bda55e9db3566c53c1013bb82a11"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1965.75,
+            "prompt_sha256": "f14fdca0e5d5debb667e5e614eb218dea36d8c7a137a0bf940b915fa07c03820",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 865,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 132805573
+          }
+        }
+      ],
+      "candidate": {
+        "name": "condition_report_conclusive_evidence",
+        "meaning": "true means the condition report is signed by or on behalf of both the rooming house operator and the resident",
+        "inputs": [
+          "report_signed_by_operator",
+          "report_signed_by_resident"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "report_signed_by_operator",
+              "value": true
+            },
+            {
+              "input": "report_signed_by_resident",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13",
+        "limitations": [
+          "state_of_repair_unknown",
+          "resident_written_comment",
+          "operator_written_disagreement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "report_signed_by_operator"
+          },
+          {
+            "var": "report_signed_by_resident"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 709,
+        "end": 845,
+        "sha256": "0b2e03b13e80424c67d10bd1c80768e98a41386a80e0e1fd907b05206927fb3b",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_condition_report_conclusive_evidence (arg_report_signed_by_operator arg_report_signed_by_resident : Bool) : Bool :=\n  (arg_report_signed_by_operator && arg_report_signed_by_resident)\ntheorem candidate_condition_report_conclusive_evidence_has_true_case : candidate_condition_report_conclusive_evidence true true = true := by decide\ntheorem candidate_condition_report_conclusive_evidence_has_false_case : candidate_condition_report_conclusive_evidence false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

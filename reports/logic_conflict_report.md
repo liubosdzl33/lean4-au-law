@@ -4736,3 +4736,20 @@ treating a timely withdrawal as supporting effectiveness. The notice
 comparison groups some omitted fields together. Eleven recorded attempts
 used 9,788 prompt and 3,362 generated tokens. These are draft-encoding
 differences. The checks did not establish a conflict in the legislation.
+
+## Victorian rooming-house disclosures and condition reports
+
+The [disclosure checks](vic_rooming_disclosure_checks.json) cover 2,392
+finite assignments for sections 94E–94I and 95–98. They check conditional
+disclosure, bond limits and the distinction between defect notice and
+conclusive evidence. Signed reports can lack conclusive effect when a
+statutory exception applies.
+
+The [local draft comparisons](vic_draft_comparisons.json) match section 96
+on the supplied domain and differ for 94E, 94I, 95, 97A and 98. Examples
+include requiring every disclosure trigger together, using completion of
+occupation instead of its commencement, and ignoring written disagreement
+with a report. Sections 94F, 94G, 94H and 97 remain unbound because the
+drafts omit necessary findings or combine distinct duties. Twelve recorded
+attempts used 8,217 prompt and 2,389 generated tokens. These differences
+concern the draft encodings. No conflict in the legislation was established.

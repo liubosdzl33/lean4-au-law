@@ -1,0 +1,83 @@
+{
+  "model_sha256": "d80ee4871489b0a66fa5e457bd1488d651a74b36f837c96c70dac1ee9f625fa8",
+  "scope_pins_sha256": "b3ce5b5fa74fac2865ad5861bd12fe3f9858574f48ae9ca3097a3c49479c426e",
+  "scope": "Sections 94E\u201394I and 95\u201398. External classifications and business-day counts are supplied.",
+  "checks": [
+    {
+      "scenario": "application-form",
+      "assignments": 4
+    },
+    {
+      "scenario": "refusal",
+      "assignments": 16
+    },
+    {
+      "scenario": "agent-instruction",
+      "assignments": 8
+    },
+    {
+      "scenario": "determination",
+      "assignments": 8
+    },
+    {
+      "scenario": "information-use",
+      "assignments": 4
+    },
+    {
+      "scenario": "information-request",
+      "assignments": 8
+    },
+    {
+      "scenario": "bond-timing",
+      "assignments": 4
+    },
+    {
+      "scenario": "delivery",
+      "assignments": 128
+    },
+    {
+      "scenario": "retention",
+      "assignments": 4
+    },
+    {
+      "scenario": "end-report",
+      "assignments": 16
+    },
+    {
+      "scenario": "tribunal",
+      "assignments": 2
+    },
+    {
+      "scenario": "conclusive",
+      "assignments": 32
+    },
+    {
+      "scenario": "defect-notice",
+      "assignments": 4
+    },
+    {
+      "scenario": "entity-exception",
+      "assignments": 12
+    },
+    {
+      "scenario": "disclosure",
+      "assignments": 2048
+    },
+    {
+      "scenario": "bond-limit",
+      "assignments": 54
+    },
+    {
+      "scenario": "return",
+      "assignments": 16
+    },
+    {
+      "scenario": "resident-report",
+      "assignments": 8
+    },
+    {
+      "scenario": "amendment",
+      "assignments": 16
+    }
+  ]
+}

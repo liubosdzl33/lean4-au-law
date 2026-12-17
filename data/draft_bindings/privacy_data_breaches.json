@@ -1,0 +1,334 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/privacy_data_breaches/privacy-26we-ndb-loss-s26we.json",
+      "reviewed_rule": "privacy_ndb_loss_s26we",
+      "variables": [
+        "lost",
+        "likely",
+        "harm"
+      ],
+      "candidate_bindings": {
+        "unauthorised_access": false,
+        "unauthorised_disclosure": false,
+        "reasonable_person_concludes_serious_harm": false,
+        "information_lost": {
+          "var": "lost"
+        },
+        "unauthorised_access_or_disclosure_likely": {
+          "var": "likely"
+        },
+        "serious_harm_if_access_or_disclosure_occurs": {
+          "var": "harm"
+        }
+      },
+      "reviewed_bindings": {
+        "informationLost": {
+          "var": "lost"
+        },
+        "unauthorisedAccessOrDisclosureLikely": {
+          "var": "likely"
+        },
+        "hypotheticalLikelySeriousHarm": {
+          "var": "harm"
+        }
+      },
+      "assumptions": "Only the loss route is compared. The access and disclosure route is absent. The harm finding is the reasonable-person hypothetical."
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches_retry/privacy-26we-ndb-access-s26we.json",
+      "reviewed_rule": "privacy_ndb_access_s26we",
+      "variables": [
+        "access",
+        "harm"
+      ],
+      "candidate_bindings": {
+        "unauthorised_access_or_disclosure": {
+          "var": "access"
+        },
+        "reasonable_person_concludes_serious_harm": {
+          "var": "harm"
+        },
+        "information_lost": false,
+        "unauthorised_access_or_disclosure_likely": false,
+        "serious_harm_if_access_or_disclosure_occurs": false
+      },
+      "reviewed_bindings": {
+        "unauthorisedAccessOrDisclosure": {
+          "var": "access"
+        },
+        "reasonableLikelySeriousHarm": {
+          "var": "harm"
+        }
+      },
+      "assumptions": "No loss is present. The harm finding means a reasonable person would conclude serious harm is likely."
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches/privacy-26wf-ndb-remedy-1-s26wf.json",
+      "reviewed_rule": "privacy_ndb_remedy_1_s26wf",
+      "variables": [
+        "covered",
+        "action",
+        "before",
+        "safe"
+      ],
+      "candidate_bindings": {
+        "access_disclosure_covered": {
+          "var": "covered"
+        },
+        "action_taken": {
+          "var": "action"
+        },
+        "action_before_serious_harm": {
+          "var": "before"
+        },
+        "reasonable_person_conclusion": {
+          "var": "safe"
+        },
+        "not_eligible_data_breach_app_entity": true,
+        "not_eligible_data_breach_other_entity": true
+      },
+      "reviewed_bindings": {
+        "coveredAccess": {
+          "var": "covered"
+        },
+        "action": {
+          "var": "action"
+        },
+        "beforeAnySeriousHarm": {
+          "var": "before"
+        },
+        "noLikelySeriousHarmAny": {
+          "var": "safe"
+        }
+      },
+      "assumptions": "The conclusion means no likely serious harm to any individual. The two candidate consequence fields are fixed true to compare only the antecedent conditions."
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches/privacy-26wf-ndb-remedy-3-s26wf.json",
+      "reviewed_rule": "privacy_ndb_remedy_3_s26wf",
+      "variables": [
+        "covered",
+        "app",
+        "other",
+        "before",
+        "none"
+      ],
+      "candidate_bindings": {
+        "loss_covered_by_26we_2_b": {
+          "var": "covered"
+        },
+        "action_taken_by_app_entity": {
+          "var": "app"
+        },
+        "action_before_unauthorized_access": {
+          "var": "before"
+        },
+        "no_unauthorized_access_result": {
+          "var": "none"
+        },
+        "not_eligible_data_breach_app_entity": true,
+        "not_eligible_data_breach_other_entity": true
+      },
+      "reviewed_bindings": {
+        "coveredLoss": {
+          "var": "covered"
+        },
+        "action": {
+          "or": [
+            {
+              "var": "app"
+            },
+            {
+              "var": "other"
+            }
+          ]
+        },
+        "beforeUnauthorisedAccessOrDisclosure": {
+          "var": "before"
+        },
+        "noUnauthorisedAccessOrDisclosure": {
+          "var": "none"
+        }
+      },
+      "assumptions": "The covered entity may be an APP entity or another listed entity. The timing and no-access findings include disclosure. Consequence fields are fixed true for antecedent comparison."
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches_retry/privacy-26wf-ndb-remedy-2-s26wf.json",
+      "reviewed_rule": "privacy_ndb_remedy_2_s26wf",
+      "variables": [
+        "covered",
+        "action",
+        "before",
+        "safe"
+      ],
+      "candidate_bindings": {
+        "access_disclosure_covered": {
+          "var": "covered"
+        },
+        "action_taken": {
+          "var": "action"
+        },
+        "action_before_serious_harm": {
+          "var": "before"
+        },
+        "reasonable_person_concludes_no_serious_harm": {
+          "var": "safe"
+        },
+        "app_entity_or_other_entity": true
+      },
+      "reviewed_bindings": {
+        "coveredAccess": {
+          "var": "covered"
+        },
+        "action": {
+          "var": "action"
+        },
+        "beforeIndividualSeriousHarm": {
+          "var": "before"
+        },
+        "noLikelySeriousHarmIndividual": {
+          "var": "safe"
+        }
+      },
+      "assumptions": "All harm and timing findings refer to the same particular individual; the actor is one of the listed entities."
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches_retry/privacy-26wf-ndb-remedy-4-s26wf.json",
+      "reviewed_rule": "privacy_ndb_remedy_4_s26wf",
+      "variables": [
+        "covered",
+        "app",
+        "other",
+        "after",
+        "before",
+        "safe"
+      ],
+      "candidate_bindings": {
+        "loss_covered_by_26we_2_b": {
+          "var": "covered"
+        },
+        "action_taken_by_app_entity": {
+          "var": "app"
+        },
+        "action_taken_after_unauthorized_access": {
+          "var": "after"
+        },
+        "action_taken_before_serious_harm": {
+          "var": "before"
+        },
+        "reasonable_person_concludes_no_serious_harm": {
+          "var": "safe"
+        },
+        "not_eligible_data_breach_app_entity": true,
+        "not_eligible_data_breach_other_entity": true
+      },
+      "reviewed_bindings": {
+        "coveredLoss": {
+          "var": "covered"
+        },
+        "action": {
+          "or": [
+            {
+              "var": "app"
+            },
+            {
+              "var": "other"
+            }
+          ]
+        },
+        "afterUnauthorisedAccessOrDisclosure": {
+          "var": "after"
+        },
+        "beforeAnySeriousHarm": {
+          "var": "before"
+        },
+        "noLikelySeriousHarmAny": {
+          "var": "safe"
+        }
+      },
+      "assumptions": "The actor may be any listed entity. Harm and timing refer to all affected individuals. Any candidate consequence fields are fixed true to compare antecedents."
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches_retry/privacy-26wf-ndb-remedy-5-s26wf.json",
+      "reviewed_rule": "privacy_ndb_remedy_5_s26wf",
+      "variables": [
+        "covered",
+        "app",
+        "other",
+        "after",
+        "before",
+        "safe"
+      ],
+      "candidate_bindings": {
+        "loss_covered_by_26we_2_b": {
+          "var": "covered"
+        },
+        "action_taken_by_app_entity": {
+          "var": "app"
+        },
+        "action_after_unauthorized_access": {
+          "var": "after"
+        },
+        "action_before_serious_harm": {
+          "var": "before"
+        },
+        "reasonable_person_concludes_no_serious_harm": {
+          "var": "safe"
+        }
+      },
+      "reviewed_bindings": {
+        "coveredLoss": {
+          "var": "covered"
+        },
+        "action": {
+          "or": [
+            {
+              "var": "app"
+            },
+            {
+              "var": "other"
+            }
+          ]
+        },
+        "afterUnauthorisedAccessOrDisclosure": {
+          "var": "after"
+        },
+        "beforeIndividualSeriousHarm": {
+          "var": "before"
+        },
+        "noLikelySeriousHarmIndividual": {
+          "var": "safe"
+        }
+      },
+      "assumptions": "The actor may be any listed entity. Harm and timing refer to the selected individual. Any candidate consequence fields are fixed true to compare antecedents."
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches_retry/privacy-26wh-ndb-assess-s26wh.json",
+      "reviewed_rule": "privacy_ndb_assess_s26wh",
+      "variables": [
+        "suspect",
+        "believe"
+      ],
+      "candidate_bindings": {
+        "entity_aware_of_reasonable_grounds": {
+          "var": "suspect"
+        },
+        "entity_not_aware_of_eligible_circumstances": {
+          "not": {
+            "var": "believe"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "awareReasonableSuspicion": {
+          "var": "suspect"
+        },
+        "awareReasonableBelief": {
+          "var": "believe"
+        }
+      },
+      "assumptions": "The candidate’s first awareness input is interpreted as reasonable grounds to suspect and the second as absence of awareness of reasonable grounds to believe."
+    }
+  ]
+}

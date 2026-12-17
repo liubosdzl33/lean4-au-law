@@ -20,3 +20,6 @@ are recorded per comparison. The [usage report](../reports/privacy_breach_usage.
 records measured local inference. Six configured interaction checks test the
 exception overrides. Neither draft compilation nor these checks establishes
 complete legal fidelity.
+
+For eligible data breaches, remedial action and assessment, see
+[Notifiable data breaches](NOTIFIABLE_DATA_BREACHES.md).

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "5ef8aa9d533fbd6c4efc3faf5861d735ac134b69afdea68d3184991bdeb55b1e",
+  "scenarios_sha256": "25a250a28c87ddec3441be1d79efbfa763327567ff4cc36d80cec59bc1818340",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -14367,6 +14367,206 @@
           "source_key": "privacy-act-1988",
           "provision": "6B",
           "sha256": "e564d5342e72d3813dd4a3f06958217d503722f421d8e19b960436355168313a"
+        }
+      ]
+    },
+    {
+      "id": "ndb-individual-access-only",
+      "interpretation": "A particular individual may be protected while the all-individuals breach exception does not apply.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 4,
+      "barred": 60,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "covered": true,
+          "action": true,
+          "beforeAny": false,
+          "safeAny": false,
+          "beforeIndividual": true,
+          "safeIndividual": true
+        },
+        {
+          "covered": true,
+          "action": true,
+          "beforeAny": false,
+          "safeAny": true,
+          "beforeIndividual": true,
+          "safeIndividual": true
+        },
+        {
+          "covered": true,
+          "action": true,
+          "beforeAny": true,
+          "safeAny": false,
+          "beforeIndividual": true,
+          "safeIndividual": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_remedy_1_s26wf",
+          "source_key": "privacy-act-1988",
+          "provision": "26WF",
+          "sha256": "702e3094445c9b71f9bcb96b4c57b308c932086e2a79700fceb3f309bf75df7d"
+        },
+        {
+          "id": "privacy_ndb_remedy_2_s26wf",
+          "source_key": "privacy-act-1988",
+          "provision": "26WF",
+          "sha256": "d01bda70a4d5b544bfc23e8ac1b77f83f5d9899e4726a6c9515623ab6d357edf"
+        }
+      ]
+    },
+    {
+      "id": "ndb-individual-loss-only",
+      "interpretation": "The individual notification exception may apply without removing the loss breach for everyone.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 4,
+      "barred": 124,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "covered": true,
+          "action": true,
+          "afterAccess": true,
+          "beforeAny": false,
+          "safeAny": false,
+          "beforeIndividual": true,
+          "safeIndividual": true
+        },
+        {
+          "covered": true,
+          "action": true,
+          "afterAccess": true,
+          "beforeAny": false,
+          "safeAny": true,
+          "beforeIndividual": true,
+          "safeIndividual": true
+        },
+        {
+          "covered": true,
+          "action": true,
+          "afterAccess": true,
+          "beforeAny": true,
+          "safeAny": false,
+          "beforeIndividual": true,
+          "safeIndividual": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_remedy_4_s26wf",
+          "source_key": "privacy-act-1988",
+          "provision": "26WF",
+          "sha256": "e737aed09e4b34479137369f87453c6971b9b1ae05ced6464e6116d2933d064f"
+        },
+        {
+          "id": "privacy_ndb_remedy_5_s26wf",
+          "source_key": "privacy-act-1988",
+          "provision": "26WF",
+          "sha256": "1f30c5158c37d2d9eb818a6811e9eacd0b1dae5cb662e37e65011c31b0553cf8"
+        }
+      ]
+    },
+    {
+      "id": "ndb-loss-before-after",
+      "interpretation": "Action before unauthorised access and action after it are distinct temporal findings.",
+      "expect": "disjoint",
+      "assignments": 96,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_remedy_3_s26wf",
+          "source_key": "privacy-act-1988",
+          "provision": "26WF",
+          "sha256": "c70b39fa19ccb979b1e5965263cfd3390489be6ab5c237e5af2283a8dfcda89f"
+        },
+        {
+          "id": "privacy_ndb_remedy_4_s26wf",
+          "source_key": "privacy-act-1988",
+          "provision": "26WF",
+          "sha256": "e737aed09e4b34479137369f87453c6971b9b1ae05ced6464e6116d2933d064f"
+        }
+      ]
+    },
+    {
+      "id": "ndb-belief-assessment",
+      "interpretation": "Section 26WH assessment does not apply once the entity is aware of reasonable grounds to believe.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_assess_s26wh",
+          "source_key": "privacy-act-1988",
+          "provision": "26WH",
+          "sha256": "4095a21e4cd024c60d19c5cda6ce3d213e47ddecb1358f415f8c1654f7d20d88"
+        }
+      ]
+    },
+    {
+      "id": "ndb-loss-individual-not-global",
+      "interpretation": "Even when all-person protection implies protection of the selected individual, individual protection can be narrower.",
+      "expect": "overlap",
+      "assignments": 72,
+      "enabled": 4,
+      "barred": 71,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "covered": true,
+          "action": true,
+          "afterAccess": true,
+          "beforeAny": false,
+          "safeAny": false,
+          "beforeIndividual": true,
+          "safeIndividual": true
+        },
+        {
+          "covered": true,
+          "action": true,
+          "afterAccess": true,
+          "beforeAny": false,
+          "safeAny": true,
+          "beforeIndividual": true,
+          "safeIndividual": true
+        },
+        {
+          "covered": true,
+          "action": true,
+          "afterAccess": true,
+          "beforeAny": true,
+          "safeAny": false,
+          "beforeIndividual": true,
+          "safeIndividual": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_ndb_remedy_4_s26wf",
+          "source_key": "privacy-act-1988",
+          "provision": "26WF",
+          "sha256": "e737aed09e4b34479137369f87453c6971b9b1ae05ced6464e6116d2933d064f"
+        },
+        {
+          "id": "privacy_ndb_remedy_5_s26wf",
+          "source_key": "privacy-act-1988",
+          "provision": "26WF",
+          "sha256": "1f30c5158c37d2d9eb818a6811e9eacd0b1dae5cb662e37e65011c31b0553cf8"
         }
       ]
     }

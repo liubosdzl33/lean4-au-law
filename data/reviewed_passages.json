@@ -29863,6 +29863,89 @@
               "sha256": "ea5b667215a56f31578892ec9de67b0d92ec8cd43d63f68b65bccda537c97a1e"
             }
           }
+        },
+        "26WE": {
+          "provision_key": "v3:90e559b9d9d4c3823658adf8ec95ca2a5e73904347ee21a814ee61f197df7a1c",
+          "text_sha256": "80b0e2ca0bca3b9ea5aeea970a8ffa495e11f3a501504f9168e625a105988bc7",
+          "passages": {
+            "26WE": {
+              "start": 0,
+              "end": 2291,
+              "sha256": "80b0e2ca0bca3b9ea5aeea970a8ffa495e11f3a501504f9168e625a105988bc7"
+            },
+            "26WE(1)": {
+              "start": 32,
+              "end": 1129,
+              "sha256": "99418f796daf1324d5a01ed431c00d2c0cf7536d515e4062e8b944bdb91fa084"
+            },
+            "26WE(2)": {
+              "start": 1129,
+              "end": 2237,
+              "sha256": "cb032c49a9efb31df35dc0142f78e532d880631e1d21e5a3699d817e7f32327c"
+            },
+            "26WE(3)": {
+              "start": 2237,
+              "end": 2291,
+              "sha256": "1a2b3e5414d089a0057b267cbaaa35b8ce70758ce3d36f01da62b1736675bc04"
+            }
+          }
+        },
+        "26WF": {
+          "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+          "text_sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797",
+          "passages": {
+            "26WF": {
+              "start": 0,
+              "end": 4630,
+              "sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797"
+            },
+            "26WF(1)": {
+              "start": 72,
+              "end": 156,
+              "sha256": "8a6500df6b85604d3e1f1b5d83259718fb46bcb6ae4956e60d9a527d94fbd317"
+            },
+            "26WF(2)": {
+              "start": 156,
+              "end": 1927,
+              "sha256": "15a80521c741d75e11b17b376d13b6ec09ad05466c9f652c8f4359290089f125"
+            },
+            "26WF(3)": {
+              "start": 1927,
+              "end": 2702,
+              "sha256": "1ed0bc9699c91dc25f5055c73bb3acead728af688ccf3155e4a7d6dfbd72d958"
+            },
+            "26WF(4)": {
+              "start": 2702,
+              "end": 3661,
+              "sha256": "1f4a471be9fb8b314e35fc10887a4dc76457fbc4596c45d2ad9ede0d57f3c847"
+            },
+            "26WF(5)": {
+              "start": 3661,
+              "end": 4630,
+              "sha256": "2f8eb391168b1f9b795c6d3d5d8027a1499e1cacbbee4d9be91dadd9aca247a3"
+            }
+          }
+        },
+        "26WH": {
+          "provision_key": "v3:cd891fe118afbffc0b3a505687f68a4fc7b11de8efde3233506ab31095b5521e",
+          "text_sha256": "8cdb47e30fc6fca11351eed07155ac81511ff4a3efb958b44ecfb39d1c1a1dd6",
+          "passages": {
+            "26WH": {
+              "start": 0,
+              "end": 902,
+              "sha256": "8cdb47e30fc6fca11351eed07155ac81511ff4a3efb958b44ecfb39d1c1a1dd6"
+            },
+            "26WH(1)": {
+              "start": 56,
+              "end": 386,
+              "sha256": "1c451589fe34270b407ce6cce08b4819c9acb084c1bd2087db15acb009a7d373"
+            },
+            "26WH(2)": {
+              "start": 386,
+              "end": 902,
+              "sha256": "72ee15efae98cb6af8d29653a43d3891567bdab489906acebea2b163d93cdf7c"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -29889,6 +29972,36 @@
         ],
         "privacy_code_foreign_s6b": [
           "6B(4)"
+        ],
+        "privacy_ndb_scope_s26we": [
+          "26WE(1)"
+        ],
+        "privacy_ndb_access_s26we": [
+          "26WE(2)"
+        ],
+        "privacy_ndb_loss_s26we": [
+          "26WE(2)"
+        ],
+        "privacy_ndb_remedy_1_s26wf": [
+          "26WF(1)"
+        ],
+        "privacy_ndb_remedy_2_s26wf": [
+          "26WF(2)"
+        ],
+        "privacy_ndb_remedy_3_s26wf": [
+          "26WF(3)"
+        ],
+        "privacy_ndb_remedy_4_s26wf": [
+          "26WF(4)"
+        ],
+        "privacy_ndb_remedy_5_s26wf": [
+          "26WF(5)"
+        ],
+        "privacy_ndb_assess_s26wh": [
+          "26WH(1)"
+        ],
+        "privacy_ndb_assessment_days_s26wh": [
+          "26WH(2)"
         ]
       }
     }

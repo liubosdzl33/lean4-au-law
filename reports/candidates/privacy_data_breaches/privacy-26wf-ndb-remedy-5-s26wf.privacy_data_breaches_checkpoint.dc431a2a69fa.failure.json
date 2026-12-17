@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "privacy-act-1988",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "extractor_version": 5,
+  "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+  "focus": "5",
+  "focus_sha256": "2f8eb391168b1f9b795c6d3d5d8027a1499e1cacbbee4d9be91dadd9aca247a3",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4716.9,
+        "prompt_sha256": "2564efc0a942572043d8476cbc6fc8376511c4ceb43fd111006bcc5c1dea6d5b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 587,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 345,
+        "load_duration_ns": 133617292
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4667.84,
+        "prompt_sha256": "ca3ef960941d9a3f15dc7caea4022f6601134ddbfffcf8b817dd02bc4c9210ef",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 917,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 343,
+        "load_duration_ns": 138323280
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4577.47,
+        "prompt_sha256": "ff25f93b0277d408e817ffc3e7e3d6b16376dd552811023555c8cfef7a98c448",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 917,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 343,
+        "load_duration_ns": 136809627
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/privacy_data_breaches/privacy-26we-ndb-loss-s26we.json",
+      "candidate_sha256": "ac9f09c8a989311357712de44607de904abc94deb250834b1c6caa72ef95700c",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:90e559b9d9d4c3823658adf8ec95ca2a5e73904347ee21a814ee61f197df7a1c",
+      "reviewed_rule": "privacy_ndb_loss_s26we",
+      "reviewed_formula_sha256": "eeab9c607e869321e2b9feb55248da23df9c99c1a425ad29980b56169e58a9ff",
+      "assumptions": "Only the loss route is compared. The access and disclosure route is absent. The harm finding is the reasonable-person hypothetical.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches_retry/privacy-26we-ndb-access-s26we.json",
+      "candidate_sha256": "4d61b139ed40f32da46e3eaa64f0c7e6ecd68c8a1ee7eb42c2912e82184224d7",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:90e559b9d9d4c3823658adf8ec95ca2a5e73904347ee21a814ee61f197df7a1c",
+      "reviewed_rule": "privacy_ndb_access_s26we",
+      "reviewed_formula_sha256": "02244625da7ba7fc237045d009a8040d4205de40903ed127548eaadf3a4105aa",
+      "assumptions": "No loss is present. The harm finding means a reasonable person would conclude serious harm is likely.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches/privacy-26wf-ndb-remedy-1-s26wf.json",
+      "candidate_sha256": "f0913d6b78a3dd435d6d1f11ad0ab985d8b25d5784de079ae4cc1a4378e7998c",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "reviewed_rule": "privacy_ndb_remedy_1_s26wf",
+      "reviewed_formula_sha256": "92aab61ab87bb7bbcc41979250482a46f81cc73ad0c796caf9511ff4dcd4dca2",
+      "assumptions": "The conclusion means no likely serious harm to any individual. The two candidate consequence fields are fixed true to compare only the antecedent conditions.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches/privacy-26wf-ndb-remedy-3-s26wf.json",
+      "candidate_sha256": "6c008b9b888260ae9df004fca294b799480df939472719512d572aa737e5cbbd",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "reviewed_rule": "privacy_ndb_remedy_3_s26wf",
+      "reviewed_formula_sha256": "8f6416a0917d42e24fbbb6583f148a69baa3f1a6b58333965b6587acb85e9935",
+      "assumptions": "The covered entity may be an APP entity or another listed entity. The timing and no-access findings include disclosure. Consequence fields are fixed true for antecedent comparison.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "covered": true,
+            "app": false,
+            "other": true,
+            "before": true,
+            "none": true
+          },
+          "candidate_inputs": {
+            "loss_covered_by_26we_2_b": true,
+            "action_taken_by_app_entity": false,
+            "action_before_unauthorized_access": true,
+            "no_unauthorized_access_result": true,
+            "not_eligible_data_breach_app_entity": true,
+            "not_eligible_data_breach_other_entity": true
+          },
+          "reviewed_inputs": {
+            "coveredLoss": true,
+            "action": true,
+            "beforeUnauthorisedAccessOrDisclosure": true,
+            "noUnauthorisedAccessOrDisclosure": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches_retry/privacy-26wf-ndb-remedy-2-s26wf.json",
+      "candidate_sha256": "2abc13dfb2659964fd1f38a7a1b2d497c1cc179c2f1710c0cd4329d0c518117a",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "reviewed_rule": "privacy_ndb_remedy_2_s26wf",
+      "reviewed_formula_sha256": "37f2727ee6463ffff312b93244545dc636bf17f228ca467f55d1f25c08dbb848",
+      "assumptions": "All harm and timing findings refer to the same particular individual; the actor is one of the listed entities.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches_retry/privacy-26wf-ndb-remedy-4-s26wf.json",
+      "candidate_sha256": "efe639ea75a14b59a0c5e9cb7964fbbab97414116b500e72e2af263534789c7e",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "reviewed_rule": "privacy_ndb_remedy_4_s26wf",
+      "reviewed_formula_sha256": "854835fce35a3f1cee7930971bab664b9f030cda220f87063b36407359c621ab",
+      "assumptions": "The actor may be any listed entity. Harm and timing refer to all affected individuals. Any candidate consequence fields are fixed true to compare antecedents.",
+      "assignments": 64,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "covered": true,
+            "app": false,
+            "other": true,
+            "after": true,
+            "before": true,
+            "safe": true
+          },
+          "candidate_inputs": {
+            "loss_covered_by_26we_2_b": true,
+            "action_taken_by_app_entity": false,
+            "action_taken_after_unauthorized_access": true,
+            "action_taken_before_serious_harm": true,
+            "reasonable_person_concludes_no_serious_harm": true,
+            "not_eligible_data_breach_app_entity": true,
+            "not_eligible_data_breach_other_entity": true
+          },
+          "reviewed_inputs": {
+            "coveredLoss": true,
+            "action": true,
+            "afterUnauthorisedAccessOrDisclosure": true,
+            "beforeAnySeriousHarm": true,
+            "noLikelySeriousHarmAny": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches_retry/privacy-26wf-ndb-remedy-5-s26wf.json",
+      "candidate_sha256": "bdbcdcbc884afc5b0f8fa6a4b29842904ff90a64cd80ce634e4f29a2977b8ca7",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "reviewed_rule": "privacy_ndb_remedy_5_s26wf",
+      "reviewed_formula_sha256": "cdba8c09defee04f82cc2470a99e71a8e5c8d139efc38ef30ed8e7761591b8d6",
+      "assumptions": "The actor may be any listed entity. Harm and timing refer to the selected individual. Any candidate consequence fields are fixed true to compare antecedents.",
+      "assignments": 64,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "covered": true,
+            "app": false,
+            "other": true,
+            "after": true,
+            "before": true,
+            "safe": true
+          },
+          "candidate_inputs": {
+            "loss_covered_by_26we_2_b": true,
+            "action_taken_by_app_entity": false,
+            "action_after_unauthorized_access": true,
+            "action_before_serious_harm": true,
+            "reasonable_person_concludes_no_serious_harm": true
+          },
+          "reviewed_inputs": {
+            "coveredLoss": true,
+            "action": true,
+            "afterUnauthorisedAccessOrDisclosure": true,
+            "beforeIndividualSeriousHarm": true,
+            "noLikelySeriousHarmIndividual": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_data_breaches_retry/privacy-26wh-ndb-assess-s26wh.json",
+      "candidate_sha256": "222bfb8a88ffaed8dd1372e6f15ba25fe684bf24ee5ec1e72cfe6a68812d29b1",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:cd891fe118afbffc0b3a505687f68a4fc7b11de8efde3233506ab31095b5521e",
+      "reviewed_rule": "privacy_ndb_assess_s26wh",
+      "reviewed_formula_sha256": "4f560093e2d629de52258d194fa434ab6a4755138a0fa8dc6dae96bf64a4b19f",
+      "assumptions": "The candidate’s first awareness input is interpreted as reasonable grounds to suspect and the second as absence of awareness of reasonable grounds to believe.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "d75d7880a1f35beea98de1ae5d08a648648e8e914075b37a5a589e742d6fc7a6"
+}

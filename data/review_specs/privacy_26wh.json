@@ -1,0 +1,64 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "26WH",
+  "provision_key": "v3:cd891fe118afbffc0b3a505687f68a4fc7b11de8efde3233506ab31095b5521e",
+  "provision_sha256": "8cdb47e30fc6fca11351eed07155ac81511ff4a3efb958b44ecfb39d1c1a1dd6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "26WH": {
+      "start": 0,
+      "end": 902,
+      "sha256": "8cdb47e30fc6fca11351eed07155ac81511ff4a3efb958b44ecfb39d1c1a1dd6"
+    },
+    "26WH(1)": {
+      "start": 56,
+      "end": 386,
+      "sha256": "1c451589fe34270b407ce6cce08b4819c9acb084c1bd2087db15acb009a7d373"
+    },
+    "26WH(2)": {
+      "start": 386,
+      "end": 902,
+      "sha256": "72ee15efae98cb6af8d29653a43d3891567bdab489906acebea2b163d93cdf7c"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_ndb_assess_s26wh",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "awareReasonableSuspicion",
+        "awareReasonableBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awareReasonableSuspicion"
+          },
+          {
+            "not": {
+              "var": "awareReasonableBelief"
+            }
+          }
+        ]
+      },
+      "review_note": "The assessment provision applies when the entity is aware of reasonable grounds to suspect a possible eligible breach and is not aware of reasonable grounds to believe it occurred.",
+      "passage_ids": [
+        "26WH(1)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_assessment_days_s26wh",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 30,
+      "unit": "days",
+      "review_note": "The entity must take all reasonable steps to complete the assessment within 30 days after becoming aware of reasonable grounds to suspect.",
+      "passage_ids": [
+        "26WH(2)"
+      ]
+    }
+  ]
+}

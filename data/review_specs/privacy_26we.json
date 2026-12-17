@@ -1,0 +1,146 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "26WE",
+  "provision_key": "v3:90e559b9d9d4c3823658adf8ec95ca2a5e73904347ee21a814ee61f197df7a1c",
+  "provision_sha256": "80b0e2ca0bca3b9ea5aeea970a8ffa495e11f3a501504f9168e625a105988bc7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "26WE": {
+      "start": 0,
+      "end": 2291,
+      "sha256": "80b0e2ca0bca3b9ea5aeea970a8ffa495e11f3a501504f9168e625a105988bc7"
+    },
+    "26WE(1)": {
+      "start": 32,
+      "end": 1129,
+      "sha256": "99418f796daf1324d5a01ed431c00d2c0cf7536d515e4062e8b944bdb91fa084"
+    },
+    "26WE(2)": {
+      "start": 1129,
+      "end": 2237,
+      "sha256": "cb032c49a9efb31df35dc0142f78e532d880631e1d21e5a3699d817e7f32327c"
+    },
+    "26WE(3)": {
+      "start": 2237,
+      "end": 2291,
+      "sha256": "1a2b3e5414d089a0057b267cbaaa35b8ce70758ce3d36f01da62b1736675bc04"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_ndb_scope_s26we",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "appHolds",
+        "appRequired",
+        "creditBodyHolds",
+        "creditBodyRequired",
+        "creditProviderHolds",
+        "creditProviderRequired",
+        "fileRecipientHolds",
+        "fileRecipientRequired"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "appHolds"
+              },
+              {
+                "var": "appRequired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "creditBodyHolds"
+              },
+              {
+                "var": "creditBodyRequired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "creditProviderHolds"
+              },
+              {
+                "var": "creditProviderRequired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "fileRecipientHolds"
+              },
+              {
+                "var": "fileRecipientRequired"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Each of the four alternative entity classes requires both the specified information holding and the corresponding statutory obligation.",
+      "passage_ids": [
+        "26WE(1)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_access_s26we",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "unauthorisedAccessOrDisclosure",
+        "reasonableLikelySeriousHarm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unauthorisedAccessOrDisclosure"
+          },
+          {
+            "var": "reasonableLikelySeriousHarm"
+          }
+        ]
+      },
+      "review_note": "Unauthorised access or disclosure must be reasonably likely to result in serious harm to at least one affected individual, subject to section 26WF.",
+      "passage_ids": [
+        "26WE(2)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_loss_s26we",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "informationLost",
+        "unauthorisedAccessOrDisclosureLikely",
+        "hypotheticalLikelySeriousHarm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationLost"
+          },
+          {
+            "var": "unauthorisedAccessOrDisclosureLikely"
+          },
+          {
+            "var": "hypotheticalLikelySeriousHarm"
+          }
+        ]
+      },
+      "review_note": "Loss requires likely unauthorised access or disclosure and likely serious harm on the assumption that it occurs, subject to section 26WF.",
+      "passage_ids": [
+        "26WE(2)"
+      ]
+    }
+  ]
+}

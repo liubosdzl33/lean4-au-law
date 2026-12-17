@@ -14,7 +14,6 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from io import BytesIO
 import json
-import os
 from pathlib import Path
 import re
 import sys
@@ -44,7 +43,7 @@ from tools.parse_commonwealth import (  # noqa: E402
     normalize_text,
     validate_manifest,
 )
-from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
+from tools.model_workload_lock import run_with_model_lock  # noqa: E402
 from tools.source_passages import source_passage  # noqa: E402
 DEFAULT_CHAR_LIMIT = 3_000
 PROVISION_EXTRACTOR_VERSION = 4
@@ -588,9 +587,6 @@ def main() -> int:
     installed = ollama_models()
     if args.model not in installed:
         raise RuntimeError(f"model not installed: {args.model}; no model weights were downloaded")
-    workload_lock = None
-    if os.environ.get("LEAN_AU_LAW_MODEL_WORKLOAD_LOCK_HELD") != "1":
-        workload_lock = acquire_model_workload_lock()
     report = prior_report or {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "source_checked_at": manifest.get("checked_at"),
@@ -678,7 +674,7 @@ def main() -> int:
             "excerpt_chars": base["excerpt_chars"],
             "truncated": base["excerpt_truncated"],
         }
-        run = propose(args.model, source, sample, keep_alive=args.keep_alive)
+        run = run_with_model_lock(propose, args.model, source, sample, keep_alive=args.keep_alive)
         base["attempt_number"] = 1 + sum(
             str(row.get("provision_key") or row.get("provision", "")).casefold()
             == provision_identity(provision, args.extractor_version)

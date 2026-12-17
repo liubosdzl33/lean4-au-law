@@ -21,7 +21,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tools.parse_commonwealth import DEFAULT_MANIFEST, validate_manifest  # noqa: E402
-from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
 from tools.benchmark_local import PROMPT_VERSION  # noqa: E402
 
 
@@ -144,9 +143,6 @@ def main() -> int:
 
     args.report_dir.mkdir(parents=True, exist_ok=True)
     queue_lock = acquire_queue_lock(args.report_dir)
-    workload_lock = None
-    if os.environ.get("LEAN_AU_LAW_MODEL_WORKLOAD_LOCK_HELD") != "1":
-        workload_lock = acquire_model_workload_lock()
     script = ROOT / "tools" / "propose_sections.py"
     for source in sources:
         report_path = args.report_dir / f"{source['key']}.json"
@@ -176,10 +172,8 @@ def main() -> int:
             ]
             if not args.single_pass:
                 command.extend(["--max-provisions", str(args.batch_size)])
-            child_env = os.environ.copy()
-            child_env["LEAN_AU_LAW_MODEL_WORKLOAD_LOCK_HELD"] = "1"
             for attempt in range(args.failure_retries + 1):
-                result = subprocess.run(command, cwd=ROOT, check=False, env=child_env)
+                result = subprocess.run(command, cwd=ROOT, check=False)
                 if result.returncode == 0:
                     break
                 if attempt == args.failure_retries:

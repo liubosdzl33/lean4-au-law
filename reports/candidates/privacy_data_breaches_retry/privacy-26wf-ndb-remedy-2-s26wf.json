@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:22:45.477213+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WF",
+  "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action",
+  "extractor_version": 6,
+  "provision_sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797",
+  "focus": "2",
+  "focus_span": {
+    "start": 984,
+    "end": 1927,
+    "sha256": "98601ac5518b842e683efae4967e345410a30e7047af33940d1904f95c846d1b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition in section 26WF(2) for privacy_ndb_remedy_2_s26wf. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_remedy_2_s26wf. Use short lowercase snake_case input identifiers. Set evidence to source line IDs.",
+  "usage": {
+    "elapsed_ms": 3667.84,
+    "prompt_sha256": "5afc6f8cd68b83a9deb5c6bffd3823249e08c5e25584cf96e0e880c63bc5cee4",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 583,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 281,
+    "load_duration_ns": 137742201
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3667.84,
+        "prompt_sha256": "5afc6f8cd68b83a9deb5c6bffd3823249e08c5e25584cf96e0e880c63bc5cee4",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 583,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 281,
+        "load_duration_ns": 137742201
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_privacy_ndb_remedy_2_s26wf",
+    "meaning": "true means the conditions in section 26WF(2) are met, and the exception applies, so notification is not required",
+    "inputs": [
+      "access_disclosure_covered",
+      "action_taken",
+      "action_before_serious_harm",
+      "reasonable_person_concludes_no_serious_harm",
+      "app_entity_or_other_entity"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "access_disclosure_covered",
+          "value": true
+        },
+        {
+          "input": "action_taken",
+          "value": true
+        },
+        {
+          "input": "action_before_serious_harm",
+          "value": true
+        },
+        {
+          "input": "reasonable_person_concludes_no_serious_harm",
+          "value": true
+        },
+        {
+          "input": "app_entity_or_other_entity",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the condition that the action must be taken before serious harm occurs is not modeled as a time-based constraint",
+      "the definition of 'serious harm' is not explicitly modeled",
+      "the phrase 'as the case may be' is not modeled as a conditional identifier"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "access_disclosure_covered"
+      },
+      {
+        "var": "action_taken"
+      },
+      {
+        "var": "action_before_serious_harm"
+      },
+      {
+        "var": "reasonable_person_concludes_no_serious_harm"
+      },
+      {
+        "var": "app_entity_or_other_entity"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 984,
+    "end": 1242,
+    "sha256": "7c6193f3a23ebf0572bbb0bb796ce631ee4fa2a2ab9fc354ffddae14d46402a4"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

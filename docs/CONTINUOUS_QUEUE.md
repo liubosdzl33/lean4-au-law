@@ -425,3 +425,13 @@ and future publications remain necessary before the worker can have a complete
 legal backlog. See [`ALL_LAWS_CAMPAIGN.md`](ALL_LAWS_CAMPAIGN.md) and
 [`COMPLETION_ESTIMATE.md`](COMPLETION_ESTIMATE.md) for the campaign acceptance
 standard and workload scenarios.
+
+## Sharing the local GPU
+
+The proposal queue and source-segment campaign share the same Ollama lock.
+The lock covers each proposal inference, and is released between requests.
+The model remains resident with `keep_alive=-1`, so another worker can use
+it without reloading the weights. Queue orchestration holds its own checkpoint
+lock while a source runs. Long sources can still delay discovery of new
+manifests in that queue. Explicit benchmark runs may reserve the GPU for the
+whole benchmark.

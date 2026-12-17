@@ -5,6 +5,15 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Notifiable data breaches
+
+The [data-breach model](../docs/NOTIFIABLE_DATA_BREACHES.md) adds five
+interaction checks for remedial action, timing and assessment. Individual
+notification exceptions can apply while the breach remains eligible for
+other individuals. The [draft comparisons](privacy_data_breaches_bindings.json)
+record three differences under the supplied bindings, including the scope
+of actors able to take remedial action.
+
 ## Privacy breach exceptions
 
 The [Privacy Act model](../docs/PRIVACY_BREACH.md) adds six checks that the

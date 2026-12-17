@@ -1,0 +1,64 @@
+{
+  "updated_at_utc": "2026-12-17T08:21:12.474014+00:00",
+  "jobs_sha256": "dc431a2a69fa5699101c3f45a3cba88fb2d1faaf40950152c1340d888819cdbd",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "privacy-26we-ndb-scope-s26we",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/privacy_data_breaches/privacy-26we-ndb-scope-s26we.privacy_data_breaches_checkpoint.dc431a2a69fa.failure.json",
+      "failure_report_sha256": "848f7811dcbf484269a04617613865b8b8f2e016934e7c602aa8ca25d5a25ba3"
+    },
+    {
+      "name": "privacy-26we-ndb-access-s26we",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/privacy_data_breaches/privacy-26we-ndb-access-s26we.privacy_data_breaches_checkpoint.dc431a2a69fa.failure.json",
+      "failure_report_sha256": "20e0e78848c86c432fdffecf4047d33433ce5248651984bbfb0ea7a66f3ec3f6"
+    },
+    {
+      "name": "privacy-26we-ndb-loss-s26we",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ac9f09c8a989311357712de44607de904abc94deb250834b1c6caa72ef95700c"
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-1-s26wf",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f0913d6b78a3dd435d6d1f11ad0ab985d8b25d5784de079ae4cc1a4378e7998c"
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-2-s26wf",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/privacy_data_breaches/privacy-26wf-ndb-remedy-2-s26wf.privacy_data_breaches_checkpoint.dc431a2a69fa.failure.json",
+      "failure_report_sha256": "ef7d29b9528ac4c1ac7444ca9447d42894f8b46ac19ce3b45a2ca5c3dfa97407"
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-3-s26wf",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6c008b9b888260ae9df004fca294b799480df939472719512d572aa737e5cbbd"
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-4-s26wf",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/privacy_data_breaches/privacy-26wf-ndb-remedy-4-s26wf.privacy_data_breaches_checkpoint.dc431a2a69fa.failure.json",
+      "failure_report_sha256": "33748a15b373ab17abe506454dfecaba70799ffdfb457f876122d70cefba31c2"
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-5-s26wf",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/privacy_data_breaches/privacy-26wf-ndb-remedy-5-s26wf.privacy_data_breaches_checkpoint.dc431a2a69fa.failure.json",
+      "failure_report_sha256": "03dcd3f4e278ecace8e593928a3d72fbc1d74bacc2ef3107aba0660a4e70aba9"
+    },
+    {
+      "name": "privacy-26wh-ndb-assess-s26wh",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/privacy_data_breaches/privacy-26wh-ndb-assess-s26wh.privacy_data_breaches_checkpoint.dc431a2a69fa.failure.json",
+      "failure_report_sha256": "7a9ea0af01eab51969b1337f36fab778476600a2b240d747cb83c53d2916816c"
+    }
+  ]
+}

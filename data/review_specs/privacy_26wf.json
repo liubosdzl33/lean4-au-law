@@ -1,0 +1,206 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "26WF",
+  "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+  "provision_sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "26WF": {
+      "start": 0,
+      "end": 4630,
+      "sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797"
+    },
+    "26WF(1)": {
+      "start": 72,
+      "end": 156,
+      "sha256": "8a6500df6b85604d3e1f1b5d83259718fb46bcb6ae4956e60d9a527d94fbd317"
+    },
+    "26WF(2)": {
+      "start": 156,
+      "end": 1927,
+      "sha256": "15a80521c741d75e11b17b376d13b6ec09ad05466c9f652c8f4359290089f125"
+    },
+    "26WF(3)": {
+      "start": 1927,
+      "end": 2702,
+      "sha256": "1ed0bc9699c91dc25f5055c73bb3acead728af688ccf3155e4a7d6dfbd72d958"
+    },
+    "26WF(4)": {
+      "start": 2702,
+      "end": 3661,
+      "sha256": "1f4a471be9fb8b314e35fc10887a4dc76457fbc4596c45d2ad9ede0d57f3c847"
+    },
+    "26WF(5)": {
+      "start": 3661,
+      "end": 4630,
+      "sha256": "2f8eb391168b1f9b795c6d3d5d8027a1499e1cacbbee4d9be91dadd9aca247a3"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_ndb_remedy_1_s26wf",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredAccess",
+        "action",
+        "beforeAnySeriousHarm",
+        "noLikelySeriousHarmAny"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredAccess"
+          },
+          {
+            "var": "action"
+          },
+          {
+            "var": "beforeAnySeriousHarm"
+          },
+          {
+            "var": "noLikelySeriousHarmAny"
+          }
+        ]
+      },
+      "review_note": "Action before serious harm to any individual, resulting in no likely serious harm to any of them, removes the access or disclosure breach.",
+      "passage_ids": [
+        "26WF(1)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_remedy_2_s26wf",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "coveredAccess",
+        "action",
+        "beforeIndividualSeriousHarm",
+        "noLikelySeriousHarmIndividual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredAccess"
+          },
+          {
+            "var": "action"
+          },
+          {
+            "var": "beforeIndividualSeriousHarm"
+          },
+          {
+            "var": "noLikelySeriousHarmIndividual"
+          }
+        ]
+      },
+      "review_note": "Action before harm to a particular individual, resulting in no likely serious harm to that individual, removes the notification requirement for that individual.",
+      "passage_ids": [
+        "26WF(2)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_remedy_3_s26wf",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "coveredLoss",
+        "action",
+        "beforeUnauthorisedAccessOrDisclosure",
+        "noUnauthorisedAccessOrDisclosure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredLoss"
+          },
+          {
+            "var": "action"
+          },
+          {
+            "var": "beforeUnauthorisedAccessOrDisclosure"
+          },
+          {
+            "var": "noUnauthorisedAccessOrDisclosure"
+          }
+        ]
+      },
+      "review_note": "Action before unauthorised access or disclosure that prevents it removes the loss breach.",
+      "passage_ids": [
+        "26WF(3)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_remedy_4_s26wf",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "coveredLoss",
+        "action",
+        "afterUnauthorisedAccessOrDisclosure",
+        "beforeAnySeriousHarm",
+        "noLikelySeriousHarmAny"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredLoss"
+          },
+          {
+            "var": "action"
+          },
+          {
+            "var": "afterUnauthorisedAccessOrDisclosure"
+          },
+          {
+            "var": "beforeAnySeriousHarm"
+          },
+          {
+            "var": "noLikelySeriousHarmAny"
+          }
+        ]
+      },
+      "review_note": "After access or disclosure and before harm to any individual, action removing likely serious harm to all removes the loss breach.",
+      "passage_ids": [
+        "26WF(4)"
+      ]
+    },
+    {
+      "id": "privacy_ndb_remedy_5_s26wf",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "coveredLoss",
+        "action",
+        "afterUnauthorisedAccessOrDisclosure",
+        "beforeIndividualSeriousHarm",
+        "noLikelySeriousHarmIndividual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredLoss"
+          },
+          {
+            "var": "action"
+          },
+          {
+            "var": "afterUnauthorisedAccessOrDisclosure"
+          },
+          {
+            "var": "beforeIndividualSeriousHarm"
+          },
+          {
+            "var": "noLikelySeriousHarmIndividual"
+          }
+        ]
+      },
+      "review_note": "After access or disclosure and before harm to a particular individual, action removing likely serious harm to that individual removes notification to that individual.",
+      "passage_ids": [
+        "26WF(5)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "updated_at_utc": "2026-12-17T08:23:21.864202+00:00",
+  "jobs_sha256": "940f83cfa3c3452d93f40ba242cb3bb75732660f89c0038b6aede39406b29861",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "privacy-26we-ndb-scope-s26we",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/privacy_data_breaches_retry/privacy-26we-ndb-scope-s26we.privacy_data_breaches_retry_checkpoint.940f83cfa3c3.failure.json",
+      "failure_report_sha256": "95c03e8efb23f580a053f238f560f5dee6f2ddf30a1cd8b376681ad4b5807aea"
+    },
+    {
+      "name": "privacy-26we-ndb-access-s26we",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4d61b139ed40f32da46e3eaa64f0c7e6ecd68c8a1ee7eb42c2912e82184224d7"
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-2-s26wf",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2abc13dfb2659964fd1f38a7a1b2d497c1cc179c2f1710c0cd4329d0c518117a"
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-4-s26wf",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "efe639ea75a14b59a0c5e9cb7964fbbab97414116b500e72e2af263534789c7e"
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-5-s26wf",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bdbcdcbc884afc5b0f8fa6a4b29842904ff90a64cd80ce634e4f29a2977b8ca7"
+    },
+    {
+      "name": "privacy-26wh-ndb-assess-s26wh",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "222bfb8a88ffaed8dd1372e6f15ba25fe684bf24ee5ec1e72cfe6a68812d29b1"
+    }
+  ]
+}

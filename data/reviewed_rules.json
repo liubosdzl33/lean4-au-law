@@ -133301,6 +133301,348 @@
       "excerpt_sha256": "5161e7b485ef506e55d52a6fbead4a441498cfc233b17caeb1c948f100664107",
       "reviewed_on": "2026-12-17",
       "locator": "Part II — Interpretation / Division 1 — General definitions / section 6B Breach of a registered APP code / subsection (4)"
+    },
+    {
+      "id": "privacy_ndb_scope_s26we",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each of the four alternative entity classes requires both the specified information holding and the corresponding statutory obligation.",
+      "boolean_inputs": [
+        "appHolds",
+        "appRequired",
+        "creditBodyHolds",
+        "creditBodyRequired",
+        "creditProviderHolds",
+        "creditProviderRequired",
+        "fileRecipientHolds",
+        "fileRecipientRequired"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "appHolds"
+              },
+              {
+                "var": "appRequired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "creditBodyHolds"
+              },
+              {
+                "var": "creditBodyRequired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "creditProviderHolds"
+              },
+              {
+                "var": "creditProviderRequired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "fileRecipientHolds"
+              },
+              {
+                "var": "fileRecipientRequired"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WE",
+      "provision_key": "v3:90e559b9d9d4c3823658adf8ec95ca2a5e73904347ee21a814ee61f197df7a1c",
+      "extractor_version": 5,
+      "excerpt_sha256": "80b0e2ca0bca3b9ea5aeea970a8ffa495e11f3a501504f9168e625a105988bc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WE Eligible data breach / subsection (1)"
+    },
+    {
+      "id": "privacy_ndb_access_s26we",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unauthorised access or disclosure must be reasonably likely to result in serious harm to at least one affected individual, subject to section 26WF.",
+      "boolean_inputs": [
+        "unauthorisedAccessOrDisclosure",
+        "reasonableLikelySeriousHarm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unauthorisedAccessOrDisclosure"
+          },
+          {
+            "var": "reasonableLikelySeriousHarm"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WE",
+      "provision_key": "v3:90e559b9d9d4c3823658adf8ec95ca2a5e73904347ee21a814ee61f197df7a1c",
+      "extractor_version": 5,
+      "excerpt_sha256": "80b0e2ca0bca3b9ea5aeea970a8ffa495e11f3a501504f9168e625a105988bc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WE Eligible data breach / subsection (2)"
+    },
+    {
+      "id": "privacy_ndb_loss_s26we",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Loss requires likely unauthorised access or disclosure and likely serious harm on the assumption that it occurs, subject to section 26WF.",
+      "boolean_inputs": [
+        "informationLost",
+        "unauthorisedAccessOrDisclosureLikely",
+        "hypotheticalLikelySeriousHarm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationLost"
+          },
+          {
+            "var": "unauthorisedAccessOrDisclosureLikely"
+          },
+          {
+            "var": "hypotheticalLikelySeriousHarm"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WE",
+      "provision_key": "v3:90e559b9d9d4c3823658adf8ec95ca2a5e73904347ee21a814ee61f197df7a1c",
+      "extractor_version": 5,
+      "excerpt_sha256": "80b0e2ca0bca3b9ea5aeea970a8ffa495e11f3a501504f9168e625a105988bc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WE Eligible data breach / subsection (2)"
+    },
+    {
+      "id": "privacy_ndb_remedy_1_s26wf",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Action before serious harm to any individual, resulting in no likely serious harm to any of them, removes the access or disclosure breach.",
+      "boolean_inputs": [
+        "coveredAccess",
+        "action",
+        "beforeAnySeriousHarm",
+        "noLikelySeriousHarmAny"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredAccess"
+          },
+          {
+            "var": "action"
+          },
+          {
+            "var": "beforeAnySeriousHarm"
+          },
+          {
+            "var": "noLikelySeriousHarmAny"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WF",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action / subsection (1)"
+    },
+    {
+      "id": "privacy_ndb_remedy_2_s26wf",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Action before harm to a particular individual, resulting in no likely serious harm to that individual, removes the notification requirement for that individual.",
+      "boolean_inputs": [
+        "coveredAccess",
+        "action",
+        "beforeIndividualSeriousHarm",
+        "noLikelySeriousHarmIndividual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredAccess"
+          },
+          {
+            "var": "action"
+          },
+          {
+            "var": "beforeIndividualSeriousHarm"
+          },
+          {
+            "var": "noLikelySeriousHarmIndividual"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WF",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action / subsection (2)"
+    },
+    {
+      "id": "privacy_ndb_remedy_3_s26wf",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Action before unauthorised access or disclosure that prevents it removes the loss breach.",
+      "boolean_inputs": [
+        "coveredLoss",
+        "action",
+        "beforeUnauthorisedAccessOrDisclosure",
+        "noUnauthorisedAccessOrDisclosure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredLoss"
+          },
+          {
+            "var": "action"
+          },
+          {
+            "var": "beforeUnauthorisedAccessOrDisclosure"
+          },
+          {
+            "var": "noUnauthorisedAccessOrDisclosure"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WF",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action / subsection (3)"
+    },
+    {
+      "id": "privacy_ndb_remedy_4_s26wf",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After access or disclosure and before harm to any individual, action removing likely serious harm to all removes the loss breach.",
+      "boolean_inputs": [
+        "coveredLoss",
+        "action",
+        "afterUnauthorisedAccessOrDisclosure",
+        "beforeAnySeriousHarm",
+        "noLikelySeriousHarmAny"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredLoss"
+          },
+          {
+            "var": "action"
+          },
+          {
+            "var": "afterUnauthorisedAccessOrDisclosure"
+          },
+          {
+            "var": "beforeAnySeriousHarm"
+          },
+          {
+            "var": "noLikelySeriousHarmAny"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WF",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action / subsection (4)"
+    },
+    {
+      "id": "privacy_ndb_remedy_5_s26wf",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After access or disclosure and before harm to a particular individual, action removing likely serious harm to that individual removes notification to that individual.",
+      "boolean_inputs": [
+        "coveredLoss",
+        "action",
+        "afterUnauthorisedAccessOrDisclosure",
+        "beforeIndividualSeriousHarm",
+        "noLikelySeriousHarmIndividual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredLoss"
+          },
+          {
+            "var": "action"
+          },
+          {
+            "var": "afterUnauthorisedAccessOrDisclosure"
+          },
+          {
+            "var": "beforeIndividualSeriousHarm"
+          },
+          {
+            "var": "noLikelySeriousHarmIndividual"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WF",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action / subsection (5)"
+    },
+    {
+      "id": "privacy_ndb_assess_s26wh",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The assessment provision applies when the entity is aware of reasonable grounds to suspect a possible eligible breach and is not aware of reasonable grounds to believe it occurred.",
+      "boolean_inputs": [
+        "awareReasonableSuspicion",
+        "awareReasonableBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awareReasonableSuspicion"
+          },
+          {
+            "not": {
+              "var": "awareReasonableBelief"
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WH",
+      "provision_key": "v3:cd891fe118afbffc0b3a505687f68a4fc7b11de8efde3233506ab31095b5521e",
+      "extractor_version": 5,
+      "excerpt_sha256": "8cdb47e30fc6fca11351eed07155ac81511ff4a3efb958b44ecfb39d1c1a1dd6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision A — Suspected eligible data breaches / section 26WH Assessment of suspected eligible data breach / subsection (1)"
+    },
+    {
+      "id": "privacy_ndb_assessment_days_s26wh",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The entity must take all reasonable steps to complete the assessment within 30 days after becoming aware of reasonable grounds to suspect.",
+      "unit": "days",
+      "value": 30,
+      "source_key": "privacy-act-1988",
+      "provision": "26WH",
+      "provision_key": "v3:cd891fe118afbffc0b3a505687f68a4fc7b11de8efde3233506ab31095b5521e",
+      "extractor_version": 5,
+      "excerpt_sha256": "8cdb47e30fc6fca11351eed07155ac81511ff4a3efb958b44ecfb39d1c1a1dd6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision A — Suspected eligible data breaches / section 26WH Assessment of suspected eligible data breach / subsection (2)"
     }
   ]
 }

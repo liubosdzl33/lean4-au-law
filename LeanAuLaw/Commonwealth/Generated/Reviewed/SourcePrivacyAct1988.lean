@@ -172,6 +172,234 @@ theorem privacy_code_foreign_s6b_depends_on_requiredByApplicableForeignLaw :
 theorem privacy_code_foreign_s6b_rejecting_assignment :
     privacy_code_foreign_s6b false false = false := rfl
 
+/- Reviewed on 2026-12-17. Each of the four alternative entity classes requires both the specified information holding and the corresponding statutory obligation.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WE Eligible data breach / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 80b0e2ca0bca3b9ea5aeea970a8ffa495e11f3a501504f9168e625a105988bc7. -/
+def privacy_ndb_scope_s26we (appHolds appRequired creditBodyHolds creditBodyRequired creditProviderHolds creditProviderRequired fileRecipientHolds fileRecipientRequired : Bool) : Bool :=
+  ((appHolds && appRequired) || (creditBodyHolds && creditBodyRequired) || (creditProviderHolds && creditProviderRequired) || (fileRecipientHolds && fileRecipientRequired))
+theorem privacy_ndb_scope_s26we_satisfying_assignment :
+    privacy_ndb_scope_s26we false false false false false false true true = true := rfl
+theorem privacy_ndb_scope_s26we_depends_on_appHolds :
+    (privacy_ndb_scope_s26we false true false false false false false false = false) ∧
+      privacy_ndb_scope_s26we true true false false false false false false = true := by constructor <;> rfl
+theorem privacy_ndb_scope_s26we_depends_on_appRequired :
+    (privacy_ndb_scope_s26we true false false false false false false false = false) ∧
+      privacy_ndb_scope_s26we true true false false false false false false = true := by constructor <;> rfl
+theorem privacy_ndb_scope_s26we_depends_on_creditBodyHolds :
+    (privacy_ndb_scope_s26we false false false true false false false false = false) ∧
+      privacy_ndb_scope_s26we false false true true false false false false = true := by constructor <;> rfl
+theorem privacy_ndb_scope_s26we_depends_on_creditBodyRequired :
+    (privacy_ndb_scope_s26we false false true false false false false false = false) ∧
+      privacy_ndb_scope_s26we false false true true false false false false = true := by constructor <;> rfl
+theorem privacy_ndb_scope_s26we_depends_on_creditProviderHolds :
+    (privacy_ndb_scope_s26we false false false false false true false false = false) ∧
+      privacy_ndb_scope_s26we false false false false true true false false = true := by constructor <;> rfl
+theorem privacy_ndb_scope_s26we_depends_on_creditProviderRequired :
+    (privacy_ndb_scope_s26we false false false false true false false false = false) ∧
+      privacy_ndb_scope_s26we false false false false true true false false = true := by constructor <;> rfl
+theorem privacy_ndb_scope_s26we_depends_on_fileRecipientHolds :
+    (privacy_ndb_scope_s26we false false false false false false false true = false) ∧
+      privacy_ndb_scope_s26we false false false false false false true true = true := by constructor <;> rfl
+theorem privacy_ndb_scope_s26we_depends_on_fileRecipientRequired :
+    (privacy_ndb_scope_s26we false false false false false false true false = false) ∧
+      privacy_ndb_scope_s26we false false false false false false true true = true := by constructor <;> rfl
+theorem privacy_ndb_scope_s26we_rejecting_assignment :
+    privacy_ndb_scope_s26we false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Unauthorised access or disclosure must be reasonably likely to result in serious harm to at least one affected individual, subject to section 26WF.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WE Eligible data breach / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 80b0e2ca0bca3b9ea5aeea970a8ffa495e11f3a501504f9168e625a105988bc7. -/
+def privacy_ndb_access_s26we (unauthorisedAccessOrDisclosure reasonableLikelySeriousHarm : Bool) : Bool :=
+  (unauthorisedAccessOrDisclosure && reasonableLikelySeriousHarm)
+theorem privacy_ndb_access_s26we_satisfying_assignment :
+    privacy_ndb_access_s26we true true = true := rfl
+theorem privacy_ndb_access_s26we_depends_on_unauthorisedAccessOrDisclosure :
+    (privacy_ndb_access_s26we false true = false) ∧
+      privacy_ndb_access_s26we true true = true := by constructor <;> rfl
+theorem privacy_ndb_access_s26we_depends_on_reasonableLikelySeriousHarm :
+    (privacy_ndb_access_s26we true false = false) ∧
+      privacy_ndb_access_s26we true true = true := by constructor <;> rfl
+theorem privacy_ndb_access_s26we_rejecting_assignment :
+    privacy_ndb_access_s26we false false = false := rfl
+
+/- Reviewed on 2026-12-17. Loss requires likely unauthorised access or disclosure and likely serious harm on the assumption that it occurs, subject to section 26WF.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WE Eligible data breach / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 80b0e2ca0bca3b9ea5aeea970a8ffa495e11f3a501504f9168e625a105988bc7. -/
+def privacy_ndb_loss_s26we (informationLost unauthorisedAccessOrDisclosureLikely hypotheticalLikelySeriousHarm : Bool) : Bool :=
+  (informationLost && unauthorisedAccessOrDisclosureLikely && hypotheticalLikelySeriousHarm)
+theorem privacy_ndb_loss_s26we_satisfying_assignment :
+    privacy_ndb_loss_s26we true true true = true := rfl
+theorem privacy_ndb_loss_s26we_depends_on_informationLost :
+    (privacy_ndb_loss_s26we false true true = false) ∧
+      privacy_ndb_loss_s26we true true true = true := by constructor <;> rfl
+theorem privacy_ndb_loss_s26we_depends_on_unauthorisedAccessOrDisclosureLikely :
+    (privacy_ndb_loss_s26we true false true = false) ∧
+      privacy_ndb_loss_s26we true true true = true := by constructor <;> rfl
+theorem privacy_ndb_loss_s26we_depends_on_hypotheticalLikelySeriousHarm :
+    (privacy_ndb_loss_s26we true true false = false) ∧
+      privacy_ndb_loss_s26we true true true = true := by constructor <;> rfl
+theorem privacy_ndb_loss_s26we_rejecting_assignment :
+    privacy_ndb_loss_s26we false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Action before serious harm to any individual, resulting in no likely serious harm to any of them, removes the access or disclosure breach.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797. -/
+def privacy_ndb_remedy_1_s26wf (coveredAccess action beforeAnySeriousHarm noLikelySeriousHarmAny : Bool) : Bool :=
+  (coveredAccess && action && beforeAnySeriousHarm && noLikelySeriousHarmAny)
+theorem privacy_ndb_remedy_1_s26wf_satisfying_assignment :
+    privacy_ndb_remedy_1_s26wf true true true true = true := rfl
+theorem privacy_ndb_remedy_1_s26wf_depends_on_coveredAccess :
+    (privacy_ndb_remedy_1_s26wf false true true true = false) ∧
+      privacy_ndb_remedy_1_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_1_s26wf_depends_on_action :
+    (privacy_ndb_remedy_1_s26wf true false true true = false) ∧
+      privacy_ndb_remedy_1_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_1_s26wf_depends_on_beforeAnySeriousHarm :
+    (privacy_ndb_remedy_1_s26wf true true false true = false) ∧
+      privacy_ndb_remedy_1_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_1_s26wf_depends_on_noLikelySeriousHarmAny :
+    (privacy_ndb_remedy_1_s26wf true true true false = false) ∧
+      privacy_ndb_remedy_1_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_1_s26wf_rejecting_assignment :
+    privacy_ndb_remedy_1_s26wf false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Action before harm to a particular individual, resulting in no likely serious harm to that individual, removes the notification requirement for that individual.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797. -/
+def privacy_ndb_remedy_2_s26wf (coveredAccess action beforeIndividualSeriousHarm noLikelySeriousHarmIndividual : Bool) : Bool :=
+  (coveredAccess && action && beforeIndividualSeriousHarm && noLikelySeriousHarmIndividual)
+theorem privacy_ndb_remedy_2_s26wf_satisfying_assignment :
+    privacy_ndb_remedy_2_s26wf true true true true = true := rfl
+theorem privacy_ndb_remedy_2_s26wf_depends_on_coveredAccess :
+    (privacy_ndb_remedy_2_s26wf false true true true = false) ∧
+      privacy_ndb_remedy_2_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_2_s26wf_depends_on_action :
+    (privacy_ndb_remedy_2_s26wf true false true true = false) ∧
+      privacy_ndb_remedy_2_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_2_s26wf_depends_on_beforeIndividualSeriousHarm :
+    (privacy_ndb_remedy_2_s26wf true true false true = false) ∧
+      privacy_ndb_remedy_2_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_2_s26wf_depends_on_noLikelySeriousHarmIndividual :
+    (privacy_ndb_remedy_2_s26wf true true true false = false) ∧
+      privacy_ndb_remedy_2_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_2_s26wf_rejecting_assignment :
+    privacy_ndb_remedy_2_s26wf false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Action before unauthorised access or disclosure that prevents it removes the loss breach.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797. -/
+def privacy_ndb_remedy_3_s26wf (coveredLoss action beforeUnauthorisedAccessOrDisclosure noUnauthorisedAccessOrDisclosure : Bool) : Bool :=
+  (coveredLoss && action && beforeUnauthorisedAccessOrDisclosure && noUnauthorisedAccessOrDisclosure)
+theorem privacy_ndb_remedy_3_s26wf_satisfying_assignment :
+    privacy_ndb_remedy_3_s26wf true true true true = true := rfl
+theorem privacy_ndb_remedy_3_s26wf_depends_on_coveredLoss :
+    (privacy_ndb_remedy_3_s26wf false true true true = false) ∧
+      privacy_ndb_remedy_3_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_3_s26wf_depends_on_action :
+    (privacy_ndb_remedy_3_s26wf true false true true = false) ∧
+      privacy_ndb_remedy_3_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_3_s26wf_depends_on_beforeUnauthorisedAccessOrDisclosure :
+    (privacy_ndb_remedy_3_s26wf true true false true = false) ∧
+      privacy_ndb_remedy_3_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_3_s26wf_depends_on_noUnauthorisedAccessOrDisclosure :
+    (privacy_ndb_remedy_3_s26wf true true true false = false) ∧
+      privacy_ndb_remedy_3_s26wf true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_3_s26wf_rejecting_assignment :
+    privacy_ndb_remedy_3_s26wf false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. After access or disclosure and before harm to any individual, action removing likely serious harm to all removes the loss breach.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797. -/
+def privacy_ndb_remedy_4_s26wf (coveredLoss action afterUnauthorisedAccessOrDisclosure beforeAnySeriousHarm noLikelySeriousHarmAny : Bool) : Bool :=
+  (coveredLoss && action && afterUnauthorisedAccessOrDisclosure && beforeAnySeriousHarm && noLikelySeriousHarmAny)
+theorem privacy_ndb_remedy_4_s26wf_satisfying_assignment :
+    privacy_ndb_remedy_4_s26wf true true true true true = true := rfl
+theorem privacy_ndb_remedy_4_s26wf_depends_on_coveredLoss :
+    (privacy_ndb_remedy_4_s26wf false true true true true = false) ∧
+      privacy_ndb_remedy_4_s26wf true true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_4_s26wf_depends_on_action :
+    (privacy_ndb_remedy_4_s26wf true false true true true = false) ∧
+      privacy_ndb_remedy_4_s26wf true true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_4_s26wf_depends_on_afterUnauthorisedAccessOrDisclosure :
+    (privacy_ndb_remedy_4_s26wf true true false true true = false) ∧
+      privacy_ndb_remedy_4_s26wf true true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_4_s26wf_depends_on_beforeAnySeriousHarm :
+    (privacy_ndb_remedy_4_s26wf true true true false true = false) ∧
+      privacy_ndb_remedy_4_s26wf true true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_4_s26wf_depends_on_noLikelySeriousHarmAny :
+    (privacy_ndb_remedy_4_s26wf true true true true false = false) ∧
+      privacy_ndb_remedy_4_s26wf true true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_4_s26wf_rejecting_assignment :
+    privacy_ndb_remedy_4_s26wf false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. After access or disclosure and before harm to a particular individual, action removing likely serious harm to that individual removes notification to that individual.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797. -/
+def privacy_ndb_remedy_5_s26wf (coveredLoss action afterUnauthorisedAccessOrDisclosure beforeIndividualSeriousHarm noLikelySeriousHarmIndividual : Bool) : Bool :=
+  (coveredLoss && action && afterUnauthorisedAccessOrDisclosure && beforeIndividualSeriousHarm && noLikelySeriousHarmIndividual)
+theorem privacy_ndb_remedy_5_s26wf_satisfying_assignment :
+    privacy_ndb_remedy_5_s26wf true true true true true = true := rfl
+theorem privacy_ndb_remedy_5_s26wf_depends_on_coveredLoss :
+    (privacy_ndb_remedy_5_s26wf false true true true true = false) ∧
+      privacy_ndb_remedy_5_s26wf true true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_5_s26wf_depends_on_action :
+    (privacy_ndb_remedy_5_s26wf true false true true true = false) ∧
+      privacy_ndb_remedy_5_s26wf true true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_5_s26wf_depends_on_afterUnauthorisedAccessOrDisclosure :
+    (privacy_ndb_remedy_5_s26wf true true false true true = false) ∧
+      privacy_ndb_remedy_5_s26wf true true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_5_s26wf_depends_on_beforeIndividualSeriousHarm :
+    (privacy_ndb_remedy_5_s26wf true true true false true = false) ∧
+      privacy_ndb_remedy_5_s26wf true true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_5_s26wf_depends_on_noLikelySeriousHarmIndividual :
+    (privacy_ndb_remedy_5_s26wf true true true true false = false) ∧
+      privacy_ndb_remedy_5_s26wf true true true true true = true := by constructor <;> rfl
+theorem privacy_ndb_remedy_5_s26wf_rejecting_assignment :
+    privacy_ndb_remedy_5_s26wf false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The assessment provision applies when the entity is aware of reasonable grounds to suspect a possible eligible breach and is not aware of reasonable grounds to believe it occurred.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision A — Suspected eligible data breaches / section 26WH Assessment of suspected eligible data breach / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 8cdb47e30fc6fca11351eed07155ac81511ff4a3efb958b44ecfb39d1c1a1dd6. -/
+def privacy_ndb_assess_s26wh (awareReasonableSuspicion awareReasonableBelief : Bool) : Bool :=
+  (awareReasonableSuspicion && (!awareReasonableBelief))
+theorem privacy_ndb_assess_s26wh_satisfying_assignment :
+    privacy_ndb_assess_s26wh true false = true := rfl
+theorem privacy_ndb_assess_s26wh_depends_on_awareReasonableSuspicion :
+    (privacy_ndb_assess_s26wh false false = false) ∧
+      privacy_ndb_assess_s26wh true false = true := by constructor <;> rfl
+theorem privacy_ndb_assess_s26wh_depends_on_awareReasonableBelief :
+    (privacy_ndb_assess_s26wh true false = true) ∧
+      privacy_ndb_assess_s26wh true true = false := by constructor <;> rfl
+theorem privacy_ndb_assess_s26wh_rejecting_assignment :
+    privacy_ndb_assess_s26wh false false = false := rfl
+
+/- Reviewed on 2026-12-17. The entity must take all reasonable steps to complete the assessment within 30 days after becoming aware of reasonable grounds to suspect.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision A — Suspected eligible data breaches / section 26WH Assessment of suspected eligible data breach / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 8cdb47e30fc6fca11351eed07155ac81511ff4a3efb958b44ecfb39d1c1a1dd6. -/
+/-- The source amount is expressed in days. -/
+def privacy_ndb_assessment_days_s26wh : Nat := 30
+theorem privacy_ndb_assessment_days_s26wh_equals_30 : privacy_ndb_assessment_days_s26wh = 30 := rfl
+
 def privacy_principle_contrary_s6a_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -267,5 +495,113 @@ theorem privacy_code_foreign_s6b_input_assignments_are_distinct : (booleanAssign
 theorem privacy_code_foreign_s6b_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem privacy_code_foreign_s6b_truth_table_true_count : booleanTrueCount privacy_code_foreign_s6b_truth_table = 1 := by decide
 theorem privacy_code_foreign_s6b_truth_table_false_count : booleanFalseCount privacy_code_foreign_s6b_truth_table = 3 := by decide
+
+def privacy_ndb_scope_s26we_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [appHolds, appRequired, creditBodyHolds, creditBodyRequired, creditProviderHolds, creditProviderRequired, fileRecipientHolds, fileRecipientRequired] =>
+        privacy_ndb_scope_s26we appHolds appRequired creditBodyHolds creditBodyRequired creditProviderHolds creditProviderRequired fileRecipientHolds fileRecipientRequired
+    | _ => false)
+theorem privacy_ndb_scope_s26we_truth_table_row_count : privacy_ndb_scope_s26we_truth_table.length = 256 := by simp [privacy_ndb_scope_s26we_truth_table, booleanAssignments_length]
+theorem privacy_ndb_scope_s26we_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem privacy_ndb_scope_s26we_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem privacy_ndb_scope_s26we_truth_table_true_count : booleanTrueCount privacy_ndb_scope_s26we_truth_table = 175 := by decide
+theorem privacy_ndb_scope_s26we_truth_table_false_count : booleanFalseCount privacy_ndb_scope_s26we_truth_table = 81 := by decide
+
+def privacy_ndb_access_s26we_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unauthorisedAccessOrDisclosure, reasonableLikelySeriousHarm] =>
+        privacy_ndb_access_s26we unauthorisedAccessOrDisclosure reasonableLikelySeriousHarm
+    | _ => false)
+theorem privacy_ndb_access_s26we_truth_table_row_count : privacy_ndb_access_s26we_truth_table.length = 4 := by simp [privacy_ndb_access_s26we_truth_table, booleanAssignments_length]
+theorem privacy_ndb_access_s26we_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_ndb_access_s26we_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_ndb_access_s26we_truth_table_true_count : booleanTrueCount privacy_ndb_access_s26we_truth_table = 1 := by decide
+theorem privacy_ndb_access_s26we_truth_table_false_count : booleanFalseCount privacy_ndb_access_s26we_truth_table = 3 := by decide
+
+def privacy_ndb_loss_s26we_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [informationLost, unauthorisedAccessOrDisclosureLikely, hypotheticalLikelySeriousHarm] =>
+        privacy_ndb_loss_s26we informationLost unauthorisedAccessOrDisclosureLikely hypotheticalLikelySeriousHarm
+    | _ => false)
+theorem privacy_ndb_loss_s26we_truth_table_row_count : privacy_ndb_loss_s26we_truth_table.length = 8 := by simp [privacy_ndb_loss_s26we_truth_table, booleanAssignments_length]
+theorem privacy_ndb_loss_s26we_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_ndb_loss_s26we_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_ndb_loss_s26we_truth_table_true_count : booleanTrueCount privacy_ndb_loss_s26we_truth_table = 1 := by decide
+theorem privacy_ndb_loss_s26we_truth_table_false_count : booleanFalseCount privacy_ndb_loss_s26we_truth_table = 7 := by decide
+
+def privacy_ndb_remedy_1_s26wf_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [coveredAccess, action, beforeAnySeriousHarm, noLikelySeriousHarmAny] =>
+        privacy_ndb_remedy_1_s26wf coveredAccess action beforeAnySeriousHarm noLikelySeriousHarmAny
+    | _ => false)
+theorem privacy_ndb_remedy_1_s26wf_truth_table_row_count : privacy_ndb_remedy_1_s26wf_truth_table.length = 16 := by simp [privacy_ndb_remedy_1_s26wf_truth_table, booleanAssignments_length]
+theorem privacy_ndb_remedy_1_s26wf_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_ndb_remedy_1_s26wf_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_ndb_remedy_1_s26wf_truth_table_true_count : booleanTrueCount privacy_ndb_remedy_1_s26wf_truth_table = 1 := by decide
+theorem privacy_ndb_remedy_1_s26wf_truth_table_false_count : booleanFalseCount privacy_ndb_remedy_1_s26wf_truth_table = 15 := by decide
+
+def privacy_ndb_remedy_2_s26wf_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [coveredAccess, action, beforeIndividualSeriousHarm, noLikelySeriousHarmIndividual] =>
+        privacy_ndb_remedy_2_s26wf coveredAccess action beforeIndividualSeriousHarm noLikelySeriousHarmIndividual
+    | _ => false)
+theorem privacy_ndb_remedy_2_s26wf_truth_table_row_count : privacy_ndb_remedy_2_s26wf_truth_table.length = 16 := by simp [privacy_ndb_remedy_2_s26wf_truth_table, booleanAssignments_length]
+theorem privacy_ndb_remedy_2_s26wf_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_ndb_remedy_2_s26wf_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_ndb_remedy_2_s26wf_truth_table_true_count : booleanTrueCount privacy_ndb_remedy_2_s26wf_truth_table = 1 := by decide
+theorem privacy_ndb_remedy_2_s26wf_truth_table_false_count : booleanFalseCount privacy_ndb_remedy_2_s26wf_truth_table = 15 := by decide
+
+def privacy_ndb_remedy_3_s26wf_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [coveredLoss, action, beforeUnauthorisedAccessOrDisclosure, noUnauthorisedAccessOrDisclosure] =>
+        privacy_ndb_remedy_3_s26wf coveredLoss action beforeUnauthorisedAccessOrDisclosure noUnauthorisedAccessOrDisclosure
+    | _ => false)
+theorem privacy_ndb_remedy_3_s26wf_truth_table_row_count : privacy_ndb_remedy_3_s26wf_truth_table.length = 16 := by simp [privacy_ndb_remedy_3_s26wf_truth_table, booleanAssignments_length]
+theorem privacy_ndb_remedy_3_s26wf_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_ndb_remedy_3_s26wf_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_ndb_remedy_3_s26wf_truth_table_true_count : booleanTrueCount privacy_ndb_remedy_3_s26wf_truth_table = 1 := by decide
+theorem privacy_ndb_remedy_3_s26wf_truth_table_false_count : booleanFalseCount privacy_ndb_remedy_3_s26wf_truth_table = 15 := by decide
+
+def privacy_ndb_remedy_4_s26wf_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [coveredLoss, action, afterUnauthorisedAccessOrDisclosure, beforeAnySeriousHarm, noLikelySeriousHarmAny] =>
+        privacy_ndb_remedy_4_s26wf coveredLoss action afterUnauthorisedAccessOrDisclosure beforeAnySeriousHarm noLikelySeriousHarmAny
+    | _ => false)
+theorem privacy_ndb_remedy_4_s26wf_truth_table_row_count : privacy_ndb_remedy_4_s26wf_truth_table.length = 32 := by simp [privacy_ndb_remedy_4_s26wf_truth_table, booleanAssignments_length]
+theorem privacy_ndb_remedy_4_s26wf_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem privacy_ndb_remedy_4_s26wf_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem privacy_ndb_remedy_4_s26wf_truth_table_true_count : booleanTrueCount privacy_ndb_remedy_4_s26wf_truth_table = 1 := by decide
+theorem privacy_ndb_remedy_4_s26wf_truth_table_false_count : booleanFalseCount privacy_ndb_remedy_4_s26wf_truth_table = 31 := by decide
+
+def privacy_ndb_remedy_5_s26wf_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [coveredLoss, action, afterUnauthorisedAccessOrDisclosure, beforeIndividualSeriousHarm, noLikelySeriousHarmIndividual] =>
+        privacy_ndb_remedy_5_s26wf coveredLoss action afterUnauthorisedAccessOrDisclosure beforeIndividualSeriousHarm noLikelySeriousHarmIndividual
+    | _ => false)
+theorem privacy_ndb_remedy_5_s26wf_truth_table_row_count : privacy_ndb_remedy_5_s26wf_truth_table.length = 32 := by simp [privacy_ndb_remedy_5_s26wf_truth_table, booleanAssignments_length]
+theorem privacy_ndb_remedy_5_s26wf_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem privacy_ndb_remedy_5_s26wf_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem privacy_ndb_remedy_5_s26wf_truth_table_true_count : booleanTrueCount privacy_ndb_remedy_5_s26wf_truth_table = 1 := by decide
+theorem privacy_ndb_remedy_5_s26wf_truth_table_false_count : booleanFalseCount privacy_ndb_remedy_5_s26wf_truth_table = 31 := by decide
+
+def privacy_ndb_assess_s26wh_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [awareReasonableSuspicion, awareReasonableBelief] =>
+        privacy_ndb_assess_s26wh awareReasonableSuspicion awareReasonableBelief
+    | _ => false)
+theorem privacy_ndb_assess_s26wh_truth_table_row_count : privacy_ndb_assess_s26wh_truth_table.length = 4 := by simp [privacy_ndb_assess_s26wh_truth_table, booleanAssignments_length]
+theorem privacy_ndb_assess_s26wh_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_ndb_assess_s26wh_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_ndb_assess_s26wh_truth_table_true_count : booleanTrueCount privacy_ndb_assess_s26wh_truth_table = 1 := by decide
+theorem privacy_ndb_assess_s26wh_truth_table_false_count : booleanFalseCount privacy_ndb_assess_s26wh_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

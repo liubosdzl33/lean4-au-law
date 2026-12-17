@@ -25,7 +25,6 @@ sys.path.insert(0, str(ROOT))
 
 from tools.parse_commonwealth import validate_manifest  # noqa: E402
 from tools.propose_sections import extract_provisions  # noqa: E402
-from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
 from tools.run_manifest_proposals import compatible as proposal_report_compatible  # noqa: E402
 from tools.benchmark_local import PROMPT_VERSION  # noqa: E402
 from tools.source_files import default_source_cache_dir, load_local_source  # noqa: E402
@@ -386,9 +385,7 @@ def process_job(job: dict, state: dict, state_path: Path, args: argparse.Namespa
         f"job={job['job_id'][:12]} model={args.model}", flush=True,
     )
     started = time.monotonic()
-    child_env = os.environ.copy()
-    child_env["LEAN_AU_LAW_MODEL_WORKLOAD_LOCK_HELD"] = "1"
-    result = subprocess.run(command, cwd=ROOT, check=False, env=child_env)
+    result = subprocess.run(command, cwd=ROOT, check=False)
     elapsed = round(time.monotonic() - started, 2)
     complete, total, completed = proposal_report_complete(
         report_path, expected_extractor_version=args.extractor_version
@@ -494,21 +491,13 @@ def run(args: argparse.Namespace) -> int:
             and state["jobs"].get(job["job_id"], {}).get("retry_at_epoch", 0) <= time.time()
         ]
         processed = False
-        workload_lock = acquire_model_workload_lock(blocking=False) if eligible else None
-        if workload_lock is not None:
-            try:
-                # Process one source per scan. New manifests may arrive while a
-                # long source is running; re-scan immediately afterward so
-                # they do not wait behind every job in an older queue snapshot.
-                if eligible:
-                    process_job(eligible[0], state, args.state, args)
-                    state["updated_at_utc"] = utc_now()
-                    atomic_write(args.state, state)
-                    processed = True
-            finally:
-                workload_lock.close()
-        elif eligible:
-            print("Another Ollama workload owns the model lock; campaign jobs remain queued", flush=True)
+        if eligible:
+            # The proposal process locks each inference. Holding the lock here
+            # would block other queues for the entire source.
+            process_job(eligible[0], state, args.state, args)
+            state["updated_at_utc"] = utc_now()
+            atomic_write(args.state, state)
+            processed = True
         if args.once:
             return 0
         if not processed:

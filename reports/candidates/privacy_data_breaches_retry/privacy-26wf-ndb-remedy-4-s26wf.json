@@ -1,0 +1,136 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T08:23:11.946343+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "26WF",
+  "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+  "locator": "Part IIIC — Notification of eligible data breaches / Division 2 — Eligible data breach / section 26WF Exception—remedial action",
+  "extractor_version": 6,
+  "provision_sha256": "dcf31f93fe4f5ae1e2dacea0abeea8c8880b04dc03600d2718a09ec3b6108797",
+  "focus": "4",
+  "focus_span": {
+    "start": 2702,
+    "end": 3661,
+    "sha256": "1f4a471be9fb8b314e35fc10887a4dc76457fbc4596c45d2ad9ede0d57f3c847"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition in section 26WF(4) for privacy_ndb_remedy_4_s26wf. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_remedy_4_s26wf. Use short lowercase snake_case input identifiers. Set evidence to source line IDs.",
+  "usage": {
+    "elapsed_ms": 4814.94,
+    "prompt_sha256": "885eecbd4ee783689d70948b863d5d8662d598079c15913927df02535e155582",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 599,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 352,
+    "load_duration_ns": 134754558
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4814.94,
+        "prompt_sha256": "885eecbd4ee783689d70948b863d5d8662d598079c15913927df02535e155582",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 599,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 352,
+        "load_duration_ns": 134754558
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_privacy_ndb_remedy_4_s26wf",
+    "meaning": "the loss is not, and is taken never to have been an eligible data breach",
+    "inputs": [
+      "loss_covered_by_26we_2_b",
+      "action_taken_by_app_entity",
+      "action_taken_after_unauthorized_access",
+      "action_taken_before_serious_harm",
+      "reasonable_person_concludes_no_serious_harm",
+      "not_eligible_data_breach_app_entity",
+      "not_eligible_data_breach_other_entity"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "loss_covered_by_26we_2_b",
+          "value": true
+        },
+        {
+          "input": "action_taken_by_app_entity",
+          "value": true
+        },
+        {
+          "input": "action_taken_after_unauthorized_access",
+          "value": true
+        },
+        {
+          "input": "action_taken_before_serious_harm",
+          "value": true
+        },
+        {
+          "input": "reasonable_person_concludes_no_serious_harm",
+          "value": true
+        },
+        {
+          "input": "not_eligible_data_breach_app_entity",
+          "value": true
+        },
+        {
+          "input": "not_eligible_data_breach_other_entity",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L8",
+    "limitations": [
+      "the definition of 'serious harm' is not modeled",
+      "the determination of 'reasonable person' is not modeled",
+      "the interpretation of 'unauthorized access' or 'unauthorized disclosure' is not modeled",
+      "the determination of 'eligible data breach' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "loss_covered_by_26we_2_b"
+      },
+      {
+        "var": "action_taken_by_app_entity"
+      },
+      {
+        "var": "action_taken_after_unauthorized_access"
+      },
+      {
+        "var": "action_taken_before_serious_harm"
+      },
+      {
+        "var": "reasonable_person_concludes_no_serious_harm"
+      },
+      {
+        "var": "not_eligible_data_breach_app_entity"
+      },
+      {
+        "var": "not_eligible_data_breach_other_entity"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3427,
+    "end": 3476,
+    "sha256": "8a1d9c55dd756dd64c194bbb3de5b91aeb3ead78412122be235ee6f3e7690e1a"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -27,3 +27,9 @@ def acquire_model_workload_lock(*, blocking: bool = True):
     handle.write(f"pid={os.getpid()}\n")
     handle.flush()
     return handle
+
+
+def run_with_model_lock(function, *args, **kwargs):
+    """Serialize one inference operation and release the lock even on failure."""
+    with acquire_model_workload_lock():
+        return function(*args, **kwargs)

@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "name": "privacy-26we-ndb-scope-s26we",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:90e559b9d9d4c3823658adf8ec95ca2a5e73904347ee21a814ee61f197df7a1c",
+      "focus": "1",
+      "task": "Express the Boolean condition in section 26WE(1) for privacy_ndb_scope_s26we. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_scope_s26we."
+    },
+    {
+      "name": "privacy-26we-ndb-access-s26we",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:90e559b9d9d4c3823658adf8ec95ca2a5e73904347ee21a814ee61f197df7a1c",
+      "focus": "2",
+      "task": "Express the Boolean condition in section 26WE(2) for privacy_ndb_access_s26we. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_access_s26we."
+    },
+    {
+      "name": "privacy-26we-ndb-loss-s26we",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:90e559b9d9d4c3823658adf8ec95ca2a5e73904347ee21a814ee61f197df7a1c",
+      "focus": "2",
+      "task": "Express the Boolean condition in section 26WE(2) for privacy_ndb_loss_s26we. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_loss_s26we."
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-1-s26wf",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "focus": "1",
+      "task": "Express the Boolean condition in section 26WF(1) for privacy_ndb_remedy_1_s26wf. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_remedy_1_s26wf."
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-2-s26wf",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "focus": "2",
+      "task": "Express the Boolean condition in section 26WF(2) for privacy_ndb_remedy_2_s26wf. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_remedy_2_s26wf."
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-3-s26wf",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "focus": "3",
+      "task": "Express the Boolean condition in section 26WF(3) for privacy_ndb_remedy_3_s26wf. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_remedy_3_s26wf."
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-4-s26wf",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "focus": "4",
+      "task": "Express the Boolean condition in section 26WF(4) for privacy_ndb_remedy_4_s26wf. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_remedy_4_s26wf."
+    },
+    {
+      "name": "privacy-26wf-ndb-remedy-5-s26wf",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:d8927c383fe5b0f5b45d83cb31c75dbf6fb25ef6de8c52fc6371e0aeeaa919a1",
+      "focus": "5",
+      "task": "Express the Boolean condition in section 26WF(5) for privacy_ndb_remedy_5_s26wf. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_remedy_5_s26wf."
+    },
+    {
+      "name": "privacy-26wh-ndb-assess-s26wh",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:cd891fe118afbffc0b3a505687f68a4fc7b11de8efde3233506ab31095b5521e",
+      "focus": "1",
+      "task": "Express the Boolean condition in section 26WH(1) for privacy_ndb_assess_s26wh. Preserve the conditions and exceptions. Name the rule draft_privacy_ndb_assess_s26wh."
+    }
+  ]
+}

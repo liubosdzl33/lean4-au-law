@@ -44,3 +44,28 @@ python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/corporati
 python3 tools/check_rule_conflicts.py --check
 lake build
 ```
+
+
+## Subsection links for sections 181–183
+
+The [link migration](../data/source_link_migrations/corporations_duties_181_183.json)
+binds the six existing breach and involvement screens to subsections (1) and
+(2). The migration checks that extractor versions 3 and 5 yield identical
+provision text. It preserves the rule formulas and records the updated
+extractor version. The screens still require supplied findings on conduct,
+purpose and section 79 involvement. They leave section 187 and remedies
+outside their scope.
+
+```sh
+python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/corporations_duties_181_183.json --check-metadata
+python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/corporations_duties_181_183.json
+python3 tools/verify_reviewed_passages.py
+```
+
+The second command requires the pinned source in the local cache. The first
+checks committed metadata offline.
+
+The [interaction proof](../LeanAuLaw/Commonwealth/CorporateDutyInteraction.lean)
+composes the section 187 deeming condition with the section 181 screen.
+The sufficient deeming route leaves proper purpose to be assessed separately.
+Failure of the deeming route does not establish a breach.

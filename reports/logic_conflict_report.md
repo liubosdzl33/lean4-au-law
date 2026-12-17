@@ -4267,3 +4267,14 @@ The collection and marketing bridges cover selected APP 3–7 gates, including
 unsolicited information, notice timing, secondary purposes and opt-out routes.
 The proofs compare supplied Boolean findings. They do not determine whether
 an exception applies to a real case or establish statutory consistency.
+
+## Corporate duties source links
+
+The [sections 181–183 migration](../docs/CORPORATIONS_DUTIES_INCREMENT.md#subsection-links-for-sections-181183)
+links six existing screens to their subsections. The formulas are unchanged.
+This improves traceability and does not establish the absence of legal conflicts.
+
+The [section 187 interaction proof](../LeanAuLaw/Commonwealth/CorporateDutyInteraction.lean)
+shows that deeming good faith and best interests leaves the proper-purpose
+condition in the encoded section 181 screen. This is a bounded logical
+interaction under supplied facts.

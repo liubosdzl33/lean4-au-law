@@ -207,7 +207,7 @@
       "provision": "181",
       "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 181 Good faith—civil obligations",
       "provision_key": "v3:cedbde7397561d3fd74e944537f87a89f8266910af6ffc65e53f68577a156d9d",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "c950d591e6fbf28d8e97a70456b47783255b31cbae135a0ed2d37e524e782309",
       "boolean_inputs": [
         "isDirectorOrOtherOfficer",
@@ -254,7 +254,7 @@
       "provision": "181",
       "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 181 Good faith—civil obligations",
       "provision_key": "v3:cedbde7397561d3fd74e944537f87a89f8266910af6ffc65e53f68577a156d9d",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "c950d591e6fbf28d8e97a70456b47783255b31cbae135a0ed2d37e524e782309",
       "boolean_inputs": [
         "personIsInvolvedWithinSection79",
@@ -279,7 +279,7 @@
       "provision": "182",
       "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 182 Use of position—civil obligations",
       "provision_key": "v3:741cb94111b2a0425ac3ff3f1561d05811b965b5d3554b64416bb63cd53d1e1c",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "40e3469264c175c846665bfce0ac2fb400494e9d94537157f7fb1c606f1f05bd",
       "boolean_inputs": [
         "isDirectorSecretaryOfficerOrEmployee",
@@ -320,7 +320,7 @@
       "provision": "182",
       "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 182 Use of position—civil obligations",
       "provision_key": "v3:741cb94111b2a0425ac3ff3f1561d05811b965b5d3554b64416bb63cd53d1e1c",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "40e3469264c175c846665bfce0ac2fb400494e9d94537157f7fb1c606f1f05bd",
       "boolean_inputs": [
         "personIsInvolvedWithinSection79",
@@ -345,7 +345,7 @@
       "provision": "183",
       "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 183 Use of information—civil obligations",
       "provision_key": "v3:a2e10a7df8d8a055c3a9f6b26c3ec7af4101a3202d098247de2f499041a05565",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "a4afd2c6d932ce138e32b35f8cc5cf4ffc31680c94df487a0eae59edecb336a3",
       "boolean_inputs": [
         "obtainedInformationBecauseOfCurrentOrFormerCorporateRole",
@@ -386,7 +386,7 @@
       "provision": "183",
       "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 183 Use of information—civil obligations",
       "provision_key": "v3:a2e10a7df8d8a055c3a9f6b26c3ec7af4101a3202d098247de2f499041a05565",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "a4afd2c6d932ce138e32b35f8cc5cf4ffc31680c94df487a0eae59edecb336a3",
       "boolean_inputs": [
         "personIsInvolvedWithinSection79",

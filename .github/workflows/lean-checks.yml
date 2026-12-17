@@ -38,6 +38,8 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check corporate duty passage links
+        run: python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/corporations_duties_181_183.json --check-metadata
       - name: Check privacy source links
         run: python3 tools/check_privacy_source_links.py --check
       - name: Check spill meetings

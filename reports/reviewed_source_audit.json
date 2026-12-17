@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-12-17T16:18:00.463468+00:00",
-  "ledger_sha256": "01f6608faf76ab68fe24214ce26e25175df0586eb8dcb7ce0e4b00261ddfa856",
+  "created_at_utc": "2026-12-17T16:24:40.172421+00:00",
+  "ledger_sha256": "9f4b75f471ea649baaecb86370b8a9ef762a86cd1dc011a8c9c5030ba452e085",
   "manifest_sha256": "13ef6ef6959b8066fe021351d6e249bc95d8676806b8df004ec8528cfc9470e2",
   "checked_in_lean_sha256": "686a8b89a993d2586eedbaccc6a5a8d6858527562c3ccc3fc689aa86a6867b59",
   "checked_in_module_sha256": {
@@ -138,6 +138,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 43.869,
+  "elapsed_seconds": 42.828,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

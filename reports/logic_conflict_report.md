@@ -4524,3 +4524,20 @@ sections 86, 87, 89 and 89A under the stated bindings. They concern routine
 inspection limits, staying beyond the entry purpose, the effect of an order
 and grounds for an image objection. The comparisons use supplied findings
 and do not establish conflicts in the legislation.
+
+## Victorian entry remedies
+
+The [entry-remedy checks](vic_entry_remedies_checks.json) cover 157 assignments.
+A section 91 restraint leaves the section 86(1)(c) and (e) purposes available
+only where the underlying entry rules are met. A reasonable excuse excludes
+the modeled section 91A offence elements.
+
+Section 90(1) includes loss of goods as an application ground. Section
+90(2)(a) expressly refers to a finding of damage. The model keeps those
+conditions separate. Whether a loss-only case supports an order needs
+legal interpretation.
+
+The [draft comparisons](vic_draft_comparisons.json) found differences in
+sections 90 and 91A. The draft gates omit loss or the entrant and
+noncompliance findings under the supplied bindings. Section 91 agrees
+under the assumption of a valid application.

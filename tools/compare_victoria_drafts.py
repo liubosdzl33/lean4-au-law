@@ -29,6 +29,7 @@ MODELS = {
     "rent_account": ROOT / "reports/vic_rent_account_drafts.json",
     "assignment": ROOT / "reports/vic_assignment_drafts.json",
     "entry": ROOT / "reports/vic_entry_drafts.json",
+    "entry_remedies": ROOT / "reports/vic_entry_remedies_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -508,6 +509,25 @@ def cases():
            "Written objection alone is insufficient without a ground under section 89A(3).")
 
 
+    yield ("entry_remedies", "90", ["provider", "exercised", "goods", "damage", "loss"],
+           lambda x: {"damage_caused_to_renters_goods": x["damage"] and x["goods"],
+                      "entry_under_section_85": x["provider"], "right_of_entry_exercised": x["exercised"]},
+           lambda x: x["provider"] and x["exercised"] and x["goods"] and (x["damage"] or x["loss"]),
+           lambda x: f"compensationApplicationPermitted {b(x['provider'] and x['exercised'])} "
+                     f"{b(x['goods'])} {b(x['damage'] or x['loss'])}",
+           "The draft's damage finding is limited to the renter's goods on the premises. Loss is a separate application ground.")
+    yield ("entry_remedies", "91", ["application", "reasonable"],
+           lambda x: {"application_made_under_91_1": x["application"], "reasonable_to_do_so": x["reasonable"]},
+           lambda x: all(x.values()),
+           lambda x: f"restraintOrderPermitted {b(x['application'])} {b(x['reasonable'])}",
+           "Assume a valid application under section 91(1). The Tribunal may refuse an order.")
+    yield ("entry_remedies", "91A", ["providerEntered", "contrary", "excuse"],
+           lambda x: {"reasonable_excuse": x["excuse"]},
+           lambda x: x["providerEntered"] and x["contrary"] and not x["excuse"],
+           lambda x: f"entryOffenceElements {b(x['providerEntered'])} {b(x['contrary'])} {b(x['excuse'])}",
+           "The draft gate omits the provider or agent and noncompliant entry conditions. These are independent supplied findings.")
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -537,7 +557,8 @@ def compare(verify_lean: bool) -> dict:
                          "maintenance": "ResidentialTenancyMaintenance",
                          "safety_records": "ResidentialTenancySafetyRecords",
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
-                         "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry"}[source]
+                         "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry",
+                         "entry_remedies": "ResidentialTenancyEntryRemedies"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -561,7 +582,8 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyRepairs\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyRentAccount\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyAssignment\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyEntry\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyEntry\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyEntryRemedies\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -584,7 +606,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies")},
             "comparisons": rows}
 
 

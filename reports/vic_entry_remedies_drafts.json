@@ -1,0 +1,227 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "90": "When may the renter apply for compensation under section 90(1)?",
+      "91": "When may the Tribunal make a restraint order under section 91(2)(a)?",
+      "91A": "What conduct is prohibited by section 91A, including the reasonable-excuse qualification?"
+    }
+  },
+  "drafts": {
+    "90": {
+      "binding": {
+        "section": "90",
+        "text_sha256": "0f00d36fd040b2fbd37c3e0e2afc68462e7c11f44ea351da1f65a43a683d0712"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2519.3,
+            "prompt_sha256": "b0953323fe23aaa23dacce67e108c847592aa0b52e398328d7ada7fa786937a9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 526,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 130908600
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_compensation",
+        "meaning": "true means the renter is eligible to apply for compensation under section 90(1) based on the conditions stated",
+        "inputs": [
+          "damage_caused_to_renters_goods",
+          "entry_under_section_85",
+          "right_of_entry_exercised"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "damage_caused_to_renters_goods",
+              "value": true
+            },
+            {
+              "input": "entry_under_section_85",
+              "value": true
+            },
+            {
+              "input": "right_of_entry_exercised",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the Tribunal's discretion in determining compensation",
+          "does not model the legal requirements for making an application",
+          "does not model the time limits for applying for compensation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "damage_caused_to_renters_goods"
+          },
+          {
+            "var": "entry_under_section_85"
+          },
+          {
+            "var": "right_of_entry_exercised"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 130,
+        "sha256": "b94c283d6e039a73ab7900658e2b5769a129d1c02b6015046b8edeabdf585476",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_compensation (arg_damage_caused_to_renters_goods arg_entry_under_section_85 arg_right_of_entry_exercised : Bool) : Bool :=\n  (arg_damage_caused_to_renters_goods && arg_entry_under_section_85 && arg_right_of_entry_exercised)\ntheorem candidate_may_apply_for_compensation_has_true_case : candidate_may_apply_for_compensation true true true = true := by decide\ntheorem candidate_may_apply_for_compensation_has_false_case : candidate_may_apply_for_compensation false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91": {
+      "binding": {
+        "section": "91",
+        "text_sha256": "b803a76c2eea8f2f2b3e5140afc92b2e0eb058326cfbf6c374476dd5d115f6df"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3394.24,
+            "prompt_sha256": "8824cc4d2b7e5cab4f036ca07ed550fdfb69e8acbc041d2b232492245091ad1b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 695,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 241,
+            "load_duration_ns": 131975329
+          }
+        }
+      ],
+      "candidate": {
+        "name": "restraint_order_under_91_2_a",
+        "meaning": "true means the Tribunal may make an order prohibiting the residential rental provider and that person's agent from exercising a right of entry under section 85 (except for a purpose set out in section 86(1)(c) or (e)) during the period specified in the order if it is satisfied that it is reasonable to do so",
+        "inputs": [
+          "application_made_under_91_1",
+          "reasonable_to_do_so"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_under_91_1",
+              "value": true
+            },
+            {
+              "input": "reasonable_to_do_so",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13, L14, L15",
+        "limitations": [
+          "the Tribunal's discretion to assess reasonableness is not modeled",
+          "the definition of 'reasonable' is not explicitly modeled",
+          "the criteria for 'application made under subsection (1)' is not fully modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made_under_91_1"
+          },
+          {
+            "var": "reasonable_to_do_so"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 737,
+        "end": 891,
+        "sha256": "a8cf2e1891f0d78f9a2b7202802ed561fc60697260328419a612537ce936cb96",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L13",
+          "L14",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_restraint_order_under_91_2_a (arg_application_made_under_91_1 arg_reasonable_to_do_so : Bool) : Bool :=\n  (arg_application_made_under_91_1 && arg_reasonable_to_do_so)\ntheorem candidate_restraint_order_under_91_2_a_has_true_case : candidate_restraint_order_under_91_2_a true true = true := by decide\ntheorem candidate_restraint_order_under_91_2_a_has_false_case : candidate_restraint_order_under_91_2_a false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91A": {
+      "binding": {
+        "section": "91A",
+        "text_sha256": "99500995f18a19b7c9e801a4a1efa1a7e316021b95769af7814e3db96e1df25b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1796.16,
+            "prompt_sha256": "2fc7c7c6821d5b1e70c6182268d189a4979f04e082940d425b190560e377508b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 607,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 127,
+            "load_duration_ns": 130047708
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_entry_without_reasonable_excuse",
+        "meaning": "true means entry into rented premises without reasonable excuse is prohibited",
+        "inputs": [
+          "reasonable_excuse"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonable_excuse",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "the definition of 'reasonable excuse' is not modeled",
+          "the conditions under which entry is permitted are not modeled",
+          "the penalty is not modeled as a gate output"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "reasonable_excuse"
+        }
+      },
+      "evidence": {
+        "start": 229,
+        "end": 301,
+        "sha256": "744c366decfaee4fd0afd5b0a6fa08a0bc77b4b1244bc356093c6420199facf1",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_entry_without_reasonable_excuse (arg_reasonable_excuse : Bool) : Bool :=\n  (!arg_reasonable_excuse)\ntheorem candidate_prohibited_entry_without_reasonable_excuse_has_true_case : candidate_prohibited_entry_without_reasonable_excuse false = true := by decide\ntheorem candidate_prohibited_entry_without_reasonable_excuse_has_false_case : candidate_prohibited_entry_without_reasonable_excuse true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

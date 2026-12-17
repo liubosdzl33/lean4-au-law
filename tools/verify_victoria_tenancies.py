@@ -77,6 +77,9 @@ HEADINGS = {
     "88": "What must be in a notice of entry?", "89": "Renter has duty to permit entry",
     "89A": "Residential rental provider may enter rented",
     "90": "What if damage is caused during entry?",
+    "91": "What if a person exercising right of entry fails to",
+    "91A": "Offence relating to entering rented premises",
+    "91B": "Termination of residential rental agreement",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -92,7 +95,7 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("71A", "71B"), ("71B", "71C"), ("71C", "71D"), ("71D", "71E"), ("71E", "72AA"), ("72AA", "72"), ("72", "73"),
     ("73", "74"), ("74", "75"), ("75", "75A"), ("75A", "76"), ("76", "77"), ("77", "78"), ("78", "79"), ("79", "80"), ("80", "81"),
     ("81", "82"), ("82", "83"), ("83", "84"), ("84", "85"), ("85", "86"), ("86", "87"),
-    ("87", "88"), ("88", "89"), ("89", "89A"), ("89A", "90"),
+    ("87", "88"), ("88", "89"), ("89", "89A"), ("89A", "90"), ("90", "91"), ("91", "91A"), ("91A", "91B"),
 ]
 
 

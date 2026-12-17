@@ -1,0 +1,36 @@
+{
+  "model_sha256": "1ab08ca1a9b06080ada226f585028834d8ff3b72f93d2e8d3d62bc87e8017d76",
+  "entry_model_sha256": "8253aec43834353542fa55a216a58d641a17a146a2d83c574022eed2db0a5965",
+  "scope_pins_sha256": "331a2d6bddd258bbfec3dcf483aa98c65b41603876c67f60673fbbeb50603479",
+  "scope": "Sections 90\u201391A. Findings and order periods are supplied. Offence elements do not establish guilt.",
+  "checks": [
+    {
+      "scenario": "compensation-application",
+      "assignments": 8
+    },
+    {
+      "scenario": "compensation-order",
+      "assignments": 4
+    },
+    {
+      "scenario": "restraint-application",
+      "assignments": 4
+    },
+    {
+      "scenario": "restraint-order",
+      "assignments": 4
+    },
+    {
+      "scenario": "offence-elements",
+      "assignments": 8
+    },
+    {
+      "scenario": "entry-under-restraint",
+      "assignments": 128
+    },
+    {
+      "scenario": "penalty-units",
+      "assignments": 1
+    }
+  ]
+}

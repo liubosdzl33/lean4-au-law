@@ -209,6 +209,18 @@ differences for sections 86, 87, 89 and 89A under the supplied bindings.
 The section 86 comparison maps the draft's month finding to the end of
 the first three months. That mapping is an assumption.
 
+The [entry remedies model](../LeanAuLaw/Victoria/ResidentialTenancyEntryRemedies.lean)
+covers sections 90–91A. It distinguishes a compensation application from an
+order, and a restraint application from the Tribunal's discretionary order.
+An order preserves the section 86(1)(c) and (e) purposes without creating
+an independent right of entry. The offence elements include the absence of
+reasonable excuse. The model does not determine guilt.
+
+The [remedy checks](../reports/vic_entry_remedies_checks.json) cover
+157 assignments, including interactions with the entry model. The section
+90 application includes loss, while the order provision expressly refers
+to a damage finding. The treatment of loss alone needs legal interpretation.
+
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
@@ -276,4 +288,12 @@ Use `--check` to validate saved drafts without inference.
 
 ```sh
 python3 tools/check_victoria_entry.py --check --verify-lean
+```
+
+For entry remedies, run
+`python3 -m tools.draft_victoria --source entry-remedies`.
+Use `--check` to validate saved drafts without inference.
+
+```sh
+python3 tools/check_victoria_entry_remedies.py --check --verify-lean
 ```

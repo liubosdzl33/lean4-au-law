@@ -97,6 +97,13 @@
       "generated_tokens": 1753,
       "model_elapsed_ms": 25603.08,
       "missing_usage_attempts": 0
+    },
+    "entry_remedies": {
+      "recorded_attempts": 3,
+      "prompt_tokens": 1828,
+      "generated_tokens": 572,
+      "model_elapsed_ms": 7709.7,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -137,7 +144,8 @@
     "repairs": "9e697cc251304f3c301c225fab09346e510aa03de7439a69708d2bfcd7024f08",
     "rent_account": "22ada48b7c66a7722f48164606316fe0f4d09b15ebea4486e5be5fed73da7da8",
     "assignment": "6a300dc55d3e46f15672b3e8236b6e565f8521cf44509aa32becf6bd756de118",
-    "entry": "a33222b77fb272f615b77f490c2847afc71eaac547b4473c9214df96db08996f"
+    "entry": "a33222b77fb272f615b77f490c2847afc71eaac547b4473c9214df96db08996f",
+    "entry_remedies": "3812c6cb9f2759400a41096b3477f05e05771a12ff484ecb44be285aaf651213"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -153,7 +161,8 @@
     "ResidentialTenancyRepairs": "1391cf75aae60b8a827d8407439e92a51bfb085f7ed1090be3b0413568aedcc7",
     "ResidentialTenancyRentAccount": "dca01d70160865f41ee5bfff224eb826f4cf2f5ee86a83b5e1ac6079c8e53550",
     "ResidentialTenancyAssignment": "e9afa3cf73f76155ffb3d32abe1982d62c0adabcca578e9efd41d178337a3a76",
-    "ResidentialTenancyEntry": "8253aec43834353542fa55a216a58d641a17a146a2d83c574022eed2db0a5965"
+    "ResidentialTenancyEntry": "8253aec43834353542fa55a216a58d641a17a146a2d83c574022eed2db0a5965",
+    "ResidentialTenancyEntryRemedies": "1ab08ca1a9b06080ada226f585028834d8ff3b72f93d2e8d3d62bc87e8017d76"
   },
   "comparisons": [
     {
@@ -2284,6 +2293,70 @@
             "written": true,
             "possession": false,
             "risk": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "entry_remedies",
+      "section": "90",
+      "assumptions": "The draft's damage finding is limited to the renter's goods on the premises. Loss is a separate application ground.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "provider": true,
+            "exercised": true,
+            "goods": true,
+            "damage": false,
+            "loss": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "entry_remedies",
+      "section": "91",
+      "assumptions": "Assume a valid application under section 91(1). The Tribunal may refuse an order.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "entry_remedies",
+      "section": "91A",
+      "assumptions": "The draft gate omits the provider or agent and noncompliant entry conditions. These are independent supplied findings.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "providerEntered": false,
+            "contrary": false,
+            "excuse": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "providerEntered": false,
+            "contrary": true,
+            "excuse": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "providerEntered": true,
+            "contrary": false,
+            "excuse": false
           },
           "draft": true,
           "lean_reference": false

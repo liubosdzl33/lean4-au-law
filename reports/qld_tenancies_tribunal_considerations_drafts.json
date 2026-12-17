@@ -1,0 +1,984 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "345": "When may the tribunal make an order for objectionable behaviour outside public housing?",
+      "345A": "What must the tribunal consider for objectionable behaviour in public or community housing?",
+      "346": "When may the tribunal make an order for incompatibility?",
+      "347": "What must the tribunal consider in deciding a repeated-breach application?",
+      "347A": "What must the tribunal consider in deciding whether serious action justifies termination?",
+      "347B": "What must the tribunal consider in deciding whether misrepresentation justifies termination?",
+      "349": "When may a tribunal make an order despite a defective notice?",
+      "349A": "When must the tribunal not refuse termination merely because of the housing provider?"
+    }
+  },
+  "drafts": {
+    "345": {
+      "binding": {
+        "section": "345",
+        "text_sha256": "6dd1aa50782e9704bdb21d26aa301b66fea4b25402f98b80f5af599ffb64844e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3032.41,
+            "prompt_sha256": "5e2d268ebdaa67e26c574206b8a6f023b8b82c95adf455c5f40bafe13991abff",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 672,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 252,
+            "load_duration_ns": 142399210
+          },
+          "original_name": "tribunal_may_make_order_for_objectionable_behavior_outside_public_housing",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_345",
+        "meaning": "true means the tribunal may make an order for objectionable behaviour outside public or community housing",
+        "inputs": [
+          "application_made_for_termination_order",
+          "applicant_established_ground_of_application",
+          "behavior_justifies_terminating_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_for_termination_order",
+              "value": true
+            },
+            {
+              "input": "applicant_established_ground_of_application",
+              "value": true
+            },
+            {
+              "input": "behavior_justifies_terminating_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L5, L6, L7, L8",
+        "limitations": [
+          "behavior_not_in_public_or_community_housing",
+          "tribunal_may_have_regard_to_factors_in_subsection_2",
+          "subsections_2_and_3_do_not_limit_issues_to_be_considered"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made_for_termination_order"
+          },
+          {
+            "var": "applicant_established_ground_of_application"
+          },
+          {
+            "var": "behavior_justifies_terminating_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 460,
+        "sha256": "b23e388c957ff7dd3dd4a1d879bc8107657352d8afce97fcef138acca32c308c",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_345 (arg_application_made_for_termination_order arg_applicant_established_ground_of_application arg_behavior_justifies_terminating_agreement : Bool) : Bool :=\n  (arg_application_made_for_termination_order && arg_applicant_established_ground_of_application && arg_behavior_justifies_terminating_agreement)\ntheorem candidate_qld_section_345_has_true_case : candidate_qld_section_345 true true true = true := by decide\ntheorem candidate_qld_section_345_has_false_case : candidate_qld_section_345 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "345A": {
+      "binding": {
+        "section": "345A",
+        "text_sha256": "fd13369b92b6d932716404910def7983c24206058f67b4c7766284da2304079b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4925.63,
+            "prompt_sha256": "d12d5ba6db777d13242c26509291b07c82c9c3fe7c03c48de70963d2ca1ec21d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1009,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 320,
+            "load_duration_ns": 126300819
+          }
+        }
+      ],
+      "candidate": {
+        "name": "behaviour_justifies_termination",
+        "meaning": "the behaviour justifies terminating the agreement",
+        "inputs": [
+          "applicant_established_ground",
+          "behaviour_seriousness",
+          "behaviour_recurrence_frequency",
+          "effects_on_neighbours",
+          "tenant_tenancy_history",
+          "department_responsibility",
+          "needs_of_housing_assistance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applicant_established_ground",
+              "value": true
+            },
+            {
+              "input": "behaviour_seriousness",
+              "value": true
+            },
+            {
+              "input": "behaviour_recurrence_frequency",
+              "value": true
+            },
+            {
+              "input": "effects_on_neighbours",
+              "value": true
+            },
+            {
+              "input": "tenant_tenancy_history",
+              "value": true
+            },
+            {
+              "input": "department_responsibility",
+              "value": true
+            },
+            {
+              "input": "needs_of_housing_assistance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L12, L14, L16, L20, L25, L27, L34",
+        "limitations": [
+          "the specific type of behaviour (harassment, endangerment, etc.) is not modeled",
+          "the exact nature of 'seriousness' or 'recurrence' is not quantified",
+          "the subjective judgment of the tribunal is not modeled",
+          "the interaction between factors is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "applicant_established_ground"
+          },
+          {
+            "var": "behaviour_seriousness"
+          },
+          {
+            "var": "behaviour_recurrence_frequency"
+          },
+          {
+            "var": "effects_on_neighbours"
+          },
+          {
+            "var": "tenant_tenancy_history"
+          },
+          {
+            "var": "department_responsibility"
+          },
+          {
+            "var": "needs_of_housing_assistance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 355,
+        "end": 2101,
+        "sha256": "9edbd3742a34d348b70aafab50505565f58047908160ec6bb0beefd1f809f856",
+        "truth_table_rows": 128,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L12",
+          "L14",
+          "L16",
+          "L20",
+          "L25",
+          "L27",
+          "L34"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_behaviour_justifies_termination (arg_applicant_established_ground arg_behaviour_seriousness arg_behaviour_recurrence_frequency arg_effects_on_neighbours arg_tenant_tenancy_history arg_department_responsibility arg_needs_of_housing_assistance : Bool) : Bool :=\n  (arg_applicant_established_ground && arg_behaviour_seriousness && arg_behaviour_recurrence_frequency && arg_effects_on_neighbours && arg_tenant_tenancy_history && arg_department_responsibility && arg_needs_of_housing_assistance)\ntheorem candidate_behaviour_justifies_termination_has_true_case : candidate_behaviour_justifies_termination true true true true true true true = true := by decide\ntheorem candidate_behaviour_justifies_termination_has_false_case : candidate_behaviour_justifies_termination false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "346": {
+      "binding": {
+        "section": "346",
+        "text_sha256": "2f540bf4d1b553436ddfa7cb50efa7b89125973f2b59d969a60acd8807519324"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1773.68,
+            "prompt_sha256": "3d928ac31cebf233ce5d0f0167fbed9759ccc1a636cdae5c77af13e3140235f7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 327,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 135884935
+          },
+          "input_renames": {
+            "application_made_for_termination_order_due_to_incompatibility": "application_made_for_termination_order__b9d8c198"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_tribunal_make_order_for_incompatibility",
+        "meaning": "the tribunal may make an order for incompatibility",
+        "inputs": [
+          "application_made_for_termination_order__b9d8c198",
+          "applicant_has_established_ground_of_application"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_for_termination_order__b9d8c198",
+              "value": true
+            },
+            {
+              "input": "applicant_has_established_ground_of_application",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4",
+        "limitations": [
+          "the specific ground of incompatibility is not modeled",
+          "the process by which the applicant establishes the ground is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made_for_termination_order__b9d8c198"
+          },
+          {
+            "var": "applicant_has_established_ground_of_application"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 106,
+        "end": 262,
+        "sha256": "682879a6c5527f68e51e3978da3b17bfc9dd1e60c07777cbb251f46dcedde6cc",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_tribunal_make_order_for_incompatibility (arg_application_made_for_termination_order__b9d8c198 arg_applicant_has_established_ground_of_application : Bool) : Bool :=\n  (arg_application_made_for_termination_order__b9d8c198 && arg_applicant_has_established_ground_of_application)\ntheorem candidate_can_tribunal_make_order_for_incompatibility_has_true_case : candidate_can_tribunal_make_order_for_incompatibility true true = true := by decide\ntheorem candidate_can_tribunal_make_order_for_incompatibility_has_false_case : candidate_can_tribunal_make_order_for_incompatibility false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "347": {
+      "binding": {
+        "section": "347",
+        "text_sha256": "4e9fdb804f5f3b02659e512b8a0a8925540b8598a743efb94cec79a0d828bd55"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3180.05,
+            "prompt_sha256": "e2534ccc69436ee10f4845b9e4984537187632ef900cda6b4d2eb41d5ae3f3b1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 636,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 270,
+            "load_duration_ns": 129268195
+          },
+          "candidate": {
+            "name": "consider_repeated_breach",
+            "meaning": "true means the tribunal must consider the factors listed in subsection (2) of s 347",
+            "inputs": [
+              "seriousness_breach",
+              "period_tenancy_existence",
+              "period_breaches_committed",
+              "remaining_period_fixed_term",
+              "other_relevant_factors"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "seriousness_breach",
+                  "value": true
+                },
+                {
+                  "input": "period_tenancy_existence",
+                  "value": true
+                },
+                {
+                  "input": "period_breaches_committed",
+                  "value": true
+                },
+                {
+                  "input": "remaining_period_fixed_term",
+                  "value": true
+                },
+                {
+                  "input": "other_relevant_factors",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L15, L17, L18, L19, L20, L21, L22, L23, L24, L25",
+            "limitations": [
+              "the specific nature of each breach is not modeled",
+              "the applicant's inconvenience or disadvantage is not quantified",
+              "the tribunal's discretion to consider 'anything else' is not fully captured"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2749.7,
+            "prompt_sha256": "75ff543ff6d7235dea66383712f419baee46254f4f8d739c3ac6849c41d9beb3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 919,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 238,
+            "load_duration_ns": 140717311
+          },
+          "candidate": {
+            "name": "consider_repeated_breach",
+            "meaning": "true means the tribunal must consider the factors listed in subsection (2) of s 347",
+            "inputs": [
+              "seriousness_breach",
+              "period_tenancy_existence",
+              "period_breaches_committed",
+              "remaining_period_fixed_term",
+              "other_relevant_factors"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "seriousness_breach",
+                  "value": true
+                },
+                {
+                  "input": "period_tenancy_existence",
+                  "value": true
+                },
+                {
+                  "input": "period_breaches_committed",
+                  "value": true
+                },
+                {
+                  "input": "remaining_period_fixed_term",
+                  "value": true
+                },
+                {
+                  "input": "other_relevant_factors",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L15, L17, L18, L19, L20, L21, L22, L23, L24, L25",
+            "limitations": [
+              "the specific nature of each breach is not modeled",
+              "the applicant's inconvenience or disadvantage is not quantified",
+              "the tribunal's discretion to consider 'anything else' is not fully captured"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3296.55,
+            "prompt_sha256": "75ff543ff6d7235dea66383712f419baee46254f4f8d739c3ac6849c41d9beb3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 919,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 238,
+            "load_duration_ns": 138311642
+          },
+          "candidate": {
+            "name": "consider_repeated_breach",
+            "meaning": "true means the tribunal must consider the factors listed in subsection (2) of s 347",
+            "inputs": [
+              "seriousness_breach",
+              "period_tenancy_existence",
+              "period_breaches_committed",
+              "remaining_period_fixed_term",
+              "other_relevant_factors"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "seriousness_breach",
+                  "value": true
+                },
+                {
+                  "input": "period_tenancy_existence",
+                  "value": true
+                },
+                {
+                  "input": "period_breaches_committed",
+                  "value": true
+                },
+                {
+                  "input": "remaining_period_fixed_term",
+                  "value": true
+                },
+                {
+                  "input": "other_relevant_factors",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L15, L17, L18, L19, L20, L21, L22, L23, L24, L25",
+            "limitations": [
+              "the specific nature of each breach is not modeled",
+              "the applicant's inconvenience or disadvantage is not quantified",
+              "the tribunal's discretion to consider 'anything else' is not fully captured"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2561.72,
+            "prompt_sha256": "827dfb5be622d89c7f2506f95032245addd669d694f260db7d97ff8c423f5fdc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 943,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 210,
+            "load_duration_ns": 135529107
+          }
+        }
+      ],
+      "candidate": {
+        "name": "consider_repeated_breach",
+        "meaning": "true means the tribunal must consider the factors listed in subsection (2) of s 347",
+        "inputs": [
+          "seriousness_breach",
+          "period_tenancy_existence",
+          "period_breaches_committed",
+          "remaining_period_fixed_term",
+          "other_relevant_factors"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "seriousness_breach",
+              "value": true
+            },
+            {
+              "input": "period_tenancy_existence",
+              "value": true
+            },
+            {
+              "input": "period_breaches_committed",
+              "value": true
+            },
+            {
+              "input": "remaining_period_fixed_term",
+              "value": true
+            },
+            {
+              "input": "other_relevant_factors",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15, L16, L17",
+        "limitations": [
+          "the specific nature of each breach is not modeled",
+          "the applicant's inconvenience or disadvantage is not quantified",
+          "the tribunal's discretion to consider 'anything else' is not fully captured"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "seriousness_breach"
+          },
+          {
+            "var": "period_tenancy_existence"
+          },
+          {
+            "var": "period_breaches_committed"
+          },
+          {
+            "var": "remaining_period_fixed_term"
+          },
+          {
+            "var": "other_relevant_factors"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 954,
+        "end": 1126,
+        "sha256": "60855b5f6897ba5589c105d978c2ebc8724edd3ceb32501ef4b35cfc54efb200",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L15",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_consider_repeated_breach (arg_seriousness_breach arg_period_tenancy_existence arg_period_breaches_committed arg_remaining_period_fixed_term arg_other_relevant_factors : Bool) : Bool :=\n  (arg_seriousness_breach && arg_period_tenancy_existence && arg_period_breaches_committed && arg_remaining_period_fixed_term && arg_other_relevant_factors)\ntheorem candidate_consider_repeated_breach_has_true_case : candidate_consider_repeated_breach true true true true true = true := by decide\ntheorem candidate_consider_repeated_breach_has_false_case : candidate_consider_repeated_breach false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "347A": {
+      "binding": {
+        "section": "347A",
+        "text_sha256": "a2325d3c442fafaac8f5833ab189a840a062453ec5dcea27303aa73b17649c8e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3000.62,
+            "prompt_sha256": "e87a39035d1e27abad7ec486716752e4ea1d75cc56116a244380656df1e69aae",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 729,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 236,
+            "load_duration_ns": 134138293
+          },
+          "candidate": {
+            "name": "serious_action_justifies_termination",
+            "meaning": "true means the tribunal determines the relevant action justifies terminating the residential tenancy agreement",
+            "inputs": [
+              "damage_done_to_premises",
+              "evidence_L12_L14",
+              "recurrent_action",
+              "evidence_L15_L16",
+              "adverse_effects",
+              "evidence_L17_L18"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "damage_done_to_premises",
+                  "value": true
+                },
+                {
+                  "input": "recurrent_action",
+                  "value": true
+                },
+                {
+                  "input": "adverse_effects",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L12, L15, L17",
+            "limitations": [
+              "the tribunal may have regard to other matters not listed in the subsection",
+              "the definition of 'relevant action' is not fully modeled",
+              "the applicant must have established grounds under section 297B(1), which is not modeled here"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2666.47,
+            "prompt_sha256": "a85178c36b000409549f362c18bc6860c4e454b56365101c98fd585a2ba34e9b",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 983,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 133675078
+          }
+        }
+      ],
+      "candidate": {
+        "name": "serious_action_justifies_termination",
+        "meaning": "true means the tribunal determines the relevant action justifies terminating the residential tenancy agreement",
+        "inputs": [
+          "damage_done_to_premises",
+          "recurrent_action",
+          "adverse_effects"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "damage_done_to_premises",
+              "value": true
+            },
+            {
+              "input": "recurrent_action",
+              "value": true
+            },
+            {
+              "input": "adverse_effects",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L12, L15, L17",
+        "limitations": [
+          "the tribunal may have regard to other matters not listed in the subsection",
+          "the definition of 'relevant action' is not fully modeled",
+          "the applicant must have established grounds under section 297B(1), which is not modeled here"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "damage_done_to_premises"
+          },
+          {
+            "var": "recurrent_action"
+          },
+          {
+            "var": "adverse_effects"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 525,
+        "end": 1071,
+        "sha256": "0af66afeb3e39c74409a6d5e9c863ab3a4f73e332746f274524a8ae181bf6d79",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L12",
+          "L15",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_serious_action_justifies_termination (arg_damage_done_to_premises arg_recurrent_action arg_adverse_effects : Bool) : Bool :=\n  (arg_damage_done_to_premises && arg_recurrent_action && arg_adverse_effects)\ntheorem candidate_serious_action_justifies_termination_has_true_case : candidate_serious_action_justifies_termination true true true = true := by decide\ntheorem candidate_serious_action_justifies_termination_has_false_case : candidate_serious_action_justifies_termination false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "347B": {
+      "binding": {
+        "section": "347B",
+        "text_sha256": "8dfc4a13fb957d4ecf3bed1011211db0a3e338496592bca125a4252bacc9be94"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5004.72,
+            "prompt_sha256": "b36ad1559714968b8c784895e93feca4fb44abf779ef68158a4b2e495eed54cf",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 733,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 340,
+            "load_duration_ns": 130832374
+          },
+          "candidate": {
+            "name": "misrepresentation_justifies_termination",
+            "meaning": "true means the false or misleading information justifies terminating the residential tenancy agreement",
+            "inputs": [
+              "induced_tenant_to_enter_agreement_L15",
+              "misrepresented_condition_of_premises_L16",
+              "misrepresented_services_L18",
+              "adversely_affected_right_L20",
+              "adversely_affected_quiet_enjoyment_L22",
+              "adverse_effects_if_not_terminated_L24"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "induced_tenant_to_enter_agreement_L15",
+                  "value": true
+                },
+                {
+                  "input": "misrepresented_condition_of_premises_L16",
+                  "value": true
+                },
+                {
+                  "input": "misrepresented_services_L18",
+                  "value": true
+                },
+                {
+                  "input": "adversely_affected_right_L20",
+                  "value": true
+                },
+                {
+                  "input": "adversely_affected_quiet_enjoyment_L22",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "adverse_effects_if_not_terminated_L24",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L12, L13, L14, L24",
+            "limitations": [
+              "the tribunal may have regard to other matters (L26)",
+              "the applicant must have established grounds under section 312A(1) (L5)",
+              "the tribunal may make the order (L3)"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4241.61,
+            "prompt_sha256": "f625f7d2ef3c9f98e75a7a7834be0ae8c197eec9f52b314bce0c3e6cf30087c9",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1082,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 304,
+            "load_duration_ns": 132405947
+          }
+        }
+      ],
+      "candidate": {
+        "name": "misrepresentation_justifies_termination",
+        "meaning": "true means the false or misleading information justifies terminating the residential tenancy agreement",
+        "inputs": [
+          "induced_tenant_to_enter_agreement",
+          "misrepresented_condition_of_premises",
+          "misrepresented_services",
+          "adversely_affected_right",
+          "adversely_affected_quiet_enjoyment",
+          "adverse_effects_if_not_terminated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "induced_tenant_to_enter_agreement",
+              "value": true
+            },
+            {
+              "input": "misrepresented_condition_of_premises",
+              "value": true
+            },
+            {
+              "input": "misrepresented_services",
+              "value": true
+            },
+            {
+              "input": "adversely_affected_right",
+              "value": true
+            },
+            {
+              "input": "adversely_affected_quiet_enjoyment",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "adverse_effects_if_not_terminated",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14, L24",
+        "limitations": [
+          "the tribunal may have regard to other matters (L26)",
+          "the applicant must have established grounds under section 312A(1) (L5)",
+          "the tribunal may make the order (L3)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "induced_tenant_to_enter_agreement"
+              },
+              {
+                "var": "misrepresented_condition_of_premises"
+              },
+              {
+                "var": "misrepresented_services"
+              },
+              {
+                "var": "adversely_affected_right"
+              },
+              {
+                "var": "adversely_affected_quiet_enjoyment"
+              }
+            ]
+          },
+          {
+            "var": "adverse_effects_if_not_terminated"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 697,
+        "end": 1492,
+        "sha256": "7a25b11197a8acf892eccb8e69b846020f22b5cfbe5b187792f15dba8858d23e",
+        "truth_table_rows": 64,
+        "true_rows": 33,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14",
+          "L24"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_misrepresentation_justifies_termination (arg_induced_tenant_to_enter_agreement arg_misrepresented_condition_of_premises arg_misrepresented_services arg_adversely_affected_right arg_adversely_affected_quiet_enjoyment arg_adverse_effects_if_not_terminated : Bool) : Bool :=\n  ((arg_induced_tenant_to_enter_agreement && arg_misrepresented_condition_of_premises && arg_misrepresented_services && arg_adversely_affected_right && arg_adversely_affected_quiet_enjoyment) || arg_adverse_effects_if_not_terminated)\ntheorem candidate_misrepresentation_justifies_termination_has_true_case : candidate_misrepresentation_justifies_termination false false false false false true = true := by decide\ntheorem candidate_misrepresentation_justifies_termination_has_false_case : candidate_misrepresentation_justifies_termination false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "349": {
+      "binding": {
+        "section": "349",
+        "text_sha256": "9a2342dc778b60bdfedbd905fc102c5de86ce9c582d2fcc93269fa85d13259bd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2259.56,
+            "prompt_sha256": "d887264171da72e6a5de1e07959e7125c543193a5613d5fce9271689372ea009",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 474,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 130827770
+          }
+        }
+      ],
+      "candidate": {
+        "name": "order_may_be_made_despite_defect",
+        "meaning": "true means the tribunal is satisfied it is appropriate to make the order in all the circumstances of the case",
+        "inputs": [
+          "notice_contains_defect",
+          "tribunal_satisfied_appropriate"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_contains_defect",
+              "value": true
+            },
+            {
+              "input": "tribunal_satisfied_appropriate",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L9",
+        "limitations": [
+          "the specific type of notice (termination order or notice of intention to leave) is not modeled",
+          "the requirement to refer to sections 326 and 327 is not modeled",
+          "the tribunal's satisfaction is not quantified or structured"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_contains_defect"
+          },
+          {
+            "var": "tribunal_satisfied_appropriate"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 172,
+        "end": 586,
+        "sha256": "49ca1e54f29300274b7bc94d889738c9cbc056291c8c047ea239b8da89fc8778",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_order_may_be_made_despite_defect (arg_notice_contains_defect arg_tribunal_satisfied_appropriate : Bool) : Bool :=\n  (arg_notice_contains_defect && arg_tribunal_satisfied_appropriate)\ntheorem candidate_order_may_be_made_despite_defect_has_true_case : candidate_order_may_be_made_despite_defect true true = true := by decide\ntheorem candidate_order_may_be_made_despite_defect_has_false_case : candidate_order_may_be_made_despite_defect false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "349A": {
+      "binding": {
+        "section": "349A",
+        "text_sha256": "e0e179c556f7ca95008b92e0455c02e0d9f71a778a1666c8ffc1f167df5f98aa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1782.11,
+            "prompt_sha256": "af0b2b4a1a8e7e61f9ccbc46ca805cf5e59f1d67b1517b52d834798fbd0fb09d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 517,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 128146587
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tribunal_must_not_refuse_termination",
+        "meaning": "true means the tribunal must not refuse to terminate the tenancy solely due to the tenant being a public or community housing tenant",
+        "inputs": [
+          "tenant_is_public_housing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_is_public_housing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "does not model the conditions under which termination may be refused for other reasons",
+          "does not model the process by which the tribunal evaluates the termination request",
+          "does not model the definition of 'public or community housing tenant'"
+        ]
+      },
+      "formula": {
+        "var": "tenant_is_public_housing"
+      },
+      "evidence": {
+        "start": 419,
+        "end": 491,
+        "sha256": "66e29e10849304821dc0abcb99eb75b6dfb79686625b226b77f15f7c57f2fc9f",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tribunal_must_not_refuse_termination (arg_tenant_is_public_housing : Bool) : Bool :=\n  arg_tenant_is_public_housing\ntheorem candidate_tribunal_must_not_refuse_termination_has_true_case : candidate_tribunal_must_not_refuse_termination true = true := by decide\ntheorem candidate_tribunal_must_not_refuse_termination_has_false_case : candidate_tribunal_must_not_refuse_termination false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

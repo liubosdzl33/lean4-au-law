@@ -1,0 +1,66 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "9ef7be38bc422d32b75fff8bd039337bb6236b7c718b15fb7cd938df715cba51",
+  "lean_sha256": "7ea7ed42ff8241cbf01fcd80ac2ff82e80c6d66156c2f2560653b8cb1c6dd1a8",
+  "usage": {
+    "attempts": 13,
+    "missing_usage": 0,
+    "prompt_tokens": 9943,
+    "generated_tokens": 3112,
+    "model_elapsed_ms": 40474.83
+  },
+  "comparisons": [
+    {
+      "section": "345",
+      "status": "unreviewed",
+      "assumptions": "The applicant is not the State or a community housing provider; the application concerns objectionable behaviour.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "345A",
+      "status": "unreviewed",
+      "limitation": "Factor values cannot establish the tribunal's judgment that behaviour justifies termination or record that each required issue was considered."
+    },
+    {
+      "section": "346",
+      "status": "unreviewed",
+      "assumptions": "The application is for termination because of incompatibility.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "347",
+      "status": "unreviewed",
+      "limitation": "The draft does not distinguish the existence of a factor from the tribunal having regard to it."
+    },
+    {
+      "section": "347A",
+      "status": "unreviewed",
+      "limitation": "Damage, recurrence and adverse effects do not establish the tribunal's justification finding or its review of the required matters."
+    },
+    {
+      "section": "347B",
+      "status": "unreviewed",
+      "limitation": "The listed effects do not establish the tribunal's justification finding or record its consideration of their extent."
+    },
+    {
+      "section": "349",
+      "status": "unreviewed",
+      "assumptions": "The application is within subsection (1) or (2); appropriateness covers all circumstances.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "349A",
+      "status": "unreviewed",
+      "assumptions": "The applicant qualifies under subsection (1), and the proposed refusal is solely because of housing status.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

@@ -431,3 +431,14 @@ withdrawn notice cannot support the corresponding ending or section 337 route.
 The [restricted comparisons](qld_termination_orders_comparisons.json) find
 254 differing assignments for the section 335 lessor draft and six for section
 339. The draft differences do not establish statutory conflicts.
+
+
+## Queensland tribunal considerations
+
+The [tribunal model](../LeanAuLaw/Queensland/TribunalConsiderations.lean)
+separates required considerations from discretionary findings in sections
+345–347B and 349–349A. The
+[restricted comparisons](qld_tribunal_considerations_comparisons.json)
+cover four drafts. Sections 345A, 347, 347A and 347B cannot be compared
+without separate findings about consideration or justification. The absence
+of a comparable draft does not establish statutory consistency.

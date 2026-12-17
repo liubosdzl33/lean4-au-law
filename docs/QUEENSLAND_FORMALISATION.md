@@ -535,3 +535,23 @@ validation. Section 335 differs on 254 of 256 assignments for the lessor
 ground flags. The tenant list is modeled in Lean and is outside that draft's
 comparison. Section 339 differs on six of 16 assignments. The other drafts
 agree under the stated assumptions.
+
+
+## Tribunal considerations
+
+[TribunalConsiderations.lean](../LeanAuLaw/Queensland/TribunalConsiderations.lean)
+covers selected rules in sections 345–347B and 349–349A. It separates the
+tribunal's justification findings from its duty to consider specified matters.
+A review flag records that an issue was considered, including when the
+evidence showed no such effect. The model does not assign weights to factors.
+The public housing route includes additional considerations for State tenancies.
+
+Run `python3 tools/draft_queensland.py --source tenancies --tribunal-considerations`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_tribunal_considerations --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_tribunal_considerations_comparisons.json).
+
+Qwen3 8B recorded 13 attempts, 9,943 prompt tokens, 3,112 generated tokens
+and 40.47 seconds of model-call time. Four of eight drafts support restricted
+comparisons. Sections 345A, 347, 347A and 347B lack the separate findings
+needed to compare a duty to consider or a justification judgment.

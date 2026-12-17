@@ -157,3 +157,18 @@ find differences in seven of twelve drafts, including notice conditions,
 Tribunal findings, pending decisions and the rent-owing prohibition. These
 are differences in draft encodings under the supplied mappings. They do not
 establish contradictions in the legislation.
+
+## Rooming-house services and resident duties
+
+The [services and duties model](../LeanAuLaw/Victoria/RoomingHouseServicesAndDuties.lean)
+checks selected sections 108–119. A shared room is excluded from the separate
+utility-charge route. A capacity exemption can suspend rent otherwise due.
+Its end date is returned for separate review. Resident-caused room damage
+can trigger both the compensation and notification duties. Sharing alone
+does not establish a quiet-enjoyment breach.
+
+The [finite checks](vic_rooming_services_checks.json) exercise the encoded
+conditions. The [draft comparisons](vic_rooming_services_comparisons.json)
+record differences in six of twelve mapped drafts. Two further drafts remain
+unbound because they use the duty as an input. These results do not establish
+a contradiction in the Act.

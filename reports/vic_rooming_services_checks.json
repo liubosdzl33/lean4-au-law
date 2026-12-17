@@ -1,0 +1,119 @@
+{
+  "model_sha256": "a0888cff78205e5bbec1a1834c34a6132d5d1a5d82b5433527d0022a9aff0952",
+  "scope_pins_sha256": "b0d9743e01ee2987a5fe360a6e21da852b03ace6eaa42046466d087383cb87f6",
+  "scope": "Selected sections 108\u2013119. Legal classifications and date findings are supplied.",
+  "checks": [
+    {
+      "scenario": "schedule",
+      "assignments": 2
+    },
+    {
+      "scenario": "itemised",
+      "assignments": 4
+    },
+    {
+      "scenario": "charge-scope",
+      "assignments": 16
+    },
+    {
+      "scenario": "variation",
+      "assignments": 4
+    },
+    {
+      "scenario": "notice",
+      "assignments": 16
+    },
+    {
+      "scenario": "tribunal",
+      "assignments": 4
+    },
+    {
+      "scenario": "residential",
+      "assignments": 2
+    },
+    {
+      "scenario": "illegal",
+      "assignments": 16
+    },
+    {
+      "scenario": "quiet",
+      "assignments": 4
+    },
+    {
+      "scenario": "sharing-exemption",
+      "assignments": 4
+    },
+    {
+      "scenario": "clean",
+      "assignments": 4
+    },
+    {
+      "scenario": "end-condition",
+      "assignments": 16
+    },
+    {
+      "scenario": "safety",
+      "assignments": 32
+    },
+    {
+      "scenario": "fixture",
+      "assignments": 4
+    },
+    {
+      "scenario": "alteration",
+      "assignments": 8
+    },
+    {
+      "scenario": "rent-due",
+      "assignments": 4
+    },
+    {
+      "scenario": "rent-payment",
+      "assignments": 32
+    },
+    {
+      "scenario": "damage",
+      "assignments": 4
+    },
+    {
+      "scenario": "known-damage",
+      "assignments": 8
+    },
+    {
+      "scenario": "animal",
+      "assignments": 4
+    },
+    {
+      "scenario": "key",
+      "assignments": 16
+    },
+    {
+      "scenario": "house-rules",
+      "assignments": 4
+    },
+    {
+      "scenario": "house-rule-duty",
+      "assignments": 8
+    },
+    {
+      "scenario": "metered-charge",
+      "assignments": 512
+    },
+    {
+      "scenario": "service-cap",
+      "assignments": 32
+    },
+    {
+      "scenario": "first-end",
+      "assignments": 9
+    },
+    {
+      "scenario": "period",
+      "assignments": 99
+    },
+    {
+      "scenario": "rent-exemption",
+      "assignments": 16
+    }
+  ]
+}

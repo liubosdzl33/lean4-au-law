@@ -1,0 +1,469 @@
+{
+  "draft_sha256": "a5eca29c119d573ae4e2d6d8161b3b45d8dc5c29ab3c5388ac60d9184a6d9ec8",
+  "model_sha256": "a0888cff78205e5bbec1a1834c34a6132d5d1a5d82b5433527d0022a9aff0952",
+  "scope_pins_sha256": "b0d9743e01ee2987a5fe360a6e21da852b03ace6eaa42046466d087383cb87f6",
+  "limits": "Finite comparisons under supplied findings do not establish legal fidelity. Drafts remain unreviewed.",
+  "comparisons": [
+    {
+      "section": "108",
+      "status": "compared",
+      "assignments": 64,
+      "differences": 15,
+      "examples": [
+        {
+          "findings": {
+            "shared": false,
+            "pays": true,
+            "metered": true,
+            "separate": false,
+            "consumed": false,
+            "withinCap": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "shared": false,
+            "pays": true,
+            "metered": true,
+            "separate": false,
+            "consumed": false,
+            "withinCap": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "shared": false,
+            "pays": true,
+            "metered": true,
+            "separate": false,
+            "consumed": true,
+            "withinCap": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "shared": false,
+            "pays": true,
+            "metered": true,
+            "separate": false,
+            "consumed": true,
+            "withinCap": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "shared": false,
+            "pays": true,
+            "metered": true,
+            "separate": true,
+            "consumed": false,
+            "withinCap": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "shared": false,
+            "pays": true,
+            "metered": true,
+            "separate": true,
+            "consumed": false,
+            "withinCap": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "shared": false,
+            "pays": true,
+            "metered": true,
+            "separate": true,
+            "consumed": true,
+            "withinCap": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "shared": true,
+            "pays": true,
+            "metered": true,
+            "separate": false,
+            "consumed": false,
+            "withinCap": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "Separate charges must concern utilities consumed in the room, be outside rent and within the supplier charge. Shared rooms are excluded."
+    },
+    {
+      "section": "109",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Compare the itemised account duty, which requires both a charge and actual use."
+    },
+    {
+      "section": "109A",
+      "status": "compared",
+      "assignments": 32,
+      "differences": 3,
+      "examples": [
+        {
+          "findings": {
+            "provider": false,
+            "declared": true,
+            "service": true,
+            "impossible": true,
+            "impracticable": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "provider": false,
+            "declared": true,
+            "service": true,
+            "impossible": true,
+            "impracticable": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "provider": true,
+            "declared": true,
+            "service": true,
+            "impossible": false,
+            "impracticable": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "The provider and service must qualify. Accurate measurement may be impossible or impracticable."
+    },
+    {
+      "section": "110",
+      "status": "compared",
+      "assignments": 2,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "The supplied finding means the room is used only for residential purposes."
+    },
+    {
+      "section": "111",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Section 111(2) covers the resident's own use and permission to visitors in a shared room."
+    },
+    {
+      "section": "112",
+      "status": "compared",
+      "assignments": 32,
+      "differences": 13,
+      "examples": [
+        {
+          "findings": {
+            "additional": true,
+            "restored": false,
+            "consent": false,
+            "violation": true,
+            "existing": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "additional": true,
+            "restored": false,
+            "consent": true,
+            "violation": false,
+            "existing": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "additional": true,
+            "restored": false,
+            "consent": true,
+            "violation": false,
+            "existing": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "additional": true,
+            "restored": false,
+            "consent": true,
+            "violation": true,
+            "existing": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "additional": true,
+            "restored": false,
+            "consent": true,
+            "violation": true,
+            "existing": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "additional": true,
+            "restored": true,
+            "consent": false,
+            "violation": false,
+            "existing": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "additional": true,
+            "restored": true,
+            "consent": false,
+            "violation": false,
+            "existing": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "additional": true,
+            "restored": true,
+            "consent": false,
+            "violation": true,
+            "existing": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "The additional occupation is the initiating event. Restoration or effective consent ends the period. Exact end dates are excluded."
+    },
+    {
+      "section": "113",
+      "status": "compared",
+      "assignments": 32,
+      "differences": 1,
+      "examples": [
+        {
+          "findings": {
+            "shared": true,
+            "merely": false,
+            "noPrivacy": true,
+            "noPeace": true,
+            "noUse": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "Sharing alone is protected. Absence of other interference can also arise for reasons other than merely sharing."
+    },
+    {
+      "section": "114",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 1,
+      "examples": [
+        {
+          "findings": {
+            "resident": true,
+            "operatorResponsible": false,
+            "noException": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Compare the duty for one aspect of cleanliness. The Act excepts the operator's responsibility for that aspect."
+    },
+    {
+      "section": "114A",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Interference includes removal, deactivation or another interference with operation."
+    },
+    {
+      "section": "115",
+      "status": "compared",
+      "assignments": 256,
+      "differences": 31,
+      "examples": [
+        {
+          "findings": {
+            "consent": false,
+            "refused": false,
+            "unreasonable": false,
+            "reasonable": true,
+            "therapist": true,
+            "accredited": false,
+            "prescribed": false,
+            "required": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "consent": false,
+            "refused": false,
+            "unreasonable": false,
+            "reasonable": true,
+            "therapist": true,
+            "accredited": false,
+            "prescribed": false,
+            "required": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "consent": false,
+            "refused": false,
+            "unreasonable": false,
+            "reasonable": true,
+            "therapist": true,
+            "accredited": false,
+            "prescribed": true,
+            "required": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "consent": false,
+            "refused": false,
+            "unreasonable": false,
+            "reasonable": true,
+            "therapist": true,
+            "accredited": false,
+            "prescribed": true,
+            "required": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "consent": false,
+            "refused": false,
+            "unreasonable": false,
+            "reasonable": true,
+            "therapist": true,
+            "accredited": true,
+            "prescribed": false,
+            "required": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "consent": false,
+            "refused": false,
+            "unreasonable": false,
+            "reasonable": true,
+            "therapist": true,
+            "accredited": true,
+            "prescribed": false,
+            "required": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "consent": false,
+            "refused": false,
+            "unreasonable": false,
+            "reasonable": true,
+            "therapist": true,
+            "accredited": true,
+            "prescribed": true,
+            "required": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "consent": false,
+            "refused": false,
+            "unreasonable": false,
+            "reasonable": true,
+            "therapist": true,
+            "accredited": true,
+            "prescribed": true,
+            "required": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "Refusal must be unreasonable and the required modification assessed by an accredited occupational therapist or prescribed practitioner."
+    },
+    {
+      "section": "117",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "The actor is a resident and the animal is kept on the rooming-house premises."
+    },
+    {
+      "section": "119",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "The supplied rule is made in accordance with the Act and applies to the resident."
+    },
+    {
+      "section": "116",
+      "status": "unbound",
+      "reason": "The draft uses the notification and compensation duties as inputs, so it cannot independently test their trigger."
+    },
+    {
+      "section": "118",
+      "status": "unbound",
+      "reason": "The draft uses key requirement and duty status as inputs, so it cannot independently establish the duty."
+    }
+  ]
+}

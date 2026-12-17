@@ -181,6 +181,20 @@ HEADINGS = {
     "106A": "Rent must be reduced if room capacity increased",
     "107": "Resident's goods not to be taken for rent",
     "108": "Separately metered rooms",
+    "109": "Schedule of services provided to be given to resident",
+    "109A": "Homes Victoria or registered housing agency may",
+    "110": "Resident's use of room",
+    "111": "Resident must not use room for illegal purposes",
+    "112": "Resident's duty to pay rent",
+    "113": "Quiet enjoyment—resident's duty",
+    "114": "Resident must keep and leave room reasonably",
+    "114A": "Resident must not interfere with prescribed safety",
+    "115": "Resident must not make modifications without",
+    "116": "Resident must notify rooming house operator of and",
+    "117": "Resident must not keep pet without consent",
+    "118": "Resident must give key to rooming house operator",
+    "119": "Resident must observe house rules",
+    "120": "Rooming house operator must keep room and house",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -227,6 +241,10 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("99", "99A"), ("99A", "100"), ("100", "101"), ("101", "102"),
     ("102", "102A"), ("102A", "103"), ("103", "104"), ("104", "105"),
     ("105", "106"), ("106", "106A"), ("106A", "107"), ("107", "108"),
+    ("108", "109"), ("109", "109A"), ("109A", "110"), ("110", "111"),
+    ("111", "112"), ("112", "113"), ("113", "114"), ("114", "114A"),
+    ("114A", "115"), ("115", "116"), ("116", "117"), ("117", "118"),
+    ("118", "119"), ("119", "120"),
 ]
 
 

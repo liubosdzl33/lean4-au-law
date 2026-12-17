@@ -1,0 +1,1160 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "108": "When may an operator charge for separately metered utilities under subsection 108(1)?",
+      "109": "When must an operator provide an itemised account for services?",
+      "109A": "When does subsection 109A(2) permit a service charge under subsection (1)?",
+      "110": "For what purposes may a resident use the room?",
+      "111": "When does subsection 111(2) prohibit use of a shared room?",
+      "112": "When is an existing resident not liable for rent under subsection 112(2)?",
+      "113": "When does merely sharing a room avoid a breach under subsection 113(2)?",
+      "114": "When must a resident keep the room reasonably clean under subsection 114(1)?",
+      "114A": "When does section 114A prohibit interference with a safety device?",
+      "115": "When must an operator not unreasonably refuse consent under subsection 115(2)?",
+      "116": "When must a resident notify and compensate under subsection 116(1)?",
+      "117": "When must a resident obtain consent to keep an animal?",
+      "118": "When must a resident give a key to the operator?",
+      "119": "Which house rules must a resident observe?"
+    }
+  },
+  "drafts": {
+    "108": {
+      "binding": {
+        "section": "108",
+        "text_sha256": "6bf2e8640e964ae8c26ef19798163c80bdd87a5a9e76e59977277273792f83b5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1740.36,
+            "prompt_sha256": "d8b3acd5b509bc79bb170fccc47e38b14947ec3637ba295e247a56901709d5f6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 596,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 140,
+            "load_duration_ns": 133130053
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_charge_for_utilities",
+        "meaning": "true means the operator may charge for separately metered utilities",
+        "inputs": [
+          "room_separately_metered",
+          "operator_responsible_for_payment"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "room_separately_metered",
+              "value": true
+            },
+            {
+              "input": "operator_responsible_for_payment",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "charge_not_exceed_supplier_rate",
+          "shared_room_exemption"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "room_separately_metered"
+          },
+          {
+            "var": "operator_responsible_for_payment"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 642,
+        "end": 842,
+        "sha256": "285e41e529c40eabc7a421fc85bd0821af1cc9aa5d475cb23642445f90a50346",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_charge_for_utilities (arg_room_separately_metered arg_operator_responsible_for_payment : Bool) : Bool :=\n  (arg_room_separately_metered && arg_operator_responsible_for_payment)\ntheorem candidate_may_charge_for_utilities_has_true_case : candidate_may_charge_for_utilities true true = true := by decide\ntheorem candidate_may_charge_for_utilities_has_false_case : candidate_may_charge_for_utilities false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "109": {
+      "binding": {
+        "section": "109",
+        "text_sha256": "78435c990fa5665df1beb491116e8e09479ec11313eefe9099c73b3afde1a42e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2180.95,
+            "prompt_sha256": "aeebbda360e9f9aacb596f4f80ffad7b7a4a2738b5fa564f152b66885fd36129",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 489,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 158,
+            "load_duration_ns": 131734864
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_provide_itemised_account",
+        "meaning": "true means the operator must provide an itemised account as required by law",
+        "inputs": [
+          "resident_uses_services",
+          "services_charged"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resident_uses_services",
+              "value": true
+            },
+            {
+              "input": "services_charged",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "resident_uses_services",
+              "value": true
+            },
+            {
+              "input": "services_charged",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14",
+        "limitations": [
+          "the requirement applies only to services provided after the resident takes up residency",
+          "the obligation to provide an itemised account is conditional on the resident using the services"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "resident_uses_services"
+              },
+              {
+                "var": "services_charged"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "resident_uses_services"
+              },
+              {
+                "var": "services_charged"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 786,
+        "end": 934,
+        "sha256": "c8ebd2912cf7871ad29b10bb42373cda9fdbcf1f412d79b220ecc3f7a5a660c0",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_provide_itemised_account (arg_resident_uses_services arg_services_charged : Bool) : Bool :=\n  ((arg_resident_uses_services && arg_services_charged) || (arg_resident_uses_services && arg_services_charged))\ntheorem candidate_must_provide_itemised_account_has_true_case : candidate_must_provide_itemised_account true true = true := by decide\ntheorem candidate_must_provide_itemised_account_has_false_case : candidate_must_provide_itemised_account false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "109A": {
+      "binding": {
+        "section": "109A",
+        "text_sha256": "fca91a9371d84b68df65373b114b26c7796849e65e64255b89749fcec0848f99"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2677.43,
+            "prompt_sha256": "f860a6f7ca093f97378d742ae65715e4f36048ecfce42b29c4614a7111f42ef3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1586,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 210,
+            "load_duration_ns": 135055242
+          }
+        }
+      ],
+      "candidate": {
+        "name": "service_charge_permitted",
+        "meaning": "true means the service charge is permitted under subsection 109A(2) when the condition in subsection (1) is met and it is not possible or practicable to accurately measure the use by the resident of that service or facility",
+        "inputs": [
+          "rooming_house_declared",
+          "service_or_facility_available",
+          "measurement_impossible"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rooming_house_declared",
+              "value": true
+            },
+            {
+              "input": "service_or_facility_available",
+              "value": true
+            },
+            {
+              "input": "measurement_impossible",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L24, L25",
+        "limitations": [
+          "does not model the cost of service",
+          "does not model the notice requirement",
+          "does not model the Tribunal's ability to vary or withdraw the charge"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rooming_house_declared"
+          },
+          {
+            "var": "service_or_facility_available"
+          },
+          {
+            "var": "measurement_impossible"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1478,
+        "end": 1618,
+        "sha256": "18d99b0e2be93c854c1f84f35bd9cb3cdc2b43a7fa22874d39d5aa6224fc6f98",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L24",
+          "L25"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_service_charge_permitted (arg_rooming_house_declared arg_service_or_facility_available arg_measurement_impossible : Bool) : Bool :=\n  (arg_rooming_house_declared && arg_service_or_facility_available && arg_measurement_impossible)\ntheorem candidate_service_charge_permitted_has_true_case : candidate_service_charge_permitted true true true = true := by decide\ntheorem candidate_service_charge_permitted_has_false_case : candidate_service_charge_permitted false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "110": {
+      "binding": {
+        "section": "110",
+        "text_sha256": "ea006e57ddcadf4838c3060bb734e98a0f2ab10dce6e68529a57a9e771dfc65c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1809.79,
+            "prompt_sha256": "5bd899899e3acdcd476e1f6779434e38f642d0486d657def473413c321d032cc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 387,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 158,
+            "load_duration_ns": 135230916
+          }
+        }
+      ],
+      "candidate": {
+        "name": "resident_use_room_for_residential_purposes",
+        "meaning": "true means the resident uses the room solely for residential purposes as defined by the Act",
+        "inputs": [
+          "resident_use_room_for_residential_purposes"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resident_use_room_for_residential_purposes",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "the Act does not define 'residential purposes' in detail",
+          "the duty provision does not specify what constitutes a breach",
+          "the consequences of a breach are governed by other sections of the Act, not this subsection"
+        ]
+      },
+      "formula": {
+        "var": "resident_use_room_for_residential_purposes"
+      },
+      "evidence": {
+        "start": 27,
+        "end": 110,
+        "sha256": "6a3555ac8570e261fc704fc8b1884b7a88aa4e14e65ea3230039f9e9357c46be",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_resident_use_room_for_residential_purposes (arg_resident_use_room_for_residential_purposes : Bool) : Bool :=\n  arg_resident_use_room_for_residential_purposes\ntheorem candidate_resident_use_room_for_residential_purposes_has_true_case : candidate_resident_use_room_for_residential_purposes true = true := by decide\ntheorem candidate_resident_use_room_for_residential_purposes_has_false_case : candidate_resident_use_room_for_residential_purposes false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "111": {
+      "binding": {
+        "section": "111",
+        "text_sha256": "2ba1398ecba655343aa3b907b22751347c4712942db27033aab15a033a6ee8f2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2180.77,
+            "prompt_sha256": "e3e069eb9bca85fb528ad422d6439cd4e23d1329d683246b005ed9cc99a2b477",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 599,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 128258687
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibit_use_of_shared_room",
+        "meaning": "true means the use of the shared room is prohibited by subsection 111(2) for an illegal purpose",
+        "inputs": [
+          "illegal_purpose",
+          "shared_room"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "illegal_purpose",
+              "value": true
+            },
+            {
+              "input": "shared_room",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "does not model the definition of 'illegal purpose'",
+          "does not model the legal interpretation of 'common law' or 'Act'",
+          "does not model the context of 'resident's visitors'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "illegal_purpose"
+          },
+          {
+            "var": "shared_room"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 522,
+        "end": 783,
+        "sha256": "2d2f82101b0534676a164bff25880d2a689e8d9ddd4ccc06fa6ddea3e999ee8c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibit_use_of_shared_room (arg_illegal_purpose arg_shared_room : Bool) : Bool :=\n  (arg_illegal_purpose && arg_shared_room)\ntheorem candidate_prohibit_use_of_shared_room_has_true_case : candidate_prohibit_use_of_shared_room true true = true := by decide\ntheorem candidate_prohibit_use_of_shared_room_has_false_case : candidate_prohibit_use_of_shared_room false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "112": {
+      "binding": {
+        "section": "112",
+        "text_sha256": "a927217ebc008bd57a249c361188bcbf3d8614efc434241d07852c9a56032125"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3252.27,
+            "prompt_sha256": "d0a391cebdd9b7f5d74202981754e4856a55378c395e719a15fa3e0c5ec80adc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 851,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 233,
+            "load_duration_ns": 132374106
+          }
+        }
+      ],
+      "candidate": {
+        "name": "existing_resident_not_liable_for_rent",
+        "meaning": "true means the existing resident is not liable for rent under subsection 112(2) due to the rooming house operator's contravention",
+        "inputs": [
+          "additional_person_occupies_room",
+          "room_capacity_reduced",
+          "consent_of_existing_resident"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "additional_person_occupies_room",
+              "value": true
+            },
+            {
+              "input": "room_capacity_reduced",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "additional_person_occupies_room",
+              "value": true
+            },
+            {
+              "input": "consent_of_existing_resident",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L18, L19, L20",
+        "limitations": [
+          "the exact date of the additional person's occupation is not modeled",
+          "the duration of the exemption period is not modeled",
+          "the legal consequences of the exemption are not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "additional_person_occupies_room"
+              },
+              {
+                "var": "room_capacity_reduced"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "additional_person_occupies_room"
+              },
+              {
+                "var": "consent_of_existing_resident"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 742,
+        "end": 976,
+        "sha256": "97bda5ae94fbc68a6d7611fd17d25df0db4c0fc2c95c23524302639fbd1cd567",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L18",
+          "L19",
+          "L20"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_existing_resident_not_liable_for_rent (arg_additional_person_occupies_room arg_room_capacity_reduced arg_consent_of_existing_resident : Bool) : Bool :=\n  ((arg_additional_person_occupies_room && arg_room_capacity_reduced) || (arg_additional_person_occupies_room && arg_consent_of_existing_resident))\ntheorem candidate_existing_resident_not_liable_for_rent_has_true_case : candidate_existing_resident_not_liable_for_rent true false true = true := by decide\ntheorem candidate_existing_resident_not_liable_for_rent_has_false_case : candidate_existing_resident_not_liable_for_rent false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "113": {
+      "binding": {
+        "section": "113",
+        "text_sha256": "8837a99808ae9d781e4498f2e9f7b13dafb62ee1b2389e655d4c7a0a432137df"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2855.76,
+            "prompt_sha256": "9d32dfb3d24ec407364d83b4d234af7862321e5e960bd295b9bf1be52ef08f22",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 705,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 131118539
+          }
+        }
+      ],
+      "candidate": {
+        "name": "breach_avoided_by_sharing_room",
+        "meaning": "true means sharing a room does not constitute a breach under subsection 113(2)",
+        "inputs": [
+          "shared_room",
+          "no_interference_with_privacy",
+          "no_interference_with_peace",
+          "no_interference_with_use"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "shared_room",
+              "value": true
+            },
+            {
+              "input": "no_interference_with_privacy",
+              "value": true
+            },
+            {
+              "input": "no_interference_with_peace",
+              "value": true
+            },
+            {
+              "input": "no_interference_with_use",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L21",
+        "limitations": [
+          "does not model the legal intent behind the duty",
+          "does not model the definition of 'rooming house'",
+          "does not model the implications of 'contravention' under Part 5",
+          "does not model the distinction between 'duty' and 'breach'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "shared_room"
+          },
+          {
+            "var": "no_interference_with_privacy"
+          },
+          {
+            "var": "no_interference_with_peace"
+          },
+          {
+            "var": "no_interference_with_use"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1054,
+        "end": 1137,
+        "sha256": "8e576e1547daf2918d4a3832d04b1e6329b4b4b5aed89c13b6222e2d785d8d9d",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_breach_avoided_by_sharing_room (arg_shared_room arg_no_interference_with_privacy arg_no_interference_with_peace arg_no_interference_with_use : Bool) : Bool :=\n  (arg_shared_room && arg_no_interference_with_privacy && arg_no_interference_with_peace && arg_no_interference_with_use)\ntheorem candidate_breach_avoided_by_sharing_room_has_true_case : candidate_breach_avoided_by_sharing_room true true true true = true := by decide\ntheorem candidate_breach_avoided_by_sharing_room_has_false_case : candidate_breach_avoided_by_sharing_room false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "114": {
+      "binding": {
+        "section": "114",
+        "text_sha256": "97980ba4fbb721f9ed43c3753762c111f7c613c99c6e285aa1d7ca9492ddc41c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3091.38,
+            "prompt_sha256": "025d4820bb36fe69c7452c507227f387228a376abd93a98897b01c45c5f8ad94",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 555,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 136890801
+          }
+        }
+      ],
+      "candidate": {
+        "name": "resident_must_keep_room_reasonably_clean",
+        "meaning": "true means the resident is required to maintain the room in a reasonably clean condition as per the statutory duty",
+        "inputs": [
+          "resident_has_residency_right",
+          "rooming_house_operator_not_responsible",
+          "no_exception_applies"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resident_has_residency_right",
+              "value": true
+            },
+            {
+              "input": "rooming_house_operator_not_responsible",
+              "value": true
+            },
+            {
+              "input": "no_exception_applies",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "does not model the definition of 'reasonably clean'",
+          "does not model the exceptions for wear and tear",
+          "does not model the specific conditions of the room at entry"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "resident_has_residency_right"
+          },
+          {
+            "var": "rooming_house_operator_not_responsible"
+          },
+          {
+            "var": "no_exception_applies"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 348,
+        "end": 521,
+        "sha256": "647ec6f8eea997f00601ea88e7d0c16a29d5a14ecb9741dad350268a97db2882",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_resident_must_keep_room_reasonably_clean (arg_resident_has_residency_right arg_rooming_house_operator_not_responsible arg_no_exception_applies : Bool) : Bool :=\n  (arg_resident_has_residency_right && arg_rooming_house_operator_not_responsible && arg_no_exception_applies)\ntheorem candidate_resident_must_keep_room_reasonably_clean_has_true_case : candidate_resident_must_keep_room_reasonably_clean true true true = true := by decide\ntheorem candidate_resident_must_keep_room_reasonably_clean_has_false_case : candidate_resident_must_keep_room_reasonably_clean false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "114A": {
+      "binding": {
+        "section": "114A",
+        "text_sha256": "eda9e0a49a66e250d2112cd4d0231f98d13e5fea83e4247211ea88f05d328078"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2726.42,
+            "prompt_sha256": "54b47a9ee6c390192ef01ced63244c52ef3eb7bf9308ecdd1e34524fc2b41127",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 524,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 130739665
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibit_interference_with_safety_device",
+        "meaning": "true means the resident is prohibited from interfering with the prescribed safety device",
+        "inputs": [
+          "safety_device_prescribed",
+          "interference_occurred",
+          "reasonableness_of_action"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "safety_device_prescribed",
+              "value": true
+            },
+            {
+              "input": "interference_occurred",
+              "value": true
+            },
+            {
+              "input": "reasonableness_of_action",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "does not model the definition of 'prescribed safety device'",
+          "does not model the definition of 'interfere with the operation'",
+          "does not model the full legal context of 'reasonableness in the circumstances'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "safety_device_prescribed"
+          },
+          {
+            "var": "interference_occurred"
+          },
+          {
+            "not": {
+              "var": "reasonableness_of_action"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 586,
+        "end": 608,
+        "sha256": "d8dbbdf8dc14d660f207e32c68f5b915baff4f51fdaf8b0d11776db9b571f465",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibit_interference_with_safety_device (arg_safety_device_prescribed arg_interference_occurred arg_reasonableness_of_action : Bool) : Bool :=\n  (arg_safety_device_prescribed && arg_interference_occurred && (!arg_reasonableness_of_action))\ntheorem candidate_prohibit_interference_with_safety_device_has_true_case : candidate_prohibit_interference_with_safety_device true true false = true := by decide\ntheorem candidate_prohibit_interference_with_safety_device_has_false_case : candidate_prohibit_interference_with_safety_device false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "115": {
+      "binding": {
+        "section": "115",
+        "text_sha256": "c0b83869d736a701afc13d19923b8439a9ad838d6c74e2c146c6551b77534775"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2945.19,
+            "prompt_sha256": "a1156265d61c602595eaaab23101f404ed24e6afa46689ad62d4e793ce65b5a7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 683,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 128083077
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_not_unreasonably_refuse",
+        "meaning": "true means the operator must not unreasonably refuse consent as defined in the subsection",
+        "inputs": [
+          "consent_given",
+          "modification_reasonable",
+          "assessment_by_therapist"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consent_given",
+              "value": false
+            },
+            {
+              "input": "modification_reasonable",
+              "value": true
+            },
+            {
+              "input": "assessment_by_therapist",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L15, L16",
+        "limitations": [
+          "unmodeled: definition of 'reasonable alterations' under section 55 of the Equal Opportunity Act 2010",
+          "unmodeled: determination by an accredited occupational therapist or prescribed practitioner",
+          "unmodeled: what constitutes 'unreasonable refusal'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "consent_given"
+            }
+          },
+          {
+            "var": "modification_reasonable"
+          },
+          {
+            "var": "assessment_by_therapist"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 413,
+        "end": 578,
+        "sha256": "e2e14de92750cb2f282d5926098bcc3d4812749f5b40c113d9e9f4b75ae77256",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L15",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_not_unreasonably_refuse (arg_consent_given arg_modification_reasonable arg_assessment_by_therapist : Bool) : Bool :=\n  ((!arg_consent_given) && arg_modification_reasonable && arg_assessment_by_therapist)\ntheorem candidate_must_not_unreasonably_refuse_has_true_case : candidate_must_not_unreasonably_refuse false true true = true := by decide\ntheorem candidate_must_not_unreasonably_refuse_has_false_case : candidate_must_not_unreasonably_refuse false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "116": {
+      "binding": {
+        "section": "116",
+        "text_sha256": "7aabf5225dcb323f6d8a3c3f9cb9cdab9c83c534f3f500f43c41deb5c001aac4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3263.77,
+            "prompt_sha256": "3c318dd878f630576f7248b4962e362461f2e67b99b347bdb659e17cbc9d8a05",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 762,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 130064035
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_notify_and_compensate",
+        "meaning": "true means the resident must notify and compensate for damage",
+        "inputs": [
+          "damage_caused_by_resident_or_visitors",
+          "damage_not_fair_wear_tear",
+          "resident_must_notify_operator",
+          "resident_must_pay_compensation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "damage_caused_by_resident_or_visitors",
+              "value": true
+            },
+            {
+              "input": "damage_not_fair_wear_tear",
+              "value": true
+            },
+            {
+              "input": "resident_must_notify_operator",
+              "value": true
+            },
+            {
+              "input": "resident_must_pay_compensation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11, L12, L13",
+        "limitations": [
+          "fair_wear_tear_not_covered",
+          "damage_to_room_not_covered",
+          "no_reference_to_timeframe",
+          "no_reference_to_amount_of_compensation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "damage_caused_by_resident_or_visitors"
+          },
+          {
+            "var": "damage_not_fair_wear_tear"
+          },
+          {
+            "var": "resident_must_notify_operator"
+          },
+          {
+            "var": "resident_must_pay_compensation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 440,
+        "end": 697,
+        "sha256": "ec8f8c1a8cfce9aaecf663b3f74ee082fb1299628a84db8af711011dd8bc0bbd",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L11",
+          "L12",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_notify_and_compensate (arg_damage_caused_by_resident_or_visitors arg_damage_not_fair_wear_tear arg_resident_must_notify_operator arg_resident_must_pay_compensation : Bool) : Bool :=\n  (arg_damage_caused_by_resident_or_visitors && arg_damage_not_fair_wear_tear && arg_resident_must_notify_operator && arg_resident_must_pay_compensation)\ntheorem candidate_must_notify_and_compensate_has_true_case : candidate_must_notify_and_compensate true true true true = true := by decide\ntheorem candidate_must_notify_and_compensate_has_false_case : candidate_must_notify_and_compensate false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "117": {
+      "binding": {
+        "section": "117",
+        "text_sha256": "b86edb5af8405a8bf706f473a556b255d7ca86c86c53868e02e67c1c41aa1f8b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1905.97,
+            "prompt_sha256": "f44e92760be06fae7073cff2bb8f6c3f1de228d22d4b043a91471c6426ae4819",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 449,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 133897930
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_obtain_consent_to_keep_animal",
+        "meaning": "true means the resident is required to get permission from the rooming house operator before keeping an animal",
+        "inputs": [
+          "resident_keeps_animal",
+          "rooming_house_operator_consent_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resident_keeps_animal",
+              "value": true
+            },
+            {
+              "input": "rooming_house_operator_consent_given",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'animal'",
+          "does not model the definition of 'rooming house'",
+          "does not model the consequences of contravention"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "resident_keeps_animal"
+          },
+          {
+            "not": {
+              "var": "rooming_house_operator_consent_given"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 254,
+        "sha256": "12145591d896d85ee3fe188f93f206935e994f69b8ea164e1c69a09928ce17ae",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_obtain_consent_to_keep_animal (arg_resident_keeps_animal arg_rooming_house_operator_consent_given : Bool) : Bool :=\n  (arg_resident_keeps_animal && (!arg_rooming_house_operator_consent_given))\ntheorem candidate_must_obtain_consent_to_keep_animal_has_true_case : candidate_must_obtain_consent_to_keep_animal true false = true := by decide\ntheorem candidate_must_obtain_consent_to_keep_animal_has_false_case : candidate_must_obtain_consent_to_keep_animal false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "118": {
+      "binding": {
+        "section": "118",
+        "text_sha256": "fc031945dbfb4c8f6afc111e47b4427fe1493f9cfdd2ca4247cb3491721992f6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2095.16,
+            "prompt_sha256": "b768673b67426e38139e6ffaa4cbc49a86b1b8adf36184e58b19c7854c38bbb6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 587,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 133641987
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_give_key",
+        "meaning": "true means the resident is required to provide the key to the rooming house operator",
+        "inputs": [
+          "key_required",
+          "access_permitted",
+          "duty_provision"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "key_required",
+              "value": true
+            },
+            {
+              "input": "access_permitted",
+              "value": true
+            },
+            {
+              "input": "duty_provision",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific circumstances under which the key is required",
+          "does not model the exceptions or conditions that may exempt the resident from this duty",
+          "does not model the legal consequences of failing to comply with this duty"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "key_required"
+          },
+          {
+            "var": "access_permitted"
+          },
+          {
+            "var": "duty_provision"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 253,
+        "sha256": "3b5037bb82fab95b3607df52244c2cee832b1964df649d15889791d0da2ebae4",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_give_key (arg_key_required arg_access_permitted arg_duty_provision : Bool) : Bool :=\n  (arg_key_required && arg_access_permitted && arg_duty_provision)\ntheorem candidate_must_give_key_has_true_case : candidate_must_give_key true true true = true := by decide\ntheorem candidate_must_give_key_has_false_case : candidate_must_give_key false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "119": {
+      "binding": {
+        "section": "119",
+        "text_sha256": "a6ba0476e175666c74a230721beee537cfaea856d4805c8106f74936323c4b79"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2533.62,
+            "prompt_sha256": "edfcfbf9e6a17cb4f865ec34da22931d5f4ea80116ea4117855121906c4288b6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1495,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 127020173
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_observe_house_rules",
+        "meaning": "true means the resident is required to follow all house rules established under the Act",
+        "inputs": [
+          "house_rules_exist",
+          "rules_made_in_accordance_with_act",
+          "rules_apply_to_resident"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "house_rules_exist",
+              "value": true
+            },
+            {
+              "input": "rules_made_in_accordance_with_act",
+              "value": true
+            },
+            {
+              "input": "rules_apply_to_resident",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the consequences of non-compliance",
+          "does not model the definition of 'house rules'",
+          "does not model the process for creating or amending rules",
+          "does not model the exceptions to the duty"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "house_rules_exist"
+          },
+          {
+            "var": "rules_made_in_accordance_with_act"
+          },
+          {
+            "var": "rules_apply_to_resident"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 193,
+        "sha256": "4f2923d33c632c5dd5842d21b5e1517ba771043e288338b22f318f18fd50a4e3",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_observe_house_rules (arg_house_rules_exist arg_rules_made_in_accordance_with_act arg_rules_apply_to_resident : Bool) : Bool :=\n  (arg_house_rules_exist && arg_rules_made_in_accordance_with_act && arg_rules_apply_to_resident)\ntheorem candidate_must_observe_house_rules_has_true_case : candidate_must_observe_house_rules true true true = true := by decide\ntheorem candidate_must_observe_house_rules_has_false_case : candidate_must_observe_house_rules false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

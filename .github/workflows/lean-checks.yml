@@ -333,8 +333,11 @@ jobs:
           python3 tools/check_victoria_rooming_terms.py --check --verify-lean
           python3 tools/check_victoria_rooming_disclosure.py --check --verify-lean
           python3 tools/check_victoria_rooming_rent.py --check --verify-lean
+          python3 tools/check_victoria_rooming_services.py --check --verify-lean
       - name: Check Victorian rooming rent draft comparisons
         run: python3 -m tools.compare_vic_rooming_rent_drafts --check --verify-lean
+      - name: Check Victorian rooming services draft comparisons
+        run: python3 -m tools.compare_vic_rooming_services_drafts --check --verify-lean
       - name: Check Victorian draft comparisons against Lean
         run: python3 -m tools.compare_victoria_drafts --check --verify-lean
       - name: Check subsection pilot evidence

@@ -604,3 +604,35 @@ python3 tools/check_victoria_rooming_rent.py --check --verify-lean
 python3 -m tools.compare_vic_rooming_rent_drafts --check --verify-lean
 python3 -m tools.draft_victoria --source rooming-rent --check
 ```
+
+## Rooming-house services and resident duties
+
+[RoomingHouseServicesAndDuties](../LeanAuLaw/Victoria/RoomingHouseServicesAndDuties.lean)
+covers selected rules in sections 108–119, including 109A and 114A, of
+authorised version 115. It distinguishes separately metered charges from
+charges for services whose use cannot practicably be measured. The model
+checks supplier and cost caps, service notices, itemised accounts and
+Tribunal applications.
+
+Resident rules cover residential and illegal use, rent, quiet enjoyment,
+cleanliness, safety devices, modifications, damage, animals, keys and house
+rules. Section 112's temporary exemption uses the first restoration or
+effective-consent date. The exact end-date boundary returns `none` for
+review. The caller supplies legal classifications, consistent dates,
+reasonable-action findings and monetary amounts. Cleanliness responsibility
+is assessed for each relevant aspect.
+
+The [finite checks](../reports/vic_rooming_services_checks.json) test the
+selected screens and boundary cases. The
+[local comparisons](../reports/vic_rooming_services_comparisons.json)
+identify six matching and six differing encodings under the supplied
+mappings. Sections 116 and 118 remain unbound because their drafts use the
+legal duty as an input. The [draft record](../reports/vic_rooming_services_drafts.json)
+contains 14 Qwen3 8B attempts, 10,268 prompt tokens and 2,671 generated tokens.
+All drafts remain unreviewed.
+
+```sh
+python3 tools/check_victoria_rooming_services.py --check --verify-lean
+python3 -m tools.compare_vic_rooming_services_drafts --check --verify-lean
+python3 -m tools.draft_victoria --source rooming-services --check
+```

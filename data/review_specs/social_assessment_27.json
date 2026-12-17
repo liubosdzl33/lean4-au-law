@@ -1,0 +1,130 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "27",
+  "provision_key": "v3:65a224a7a6f35e431c56b18243860509163756d4ae050fc4b7f608768402338d",
+  "provision_sha256": "5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "27": {
+      "start": 0,
+      "end": 2258,
+      "sha256": "5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510"
+    },
+    "27(1)": {
+      "start": 74,
+      "end": 498,
+      "sha256": "aae50bd6278a954d8aeab0b981c62a5293dd02e5343d457161f52e16fd37ed72"
+    },
+    "27(2)": {
+      "start": 498,
+      "end": 1152,
+      "sha256": "fd81720626b14fd0ef229e1d444d4be91771640330741a0ac5a73e2e78f821ed"
+    },
+    "27(3)": {
+      "start": 1152,
+      "end": 1594,
+      "sha256": "d0bfa0ef0a6e4a0441f92973605da727c379414c3e821e1edaa447226bb02eab"
+    },
+    "27(4)": {
+      "start": 1594,
+      "end": 2258,
+      "sha256": "82a0af6f482b613e5ba5d415988c4fec5050a6e6720aaaeb1e1deccf5ef09e0d"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_dsp_claim_instrument_s27",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "claimMadeOrTaken",
+        "disabilitySupportPension"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimMadeOrTaken"
+          },
+          {
+            "var": "disabilitySupportPension"
+          }
+        ]
+      },
+      "review_note": "For this claim the Secretary must use the instrument in force on the claim date.",
+      "passage_ids": [
+        "27(1)"
+      ]
+    },
+    {
+      "id": "social_dsp_claim_review_instrument_s27",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "originalDecisionOnClaim",
+        "reviewingOriginalOrLaterDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalDecisionOnClaim"
+          },
+          {
+            "var": "reviewingOriginalOrLaterDecision"
+          }
+        ]
+      },
+      "review_note": "On review of the original or a later arising decision, the claim date remains the instrument date.",
+      "passage_ids": [
+        "27(2)"
+      ]
+    },
+    {
+      "id": "social_dsp_assessment_instrument_s27",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "receivingPension",
+        "qualifyingAssessmentNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivingPension"
+          },
+          {
+            "var": "qualifyingAssessmentNotice"
+          }
+        ]
+      },
+      "review_note": "The notice under subsection 63(2) or (4) fixes the instrument date for the assessment.",
+      "passage_ids": [
+        "27(3)"
+      ]
+    },
+    {
+      "id": "social_dsp_assessment_review_instrument_s27",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "determinationAfterAssessment",
+        "reviewingDeterminationOrLater"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationAfterAssessment"
+          },
+          {
+            "var": "reviewingDeterminationOrLater"
+          }
+        ]
+      },
+      "review_note": "Review of a section 80 determination or later arising decision uses the assessment notice date.",
+      "passage_ids": [
+        "27(4)"
+      ]
+    }
+  ]
+}

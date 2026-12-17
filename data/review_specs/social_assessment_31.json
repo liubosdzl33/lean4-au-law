@@ -1,0 +1,41 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "31",
+  "provision_key": "v3:a85c45ac088c966810b976b5b49e71a513022f4d1e317976181dab7912b4c02c",
+  "provision_sha256": "1d25dd3d559b6ba118cb8b9290270dc93986230b24a7f0211db2d56d6d8f940a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "31": {
+      "start": 0,
+      "end": 314,
+      "sha256": "1d25dd3d559b6ba118cb8b9290270dc93986230b24a7f0211db2d56d6d8f940a"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_followup_program_s31",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "formerPartIIIFollowUpProgram",
+        "memberOfFormerPartIIIClass"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "formerPartIIIFollowUpProgram"
+          },
+          {
+            "var": "memberOfFormerPartIIIClass"
+          }
+        ]
+      },
+      "review_note": "The Secretary may determine a former Part III program or each program in a qualifying class to be a follow-up program.",
+      "passage_ids": [
+        "31"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "26",
+  "provision_key": "v3:ff75b2ce233a4fdc324e213def713f1b5afa50e567ce59d49a2b804862a7d07e",
+  "provision_sha256": "050a6c7c8ca0343e1f2a59ce3feb1a684238545c2dfcfd182b52ff2f934c0406",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "26": {
+      "start": 0,
+      "end": 775,
+      "sha256": "050a6c7c8ca0343e1f2a59ce3feb1a684238545c2dfcfd182b52ff2f934c0406"
+    },
+    "26(1)": {
+      "start": 67,
+      "end": 221,
+      "sha256": "965e79c25ac5b980e9e479a740e7a4fe88aee5bf766b432b07ad3cf9d5e9a2fa"
+    },
+    "26(2)": {
+      "start": 221,
+      "end": 413,
+      "sha256": "ee6b013b4d87ab9d15ffdd396d5aaf4465773fa567dd1ce3711244d04b178af9"
+    },
+    "26(3)": {
+      "start": 413,
+      "end": 622,
+      "sha256": "a5fd6717d733a2ae85f56fa1dffe2e94dd2374d70b46d2beba035af45e02e9ce"
+    },
+    "26(4)": {
+      "start": 622,
+      "end": 775,
+      "sha256": "3b0bb2b7c88e66e83dde9cb434d093f15da3695fbdd01cf9a0c9f61980f2331c"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_impairment_table_scope_s26",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "workRelatedImpairmentAssessment",
+        "disabilitySupportPension"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workRelatedImpairmentAssessment"
+          },
+          {
+            "var": "disabilitySupportPension"
+          }
+        ]
+      },
+      "review_note": "The Minister may determine tables of this scope by legislative instrument.",
+      "passage_ids": [
+        "26(1)"
+      ]
+    },
+    {
+      "id": "social_impairment_rules_scope_s26",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "underSection26Instrument",
+        "rulesForApplyingTablesOrAncillaryProvisions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "underSection26Instrument"
+          },
+          {
+            "var": "rulesForApplyingTablesOrAncillaryProvisions"
+          }
+        ]
+      },
+      "review_note": "Rules for applying the tables and subsection (2) provisions may be included in an instrument under subsection (1).",
+      "passage_ids": [
+        "26(3)"
+      ]
+    }
+  ]
+}

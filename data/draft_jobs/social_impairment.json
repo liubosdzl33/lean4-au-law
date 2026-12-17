@@ -1,0 +1,89 @@
+{
+  "jobs": [
+    {
+      "name": "social-impairment-26-3",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:ff75b2ce233a4fdc324e213def713f1b5afa50e567ce59d49a2b804862a7d07e",
+      "focus": "3",
+      "task": "When may the Minister determine rules for applying the impairment tables? Name the rule draft_social_impairment_26_3."
+    },
+    {
+      "name": "social-impairment-27-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:65a224a7a6f35e431c56b18243860509163756d4ae050fc4b7f608768402338d",
+      "focus": "1",
+      "task": "Which instrument date applies when determining a disability support pension claim? Name the rule draft_social_impairment_27_1."
+    },
+    {
+      "name": "social-impairment-27-2",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:65a224a7a6f35e431c56b18243860509163756d4ae050fc4b7f608768402338d",
+      "focus": "2",
+      "task": "Which instrument date applies on review of an original claim decision? Name the rule draft_social_impairment_27_2."
+    },
+    {
+      "name": "social-impairment-27-3",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:65a224a7a6f35e431c56b18243860509163756d4ae050fc4b7f608768402338d",
+      "focus": "3",
+      "task": "Which instrument date applies when assessing a current pension recipient after notice? Name the rule draft_social_impairment_27_3."
+    },
+    {
+      "name": "social-impairment-27-4",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:65a224a7a6f35e431c56b18243860509163756d4ae050fc4b7f608768402338d",
+      "focus": "4",
+      "task": "Which instrument date applies on review of a section 80 assessment determination? Name the rule draft_social_impairment_27_4."
+    },
+    {
+      "name": "social-impairment-32-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:5d5e54b6125766f91308fc35640050a74b402d15dd97e44a866aadef55ba3da5",
+      "focus": "1",
+      "task": "When may the Secretary determine employment at the premises is sheltered employment? Name the rule draft_social_impairment_32_1."
+    },
+    {
+      "name": "social-impairment-32-2",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:5d5e54b6125766f91308fc35640050a74b402d15dd97e44a866aadef55ba3da5",
+      "focus": "2",
+      "task": "When is a person disabled for this section, including the Secretary opinion alternative? Name the rule draft_social_impairment_32_2."
+    },
+    {
+      "name": "social-impairment-33-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:3309a1596bdbe0e968a6c656c8328924b362de08983d67d5d555b7573aa9638b",
+      "focus": "1",
+      "task": "When may supported employment be determined sheltered employment? Name the rule draft_social_impairment_33_1."
+    },
+    {
+      "name": "social-impairment-33-3",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:3309a1596bdbe0e968a6c656c8328924b362de08983d67d5d555b7573aa9638b",
+      "focus": "3",
+      "task": "What is the earliest employment date a determination can relate to? Name the rule draft_social_impairment_33_3."
+    },
+    {
+      "name": "social-impairment-36-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:fd944938569091d9c397f67ddc80841ea132a99fec9414c02db012d018509dc4",
+      "focus": "1",
+      "task": "When may the Minister determine an event is a major disaster? Name the rule draft_social_impairment_36_1."
+    },
+    {
+      "name": "social-impairment-36-4",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:fd944938569091d9c397f67ddc80841ea132a99fec9414c02db012d018509dc4",
+      "focus": "4",
+      "task": "May a determination cover locations both inside and outside Australia? Name the rule draft_social_impairment_36_4."
+    },
+    {
+      "name": "social-impairment-37",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:4482c11369e516fd57f50a33101f1383b09f33e38d7bbd900e9fb33d386e94b1",
+      "focus": "",
+      "task": "When is a young person taken to be a dependent child under this section? Name the rule draft_social_impairment_37."
+    }
+  ],
+  "limits": "Source-bound local drafts require independent review."
+}

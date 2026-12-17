@@ -1,0 +1,75 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "33",
+  "provision_key": "v3:3309a1596bdbe0e968a6c656c8328924b362de08983d67d5d555b7573aa9638b",
+  "provision_sha256": "d827bb585458977742e54cf9e386972c2ea8b8dc00b065810fe48b172e241fee",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "33": {
+      "start": 0,
+      "end": 871,
+      "sha256": "d827bb585458977742e54cf9e386972c2ea8b8dc00b065810fe48b172e241fee"
+    },
+    "33(1)": {
+      "start": 57,
+      "end": 629,
+      "sha256": "bc1dac8823db40c29291fad2fc0118bad858da8d61bde47ac5ed54a77dfdeee8"
+    },
+    "33(2)": {
+      "start": 629,
+      "end": 773,
+      "sha256": "5e355f25a64c9045ebb902618e50132887068223f9acd8eb35cc93483f2e52e9"
+    },
+    "33(3)": {
+      "start": 773,
+      "end": 871,
+      "sha256": "a362fdf77606ef44e3eb3b3e53f49df34613c8874647f74ce995e639779f3ef3"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_supported_sheltered_s33",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "formerMinisterApprovedGrant",
+        "nonProfitOrganisation",
+        "grantRelatesToSupportedEmploymentServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "formerMinisterApprovedGrant"
+          },
+          {
+            "var": "nonProfitOrganisation"
+          },
+          {
+            "var": "grantRelatesToSupportedEmploymentServices"
+          }
+        ]
+      },
+      "review_note": "The former Minister\u2019s grant under section 10(1) must relate to supported employment services under the former Act.",
+      "passage_ids": [
+        "33(1)"
+      ]
+    },
+    {
+      "id": "social_sheltered_employment_date_s33",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "employmentOnOrAfter5June1987"
+      ],
+      "formula": {
+        "var": "employmentOnOrAfter5June1987"
+      },
+      "review_note": "A determination cannot relate to employment before 5 June 1987.",
+      "passage_ids": [
+        "33(3)"
+      ]
+    }
+  ]
+}

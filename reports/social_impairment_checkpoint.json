@@ -1,0 +1,71 @@
+{
+  "updated_at_utc": "2026-12-17T06:11:41.406299+00:00",
+  "jobs_sha256": "49c7213a5fde63916250e6fc5528293e9d6c9b2d36887e241d1569b43f10b19b",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "social-impairment-26-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "85fc82e28ca95ffbcd1cc01f841b077de3791c28ffce187a68698d386520bf29"
+    },
+    {
+      "name": "social-impairment-27-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fc4fbf15ad19ef77aea51d2d0900682265877e54fa835f3e730e5cca89d4c7af"
+    },
+    {
+      "name": "social-impairment-27-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "65b97a97330407301c776afffc0fa5874ecf3288c624a5b836407f445b0640f5"
+    },
+    {
+      "name": "social-impairment-27-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0d8f3be75ea0c072c946ce57e9742ea79d73348c833e03fbe792d853bdd7a5d7"
+    },
+    {
+      "name": "social-impairment-27-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "971e67b1acc674163690508f3b3eba1f7b34d84ad1a96affb26706a0e3795900"
+    },
+    {
+      "name": "social-impairment-32-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "09ada9541b02761403323b93c3e52cd045f46db02b3244c051036e6bc95a0954"
+    },
+    {
+      "name": "social-impairment-32-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b8cf25d3d542936221b25edd80049835cdc6668d7c2581b634dac60e65d098e0"
+    },
+    {
+      "name": "social-impairment-33-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "be00188e4dc74fd219e455619fc266df015552a6ef6edfcea5c271ecb4392fd9"
+    },
+    {
+      "name": "social-impairment-33-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5c11acc3d19b0043602e6fa3432c2f5d995cd5904895d518bfc31f8b860f1fcd"
+    },
+    {
+      "name": "social-impairment-36-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/social_impairment/social-impairment-36-1.social_impairment_checkpoint.49c7213a5fde.failure.json",
+      "failure_report_sha256": "728056b4d26acfc8222f23a21b93b8be2fd94aa3ad311f4fa77fcedcfbaabe8a"
+    },
+    {
+      "name": "social-impairment-36-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ba05175af1c3365dd0b035d667775cdfd5db9a5adc336038e1af944b6cea08f9"
+    },
+    {
+      "name": "social-impairment-37",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/social_impairment/social-impairment-37.social_impairment_checkpoint.49c7213a5fde.failure.json",
+      "failure_report_sha256": "c293654ff42c10615b96d7b1cdea9d3be306a0267177921552532b55bdc39ca0"
+    }
+  ]
+}

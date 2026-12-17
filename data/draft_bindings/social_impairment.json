@@ -1,0 +1,233 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/social_impairment/social-impairment-32-1.json",
+      "reviewed_rule": "social_sheltered_employment_s32",
+      "variables": [
+        "registered",
+        "nonAcnyNonprofit",
+        "half"
+      ],
+      "candidate_bindings": {
+        "entity_registered": {
+          "var": "registered"
+        },
+        "not_for_profit_entity": {
+          "var": "nonAcnyNonprofit"
+        },
+        "at_least_50_percent_disabled": {
+          "var": "half"
+        }
+      },
+      "reviewed_bindings": {
+        "secretarySatisfiedEligibleProviderAndPaidEmployment": {
+          "or": [
+            {
+              "var": "registered"
+            },
+            {
+              "var": "nonAcnyNonprofit"
+            }
+          ]
+        },
+        "secretarySatisfiedAtLeastHalfDisabled": {
+          "var": "half"
+        }
+      },
+      "assumptions": "Paid employment at the premises and the Secretary’s satisfaction are supplied. Registration means ACNC registration; the nonprofit alternative is not an ACNC type.",
+      "domain": {
+        "not": {
+          "and": [
+            {
+              "var": "registered"
+            },
+            {
+              "var": "nonAcnyNonprofit"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate": "reports/candidates/social_impairment/social-impairment-32-2.json",
+      "reviewed_rule": "social_disabled_person_s32",
+      "variables": [
+        "permanent",
+        "atLeast85",
+        "atLeast50",
+        "hypothetical"
+      ],
+      "candidate_bindings": {
+        "permanently_incapacitated_for_work": {
+          "var": "permanent"
+        },
+        "incapacity_for_work_percentage": {
+          "var": "atLeast85"
+        },
+        "incapacity_from_impairment_percentage": {
+          "var": "atLeast50"
+        },
+        "secretary_opinion": {
+          "var": "hypothetical"
+        }
+      },
+      "reviewed_bindings": {
+        "permanentlyIncapacitated": {
+          "var": "permanent"
+        },
+        "incapacityAtLeast85": {
+          "var": "atLeast85"
+        },
+        "directImpairmentShareAtLeast50": {
+          "var": "atLeast50"
+        },
+        "secretaryWouldSatisfyIfNotEmployed": {
+          "var": "hypothetical"
+        }
+      },
+      "assumptions": "The two percentage inputs are interpreted as the statutory 85% and 50% thresholds. The opinion concerns the hypothetical absence of paid employment."
+    },
+    {
+      "candidate": "reports/candidates/social_impairment/social-impairment-33-1.json",
+      "reviewed_rule": "social_supported_sheltered_s33",
+      "variables": [
+        "grant",
+        "services",
+        "meaning"
+      ],
+      "candidate_bindings": {
+        "minister_approved_grant": {
+          "var": "grant"
+        },
+        "financial_assistance_for_services": {
+          "var": "services"
+        },
+        "services_meaning_section_7": {
+          "var": "meaning"
+        }
+      },
+      "reviewed_bindings": {
+        "formerMinisterApprovedGrant": {
+          "var": "grant"
+        },
+        "nonProfitOrganisation": true,
+        "grantRelatesToSupportedEmploymentServices": {
+          "and": [
+            {
+              "var": "services"
+            },
+            {
+              "var": "meaning"
+            }
+          ]
+        }
+      },
+      "assumptions": "The recipient is a non-profit organisation and the grant is under former section 10(1)."
+    },
+    {
+      "candidate": "reports/candidates/social_impairment/social-impairment-33-3.json",
+      "reviewed_rule": "social_sheltered_employment_date_s33",
+      "variables": [
+        "onOrAfterCutoff"
+      ],
+      "candidate_bindings": {
+        "employment_date_after_1987": {
+          "var": "onOrAfterCutoff"
+        }
+      },
+      "reviewed_bindings": {
+        "employmentOnOrAfter5June1987": {
+          "var": "onOrAfterCutoff"
+        }
+      },
+      "assumptions": "The candidate meaning explicitly identifies 5 June 1987 as the inclusive cutoff; its abbreviated input name is interpreted accordingly."
+    },
+    {
+      "candidate": "reports/candidates/social_impairment/social-impairment-36-4.json",
+      "reviewed_rule": "social_disaster_locations_s36",
+      "variables": [
+        "australia",
+        "overseas"
+      ],
+      "candidate_bindings": {
+        "determination_covers_australia": {
+          "var": "australia"
+        },
+        "determination_covers_outside_australia": {
+          "var": "overseas"
+        }
+      },
+      "reviewed_bindings": {
+        "coversAustralianLocation": {
+          "var": "australia"
+        },
+        "coversOverseasLocation": {
+          "var": "overseas"
+        }
+      },
+      "assumptions": "Compare whether a proposed location combination is permitted for a single determination.",
+      "domain": {
+        "and": [
+          {
+            "var": "australia"
+          },
+          {
+            "var": "overseas"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/social_impairment_retry/social-impairment-36-1b.json",
+      "reviewed_rule": "social_major_disaster_s36",
+      "variables": [
+        "inForce",
+        "related"
+      ],
+      "candidate_bindings": {
+        "emergency_declaration_in_force": {
+          "and": [
+            {
+              "var": "inForce"
+            },
+            {
+              "var": "related"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "ministerSatisfiedSignificantDisaster": false,
+        "nationalEmergencyDeclarationInForce": {
+          "var": "inForce"
+        },
+        "eventIsDeclaredEmergency": {
+          "var": "related"
+        }
+      },
+      "assumptions": "Compare the paragraph (1)(b) route only; the independent paragraph (1)(a) route is not satisfied."
+    },
+    {
+      "candidate": "reports/candidates/social_impairment_retry/social-impairment-37-inmate.json",
+      "reviewed_rule": "social_dependent_child_hospital_s37",
+      "variables": [
+        "inmate"
+      ],
+      "candidate_bindings": {
+        "inmate_of_mental_hospital": {
+          "var": "inmate"
+        }
+      },
+      "reviewed_bindings": {
+        "youngPersonMentalHospital": {
+          "var": "inmate"
+        },
+        "hospitalGovernmentMaintained": true,
+        "hospitalMainlyGovernmentAssisted": false,
+        "reasonableContribution": true,
+        "secretaryDetermines": true
+      },
+      "assumptions": "Compare the necessary inmate condition with all other section 37 conditions supplied as satisfied."
+    }
+  ]
+}

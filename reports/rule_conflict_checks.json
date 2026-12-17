@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "dd575443b2b3ca44b4186d113d94db4cc0214d7b77af48aff1b5af1f441903a9",
+  "scenarios_sha256": "06ac289eb7e57626328273ddc128bb6d61814cdf2d8be58cf7b6a4e9ed581a0a",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -13267,6 +13267,107 @@
           "source_key": "social-security-act-1991",
           "provision": "28",
           "sha256": "8177f9f4eb4e41c448d233db6c7fa6ce1adce95307d9ce152053ce2590e1c37b"
+        }
+      ]
+    },
+    {
+      "id": "social-32-sheltered-needs-share",
+      "interpretation": "The Secretary must be satisfied that at least half the persons employed at the premises are disabled.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_sheltered_employment_s32",
+          "source_key": "social-security-act-1991",
+          "provision": "32",
+          "sha256": "a1bad8b8874d14559c85d3c596ad2e50230be0b0fc0a8065e725b86b7a159174"
+        }
+      ]
+    },
+    {
+      "id": "social-32-disabled-needs-actual-or-hypothetical",
+      "interpretation": "The disabled-person definition needs the actual or hypothetical route.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 9,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_disabled_person_s32",
+          "source_key": "social-security-act-1991",
+          "provision": "32",
+          "sha256": "6de919ddb0177bf4bf339ddc15b937221f18d02de7abf1abf0b3fc613fa6c91e"
+        }
+      ]
+    },
+    {
+      "id": "social-33-no-pre-cutoff",
+      "interpretation": "A determination cannot relate to employment before 5 June 1987.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_sheltered_employment_date_s33",
+          "source_key": "social-security-act-1991",
+          "provision": "33",
+          "sha256": "c9e994780157cf7961647c5cd91b47b37ada8a5c0ff81ec23302407f3e8dc9d0"
+        },
+        {
+          "id": "social_supported_sheltered_s33",
+          "source_key": "social-security-act-1991",
+          "provision": "33",
+          "sha256": "1b28b64a76e63ff9eeae1c52efb356b5d496d0631d7378a8a786924a4f30c704"
+        }
+      ]
+    },
+    {
+      "id": "social-36-emergency-needs-declaration",
+      "interpretation": "The emergency route requires a declaration in force; the significant-disaster route is independent.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_major_disaster_s36",
+          "source_key": "social-security-act-1991",
+          "provision": "36",
+          "sha256": "0d9fc5944c1f816509df0d36dc776f0a8882c4a9f680efc09de96587e17c6377"
+        }
+      ]
+    },
+    {
+      "id": "social-36-no-mixed-location-determination",
+      "interpretation": "One determination cannot cover both an Australian and an overseas location.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_disaster_locations_s36",
+          "source_key": "social-security-act-1991",
+          "provision": "36",
+          "sha256": "366e07ac2049cbfbb711548c6063ccfd78aed91d144b30bb9ed09fd0572e6cce"
         }
       ]
     }

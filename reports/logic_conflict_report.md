@@ -3837,3 +3837,12 @@ The [Queensland comparisons](qld_tenancy_information_comparisons.json) found
 Sections 459D and 464 lack suitably comparable draft findings.
 The differences concern candidate encodings and do not establish conflicts
 in the Act.
+
+## Social Security assessment
+
+The [configured interaction checks](rule_conflict_checks.json) now pass
+529 scenarios. The [draft comparisons](social_impairment_bindings.json)
+found three differences across seven restricted comparisons, including
+the section 32 provider alternatives and the section 36 location
+restriction. These are encoding discrepancies under supplied assumptions.
+They do not establish a conflict in the Act.

@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-17T06:13:41.430818+00:00",
+  "jobs_sha256": "b999b4f71da39cbb52ca9d3cd7785ade608b0c26782a4e1b4c65c99b33b65b07",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "social-impairment-36-1b",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2853fd9e4399d69317f2f9d9461d5e10b242e123700582e9df1efa7d87cfc053"
+    },
+    {
+      "name": "social-impairment-37-inmate",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2cbce0873b748044adbce2c784a5096f679e67cba5718cbb440efc2040bcca4a"
+    }
+  ]
+}

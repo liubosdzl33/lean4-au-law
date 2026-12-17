@@ -1,0 +1,166 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/social_impairment/social-impairment-32-1.json",
+      "candidate_sha256": "09ada9541b02761403323b93c3e52cd045f46db02b3244c051036e6bc95a0954",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:5d5e54b6125766f91308fc35640050a74b402d15dd97e44a866aadef55ba3da5",
+      "reviewed_rule": "social_sheltered_employment_s32",
+      "reviewed_formula_sha256": "76a62890260a5feca8369e041fc730fb7d5c10300c77bb3d03105418faf39232",
+      "assumptions": "Paid employment at the premises and the Secretary’s satisfaction are supplied. Registration means ACNC registration; the nonprofit alternative is not an ACNC type.",
+      "assignments": 6,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "registered": false,
+            "nonAcnyNonprofit": true,
+            "half": true
+          },
+          "candidate_inputs": {
+            "entity_registered": false,
+            "not_for_profit_entity": true,
+            "at_least_50_percent_disabled": true
+          },
+          "reviewed_inputs": {
+            "secretarySatisfiedEligibleProviderAndPaidEmployment": true,
+            "secretarySatisfiedAtLeastHalfDisabled": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "registered": true,
+            "nonAcnyNonprofit": false,
+            "half": true
+          },
+          "candidate_inputs": {
+            "entity_registered": true,
+            "not_for_profit_entity": false,
+            "at_least_50_percent_disabled": true
+          },
+          "reviewed_inputs": {
+            "secretarySatisfiedEligibleProviderAndPaidEmployment": true,
+            "secretarySatisfiedAtLeastHalfDisabled": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/social_impairment/social-impairment-32-2.json",
+      "candidate_sha256": "b8cf25d3d542936221b25edd80049835cdc6668d7c2581b634dac60e65d098e0",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:5d5e54b6125766f91308fc35640050a74b402d15dd97e44a866aadef55ba3da5",
+      "reviewed_rule": "social_disabled_person_s32",
+      "reviewed_formula_sha256": "c7b2e3ffe41b3eaabbca1939c6cdd58c7896341036d0d447380a3c1f8d17b0d5",
+      "assumptions": "The two percentage inputs are interpreted as the statutory 85% and 50% thresholds. The opinion concerns the hypothetical absence of paid employment.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/social_impairment/social-impairment-33-1.json",
+      "candidate_sha256": "be00188e4dc74fd219e455619fc266df015552a6ef6edfcea5c271ecb4392fd9",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:3309a1596bdbe0e968a6c656c8328924b362de08983d67d5d555b7573aa9638b",
+      "reviewed_rule": "social_supported_sheltered_s33",
+      "reviewed_formula_sha256": "b788c5860013f78b9013e2b241d7993ae6f76a145a6b87ab358bfced881c893f",
+      "assumptions": "The recipient is a non-profit organisation and the grant is under former section 10(1).",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/social_impairment/social-impairment-33-3.json",
+      "candidate_sha256": "5c11acc3d19b0043602e6fa3432c2f5d995cd5904895d518bfc31f8b860f1fcd",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:3309a1596bdbe0e968a6c656c8328924b362de08983d67d5d555b7573aa9638b",
+      "reviewed_rule": "social_sheltered_employment_date_s33",
+      "reviewed_formula_sha256": "d1dd3b4de714f33c5854a4f347b17695425f5cf7e5ec07de4f033e1fd2b9af0a",
+      "assumptions": "The candidate meaning explicitly identifies 5 June 1987 as the inclusive cutoff; its abbreviated input name is interpreted accordingly.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/social_impairment/social-impairment-36-4.json",
+      "candidate_sha256": "ba05175af1c3365dd0b035d667775cdfd5db9a5adc336038e1af944b6cea08f9",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:fd944938569091d9c397f67ddc80841ea132a99fec9414c02db012d018509dc4",
+      "reviewed_rule": "social_disaster_locations_s36",
+      "reviewed_formula_sha256": "40d863db7014d5804170c0da3caad3aea700099a003a3074c52797a5efdc2b97",
+      "assumptions": "Compare whether a proposed location combination is permitted for a single determination.",
+      "assignments": 1,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "australia": true,
+            "overseas": true
+          },
+          "candidate_inputs": {
+            "determination_covers_australia": true,
+            "determination_covers_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "coversAustralianLocation": true,
+            "coversOverseasLocation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/social_impairment_retry/social-impairment-36-1b.json",
+      "candidate_sha256": "2853fd9e4399d69317f2f9d9461d5e10b242e123700582e9df1efa7d87cfc053",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:fd944938569091d9c397f67ddc80841ea132a99fec9414c02db012d018509dc4",
+      "reviewed_rule": "social_major_disaster_s36",
+      "reviewed_formula_sha256": "67d44c53f664385249ce48fbdaecac16abdd4ac07696898fd0d10016993fccd7",
+      "assumptions": "Compare the paragraph (1)(b) route only; the independent paragraph (1)(a) route is not satisfied.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/social_impairment_retry/social-impairment-37-inmate.json",
+      "candidate_sha256": "2cbce0873b748044adbce2c784a5096f679e67cba5718cbb440efc2040bcca4a",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:4482c11369e516fd57f50a33101f1383b09f33e38d7bbd900e9fb33d386e94b1",
+      "reviewed_rule": "social_dependent_child_hospital_s37",
+      "reviewed_formula_sha256": "e4da7412630e88903edcc0ea380cceab06d994ca46cf824ed48d13418382a04e",
+      "assumptions": "Compare the necessary inmate condition with all other section 37 conditions supplied as satisfied.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "eb548404d3b3305d971efa12e6cfbebc936e8e84b4952306e4e55714d3ee764a"
+}

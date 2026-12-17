@@ -129104,6 +129104,430 @@
       "excerpt_sha256": "580fc8736a328e8700bb00eeea75af30167805403ca528a5b127f8f58df7f9de",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 30 Approval of mental hospitals"
+    },
+    {
+      "id": "social_impairment_table_scope_s26",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may determine tables of this scope by legislative instrument.",
+      "boolean_inputs": [
+        "workRelatedImpairmentAssessment",
+        "disabilitySupportPension"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workRelatedImpairmentAssessment"
+          },
+          {
+            "var": "disabilitySupportPension"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "26",
+      "provision_key": "v3:ff75b2ce233a4fdc324e213def713f1b5afa50e567ce59d49a2b804862a7d07e",
+      "extractor_version": 5,
+      "excerpt_sha256": "050a6c7c8ca0343e1f2a59ce3feb1a684238545c2dfcfd182b52ff2f934c0406",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 26 Impairment Tables and rules for applying them / subsection (1)"
+    },
+    {
+      "id": "social_impairment_rules_scope_s26",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Rules for applying the tables and subsection (2) provisions may be included in an instrument under subsection (1).",
+      "boolean_inputs": [
+        "underSection26Instrument",
+        "rulesForApplyingTablesOrAncillaryProvisions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "underSection26Instrument"
+          },
+          {
+            "var": "rulesForApplyingTablesOrAncillaryProvisions"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "26",
+      "provision_key": "v3:ff75b2ce233a4fdc324e213def713f1b5afa50e567ce59d49a2b804862a7d07e",
+      "extractor_version": 5,
+      "excerpt_sha256": "050a6c7c8ca0343e1f2a59ce3feb1a684238545c2dfcfd182b52ff2f934c0406",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 26 Impairment Tables and rules for applying them / subsection (3)"
+    },
+    {
+      "id": "social_dsp_claim_instrument_s27",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For this claim the Secretary must use the instrument in force on the claim date.",
+      "boolean_inputs": [
+        "claimMadeOrTaken",
+        "disabilitySupportPension"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimMadeOrTaken"
+          },
+          {
+            "var": "disabilitySupportPension"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "27",
+      "provision_key": "v3:65a224a7a6f35e431c56b18243860509163756d4ae050fc4b7f608768402338d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 27 Application of Impairment Tables / subsection (1)"
+    },
+    {
+      "id": "social_dsp_claim_review_instrument_s27",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On review of the original or a later arising decision, the claim date remains the instrument date.",
+      "boolean_inputs": [
+        "originalDecisionOnClaim",
+        "reviewingOriginalOrLaterDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalDecisionOnClaim"
+          },
+          {
+            "var": "reviewingOriginalOrLaterDecision"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "27",
+      "provision_key": "v3:65a224a7a6f35e431c56b18243860509163756d4ae050fc4b7f608768402338d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 27 Application of Impairment Tables / subsection (2)"
+    },
+    {
+      "id": "social_dsp_assessment_instrument_s27",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice under subsection 63(2) or (4) fixes the instrument date for the assessment.",
+      "boolean_inputs": [
+        "receivingPension",
+        "qualifyingAssessmentNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivingPension"
+          },
+          {
+            "var": "qualifyingAssessmentNotice"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "27",
+      "provision_key": "v3:65a224a7a6f35e431c56b18243860509163756d4ae050fc4b7f608768402338d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 27 Application of Impairment Tables / subsection (3)"
+    },
+    {
+      "id": "social_dsp_assessment_review_instrument_s27",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Review of a section 80 determination or later arising decision uses the assessment notice date.",
+      "boolean_inputs": [
+        "determinationAfterAssessment",
+        "reviewingDeterminationOrLater"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationAfterAssessment"
+          },
+          {
+            "var": "reviewingDeterminationOrLater"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "27",
+      "provision_key": "v3:65a224a7a6f35e431c56b18243860509163756d4ae050fc4b7f608768402338d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 27 Application of Impairment Tables / subsection (4)"
+    },
+    {
+      "id": "social_followup_program_s31",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary may determine a former Part III program or each program in a qualifying class to be a follow-up program.",
+      "boolean_inputs": [
+        "formerPartIIIFollowUpProgram",
+        "memberOfFormerPartIIIClass"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "formerPartIIIFollowUpProgram"
+          },
+          {
+            "var": "memberOfFormerPartIIIClass"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "31",
+      "provision_key": "v3:a85c45ac088c966810b976b5b49e71a513022f4d1e317976181dab7912b4c02c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d25dd3d559b6ba118cb8b9290270dc93986230b24a7f0211db2d56d6d8f940a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 31 Approval of follow ‑ up rehabilitation programs"
+    },
+    {
+      "id": "social_disabled_person_s32",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The alternative in subsection (2)(b) is the Secretary’s opinion about the person if no longer in paid employment.",
+      "boolean_inputs": [
+        "permanentlyIncapacitated",
+        "incapacityAtLeast85",
+        "directImpairmentShareAtLeast50",
+        "secretaryWouldSatisfyIfNotEmployed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "permanentlyIncapacitated"
+              },
+              {
+                "var": "incapacityAtLeast85"
+              },
+              {
+                "var": "directImpairmentShareAtLeast50"
+              }
+            ]
+          },
+          {
+            "var": "secretaryWouldSatisfyIfNotEmployed"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "32",
+      "provision_key": "v3:5d5e54b6125766f91308fc35640050a74b402d15dd97e44a866aadef55ba3da5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3615cf83fcabf26a34c3626cb98c12c8cd1d1316e9d22e86f22a65edaaa985",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 32 Approval of sheltered employment—non ‑ profit organisation / subsection (2)"
+    },
+    {
+      "id": "social_supported_sheltered_s33",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The former Minister’s grant under section 10(1) must relate to supported employment services under the former Act.",
+      "boolean_inputs": [
+        "formerMinisterApprovedGrant",
+        "nonProfitOrganisation",
+        "grantRelatesToSupportedEmploymentServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "formerMinisterApprovedGrant"
+          },
+          {
+            "var": "nonProfitOrganisation"
+          },
+          {
+            "var": "grantRelatesToSupportedEmploymentServices"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "33",
+      "provision_key": "v3:3309a1596bdbe0e968a6c656c8328924b362de08983d67d5d555b7573aa9638b",
+      "extractor_version": 5,
+      "excerpt_sha256": "d827bb585458977742e54cf9e386972c2ea8b8dc00b065810fe48b172e241fee",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 33 Approval of sheltered employment—supported employment / subsection (1)"
+    },
+    {
+      "id": "social_sheltered_employment_date_s33",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A determination cannot relate to employment before 5 June 1987.",
+      "boolean_inputs": [
+        "employmentOnOrAfter5June1987"
+      ],
+      "formula": {
+        "var": "employmentOnOrAfter5June1987"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "33",
+      "provision_key": "v3:3309a1596bdbe0e968a6c656c8328924b362de08983d67d5d555b7573aa9638b",
+      "extractor_version": 5,
+      "excerpt_sha256": "d827bb585458977742e54cf9e386972c2ea8b8dc00b065810fe48b172e241fee",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 33 Approval of sheltered employment—supported employment / subsection (3)"
+    },
+    {
+      "id": "social_major_disaster_s36",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may determine in writing under either paragraph (1)(a) or (b); paragraph (a) requires significant impact requiring government response.",
+      "boolean_inputs": [
+        "ministerSatisfiedSignificantDisaster",
+        "nationalEmergencyDeclarationInForce",
+        "eventIsDeclaredEmergency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ministerSatisfiedSignificantDisaster"
+          },
+          {
+            "and": [
+              {
+                "var": "nationalEmergencyDeclarationInForce"
+              },
+              {
+                "var": "eventIsDeclaredEmergency"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "36",
+      "provision_key": "v3:fd944938569091d9c397f67ddc80841ea132a99fec9414c02db012d018509dc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "237463a280bf1438f43c1d633b7f141cb2cea4ac68e51773f437d2181133782c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 36 Major disaster / subsection (1)"
+    },
+    {
+      "id": "social_disaster_considerations_s36",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When considering impact on individuals, the Minister must consider both matters and may consider others.",
+      "boolean_inputs": [
+        "numberAffectedConsidered",
+        "unusualNatureOrExtentConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "numberAffectedConsidered"
+          },
+          {
+            "var": "unusualNatureOrExtentConsidered"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "36",
+      "provision_key": "v3:fd944938569091d9c397f67ddc80841ea132a99fec9414c02db012d018509dc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "237463a280bf1438f43c1d633b7f141cb2cea4ac68e51773f437d2181133782c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 36 Major disaster / subsection (2)"
+    },
+    {
+      "id": "social_disaster_locations_s36",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A single determination must not cover both an Australian and an overseas location.",
+      "boolean_inputs": [
+        "coversAustralianLocation",
+        "coversOverseasLocation"
+      ],
+      "formula": {
+        "not": {
+          "and": [
+            {
+              "var": "coversAustralianLocation"
+            },
+            {
+              "var": "coversOverseasLocation"
+            }
+          ]
+        }
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "36",
+      "provision_key": "v3:fd944938569091d9c397f67ddc80841ea132a99fec9414c02db012d018509dc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "237463a280bf1438f43c1d633b7f141cb2cea4ac68e51773f437d2181133782c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 36 Major disaster / subsection (4)"
+    },
+    {
+      "id": "social_dependent_child_hospital_s37",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For Part 2.10, the adult is a member of a couple, and the government categories are those in paragraph (b).",
+      "boolean_inputs": [
+        "youngPersonMentalHospital",
+        "hospitalGovernmentMaintained",
+        "hospitalMainlyGovernmentAssisted",
+        "reasonableContribution",
+        "secretaryDetermines"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "youngPersonMentalHospital"
+          },
+          {
+            "or": [
+              {
+                "var": "hospitalGovernmentMaintained"
+              },
+              {
+                "var": "hospitalMainlyGovernmentAssisted"
+              }
+            ]
+          },
+          {
+            "var": "reasonableContribution"
+          },
+          {
+            "var": "secretaryDetermines"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "37",
+      "provision_key": "v3:4482c11369e516fd57f50a33101f1383b09f33e38d7bbd900e9fb33d386e94b1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f420e2ce7c7fee42148cf62aedcede77dc87413b59c3a0bf9b252facf073c500",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 37 Dependent child—inmate of a mental hospital"
+    },
+    {
+      "id": "social_sheltered_employment_s32",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary must be satisfied of both eligible paid employment at the premises and the at-least-half-disabled share.",
+      "boolean_inputs": [
+        "secretarySatisfiedEligibleProviderAndPaidEmployment",
+        "secretarySatisfiedAtLeastHalfDisabled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretarySatisfiedEligibleProviderAndPaidEmployment"
+          },
+          {
+            "var": "secretarySatisfiedAtLeastHalfDisabled"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "32",
+      "provision_key": "v3:5d5e54b6125766f91308fc35640050a74b402d15dd97e44a866aadef55ba3da5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3615cf83fcabf26a34c3626cb98c12c8cd1d1316e9d22e86f22a65edaaa985",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 32 Approval of sheltered employment—non ‑ profit organisation / subsection (1)"
     }
   ]
 }

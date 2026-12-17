@@ -1,5 +1,11 @@
 # Australia-wide legislation campaign
 
+The [Social Security assessment increment](SOCIAL_ASSESSMENT.md) adds
+15 source-bound rules across seven sections. The latest audit matches
+3,806 rules and 1,084 of 23,248 heading candidates, leaving 22,164 without
+a matching rule. Matches may cover only part of a heading.
+
+
 The [Social Security determinations and work programs increment](SOCIAL_SECURITY_APPROVALS.md)
 adds eight rules across five sections. The current source audit matches 3,791
 rules and 1,077 of 23,248 heading candidates. A matching rule may cover

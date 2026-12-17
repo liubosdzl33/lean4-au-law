@@ -1,0 +1,361 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/social_impairment_checkpoint.json",
+      "sha256": "b0ad2824f8b4c7110140ad017096f6c6667dbf01c15a5a272c0eacb5799066df",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "social-impairment-26-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1356.89,
+                "prompt_sha256": "f1f6fd3b23b7e7ad529649f37312cdfe29a380cbb07a4d8dd58f147d2fd6fdfe",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 350,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 117,
+                "load_duration_ns": 132790674
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1505.03,
+                "prompt_sha256": "2acd88ced618009eb10c7cd9fef0ea70bd8da1987a60ed5b433afff8a79ca9a6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 489,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 143,
+                "load_duration_ns": 136518754
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-27-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2299.74,
+                "prompt_sha256": "d422b918f65762a2fc47c5bab90960a87d83a30279bfb3de2784cd154faa63b0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 407,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 216,
+                "load_duration_ns": 135918603
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-27-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2167.09,
+                "prompt_sha256": "77e5725153fade476fd2f36d1c7d5698c63140df9325c765310388fba11b2a53",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 459,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 165,
+                "load_duration_ns": 138814169
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-27-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1981.42,
+                "prompt_sha256": "ab7d220b7f9e9f2d38877263e102f0ee28a8e8dc93a3eda200424c5a8cff69c3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 410,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 179,
+                "load_duration_ns": 141767814
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-27-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1745.88,
+                "prompt_sha256": "36b92f9ad778d56e0cfff09f540b8cd1b1be7a557e2fd18bf9f283b83b22dea8",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 457,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 153,
+                "load_duration_ns": 134260398
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-32-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2185.26,
+                "prompt_sha256": "4ee58b13700abca51475a92737f5e828f7ec2f745a950adb9e5a77f5257a2e75",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 466,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 209,
+                "load_duration_ns": 129386421
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-32-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2770.32,
+                "prompt_sha256": "e01ae4696b4973d058f5358c62a8add749a9d9fa8eae2acdd7f1e9ea54c6e4b7",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 437,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 249,
+                "load_duration_ns": 133580627
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-33-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2660.98,
+                "prompt_sha256": "cfbde533a73e469dd2f7d3773d84e03ccf2ed662229b16cacec96d6e8675664c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 432,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 201,
+                "load_duration_ns": 134532402
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-33-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1808.04,
+                "prompt_sha256": "67a98790bd84f94a9ec2a3b1e07e19b29eab05fbb6b3a53a29ec811e3e87cb8b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 331,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 168,
+                "load_duration_ns": 136572683
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-36-1",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2891.69,
+                "prompt_sha256": "075529cb7496eed06cf46f157361ec051f5b756ef1af58dc15f9f93c0d938e1e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 458,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 235,
+                "load_duration_ns": 130781603
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2864.98,
+                "prompt_sha256": "f9ea89d5d8effc5e19e03d11aab0c998d6febaf252b5d0628b8172f5f87a3820",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 680,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 233,
+                "load_duration_ns": 129993100
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2877.81,
+                "prompt_sha256": "f9ea89d5d8effc5e19e03d11aab0c998d6febaf252b5d0628b8172f5f87a3820",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 680,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 233,
+                "load_duration_ns": 129975100
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-36-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2057.1,
+                "prompt_sha256": "f2ef2badff49436c6cd4203ed3450ccd84b5829933bb5c8d0ff22fb096348546",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 408,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 189,
+                "load_duration_ns": 135449296
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-37",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2804.41,
+                "prompt_sha256": "5163bc8d5c3080eb813d75c1dd22c6e180add6a2ce2ddbd1949e654c19bff9ac",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 495,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 263,
+                "load_duration_ns": 138319360
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3657.75,
+                "prompt_sha256": "9a04e48df4e9738d3809dcb24fac280ba33734a0f632a8d8daa7be0e2f604585",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 747,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 261,
+                "load_duration_ns": 136998411
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2749.27,
+                "prompt_sha256": "9a04e48df4e9738d3809dcb24fac280ba33734a0f632a8d8daa7be0e2f604585",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 747,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 261,
+                "load_duration_ns": 133235101
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/social_impairment_retry_checkpoint.json",
+      "sha256": "875eb0d1a0d92799dc53c01df0ddd0e14486a9e855b37d6ff453737087e4cbc0",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "social-impairment-36-1b",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1669.96,
+                "prompt_sha256": "154d88fe79804a7e8b93b8f41dbf0b143c13e3758504607958c63b43d96a80ff",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 396,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 145,
+                "load_duration_ns": 136308223
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "social-impairment-37-inmate",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1667.36,
+                "prompt_sha256": "54f5d110820bac10301bf9cb578f1e83b6ac412d42f17a888ecff0adcba8b25c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 494,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 133,
+                "load_duration_ns": 131929667
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 19,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 9343,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 3753,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 43720.98,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

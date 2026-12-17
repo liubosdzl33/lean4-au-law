@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:08:54.685066+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "27",
+  "provision_key": "v3:65a224a7a6f35e431c56b18243860509163756d4ae050fc4b7f608768402338d",
+  "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 27 Application of Impairment Tables",
+  "extractor_version": 5,
+  "provision_sha256": "5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510",
+  "focus": "2",
+  "focus_span": {
+    "start": 498,
+    "end": 1152,
+    "sha256": "fd81720626b14fd0ef229e1d444d4be91771640330741a0ac5a73e2e78f821ed"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which instrument date applies on review of an original claim decision? Name the rule draft_social_impairment_27_2.",
+  "usage": {
+    "elapsed_ms": 2167.09,
+    "prompt_sha256": "77e5725153fade476fd2f36d1c7d5698c63140df9325c765310388fba11b2a53",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 459,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 165,
+    "load_duration_ns": 138814169
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2167.09,
+        "prompt_sha256": "77e5725153fade476fd2f36d1c7d5698c63140df9325c765310388fba11b2a53",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 459,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 165,
+        "load_duration_ns": 138814169
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_social_impairment_27_2",
+    "meaning": "the instrument date applies on review of an original claim decision",
+    "inputs": [
+      "notice_given",
+      "review_started",
+      "claim_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "review_started",
+          "value": true
+        },
+        {
+          "input": "claim_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the exact date of claim made is not modeled",
+      "the effect of changes to the instrument is not modeled",
+      "the role of the ART is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "review_started"
+      },
+      {
+        "var": "claim_made"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 743,
+    "end": 914,
+    "sha256": "46ae090fd5d3518b9f2a2c9313a9d0d9e54250520f313ab6495ee06346e9cbfd"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

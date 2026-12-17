@@ -4738,6 +4738,294 @@ theorem social_mental_hospital_declaration_s30_depends_on_secretarySatisfiedAcco
 theorem social_mental_hospital_declaration_s30_rejecting_assignment :
     social_mental_hospital_declaration_s30 false = false := rfl
 
+/- Reviewed on 2026-12-17. The Minister may determine tables of this scope by legislative instrument.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 26 Impairment Tables and rules for applying them / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 050a6c7c8ca0343e1f2a59ce3feb1a684238545c2dfcfd182b52ff2f934c0406. -/
+def social_impairment_table_scope_s26 (workRelatedImpairmentAssessment disabilitySupportPension : Bool) : Bool :=
+  (workRelatedImpairmentAssessment && disabilitySupportPension)
+theorem social_impairment_table_scope_s26_satisfying_assignment :
+    social_impairment_table_scope_s26 true true = true := rfl
+theorem social_impairment_table_scope_s26_depends_on_workRelatedImpairmentAssessment :
+    (social_impairment_table_scope_s26 false true = false) ∧
+      social_impairment_table_scope_s26 true true = true := by constructor <;> rfl
+theorem social_impairment_table_scope_s26_depends_on_disabilitySupportPension :
+    (social_impairment_table_scope_s26 true false = false) ∧
+      social_impairment_table_scope_s26 true true = true := by constructor <;> rfl
+theorem social_impairment_table_scope_s26_rejecting_assignment :
+    social_impairment_table_scope_s26 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Rules for applying the tables and subsection (2) provisions may be included in an instrument under subsection (1).
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 26 Impairment Tables and rules for applying them / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 050a6c7c8ca0343e1f2a59ce3feb1a684238545c2dfcfd182b52ff2f934c0406. -/
+def social_impairment_rules_scope_s26 (underSection26Instrument rulesForApplyingTablesOrAncillaryProvisions : Bool) : Bool :=
+  (underSection26Instrument && rulesForApplyingTablesOrAncillaryProvisions)
+theorem social_impairment_rules_scope_s26_satisfying_assignment :
+    social_impairment_rules_scope_s26 true true = true := rfl
+theorem social_impairment_rules_scope_s26_depends_on_underSection26Instrument :
+    (social_impairment_rules_scope_s26 false true = false) ∧
+      social_impairment_rules_scope_s26 true true = true := by constructor <;> rfl
+theorem social_impairment_rules_scope_s26_depends_on_rulesForApplyingTablesOrAncillaryProvisions :
+    (social_impairment_rules_scope_s26 true false = false) ∧
+      social_impairment_rules_scope_s26 true true = true := by constructor <;> rfl
+theorem social_impairment_rules_scope_s26_rejecting_assignment :
+    social_impairment_rules_scope_s26 false false = false := rfl
+
+/- Reviewed on 2026-12-17. For this claim the Secretary must use the instrument in force on the claim date.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 27 Application of Impairment Tables / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510. -/
+def social_dsp_claim_instrument_s27 (claimMadeOrTaken disabilitySupportPension : Bool) : Bool :=
+  (claimMadeOrTaken && disabilitySupportPension)
+theorem social_dsp_claim_instrument_s27_satisfying_assignment :
+    social_dsp_claim_instrument_s27 true true = true := rfl
+theorem social_dsp_claim_instrument_s27_depends_on_claimMadeOrTaken :
+    (social_dsp_claim_instrument_s27 false true = false) ∧
+      social_dsp_claim_instrument_s27 true true = true := by constructor <;> rfl
+theorem social_dsp_claim_instrument_s27_depends_on_disabilitySupportPension :
+    (social_dsp_claim_instrument_s27 true false = false) ∧
+      social_dsp_claim_instrument_s27 true true = true := by constructor <;> rfl
+theorem social_dsp_claim_instrument_s27_rejecting_assignment :
+    social_dsp_claim_instrument_s27 false false = false := rfl
+
+/- Reviewed on 2026-12-17. On review of the original or a later arising decision, the claim date remains the instrument date.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 27 Application of Impairment Tables / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510. -/
+def social_dsp_claim_review_instrument_s27 (originalDecisionOnClaim reviewingOriginalOrLaterDecision : Bool) : Bool :=
+  (originalDecisionOnClaim && reviewingOriginalOrLaterDecision)
+theorem social_dsp_claim_review_instrument_s27_satisfying_assignment :
+    social_dsp_claim_review_instrument_s27 true true = true := rfl
+theorem social_dsp_claim_review_instrument_s27_depends_on_originalDecisionOnClaim :
+    (social_dsp_claim_review_instrument_s27 false true = false) ∧
+      social_dsp_claim_review_instrument_s27 true true = true := by constructor <;> rfl
+theorem social_dsp_claim_review_instrument_s27_depends_on_reviewingOriginalOrLaterDecision :
+    (social_dsp_claim_review_instrument_s27 true false = false) ∧
+      social_dsp_claim_review_instrument_s27 true true = true := by constructor <;> rfl
+theorem social_dsp_claim_review_instrument_s27_rejecting_assignment :
+    social_dsp_claim_review_instrument_s27 false false = false := rfl
+
+/- Reviewed on 2026-12-17. The notice under subsection 63(2) or (4) fixes the instrument date for the assessment.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 27 Application of Impairment Tables / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510. -/
+def social_dsp_assessment_instrument_s27 (receivingPension qualifyingAssessmentNotice : Bool) : Bool :=
+  (receivingPension && qualifyingAssessmentNotice)
+theorem social_dsp_assessment_instrument_s27_satisfying_assignment :
+    social_dsp_assessment_instrument_s27 true true = true := rfl
+theorem social_dsp_assessment_instrument_s27_depends_on_receivingPension :
+    (social_dsp_assessment_instrument_s27 false true = false) ∧
+      social_dsp_assessment_instrument_s27 true true = true := by constructor <;> rfl
+theorem social_dsp_assessment_instrument_s27_depends_on_qualifyingAssessmentNotice :
+    (social_dsp_assessment_instrument_s27 true false = false) ∧
+      social_dsp_assessment_instrument_s27 true true = true := by constructor <;> rfl
+theorem social_dsp_assessment_instrument_s27_rejecting_assignment :
+    social_dsp_assessment_instrument_s27 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Review of a section 80 determination or later arising decision uses the assessment notice date.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 27 Application of Impairment Tables / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 5b11793f329efc51d8604b9a3c05f9157d6a5be235ac11a1c6cec8ab1af66510. -/
+def social_dsp_assessment_review_instrument_s27 (determinationAfterAssessment reviewingDeterminationOrLater : Bool) : Bool :=
+  (determinationAfterAssessment && reviewingDeterminationOrLater)
+theorem social_dsp_assessment_review_instrument_s27_satisfying_assignment :
+    social_dsp_assessment_review_instrument_s27 true true = true := rfl
+theorem social_dsp_assessment_review_instrument_s27_depends_on_determinationAfterAssessment :
+    (social_dsp_assessment_review_instrument_s27 false true = false) ∧
+      social_dsp_assessment_review_instrument_s27 true true = true := by constructor <;> rfl
+theorem social_dsp_assessment_review_instrument_s27_depends_on_reviewingDeterminationOrLater :
+    (social_dsp_assessment_review_instrument_s27 true false = false) ∧
+      social_dsp_assessment_review_instrument_s27 true true = true := by constructor <;> rfl
+theorem social_dsp_assessment_review_instrument_s27_rejecting_assignment :
+    social_dsp_assessment_review_instrument_s27 false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary may determine a former Part III program or each program in a qualifying class to be a follow-up program.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 31 Approval of follow ‑ up rehabilitation programs.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1d25dd3d559b6ba118cb8b9290270dc93986230b24a7f0211db2d56d6d8f940a. -/
+def social_followup_program_s31 (formerPartIIIFollowUpProgram memberOfFormerPartIIIClass : Bool) : Bool :=
+  (formerPartIIIFollowUpProgram || memberOfFormerPartIIIClass)
+theorem social_followup_program_s31_satisfying_assignment :
+    social_followup_program_s31 false true = true := rfl
+theorem social_followup_program_s31_depends_on_formerPartIIIFollowUpProgram :
+    (social_followup_program_s31 false false = false) ∧
+      social_followup_program_s31 true false = true := by constructor <;> rfl
+theorem social_followup_program_s31_depends_on_memberOfFormerPartIIIClass :
+    (social_followup_program_s31 false false = false) ∧
+      social_followup_program_s31 false true = true := by constructor <;> rfl
+theorem social_followup_program_s31_rejecting_assignment :
+    social_followup_program_s31 false false = false := rfl
+
+/- Reviewed on 2026-12-17. The alternative in subsection (2)(b) is the Secretary’s opinion about the person if no longer in paid employment.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 32 Approval of sheltered employment—non ‑ profit organisation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1b3615cf83fcabf26a34c3626cb98c12c8cd1d1316e9d22e86f22a65edaaa985. -/
+def social_disabled_person_s32 (permanentlyIncapacitated incapacityAtLeast85 directImpairmentShareAtLeast50 secretaryWouldSatisfyIfNotEmployed : Bool) : Bool :=
+  ((permanentlyIncapacitated && incapacityAtLeast85 && directImpairmentShareAtLeast50) || secretaryWouldSatisfyIfNotEmployed)
+theorem social_disabled_person_s32_satisfying_assignment :
+    social_disabled_person_s32 false false false true = true := rfl
+theorem social_disabled_person_s32_depends_on_permanentlyIncapacitated :
+    (social_disabled_person_s32 false true true false = false) ∧
+      social_disabled_person_s32 true true true false = true := by constructor <;> rfl
+theorem social_disabled_person_s32_depends_on_incapacityAtLeast85 :
+    (social_disabled_person_s32 true false true false = false) ∧
+      social_disabled_person_s32 true true true false = true := by constructor <;> rfl
+theorem social_disabled_person_s32_depends_on_directImpairmentShareAtLeast50 :
+    (social_disabled_person_s32 true true false false = false) ∧
+      social_disabled_person_s32 true true true false = true := by constructor <;> rfl
+theorem social_disabled_person_s32_depends_on_secretaryWouldSatisfyIfNotEmployed :
+    (social_disabled_person_s32 false false false false = false) ∧
+      social_disabled_person_s32 false false false true = true := by constructor <;> rfl
+theorem social_disabled_person_s32_rejecting_assignment :
+    social_disabled_person_s32 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The former Minister’s grant under section 10(1) must relate to supported employment services under the former Act.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 33 Approval of sheltered employment—supported employment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d827bb585458977742e54cf9e386972c2ea8b8dc00b065810fe48b172e241fee. -/
+def social_supported_sheltered_s33 (formerMinisterApprovedGrant nonProfitOrganisation grantRelatesToSupportedEmploymentServices : Bool) : Bool :=
+  (formerMinisterApprovedGrant && nonProfitOrganisation && grantRelatesToSupportedEmploymentServices)
+theorem social_supported_sheltered_s33_satisfying_assignment :
+    social_supported_sheltered_s33 true true true = true := rfl
+theorem social_supported_sheltered_s33_depends_on_formerMinisterApprovedGrant :
+    (social_supported_sheltered_s33 false true true = false) ∧
+      social_supported_sheltered_s33 true true true = true := by constructor <;> rfl
+theorem social_supported_sheltered_s33_depends_on_nonProfitOrganisation :
+    (social_supported_sheltered_s33 true false true = false) ∧
+      social_supported_sheltered_s33 true true true = true := by constructor <;> rfl
+theorem social_supported_sheltered_s33_depends_on_grantRelatesToSupportedEmploymentServices :
+    (social_supported_sheltered_s33 true true false = false) ∧
+      social_supported_sheltered_s33 true true true = true := by constructor <;> rfl
+theorem social_supported_sheltered_s33_rejecting_assignment :
+    social_supported_sheltered_s33 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A determination cannot relate to employment before 5 June 1987.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 33 Approval of sheltered employment—supported employment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d827bb585458977742e54cf9e386972c2ea8b8dc00b065810fe48b172e241fee. -/
+def social_sheltered_employment_date_s33 (employmentOnOrAfter5June1987 : Bool) : Bool :=
+  employmentOnOrAfter5June1987
+theorem social_sheltered_employment_date_s33_satisfying_assignment :
+    social_sheltered_employment_date_s33 true = true := rfl
+theorem social_sheltered_employment_date_s33_depends_on_employmentOnOrAfter5June1987 :
+    (social_sheltered_employment_date_s33 false = false) ∧
+      social_sheltered_employment_date_s33 true = true := by constructor <;> rfl
+theorem social_sheltered_employment_date_s33_rejecting_assignment :
+    social_sheltered_employment_date_s33 false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may determine in writing under either paragraph (1)(a) or (b); paragraph (a) requires significant impact requiring government response.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 36 Major disaster / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 237463a280bf1438f43c1d633b7f141cb2cea4ac68e51773f437d2181133782c. -/
+def social_major_disaster_s36 (ministerSatisfiedSignificantDisaster nationalEmergencyDeclarationInForce eventIsDeclaredEmergency : Bool) : Bool :=
+  (ministerSatisfiedSignificantDisaster || (nationalEmergencyDeclarationInForce && eventIsDeclaredEmergency))
+theorem social_major_disaster_s36_satisfying_assignment :
+    social_major_disaster_s36 false true true = true := rfl
+theorem social_major_disaster_s36_depends_on_ministerSatisfiedSignificantDisaster :
+    (social_major_disaster_s36 false false false = false) ∧
+      social_major_disaster_s36 true false false = true := by constructor <;> rfl
+theorem social_major_disaster_s36_depends_on_nationalEmergencyDeclarationInForce :
+    (social_major_disaster_s36 false false true = false) ∧
+      social_major_disaster_s36 false true true = true := by constructor <;> rfl
+theorem social_major_disaster_s36_depends_on_eventIsDeclaredEmergency :
+    (social_major_disaster_s36 false true false = false) ∧
+      social_major_disaster_s36 false true true = true := by constructor <;> rfl
+theorem social_major_disaster_s36_rejecting_assignment :
+    social_major_disaster_s36 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. When considering impact on individuals, the Minister must consider both matters and may consider others.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 36 Major disaster / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 237463a280bf1438f43c1d633b7f141cb2cea4ac68e51773f437d2181133782c. -/
+def social_disaster_considerations_s36 (numberAffectedConsidered unusualNatureOrExtentConsidered : Bool) : Bool :=
+  (numberAffectedConsidered && unusualNatureOrExtentConsidered)
+theorem social_disaster_considerations_s36_satisfying_assignment :
+    social_disaster_considerations_s36 true true = true := rfl
+theorem social_disaster_considerations_s36_depends_on_numberAffectedConsidered :
+    (social_disaster_considerations_s36 false true = false) ∧
+      social_disaster_considerations_s36 true true = true := by constructor <;> rfl
+theorem social_disaster_considerations_s36_depends_on_unusualNatureOrExtentConsidered :
+    (social_disaster_considerations_s36 true false = false) ∧
+      social_disaster_considerations_s36 true true = true := by constructor <;> rfl
+theorem social_disaster_considerations_s36_rejecting_assignment :
+    social_disaster_considerations_s36 false false = false := rfl
+
+/- Reviewed on 2026-12-17. A single determination must not cover both an Australian and an overseas location.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 36 Major disaster / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 237463a280bf1438f43c1d633b7f141cb2cea4ac68e51773f437d2181133782c. -/
+def social_disaster_locations_s36 (coversAustralianLocation coversOverseasLocation : Bool) : Bool :=
+  (!(coversAustralianLocation && coversOverseasLocation))
+theorem social_disaster_locations_s36_satisfying_assignment :
+    social_disaster_locations_s36 false false = true := rfl
+theorem social_disaster_locations_s36_depends_on_coversAustralianLocation :
+    (social_disaster_locations_s36 false true = true) ∧
+      social_disaster_locations_s36 true true = false := by constructor <;> rfl
+theorem social_disaster_locations_s36_depends_on_coversOverseasLocation :
+    (social_disaster_locations_s36 true false = true) ∧
+      social_disaster_locations_s36 true true = false := by constructor <;> rfl
+theorem social_disaster_locations_s36_rejecting_assignment :
+    social_disaster_locations_s36 true true = false := rfl
+
+/- Reviewed on 2026-12-17. For Part 2.10, the adult is a member of a couple, and the government categories are those in paragraph (b).
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 37 Dependent child—inmate of a mental hospital.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f420e2ce7c7fee42148cf62aedcede77dc87413b59c3a0bf9b252facf073c500. -/
+def social_dependent_child_hospital_s37 (youngPersonMentalHospital hospitalGovernmentMaintained hospitalMainlyGovernmentAssisted reasonableContribution secretaryDetermines : Bool) : Bool :=
+  (youngPersonMentalHospital && (hospitalGovernmentMaintained || hospitalMainlyGovernmentAssisted) && reasonableContribution && secretaryDetermines)
+theorem social_dependent_child_hospital_s37_satisfying_assignment :
+    social_dependent_child_hospital_s37 true false true true true = true := rfl
+theorem social_dependent_child_hospital_s37_depends_on_youngPersonMentalHospital :
+    (social_dependent_child_hospital_s37 false false true true true = false) ∧
+      social_dependent_child_hospital_s37 true false true true true = true := by constructor <;> rfl
+theorem social_dependent_child_hospital_s37_depends_on_hospitalGovernmentMaintained :
+    (social_dependent_child_hospital_s37 true false false true true = false) ∧
+      social_dependent_child_hospital_s37 true true false true true = true := by constructor <;> rfl
+theorem social_dependent_child_hospital_s37_depends_on_hospitalMainlyGovernmentAssisted :
+    (social_dependent_child_hospital_s37 true false false true true = false) ∧
+      social_dependent_child_hospital_s37 true false true true true = true := by constructor <;> rfl
+theorem social_dependent_child_hospital_s37_depends_on_reasonableContribution :
+    (social_dependent_child_hospital_s37 true false true false true = false) ∧
+      social_dependent_child_hospital_s37 true false true true true = true := by constructor <;> rfl
+theorem social_dependent_child_hospital_s37_depends_on_secretaryDetermines :
+    (social_dependent_child_hospital_s37 true false true true false = false) ∧
+      social_dependent_child_hospital_s37 true false true true true = true := by constructor <;> rfl
+theorem social_dependent_child_hospital_s37_rejecting_assignment :
+    social_dependent_child_hospital_s37 false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary must be satisfied of both eligible paid employment at the premises and the at-least-half-disabled share.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 32 Approval of sheltered employment—non ‑ profit organisation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1b3615cf83fcabf26a34c3626cb98c12c8cd1d1316e9d22e86f22a65edaaa985. -/
+def social_sheltered_employment_s32 (secretarySatisfiedEligibleProviderAndPaidEmployment secretarySatisfiedAtLeastHalfDisabled : Bool) : Bool :=
+  (secretarySatisfiedEligibleProviderAndPaidEmployment && secretarySatisfiedAtLeastHalfDisabled)
+theorem social_sheltered_employment_s32_satisfying_assignment :
+    social_sheltered_employment_s32 true true = true := rfl
+theorem social_sheltered_employment_s32_depends_on_secretarySatisfiedEligibleProviderAndPaidEmployment :
+    (social_sheltered_employment_s32 false true = false) ∧
+      social_sheltered_employment_s32 true true = true := by constructor <;> rfl
+theorem social_sheltered_employment_s32_depends_on_secretarySatisfiedAtLeastHalfDisabled :
+    (social_sheltered_employment_s32 true false = false) ∧
+      social_sheltered_employment_s32 true true = true := by constructor <;> rfl
+theorem social_sheltered_employment_s32_rejecting_assignment :
+    social_sheltered_employment_s32 false false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -7389,5 +7677,185 @@ theorem social_mental_hospital_declaration_s30_input_assignments_are_distinct : 
 theorem social_mental_hospital_declaration_s30_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem social_mental_hospital_declaration_s30_truth_table_true_count : booleanTrueCount social_mental_hospital_declaration_s30_truth_table = 1 := by decide
 theorem social_mental_hospital_declaration_s30_truth_table_false_count : booleanFalseCount social_mental_hospital_declaration_s30_truth_table = 1 := by decide
+
+def social_impairment_table_scope_s26_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [workRelatedImpairmentAssessment, disabilitySupportPension] =>
+        social_impairment_table_scope_s26 workRelatedImpairmentAssessment disabilitySupportPension
+    | _ => false)
+theorem social_impairment_table_scope_s26_truth_table_row_count : social_impairment_table_scope_s26_truth_table.length = 4 := by simp [social_impairment_table_scope_s26_truth_table, booleanAssignments_length]
+theorem social_impairment_table_scope_s26_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_impairment_table_scope_s26_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_impairment_table_scope_s26_truth_table_true_count : booleanTrueCount social_impairment_table_scope_s26_truth_table = 1 := by decide
+theorem social_impairment_table_scope_s26_truth_table_false_count : booleanFalseCount social_impairment_table_scope_s26_truth_table = 3 := by decide
+
+def social_impairment_rules_scope_s26_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [underSection26Instrument, rulesForApplyingTablesOrAncillaryProvisions] =>
+        social_impairment_rules_scope_s26 underSection26Instrument rulesForApplyingTablesOrAncillaryProvisions
+    | _ => false)
+theorem social_impairment_rules_scope_s26_truth_table_row_count : social_impairment_rules_scope_s26_truth_table.length = 4 := by simp [social_impairment_rules_scope_s26_truth_table, booleanAssignments_length]
+theorem social_impairment_rules_scope_s26_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_impairment_rules_scope_s26_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_impairment_rules_scope_s26_truth_table_true_count : booleanTrueCount social_impairment_rules_scope_s26_truth_table = 1 := by decide
+theorem social_impairment_rules_scope_s26_truth_table_false_count : booleanFalseCount social_impairment_rules_scope_s26_truth_table = 3 := by decide
+
+def social_dsp_claim_instrument_s27_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [claimMadeOrTaken, disabilitySupportPension] =>
+        social_dsp_claim_instrument_s27 claimMadeOrTaken disabilitySupportPension
+    | _ => false)
+theorem social_dsp_claim_instrument_s27_truth_table_row_count : social_dsp_claim_instrument_s27_truth_table.length = 4 := by simp [social_dsp_claim_instrument_s27_truth_table, booleanAssignments_length]
+theorem social_dsp_claim_instrument_s27_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_dsp_claim_instrument_s27_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_dsp_claim_instrument_s27_truth_table_true_count : booleanTrueCount social_dsp_claim_instrument_s27_truth_table = 1 := by decide
+theorem social_dsp_claim_instrument_s27_truth_table_false_count : booleanFalseCount social_dsp_claim_instrument_s27_truth_table = 3 := by decide
+
+def social_dsp_claim_review_instrument_s27_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [originalDecisionOnClaim, reviewingOriginalOrLaterDecision] =>
+        social_dsp_claim_review_instrument_s27 originalDecisionOnClaim reviewingOriginalOrLaterDecision
+    | _ => false)
+theorem social_dsp_claim_review_instrument_s27_truth_table_row_count : social_dsp_claim_review_instrument_s27_truth_table.length = 4 := by simp [social_dsp_claim_review_instrument_s27_truth_table, booleanAssignments_length]
+theorem social_dsp_claim_review_instrument_s27_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_dsp_claim_review_instrument_s27_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_dsp_claim_review_instrument_s27_truth_table_true_count : booleanTrueCount social_dsp_claim_review_instrument_s27_truth_table = 1 := by decide
+theorem social_dsp_claim_review_instrument_s27_truth_table_false_count : booleanFalseCount social_dsp_claim_review_instrument_s27_truth_table = 3 := by decide
+
+def social_dsp_assessment_instrument_s27_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [receivingPension, qualifyingAssessmentNotice] =>
+        social_dsp_assessment_instrument_s27 receivingPension qualifyingAssessmentNotice
+    | _ => false)
+theorem social_dsp_assessment_instrument_s27_truth_table_row_count : social_dsp_assessment_instrument_s27_truth_table.length = 4 := by simp [social_dsp_assessment_instrument_s27_truth_table, booleanAssignments_length]
+theorem social_dsp_assessment_instrument_s27_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_dsp_assessment_instrument_s27_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_dsp_assessment_instrument_s27_truth_table_true_count : booleanTrueCount social_dsp_assessment_instrument_s27_truth_table = 1 := by decide
+theorem social_dsp_assessment_instrument_s27_truth_table_false_count : booleanFalseCount social_dsp_assessment_instrument_s27_truth_table = 3 := by decide
+
+def social_dsp_assessment_review_instrument_s27_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determinationAfterAssessment, reviewingDeterminationOrLater] =>
+        social_dsp_assessment_review_instrument_s27 determinationAfterAssessment reviewingDeterminationOrLater
+    | _ => false)
+theorem social_dsp_assessment_review_instrument_s27_truth_table_row_count : social_dsp_assessment_review_instrument_s27_truth_table.length = 4 := by simp [social_dsp_assessment_review_instrument_s27_truth_table, booleanAssignments_length]
+theorem social_dsp_assessment_review_instrument_s27_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_dsp_assessment_review_instrument_s27_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_dsp_assessment_review_instrument_s27_truth_table_true_count : booleanTrueCount social_dsp_assessment_review_instrument_s27_truth_table = 1 := by decide
+theorem social_dsp_assessment_review_instrument_s27_truth_table_false_count : booleanFalseCount social_dsp_assessment_review_instrument_s27_truth_table = 3 := by decide
+
+def social_followup_program_s31_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [formerPartIIIFollowUpProgram, memberOfFormerPartIIIClass] =>
+        social_followup_program_s31 formerPartIIIFollowUpProgram memberOfFormerPartIIIClass
+    | _ => false)
+theorem social_followup_program_s31_truth_table_row_count : social_followup_program_s31_truth_table.length = 4 := by simp [social_followup_program_s31_truth_table, booleanAssignments_length]
+theorem social_followup_program_s31_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_followup_program_s31_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_followup_program_s31_truth_table_true_count : booleanTrueCount social_followup_program_s31_truth_table = 3 := by decide
+theorem social_followup_program_s31_truth_table_false_count : booleanFalseCount social_followup_program_s31_truth_table = 1 := by decide
+
+def social_disabled_person_s32_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [permanentlyIncapacitated, incapacityAtLeast85, directImpairmentShareAtLeast50, secretaryWouldSatisfyIfNotEmployed] =>
+        social_disabled_person_s32 permanentlyIncapacitated incapacityAtLeast85 directImpairmentShareAtLeast50 secretaryWouldSatisfyIfNotEmployed
+    | _ => false)
+theorem social_disabled_person_s32_truth_table_row_count : social_disabled_person_s32_truth_table.length = 16 := by simp [social_disabled_person_s32_truth_table, booleanAssignments_length]
+theorem social_disabled_person_s32_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_disabled_person_s32_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_disabled_person_s32_truth_table_true_count : booleanTrueCount social_disabled_person_s32_truth_table = 9 := by decide
+theorem social_disabled_person_s32_truth_table_false_count : booleanFalseCount social_disabled_person_s32_truth_table = 7 := by decide
+
+def social_supported_sheltered_s33_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [formerMinisterApprovedGrant, nonProfitOrganisation, grantRelatesToSupportedEmploymentServices] =>
+        social_supported_sheltered_s33 formerMinisterApprovedGrant nonProfitOrganisation grantRelatesToSupportedEmploymentServices
+    | _ => false)
+theorem social_supported_sheltered_s33_truth_table_row_count : social_supported_sheltered_s33_truth_table.length = 8 := by simp [social_supported_sheltered_s33_truth_table, booleanAssignments_length]
+theorem social_supported_sheltered_s33_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_supported_sheltered_s33_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_supported_sheltered_s33_truth_table_true_count : booleanTrueCount social_supported_sheltered_s33_truth_table = 1 := by decide
+theorem social_supported_sheltered_s33_truth_table_false_count : booleanFalseCount social_supported_sheltered_s33_truth_table = 7 := by decide
+
+def social_sheltered_employment_date_s33_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [employmentOnOrAfter5June1987] =>
+        social_sheltered_employment_date_s33 employmentOnOrAfter5June1987
+    | _ => false)
+theorem social_sheltered_employment_date_s33_truth_table_row_count : social_sheltered_employment_date_s33_truth_table.length = 2 := by simp [social_sheltered_employment_date_s33_truth_table, booleanAssignments_length]
+theorem social_sheltered_employment_date_s33_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_sheltered_employment_date_s33_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_sheltered_employment_date_s33_truth_table_true_count : booleanTrueCount social_sheltered_employment_date_s33_truth_table = 1 := by decide
+theorem social_sheltered_employment_date_s33_truth_table_false_count : booleanFalseCount social_sheltered_employment_date_s33_truth_table = 1 := by decide
+
+def social_major_disaster_s36_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ministerSatisfiedSignificantDisaster, nationalEmergencyDeclarationInForce, eventIsDeclaredEmergency] =>
+        social_major_disaster_s36 ministerSatisfiedSignificantDisaster nationalEmergencyDeclarationInForce eventIsDeclaredEmergency
+    | _ => false)
+theorem social_major_disaster_s36_truth_table_row_count : social_major_disaster_s36_truth_table.length = 8 := by simp [social_major_disaster_s36_truth_table, booleanAssignments_length]
+theorem social_major_disaster_s36_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_major_disaster_s36_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_major_disaster_s36_truth_table_true_count : booleanTrueCount social_major_disaster_s36_truth_table = 5 := by decide
+theorem social_major_disaster_s36_truth_table_false_count : booleanFalseCount social_major_disaster_s36_truth_table = 3 := by decide
+
+def social_disaster_considerations_s36_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [numberAffectedConsidered, unusualNatureOrExtentConsidered] =>
+        social_disaster_considerations_s36 numberAffectedConsidered unusualNatureOrExtentConsidered
+    | _ => false)
+theorem social_disaster_considerations_s36_truth_table_row_count : social_disaster_considerations_s36_truth_table.length = 4 := by simp [social_disaster_considerations_s36_truth_table, booleanAssignments_length]
+theorem social_disaster_considerations_s36_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_disaster_considerations_s36_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_disaster_considerations_s36_truth_table_true_count : booleanTrueCount social_disaster_considerations_s36_truth_table = 1 := by decide
+theorem social_disaster_considerations_s36_truth_table_false_count : booleanFalseCount social_disaster_considerations_s36_truth_table = 3 := by decide
+
+def social_disaster_locations_s36_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [coversAustralianLocation, coversOverseasLocation] =>
+        social_disaster_locations_s36 coversAustralianLocation coversOverseasLocation
+    | _ => false)
+theorem social_disaster_locations_s36_truth_table_row_count : social_disaster_locations_s36_truth_table.length = 4 := by simp [social_disaster_locations_s36_truth_table, booleanAssignments_length]
+theorem social_disaster_locations_s36_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_disaster_locations_s36_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_disaster_locations_s36_truth_table_true_count : booleanTrueCount social_disaster_locations_s36_truth_table = 3 := by decide
+theorem social_disaster_locations_s36_truth_table_false_count : booleanFalseCount social_disaster_locations_s36_truth_table = 1 := by decide
+
+def social_dependent_child_hospital_s37_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [youngPersonMentalHospital, hospitalGovernmentMaintained, hospitalMainlyGovernmentAssisted, reasonableContribution, secretaryDetermines] =>
+        social_dependent_child_hospital_s37 youngPersonMentalHospital hospitalGovernmentMaintained hospitalMainlyGovernmentAssisted reasonableContribution secretaryDetermines
+    | _ => false)
+theorem social_dependent_child_hospital_s37_truth_table_row_count : social_dependent_child_hospital_s37_truth_table.length = 32 := by simp [social_dependent_child_hospital_s37_truth_table, booleanAssignments_length]
+theorem social_dependent_child_hospital_s37_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem social_dependent_child_hospital_s37_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem social_dependent_child_hospital_s37_truth_table_true_count : booleanTrueCount social_dependent_child_hospital_s37_truth_table = 3 := by decide
+theorem social_dependent_child_hospital_s37_truth_table_false_count : booleanFalseCount social_dependent_child_hospital_s37_truth_table = 29 := by decide
+
+def social_sheltered_employment_s32_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [secretarySatisfiedEligibleProviderAndPaidEmployment, secretarySatisfiedAtLeastHalfDisabled] =>
+        social_sheltered_employment_s32 secretarySatisfiedEligibleProviderAndPaidEmployment secretarySatisfiedAtLeastHalfDisabled
+    | _ => false)
+theorem social_sheltered_employment_s32_truth_table_row_count : social_sheltered_employment_s32_truth_table.length = 4 := by simp [social_sheltered_employment_s32_truth_table, booleanAssignments_length]
+theorem social_sheltered_employment_s32_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_sheltered_employment_s32_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_sheltered_employment_s32_truth_table_true_count : booleanTrueCount social_sheltered_employment_s32_truth_table = 1 := by decide
+theorem social_sheltered_employment_s32_truth_table_false_count : booleanFalseCount social_sheltered_employment_s32_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

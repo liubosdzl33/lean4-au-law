@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:13:37.335420+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "36",
+  "provision_key": "v3:fd944938569091d9c397f67ddc80841ea132a99fec9414c02db012d018509dc4",
+  "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 36 Major disaster",
+  "extractor_version": 5,
+  "provision_sha256": "237463a280bf1438f43c1d633b7f141cb2cea4ac68e51773f437d2181133782c",
+  "focus": "1(b)",
+  "focus_span": {
+    "start": 250,
+    "end": 718,
+    "sha256": "eb1e8a0d1f0bf563c12a4097cf75242be903515894a50c8247ab618880550735"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the national emergency declaration route apply? Name the rule disaster_emergency_route.",
+  "usage": {
+    "elapsed_ms": 1669.96,
+    "prompt_sha256": "154d88fe79804a7e8b93b8f41dbf0b143c13e3758504607958c63b43d96a80ff",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 396,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 136308223
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1669.96,
+        "prompt_sha256": "154d88fe79804a7e8b93b8f41dbf0b143c13e3758504607958c63b43d96a80ff",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 396,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 136308223
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "disaster_emergency_route",
+    "meaning": "true means the national emergency declaration is in force and relates to the event",
+    "inputs": [
+      "emergency_declaration_in_force"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "emergency_declaration_in_force",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the relationship between terrorist acts and major disaster determinations",
+      "does not model the National Emergency Declaration Act 2020 definition",
+      "does not model the interaction with subsection 35B"
+    ]
+  },
+  "formula": {
+    "var": "emergency_declaration_in_force"
+  },
+  "evidence_span": {
+    "start": 250,
+    "end": 430,
+    "sha256": "8e9be08e8c053531e0511c22730f226c78e4a9160a2ab753d08baa6803138165"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

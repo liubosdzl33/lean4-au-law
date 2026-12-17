@@ -21762,6 +21762,195 @@
       },
       "expect": "disjoint",
       "interpretation": "For a subsection (4) participant, ordinary lower hour limits do not prohibit declaration."
+    },
+    {
+      "id": "social-32-sheltered-needs-share",
+      "variables": [
+        "secretarySatisfiedEligibleProviderAndPaidEmployment",
+        "secretarySatisfiedAtLeastHalfDisabled"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_sheltered_employment_s32",
+          "inputs": {
+            "secretarySatisfiedAtLeastHalfDisabled": {
+              "var": "secretarySatisfiedAtLeastHalfDisabled"
+            },
+            "secretarySatisfiedEligibleProviderAndPaidEmployment": {
+              "var": "secretarySatisfiedEligibleProviderAndPaidEmployment"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "secretarySatisfiedAtLeastHalfDisabled"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The Secretary must be satisfied that at least half the persons employed at the premises are disabled."
+    },
+    {
+      "id": "social-32-disabled-needs-actual-or-hypothetical",
+      "variables": [
+        "permanentlyIncapacitated",
+        "incapacityAtLeast85",
+        "directImpairmentShareAtLeast50",
+        "secretaryWouldSatisfyIfNotEmployed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_disabled_person_s32",
+          "inputs": {
+            "permanentlyIncapacitated": {
+              "var": "permanentlyIncapacitated"
+            },
+            "incapacityAtLeast85": {
+              "var": "incapacityAtLeast85"
+            },
+            "directImpairmentShareAtLeast50": {
+              "var": "directImpairmentShareAtLeast50"
+            },
+            "secretaryWouldSatisfyIfNotEmployed": {
+              "var": "secretaryWouldSatisfyIfNotEmployed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "permanentlyIncapacitated"
+            }
+          },
+          {
+            "not": {
+              "var": "secretaryWouldSatisfyIfNotEmployed"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The disabled-person definition needs the actual or hypothetical route."
+    },
+    {
+      "id": "social-33-no-pre-cutoff",
+      "variables": [
+        "formerMinisterApprovedGrant",
+        "nonProfitOrganisation",
+        "grantRelatesToSupportedEmploymentServices",
+        "employmentOnOrAfter5June1987"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "social_supported_sheltered_s33",
+              "inputs": {
+                "formerMinisterApprovedGrant": {
+                  "var": "formerMinisterApprovedGrant"
+                },
+                "nonProfitOrganisation": {
+                  "var": "nonProfitOrganisation"
+                },
+                "grantRelatesToSupportedEmploymentServices": {
+                  "var": "grantRelatesToSupportedEmploymentServices"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "social_sheltered_employment_date_s33",
+              "inputs": {
+                "employmentOnOrAfter5June1987": {
+                  "var": "employmentOnOrAfter5June1987"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "employmentOnOrAfter5June1987"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A determination cannot relate to employment before 5 June 1987."
+    },
+    {
+      "id": "social-36-emergency-needs-declaration",
+      "variables": [
+        "ministerSatisfiedSignificantDisaster",
+        "nationalEmergencyDeclarationInForce",
+        "eventIsDeclaredEmergency"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_major_disaster_s36",
+          "inputs": {
+            "ministerSatisfiedSignificantDisaster": {
+              "var": "ministerSatisfiedSignificantDisaster"
+            },
+            "nationalEmergencyDeclarationInForce": {
+              "var": "nationalEmergencyDeclarationInForce"
+            },
+            "eventIsDeclaredEmergency": {
+              "var": "eventIsDeclaredEmergency"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "ministerSatisfiedSignificantDisaster"
+            }
+          },
+          {
+            "not": {
+              "var": "nationalEmergencyDeclarationInForce"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The emergency route requires a declaration in force; the significant-disaster route is independent."
+    },
+    {
+      "id": "social-36-no-mixed-location-determination",
+      "variables": [
+        "coversAustralianLocation",
+        "coversOverseasLocation"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_disaster_locations_s36",
+          "inputs": {
+            "coversAustralianLocation": {
+              "var": "coversAustralianLocation"
+            },
+            "coversOverseasLocation": {
+              "var": "coversOverseasLocation"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "coversAustralianLocation"
+          },
+          {
+            "var": "coversOverseasLocation"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "One determination cannot cover both an Australian and an overseas location."
     }
   ]
 }

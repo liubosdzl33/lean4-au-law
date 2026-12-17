@@ -1,0 +1,19 @@
+{
+  "jobs": [
+    {
+      "name": "social-impairment-36-1b",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:fd944938569091d9c397f67ddc80841ea132a99fec9414c02db012d018509dc4",
+      "focus": "1(b)",
+      "task": "When does the national emergency declaration route apply? Name the rule disaster_emergency_route."
+    },
+    {
+      "name": "social-impairment-37-inmate",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:4482c11369e516fd57f50a33101f1383b09f33e38d7bbd900e9fb33d386e94b1",
+      "focus": "",
+      "task": "Propose only the necessary condition that the young person is an inmate of a mental hospital. Name the rule hospital_inmate_condition."
+    }
+  ],
+  "limits": "Focused retries remain unreviewed."
+}

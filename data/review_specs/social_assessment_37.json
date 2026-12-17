@@ -1,0 +1,57 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "37",
+  "provision_key": "v3:4482c11369e516fd57f50a33101f1383b09f33e38d7bbd900e9fb33d386e94b1",
+  "provision_sha256": "f420e2ce7c7fee42148cf62aedcede77dc87413b59c3a0bf9b252facf073c500",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "37": {
+      "start": 0,
+      "end": 744,
+      "sha256": "f420e2ce7c7fee42148cf62aedcede77dc87413b59c3a0bf9b252facf073c500"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_dependent_child_hospital_s37",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "youngPersonMentalHospital",
+        "hospitalGovernmentMaintained",
+        "hospitalMainlyGovernmentAssisted",
+        "reasonableContribution",
+        "secretaryDetermines"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "youngPersonMentalHospital"
+          },
+          {
+            "or": [
+              {
+                "var": "hospitalGovernmentMaintained"
+              },
+              {
+                "var": "hospitalMainlyGovernmentAssisted"
+              }
+            ]
+          },
+          {
+            "var": "reasonableContribution"
+          },
+          {
+            "var": "secretaryDetermines"
+          }
+        ]
+      },
+      "review_note": "For Part 2.10, the adult is a member of a couple, and the government categories are those in paragraph (b).",
+      "passage_ids": [
+        "37"
+      ]
+    }
+  ]
+}

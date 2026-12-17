@@ -221,6 +221,8 @@ jobs:
           python3 tools/audit_draft_usage.py --batch reports/next_review_v8_drafts.json,reports/candidates/next_review_v8 --output reports/next_review_v8_usage.json --include-reused --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/notices_streams.json --output reports/notices_streams_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/next_review_v9_drafts.json,reports/candidates/next_review_v9 --output reports/next_review_v9_usage.json --include-reused --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/social_impairment.json --output reports/social_impairment_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/social_impairment_checkpoint.json,reports/candidates/social_impairment --batch reports/social_impairment_retry_checkpoint.json,reports/candidates/social_impairment_retry --output reports/social_impairment_usage.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/positions_homes.json --output reports/positions_homes_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/next_review_v10_drafts.json,reports/candidates/next_review_v10 --output reports/next_review_v10_usage.json --include-reused --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/instrument_coverage.json --output reports/instrument_coverage_bindings.json --check

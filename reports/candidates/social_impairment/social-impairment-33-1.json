@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:10:21.014036+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "33",
+  "provision_key": "v3:3309a1596bdbe0e968a6c656c8328924b362de08983d67d5d555b7573aa9638b",
+  "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 33 Approval of sheltered employment—supported employment",
+  "extractor_version": 5,
+  "provision_sha256": "d827bb585458977742e54cf9e386972c2ea8b8dc00b065810fe48b172e241fee",
+  "focus": "1",
+  "focus_span": {
+    "start": 57,
+    "end": 629,
+    "sha256": "bc1dac8823db40c29291fad2fc0118bad858da8d61bde47ac5ed54a77dfdeee8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may supported employment be determined sheltered employment? Name the rule draft_social_impairment_33_1.",
+  "usage": {
+    "elapsed_ms": 2660.98,
+    "prompt_sha256": "cfbde533a73e469dd2f7d3773d84e03ccf2ed662229b16cacec96d6e8675664c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 432,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 134532402
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2660.98,
+        "prompt_sha256": "cfbde533a73e469dd2f7d3773d84e03ccf2ed662229b16cacec96d6e8675664c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 432,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 134532402
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_social_impairment_33_1",
+    "meaning": "true means the paid employment is sheltered employment as per the rule",
+    "inputs": [
+      "minister_approved_grant",
+      "financial_assistance_for_services",
+      "services_meaning_section_7"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_approved_grant",
+          "value": true
+        },
+        {
+          "input": "financial_assistance_for_services",
+          "value": true
+        },
+        {
+          "input": "services_meaning_section_7",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the definition of 'supported employment services' is not modeled",
+      "the meaning of 'sheltered employment' is not fully modeled",
+      "the role of the 'Secretary' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "minister_approved_grant"
+      },
+      {
+        "var": "financial_assistance_for_services"
+      },
+      {
+        "var": "services_meaning_section_7"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 57,
+    "end": 534,
+    "sha256": "7f5c1bff63b2958f02a5b33960b04fdbfd5a6850be9c552f6d687d6f2654e594"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

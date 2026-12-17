@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:45:13.553364+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "366",
+  "provision_key": "v3:2e3b57f9ac91e3a850f239556f165b11f3b7dd77670eb912b23e2d09142216f1",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 366 Time for application",
+  "extractor_version": 5,
+  "provision_sha256": "d1ab6fe19980123036b5fcd412c1ce6370d9504afffddefcbc32bdf93673f8df",
+  "focus": "1",
+  "focus_span": {
+    "start": 25,
+    "end": 210,
+    "sha256": "0695395f6d377469efda3a6a1c08e412eaa7290d5529e371975fb1b3d7393119"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify application time limits.",
+  "usage": {
+    "elapsed_ms": 1442.97,
+    "prompt_sha256": "bcb5111311945b670de8168718256bb44ed0d8fcddb77ef17709015cf0254d2b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 359,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 131,
+    "load_duration_ns": 135669273
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1442.97,
+        "prompt_sha256": "bcb5111311945b670de8168718256bb44ed0d8fcddb77ef17709015cf0254d2b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 359,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 131,
+        "load_duration_ns": 135669273
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "application_time_limits",
+    "meaning": "true means the application was made within the required time period",
+    "inputs": [
+      "notice_given",
+      "time_period_met"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "time_period_met",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "time_period_met",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the specific time period is not modeled",
+      "the FWC's discretion is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "time_period_met"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "time_period_met"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 25,
+    "end": 209,
+    "sha256": "0eec691685e8b0f54e2393d3a305da1261f787a6b9e563b14c03f6e46a0d07e7"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

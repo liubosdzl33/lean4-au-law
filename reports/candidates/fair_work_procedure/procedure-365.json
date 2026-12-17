@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:45:09.444024+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "365",
+  "provision_key": "v3:db4308da8d6163e292b71c89b4b1e3c8aaf11f32e619a532c92a5a5099ff4bde",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 365 Application for the FWC to deal with a dismissal dispute",
+  "extractor_version": 5,
+  "provision_sha256": "308742afac5f557c3d7ece2dc8ac30e648d1722ef5381893bfa50abe6aaca82c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 350,
+    "sha256": "308742afac5f557c3d7ece2dc8ac30e648d1722ef5381893bfa50abe6aaca82c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify who may apply to the FWC for a dismissal dispute.",
+  "usage": {
+    "elapsed_ms": 2229.54,
+    "prompt_sha256": "3110571acd823c97e3f369f2ce5eb090194b307c2dd9113f902f3315d34673a1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 414,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 193,
+    "load_duration_ns": 133006392
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2229.54,
+        "prompt_sha256": "3110571acd823c97e3f369f2ce5eb090194b307c2dd9113f902f3315d34673a1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 414,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 193,
+        "load_duration_ns": 133006392
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_apply_to_fwc",
+    "meaning": "true means the person or industrial association is entitled to apply to the FWC for a dismissal dispute",
+    "inputs": [
+      "person",
+      "industrial_association_entitled",
+      "dismissed_in_contradiction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "person",
+          "value": true
+        },
+        {
+          "input": "industrial_association_entitled",
+          "value": true
+        },
+        {
+          "input": "dismissed_in_contradiction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4, L5",
+    "limitations": [
+      "does not model the specific entitlement of the industrial association to represent",
+      "does not model the exact nature of the dismissal contravention",
+      "does not model the procedural requirements for applying to the FWC"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "person"
+      },
+      {
+        "var": "industrial_association_entitled"
+      },
+      {
+        "var": "dismissed_in_contradiction"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 65,
+    "end": 350,
+    "sha256": "cb00c733d480b42da616272bfe261c430d3f7587e5fd754c2e562728cdfac566"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

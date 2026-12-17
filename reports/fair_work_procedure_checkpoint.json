@@ -1,0 +1,71 @@
+{
+  "updated_at_utc": "2026-12-17T00:45:51.976197+00:00",
+  "jobs_sha256": "d1602614affc4ab5003e255b061c5f5d81ed03cb668a781e6335d8e6262313a3",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "procedure-362-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "54e80269701e7c9363ee8ac98d9e5c55362d3a7b8b4900f9fa2a3eb9fce21467"
+    },
+    {
+      "name": "procedure-363-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/fair_work_procedure/procedure-363-1.fair_work_procedure_checkpoint.d1602614affc.failure.json",
+      "failure_report_sha256": "60424733eb1a86fae5f8ec6c72918a57b7868637fc090308c0b9775366c07d5b"
+    },
+    {
+      "name": "procedure-363-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fea9334d50ce8db804412fd01dbf8f067c37e5e7c6787714d0b0264a06eb134f"
+    },
+    {
+      "name": "procedure-363-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0299bbfff22788f8f56d2a40919c7c3545e9177f53bb8b093bc0171b0ff894ce"
+    },
+    {
+      "name": "procedure-364-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c3175af7b0663aa2abed548a7687b20c3dba068de0bf953c67131c5926948d2d"
+    },
+    {
+      "name": "procedure-365",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6ee00c768e07867c968aec3e6e221a2b3fc4bf781a545cd69c7b9d7c20296102"
+    },
+    {
+      "name": "procedure-366-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e0f9bf688e9d28d0ecfca2f612f06e86d0a1122dcf2ebdb3e952a3f925c3f42c"
+    },
+    {
+      "name": "procedure-366-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/fair_work_procedure/procedure-366-2.fair_work_procedure_checkpoint.d1602614affc.failure.json",
+      "failure_report_sha256": "e93bdc6fd010c2a401117005deebf6348aab98fbe7d2bcfba2f1209340a66a13"
+    },
+    {
+      "name": "procedure-367-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e82b5766940d2e774074411a8890736ab794e76ce8cda2d90c37c0c87c2d235f"
+    },
+    {
+      "name": "procedure-368-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cd3e2d8af4f0a2ce0a7c1046c4e83df8aa9bfed043774ef96c5eb1bac99f6629"
+    },
+    {
+      "name": "procedure-369-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2742b3e7ab2b5b238a4d446b981d903bc3e22f9c859a3b90fb89762ff0966016"
+    },
+    {
+      "name": "procedure-370",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c99bbc48c8569e77a62d406ccbc6f57738bd821eb6afe5355ba3df0dc93dc12c"
+    }
+  ]
+}

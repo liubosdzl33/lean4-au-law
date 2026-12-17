@@ -92,9 +92,9 @@ until checkpoints are transferred back. No automatic network sync is provided.
 ## Expected benefit
 
 The [17 December snapshot](../reports/segment_campaign_estimate.json) recorded
-about 745 first-pass segments per hour on the primary. An equally fast second
-worker with balanced work could reduce the remaining 17,473 segments from
-about 23.5 hours to roughly 12 hours. This is an untested projection.
+about 741 first-pass segments per hour on the primary. An equally fast second
+worker with balanced work could reduce the remaining 17,198 segments from
+about 23.2 hours to roughly 12 hours. This is an untested projection.
 
 Two comparable GPUs can approach twice the aggregate drafting throughput
 when both have independent work. Actual speed depends on source mix, failures,

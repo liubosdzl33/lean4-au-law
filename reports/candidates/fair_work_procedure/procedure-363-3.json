@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:44:51.461293+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "363",
+  "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations",
+  "extractor_version": 5,
+  "provision_sha256": "0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228",
+  "focus": "3",
+  "focus_span": {
+    "start": 1301,
+    "end": 1643,
+    "sha256": "31c883f1c26dadc85ccd8adaa5a04aa2be20156cc055904498fa0fbf3adc4241"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify attribution of state of mind.",
+  "usage": {
+    "elapsed_ms": 2021.78,
+    "prompt_sha256": "f1338d7358e14be01340b7041d3ff23f239bd65f4977410dd06dfaa72d8e19af",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 393,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 191,
+    "load_duration_ns": 133762723
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2021.78,
+        "prompt_sha256": "f1338d7358e14be01340b7041d3ff23f239bd65f4977410dd06dfaa72d8e19af",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 393,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 191,
+        "load_duration_ns": 133762723
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "attribution_of_state_of_mind",
+    "meaning": "true means the state of mind is attributable to the industrial association for the purposes of this Part",
+    "inputs": [
+      "action_taken_by_person_or_group",
+      "person_or_group_has_state_of_mind"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "action_taken_by_person_or_group",
+          "value": true
+        },
+        {
+          "input": "person_or_group_has_state_of_mind",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the definition of 'person' or 'group' in paragraphs (1)(a) to (e)",
+      "does not model the definition of 'state of mind'",
+      "does not model the context of 'particular action'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "action_taken_by_person_or_group"
+      },
+      {
+        "var": "person_or_group_has_state_of_mind"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1301,
+    "end": 1642,
+    "sha256": "8f7ec14dea09ab92f4d827c3e3ad0cb4e1401782a3a07e187211c6555ad1d8d5"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

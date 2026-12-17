@@ -9650,6 +9650,561 @@ theorem fw_reason_third_party_depends_on_for_benefit :
 theorem fw_reason_third_party_rejecting_assignment :
     fw_reason_third_party false false = false := rfl
 
+/- Reviewed on 2026-12-17. The first person is taken to contravene where they advise, encourage, incite or act with coercive intent for a reason, and the second person acting for that reason would contravene. Section 550 is not limited.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 362 Advising, encouraging, inciting or coercing action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cf37729a86903de6bc723eb1f4a146de5e95c4b736b97631e21aa9e6dabdfe08. -/
+def fw_proc_advised_action (first_reason advice_encouragement_inciting coercive_action_with_intent hypothetical_contravention : Bool) : Bool :=
+  (first_reason && (advice_encouragement_inciting || coercive_action_with_intent) && hypothetical_contravention)
+theorem fw_proc_advised_action_satisfying_assignment :
+    fw_proc_advised_action true false true true = true := rfl
+theorem fw_proc_advised_action_depends_on_first_reason :
+    (fw_proc_advised_action false false true true = false) ∧
+      fw_proc_advised_action true false true true = true := by constructor <;> rfl
+theorem fw_proc_advised_action_depends_on_advice_encouragement_inciting :
+    (fw_proc_advised_action true false false true = false) ∧
+      fw_proc_advised_action true true false true = true := by constructor <;> rfl
+theorem fw_proc_advised_action_depends_on_coercive_action_with_intent :
+    (fw_proc_advised_action true false false true = false) ∧
+      fw_proc_advised_action true false true true = true := by constructor <;> rfl
+theorem fw_proc_advised_action_depends_on_hypothetical_contravention :
+    (fw_proc_advised_action true false true false = false) ∧
+      fw_proc_advised_action true false true true = true := by constructor <;> rfl
+theorem fw_proc_advised_action_rejecting_assignment :
+    fw_proc_advised_action false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(c) covers a member or group authorised by the rules, committee, or officer or agent acting in that capacity.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228. -/
+def fw_proc_authorised_member (member_or_group rules_authorise committee_authorises officer_agent_authorises_in_capacity : Bool) : Bool :=
+  (member_or_group && (rules_authorise || committee_authorises || officer_agent_authorises_in_capacity))
+theorem fw_proc_authorised_member_satisfying_assignment :
+    fw_proc_authorised_member true false false true = true := rfl
+theorem fw_proc_authorised_member_depends_on_member_or_group :
+    (fw_proc_authorised_member false false false true = false) ∧
+      fw_proc_authorised_member true false false true = true := by constructor <;> rfl
+theorem fw_proc_authorised_member_depends_on_rules_authorise :
+    (fw_proc_authorised_member true false false false = false) ∧
+      fw_proc_authorised_member true true false false = true := by constructor <;> rfl
+theorem fw_proc_authorised_member_depends_on_committee_authorises :
+    (fw_proc_authorised_member true false false false = false) ∧
+      fw_proc_authorised_member true false true false = true := by constructor <;> rfl
+theorem fw_proc_authorised_member_depends_on_officer_agent_authorises_in_capacity :
+    (fw_proc_authorised_member true false false false = false) ∧
+      fw_proc_authorised_member true false false true = true := by constructor <;> rfl
+theorem fw_proc_authorised_member_rejecting_assignment :
+    fw_proc_authorised_member false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraphs (1)(c) and (d) alone are displaced by all reasonable preventive steps under (2). The other branches remain available.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228. -/
+def fw_proc_association_action (committee officer_agent_capacity authorised_member representative_capacity unincorp_no_committee_member reasonable_steps : Bool) : Bool :=
+  (committee || officer_agent_capacity || unincorp_no_committee_member || ((authorised_member || representative_capacity) && (!reasonable_steps)))
+theorem fw_proc_association_action_satisfying_assignment :
+    fw_proc_association_action false false false false true false = true := rfl
+theorem fw_proc_association_action_depends_on_committee :
+    (fw_proc_association_action false false false false false false = false) ∧
+      fw_proc_association_action true false false false false false = true := by constructor <;> rfl
+theorem fw_proc_association_action_depends_on_officer_agent_capacity :
+    (fw_proc_association_action false false false false false false = false) ∧
+      fw_proc_association_action false true false false false false = true := by constructor <;> rfl
+theorem fw_proc_association_action_depends_on_authorised_member :
+    (fw_proc_association_action false false false false false false = false) ∧
+      fw_proc_association_action false false true false false false = true := by constructor <;> rfl
+theorem fw_proc_association_action_depends_on_representative_capacity :
+    (fw_proc_association_action false false false false false false = false) ∧
+      fw_proc_association_action false false false true false false = true := by constructor <;> rfl
+theorem fw_proc_association_action_depends_on_unincorp_no_committee_member :
+    (fw_proc_association_action false false false false false false = false) ∧
+      fw_proc_association_action false false false false true false = true := by constructor <;> rfl
+theorem fw_proc_association_action_depends_on_reasonable_steps :
+    (fw_proc_association_action false false false true false false = true) ∧
+      fw_proc_association_action false false false true false true = false := by constructor <;> rfl
+theorem fw_proc_association_action_rejecting_assignment :
+    fw_proc_association_action false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. All reasonable steps to prevent the action must be taken by the committee, a person authorised by it, or an officer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228. -/
+def fw_proc_preventive_steps (committee_steps authorised_person_steps officer_steps : Bool) : Bool :=
+  (committee_steps || authorised_person_steps || officer_steps)
+theorem fw_proc_preventive_steps_satisfying_assignment :
+    fw_proc_preventive_steps false false true = true := rfl
+theorem fw_proc_preventive_steps_depends_on_committee_steps :
+    (fw_proc_preventive_steps false false false = false) ∧
+      fw_proc_preventive_steps true false false = true := by constructor <;> rfl
+theorem fw_proc_preventive_steps_depends_on_authorised_person_steps :
+    (fw_proc_preventive_steps false false false = false) ∧
+      fw_proc_preventive_steps false true false = true := by constructor <;> rfl
+theorem fw_proc_preventive_steps_depends_on_officer_steps :
+    (fw_proc_preventive_steps false false false = false) ∧
+      fw_proc_preventive_steps false false true = true := by constructor <;> rfl
+theorem fw_proc_preventive_steps_rejecting_assignment :
+    fw_proc_preventive_steps false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For state of mind, it suffices that a person or group referred to in (1) took the action and that person or a group member had the state of mind.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228. -/
+def fw_proc_association_mind (covered_actor actor_or_group_member_state : Bool) : Bool :=
+  (covered_actor && actor_or_group_member_state)
+theorem fw_proc_association_mind_satisfying_assignment :
+    fw_proc_association_mind true true = true := rfl
+theorem fw_proc_association_mind_depends_on_covered_actor :
+    (fw_proc_association_mind false true = false) ∧
+      fw_proc_association_mind true true = true := by constructor <;> rfl
+theorem fw_proc_association_mind_depends_on_actor_or_group_member_state :
+    (fw_proc_association_mind true false = false) ∧
+      fw_proc_association_mind true true = true := by constructor <;> rfl
+theorem fw_proc_association_mind_rejecting_assignment :
+    fw_proc_association_mind false false = false := rfl
+
+/- Reviewed on 2026-12-17. For Part 3-1, person includes an unincorporated industrial association.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 364 Unincorporated industrial associations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc148b7be814e41198eba362768ee2c20cf81415d9eadb1c44c20aa364efa23c. -/
+def fw_proc_unincorp_person (unincorporated_association : Bool) : Bool :=
+  unincorporated_association
+theorem fw_proc_unincorp_person_satisfying_assignment :
+    fw_proc_unincorp_person true = true := rfl
+theorem fw_proc_unincorp_person_depends_on_unincorporated_association :
+    (fw_proc_unincorp_person false = false) ∧
+      fw_proc_unincorp_person true = true := by constructor <;> rfl
+theorem fw_proc_unincorp_person_rejecting_assignment :
+    fw_proc_unincorp_person false = false := rfl
+
+/- Reviewed on 2026-12-17. Each member, officer or agent who took or took part in the action with the relevant state of mind is taken to have committed the contravention.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 364 Unincorporated industrial associations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc148b7be814e41198eba362768ee2c20cf81415d9eadb1c44c20aa364efa23c. -/
+def fw_proc_individual_liability (otherwise_association_contravention member_officer_agent took_part relevant_state : Bool) : Bool :=
+  (otherwise_association_contravention && member_officer_agent && took_part && relevant_state)
+theorem fw_proc_individual_liability_satisfying_assignment :
+    fw_proc_individual_liability true true true true = true := rfl
+theorem fw_proc_individual_liability_depends_on_otherwise_association_contravention :
+    (fw_proc_individual_liability false true true true = false) ∧
+      fw_proc_individual_liability true true true true = true := by constructor <;> rfl
+theorem fw_proc_individual_liability_depends_on_member_officer_agent :
+    (fw_proc_individual_liability true false true true = false) ∧
+      fw_proc_individual_liability true true true true = true := by constructor <;> rfl
+theorem fw_proc_individual_liability_depends_on_took_part :
+    (fw_proc_individual_liability true true false true = false) ∧
+      fw_proc_individual_liability true true true true = true := by constructor <;> rfl
+theorem fw_proc_individual_liability_depends_on_relevant_state :
+    (fw_proc_individual_liability true true true false = false) ∧
+      fw_proc_individual_liability true true true true = true := by constructor <;> rfl
+theorem fw_proc_individual_liability_rejecting_assignment :
+    fw_proc_individual_liability false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The person or an industrial association entitled to represent their industrial interests may apply to the FWC alleging dismissal in contravention of Part 3-1.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 365 Application for the FWC to deal with a dismissal dispute.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 308742afac5f557c3d7ece2dc8ac30e648d1722ef5381893bfa50abe6aaca82c. -/
+def fw_proc_application (person_alleges association_entitled_alleges : Bool) : Bool :=
+  (person_alleges || association_entitled_alleges)
+theorem fw_proc_application_satisfying_assignment :
+    fw_proc_application false true = true := rfl
+theorem fw_proc_application_depends_on_person_alleges :
+    (fw_proc_application false false = false) ∧
+      fw_proc_application true false = true := by constructor <;> rfl
+theorem fw_proc_application_depends_on_association_entitled_alleges :
+    (fw_proc_application false false = false) ∧
+      fw_proc_application false true = true := by constructor <;> rfl
+theorem fw_proc_application_rejecting_assignment :
+    fw_proc_application false false = false := rfl
+
+/- Reviewed on 2026-12-17. The ordinary application period is 21 days after the alleged dismissal took effect.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 366 Time for application / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d1ab6fe19980123036b5fcd412c1ce6370d9504afffddefcbc32bdf93673f8df. -/
+/-- The source amount is expressed in days. -/
+def fw_proc_application_days : Nat := 21
+theorem fw_proc_application_days_equals_21 : fw_proc_application_days = 21 := rfl
+
+/- Reviewed on 2026-12-17. The FWC may allow a further period if satisfied of exceptional circumstances after considering the listed matters.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 366 Time for application / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d1ab6fe19980123036b5fcd412c1ce6370d9504afffddefcbc32bdf93673f8df. -/
+def fw_proc_extension_power (exceptional_circumstances : Bool) : Bool :=
+  exceptional_circumstances
+theorem fw_proc_extension_power_satisfying_assignment :
+    fw_proc_extension_power true = true := rfl
+theorem fw_proc_extension_power_depends_on_exceptional_circumstances :
+    (fw_proc_extension_power false = false) ∧
+      fw_proc_extension_power true = true := by constructor <;> rfl
+theorem fw_proc_extension_power_rejecting_assignment :
+    fw_proc_extension_power false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC takes into account all five matters in determining exceptional circumstances.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 366 Time for application / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d1ab6fe19980123036b5fcd412c1ce6370d9504afffddefcbc32bdf93673f8df. -/
+def fw_proc_extension_considerations (reason_delay_considered disputing_actions_considered prejudice_considered merits_considered fairness_considered : Bool) : Bool :=
+  (reason_delay_considered && disputing_actions_considered && prejudice_considered && merits_considered && fairness_considered)
+theorem fw_proc_extension_considerations_satisfying_assignment :
+    fw_proc_extension_considerations true true true true true = true := rfl
+theorem fw_proc_extension_considerations_depends_on_reason_delay_considered :
+    (fw_proc_extension_considerations false true true true true = false) ∧
+      fw_proc_extension_considerations true true true true true = true := by constructor <;> rfl
+theorem fw_proc_extension_considerations_depends_on_disputing_actions_considered :
+    (fw_proc_extension_considerations true false true true true = false) ∧
+      fw_proc_extension_considerations true true true true true = true := by constructor <;> rfl
+theorem fw_proc_extension_considerations_depends_on_prejudice_considered :
+    (fw_proc_extension_considerations true true false true true = false) ∧
+      fw_proc_extension_considerations true true true true true = true := by constructor <;> rfl
+theorem fw_proc_extension_considerations_depends_on_merits_considered :
+    (fw_proc_extension_considerations true true true false true = false) ∧
+      fw_proc_extension_considerations true true true true true = true := by constructor <;> rfl
+theorem fw_proc_extension_considerations_depends_on_fairness_considered :
+    (fw_proc_extension_considerations true true true true false = false) ∧
+      fw_proc_extension_considerations true true true true true = true := by constructor <;> rfl
+theorem fw_proc_extension_considerations_rejecting_assignment :
+    fw_proc_extension_considerations false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An application must be accompanied by any prescribed fee. Fee satisfaction includes a valid applicable waiver under the regulations.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 367 Application fees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 53ed17e23cb688295c1be9b4f644193b2eb09ef36d224fc93d643fb6a5c7835f. -/
+def fw_proc_fee_compliance (fee_prescribed fee_satisfied : Bool) : Bool :=
+  ((!fee_prescribed) || fee_satisfied)
+theorem fw_proc_fee_compliance_satisfying_assignment :
+    fw_proc_fee_compliance false false = true := rfl
+theorem fw_proc_fee_compliance_depends_on_fee_prescribed :
+    (fw_proc_fee_compliance false false = true) ∧
+      fw_proc_fee_compliance true false = false := by constructor <;> rfl
+theorem fw_proc_fee_compliance_depends_on_fee_satisfied :
+    (fw_proc_fee_compliance true false = false) ∧
+      fw_proc_fee_compliance true true = true := by constructor <;> rfl
+theorem fw_proc_fee_compliance_rejecting_assignment :
+    fw_proc_fee_compliance true false = false := rfl
+
+/- Reviewed on 2026-12-17. Regulations may prescribe a fee, indexing method, and circumstances for full or partial waiver or refund.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 367 Application fees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 53ed17e23cb688295c1be9b4f644193b2eb09ef36d224fc93d643fb6a5c7835f. -/
+def fw_proc_fee_regulation_scope (fee_for_365 indexing_method waiver_or_refund : Bool) : Bool :=
+  (fee_for_365 || indexing_method || waiver_or_refund)
+theorem fw_proc_fee_regulation_scope_satisfying_assignment :
+    fw_proc_fee_regulation_scope false false true = true := rfl
+theorem fw_proc_fee_regulation_scope_depends_on_fee_for_365 :
+    (fw_proc_fee_regulation_scope false false false = false) ∧
+      fw_proc_fee_regulation_scope true false false = true := by constructor <;> rfl
+theorem fw_proc_fee_regulation_scope_depends_on_indexing_method :
+    (fw_proc_fee_regulation_scope false false false = false) ∧
+      fw_proc_fee_regulation_scope false true false = true := by constructor <;> rfl
+theorem fw_proc_fee_regulation_scope_depends_on_waiver_or_refund :
+    (fw_proc_fee_regulation_scope false false false = false) ∧
+      fw_proc_fee_regulation_scope false false true = true := by constructor <;> rfl
+theorem fw_proc_fee_regulation_scope_rejecting_assignment :
+    fw_proc_fee_regulation_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-17. On a section 365 application the FWC must deal with the dispute other than by arbitration.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640. -/
+def fw_proc_deal_dispute (application_365 : Bool) : Bool :=
+  application_365
+theorem fw_proc_deal_dispute_satisfying_assignment :
+    fw_proc_deal_dispute true = true := rfl
+theorem fw_proc_deal_dispute_depends_on_application_365 :
+    (fw_proc_deal_dispute false = false) ∧
+      fw_proc_deal_dispute true = true := by constructor <;> rfl
+theorem fw_proc_deal_dispute_rejecting_assignment :
+    fw_proc_deal_dispute false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC need not determine whether the person was dismissed to commence dealing with the dispute.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640. -/
+def fw_proc_commence_without_dismissal_finding (application_365 : Bool) : Bool :=
+  application_365
+theorem fw_proc_commence_without_dismissal_finding_satisfying_assignment :
+    fw_proc_commence_without_dismissal_finding true = true := rfl
+theorem fw_proc_commence_without_dismissal_finding_depends_on_application_365 :
+    (fw_proc_commence_without_dismissal_finding false = false) ∧
+      fw_proc_commence_without_dismissal_finding true = true := by constructor <;> rfl
+theorem fw_proc_commence_without_dismissal_finding_rejecting_assignment :
+    fw_proc_commence_without_dismissal_finding false = false := rfl
+
+/- Reviewed on 2026-12-17. A conference for dealing with the dispute other than by arbitration must be private despite 592(3).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640. -/
+def fw_proc_private_conference (conference_non_arbitral : Bool) : Bool :=
+  conference_non_arbitral
+theorem fw_proc_private_conference_satisfying_assignment :
+    fw_proc_private_conference true = true := rfl
+theorem fw_proc_private_conference_depends_on_conference_non_arbitral :
+    (fw_proc_private_conference false = false) ∧
+      fw_proc_private_conference true = true := by constructor <;> rfl
+theorem fw_proc_private_conference_rejecting_assignment :
+    fw_proc_private_conference false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC must issue a certificate when satisfied all reasonable attempts to resolve the dispute other than by arbitration have been or are likely to be unsuccessful.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640. -/
+def fw_proc_certificate (fwc_satisfied_reasonable_attempts_unsuccessful_or_likely : Bool) : Bool :=
+  fwc_satisfied_reasonable_attempts_unsuccessful_or_likely
+theorem fw_proc_certificate_satisfying_assignment :
+    fw_proc_certificate true = true := rfl
+theorem fw_proc_certificate_depends_on_fwc_satisfied_reasonable_attempts_unsuccessful_or_likely :
+    (fw_proc_certificate false = false) ∧
+      fw_proc_certificate true = true := by constructor <;> rfl
+theorem fw_proc_certificate_rejecting_assignment :
+    fw_proc_certificate false = false := rfl
+
+/- Reviewed on 2026-12-17. Where the certificate condition applies, the FWC must advise the parties if, taking all materials into account, it considers arbitration or a general protections court application would lack reasonable prospects of success.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640. -/
+def fw_proc_advice (certificate_condition considers_all_materials arbitration_no_prospect court_no_prospect : Bool) : Bool :=
+  (certificate_condition && considers_all_materials && (arbitration_no_prospect || court_no_prospect))
+theorem fw_proc_advice_satisfying_assignment :
+    fw_proc_advice true true false true = true := rfl
+theorem fw_proc_advice_depends_on_certificate_condition :
+    (fw_proc_advice false true false true = false) ∧
+      fw_proc_advice true true false true = true := by constructor <;> rfl
+theorem fw_proc_advice_depends_on_considers_all_materials :
+    (fw_proc_advice true false false true = false) ∧
+      fw_proc_advice true true false true = true := by constructor <;> rfl
+theorem fw_proc_advice_depends_on_arbitration_no_prospect :
+    (fw_proc_advice true true false false = false) ∧
+      fw_proc_advice true true true false = true := by constructor <;> rfl
+theorem fw_proc_advice_depends_on_court_no_prospect :
+    (fw_proc_advice true true false false = false) ∧
+      fw_proc_advice true true false true = true := by constructor <;> rfl
+theorem fw_proc_advice_rejecting_assignment :
+    fw_proc_advice false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A general protections court application seeks orders in relation to a Part 3-1 contravention under Division 2 of Part 4-1.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640. -/
+def fw_proc_court_application_definition (court division_2_part_4_1 orders_part_3_1 : Bool) : Bool :=
+  (court && division_2_part_4_1 && orders_part_3_1)
+theorem fw_proc_court_application_definition_satisfying_assignment :
+    fw_proc_court_application_definition true true true = true := rfl
+theorem fw_proc_court_application_definition_depends_on_court :
+    (fw_proc_court_application_definition false true true = false) ∧
+      fw_proc_court_application_definition true true true = true := by constructor <;> rfl
+theorem fw_proc_court_application_definition_depends_on_division_2_part_4_1 :
+    (fw_proc_court_application_definition true false true = false) ∧
+      fw_proc_court_application_definition true true true = true := by constructor <;> rfl
+theorem fw_proc_court_application_definition_depends_on_orders_part_3_1 :
+    (fw_proc_court_application_definition true true false = false) ∧
+      fw_proc_court_application_definition true true true = true := by constructor <;> rfl
+theorem fw_proc_court_application_definition_rejecting_assignment :
+    fw_proc_court_application_definition false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The notification period is 14 days after the day the certificate is issued, subject to an allowed further period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4. -/
+/-- The source amount is expressed in days. -/
+def fw_proc_arbitration_days : Nat := 14
+theorem fw_proc_arbitration_days_equals_14 : fw_proc_arbitration_days = 14 := rfl
+
+/- Reviewed on 2026-12-17. Arbitration requires the 368(3)(a) certificate, parties’ notification of agreement, timely or validly extended notification compliant with procedural rules, and no application of sections 726, 728, 729, 730, 731 or 732.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4. -/
+def fw_proc_arbitration_scope (certificate parties_agree_notify notification_timely_or_allowed procedural_requirements no_multiple_bar : Bool) : Bool :=
+  (certificate && parties_agree_notify && notification_timely_or_allowed && procedural_requirements && no_multiple_bar)
+theorem fw_proc_arbitration_scope_satisfying_assignment :
+    fw_proc_arbitration_scope true true true true true = true := rfl
+theorem fw_proc_arbitration_scope_depends_on_certificate :
+    (fw_proc_arbitration_scope false true true true true = false) ∧
+      fw_proc_arbitration_scope true true true true true = true := by constructor <;> rfl
+theorem fw_proc_arbitration_scope_depends_on_parties_agree_notify :
+    (fw_proc_arbitration_scope true false true true true = false) ∧
+      fw_proc_arbitration_scope true true true true true = true := by constructor <;> rfl
+theorem fw_proc_arbitration_scope_depends_on_notification_timely_or_allowed :
+    (fw_proc_arbitration_scope true true false true true = false) ∧
+      fw_proc_arbitration_scope true true true true true = true := by constructor <;> rfl
+theorem fw_proc_arbitration_scope_depends_on_procedural_requirements :
+    (fw_proc_arbitration_scope true true true false true = false) ∧
+      fw_proc_arbitration_scope true true true true true = true := by constructor <;> rfl
+theorem fw_proc_arbitration_scope_depends_on_no_multiple_bar :
+    (fw_proc_arbitration_scope true true true true false = false) ∧
+      fw_proc_arbitration_scope true true true true true = true := by constructor <;> rfl
+theorem fw_proc_arbitration_scope_rejecting_assignment :
+    fw_proc_arbitration_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An extended notification period must be allowed on an application made during or after the 14 days.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4. -/
+def fw_proc_extension_notification (fwc_allowed_period notification_within_period application_during_or_after_window : Bool) : Bool :=
+  (fwc_allowed_period && notification_within_period && application_during_or_after_window)
+theorem fw_proc_extension_notification_satisfying_assignment :
+    fw_proc_extension_notification true true true = true := rfl
+theorem fw_proc_extension_notification_depends_on_fwc_allowed_period :
+    (fw_proc_extension_notification false true true = false) ∧
+      fw_proc_extension_notification true true true = true := by constructor <;> rfl
+theorem fw_proc_extension_notification_depends_on_notification_within_period :
+    (fw_proc_extension_notification true false true = false) ∧
+      fw_proc_extension_notification true true true = true := by constructor <;> rfl
+theorem fw_proc_extension_notification_depends_on_application_during_or_after_window :
+    (fw_proc_extension_notification true true false = false) ∧
+      fw_proc_extension_notification true true true = true := by constructor <;> rfl
+theorem fw_proc_extension_notification_rejecting_assignment :
+    fw_proc_extension_notification false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A person bound by an order under subsection (2) must not contravene a term of it.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4. -/
+def fw_proc_order_breach (person_bound contravenes_order_term : Bool) : Bool :=
+  (person_bound && contravenes_order_term)
+theorem fw_proc_order_breach_satisfying_assignment :
+    fw_proc_order_breach true true = true := rfl
+theorem fw_proc_order_breach_depends_on_person_bound :
+    (fw_proc_order_breach false true = false) ∧
+      fw_proc_order_breach true true = true := by constructor <;> rfl
+theorem fw_proc_order_breach_depends_on_contravenes_order_term :
+    (fw_proc_order_breach true false = false) ∧
+      fw_proc_order_breach true true = true := by constructor <;> rfl
+theorem fw_proc_order_breach_rejecting_assignment :
+    fw_proc_order_breach false false = false := rfl
+
+/- Reviewed on 2026-12-17. An eligible person must not make a general protections court application unless it includes an interim injunction or the certificate and timely or allowed application conditions are met. Other statutory bars remain separate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 370 Taking a dismissal dispute to court.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a776f5aad4f87bb6e72888aa1297039b04b0d8faf56bef7c8ea3aaf40d0c1877. -/
+def fw_proc_court_bar (entitled_365 interim_injunction certificate court_timely_or_allowed : Bool) : Bool :=
+  (entitled_365 && (!interim_injunction) && ((!certificate) || (!court_timely_or_allowed)))
+theorem fw_proc_court_bar_satisfying_assignment :
+    fw_proc_court_bar true false false false = true := rfl
+theorem fw_proc_court_bar_depends_on_entitled_365 :
+    (fw_proc_court_bar false false false false = false) ∧
+      fw_proc_court_bar true false false false = true := by constructor <;> rfl
+theorem fw_proc_court_bar_depends_on_interim_injunction :
+    (fw_proc_court_bar true false false false = true) ∧
+      fw_proc_court_bar true true false false = false := by constructor <;> rfl
+theorem fw_proc_court_bar_depends_on_certificate :
+    (fw_proc_court_bar true false false true = true) ∧
+      fw_proc_court_bar true false true true = false := by constructor <;> rfl
+theorem fw_proc_court_bar_depends_on_court_timely_or_allowed :
+    (fw_proc_court_bar true false true false = true) ∧
+      fw_proc_court_bar true false true true = false := by constructor <;> rfl
+theorem fw_proc_court_bar_rejecting_assignment :
+    fw_proc_court_bar false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A general protections court application must be made within 14 days after the certificate day unless the court allows a further period on an application during or after those days.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 370 Taking a dismissal dispute to court.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a776f5aad4f87bb6e72888aa1297039b04b0d8faf56bef7c8ea3aaf40d0c1877. -/
+/-- The source amount is expressed in days. -/
+def fw_proc_court_days : Nat := 14
+theorem fw_proc_court_days_equals_14 : fw_proc_court_days = 14 := rfl
+
+/- Reviewed on 2026-12-17. Section 370 permits an interim injunction application or an application following a certificate within the ordinary or court-allowed period. Other statutory bars remain applicable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 370 Taking a dismissal dispute to court.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a776f5aad4f87bb6e72888aa1297039b04b0d8faf56bef7c8ea3aaf40d0c1877. -/
+def fw_proc_court_exception (interim_injunction certificate court_timely_or_allowed : Bool) : Bool :=
+  (interim_injunction || (certificate && court_timely_or_allowed))
+theorem fw_proc_court_exception_satisfying_assignment :
+    fw_proc_court_exception false true true = true := rfl
+theorem fw_proc_court_exception_depends_on_interim_injunction :
+    (fw_proc_court_exception false false false = false) ∧
+      fw_proc_court_exception true false false = true := by constructor <;> rfl
+theorem fw_proc_court_exception_depends_on_certificate :
+    (fw_proc_court_exception false false true = false) ∧
+      fw_proc_court_exception false true true = true := by constructor <;> rfl
+theorem fw_proc_court_exception_depends_on_court_timely_or_allowed :
+    (fw_proc_court_exception false true false = false) ∧
+      fw_proc_court_exception false true true = true := by constructor <;> rfl
+theorem fw_proc_court_exception_rejecting_assignment :
+    fw_proc_court_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 369(1)(d) requires that sections 726, 728, 729, 730, 731 and 732 do not apply. Their application is supplied separately.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4. -/
+def fw_proc_no_multiple_bar (section726 section728 section729 section730 section731 section732 : Bool) : Bool :=
+  (!(section726 || section728 || section729 || section730 || section731 || section732))
+theorem fw_proc_no_multiple_bar_satisfying_assignment :
+    fw_proc_no_multiple_bar false false false false false false = true := rfl
+theorem fw_proc_no_multiple_bar_depends_on_section726 :
+    (fw_proc_no_multiple_bar false false false false false false = true) ∧
+      fw_proc_no_multiple_bar true false false false false false = false := by constructor <;> rfl
+theorem fw_proc_no_multiple_bar_depends_on_section728 :
+    (fw_proc_no_multiple_bar false false false false false false = true) ∧
+      fw_proc_no_multiple_bar false true false false false false = false := by constructor <;> rfl
+theorem fw_proc_no_multiple_bar_depends_on_section729 :
+    (fw_proc_no_multiple_bar false false false false false false = true) ∧
+      fw_proc_no_multiple_bar false false true false false false = false := by constructor <;> rfl
+theorem fw_proc_no_multiple_bar_depends_on_section730 :
+    (fw_proc_no_multiple_bar false false false false false false = true) ∧
+      fw_proc_no_multiple_bar false false false true false false = false := by constructor <;> rfl
+theorem fw_proc_no_multiple_bar_depends_on_section731 :
+    (fw_proc_no_multiple_bar false false false false false false = true) ∧
+      fw_proc_no_multiple_bar false false false false true false = false := by constructor <;> rfl
+theorem fw_proc_no_multiple_bar_depends_on_section732 :
+    (fw_proc_no_multiple_bar false false false false false false = true) ∧
+      fw_proc_no_multiple_bar false false false false false true = false := by constructor <;> rfl
+theorem fw_proc_no_multiple_bar_rejecting_assignment :
+    fw_proc_no_multiple_bar false false false false false true = false := rfl
+
+/- Reviewed on 2026-12-17. The listed orders include reinstatement, compensation, lost remuneration, continuity of employment and continuous service. The list is inclusive.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4. -/
+def fw_proc_listed_order (reinstatement compensation lost_remuneration continuity_employment continuous_service : Bool) : Bool :=
+  (reinstatement || compensation || lost_remuneration || continuity_employment || continuous_service)
+theorem fw_proc_listed_order_satisfying_assignment :
+    fw_proc_listed_order false false false false true = true := rfl
+theorem fw_proc_listed_order_depends_on_reinstatement :
+    (fw_proc_listed_order false false false false false = false) ∧
+      fw_proc_listed_order true false false false false = true := by constructor <;> rfl
+theorem fw_proc_listed_order_depends_on_compensation :
+    (fw_proc_listed_order false false false false false = false) ∧
+      fw_proc_listed_order false true false false false = true := by constructor <;> rfl
+theorem fw_proc_listed_order_depends_on_lost_remuneration :
+    (fw_proc_listed_order false false false false false = false) ∧
+      fw_proc_listed_order false false true false false = true := by constructor <;> rfl
+theorem fw_proc_listed_order_depends_on_continuity_employment :
+    (fw_proc_listed_order false false false false false = false) ∧
+      fw_proc_listed_order false false false true false = true := by constructor <;> rfl
+theorem fw_proc_listed_order_depends_on_continuous_service :
+    (fw_proc_listed_order false false false false false = false) ∧
+      fw_proc_listed_order false false false false true = true := by constructor <;> rfl
+theorem fw_proc_listed_order_rejecting_assignment :
+    fw_proc_listed_order false false false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -15109,5 +15664,305 @@ theorem fw_reason_third_party_input_assignments_are_distinct : (booleanAssignmen
 theorem fw_reason_third_party_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fw_reason_third_party_truth_table_true_count : booleanTrueCount fw_reason_third_party_truth_table = 1 := by decide
 theorem fw_reason_third_party_truth_table_false_count : booleanFalseCount fw_reason_third_party_truth_table = 3 := by decide
+
+def fw_proc_advised_action_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [first_reason, advice_encouragement_inciting, coercive_action_with_intent, hypothetical_contravention] =>
+        fw_proc_advised_action first_reason advice_encouragement_inciting coercive_action_with_intent hypothetical_contravention
+    | _ => false)
+theorem fw_proc_advised_action_truth_table_row_count : fw_proc_advised_action_truth_table.length = 16 := by simp [fw_proc_advised_action_truth_table, booleanAssignments_length]
+theorem fw_proc_advised_action_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_proc_advised_action_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_proc_advised_action_truth_table_true_count : booleanTrueCount fw_proc_advised_action_truth_table = 3 := by decide
+theorem fw_proc_advised_action_truth_table_false_count : booleanFalseCount fw_proc_advised_action_truth_table = 13 := by decide
+
+def fw_proc_authorised_member_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [member_or_group, rules_authorise, committee_authorises, officer_agent_authorises_in_capacity] =>
+        fw_proc_authorised_member member_or_group rules_authorise committee_authorises officer_agent_authorises_in_capacity
+    | _ => false)
+theorem fw_proc_authorised_member_truth_table_row_count : fw_proc_authorised_member_truth_table.length = 16 := by simp [fw_proc_authorised_member_truth_table, booleanAssignments_length]
+theorem fw_proc_authorised_member_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_proc_authorised_member_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_proc_authorised_member_truth_table_true_count : booleanTrueCount fw_proc_authorised_member_truth_table = 7 := by decide
+theorem fw_proc_authorised_member_truth_table_false_count : booleanFalseCount fw_proc_authorised_member_truth_table = 9 := by decide
+
+def fw_proc_association_action_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [committee, officer_agent_capacity, authorised_member, representative_capacity, unincorp_no_committee_member, reasonable_steps] =>
+        fw_proc_association_action committee officer_agent_capacity authorised_member representative_capacity unincorp_no_committee_member reasonable_steps
+    | _ => false)
+theorem fw_proc_association_action_truth_table_row_count : fw_proc_association_action_truth_table.length = 64 := by simp [fw_proc_association_action_truth_table, booleanAssignments_length]
+theorem fw_proc_association_action_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_proc_association_action_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_proc_association_action_truth_table_true_count : booleanTrueCount fw_proc_association_action_truth_table = 59 := by decide
+theorem fw_proc_association_action_truth_table_false_count : booleanFalseCount fw_proc_association_action_truth_table = 5 := by decide
+
+def fw_proc_preventive_steps_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [committee_steps, authorised_person_steps, officer_steps] =>
+        fw_proc_preventive_steps committee_steps authorised_person_steps officer_steps
+    | _ => false)
+theorem fw_proc_preventive_steps_truth_table_row_count : fw_proc_preventive_steps_truth_table.length = 8 := by simp [fw_proc_preventive_steps_truth_table, booleanAssignments_length]
+theorem fw_proc_preventive_steps_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_proc_preventive_steps_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_proc_preventive_steps_truth_table_true_count : booleanTrueCount fw_proc_preventive_steps_truth_table = 7 := by decide
+theorem fw_proc_preventive_steps_truth_table_false_count : booleanFalseCount fw_proc_preventive_steps_truth_table = 1 := by decide
+
+def fw_proc_association_mind_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [covered_actor, actor_or_group_member_state] =>
+        fw_proc_association_mind covered_actor actor_or_group_member_state
+    | _ => false)
+theorem fw_proc_association_mind_truth_table_row_count : fw_proc_association_mind_truth_table.length = 4 := by simp [fw_proc_association_mind_truth_table, booleanAssignments_length]
+theorem fw_proc_association_mind_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_proc_association_mind_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_proc_association_mind_truth_table_true_count : booleanTrueCount fw_proc_association_mind_truth_table = 1 := by decide
+theorem fw_proc_association_mind_truth_table_false_count : booleanFalseCount fw_proc_association_mind_truth_table = 3 := by decide
+
+def fw_proc_unincorp_person_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [unincorporated_association] =>
+        fw_proc_unincorp_person unincorporated_association
+    | _ => false)
+theorem fw_proc_unincorp_person_truth_table_row_count : fw_proc_unincorp_person_truth_table.length = 2 := by simp [fw_proc_unincorp_person_truth_table, booleanAssignments_length]
+theorem fw_proc_unincorp_person_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_proc_unincorp_person_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_proc_unincorp_person_truth_table_true_count : booleanTrueCount fw_proc_unincorp_person_truth_table = 1 := by decide
+theorem fw_proc_unincorp_person_truth_table_false_count : booleanFalseCount fw_proc_unincorp_person_truth_table = 1 := by decide
+
+def fw_proc_individual_liability_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [otherwise_association_contravention, member_officer_agent, took_part, relevant_state] =>
+        fw_proc_individual_liability otherwise_association_contravention member_officer_agent took_part relevant_state
+    | _ => false)
+theorem fw_proc_individual_liability_truth_table_row_count : fw_proc_individual_liability_truth_table.length = 16 := by simp [fw_proc_individual_liability_truth_table, booleanAssignments_length]
+theorem fw_proc_individual_liability_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_proc_individual_liability_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_proc_individual_liability_truth_table_true_count : booleanTrueCount fw_proc_individual_liability_truth_table = 1 := by decide
+theorem fw_proc_individual_liability_truth_table_false_count : booleanFalseCount fw_proc_individual_liability_truth_table = 15 := by decide
+
+def fw_proc_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [person_alleges, association_entitled_alleges] =>
+        fw_proc_application person_alleges association_entitled_alleges
+    | _ => false)
+theorem fw_proc_application_truth_table_row_count : fw_proc_application_truth_table.length = 4 := by simp [fw_proc_application_truth_table, booleanAssignments_length]
+theorem fw_proc_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_proc_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_proc_application_truth_table_true_count : booleanTrueCount fw_proc_application_truth_table = 3 := by decide
+theorem fw_proc_application_truth_table_false_count : booleanFalseCount fw_proc_application_truth_table = 1 := by decide
+
+def fw_proc_extension_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exceptional_circumstances] =>
+        fw_proc_extension_power exceptional_circumstances
+    | _ => false)
+theorem fw_proc_extension_power_truth_table_row_count : fw_proc_extension_power_truth_table.length = 2 := by simp [fw_proc_extension_power_truth_table, booleanAssignments_length]
+theorem fw_proc_extension_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_proc_extension_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_proc_extension_power_truth_table_true_count : booleanTrueCount fw_proc_extension_power_truth_table = 1 := by decide
+theorem fw_proc_extension_power_truth_table_false_count : booleanFalseCount fw_proc_extension_power_truth_table = 1 := by decide
+
+def fw_proc_extension_considerations_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [reason_delay_considered, disputing_actions_considered, prejudice_considered, merits_considered, fairness_considered] =>
+        fw_proc_extension_considerations reason_delay_considered disputing_actions_considered prejudice_considered merits_considered fairness_considered
+    | _ => false)
+theorem fw_proc_extension_considerations_truth_table_row_count : fw_proc_extension_considerations_truth_table.length = 32 := by simp [fw_proc_extension_considerations_truth_table, booleanAssignments_length]
+theorem fw_proc_extension_considerations_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_proc_extension_considerations_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_proc_extension_considerations_truth_table_true_count : booleanTrueCount fw_proc_extension_considerations_truth_table = 1 := by decide
+theorem fw_proc_extension_considerations_truth_table_false_count : booleanFalseCount fw_proc_extension_considerations_truth_table = 31 := by decide
+
+def fw_proc_fee_compliance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fee_prescribed, fee_satisfied] =>
+        fw_proc_fee_compliance fee_prescribed fee_satisfied
+    | _ => false)
+theorem fw_proc_fee_compliance_truth_table_row_count : fw_proc_fee_compliance_truth_table.length = 4 := by simp [fw_proc_fee_compliance_truth_table, booleanAssignments_length]
+theorem fw_proc_fee_compliance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_proc_fee_compliance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_proc_fee_compliance_truth_table_true_count : booleanTrueCount fw_proc_fee_compliance_truth_table = 3 := by decide
+theorem fw_proc_fee_compliance_truth_table_false_count : booleanFalseCount fw_proc_fee_compliance_truth_table = 1 := by decide
+
+def fw_proc_fee_regulation_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [fee_for_365, indexing_method, waiver_or_refund] =>
+        fw_proc_fee_regulation_scope fee_for_365 indexing_method waiver_or_refund
+    | _ => false)
+theorem fw_proc_fee_regulation_scope_truth_table_row_count : fw_proc_fee_regulation_scope_truth_table.length = 8 := by simp [fw_proc_fee_regulation_scope_truth_table, booleanAssignments_length]
+theorem fw_proc_fee_regulation_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_proc_fee_regulation_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_proc_fee_regulation_scope_truth_table_true_count : booleanTrueCount fw_proc_fee_regulation_scope_truth_table = 7 := by decide
+theorem fw_proc_fee_regulation_scope_truth_table_false_count : booleanFalseCount fw_proc_fee_regulation_scope_truth_table = 1 := by decide
+
+def fw_proc_deal_dispute_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [application_365] =>
+        fw_proc_deal_dispute application_365
+    | _ => false)
+theorem fw_proc_deal_dispute_truth_table_row_count : fw_proc_deal_dispute_truth_table.length = 2 := by simp [fw_proc_deal_dispute_truth_table, booleanAssignments_length]
+theorem fw_proc_deal_dispute_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_proc_deal_dispute_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_proc_deal_dispute_truth_table_true_count : booleanTrueCount fw_proc_deal_dispute_truth_table = 1 := by decide
+theorem fw_proc_deal_dispute_truth_table_false_count : booleanFalseCount fw_proc_deal_dispute_truth_table = 1 := by decide
+
+def fw_proc_commence_without_dismissal_finding_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [application_365] =>
+        fw_proc_commence_without_dismissal_finding application_365
+    | _ => false)
+theorem fw_proc_commence_without_dismissal_finding_truth_table_row_count : fw_proc_commence_without_dismissal_finding_truth_table.length = 2 := by simp [fw_proc_commence_without_dismissal_finding_truth_table, booleanAssignments_length]
+theorem fw_proc_commence_without_dismissal_finding_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_proc_commence_without_dismissal_finding_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_proc_commence_without_dismissal_finding_truth_table_true_count : booleanTrueCount fw_proc_commence_without_dismissal_finding_truth_table = 1 := by decide
+theorem fw_proc_commence_without_dismissal_finding_truth_table_false_count : booleanFalseCount fw_proc_commence_without_dismissal_finding_truth_table = 1 := by decide
+
+def fw_proc_private_conference_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [conference_non_arbitral] =>
+        fw_proc_private_conference conference_non_arbitral
+    | _ => false)
+theorem fw_proc_private_conference_truth_table_row_count : fw_proc_private_conference_truth_table.length = 2 := by simp [fw_proc_private_conference_truth_table, booleanAssignments_length]
+theorem fw_proc_private_conference_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_proc_private_conference_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_proc_private_conference_truth_table_true_count : booleanTrueCount fw_proc_private_conference_truth_table = 1 := by decide
+theorem fw_proc_private_conference_truth_table_false_count : booleanFalseCount fw_proc_private_conference_truth_table = 1 := by decide
+
+def fw_proc_certificate_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [fwc_satisfied_reasonable_attempts_unsuccessful_or_likely] =>
+        fw_proc_certificate fwc_satisfied_reasonable_attempts_unsuccessful_or_likely
+    | _ => false)
+theorem fw_proc_certificate_truth_table_row_count : fw_proc_certificate_truth_table.length = 2 := by simp [fw_proc_certificate_truth_table, booleanAssignments_length]
+theorem fw_proc_certificate_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_proc_certificate_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_proc_certificate_truth_table_true_count : booleanTrueCount fw_proc_certificate_truth_table = 1 := by decide
+theorem fw_proc_certificate_truth_table_false_count : booleanFalseCount fw_proc_certificate_truth_table = 1 := by decide
+
+def fw_proc_advice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [certificate_condition, considers_all_materials, arbitration_no_prospect, court_no_prospect] =>
+        fw_proc_advice certificate_condition considers_all_materials arbitration_no_prospect court_no_prospect
+    | _ => false)
+theorem fw_proc_advice_truth_table_row_count : fw_proc_advice_truth_table.length = 16 := by simp [fw_proc_advice_truth_table, booleanAssignments_length]
+theorem fw_proc_advice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_proc_advice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_proc_advice_truth_table_true_count : booleanTrueCount fw_proc_advice_truth_table = 3 := by decide
+theorem fw_proc_advice_truth_table_false_count : booleanFalseCount fw_proc_advice_truth_table = 13 := by decide
+
+def fw_proc_court_application_definition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [court, division_2_part_4_1, orders_part_3_1] =>
+        fw_proc_court_application_definition court division_2_part_4_1 orders_part_3_1
+    | _ => false)
+theorem fw_proc_court_application_definition_truth_table_row_count : fw_proc_court_application_definition_truth_table.length = 8 := by simp [fw_proc_court_application_definition_truth_table, booleanAssignments_length]
+theorem fw_proc_court_application_definition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_proc_court_application_definition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_proc_court_application_definition_truth_table_true_count : booleanTrueCount fw_proc_court_application_definition_truth_table = 1 := by decide
+theorem fw_proc_court_application_definition_truth_table_false_count : booleanFalseCount fw_proc_court_application_definition_truth_table = 7 := by decide
+
+def fw_proc_arbitration_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [certificate, parties_agree_notify, notification_timely_or_allowed, procedural_requirements, no_multiple_bar] =>
+        fw_proc_arbitration_scope certificate parties_agree_notify notification_timely_or_allowed procedural_requirements no_multiple_bar
+    | _ => false)
+theorem fw_proc_arbitration_scope_truth_table_row_count : fw_proc_arbitration_scope_truth_table.length = 32 := by simp [fw_proc_arbitration_scope_truth_table, booleanAssignments_length]
+theorem fw_proc_arbitration_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_proc_arbitration_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_proc_arbitration_scope_truth_table_true_count : booleanTrueCount fw_proc_arbitration_scope_truth_table = 1 := by decide
+theorem fw_proc_arbitration_scope_truth_table_false_count : booleanFalseCount fw_proc_arbitration_scope_truth_table = 31 := by decide
+
+def fw_proc_extension_notification_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [fwc_allowed_period, notification_within_period, application_during_or_after_window] =>
+        fw_proc_extension_notification fwc_allowed_period notification_within_period application_during_or_after_window
+    | _ => false)
+theorem fw_proc_extension_notification_truth_table_row_count : fw_proc_extension_notification_truth_table.length = 8 := by simp [fw_proc_extension_notification_truth_table, booleanAssignments_length]
+theorem fw_proc_extension_notification_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_proc_extension_notification_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_proc_extension_notification_truth_table_true_count : booleanTrueCount fw_proc_extension_notification_truth_table = 1 := by decide
+theorem fw_proc_extension_notification_truth_table_false_count : booleanFalseCount fw_proc_extension_notification_truth_table = 7 := by decide
+
+def fw_proc_order_breach_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [person_bound, contravenes_order_term] =>
+        fw_proc_order_breach person_bound contravenes_order_term
+    | _ => false)
+theorem fw_proc_order_breach_truth_table_row_count : fw_proc_order_breach_truth_table.length = 4 := by simp [fw_proc_order_breach_truth_table, booleanAssignments_length]
+theorem fw_proc_order_breach_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_proc_order_breach_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_proc_order_breach_truth_table_true_count : booleanTrueCount fw_proc_order_breach_truth_table = 1 := by decide
+theorem fw_proc_order_breach_truth_table_false_count : booleanFalseCount fw_proc_order_breach_truth_table = 3 := by decide
+
+def fw_proc_court_bar_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [entitled_365, interim_injunction, certificate, court_timely_or_allowed] =>
+        fw_proc_court_bar entitled_365 interim_injunction certificate court_timely_or_allowed
+    | _ => false)
+theorem fw_proc_court_bar_truth_table_row_count : fw_proc_court_bar_truth_table.length = 16 := by simp [fw_proc_court_bar_truth_table, booleanAssignments_length]
+theorem fw_proc_court_bar_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_proc_court_bar_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_proc_court_bar_truth_table_true_count : booleanTrueCount fw_proc_court_bar_truth_table = 3 := by decide
+theorem fw_proc_court_bar_truth_table_false_count : booleanFalseCount fw_proc_court_bar_truth_table = 13 := by decide
+
+def fw_proc_court_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [interim_injunction, certificate, court_timely_or_allowed] =>
+        fw_proc_court_exception interim_injunction certificate court_timely_or_allowed
+    | _ => false)
+theorem fw_proc_court_exception_truth_table_row_count : fw_proc_court_exception_truth_table.length = 8 := by simp [fw_proc_court_exception_truth_table, booleanAssignments_length]
+theorem fw_proc_court_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_proc_court_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_proc_court_exception_truth_table_true_count : booleanTrueCount fw_proc_court_exception_truth_table = 5 := by decide
+theorem fw_proc_court_exception_truth_table_false_count : booleanFalseCount fw_proc_court_exception_truth_table = 3 := by decide
+
+def fw_proc_no_multiple_bar_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [section726, section728, section729, section730, section731, section732] =>
+        fw_proc_no_multiple_bar section726 section728 section729 section730 section731 section732
+    | _ => false)
+theorem fw_proc_no_multiple_bar_truth_table_row_count : fw_proc_no_multiple_bar_truth_table.length = 64 := by simp [fw_proc_no_multiple_bar_truth_table, booleanAssignments_length]
+theorem fw_proc_no_multiple_bar_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_proc_no_multiple_bar_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_proc_no_multiple_bar_truth_table_true_count : booleanTrueCount fw_proc_no_multiple_bar_truth_table = 1 := by decide
+theorem fw_proc_no_multiple_bar_truth_table_false_count : booleanFalseCount fw_proc_no_multiple_bar_truth_table = 63 := by decide
+
+def fw_proc_listed_order_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [reinstatement, compensation, lost_remuneration, continuity_employment, continuous_service] =>
+        fw_proc_listed_order reinstatement compensation lost_remuneration continuity_employment continuous_service
+    | _ => false)
+theorem fw_proc_listed_order_truth_table_row_count : fw_proc_listed_order_truth_table.length = 32 := by simp [fw_proc_listed_order_truth_table, booleanAssignments_length]
+theorem fw_proc_listed_order_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_proc_listed_order_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_proc_listed_order_truth_table_true_count : booleanTrueCount fw_proc_listed_order_truth_table = 31 := by decide
+theorem fw_proc_listed_order_truth_table_false_count : booleanFalseCount fw_proc_listed_order_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

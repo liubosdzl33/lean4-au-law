@@ -1,0 +1,141 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:44:39.773215+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "363",
+  "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations",
+  "extractor_version": 5,
+  "provision_sha256": "0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228",
+  "focus": "2",
+  "focus_span": {
+    "start": 1043,
+    "end": 1301,
+    "sha256": "ef6be1cb7b46c626afc3154cbdacbcb1333760fd21fa38fe12f399351b6f75f6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the reasonable steps exception and its scope.",
+  "usage": {
+    "elapsed_ms": 3341.84,
+    "prompt_sha256": "f97c05d9d8c2a2ea5582b9ef08a33b9cc45a3e25aca0cd1db9fa4df04575b39d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 378,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 263,
+    "load_duration_ns": 131206033
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3341.84,
+        "prompt_sha256": "f97c05d9d8c2a2ea5582b9ef08a33b9cc45a3e25aca0cd1db9fa4df04575b39d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 378,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 263,
+        "load_duration_ns": 131206033
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "reasonable_steps_exception",
+    "meaning": "true means the industrial association or its representative has fulfilled their duty of care to prevent the action",
+    "inputs": [
+      "committee_of_management",
+      "person_authorised_by_committee",
+      "officer_of_industrial_association",
+      "all_reasonable_steps_taken"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "committee_of_management",
+          "value": true
+        },
+        {
+          "input": "all_reasonable_steps_taken",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "person_authorised_by_committee",
+          "value": true
+        },
+        {
+          "input": "all_reasonable_steps_taken",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "officer_of_industrial_association",
+          "value": true
+        },
+        {
+          "input": "all_reasonable_steps_taken",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model what constitutes 'reasonable steps' in context",
+      "does not model the nature of the action being prevented",
+      "does not model the legal standard for reasonableness"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "committee_of_management"
+          },
+          {
+            "var": "all_reasonable_steps_taken"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "person_authorised_by_committee"
+          },
+          {
+            "var": "all_reasonable_steps_taken"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "officer_of_industrial_association"
+          },
+          {
+            "var": "all_reasonable_steps_taken"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1043,
+    "end": 1300,
+    "sha256": "010e5926cb44436ad946c7b61aec9be2e849f5ba7dadb501d3950c843ec2c964"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

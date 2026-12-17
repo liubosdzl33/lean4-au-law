@@ -20,7 +20,7 @@
       "social-security-act-1991",
       "taxation-administration-act-1953"
     ],
-    "pending_segments": 8740
+    "pending_segments": 8540
   },
   "secondary": {
     "source_keys": [
@@ -33,8 +33,8 @@
       "migration-act-1958",
       "migration-regulations-1994"
     ],
-    "pending_segments": 8733
+    "pending_segments": 8658
   },
   "limits": "First-pass pending segments only. Failures, retries and differing source complexity are excluded. Stop workers and transfer checkpoints before changing ownership.",
-  "estimate_sha256": "daa36b7059dddd78e3290eb538d11078e00457659f0398a0fd04aa036f41925a"
+  "estimate_sha256": "cc8f9fa2b20da7c57eea0ad1b69660d2cfedf331027f66218fcf027e20f35b04"
 }

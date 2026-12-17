@@ -1,0 +1,201 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "369",
+  "provision_key": "v3:412712dc8714deaddc32f326a397bcbe346a099993de688fef446a27802d8a11",
+  "provision_sha256": "e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "369(1)": {
+      "start": 52,
+      "end": 1073,
+      "sha256": "df3bb3ff286481a1a87fbab851fa6774baaa302a6722c7224c9c80642beb4f7a"
+    },
+    "369(2)": {
+      "start": 1074,
+      "end": 1523,
+      "sha256": "f38d0e178952cca66c444c37b6edb4ff0e2e8258df1f092736430aa1321cabf1"
+    },
+    "369(3)": {
+      "start": 1524,
+      "end": 1691,
+      "sha256": "0a91b87c126f807396c11f6405c6c4a9b27f642b92cb53d06c923a091dd26cff"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_proc_arbitration_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 14,
+      "unit": "days",
+      "review_note": "The notification period is 14 days after the day the certificate is issued, subject to an allowed further period.",
+      "passage_ids": [
+        "369(1)"
+      ]
+    },
+    {
+      "id": "fw_proc_arbitration_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "certificate",
+        "parties_agree_notify",
+        "notification_timely_or_allowed",
+        "procedural_requirements",
+        "no_multiple_bar"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "certificate"
+          },
+          {
+            "var": "parties_agree_notify"
+          },
+          {
+            "var": "notification_timely_or_allowed"
+          },
+          {
+            "var": "procedural_requirements"
+          },
+          {
+            "var": "no_multiple_bar"
+          }
+        ]
+      },
+      "review_note": "Arbitration requires the 368(3)(a) certificate, parties\u2019 notification of agreement, timely or validly extended notification compliant with procedural rules, and no application of sections 726, 728, 729, 730, 731 or 732.",
+      "passage_ids": [
+        "369(1)"
+      ]
+    },
+    {
+      "id": "fw_proc_extension_notification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fwc_allowed_period",
+        "notification_within_period",
+        "application_during_or_after_window"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fwc_allowed_period"
+          },
+          {
+            "var": "notification_within_period"
+          },
+          {
+            "var": "application_during_or_after_window"
+          }
+        ]
+      },
+      "review_note": "An extended notification period must be allowed on an application made during or after the 14 days.",
+      "passage_ids": [
+        "369(1)"
+      ]
+    },
+    {
+      "id": "fw_proc_order_breach",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "person_bound",
+        "contravenes_order_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_bound"
+          },
+          {
+            "var": "contravenes_order_term"
+          }
+        ]
+      },
+      "review_note": "A person bound by an order under subsection (2) must not contravene a term of it.",
+      "passage_ids": [
+        "369(3)"
+      ]
+    },
+    {
+      "id": "fw_proc_no_multiple_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "section726",
+        "section728",
+        "section729",
+        "section730",
+        "section731",
+        "section732"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "section726"
+            },
+            {
+              "var": "section728"
+            },
+            {
+              "var": "section729"
+            },
+            {
+              "var": "section730"
+            },
+            {
+              "var": "section731"
+            },
+            {
+              "var": "section732"
+            }
+          ]
+        }
+      },
+      "review_note": "Section 369(1)(d) requires that sections 726, 728, 729, 730, 731 and 732 do not apply. Their application is supplied separately.",
+      "passage_ids": [
+        "369(1)"
+      ]
+    },
+    {
+      "id": "fw_proc_listed_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reinstatement",
+        "compensation",
+        "lost_remuneration",
+        "continuity_employment",
+        "continuous_service"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reinstatement"
+          },
+          {
+            "var": "compensation"
+          },
+          {
+            "var": "lost_remuneration"
+          },
+          {
+            "var": "continuity_employment"
+          },
+          {
+            "var": "continuous_service"
+          }
+        ]
+      },
+      "review_note": "The listed orders include reinstatement, compensation, lost remuneration, continuity of employment and continuous service. The list is inclusive.",
+      "passage_ids": [
+        "369(2)"
+      ]
+    }
+  ]
+}

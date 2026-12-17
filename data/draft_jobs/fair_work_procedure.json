@@ -1,0 +1,90 @@
+{
+  "jobs": [
+    {
+      "name": "procedure-362-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:df5d163a4398f562b120681977019e8b4155e68382355b9ef18238f9417d6ec9",
+      "focus": "1",
+      "task": "Identify when advising or coercing is taken to contravene the provision."
+    },
+    {
+      "name": "procedure-363-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "focus": "1",
+      "task": "Identify attribution of action to an industrial association."
+    },
+    {
+      "name": "procedure-363-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "focus": "2",
+      "task": "Identify the reasonable steps exception and its scope."
+    },
+    {
+      "name": "procedure-363-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "focus": "3",
+      "task": "Identify attribution of state of mind."
+    },
+    {
+      "name": "procedure-364-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:76754a372763c19e7c5c0766f3a3f70c4dee2e089eb9f0254f45e22b817bb749",
+      "focus": "2",
+      "task": "Identify liability of individuals in an unincorporated association."
+    },
+    {
+      "name": "procedure-365",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:db4308da8d6163e292b71c89b4b1e3c8aaf11f32e619a532c92a5a5099ff4bde",
+      "focus": "",
+      "task": "Identify who may apply to the FWC for a dismissal dispute."
+    },
+    {
+      "name": "procedure-366-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:2e3b57f9ac91e3a850f239556f165b11f3b7dd77670eb912b23e2d09142216f1",
+      "focus": "1",
+      "task": "Identify application time limits."
+    },
+    {
+      "name": "procedure-366-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:2e3b57f9ac91e3a850f239556f165b11f3b7dd77670eb912b23e2d09142216f1",
+      "focus": "2",
+      "task": "Identify the exceptional circumstances extension considerations."
+    },
+    {
+      "name": "procedure-367-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:88542e1ac74f09a01981acff1ef0d0117fce309acce2cb568ab8e1621ea872e6",
+      "focus": "1",
+      "task": "Identify the application fee requirement."
+    },
+    {
+      "name": "procedure-368-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bf0f65d3422e13ce305464082d24cc93b38be5ee43044bd53a78e68871079060",
+      "focus": "3",
+      "task": "Identify certificate and advice requirements."
+    },
+    {
+      "name": "procedure-369-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:412712dc8714deaddc32f326a397bcbe346a099993de688fef446a27802d8a11",
+      "focus": "1",
+      "task": "Identify conditions for arbitration including timing."
+    },
+    {
+      "name": "procedure-370",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a3d1f5e1df718ab7882c056862fbf55c1052e6829610ac65fe3396743a649f13",
+      "focus": "",
+      "task": "Identify when a general protections court application is permitted."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

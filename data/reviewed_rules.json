@@ -122874,6 +122874,818 @@
       "excerpt_sha256": "73c65270de26371d94b86266a133e1e3b8ccb1f688cbd8ca56826536bfef6e16",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 340 Protection / subsection (2)"
+    },
+    {
+      "id": "fw_proc_advised_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The first person is taken to contravene where they advise, encourage, incite or act with coercive intent for a reason, and the second person acting for that reason would contravene. Section 550 is not limited.",
+      "boolean_inputs": [
+        "first_reason",
+        "advice_encouragement_inciting",
+        "coercive_action_with_intent",
+        "hypothetical_contravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "first_reason"
+          },
+          {
+            "or": [
+              {
+                "var": "advice_encouragement_inciting"
+              },
+              {
+                "var": "coercive_action_with_intent"
+              }
+            ]
+          },
+          {
+            "var": "hypothetical_contravention"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "362",
+      "provision_key": "v3:df5d163a4398f562b120681977019e8b4155e68382355b9ef18238f9417d6ec9",
+      "extractor_version": 5,
+      "excerpt_sha256": "cf37729a86903de6bc723eb1f4a146de5e95c4b736b97631e21aa9e6dabdfe08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 362 Advising, encouraging, inciting or coercing action / subsection (1)"
+    },
+    {
+      "id": "fw_proc_authorised_member",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(c) covers a member or group authorised by the rules, committee, or officer or agent acting in that capacity.",
+      "boolean_inputs": [
+        "member_or_group",
+        "rules_authorise",
+        "committee_authorises",
+        "officer_agent_authorises_in_capacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member_or_group"
+          },
+          {
+            "or": [
+              {
+                "var": "rules_authorise"
+              },
+              {
+                "var": "committee_authorises"
+              },
+              {
+                "var": "officer_agent_authorises_in_capacity"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "363",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "extractor_version": 5,
+      "excerpt_sha256": "0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations / subsection (1)"
+    },
+    {
+      "id": "fw_proc_association_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (1)(c) and (d) alone are displaced by all reasonable preventive steps under (2). The other branches remain available.",
+      "boolean_inputs": [
+        "committee",
+        "officer_agent_capacity",
+        "authorised_member",
+        "representative_capacity",
+        "unincorp_no_committee_member",
+        "reasonable_steps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "committee"
+          },
+          {
+            "var": "officer_agent_capacity"
+          },
+          {
+            "var": "unincorp_no_committee_member"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "authorised_member"
+                  },
+                  {
+                    "var": "representative_capacity"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "var": "reasonable_steps"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "363",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "extractor_version": 5,
+      "excerpt_sha256": "0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations / subsection (1)"
+    },
+    {
+      "id": "fw_proc_preventive_steps",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All reasonable steps to prevent the action must be taken by the committee, a person authorised by it, or an officer.",
+      "boolean_inputs": [
+        "committee_steps",
+        "authorised_person_steps",
+        "officer_steps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "committee_steps"
+          },
+          {
+            "var": "authorised_person_steps"
+          },
+          {
+            "var": "officer_steps"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "363",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "extractor_version": 5,
+      "excerpt_sha256": "0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations / subsection (2)"
+    },
+    {
+      "id": "fw_proc_association_mind",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For state of mind, it suffices that a person or group referred to in (1) took the action and that person or a group member had the state of mind.",
+      "boolean_inputs": [
+        "covered_actor",
+        "actor_or_group_member_state"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "covered_actor"
+          },
+          {
+            "var": "actor_or_group_member_state"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "363",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "extractor_version": 5,
+      "excerpt_sha256": "0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations / subsection (3)"
+    },
+    {
+      "id": "fw_proc_unincorp_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For Part 3-1, person includes an unincorporated industrial association.",
+      "boolean_inputs": [
+        "unincorporated_association"
+      ],
+      "formula": {
+        "var": "unincorporated_association"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "364",
+      "provision_key": "v3:76754a372763c19e7c5c0766f3a3f70c4dee2e089eb9f0254f45e22b817bb749",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc148b7be814e41198eba362768ee2c20cf81415d9eadb1c44c20aa364efa23c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 364 Unincorporated industrial associations / subsection (1)"
+    },
+    {
+      "id": "fw_proc_individual_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each member, officer or agent who took or took part in the action with the relevant state of mind is taken to have committed the contravention.",
+      "boolean_inputs": [
+        "otherwise_association_contravention",
+        "member_officer_agent",
+        "took_part",
+        "relevant_state"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_association_contravention"
+          },
+          {
+            "var": "member_officer_agent"
+          },
+          {
+            "var": "took_part"
+          },
+          {
+            "var": "relevant_state"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "364",
+      "provision_key": "v3:76754a372763c19e7c5c0766f3a3f70c4dee2e089eb9f0254f45e22b817bb749",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc148b7be814e41198eba362768ee2c20cf81415d9eadb1c44c20aa364efa23c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 364 Unincorporated industrial associations / subsection (2)"
+    },
+    {
+      "id": "fw_proc_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person or an industrial association entitled to represent their industrial interests may apply to the FWC alleging dismissal in contravention of Part 3-1.",
+      "boolean_inputs": [
+        "person_alleges",
+        "association_entitled_alleges"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "person_alleges"
+          },
+          {
+            "var": "association_entitled_alleges"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "365",
+      "provision_key": "v3:db4308da8d6163e292b71c89b4b1e3c8aaf11f32e619a532c92a5a5099ff4bde",
+      "extractor_version": 5,
+      "excerpt_sha256": "308742afac5f557c3d7ece2dc8ac30e648d1722ef5381893bfa50abe6aaca82c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 365 Application for the FWC to deal with a dismissal dispute"
+    },
+    {
+      "id": "fw_proc_application_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The ordinary application period is 21 days after the alleged dismissal took effect.",
+      "unit": "days",
+      "value": 21,
+      "source_key": "fair-work-act-2009",
+      "provision": "366",
+      "provision_key": "v3:2e3b57f9ac91e3a850f239556f165b11f3b7dd77670eb912b23e2d09142216f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1ab6fe19980123036b5fcd412c1ce6370d9504afffddefcbc32bdf93673f8df",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 366 Time for application / subsection (1)"
+    },
+    {
+      "id": "fw_proc_extension_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC may allow a further period if satisfied of exceptional circumstances after considering the listed matters.",
+      "boolean_inputs": [
+        "exceptional_circumstances"
+      ],
+      "formula": {
+        "var": "exceptional_circumstances"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "366",
+      "provision_key": "v3:2e3b57f9ac91e3a850f239556f165b11f3b7dd77670eb912b23e2d09142216f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1ab6fe19980123036b5fcd412c1ce6370d9504afffddefcbc32bdf93673f8df",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 366 Time for application / subsection (2)"
+    },
+    {
+      "id": "fw_proc_extension_considerations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC takes into account all five matters in determining exceptional circumstances.",
+      "boolean_inputs": [
+        "reason_delay_considered",
+        "disputing_actions_considered",
+        "prejudice_considered",
+        "merits_considered",
+        "fairness_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reason_delay_considered"
+          },
+          {
+            "var": "disputing_actions_considered"
+          },
+          {
+            "var": "prejudice_considered"
+          },
+          {
+            "var": "merits_considered"
+          },
+          {
+            "var": "fairness_considered"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "366",
+      "provision_key": "v3:2e3b57f9ac91e3a850f239556f165b11f3b7dd77670eb912b23e2d09142216f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1ab6fe19980123036b5fcd412c1ce6370d9504afffddefcbc32bdf93673f8df",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 366 Time for application / subsection (2)"
+    },
+    {
+      "id": "fw_proc_fee_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An application must be accompanied by any prescribed fee. Fee satisfaction includes a valid applicable waiver under the regulations.",
+      "boolean_inputs": [
+        "fee_prescribed",
+        "fee_satisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "fee_prescribed"
+            }
+          },
+          {
+            "var": "fee_satisfied"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "367",
+      "provision_key": "v3:88542e1ac74f09a01981acff1ef0d0117fce309acce2cb568ab8e1621ea872e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "53ed17e23cb688295c1be9b4f644193b2eb09ef36d224fc93d643fb6a5c7835f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 367 Application fees / subsection (1)"
+    },
+    {
+      "id": "fw_proc_fee_regulation_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may prescribe a fee, indexing method, and circumstances for full or partial waiver or refund.",
+      "boolean_inputs": [
+        "fee_for_365",
+        "indexing_method",
+        "waiver_or_refund"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fee_for_365"
+          },
+          {
+            "var": "indexing_method"
+          },
+          {
+            "var": "waiver_or_refund"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "367",
+      "provision_key": "v3:88542e1ac74f09a01981acff1ef0d0117fce309acce2cb568ab8e1621ea872e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "53ed17e23cb688295c1be9b4f644193b2eb09ef36d224fc93d643fb6a5c7835f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 367 Application fees / subsection (2)"
+    },
+    {
+      "id": "fw_proc_deal_dispute",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On a section 365 application the FWC must deal with the dispute other than by arbitration.",
+      "boolean_inputs": [
+        "application_365"
+      ],
+      "formula": {
+        "var": "application_365"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "368",
+      "provision_key": "v3:bf0f65d3422e13ce305464082d24cc93b38be5ee43044bd53a78e68871079060",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (1)"
+    },
+    {
+      "id": "fw_proc_commence_without_dismissal_finding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC need not determine whether the person was dismissed to commence dealing with the dispute.",
+      "boolean_inputs": [
+        "application_365"
+      ],
+      "formula": {
+        "var": "application_365"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "368",
+      "provision_key": "v3:bf0f65d3422e13ce305464082d24cc93b38be5ee43044bd53a78e68871079060",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (1A)"
+    },
+    {
+      "id": "fw_proc_private_conference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A conference for dealing with the dispute other than by arbitration must be private despite 592(3).",
+      "boolean_inputs": [
+        "conference_non_arbitral"
+      ],
+      "formula": {
+        "var": "conference_non_arbitral"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "368",
+      "provision_key": "v3:bf0f65d3422e13ce305464082d24cc93b38be5ee43044bd53a78e68871079060",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (2)"
+    },
+    {
+      "id": "fw_proc_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC must issue a certificate when satisfied all reasonable attempts to resolve the dispute other than by arbitration have been or are likely to be unsuccessful.",
+      "boolean_inputs": [
+        "fwc_satisfied_reasonable_attempts_unsuccessful_or_likely"
+      ],
+      "formula": {
+        "var": "fwc_satisfied_reasonable_attempts_unsuccessful_or_likely"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "368",
+      "provision_key": "v3:bf0f65d3422e13ce305464082d24cc93b38be5ee43044bd53a78e68871079060",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (3)"
+    },
+    {
+      "id": "fw_proc_advice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the certificate condition applies, the FWC must advise the parties if, taking all materials into account, it considers arbitration or a general protections court application would lack reasonable prospects of success.",
+      "boolean_inputs": [
+        "certificate_condition",
+        "considers_all_materials",
+        "arbitration_no_prospect",
+        "court_no_prospect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "certificate_condition"
+          },
+          {
+            "var": "considers_all_materials"
+          },
+          {
+            "or": [
+              {
+                "var": "arbitration_no_prospect"
+              },
+              {
+                "var": "court_no_prospect"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "368",
+      "provision_key": "v3:bf0f65d3422e13ce305464082d24cc93b38be5ee43044bd53a78e68871079060",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (3)"
+    },
+    {
+      "id": "fw_proc_court_application_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A general protections court application seeks orders in relation to a Part 3-1 contravention under Division 2 of Part 4-1.",
+      "boolean_inputs": [
+        "court",
+        "division_2_part_4_1",
+        "orders_part_3_1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "court"
+          },
+          {
+            "var": "division_2_part_4_1"
+          },
+          {
+            "var": "orders_part_3_1"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "368",
+      "provision_key": "v3:bf0f65d3422e13ce305464082d24cc93b38be5ee43044bd53a78e68871079060",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration) / subsection (4)"
+    },
+    {
+      "id": "fw_proc_arbitration_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The notification period is 14 days after the day the certificate is issued, subject to an allowed further period.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "fair-work-act-2009",
+      "provision": "369",
+      "provision_key": "v3:412712dc8714deaddc32f326a397bcbe346a099993de688fef446a27802d8a11",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (1)"
+    },
+    {
+      "id": "fw_proc_arbitration_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Arbitration requires the 368(3)(a) certificate, parties’ notification of agreement, timely or validly extended notification compliant with procedural rules, and no application of sections 726, 728, 729, 730, 731 or 732.",
+      "boolean_inputs": [
+        "certificate",
+        "parties_agree_notify",
+        "notification_timely_or_allowed",
+        "procedural_requirements",
+        "no_multiple_bar"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "certificate"
+          },
+          {
+            "var": "parties_agree_notify"
+          },
+          {
+            "var": "notification_timely_or_allowed"
+          },
+          {
+            "var": "procedural_requirements"
+          },
+          {
+            "var": "no_multiple_bar"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "369",
+      "provision_key": "v3:412712dc8714deaddc32f326a397bcbe346a099993de688fef446a27802d8a11",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (1)"
+    },
+    {
+      "id": "fw_proc_extension_notification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An extended notification period must be allowed on an application made during or after the 14 days.",
+      "boolean_inputs": [
+        "fwc_allowed_period",
+        "notification_within_period",
+        "application_during_or_after_window"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fwc_allowed_period"
+          },
+          {
+            "var": "notification_within_period"
+          },
+          {
+            "var": "application_during_or_after_window"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "369",
+      "provision_key": "v3:412712dc8714deaddc32f326a397bcbe346a099993de688fef446a27802d8a11",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (1)"
+    },
+    {
+      "id": "fw_proc_order_breach",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person bound by an order under subsection (2) must not contravene a term of it.",
+      "boolean_inputs": [
+        "person_bound",
+        "contravenes_order_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_bound"
+          },
+          {
+            "var": "contravenes_order_term"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "369",
+      "provision_key": "v3:412712dc8714deaddc32f326a397bcbe346a099993de688fef446a27802d8a11",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (3)"
+    },
+    {
+      "id": "fw_proc_court_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An eligible person must not make a general protections court application unless it includes an interim injunction or the certificate and timely or allowed application conditions are met. Other statutory bars remain separate.",
+      "boolean_inputs": [
+        "entitled_365",
+        "interim_injunction",
+        "certificate",
+        "court_timely_or_allowed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entitled_365"
+          },
+          {
+            "not": {
+              "var": "interim_injunction"
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "certificate"
+                }
+              },
+              {
+                "not": {
+                  "var": "court_timely_or_allowed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "370",
+      "provision_key": "v3:a3d1f5e1df718ab7882c056862fbf55c1052e6829610ac65fe3396743a649f13",
+      "extractor_version": 5,
+      "excerpt_sha256": "a776f5aad4f87bb6e72888aa1297039b04b0d8faf56bef7c8ea3aaf40d0c1877",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 370 Taking a dismissal dispute to court"
+    },
+    {
+      "id": "fw_proc_court_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A general protections court application must be made within 14 days after the certificate day unless the court allows a further period on an application during or after those days.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "fair-work-act-2009",
+      "provision": "370",
+      "provision_key": "v3:a3d1f5e1df718ab7882c056862fbf55c1052e6829610ac65fe3396743a649f13",
+      "extractor_version": 5,
+      "excerpt_sha256": "a776f5aad4f87bb6e72888aa1297039b04b0d8faf56bef7c8ea3aaf40d0c1877",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 370 Taking a dismissal dispute to court"
+    },
+    {
+      "id": "fw_proc_court_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 370 permits an interim injunction application or an application following a certificate within the ordinary or court-allowed period. Other statutory bars remain applicable.",
+      "boolean_inputs": [
+        "interim_injunction",
+        "certificate",
+        "court_timely_or_allowed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "interim_injunction"
+          },
+          {
+            "and": [
+              {
+                "var": "certificate"
+              },
+              {
+                "var": "court_timely_or_allowed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "370",
+      "provision_key": "v3:a3d1f5e1df718ab7882c056862fbf55c1052e6829610ac65fe3396743a649f13",
+      "extractor_version": 5,
+      "excerpt_sha256": "a776f5aad4f87bb6e72888aa1297039b04b0d8faf56bef7c8ea3aaf40d0c1877",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 370 Taking a dismissal dispute to court"
+    },
+    {
+      "id": "fw_proc_no_multiple_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 369(1)(d) requires that sections 726, 728, 729, 730, 731 and 732 do not apply. Their application is supplied separately.",
+      "boolean_inputs": [
+        "section726",
+        "section728",
+        "section729",
+        "section730",
+        "section731",
+        "section732"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "section726"
+            },
+            {
+              "var": "section728"
+            },
+            {
+              "var": "section729"
+            },
+            {
+              "var": "section730"
+            },
+            {
+              "var": "section731"
+            },
+            {
+              "var": "section732"
+            }
+          ]
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "369",
+      "provision_key": "v3:412712dc8714deaddc32f326a397bcbe346a099993de688fef446a27802d8a11",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (1)"
+    },
+    {
+      "id": "fw_proc_listed_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed orders include reinstatement, compensation, lost remuneration, continuity of employment and continuous service. The list is inclusive.",
+      "boolean_inputs": [
+        "reinstatement",
+        "compensation",
+        "lost_remuneration",
+        "continuity_employment",
+        "continuous_service"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reinstatement"
+          },
+          {
+            "var": "compensation"
+          },
+          {
+            "var": "lost_remuneration"
+          },
+          {
+            "var": "continuity_employment"
+          },
+          {
+            "var": "continuous_service"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "369",
+      "provision_key": "v3:412712dc8714deaddc32f326a397bcbe346a099993de688fef446a27802d8a11",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (2)"
     }
   ]
 }

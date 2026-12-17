@@ -1,0 +1,20 @@
+{
+  "jobs": [
+    {
+      "name": "procedure-363-1c",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "focus": "1(c)",
+      "task": "Identify action authorised by the association under paragraph 363(1)(c)."
+    },
+    {
+      "name": "procedure-366-2a",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:2e3b57f9ac91e3a850f239556f165b11f3b7dd77670eb912b23e2d09142216f1",
+      "focus": "2(a)",
+      "task": "Identify the reason-for-delay consideration in subsection 366(2)(a)."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

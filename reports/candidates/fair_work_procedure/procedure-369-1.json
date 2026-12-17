@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:45:43.206939+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "369",
+  "provision_key": "v3:412712dc8714deaddc32f326a397bcbe346a099993de688fef446a27802d8a11",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration",
+  "extractor_version": 5,
+  "provision_sha256": "e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4",
+  "focus": "1",
+  "focus_span": {
+    "start": 52,
+    "end": 1074,
+    "sha256": "1353f8d2e9ad7f0e47ee945e94c1db808cc583a64207b4b24e1ed4f0d9ce62ea"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify conditions for arbitration including timing.",
+  "usage": {
+    "elapsed_ms": 2719.75,
+    "prompt_sha256": "da334381255c86cb98e6523a76b7298eb3a0b70d39b71d993effd2c5cbcbe258",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 610,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 230,
+    "load_duration_ns": 132518416
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2719.75,
+        "prompt_sha256": "da334381255c86cb98e6523a76b7298eb3a0b70d39b71d993effd2c5cbcbe258",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 610,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 230,
+        "load_duration_ns": 132518416
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "arbitration_eligible",
+    "meaning": "true means the conditions for arbitration are met",
+    "inputs": [
+      "certificate_issued",
+      "parties_agree",
+      "notification_timely",
+      "notification_compliant",
+      "sections_not_applicable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "certificate_issued",
+          "value": true
+        },
+        {
+          "input": "parties_agree",
+          "value": true
+        },
+        {
+          "input": "notification_timely",
+          "value": true
+        },
+        {
+          "input": "notification_compliant",
+          "value": true
+        },
+        {
+          "input": "sections_not_applicable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "the note in L8 about other applications or complaints is not modeled",
+      "the procedural rules are not fully specified",
+      "the concept of 'such period as the FWC allows' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "certificate_issued"
+      },
+      {
+        "var": "parties_agree"
+      },
+      {
+        "var": "notification_timely"
+      },
+      {
+        "var": "notification_compliant"
+      },
+      {
+        "var": "sections_not_applicable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 52,
+    "end": 593,
+    "sha256": "7aae01286870829e3ec9b30481e849fa0b74b359fea577d34894e863840aa71b"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

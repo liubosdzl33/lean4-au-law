@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "365",
+  "provision_key": "v3:db4308da8d6163e292b71c89b4b1e3c8aaf11f32e619a532c92a5a5099ff4bde",
+  "provision_sha256": "308742afac5f557c3d7ece2dc8ac30e648d1722ef5381893bfa50abe6aaca82c",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "365": {
+      "start": 0,
+      "end": 350,
+      "sha256": "308742afac5f557c3d7ece2dc8ac30e648d1722ef5381893bfa50abe6aaca82c"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_proc_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "person_alleges",
+        "association_entitled_alleges"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "person_alleges"
+          },
+          {
+            "var": "association_entitled_alleges"
+          }
+        ]
+      },
+      "review_note": "The person or an industrial association entitled to represent their industrial interests may apply to the FWC alleging dismissal in contravention of Part 3-1.",
+      "passage_ids": [
+        "365"
+      ]
+    }
+  ]
+}

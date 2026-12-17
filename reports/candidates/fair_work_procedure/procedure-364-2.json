@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:44:56.238592+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "364",
+  "provision_key": "v3:76754a372763c19e7c5c0766f3a3f70c4dee2e089eb9f0254f45e22b817bb749",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 364 Unincorporated industrial associations",
+  "extractor_version": 5,
+  "provision_sha256": "fc148b7be814e41198eba362768ee2c20cf81415d9eadb1c44c20aa364efa23c",
+  "focus": "2",
+  "focus_span": {
+    "start": 293,
+    "end": 599,
+    "sha256": "4b9c194c119247db1c0ff312495d18fea92d29e17beb50e900f1a22cc3c9df68"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify liability of individuals in an unincorporated association.",
+  "usage": {
+    "elapsed_ms": 2369.85,
+    "prompt_sha256": "cb147bc47115102fbab5f192afbec6c64d1b984f3f563122c25bc772241e293a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 382,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 131126596
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2369.85,
+        "prompt_sha256": "cb147bc47115102fbab5f192afbec6c64d1b984f3f563122c25bc772241e293a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 131126596
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "liability_individuals_unincorporated_association",
+    "meaning": "true means each member, officer or agent of the industrial association is liable if they took part in the relevant action with the relevant state of mind",
+    "inputs": [
+      "notice_given",
+      "action_taken",
+      "state_of_mind"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "action_taken",
+          "value": true
+        },
+        {
+          "input": "state_of_mind",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the nature of the contravention",
+      "does not model the definition of 'unincorporated industrial association'",
+      "does not model the specific contravention of this Part"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "notice_given"
+        }
+      },
+      {
+        "var": "action_taken"
+      },
+      {
+        "var": "state_of_mind"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 293,
+    "end": 599,
+    "sha256": "4b9c194c119247db1c0ff312495d18fea92d29e17beb50e900f1a22cc3c9df68"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:45:37.208185+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "368",
+  "provision_key": "v3:bf0f65d3422e13ce305464082d24cc93b38be5ee43044bd53a78e68871079060",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 368 Dealing with a dismissal dispute (other than by arbitration)",
+  "extractor_version": 5,
+  "provision_sha256": "b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640",
+  "focus": "3",
+  "focus_span": {
+    "start": 881,
+    "end": 1374,
+    "sha256": "b611b63db99f50400bfdaa14b493dc187141f3a08d065063d7c0eb826849a40a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify certificate and advice requirements.",
+  "usage": {
+    "elapsed_ms": 1781.29,
+    "prompt_sha256": "6526f585604c80e28c8bc098a948f15810573760ac5ea4a6d1f051929747e696",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 428,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 164,
+    "load_duration_ns": 134651564
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1781.29,
+        "prompt_sha256": "6526f585604c80e28c8bc098a948f15810573760ac5ea4a6d1f051929747e696",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 428,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 134651564
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "certificate_and_advice_requirements",
+    "meaning": "true means the FWC issues a certificate and advises the parties when arbitration or court application is unlikely to succeed",
+    "inputs": [
+      "reasonable_attempts_failed",
+      "arbitration_unlikely",
+      "court_application_unlikely"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonable_attempts_failed",
+          "value": true
+        },
+        {
+          "input": "arbitration_unlikely",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "reasonable_attempts_failed",
+          "value": true
+        },
+        {
+          "input": "court_application_unlikely",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the FWC's discretion in assessing materials is not modeled",
+      "the definition of 'reasonable attempts' is not explicitly modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "reasonable_attempts_failed"
+          },
+          {
+            "var": "arbitration_unlikely"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "reasonable_attempts_failed"
+          },
+          {
+            "var": "court_application_unlikely"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 881,
+    "end": 1373,
+    "sha256": "a6a3c61b918fb68ea2141362b3dfd5baa6bc163aac0ec47d91341f965bf8db01"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

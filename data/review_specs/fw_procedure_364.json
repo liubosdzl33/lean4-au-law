@@ -1,0 +1,70 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "364",
+  "provision_key": "v3:76754a372763c19e7c5c0766f3a3f70c4dee2e089eb9f0254f45e22b817bb749",
+  "provision_sha256": "fc148b7be814e41198eba362768ee2c20cf81415d9eadb1c44c20aa364efa23c",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "364(1)": {
+      "start": 97,
+      "end": 292,
+      "sha256": "a48b60a0bbb12765f5103e9691f312ea9fb524eaead5dc8d5872fc09a5d8d1ac"
+    },
+    "364(2)": {
+      "start": 293,
+      "end": 599,
+      "sha256": "4b9c194c119247db1c0ff312495d18fea92d29e17beb50e900f1a22cc3c9df68"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_proc_unincorp_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unincorporated_association"
+      ],
+      "formula": {
+        "var": "unincorporated_association"
+      },
+      "review_note": "For Part 3-1, person includes an unincorporated industrial association.",
+      "passage_ids": [
+        "364(1)"
+      ]
+    },
+    {
+      "id": "fw_proc_individual_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "otherwise_association_contravention",
+        "member_officer_agent",
+        "took_part",
+        "relevant_state"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_association_contravention"
+          },
+          {
+            "var": "member_officer_agent"
+          },
+          {
+            "var": "took_part"
+          },
+          {
+            "var": "relevant_state"
+          }
+        ]
+      },
+      "review_note": "Each member, officer or agent who took or took part in the action with the relevant state of mind is taken to have committed the contravention.",
+      "passage_ids": [
+        "364(2)"
+      ]
+    }
+  ]
+}

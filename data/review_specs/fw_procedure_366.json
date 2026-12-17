@@ -1,0 +1,85 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "366",
+  "provision_key": "v3:2e3b57f9ac91e3a850f239556f165b11f3b7dd77670eb912b23e2d09142216f1",
+  "provision_sha256": "d1ab6fe19980123036b5fcd412c1ce6370d9504afffddefcbc32bdf93673f8df",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "366(1)": {
+      "start": 25,
+      "end": 209,
+      "sha256": "0eec691685e8b0f54e2393d3a305da1261f787a6b9e563b14c03f6e46a0d07e7"
+    },
+    "366(2)": {
+      "start": 210,
+      "end": 631,
+      "sha256": "7ac4bb86980b539191751a5a9a9a1720c7f63286da4d29ce82933ab1d6089428"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_proc_application_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 21,
+      "unit": "days",
+      "review_note": "The ordinary application period is 21 days after the alleged dismissal took effect.",
+      "passage_ids": [
+        "366(1)"
+      ]
+    },
+    {
+      "id": "fw_proc_extension_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "exceptional_circumstances"
+      ],
+      "formula": {
+        "var": "exceptional_circumstances"
+      },
+      "review_note": "The FWC may allow a further period if satisfied of exceptional circumstances after considering the listed matters.",
+      "passage_ids": [
+        "366(2)"
+      ]
+    },
+    {
+      "id": "fw_proc_extension_considerations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reason_delay_considered",
+        "disputing_actions_considered",
+        "prejudice_considered",
+        "merits_considered",
+        "fairness_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reason_delay_considered"
+          },
+          {
+            "var": "disputing_actions_considered"
+          },
+          {
+            "var": "prejudice_considered"
+          },
+          {
+            "var": "merits_considered"
+          },
+          {
+            "var": "fairness_considered"
+          }
+        ]
+      },
+      "review_note": "The FWC takes into account all five matters in determining exceptional circumstances.",
+      "passage_ids": [
+        "366(2)"
+      ]
+    }
+  ]
+}

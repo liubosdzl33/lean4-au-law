@@ -1,0 +1,168 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "363",
+  "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+  "provision_sha256": "0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "363(1)": {
+      "start": 39,
+      "end": 1042,
+      "sha256": "9b4fe081831ec8d0f6215b20aad83ada1c4f66fa9d9f872356f41d64fe97a0e7"
+    },
+    "363(2)": {
+      "start": 1043,
+      "end": 1300,
+      "sha256": "010e5926cb44436ad946c7b61aec9be2e849f5ba7dadb501d3950c843ec2c964"
+    },
+    "363(3)": {
+      "start": 1301,
+      "end": 1642,
+      "sha256": "8f7ec14dea09ab92f4d827c3e3ad0cb4e1401782a3a07e187211c6555ad1d8d5"
+    },
+    "363(4)": {
+      "start": 1643,
+      "end": 1767,
+      "sha256": "8d7f8e7b3f15258b84babfe6eba81e57f7cb300591c407eecc02e69144b70caa"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_proc_authorised_member",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "member_or_group",
+        "rules_authorise",
+        "committee_authorises",
+        "officer_agent_authorises_in_capacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member_or_group"
+          },
+          {
+            "or": [
+              {
+                "var": "rules_authorise"
+              },
+              {
+                "var": "committee_authorises"
+              },
+              {
+                "var": "officer_agent_authorises_in_capacity"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(c) covers a member or group authorised by the rules, committee, or officer or agent acting in that capacity.",
+      "passage_ids": [
+        "363(1)"
+      ]
+    },
+    {
+      "id": "fw_proc_association_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "committee",
+        "officer_agent_capacity",
+        "authorised_member",
+        "representative_capacity",
+        "unincorp_no_committee_member",
+        "reasonable_steps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "committee"
+          },
+          {
+            "var": "officer_agent_capacity"
+          },
+          {
+            "var": "unincorp_no_committee_member"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "authorised_member"
+                  },
+                  {
+                    "var": "representative_capacity"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "var": "reasonable_steps"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraphs (1)(c) and (d) alone are displaced by all reasonable preventive steps under (2). The other branches remain available.",
+      "passage_ids": [
+        "363(1)"
+      ]
+    },
+    {
+      "id": "fw_proc_preventive_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "committee_steps",
+        "authorised_person_steps",
+        "officer_steps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "committee_steps"
+          },
+          {
+            "var": "authorised_person_steps"
+          },
+          {
+            "var": "officer_steps"
+          }
+        ]
+      },
+      "review_note": "All reasonable steps to prevent the action must be taken by the committee, a person authorised by it, or an officer.",
+      "passage_ids": [
+        "363(2)"
+      ]
+    },
+    {
+      "id": "fw_proc_association_mind",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "covered_actor",
+        "actor_or_group_member_state"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "covered_actor"
+          },
+          {
+            "var": "actor_or_group_member_state"
+          }
+        ]
+      },
+      "review_note": "For state of mind, it suffices that a person or group referred to in (1) took the action and that person or a group member had the state of mind.",
+      "passage_ids": [
+        "363(3)"
+      ]
+    }
+  ]
+}

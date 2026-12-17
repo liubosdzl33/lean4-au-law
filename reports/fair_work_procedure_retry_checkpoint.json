@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-17T00:47:52.336016+00:00",
+  "jobs_sha256": "17cbe87bdc9e3962f8fa6a72804033428e41ceedc198f40ddae446841de6ad8e",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "procedure-363-1c",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1a81ca03bb032f262eaf24c2b845a6f5410196932bd12912aaada0cfc8adc3d3"
+    },
+    {
+      "name": "procedure-366-2a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a3d30295cf2e7bc023f0b3ba7759a7bf937611a1934b57f3e4369a4c194cd3bd"
+    }
+  ]
+}

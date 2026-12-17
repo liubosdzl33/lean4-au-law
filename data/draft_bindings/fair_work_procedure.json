@@ -1,0 +1,366 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-362-1.json",
+      "reviewed_rule": "fw_proc_advised_action",
+      "variables": [
+        "reason",
+        "advice",
+        "coercion",
+        "hypothetical"
+      ],
+      "candidate_bindings": {
+        "reason_first_person": {
+          "var": "reason"
+        },
+        "action_taken_by_first_person": {
+          "or": [
+            {
+              "var": "advice"
+            },
+            {
+              "var": "coercion"
+            }
+          ]
+        },
+        "action_would_contradict_provision": {
+          "var": "hypothetical"
+        }
+      },
+      "reviewed_bindings": {
+        "first_reason": {
+          "var": "reason"
+        },
+        "advice_encouragement_inciting": {
+          "var": "advice"
+        },
+        "coercive_action_with_intent": {
+          "var": "coercion"
+        },
+        "hypothetical_contravention": {
+          "var": "hypothetical"
+        }
+      },
+      "assumptions": "Interprets action by the first person as advice, encouragement, incitement or coercive action with intent. Hypothetical contravention is by the second person for the first person\u2019s reason."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-363-2.json",
+      "reviewed_rule": "fw_proc_preventive_steps",
+      "variables": [
+        "committee",
+        "authorised",
+        "officer",
+        "steps"
+      ],
+      "candidate_bindings": {
+        "committee_of_management": {
+          "var": "committee"
+        },
+        "person_authorised_by_committee": {
+          "var": "authorised"
+        },
+        "officer_of_industrial_association": {
+          "var": "officer"
+        },
+        "all_reasonable_steps_taken": {
+          "var": "steps"
+        }
+      },
+      "reviewed_bindings": {
+        "committee_steps": {
+          "and": [
+            {
+              "var": "committee"
+            },
+            {
+              "var": "steps"
+            }
+          ]
+        },
+        "authorised_person_steps": {
+          "and": [
+            {
+              "var": "authorised"
+            },
+            {
+              "var": "steps"
+            }
+          ]
+        },
+        "officer_steps": {
+          "and": [
+            {
+              "var": "officer"
+            },
+            {
+              "var": "steps"
+            }
+          ]
+        }
+      },
+      "assumptions": "The steps finding concerns all reasonable steps to prevent the particular action. The actor flags identify the person taking them."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-363-3.json",
+      "reviewed_rule": "fw_proc_association_mind",
+      "variables": [
+        "action",
+        "state"
+      ],
+      "candidate_bindings": {
+        "action_taken_by_person_or_group": {
+          "var": "action"
+        },
+        "person_or_group_has_state_of_mind": {
+          "var": "state"
+        }
+      },
+      "reviewed_bindings": {
+        "covered_actor": {
+          "var": "action"
+        },
+        "actor_or_group_member_state": {
+          "var": "state"
+        }
+      },
+      "assumptions": "Restricts the action finding to an actor under subsection (1), and state of mind to the actor or a group member."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-364-2.json",
+      "reviewed_rule": "fw_proc_individual_liability",
+      "variables": [
+        "notice",
+        "action",
+        "state"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "action_taken": {
+          "var": "action"
+        },
+        "state_of_mind": {
+          "var": "state"
+        }
+      },
+      "reviewed_bindings": {
+        "otherwise_association_contravention": true,
+        "member_officer_agent": true,
+        "took_part": {
+          "var": "action"
+        },
+        "relevant_state": {
+          "var": "state"
+        }
+      },
+      "assumptions": "Assumes the unincorporated association would otherwise contravene and the individual is a member, officer or agent. Notice is not an element of subsection (2)."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-365.json",
+      "reviewed_rule": "fw_proc_application",
+      "variables": [
+        "person",
+        "association",
+        "dismissal"
+      ],
+      "candidate_bindings": {
+        "person": {
+          "var": "person"
+        },
+        "industrial_association_entitled": {
+          "var": "association"
+        },
+        "dismissed_in_contradiction": {
+          "var": "dismissal"
+        }
+      },
+      "reviewed_bindings": {
+        "person_alleges": {
+          "and": [
+            {
+              "var": "person"
+            },
+            {
+              "var": "dismissal"
+            }
+          ]
+        },
+        "association_entitled_alleges": {
+          "and": [
+            {
+              "var": "association"
+            },
+            {
+              "var": "dismissal"
+            }
+          ]
+        }
+      },
+      "assumptions": "Interprets dismissal as an allegation of dismissal in contravention, and association as entitled to represent the person. Either applicant may apply."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-368-3.json",
+      "reviewed_rule": "fw_proc_advice",
+      "variables": [
+        "failed",
+        "likely",
+        "allMaterials",
+        "arbitration",
+        "court"
+      ],
+      "candidate_bindings": {
+        "reasonable_attempts_failed": {
+          "var": "failed"
+        },
+        "arbitration_unlikely": {
+          "var": "arbitration"
+        },
+        "court_application_unlikely": {
+          "var": "court"
+        }
+      },
+      "reviewed_bindings": {
+        "certificate_condition": {
+          "or": [
+            {
+              "var": "failed"
+            },
+            {
+              "var": "likely"
+            }
+          ]
+        },
+        "considers_all_materials": {
+          "var": "allMaterials"
+        },
+        "arbitration_no_prospect": {
+          "var": "arbitration"
+        },
+        "court_no_prospect": {
+          "var": "court"
+        }
+      },
+      "assumptions": "Assumes the FWC is satisfied about the reasonable non-arbitral attempts and considers all materials. The candidate lacks the likely-unsuccessful alternative."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-369-1.json",
+      "reviewed_rule": "fw_proc_arbitration_scope",
+      "variables": [
+        "certificate",
+        "agree",
+        "ordinary",
+        "extended",
+        "compliant",
+        "noBar"
+      ],
+      "candidate_bindings": {
+        "certificate_issued": {
+          "var": "certificate"
+        },
+        "parties_agree": {
+          "var": "agree"
+        },
+        "notification_timely": {
+          "var": "ordinary"
+        },
+        "notification_compliant": {
+          "var": "compliant"
+        },
+        "sections_not_applicable": {
+          "var": "noBar"
+        }
+      },
+      "reviewed_bindings": {
+        "certificate": {
+          "var": "certificate"
+        },
+        "parties_agree_notify": {
+          "var": "agree"
+        },
+        "notification_timely_or_allowed": {
+          "or": [
+            {
+              "var": "ordinary"
+            },
+            {
+              "var": "extended"
+            }
+          ]
+        },
+        "procedural_requirements": {
+          "var": "compliant"
+        },
+        "no_multiple_bar": {
+          "var": "noBar"
+        }
+      },
+      "assumptions": "Agreement includes notification to the FWC. The extended period is assumed validly allowed under subsection (1)(c)."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-370.json",
+      "reviewed_rule": "fw_proc_court_exception",
+      "variables": [
+        "certificate",
+        "timely",
+        "interim"
+      ],
+      "candidate_bindings": {
+        "fwc_certificate_issued": {
+          "var": "certificate"
+        },
+        "application_within_deadline": {
+          "var": "timely"
+        },
+        "interim_injunction_requested": {
+          "var": "interim"
+        }
+      },
+      "reviewed_bindings": {
+        "certificate": {
+          "var": "certificate"
+        },
+        "court_timely_or_allowed": {
+          "var": "timely"
+        },
+        "interim_injunction": {
+          "var": "interim"
+        }
+      },
+      "assumptions": "Compares only the section 370 exception for a person entitled under section 365. Timely includes a valid court extension. Other bars remain separate."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure_retry/procedure-363-1c.json",
+      "reviewed_rule": "fw_proc_authorised_member",
+      "variables": [
+        "rules",
+        "committee",
+        "officer"
+      ],
+      "candidate_bindings": {
+        "rules_authorised": {
+          "var": "rules"
+        },
+        "committee_authorised": {
+          "var": "committee"
+        },
+        "officer_agent_authorised": {
+          "var": "officer"
+        }
+      },
+      "reviewed_bindings": {
+        "member_or_group": true,
+        "rules_authorise": {
+          "var": "rules"
+        },
+        "committee_authorises": {
+          "var": "committee"
+        },
+        "officer_agent_authorises_in_capacity": {
+          "var": "officer"
+        }
+      },
+      "assumptions": "Assumes a member or group took the action and the officer or agent acted in that capacity. The three authorisation routes are alternatives."
+    }
+  ]
+}

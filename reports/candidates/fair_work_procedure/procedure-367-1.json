@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:45:33.337742+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "367",
+  "provision_key": "v3:88542e1ac74f09a01981acff1ef0d0117fce309acce2cb568ab8e1621ea872e6",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 367 Application fees",
+  "extractor_version": 5,
+  "provision_sha256": "53ed17e23cb688295c1be9b4f644193b2eb09ef36d224fc93d643fb6a5c7835f",
+  "focus": "1",
+  "focus_span": {
+    "start": 21,
+    "end": 103,
+    "sha256": "119875834259023df755592ef6b3bbe80969c2ed8199dea28cfe4d8a56f2749e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the application fee requirement.",
+  "usage": {
+    "elapsed_ms": 1524.48,
+    "prompt_sha256": "54cf010a06396ae391685ec64d40b6c0bf44423ba32d0c797783e3ac688db3a7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 320,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 120,
+    "load_duration_ns": 135098776
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1524.48,
+        "prompt_sha256": "54cf010a06396ae391685ec64d40b6c0bf44423ba32d0c797783e3ac688db3a7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 320,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 120,
+        "load_duration_ns": 135098776
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "application_fee_required",
+    "meaning": "true means the application must include a fee as prescribed by the regulations",
+    "inputs": [
+      "fee_prescribed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fee_prescribed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the content or nature of the prescribed fee",
+      "does not model the regulatory authority or process for prescribing the fee"
+    ]
+  },
+  "formula": {
+    "var": "fee_prescribed"
+  },
+  "evidence_span": {
+    "start": 21,
+    "end": 102,
+    "sha256": "b1b3dd3c947c1efd35a8c1113da656e2203320f8394cc54e4827298be4a390c1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,547 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-362-1.json",
+      "candidate_sha256": "54e80269701e7c9363ee8ac98d9e5c55362d3a7b8b4900f9fa2a3eb9fce21467",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:df5d163a4398f562b120681977019e8b4155e68382355b9ef18238f9417d6ec9",
+      "reviewed_rule": "fw_proc_advised_action",
+      "reviewed_formula_sha256": "aac2f71391c0fa6820f7f432d12bc9b0a760f9992771ff571c116ae1019a84ef",
+      "assumptions": "Interprets action by the first person as advice, encouragement, incitement or coercive action with intent. Hypothetical contravention is by the second person for the first person’s reason.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-363-2.json",
+      "candidate_sha256": "fea9334d50ce8db804412fd01dbf8f067c37e5e7c6787714d0b0264a06eb134f",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "reviewed_rule": "fw_proc_preventive_steps",
+      "reviewed_formula_sha256": "49289b27031bdcc7d7ef4c95f5988eada3f2d3489d7a1d70d55b5bfc04557af7",
+      "assumptions": "The steps finding concerns all reasonable steps to prevent the particular action. The actor flags identify the person taking them.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-363-3.json",
+      "candidate_sha256": "0299bbfff22788f8f56d2a40919c7c3545e9177f53bb8b093bc0171b0ff894ce",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "reviewed_rule": "fw_proc_association_mind",
+      "reviewed_formula_sha256": "ea4b68c71413854d2715e56ca94e061511930ae7821b239abaa88b20f0d5a574",
+      "assumptions": "Restricts the action finding to an actor under subsection (1), and state of mind to the actor or a group member.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-364-2.json",
+      "candidate_sha256": "c3175af7b0663aa2abed548a7687b20c3dba068de0bf953c67131c5926948d2d",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:76754a372763c19e7c5c0766f3a3f70c4dee2e089eb9f0254f45e22b817bb749",
+      "reviewed_rule": "fw_proc_individual_liability",
+      "reviewed_formula_sha256": "4104ec1f13fb05671e299c355315a36876f290bd18c5c4e770c4d893635ee4ae",
+      "assumptions": "Assumes the unincorporated association would otherwise contravene and the individual is a member, officer or agent. Notice is not an element of subsection (2).",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": true,
+            "action": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "action_taken": true,
+            "state_of_mind": true
+          },
+          "reviewed_inputs": {
+            "otherwise_association_contravention": true,
+            "member_officer_agent": true,
+            "took_part": true,
+            "relevant_state": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-365.json",
+      "candidate_sha256": "6ee00c768e07867c968aec3e6e221a2b3fc4bf781a545cd69c7b9d7c20296102",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:db4308da8d6163e292b71c89b4b1e3c8aaf11f32e619a532c92a5a5099ff4bde",
+      "reviewed_rule": "fw_proc_application",
+      "reviewed_formula_sha256": "1c9d3322747ef541b65177800c00ad6bd60bd3d7cb1f4865a890d80f2f30f867",
+      "assumptions": "Interprets dismissal as an allegation of dismissal in contravention, and association as entitled to represent the person. Either applicant may apply.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "person": false,
+            "association": true,
+            "dismissal": true
+          },
+          "candidate_inputs": {
+            "person": false,
+            "industrial_association_entitled": true,
+            "dismissed_in_contradiction": true
+          },
+          "reviewed_inputs": {
+            "person_alleges": false,
+            "association_entitled_alleges": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": true,
+            "association": false,
+            "dismissal": true
+          },
+          "candidate_inputs": {
+            "person": true,
+            "industrial_association_entitled": false,
+            "dismissed_in_contradiction": true
+          },
+          "reviewed_inputs": {
+            "person_alleges": true,
+            "association_entitled_alleges": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-368-3.json",
+      "candidate_sha256": "cd3e2d8af4f0a2ce0a7c1046c4e83df8aa9bfed043774ef96c5eb1bac99f6629",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:bf0f65d3422e13ce305464082d24cc93b38be5ee43044bd53a78e68871079060",
+      "reviewed_rule": "fw_proc_advice",
+      "reviewed_formula_sha256": "500ebf48d1f6c9e29552eb7e5fa69904373bc73f2aeefae7ee1c008bea7fdea8",
+      "assumptions": "Assumes the FWC is satisfied about the reasonable non-arbitral attempts and considers all materials. The candidate lacks the likely-unsuccessful alternative.",
+      "assignments": 32,
+      "differences": 9,
+      "counterexamples": [
+        {
+          "assignment": {
+            "failed": false,
+            "likely": true,
+            "allMaterials": true,
+            "arbitration": false,
+            "court": true
+          },
+          "candidate_inputs": {
+            "reasonable_attempts_failed": false,
+            "arbitration_unlikely": false,
+            "court_application_unlikely": true
+          },
+          "reviewed_inputs": {
+            "certificate_condition": true,
+            "considers_all_materials": true,
+            "arbitration_no_prospect": false,
+            "court_no_prospect": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": false,
+            "likely": true,
+            "allMaterials": true,
+            "arbitration": true,
+            "court": false
+          },
+          "candidate_inputs": {
+            "reasonable_attempts_failed": false,
+            "arbitration_unlikely": true,
+            "court_application_unlikely": false
+          },
+          "reviewed_inputs": {
+            "certificate_condition": true,
+            "considers_all_materials": true,
+            "arbitration_no_prospect": true,
+            "court_no_prospect": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": false,
+            "likely": true,
+            "allMaterials": true,
+            "arbitration": true,
+            "court": true
+          },
+          "candidate_inputs": {
+            "reasonable_attempts_failed": false,
+            "arbitration_unlikely": true,
+            "court_application_unlikely": true
+          },
+          "reviewed_inputs": {
+            "certificate_condition": true,
+            "considers_all_materials": true,
+            "arbitration_no_prospect": true,
+            "court_no_prospect": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "likely": false,
+            "allMaterials": false,
+            "arbitration": false,
+            "court": true
+          },
+          "candidate_inputs": {
+            "reasonable_attempts_failed": true,
+            "arbitration_unlikely": false,
+            "court_application_unlikely": true
+          },
+          "reviewed_inputs": {
+            "certificate_condition": true,
+            "considers_all_materials": false,
+            "arbitration_no_prospect": false,
+            "court_no_prospect": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "likely": false,
+            "allMaterials": false,
+            "arbitration": true,
+            "court": false
+          },
+          "candidate_inputs": {
+            "reasonable_attempts_failed": true,
+            "arbitration_unlikely": true,
+            "court_application_unlikely": false
+          },
+          "reviewed_inputs": {
+            "certificate_condition": true,
+            "considers_all_materials": false,
+            "arbitration_no_prospect": true,
+            "court_no_prospect": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "likely": false,
+            "allMaterials": false,
+            "arbitration": true,
+            "court": true
+          },
+          "candidate_inputs": {
+            "reasonable_attempts_failed": true,
+            "arbitration_unlikely": true,
+            "court_application_unlikely": true
+          },
+          "reviewed_inputs": {
+            "certificate_condition": true,
+            "considers_all_materials": false,
+            "arbitration_no_prospect": true,
+            "court_no_prospect": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "likely": true,
+            "allMaterials": false,
+            "arbitration": false,
+            "court": true
+          },
+          "candidate_inputs": {
+            "reasonable_attempts_failed": true,
+            "arbitration_unlikely": false,
+            "court_application_unlikely": true
+          },
+          "reviewed_inputs": {
+            "certificate_condition": true,
+            "considers_all_materials": false,
+            "arbitration_no_prospect": false,
+            "court_no_prospect": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "likely": true,
+            "allMaterials": false,
+            "arbitration": true,
+            "court": false
+          },
+          "candidate_inputs": {
+            "reasonable_attempts_failed": true,
+            "arbitration_unlikely": true,
+            "court_application_unlikely": false
+          },
+          "reviewed_inputs": {
+            "certificate_condition": true,
+            "considers_all_materials": false,
+            "arbitration_no_prospect": true,
+            "court_no_prospect": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "likely": true,
+            "allMaterials": false,
+            "arbitration": true,
+            "court": true
+          },
+          "candidate_inputs": {
+            "reasonable_attempts_failed": true,
+            "arbitration_unlikely": true,
+            "court_application_unlikely": true
+          },
+          "reviewed_inputs": {
+            "certificate_condition": true,
+            "considers_all_materials": false,
+            "arbitration_no_prospect": true,
+            "court_no_prospect": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-369-1.json",
+      "candidate_sha256": "2742b3e7ab2b5b238a4d446b981d903bc3e22f9c859a3b90fb89762ff0966016",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:412712dc8714deaddc32f326a397bcbe346a099993de688fef446a27802d8a11",
+      "reviewed_rule": "fw_proc_arbitration_scope",
+      "reviewed_formula_sha256": "0442826a89081241c7e9269393a5ce6447aad4a5e71faceeab3c46496b945897",
+      "assumptions": "Agreement includes notification to the FWC. The extended period is assumed validly allowed under subsection (1)(c).",
+      "assignments": 64,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "certificate": true,
+            "agree": true,
+            "ordinary": false,
+            "extended": true,
+            "compliant": true,
+            "noBar": true
+          },
+          "candidate_inputs": {
+            "certificate_issued": true,
+            "parties_agree": true,
+            "notification_timely": false,
+            "notification_compliant": true,
+            "sections_not_applicable": true
+          },
+          "reviewed_inputs": {
+            "certificate": true,
+            "parties_agree_notify": true,
+            "notification_timely_or_allowed": true,
+            "procedural_requirements": true,
+            "no_multiple_bar": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure/procedure-370.json",
+      "candidate_sha256": "c99bbc48c8569e77a62d406ccbc6f57738bd821eb6afe5355ba3df0dc93dc12c",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:a3d1f5e1df718ab7882c056862fbf55c1052e6829610ac65fe3396743a649f13",
+      "reviewed_rule": "fw_proc_court_exception",
+      "reviewed_formula_sha256": "4f1562f395b1020673008fd15d41a0c73e1f53da095c5bcc6ed31cdee8b34ca7",
+      "assumptions": "Compares only the section 370 exception for a person entitled under section 365. Timely includes a valid court extension. Other bars remain separate.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_procedure_retry/procedure-363-1c.json",
+      "candidate_sha256": "1a81ca03bb032f262eaf24c2b845a6f5410196932bd12912aaada0cfc8adc3d3",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+      "reviewed_rule": "fw_proc_authorised_member",
+      "reviewed_formula_sha256": "72619206bf6ef4e829676cff9409d15393892a3af04dc28faff2d9aff081fdac",
+      "assumptions": "Assumes a member or group took the action and the officer or agent acted in that capacity. The three authorisation routes are alternatives.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "rules": false,
+            "committee": false,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "rules_authorised": false,
+            "committee_authorised": false,
+            "officer_agent_authorised": true
+          },
+          "reviewed_inputs": {
+            "member_or_group": true,
+            "rules_authorise": false,
+            "committee_authorises": false,
+            "officer_agent_authorises_in_capacity": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rules": false,
+            "committee": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "rules_authorised": false,
+            "committee_authorised": true,
+            "officer_agent_authorised": false
+          },
+          "reviewed_inputs": {
+            "member_or_group": true,
+            "rules_authorise": false,
+            "committee_authorises": true,
+            "officer_agent_authorises_in_capacity": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rules": false,
+            "committee": true,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "rules_authorised": false,
+            "committee_authorised": true,
+            "officer_agent_authorised": true
+          },
+          "reviewed_inputs": {
+            "member_or_group": true,
+            "rules_authorise": false,
+            "committee_authorises": true,
+            "officer_agent_authorises_in_capacity": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rules": true,
+            "committee": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "rules_authorised": true,
+            "committee_authorised": false,
+            "officer_agent_authorised": false
+          },
+          "reviewed_inputs": {
+            "member_or_group": true,
+            "rules_authorise": true,
+            "committee_authorises": false,
+            "officer_agent_authorises_in_capacity": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rules": true,
+            "committee": false,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "rules_authorised": true,
+            "committee_authorised": false,
+            "officer_agent_authorised": true
+          },
+          "reviewed_inputs": {
+            "member_or_group": true,
+            "rules_authorise": true,
+            "committee_authorises": false,
+            "officer_agent_authorises_in_capacity": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rules": true,
+            "committee": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "rules_authorised": true,
+            "committee_authorised": true,
+            "officer_agent_authorised": false
+          },
+          "reviewed_inputs": {
+            "member_or_group": true,
+            "rules_authorise": true,
+            "committee_authorises": true,
+            "officer_agent_authorises_in_capacity": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "d7a20a8c29e44c24702bfd795a9953dd06119bbcc4e9e72f65f32a5b0891175f"
+}

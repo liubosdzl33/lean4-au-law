@@ -3505,3 +3505,13 @@ limit. The [draft comparisons](sham_contracting_bindings.json) identify
 differences under explicit Boolean bindings. A further check distinguishes third-party exercise or proposed exercise
 under 340(2) from nonexercise under 340(1). No nationwide conflict
 conclusion follows from these checks.
+
+## Fair Work dispute procedure
+
+The [sections 362–370 model](../docs/FAIR_WORK_DISPUTE_PROCEDURE.md) adds
+ten checks covering attribution, exceptional circumstances, fees,
+certificate advice, arbitration and the interim-injunction exception.
+Lean also checks the 21-day and 14-day boundaries. The
+[local draft comparisons](fair_work_procedure_bindings.json) record
+differences under supplied bindings. These checks do not establish
+the absence of conflicts with other legislation.

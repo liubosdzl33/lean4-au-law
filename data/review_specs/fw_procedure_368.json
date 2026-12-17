@@ -1,0 +1,161 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "368",
+  "provision_key": "v3:bf0f65d3422e13ce305464082d24cc93b38be5ee43044bd53a78e68871079060",
+  "provision_sha256": "b8301eb10852d2aebbb3fe5c63bd7aa00b2fd9ddfe050b78603a26b8618d8640",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "368(1)": {
+      "start": 65,
+      "end": 488,
+      "sha256": "0da288d395c70252f5e4ac9268043a825f1e834868af43ed66208eaa80e10cca"
+    },
+    "368(1A)": {
+      "start": 489,
+      "end": 681,
+      "sha256": "f1cf1e4c8dad454a32c377e1634506da0e6e33ad2a872a44c313a3748692a53f"
+    },
+    "368(2)": {
+      "start": 682,
+      "end": 880,
+      "sha256": "7d57c6f82bd1b29e85bb2becf2031b69ede642af86fc7a2aa118b77ba3392b47"
+    },
+    "368(3)": {
+      "start": 881,
+      "end": 1373,
+      "sha256": "a6a3c61b918fb68ea2141362b3dfd5baa6bc163aac0ec47d91341f965bf8db01"
+    },
+    "368(4)": {
+      "start": 1374,
+      "end": 1533,
+      "sha256": "48b67006f4a8a06e18729947d28569dc6b1d8378a16780aba47225f329fb7a23"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_proc_deal_dispute",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "application_365"
+      ],
+      "formula": {
+        "var": "application_365"
+      },
+      "review_note": "On a section 365 application the FWC must deal with the dispute other than by arbitration.",
+      "passage_ids": [
+        "368(1)"
+      ]
+    },
+    {
+      "id": "fw_proc_commence_without_dismissal_finding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "application_365"
+      ],
+      "formula": {
+        "var": "application_365"
+      },
+      "review_note": "The FWC need not determine whether the person was dismissed to commence dealing with the dispute.",
+      "passage_ids": [
+        "368(1A)"
+      ]
+    },
+    {
+      "id": "fw_proc_private_conference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "conference_non_arbitral"
+      ],
+      "formula": {
+        "var": "conference_non_arbitral"
+      },
+      "review_note": "A conference for dealing with the dispute other than by arbitration must be private despite 592(3).",
+      "passage_ids": [
+        "368(2)"
+      ]
+    },
+    {
+      "id": "fw_proc_certificate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "fwc_satisfied_reasonable_attempts_unsuccessful_or_likely"
+      ],
+      "formula": {
+        "var": "fwc_satisfied_reasonable_attempts_unsuccessful_or_likely"
+      },
+      "review_note": "The FWC must issue a certificate when satisfied all reasonable attempts to resolve the dispute other than by arbitration have been or are likely to be unsuccessful.",
+      "passage_ids": [
+        "368(3)"
+      ]
+    },
+    {
+      "id": "fw_proc_advice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "certificate_condition",
+        "considers_all_materials",
+        "arbitration_no_prospect",
+        "court_no_prospect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "certificate_condition"
+          },
+          {
+            "var": "considers_all_materials"
+          },
+          {
+            "or": [
+              {
+                "var": "arbitration_no_prospect"
+              },
+              {
+                "var": "court_no_prospect"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Where the certificate condition applies, the FWC must advise the parties if, taking all materials into account, it considers arbitration or a general protections court application would lack reasonable prospects of success.",
+      "passage_ids": [
+        "368(3)"
+      ]
+    },
+    {
+      "id": "fw_proc_court_application_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "court",
+        "division_2_part_4_1",
+        "orders_part_3_1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "court"
+          },
+          {
+            "var": "division_2_part_4_1"
+          },
+          {
+            "var": "orders_part_3_1"
+          }
+        ]
+      },
+      "review_note": "A general protections court application seeks orders in relation to a Part 3-1 contravention under Division 2 of Part 4-1.",
+      "passage_ids": [
+        "368(4)"
+      ]
+    }
+  ]
+}

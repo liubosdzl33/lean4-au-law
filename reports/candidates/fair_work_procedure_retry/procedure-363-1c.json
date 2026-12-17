@@ -1,0 +1,187 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:47:48.997668+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "363",
+  "provision_key": "v3:a3983cd665b8f5c672a231d11784d71e4c15db7eb1b62ce192cf0db3a66f6ebe",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 363 Actions of industrial associations",
+  "extractor_version": 5,
+  "provision_sha256": "0b40dca3a2a83d6b28bd2512939bae10dc88395dbea66a325cf230071135b228",
+  "focus": "1(c)",
+  "focus_span": {
+    "start": 322,
+    "end": 631,
+    "sha256": "ca4622ad4faab3bcbc8b2ccf296e4990cd828b548abaab69525ea8da2ee6f6d3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify action authorised by the association under paragraph 363(1)(c).",
+  "usage": {
+    "elapsed_ms": 3015.06,
+    "prompt_sha256": "b251d0d5e5ebe071746a7b97a3d6ba6634ac5e6f5cf954283c058e9e0255f518",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 386,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 270,
+    "load_duration_ns": 136450747
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3015.06,
+        "prompt_sha256": "b251d0d5e5ebe071746a7b97a3d6ba6634ac5e6f5cf954283c058e9e0255f518",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 386,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 270,
+        "load_duration_ns": 136450747
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "action_authorised_by_association",
+    "meaning": "true means the action is authorised by the industrial association under subsection 1(c)",
+    "inputs": [
+      "rules_authorised",
+      "committee_authorised",
+      "officer_agent_authorised"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "rules_authorised",
+          "value": true
+        },
+        {
+          "input": "committee_authorised",
+          "value": true
+        },
+        {
+          "input": "officer_agent_authorised",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "rules_authorised",
+          "value": true
+        },
+        {
+          "input": "committee_authorised",
+          "value": true
+        },
+        {
+          "input": "officer_agent_authorised",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "rules_authorised",
+          "value": true
+        },
+        {
+          "input": "committee_authorised",
+          "value": true
+        },
+        {
+          "input": "officer_agent_authorised",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "rules_authorised",
+          "value": true
+        },
+        {
+          "input": "committee_authorised",
+          "value": true
+        },
+        {
+          "input": "officer_agent_authorised",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the specific nature of the action is not modeled",
+      "the definition of 'member' or 'group of members' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "rules_authorised"
+          },
+          {
+            "var": "committee_authorised"
+          },
+          {
+            "var": "officer_agent_authorised"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "rules_authorised"
+          },
+          {
+            "var": "committee_authorised"
+          },
+          {
+            "var": "officer_agent_authorised"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "rules_authorised"
+          },
+          {
+            "var": "committee_authorised"
+          },
+          {
+            "var": "officer_agent_authorised"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "rules_authorised"
+          },
+          {
+            "var": "committee_authorised"
+          },
+          {
+            "var": "officer_agent_authorised"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 322,
+    "end": 630,
+    "sha256": "e334892d9fb9c3883ae28d7132d248d60be1c7f1eaec48ae5a5ac99f34e41b28"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:47:52.322297+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "366",
+  "provision_key": "v3:2e3b57f9ac91e3a850f239556f165b11f3b7dd77670eb912b23e2d09142216f1",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 366 Time for application",
+  "extractor_version": 5,
+  "provision_sha256": "d1ab6fe19980123036b5fcd412c1ce6370d9504afffddefcbc32bdf93673f8df",
+  "focus": "2(a)",
+  "focus_span": {
+    "start": 336,
+    "end": 370,
+    "sha256": "dcf50aaa6228774c410a2de14ecf5abc14c56b3dca471bce0f41a9d651915061"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the reason-for-delay consideration in subsection 366(2)(a).",
+  "usage": {
+    "elapsed_ms": 1091.29,
+    "prompt_sha256": "a44cda5d7ad78d359e9f2c0e31bd7085e3d7c72ebb683ddc1fdda0372ad43109",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 328,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 89,
+    "load_duration_ns": 129513218
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1091.29,
+        "prompt_sha256": "a44cda5d7ad78d359e9f2c0e31bd7085e3d7c72ebb683ddc1fdda0372ad43109",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 328,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 89,
+        "load_duration_ns": 129513218
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "reason_for_delay",
+    "meaning": "the delay is justified by a valid reason",
+    "inputs": [
+      "reason_for_delay"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reason_for_delay",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific nature of the reason for delay is not modeled",
+      "the legal standard for what constitutes a valid reason is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "reason_for_delay"
+  },
+  "evidence_span": {
+    "start": 336,
+    "end": 369,
+    "sha256": "504c034ab98b877e63ec06037ae3232acc0264987ecd59e6e52f9220daade32b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

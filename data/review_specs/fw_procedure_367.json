@@ -1,0 +1,76 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "367",
+  "provision_key": "v3:88542e1ac74f09a01981acff1ef0d0117fce309acce2cb568ab8e1621ea872e6",
+  "provision_sha256": "53ed17e23cb688295c1be9b4f644193b2eb09ef36d224fc93d643fb6a5c7835f",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "367(1)": {
+      "start": 21,
+      "end": 102,
+      "sha256": "b1b3dd3c947c1efd35a8c1113da656e2203320f8394cc54e4827298be4a390c1"
+    },
+    "367(2)": {
+      "start": 103,
+      "end": 327,
+      "sha256": "c1e39f8a4c64814c9cd56671c94272a96f6ef8ce65106a1f957749ce0c7faa63"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_proc_fee_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fee_prescribed",
+        "fee_satisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "fee_prescribed"
+            }
+          },
+          {
+            "var": "fee_satisfied"
+          }
+        ]
+      },
+      "review_note": "An application must be accompanied by any prescribed fee. Fee satisfaction includes a valid applicable waiver under the regulations.",
+      "passage_ids": [
+        "367(1)"
+      ]
+    },
+    {
+      "id": "fw_proc_fee_regulation_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fee_for_365",
+        "indexing_method",
+        "waiver_or_refund"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fee_for_365"
+          },
+          {
+            "var": "indexing_method"
+          },
+          {
+            "var": "waiver_or_refund"
+          }
+        ]
+      },
+      "review_note": "Regulations may prescribe a fee, indexing method, and circumstances for full or partial waiver or refund.",
+      "passage_ids": [
+        "367(2)"
+      ]
+    }
+  ]
+}

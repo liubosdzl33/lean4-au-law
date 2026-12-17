@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:45:51.962088+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "370",
+  "provision_key": "v3:a3d1f5e1df718ab7882c056862fbf55c1052e6829610ac65fe3396743a649f13",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 370 Taking a dismissal dispute to court",
+  "extractor_version": 5,
+  "provision_sha256": "a776f5aad4f87bb6e72888aa1297039b04b0d8faf56bef7c8ea3aaf40d0c1877",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1169,
+    "sha256": "a776f5aad4f87bb6e72888aa1297039b04b0d8faf56bef7c8ea3aaf40d0c1877"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when a general protections court application is permitted.",
+  "usage": {
+    "elapsed_ms": 2106.54,
+    "prompt_sha256": "fb06de6906c2a0eb3fca7c954b22ccf9e8611700fc0ef2aaea10ffcaccebb336",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 612,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 180,
+    "load_duration_ns": 132953388
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2106.54,
+        "prompt_sha256": "fb06de6906c2a0eb3fca7c954b22ccf9e8611700fc0ef2aaea10ffcaccebb336",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 612,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 180,
+        "load_duration_ns": 132953388
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "general_protections_court_application_permitted",
+    "meaning": "true means the application is allowed under the conditions of subsection 370",
+    "inputs": [
+      "fwc_certificate_issued",
+      "application_within_deadline",
+      "interim_injunction_requested"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fwc_certificate_issued",
+          "value": true
+        },
+        {
+          "input": "application_within_deadline",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "interim_injunction_requested",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4, L5, L6",
+    "limitations": [
+      "notification_of_agreement_to_arbitrate",
+      "court_discretion_principles"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "fwc_certificate_issued"
+          },
+          {
+            "var": "application_within_deadline"
+          }
+        ]
+      },
+      {
+        "var": "interim_injunction_requested"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 40,
+    "end": 646,
+    "sha256": "22c0cca2996ece06622a719963f76eea1e15a71aa87a2e16ab636900bb8a2842"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

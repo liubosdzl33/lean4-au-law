@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "516718a8194fd28a0442bfe82b9ae706a5000ff491ba893cb5d5b93e243fadf3",
+  "scenarios_sha256": "ce2dc856654895ffa9a74d82b02c0976789acc6bd7417dd6c17a04107a9046ca",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -10671,6 +10671,210 @@
           "source_key": "fair-work-act-2009",
           "provision": "340",
           "sha256": "324f08708d090c91084db3883e8f127efeadac8f2647e3f374df47174d2b4dbd"
+        }
+      ]
+    },
+    {
+      "id": "procedure-advice-needs-hypothetical-breach",
+      "interpretation": "Section 362 requires hypothetical contravention by the second person for the first person’s reason.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_proc_advised_action",
+          "source_key": "fair-work-act-2009",
+          "provision": "362",
+          "sha256": "f53eb243d931258e27566a600129d9a4ea95dd4a3c1423a4aca137cec6127cf9"
+        }
+      ]
+    },
+    {
+      "id": "procedure-steps-exclude-member",
+      "interpretation": "All reasonable preventive steps displace the member and representative branches of section 363(1)(c) and (d).",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_proc_association_action",
+          "source_key": "fair-work-act-2009",
+          "provision": "363",
+          "sha256": "59d23809cc9138a1ecc5613cbcc75d7f44036608be8904e464666593bfc63f6f"
+        }
+      ]
+    },
+    {
+      "id": "procedure-steps-preserve-committee",
+      "interpretation": "The committee branch remains available even where preventive steps were taken.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "committee": true,
+          "steps": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_proc_association_action",
+          "source_key": "fair-work-act-2009",
+          "provision": "363",
+          "sha256": "59d23809cc9138a1ecc5613cbcc75d7f44036608be8904e464666593bfc63f6f"
+        }
+      ]
+    },
+    {
+      "id": "procedure-mind-needs-covered-actor",
+      "interpretation": "Attribution under section 363(3) requires an actor or group referred to in subsection (1).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_proc_association_mind",
+          "source_key": "fair-work-act-2009",
+          "provision": "363",
+          "sha256": "c1158e00f66fa6cc1ad59ebc105ae4ef74c2f48bba579c7601289707c563170f"
+        }
+      ]
+    },
+    {
+      "id": "procedure-individual-needs-state",
+      "interpretation": "An individual must have the relevant state of mind under section 364(2).",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_proc_individual_liability",
+          "source_key": "fair-work-act-2009",
+          "provision": "364",
+          "sha256": "be09742990345537fa20c51846cca9014957e889bb32148c3319d5029a706e5c"
+        }
+      ]
+    },
+    {
+      "id": "procedure-extension-needs-exceptional",
+      "interpretation": "The FWC must be satisfied of exceptional circumstances to allow a further application period.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_proc_extension_power",
+          "source_key": "fair-work-act-2009",
+          "provision": "366",
+          "sha256": "215a69c840de131326f5dcac93e8f8fc4aa8990034057cccfeb3b332a849f307"
+        }
+      ]
+    },
+    {
+      "id": "procedure-fee-without-prescription",
+      "interpretation": "No prescribed fee leaves no fee to accompany the application.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 2,
+      "witnesses": [
+        {
+          "fee_prescribed": false,
+          "fee_satisfied": false
+        },
+        {
+          "fee_prescribed": false,
+          "fee_satisfied": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_proc_fee_compliance",
+          "source_key": "fair-work-act-2009",
+          "provision": "367",
+          "sha256": "343a2c4ad034a2d0de3aae9388431a19eca5cf24baf1ee26ac737928f000f871"
+        }
+      ]
+    },
+    {
+      "id": "procedure-advice-needs-certificate",
+      "interpretation": "Section 368(3)(b) advice requires the certificate condition.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_proc_advice",
+          "source_key": "fair-work-act-2009",
+          "provision": "368",
+          "sha256": "68ad8fe80ea0bbeecd0fd598718dca4c3f5413fa871459eeb2ecb6fc277b93f8"
+        }
+      ]
+    },
+    {
+      "id": "procedure-arbitration-multiple-bar",
+      "interpretation": "The listed multiple-application provisions must not apply for section 369 arbitration.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_proc_arbitration_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "369",
+          "sha256": "bede8b42d89c99f38f5adf8e2f37870215cdbdda4aa456ac512462051437dfa0"
+        }
+      ]
+    },
+    {
+      "id": "procedure-interim-removes-court-bar",
+      "interpretation": "An application including an interim injunction is excepted from section 370’s restriction.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_proc_court_bar",
+          "source_key": "fair-work-act-2009",
+          "provision": "370",
+          "sha256": "5c6cac1c67130a277870f5cbf70ae3de095db15d2666b3348a982c3e473ae6e7"
         }
       ]
     }

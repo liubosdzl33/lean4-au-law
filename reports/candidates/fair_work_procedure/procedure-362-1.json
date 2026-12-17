@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:44:07.877630+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "362",
+  "provision_key": "v3:df5d163a4398f562b120681977019e8b4155e68382355b9ef18238f9417d6ec9",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 362 Advising, encouraging, inciting or coercing action",
+  "extractor_version": 5,
+  "provision_sha256": "cf37729a86903de6bc723eb1f4a146de5e95c4b736b97631e21aa9e6dabdfe08",
+  "focus": "1",
+  "focus_span": {
+    "start": 55,
+    "end": 422,
+    "sha256": "497073d7b40f5172e3b865210f88826e21f4ed07a3e43b0a3eb4346c86853c10"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when advising or coercing is taken to contravene the provision.",
+  "usage": {
+    "elapsed_ms": 1970.94,
+    "prompt_sha256": "054d63bc012cdbc4893734c92d92e07190d352c4adaa3a1244e5156476b4392b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 411,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 159,
+    "load_duration_ns": 135774104
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1970.94,
+        "prompt_sha256": "054d63bc012cdbc4893734c92d92e07190d352c4adaa3a1244e5156476b4392b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 411,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 159,
+        "load_duration_ns": 135774104
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "contravention_by_advising_or_coercing",
+    "meaning": "true means the first person is taken to have contravened the provision",
+    "inputs": [
+      "reason_first_person",
+      "action_taken_by_first_person",
+      "action_would_contradict_provision"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reason_first_person",
+          "value": true
+        },
+        {
+          "input": "action_taken_by_first_person",
+          "value": true
+        },
+        {
+          "input": "action_would_contradict_provision",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the specific provision being contravened is not modeled",
+      "the nature of the action or reason is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reason_first_person"
+      },
+      {
+        "var": "action_taken_by_first_person"
+      },
+      {
+        "var": "action_would_contradict_provision"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 55,
+    "end": 421,
+    "sha256": "59af896325436cd677560b276fcac63dedf7b78106866e2e74bb031253bce594"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

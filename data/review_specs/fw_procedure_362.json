@@ -1,0 +1,59 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "362",
+  "provision_key": "v3:df5d163a4398f562b120681977019e8b4155e68382355b9ef18238f9417d6ec9",
+  "provision_sha256": "cf37729a86903de6bc723eb1f4a146de5e95c4b736b97631e21aa9e6dabdfe08",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "362(1)": {
+      "start": 55,
+      "end": 421,
+      "sha256": "59af896325436cd677560b276fcac63dedf7b78106866e2e74bb031253bce594"
+    },
+    "362(2)": {
+      "start": 422,
+      "end": 468,
+      "sha256": "f0dfe858b9826c292a58b8c89d99cbc5b3e8de0c7f88e14bca4185bf2a6f1915"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_proc_advised_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "first_reason",
+        "advice_encouragement_inciting",
+        "coercive_action_with_intent",
+        "hypothetical_contravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "first_reason"
+          },
+          {
+            "or": [
+              {
+                "var": "advice_encouragement_inciting"
+              },
+              {
+                "var": "coercive_action_with_intent"
+              }
+            ]
+          },
+          {
+            "var": "hypothetical_contravention"
+          }
+        ]
+      },
+      "review_note": "The first person is taken to contravene where they advise, encourage, incite or act with coercive intent for a reason, and the second person acting for that reason would contravene. Section 550 is not limited.",
+      "passage_ids": [
+        "362(1)"
+      ]
+    }
+  ]
+}

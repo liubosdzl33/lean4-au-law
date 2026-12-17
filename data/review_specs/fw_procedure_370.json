@@ -1,0 +1,102 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "370",
+  "provision_key": "v3:a3d1f5e1df718ab7882c056862fbf55c1052e6829610ac65fe3396743a649f13",
+  "provision_sha256": "a776f5aad4f87bb6e72888aa1297039b04b0d8faf56bef7c8ea3aaf40d0c1877",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "370": {
+      "start": 0,
+      "end": 1169,
+      "sha256": "a776f5aad4f87bb6e72888aa1297039b04b0d8faf56bef7c8ea3aaf40d0c1877"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_proc_court_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "entitled_365",
+        "interim_injunction",
+        "certificate",
+        "court_timely_or_allowed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entitled_365"
+          },
+          {
+            "not": {
+              "var": "interim_injunction"
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "certificate"
+                }
+              },
+              {
+                "not": {
+                  "var": "court_timely_or_allowed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An eligible person must not make a general protections court application unless it includes an interim injunction or the certificate and timely or allowed application conditions are met. Other statutory bars remain separate.",
+      "passage_ids": [
+        "370"
+      ]
+    },
+    {
+      "id": "fw_proc_court_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 14,
+      "unit": "days",
+      "review_note": "A general protections court application must be made within 14 days after the certificate day unless the court allows a further period on an application during or after those days.",
+      "passage_ids": [
+        "370"
+      ]
+    },
+    {
+      "id": "fw_proc_court_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "interim_injunction",
+        "certificate",
+        "court_timely_or_allowed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "interim_injunction"
+          },
+          {
+            "and": [
+              {
+                "var": "certificate"
+              },
+              {
+                "var": "court_timely_or_allowed"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Section 370 permits an interim injunction application or an application following a certificate within the ordinary or court-allowed period. Other statutory bars remain applicable.",
+      "passage_ids": [
+        "370"
+      ]
+    }
+  ]
+}

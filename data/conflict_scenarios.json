@@ -17762,6 +17762,321 @@
       },
       "expect": "disjoint",
       "interpretation": "Third-party nonexercise alone does not satisfy section 340(2)."
+    },
+    {
+      "id": "procedure-advice-needs-hypothetical-breach",
+      "variables": [
+        "first_reason",
+        "advice_encouragement_inciting",
+        "coercive_action_with_intent",
+        "hypothetical_contravention"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_proc_advised_action",
+          "inputs": {
+            "first_reason": {
+              "var": "first_reason"
+            },
+            "advice_encouragement_inciting": {
+              "var": "advice_encouragement_inciting"
+            },
+            "coercive_action_with_intent": {
+              "var": "coercive_action_with_intent"
+            },
+            "hypothetical_contravention": {
+              "var": "hypothetical_contravention"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "hypothetical_contravention"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 362 requires hypothetical contravention by the second person for the first person\u2019s reason."
+    },
+    {
+      "id": "procedure-steps-exclude-member",
+      "variables": [
+        "member",
+        "representative",
+        "steps"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_proc_association_action",
+          "inputs": {
+            "committee": false,
+            "officer_agent_capacity": false,
+            "authorised_member": {
+              "var": "member"
+            },
+            "representative_capacity": {
+              "var": "representative"
+            },
+            "unincorp_no_committee_member": false,
+            "reasonable_steps": {
+              "var": "steps"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "steps"
+      },
+      "expect": "disjoint",
+      "interpretation": "All reasonable preventive steps displace the member and representative branches of section 363(1)(c) and (d)."
+    },
+    {
+      "id": "procedure-steps-preserve-committee",
+      "variables": [
+        "committee",
+        "steps"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_proc_association_action",
+          "inputs": {
+            "committee": {
+              "var": "committee"
+            },
+            "officer_agent_capacity": false,
+            "authorised_member": false,
+            "representative_capacity": false,
+            "unincorp_no_committee_member": false,
+            "reasonable_steps": {
+              "var": "steps"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "steps"
+      },
+      "expect": "overlap",
+      "interpretation": "The committee branch remains available even where preventive steps were taken."
+    },
+    {
+      "id": "procedure-mind-needs-covered-actor",
+      "variables": [
+        "covered_actor",
+        "actor_or_group_member_state"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_proc_association_mind",
+          "inputs": {
+            "covered_actor": {
+              "var": "covered_actor"
+            },
+            "actor_or_group_member_state": {
+              "var": "actor_or_group_member_state"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "covered_actor"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Attribution under section 363(3) requires an actor or group referred to in subsection (1)."
+    },
+    {
+      "id": "procedure-individual-needs-state",
+      "variables": [
+        "otherwise_association_contravention",
+        "member_officer_agent",
+        "took_part",
+        "relevant_state"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_proc_individual_liability",
+          "inputs": {
+            "otherwise_association_contravention": {
+              "var": "otherwise_association_contravention"
+            },
+            "member_officer_agent": {
+              "var": "member_officer_agent"
+            },
+            "took_part": {
+              "var": "took_part"
+            },
+            "relevant_state": {
+              "var": "relevant_state"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "relevant_state"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An individual must have the relevant state of mind under section 364(2)."
+    },
+    {
+      "id": "procedure-extension-needs-exceptional",
+      "variables": [
+        "exceptional_circumstances"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_proc_extension_power",
+          "inputs": {
+            "exceptional_circumstances": {
+              "var": "exceptional_circumstances"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "exceptional_circumstances"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The FWC must be satisfied of exceptional circumstances to allow a further application period."
+    },
+    {
+      "id": "procedure-fee-without-prescription",
+      "variables": [
+        "fee_prescribed",
+        "fee_satisfied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_proc_fee_compliance",
+          "inputs": {
+            "fee_prescribed": {
+              "var": "fee_prescribed"
+            },
+            "fee_satisfied": {
+              "var": "fee_satisfied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "fee_prescribed"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "No prescribed fee leaves no fee to accompany the application."
+    },
+    {
+      "id": "procedure-advice-needs-certificate",
+      "variables": [
+        "certificate_condition",
+        "considers_all_materials",
+        "arbitration_no_prospect",
+        "court_no_prospect"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_proc_advice",
+          "inputs": {
+            "certificate_condition": {
+              "var": "certificate_condition"
+            },
+            "considers_all_materials": {
+              "var": "considers_all_materials"
+            },
+            "arbitration_no_prospect": {
+              "var": "arbitration_no_prospect"
+            },
+            "court_no_prospect": {
+              "var": "court_no_prospect"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "certificate_condition"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 368(3)(b) advice requires the certificate condition."
+    },
+    {
+      "id": "procedure-arbitration-multiple-bar",
+      "variables": [
+        "certificate",
+        "parties_agree_notify",
+        "notification_timely_or_allowed",
+        "procedural_requirements",
+        "no_multiple_bar"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_proc_arbitration_scope",
+          "inputs": {
+            "certificate": {
+              "var": "certificate"
+            },
+            "parties_agree_notify": {
+              "var": "parties_agree_notify"
+            },
+            "notification_timely_or_allowed": {
+              "var": "notification_timely_or_allowed"
+            },
+            "procedural_requirements": {
+              "var": "procedural_requirements"
+            },
+            "no_multiple_bar": {
+              "var": "no_multiple_bar"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "no_multiple_bar"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The listed multiple-application provisions must not apply for section 369 arbitration."
+    },
+    {
+      "id": "procedure-interim-removes-court-bar",
+      "variables": [
+        "entitled_365",
+        "interim_injunction",
+        "certificate",
+        "court_timely_or_allowed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_proc_court_bar",
+          "inputs": {
+            "entitled_365": {
+              "var": "entitled_365"
+            },
+            "interim_injunction": {
+              "var": "interim_injunction"
+            },
+            "certificate": {
+              "var": "certificate"
+            },
+            "court_timely_or_allowed": {
+              "var": "court_timely_or_allowed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "interim_injunction"
+      },
+      "expect": "disjoint",
+      "interpretation": "An application including an interim injunction is excepted from section 370\u2019s restriction."
     }
   ]
 }

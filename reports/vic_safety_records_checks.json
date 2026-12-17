@@ -1,6 +1,6 @@
 {
   "model_sha256": "17323b9f492d5e0073a1356721458a5443b1eff0bd2c40416746bc4fc0378544",
-  "pins_sha256": "db32d7d18f9a6f5ae696a0d56ddad488664e4304285c15115b46ee61d8b00fbf",
+  "scope_pins_sha256": "abeeb9ac65e84059edf3605c41e50b91be762e4907b18292ac216d622c6ebf90",
   "scope": "Supplied legal and qualification findings. No prescribed rating is inferred.",
   "checks": [
     {

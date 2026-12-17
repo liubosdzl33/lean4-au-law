@@ -83,6 +83,13 @@
       "generated_tokens": 729,
       "model_elapsed_ms": 10298.59,
       "missing_usage_attempts": 0
+    },
+    "assignment": {
+      "recorded_attempts": 7,
+      "prompt_tokens": 6054,
+      "generated_tokens": 1612,
+      "model_elapsed_ms": 20283.99,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -121,7 +128,8 @@
     "locks": "b2a6d8fb11ffdbef86fff9dfa1cdbc30abd13eae3fe026d14c86c42b5bb59581",
     "pets": "2aab01e98cedafe25fb5831d886b9111952b258acf27e09ce53a37735bc828fa",
     "repairs": "9e697cc251304f3c301c225fab09346e510aa03de7439a69708d2bfcd7024f08",
-    "rent_account": "22ada48b7c66a7722f48164606316fe0f4d09b15ebea4486e5be5fed73da7da8"
+    "rent_account": "22ada48b7c66a7722f48164606316fe0f4d09b15ebea4486e5be5fed73da7da8",
+    "assignment": "6a300dc55d3e46f15672b3e8236b6e565f8521cf44509aa32becf6bd756de118"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -135,7 +143,8 @@
     "ResidentialTenancyLocks": "a01ae653c1d6dc3e48322c61b539995f89ab2339baa90a89b8f5aa347aadcaf9",
     "ResidentialTenancyPets": "fc600c62c4e5ea6c31f92bc16e1ea2be5fc5d853f2d2034557b4256ebc5abb90",
     "ResidentialTenancyRepairs": "1391cf75aae60b8a827d8407439e92a51bfb085f7ed1090be3b0413568aedcc7",
-    "ResidentialTenancyRentAccount": "dca01d70160865f41ee5bfff224eb826f4cf2f5ee86a83b5e1ac6079c8e53550"
+    "ResidentialTenancyRentAccount": "dca01d70160865f41ee5bfff224eb826f4cf2f5ee86a83b5e1ac6079c8e53550",
+    "ResidentialTenancyAssignment": "e9afa3cf73f76155ffb3d32abe1982d62c0adabcca578e9efd41d178337a3a76"
   },
   "comparisons": [
     {
@@ -2042,6 +2051,108 @@
       "section": "80",
       "assumptions": "Assume the premises are in the declared house and a right under sections 72\u201375 is otherwise available.",
       "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "assignment",
+      "section": "81",
+      "assumptions": "Compare invalidity under section 81(3). Notice and unreasonable withholding alone do not determine validity.",
+      "assignments": 16,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": false,
+            "consent": false,
+            "unreasonable": false,
+            "tribunal": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": false,
+            "consent": false,
+            "unreasonable": true,
+            "tribunal": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": false,
+            "consent": true,
+            "unreasonable": true,
+            "tribunal": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "consent": false,
+            "unreasonable": false,
+            "tribunal": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "consent": true,
+            "unreasonable": true,
+            "tribunal": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "assignment",
+      "section": "82",
+      "assumptions": "Assume a renter. Interpret unreasonable_withholding as an objective finding, independent of the renter's belief.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "withheld": true,
+            "actualUnreasonable": false,
+            "belief": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "withheld": true,
+            "actualUnreasonable": true,
+            "belief": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "assignment",
+      "section": "83",
+      "assumptions": "Compare the section 83 grounds for reasonable withholding. The draft's description of consent as unnecessary is too broad.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "assignment",
+      "section": "84",
+      "assumptions": "Payment means a fee for consent paid to the provider. Only the refund application is compared.",
+      "assignments": 2,
       "differences": 0,
       "counterexamples": []
     }

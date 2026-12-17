@@ -1,6 +1,6 @@
 {
   "model_sha256": "1391cf75aae60b8a827d8407439e92a51bfb085f7ed1090be3b0413568aedcc7",
-  "pins_sha256": "0c710b557d74310c97a15865e3006304165a88233d2ed0d7867abc1ea423dec0",
+  "scope_pins_sha256": "d8ec72730a69e8774d8ef558925b9eb3d967e26fd38db99f38a57b5997763a61",
   "scope": "Sections 72AA\u201376. Legal findings and calendar calculations are supplied.",
   "checks": [
     {

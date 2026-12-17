@@ -1,6 +1,6 @@
 {
   "model_sha256": "fc600c62c4e5ea6c31f92bc16e1ea2be5fc5d853f2d2034557b4256ebc5abb90",
-  "pins_sha256": "5069b210327227dafa1fd48ffdb469b1479175ed6e3bb6fbc39c3cdb23d84046",
+  "scope_pins_sha256": "13d10f4718a2cbb8140fd9ac7697f21f7d20ae38979696e56f8e1140a99f6865",
   "scope": "Sections 71A\u201371E. Timeliness, consent and legal findings are supplied.",
   "checks": [
     {

@@ -1,6 +1,6 @@
 {
   "model_sha256": "dca01d70160865f41ee5bfff224eb826f4cf2f5ee86a83b5e1ac6079c8e53550",
-  "pins_sha256": "a0e816a356ee95661e92bfec900e09a135b4490997cb35cad7105120dfa6604a",
+  "scope_pins_sha256": "0666bd1801fce9416aa3994ac5f6aea447b73c6f6467b8715db0578aa0538b51",
   "scope": "Sections 77\u201380. Document classifications, hardship, notice and calendar findings are supplied.",
   "checks": [
     {

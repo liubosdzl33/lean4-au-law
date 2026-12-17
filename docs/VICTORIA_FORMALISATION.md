@@ -177,6 +177,23 @@ The [local draft comparisons](../reports/vic_draft_comparisons.json) agree
 for the four sampled gates under the stated assumptions. These gates cover
 only selected parts of each section.
 
+The [assignment model](../LeanAuLaw/Victoria/ResidentialTenancyAssignment.lean)
+covers selected rules in sections 81–84. It separates written consent from
+invalidity, application grounds from Tribunal findings, and consent fees from
+reasonable assignment expenses. The public and affordable housing grounds
+are distinct. Overlapping attribute and housing grounds are flagged for review.
+
+The [assignment checks](../reports/vic_assignment_checks.json) cover
+79 cases. The [draft comparisons](../reports/vic_draft_comparisons.json)
+show differences for sections 81 and 82 under the supplied bindings.
+The section 83 gate agrees on the tested domain, but its description
+incorrectly suggests consent is unnecessary. Section 84 covers the refund
+application only.
+
+The interaction reports hash their own section pins and source metadata.
+The full source verifier still checks every pinned section. Extending the
+index therefore leaves unrelated reports valid.
+
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
@@ -228,4 +245,12 @@ Use `--check` to validate saved drafts without inference.
 
 ```sh
 python3 tools/check_victoria_rent_account.py --check --verify-lean
+```
+
+For assignment and subletting, run
+`python3 -m tools.draft_victoria --source assignment`.
+Use `--check` to validate saved drafts without inference.
+
+```sh
+python3 tools/check_victoria_assignment.py --check --verify-lean
 ```

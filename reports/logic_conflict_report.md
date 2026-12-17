@@ -4489,3 +4489,24 @@ renter to repair from a notice that the provider will undertake repairs.
 The [local draft comparisons](vic_draft_comparisons.json) agree for the
 sampled gates in sections 77–80 under supplied assumptions. This does not
 establish complete interpretation of those sections.
+
+## Victorian assignment and subletting
+
+The [assignment checks](vic_assignment_checks.json) cover 79 cases.
+Section 81 distinguishes the written-consent requirement from invalidity
+where consent is absent. A Tribunal determination can allow the transaction.
+Section 82 distinguishes the renter's belief from an objective finding.
+
+Section 81(2A) treats attribute-based withholding as unreasonable.
+Section 83 specifies housing grounds for reasonable withholding. If both
+grounds are asserted, the model flags the reasons for review. The actual
+grounds and their legal interaction require assessment.
+
+Section 84 distinguishes a fee for consent from reasonable expenses
+reasonably incurred because of assignment. Classification of a payment
+remains a factual and legal finding.
+
+The [draft comparisons](vic_draft_comparisons.json) found differences for
+sections 81 and 82 under the supplied bindings. The section 83 Boolean
+gate agrees, but its description overstates the effect of reasonable
+withholding. No draft is approved by these comparisons.

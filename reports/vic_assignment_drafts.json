@@ -1,0 +1,390 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "81": "When is an assignment or subletting without consent invalid under section 81(3)?",
+      "82": "When may a renter apply under section 82(1)?",
+      "83": "When is withholding consent not unreasonable under section 83(1)?",
+      "84": "When may a renter apply for a refund under section 84(2)?"
+    }
+  },
+  "drafts": {
+    "81": {
+      "binding": {
+        "section": "81",
+        "text_sha256": "48154d14b3f37a2fa77b17d1653e994773ba7743dafae6e58412609afbf1c675"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3040.72,
+            "prompt_sha256": "e554afd98680ac3efc8ddf9d79fac21b5acddddee5be81e6066daf7e9f3c3736",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 979,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 219,
+            "load_duration_ns": 131412611
+          }
+        }
+      ],
+      "candidate": {
+        "name": "assignment_or_subletting_without_consent_invalid",
+        "meaning": "the assignment or subletting is invalid",
+        "inputs": [
+          "notice_given",
+          "consent_received",
+          "unreasonable_withholding",
+          "tribunal_determined_not_required"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": false
+            },
+            {
+              "input": "consent_received",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "unreasonable_withholding",
+              "value": true
+            },
+            {
+              "input": "tribunal_determined_not_required",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "the definition of 'unreasonable withholding' is not explicitly modeled",
+          "the role of the Tribunal is not fully modeled in the logic",
+          "the application of section 6 the Equal Opportunity Act 2010 is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "notice_given"
+                }
+              },
+              {
+                "not": {
+                  "var": "consent_received"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "unreasonable_withholding"
+              },
+              {
+                "not": {
+                  "var": "tribunal_determined_not_required"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 670,
+        "end": 809,
+        "sha256": "4628b0873a2927bcdcf01472086000a89283909e883287d5094068eca90031c6",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_assignment_or_subletting_without_consent_invalid (arg_notice_given arg_consent_received arg_unreasonable_withholding arg_tribunal_determined_not_required : Bool) : Bool :=\n  (((!arg_notice_given) && (!arg_consent_received)) || (arg_unreasonable_withholding && (!arg_tribunal_determined_not_required)))\ntheorem candidate_assignment_or_subletting_without_consent_invalid_has_true_case : candidate_assignment_or_subletting_without_consent_invalid false false false false = true := by decide\ntheorem candidate_assignment_or_subletting_without_consent_invalid_has_false_case : candidate_assignment_or_subletting_without_consent_invalid false true false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "82": {
+      "binding": {
+        "section": "82",
+        "text_sha256": "16e78e7fb9bca895f07df89a93f864d4089198ce4cdcd728ce7872dec9adefde"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2096.49,
+            "prompt_sha256": "803a7c8c2a041c69ea7d6122b85bb5eb0aa3841ad74a9364b93097b9e00041a2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 749,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 134197168
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_under_82_1",
+        "meaning": "true means the renter is allowed to apply to the Tribunal under section 82(1) of the Residential Tenancies Act 1997",
+        "inputs": [
+          "consent_withheld",
+          "unreasonable_withholding"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consent_withheld",
+              "value": true
+            },
+            {
+              "input": "unreasonable_withholding",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11, L12, L13",
+        "limitations": [
+          "does not model the Tribunal's determination process",
+          "does not model the requirement to give notice",
+          "does not model the requirement to provide evidence of unreasonable withholding"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consent_withheld"
+          },
+          {
+            "var": "unreasonable_withholding"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 400,
+        "end": 521,
+        "sha256": "c2f7bd90fcff523c876da7cc4d62883323b944b5a47b26d5a4d1357560fef4f6",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L11",
+          "L12",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_under_82_1 (arg_consent_withheld arg_unreasonable_withholding : Bool) : Bool :=\n  (arg_consent_withheld && arg_unreasonable_withholding)\ntheorem candidate_may_apply_under_82_1_has_true_case : candidate_may_apply_under_82_1 true true = true := by decide\ntheorem candidate_may_apply_under_82_1_has_false_case : candidate_may_apply_under_82_1 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "83": {
+      "binding": {
+        "section": "83",
+        "text_sha256": "61de2f84068f4274b52ad55137821f22ef4fd780f080d65faf3588900c6accd2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3334.16,
+            "prompt_sha256": "a0499a0e441828b453dc5f1c710ebea1f360f64965b468b29990414661b09e0d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 874,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 281,
+            "load_duration_ns": 132243306
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2739.3,
+            "prompt_sha256": "0abf6b1e1cdcd4bc28a8ea130c9c5de2387c36beb8fab7fb575f4edd6c4b6b18",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 891,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 132383586
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3818.36,
+            "prompt_sha256": "0abf6b1e1cdcd4bc28a8ea130c9c5de2387c36beb8fab7fb575f4edd6c4b6b18",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 891,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 290,
+            "load_duration_ns": 133222550
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2677.31,
+            "prompt_sha256": "a0499a0e441828b453dc5f1c710ebea1f360f64965b468b29990414661b09e0d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 874,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 235,
+            "load_duration_ns": 135879368
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_withholding_consent_not_unreasonable",
+        "meaning": "true means the residential rental provider is not required to consent to the assignment or sub-letting under the conditions stated in the subsection.",
+        "inputs": [
+          "rented_prems_public_housing",
+          "ground_disadvantage_waiting_list",
+          "rented_prems_affordable_housing",
+          "ground_disadvantage_eligible"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rented_prems_public_housing",
+              "value": true
+            },
+            {
+              "input": "ground_disadvantage_waiting_list",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "rented_prems_affordable_housing",
+              "value": true
+            },
+            {
+              "input": "ground_disadvantage_eligible",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13, L14, L15",
+        "limitations": [
+          "the specific conditions of the Affordable Housing Programs are not modeled",
+          "the definition of 'disadvantage' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "rented_prems_public_housing"
+              },
+              {
+                "var": "ground_disadvantage_waiting_list"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "rented_prems_affordable_housing"
+              },
+              {
+                "var": "ground_disadvantage_eligible"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 907,
+        "end": 1136,
+        "sha256": "32b16d8de487250bbec53bb5b76386404671f46b594d5c88f288acf2454a6e25",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L13",
+          "L14",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_withholding_consent_not_unreasonable (arg_rented_prems_public_housing arg_ground_disadvantage_waiting_list arg_rented_prems_affordable_housing arg_ground_disadvantage_eligible : Bool) : Bool :=\n  ((arg_rented_prems_public_housing && arg_ground_disadvantage_waiting_list) || (arg_rented_prems_affordable_housing && arg_ground_disadvantage_eligible))\ntheorem candidate_is_withholding_consent_not_unreasonable_has_true_case : candidate_is_withholding_consent_not_unreasonable false false true true = true := by decide\ntheorem candidate_is_withholding_consent_not_unreasonable_has_false_case : candidate_is_withholding_consent_not_unreasonable false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "84": {
+      "binding": {
+        "section": "84",
+        "text_sha256": "9730b91bd1a5a4b2749d2d788f2681024d0d0802028456557a11cd826589293f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2577.65,
+            "prompt_sha256": "949dc068dcd057dc290a6fcf527f74b45ab6d1e16b6efcc74a44a9b903b492fc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 796,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 134129581
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_refund",
+        "meaning": "true means the renter has paid the residential rental provider a fee or amount for the consent to an assignment or sub-letting",
+        "inputs": [
+          "renter_paid_fee_for_consent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_paid_fee_for_consent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L21, L22, L23",
+        "limitations": [
+          "does not model the requirement that the fee must be for consent to an assignment or sub-letting",
+          "does not model the requirement that the payment must be made to the residential rental provider",
+          "does not model the requirement that the renter must apply to the Tribunal for an order",
+          "does not model the requirement that the refund must be for the amount of the payment"
+        ]
+      },
+      "formula": {
+        "var": "renter_paid_fee_for_consent"
+      },
+      "evidence": {
+        "start": 889,
+        "end": 1121,
+        "sha256": "b35da22f3c0321014baff91439719f5c4250293d163411ec1147972fb8cbaf61",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L21",
+          "L22",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_refund (arg_renter_paid_fee_for_consent : Bool) : Bool :=\n  arg_renter_paid_fee_for_consent\ntheorem candidate_may_apply_for_refund_has_true_case : candidate_may_apply_for_refund true = true := by decide\ntheorem candidate_may_apply_for_refund_has_false_case : candidate_may_apply_for_refund false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

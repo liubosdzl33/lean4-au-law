@@ -1,6 +1,6 @@
 {
   "model_sha256": "20aa9036b2cab2a6791143b5c48318f110280648e829829715052ddba6f2ce56",
-  "pins_sha256": "db32d7d18f9a6f5ae696a0d56ddad488664e4304285c15115b46ee61d8b00fbf",
+  "scope_pins_sha256": "feaba8544b3eb004c4eb451c747ab1c3fd33942ff194aa82aef79cb8dc8aac57",
   "scope": "Finite supplied findings. Overlap alone does not establish a legal conflict.",
   "checks": [
     {

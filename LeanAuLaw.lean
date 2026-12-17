@@ -427,3 +427,4 @@ import LeanAuLaw.Victoria.ResidentialTenancyLocks
 import LeanAuLaw.Victoria.ResidentialTenancyPets
 import LeanAuLaw.Victoria.ResidentialTenancyRepairs
 import LeanAuLaw.Victoria.ResidentialTenancyRentAccount
+import LeanAuLaw.Victoria.ResidentialTenancyAssignment

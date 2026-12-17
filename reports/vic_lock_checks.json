@@ -1,6 +1,6 @@
 {
   "model_sha256": "a01ae653c1d6dc3e48322c61b539995f89ab2339baa90a89b8f5aa347aadcaf9",
-  "pins_sha256": "ccb270475efdc58b81fe500e4ec8ec6e72f6beee38e83558e642c11bd310cda9",
+  "scope_pins_sha256": "5de71449729ca6a97e6c5102b5680461f9efc0c3e3e4963b3b2f390922eb9f26",
   "scope": "Selected sections 70\u201371. Legal classifications and timing are supplied findings.",
   "checks": [
     {

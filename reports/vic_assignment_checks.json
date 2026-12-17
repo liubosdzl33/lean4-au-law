@@ -1,0 +1,63 @@
+{
+  "model_sha256": "e9afa3cf73f76155ffb3d32abe1982d62c0adabcca578e9efd41d178337a3a76",
+  "scope_pins_sha256": "6efaf34eb85d8f0c5bd670408de4b2e29b02134c1534e96018c0714b407596ac",
+  "scope": "Sections 81\u201384. Consent, grounds and payment classifications are supplied.",
+  "checks": [
+    {
+      "scenario": "permission",
+      "assignments": 4
+    },
+    {
+      "scenario": "invalidity",
+      "assignments": 4
+    },
+    {
+      "scenario": "attribute",
+      "assignments": 4
+    },
+    {
+      "scenario": "application",
+      "assignments": 8
+    },
+    {
+      "scenario": "tribunal",
+      "assignments": 4
+    },
+    {
+      "scenario": "public-housing",
+      "assignments": 4
+    },
+    {
+      "scenario": "affordable-housing",
+      "assignments": 4
+    },
+    {
+      "scenario": "housing-grounds",
+      "assignments": 16
+    },
+    {
+      "scenario": "overlap-review",
+      "assignments": 4
+    },
+    {
+      "scenario": "consent-fee",
+      "assignments": 4
+    },
+    {
+      "scenario": "fee-refusal",
+      "assignments": 4
+    },
+    {
+      "scenario": "refund",
+      "assignments": 2
+    },
+    {
+      "scenario": "expenses",
+      "assignments": 16
+    },
+    {
+      "scenario": "penalty-units",
+      "assignments": 1
+    }
+  ]
+}

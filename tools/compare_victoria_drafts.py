@@ -27,6 +27,7 @@ MODELS = {
     "pets": ROOT / "reports/vic_pets_drafts.json",
     "repairs": ROOT / "reports/vic_repairs_drafts.json",
     "rent_account": ROOT / "reports/vic_rent_account_drafts.json",
+    "assignment": ROOT / "reports/vic_assignment_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -442,6 +443,32 @@ def cases():
            "Assume the premises are in the declared house and a right under sections 72–75 is otherwise available.")
 
 
+    yield ("assignment", "81", ["notice", "consent", "unreasonable", "tribunal"],
+           lambda x: {"notice_given": x["notice"], "consent_received": x["consent"],
+                      "unreasonable_withholding": x["unreasonable"],
+                      "tribunal_determined_not_required": x["tribunal"]},
+           lambda x: not x["consent"] and not x["tribunal"],
+           lambda x: f"assignmentInvalidUnder81Three {b(x['consent'])} {b(x['tribunal'])}",
+           "Compare invalidity under section 81(3). Notice and unreasonable withholding alone do not determine validity.")
+    yield ("assignment", "82", ["withheld", "actualUnreasonable", "belief"],
+           lambda x: {"consent_withheld": x["withheld"], "unreasonable_withholding": x["actualUnreasonable"]},
+           lambda x: x["withheld"] and x["belief"],
+           lambda x: f"applicationPermitted true {b(x['withheld'])} {b(x['belief'])}",
+           "Assume a renter. Interpret unreasonable_withholding as an objective finding, independent of the renter's belief.")
+    yield ("assignment", "83", ["public", "publicDisadvantage", "affordable", "affordableDisadvantage"],
+           lambda x: {"rented_prems_public_housing": x["public"], "ground_disadvantage_waiting_list": x["publicDisadvantage"],
+                      "rented_prems_affordable_housing": x["affordable"], "ground_disadvantage_eligible": x["affordableDisadvantage"]},
+           lambda x: (x["public"] and x["publicDisadvantage"]) or (x["affordable"] and x["affordableDisadvantage"]),
+           lambda x: f"statutoryHousingGround {b(x['public'])} {b(x['publicDisadvantage'])} "
+                     f"{b(x['affordable'])} {b(x['affordableDisadvantage'])}",
+           "Compare the section 83 grounds for reasonable withholding. The draft's description of consent as unnecessary is too broad.")
+    yield ("assignment", "84", ["paid"],
+           lambda x: {"renter_paid_fee_for_consent": x["paid"]},
+           lambda x: x["paid"],
+           lambda x: f"refundApplicationPermitted {b(x['paid'])}",
+           "Payment means a fee for consent paid to the provider. Only the refund application is compared.")
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -471,7 +498,7 @@ def compare(verify_lean: bool) -> dict:
                          "maintenance": "ResidentialTenancyMaintenance",
                          "safety_records": "ResidentialTenancySafetyRecords",
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
-                         "rent_account": "ResidentialTenancyRentAccount"}[source]
+                         "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -493,7 +520,8 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyLocks\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyPets\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyRepairs\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyRentAccount\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyRentAccount\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyAssignment\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -516,7 +544,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment")},
             "comparisons": rows}
 
 

@@ -9,6 +9,12 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+if __package__:
+    from .victoria_pin_digest import scoped_tenancy_pin_digest
+else:
+    from victoria_pin_digest import scoped_tenancy_pin_digest
+
+PIN_SECTIONS = ('68B', '68C', '69')
 MODEL = ROOT / "LeanAuLaw/Victoria/ResidentialTenancySafetyRecords.lean"
 PINS = ROOT / "data/vic_tenancies_boundaries.json"
 OUT = ROOT / "reports/vic_safety_records_checks.json"
@@ -66,7 +72,7 @@ def main():
             f.flush()
             subprocess.run(["lake", "env", "lean", f.name], cwd=ROOT, check=True)
     report = dict(model_sha256=sha256(MODEL.read_bytes()).hexdigest(),
-                  pins_sha256=sha256(PINS.read_bytes()).hexdigest(),
+                  scope_pins_sha256=scoped_tenancy_pin_digest(PINS, PIN_SECTIONS),
                   scope="Supplied legal and qualification findings. No prescribed rating is inferred.",
                   checks=rows)
     if args.check:

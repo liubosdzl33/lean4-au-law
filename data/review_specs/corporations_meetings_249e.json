@@ -1,0 +1,224 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249E",
+  "provision_key": "v3:c144663a67ddfb9d24bbfc16f253c6a38291669613b20fa930461cb2a2b2203c",
+  "provision_sha256": "ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249E(1)": {
+      "start": 50,
+      "end": 288,
+      "sha256": "25abf3f9dfc290436ec3d81948f437be4dab39a18247805ed2e6f3257b8c3102"
+    },
+    "249E(2)": {
+      "start": 289,
+      "end": 505,
+      "sha256": "226f86670d5727bfa1ae1e03f3ca7248204a23079f13c7c25013f742d748ddd8"
+    },
+    "249E(3)": {
+      "start": 506,
+      "end": 745,
+      "sha256": "e6b80621dfe61d2761135e11d35bb92508641dbdfb5158c7bc4d951d878decd2"
+    },
+    "249E(4)": {
+      "start": 746,
+      "end": 885,
+      "sha256": "2b85f7187dd9c61f1f1e0a1e4c40b4610df873fba5c55c3a950314f37e53bad1"
+    },
+    "249E(4A)": {
+      "start": 886,
+      "end": 1035,
+      "sha256": "7492513af45b99072487b97b9aaaf9d418a9bf102f2e0be08f0c08ed5cbd5d5c"
+    },
+    "249E(5)": {
+      "start": 1036,
+      "end": 1519,
+      "sha256": "9ded0f788a7665b6faaad1fc59b987b185468f9e49f59a48c529a293c5564052"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_meeting_member_call",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "requestingMembers",
+        "moreThanHalfRequestVotes",
+        "directorsFailedWithin21Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestingMembers"
+          },
+          {
+            "var": "moreThanHalfRequestVotes"
+          },
+          {
+            "var": "directorsFailedWithin21Days"
+          }
+        ]
+      },
+      "review_note": "The strict majority is of votes of all members making the section 249D request.",
+      "passage_ids": [
+        "249E(1)"
+      ]
+    },
+    {
+      "id": "corp_meeting_same_way",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "possibleToFollowOrdinaryMethod",
+        "ordinaryMethodFollowed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "possibleToFollowOrdinaryMethod"
+            }
+          },
+          {
+            "var": "ordinaryMethodFollowed"
+          }
+        ]
+      },
+      "review_note": "The ordinary method applies so far as possible. This screens that requirement only.",
+      "passage_ids": [
+        "249E(2)"
+      ]
+    },
+    {
+      "id": "corp_meeting_member_hold_deadline",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "heldWithinThreeMonths"
+      ],
+      "formula": {
+        "var": "heldWithinThreeMonths"
+      },
+      "review_note": "The deadline runs from the request being given to the company.",
+      "passage_ids": [
+        "249E(2)"
+      ]
+    },
+    {
+      "id": "corp_meeting_register_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "requestingMember",
+        "forCallingMeeting",
+        "requestUnder173"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestingMember"
+          },
+          {
+            "var": "forCallingMeeting"
+          },
+          {
+            "var": "requestUnder173"
+          }
+        ]
+      },
+      "review_note": "A qualifying request for the register to call the meeting must be met without charge, despite 173(3)(b).",
+      "passage_ids": [
+        "249E(3)"
+      ]
+    },
+    {
+      "id": "corp_meeting_expense_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "reasonableExpense",
+        "causedByDirectorsFailure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableExpense"
+          },
+          {
+            "var": "causedByDirectorsFailure"
+          }
+        ]
+      },
+      "review_note": "The company must pay reasonable expenses incurred because the directors failed to call and arrange the meeting.",
+      "passage_ids": [
+        "249E(4)"
+      ]
+    },
+    {
+      "id": "corp_meeting_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4A",
+      "boolean_inputs": [
+        "offenceBasedOn3Or4"
+      ],
+      "formula": {
+        "var": "offenceBasedOn3Or4"
+      },
+      "review_note": "An offence based on subsection (3) or (4) is strict liability. The offence itself is a supplied finding.",
+      "passage_ids": [
+        "249E(4A)"
+      ]
+    },
+    {
+      "id": "corp_meeting_recover_director",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "expenseWithin4",
+        "reasonableStepsProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "expenseWithin4"
+          },
+          {
+            "not": {
+              "var": "reasonableStepsProved"
+            }
+          }
+        ]
+      },
+      "review_note": "Recovery from a director is permitted for the relevant expenses unless that director proves all reasonable steps.",
+      "passage_ids": [
+        "249E(5)"
+      ]
+    },
+    {
+      "id": "corp_meeting_deduct_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "directorLiable",
+        "notReimbursed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorLiable"
+          },
+          {
+            "var": "notReimbursed"
+          }
+        ]
+      },
+      "review_note": "If a liable director does not reimburse, the company must deduct the amount from payable fees or remuneration.",
+      "passage_ids": [
+        "249E(5)"
+      ]
+    }
+  ]
+}

@@ -1,10 +1,25 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 18 December 2026, with the NT commencement pilot
+**Prepared:** 18 December 2026, with the corporate meeting and NT commencement pilots
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
+
+## Corporations Act meeting routes
+
+The [meeting model](../docs/CORPORATE_MEETINGS.md) checks 6,895 synthetic
+comparisons for sections 249D–249HA. All match the configured reference
+calculations. A five-percent meeting electorate threshold and a strict
+majority of requesting-member votes can yield different results because
+their denominators differ. The listed-company 28-day notice rule overrides
+the ordinary and shorter-notice routes in the model. Removal cases can
+also bar shorter notice for other companies.
+
+These are interactions requiring explicit precedence and distinct inputs.
+The checks found no contradiction within the configured cases. They do not
+establish the absence of conflicts in these sections or in Australian law.
+Actual facts, calendar calculations and other provisions remain unassessed.
 
 ## Northern Territory commencement
 

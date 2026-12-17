@@ -1,0 +1,11 @@
+{
+  "module": "LeanAuLaw.Commonwealth.CorporateMeetings",
+  "finite_comparisons": {
+    "threshold": 2781,
+    "requesting_members": 1854,
+    "notice": 660,
+    "combined_notice": 1600
+  },
+  "generated_lean_sha256": "b61830ce2f27c552eff547386883413dc2b58aa54cc76e82f2f50c4382e24887",
+  "limits": "Synthetic supplied facts and selected statutory routes only. Calendar computation, legal fact-finding and other provisions remain outside the model."
+}

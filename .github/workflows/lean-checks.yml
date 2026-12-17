@@ -34,6 +34,10 @@ jobs:
           python3 -m tools.generate_tas_interpretation --check
           python3 -m tools.compare_tas_interpretation_drafts --check
           python3 -m tools.check_tas_interpretation --check --verify-lean
+      - name: Check corporate meeting source bindings and boundary cases
+        run: |
+          python3 -m tools.verify_corporate_meeting_versions --check
+          python3 -m tools.check_corporate_meetings --check --verify-lean
       - name: Check Northern Territory inventory and commencement scenarios
         run: |
           python3 tools/inventory_northern_territory.py --check
@@ -253,6 +257,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: |
           if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          python3 -m tools.verify_corporate_meeting_versions --check --verify-source --download
           python3 tools/verify_nt_interpretation.py --download --check-current
           python3 -m tools.generate_nt_interpretation --check --verify-source
           python3 -m tools.draft_nt_interpretation --check

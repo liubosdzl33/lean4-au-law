@@ -1,0 +1,70 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249G",
+  "provision_key": "v3:3a956a67b77cf9601d116a4d93c7a2182e392145193e392c5e8a8467178ea591",
+  "provision_sha256": "93ac4b088e0f4f6ac12d3c20c0888655a7917e36085df24099524119e310729f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249G(1)": {
+      "start": 49,
+      "end": 181,
+      "sha256": "5d844130fd9a70ab0ae68f7ce066217a5fb15cf4b3c80c6dc374400b9067d8a9"
+    },
+    "249G(2)": {
+      "start": 182,
+      "end": 448,
+      "sha256": "b569904dce624e6b957c15f3c0774a495006cc1c390cda11d9f05bdb1d0ebe46"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_meeting_court_impracticable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "otherwiseImpracticable"
+      ],
+      "formula": {
+        "var": "otherwiseImpracticable"
+      },
+      "review_note": "Impracticability of calling otherwise permits a court order, subject to the applicant rule in subsection (2).",
+      "passage_ids": [
+        "249G(1)"
+      ]
+    },
+    {
+      "id": "corp_meeting_court_applicant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "director",
+        "member",
+        "entitledToVote"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "director"
+          },
+          {
+            "and": [
+              {
+                "var": "member"
+              },
+              {
+                "var": "entitledToVote"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An application may be made by any director or a member entitled to vote at the meeting.",
+      "passage_ids": [
+        "249G(2)"
+      ]
+    }
+  ]
+}

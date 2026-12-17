@@ -134509,6 +134509,610 @@
       "excerpt_sha256": "fa6d6ffc032cd26dd5e304b66ea0b2a2b4123583c46679c9e7745c72642cd7ed",
       "reviewed_on": "2026-12-17",
       "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision B — General notification obligations / section 26WQ Exception—declaration by Commissioner / subsection (11)"
+    },
+    {
+      "id": "corp_meeting_request_threshold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The threshold uses votes cast at the meeting, measured at the time in subsection (4).",
+      "boolean_inputs": [
+        "atLeastFivePercent"
+      ],
+      "formula": {
+        "var": "atLeastFivePercent"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249D",
+      "provision_key": "v3:0415174fce23d10c37dedc96164064d0ddd37d9c6ee3a98acb59f1a499f90aef",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249D Calling of general meeting by directors when requested by members / subsection (1)"
+    },
+    {
+      "id": "corp_meeting_request_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The request must satisfy the four formal requirements. No proposed resolution is inferred.",
+      "boolean_inputs": [
+        "written",
+        "statesProposedResolutions",
+        "signed",
+        "givenToCompany"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "statesProposedResolutions"
+          },
+          {
+            "var": "signed"
+          },
+          {
+            "var": "givenToCompany"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249D",
+      "provision_key": "v3:0415174fce23d10c37dedc96164064d0ddd37d9c6ee3a98acb59f1a499f90aef",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249D Calling of general meeting by directors when requested by members / subsection (2)"
+    },
+    {
+      "id": "corp_meeting_copies_compliant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Separate signing copies require identical wording. This gate does not establish the other request conditions.",
+      "boolean_inputs": [
+        "separateCopies",
+        "identicalWording"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "separateCopies"
+            }
+          },
+          {
+            "var": "identicalWording"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249D",
+      "provision_key": "v3:0415174fce23d10c37dedc96164064d0ddd37d9c6ee3a98acb59f1a499f90aef",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249D Calling of general meeting by directors when requested by members / subsection (3)"
+    },
+    {
+      "id": "corp_meeting_call_deadline",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A valid request triggers the 21-day call requirement. The second fact is timely calling, not a meeting held within 21 days.",
+      "boolean_inputs": [
+        "validRequest",
+        "calledWithin21Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRequest"
+          },
+          {
+            "var": "calledWithin21Days"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249D",
+      "provision_key": "v3:0415174fce23d10c37dedc96164064d0ddd37d9c6ee3a98acb59f1a499f90aef",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249D Calling of general meeting by directors when requested by members / subsection (5)"
+    },
+    {
+      "id": "corp_meeting_hold_deadline",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The meeting must be held within two months of the request being given. Calendar-month calculation is supplied.",
+      "boolean_inputs": [
+        "validRequest",
+        "heldWithinTwoMonths"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRequest"
+          },
+          {
+            "var": "heldWithinTwoMonths"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249D",
+      "provision_key": "v3:0415174fce23d10c37dedc96164064d0ddd37d9c6ee3a98acb59f1a499f90aef",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249D Calling of general meeting by directors when requested by members / subsection (5)"
+    },
+    {
+      "id": "corp_meeting_member_call",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The strict majority is of votes of all members making the section 249D request.",
+      "boolean_inputs": [
+        "requestingMembers",
+        "moreThanHalfRequestVotes",
+        "directorsFailedWithin21Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestingMembers"
+          },
+          {
+            "var": "moreThanHalfRequestVotes"
+          },
+          {
+            "var": "directorsFailedWithin21Days"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249E",
+      "provision_key": "v3:c144663a67ddfb9d24bbfc16f253c6a38291669613b20fa930461cb2a2b2203c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (1)"
+    },
+    {
+      "id": "corp_meeting_same_way",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ordinary method applies so far as possible. This screens that requirement only.",
+      "boolean_inputs": [
+        "possibleToFollowOrdinaryMethod",
+        "ordinaryMethodFollowed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "possibleToFollowOrdinaryMethod"
+            }
+          },
+          {
+            "var": "ordinaryMethodFollowed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249E",
+      "provision_key": "v3:c144663a67ddfb9d24bbfc16f253c6a38291669613b20fa930461cb2a2b2203c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (2)"
+    },
+    {
+      "id": "corp_meeting_member_hold_deadline",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The deadline runs from the request being given to the company.",
+      "boolean_inputs": [
+        "heldWithinThreeMonths"
+      ],
+      "formula": {
+        "var": "heldWithinThreeMonths"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249E",
+      "provision_key": "v3:c144663a67ddfb9d24bbfc16f253c6a38291669613b20fa930461cb2a2b2203c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (2)"
+    },
+    {
+      "id": "corp_meeting_register_copy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying request for the register to call the meeting must be met without charge, despite 173(3)(b).",
+      "boolean_inputs": [
+        "requestingMember",
+        "forCallingMeeting",
+        "requestUnder173"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestingMember"
+          },
+          {
+            "var": "forCallingMeeting"
+          },
+          {
+            "var": "requestUnder173"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249E",
+      "provision_key": "v3:c144663a67ddfb9d24bbfc16f253c6a38291669613b20fa930461cb2a2b2203c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (3)"
+    },
+    {
+      "id": "corp_meeting_expense_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must pay reasonable expenses incurred because the directors failed to call and arrange the meeting.",
+      "boolean_inputs": [
+        "reasonableExpense",
+        "causedByDirectorsFailure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableExpense"
+          },
+          {
+            "var": "causedByDirectorsFailure"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249E",
+      "provision_key": "v3:c144663a67ddfb9d24bbfc16f253c6a38291669613b20fa930461cb2a2b2203c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (4)"
+    },
+    {
+      "id": "corp_meeting_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (3) or (4) is strict liability. The offence itself is a supplied finding.",
+      "boolean_inputs": [
+        "offenceBasedOn3Or4"
+      ],
+      "formula": {
+        "var": "offenceBasedOn3Or4"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249E",
+      "provision_key": "v3:c144663a67ddfb9d24bbfc16f253c6a38291669613b20fa930461cb2a2b2203c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (4A)"
+    },
+    {
+      "id": "corp_meeting_recover_director",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recovery from a director is permitted for the relevant expenses unless that director proves all reasonable steps.",
+      "boolean_inputs": [
+        "expenseWithin4",
+        "reasonableStepsProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "expenseWithin4"
+          },
+          {
+            "not": {
+              "var": "reasonableStepsProved"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249E",
+      "provision_key": "v3:c144663a67ddfb9d24bbfc16f253c6a38291669613b20fa930461cb2a2b2203c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (5)"
+    },
+    {
+      "id": "corp_meeting_deduct_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If a liable director does not reimburse, the company must deduct the amount from payable fees or remuneration.",
+      "boolean_inputs": [
+        "directorLiable",
+        "notReimbursed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorLiable"
+          },
+          {
+            "var": "notReimbursed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249E",
+      "provision_key": "v3:c144663a67ddfb9d24bbfc16f253c6a38291669613b20fa930461cb2a2b2203c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (5)"
+    },
+    {
+      "id": "corp_meeting_direct_member_call",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Members with at least 5% of votes at the general meeting may call and arrange it. They must pay the expenses.",
+      "boolean_inputs": [
+        "atLeastFivePercent"
+      ],
+      "formula": {
+        "var": "atLeastFivePercent"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249F",
+      "provision_key": "v3:c481e6fe4f32a23fb51659d16648ac247eafb772453299d2640f4fe393b7b9bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa4e19687c5e22d4defc3382b770766023d824103308b6ed5a869e6e1b4f05f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249F Calling of general meetings by members / subsection (1)"
+    },
+    {
+      "id": "corp_meeting_direct_same_way",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member-called meeting follows the ordinary method so far as possible.",
+      "boolean_inputs": [
+        "possibleToFollowOrdinaryMethod",
+        "ordinaryMethodFollowed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "possibleToFollowOrdinaryMethod"
+            }
+          },
+          {
+            "var": "ordinaryMethodFollowed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249F",
+      "provision_key": "v3:c481e6fe4f32a23fb51659d16648ac247eafb772453299d2640f4fe393b7b9bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa4e19687c5e22d4defc3382b770766023d824103308b6ed5a869e6e1b4f05f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249F Calling of general meetings by members / subsection (2)"
+    },
+    {
+      "id": "corp_meeting_court_impracticable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Impracticability of calling otherwise permits a court order, subject to the applicant rule in subsection (2).",
+      "boolean_inputs": [
+        "otherwiseImpracticable"
+      ],
+      "formula": {
+        "var": "otherwiseImpracticable"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249G",
+      "provision_key": "v3:3a956a67b77cf9601d116a4d93c7a2182e392145193e392c5e8a8467178ea591",
+      "extractor_version": 5,
+      "excerpt_sha256": "93ac4b088e0f4f6ac12d3c20c0888655a7917e36085df24099524119e310729f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249G Calling of meetings of members by the Court / subsection (1)"
+    },
+    {
+      "id": "corp_meeting_court_applicant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An application may be made by any director or a member entitled to vote at the meeting.",
+      "boolean_inputs": [
+        "director",
+        "member",
+        "entitledToVote"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "director"
+          },
+          {
+            "and": [
+              {
+                "var": "member"
+              },
+              {
+                "var": "entitledToVote"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249G",
+      "provision_key": "v3:3a956a67b77cf9601d116a4d93c7a2182e392145193e392c5e8a8467178ea591",
+      "extractor_version": 5,
+      "excerpt_sha256": "93ac4b088e0f4f6ac12d3c20c0888655a7917e36085df24099524119e310729f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249G Calling of meetings of members by the Court / subsection (2)"
+    },
+    {
+      "id": "corp_meeting_general_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (2) and sections 249HA and 249H(3)-(4), the ordinary minimum is 21 days or a longer constitutional minimum.",
+      "boolean_inputs": [
+        "shorterNoticeAgreed",
+        "meetsOrdinaryMinimum"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "shorterNoticeAgreed"
+          },
+          {
+            "var": "meetsOrdinaryMinimum"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249H",
+      "provision_key": "v3:1146af04443c06e7da238015d6b9e648f8cf3e964e2d4c2295371a725ff3198e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249H Amount of notice of meetings / subsection (1)"
+    },
+    {
+      "id": "corp_meeting_short_agm",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Short AGM notice requires prior agreement of all members entitled to attend and vote, subject to (3)-(4) and 249HA.",
+      "boolean_inputs": [
+        "agm",
+        "allEntitledMembersAgreeBefore",
+        "excludedMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agm"
+          },
+          {
+            "var": "allEntitledMembersAgreeBefore"
+          },
+          {
+            "not": {
+              "var": "excludedMeeting"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249H",
+      "provision_key": "v3:1146af04443c06e7da238015d6b9e648f8cf3e964e2d4c2295371a725ff3198e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249H Amount of notice of meetings / subsection (2)"
+    },
+    {
+      "id": "corp_meeting_short_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other general meetings require prior agreement of members with at least 95% of votes, subject to (3)-(4) and 249HA.",
+      "boolean_inputs": [
+        "otherGeneralMeeting",
+        "atLeast95PercentAgreeBefore",
+        "excludedMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherGeneralMeeting"
+          },
+          {
+            "var": "atLeast95PercentAgreeBefore"
+          },
+          {
+            "not": {
+              "var": "excludedMeeting"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249H",
+      "provision_key": "v3:1146af04443c06e7da238015d6b9e648f8cf3e964e2d4c2295371a725ff3198e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249H Amount of notice of meetings / subsection (2)"
+    },
+    {
+      "id": "corp_meeting_director_short_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At least 21 days notice is required for removal under 203D or appointment in place of the removed director at a public company.",
+      "boolean_inputs": [
+        "publicCompany",
+        "remove203DOrReplacement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "remove203DOrReplacement"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249H",
+      "provision_key": "v3:1146af04443c06e7da238015d6b9e648f8cf3e964e2d4c2295371a725ff3198e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249H Amount of notice of meetings / subsection (3)"
+    },
+    {
+      "id": "corp_meeting_auditor_short_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At least 21 days notice is required for a meeting moving to remove an auditor under section 329.",
+      "boolean_inputs": [
+        "removeAuditor329"
+      ],
+      "formula": {
+        "var": "removeAuditor329"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249H",
+      "provision_key": "v3:1146af04443c06e7da238015d6b9e648f8cf3e964e2d4c2295371a725ff3198e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249H Amount of notice of meetings / subsection (4)"
+    },
+    {
+      "id": "corp_meeting_listed_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 249HA applies to listed companies and requires at least 28 days notice despite section 249H.",
+      "boolean_inputs": [
+        "listed"
+      ],
+      "formula": {
+        "var": "listed"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249HA",
+      "provision_key": "v3:4238cdf9901a4b61bdf999f45b5b15805985399cfbcb6323e6e21489e6794be0",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb0db98dd30fbe65588fd1f922b858baa4c5fb7cc713438335c9f7ebf2dcf56c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249HA Amount of notice of meetings of listed company / subsection (1)"
+    },
+    {
+      "id": "corp_meeting_listed_constitution_override",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed-company rule applies despite anything in the company constitution.",
+      "boolean_inputs": [
+        "listed"
+      ],
+      "formula": {
+        "var": "listed"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249HA",
+      "provision_key": "v3:4238cdf9901a4b61bdf999f45b5b15805985399cfbcb6323e6e21489e6794be0",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb0db98dd30fbe65588fd1f922b858baa4c5fb7cc713438335c9f7ebf2dcf56c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249HA Amount of notice of meetings of listed company / subsection (3)"
     }
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "source_key": "corporations-act-2001",
+  "versions": [
+    {
+      "version_id": "C2026C00545",
+      "version_date": "2026-12-01",
+      "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+    },
+    {
+      "version_id": "C2026C00553",
+      "version_date": "2026-12-04",
+      "url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub",
+      "sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942"
+    }
+  ],
+  "extractor_version": 5,
+  "matching_provisions": {
+    "249D": {
+      "text_sha256": "8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1",
+      "old_provision_key": "v3:0415174fce23d10c37dedc96164064d0ddd37d9c6ee3a98acb59f1a499f90aef",
+      "new_provision_key": "v3:b5bf43bd9749e545b3b7f6dafe58c1cab9d8d92ba9641f4f67b82e58542e37ce"
+    },
+    "249E": {
+      "text_sha256": "ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83",
+      "old_provision_key": "v3:c144663a67ddfb9d24bbfc16f253c6a38291669613b20fa930461cb2a2b2203c",
+      "new_provision_key": "v3:f289cecc981572f85ef429e546684dc8ddd6df3d6a3dd937aeb2385341e830dd"
+    },
+    "249F": {
+      "text_sha256": "aa4e19687c5e22d4defc3382b770766023d824103308b6ed5a869e6e1b4f05f6",
+      "old_provision_key": "v3:c481e6fe4f32a23fb51659d16648ac247eafb772453299d2640f4fe393b7b9bf",
+      "new_provision_key": "v3:6743f9cb1d95a21289e17413d794c6c3c121c0164a285dab2884f39296dba2c7"
+    },
+    "249G": {
+      "text_sha256": "93ac4b088e0f4f6ac12d3c20c0888655a7917e36085df24099524119e310729f",
+      "old_provision_key": "v3:3a956a67b77cf9601d116a4d93c7a2182e392145193e392c5e8a8467178ea591",
+      "new_provision_key": "v3:03373f5791702589ac339c4c1c4400f02feea25d8ab6a0fb4985d47346604407"
+    },
+    "249H": {
+      "text_sha256": "7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8",
+      "old_provision_key": "v3:1146af04443c06e7da238015d6b9e648f8cf3e964e2d4c2295371a725ff3198e",
+      "new_provision_key": "v3:8a8223edfebcbc95d2c534f388f19a874bac8c278c96ed03f16b02930d560be8"
+    },
+    "249HA": {
+      "text_sha256": "eb0db98dd30fbe65588fd1f922b858baa4c5fb7cc713438335c9f7ebf2dcf56c",
+      "old_provision_key": "v3:4238cdf9901a4b61bdf999f45b5b15805985399cfbcb6323e6e21489e6794be0",
+      "new_provision_key": "v3:77f0e8fd1c72e89bb6c26c3c85596e91282d16ee7f56619a9901dc6a64d08e6a"
+    }
+  },
+  "limits": "Exact normalized extracted text for these provisions only. Other provisions and legal context may change."
+}

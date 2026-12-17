@@ -6495,6 +6495,435 @@ theorem corporations_202c_expenses_may_be_paid_depends_on_properly_incurred_busi
 theorem corporations_202c_expenses_may_be_paid_rejecting_assignment :
     corporations_202c_expenses_may_be_paid false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. The threshold uses votes cast at the meeting, measured at the time in subsection (4).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249D Calling of general meeting by directors when requested by members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1. -/
+def corp_meeting_request_threshold (atLeastFivePercent : Bool) : Bool :=
+  atLeastFivePercent
+theorem corp_meeting_request_threshold_satisfying_assignment :
+    corp_meeting_request_threshold true = true := rfl
+theorem corp_meeting_request_threshold_depends_on_atLeastFivePercent :
+    (corp_meeting_request_threshold false = false) ∧
+      corp_meeting_request_threshold true = true := by constructor <;> rfl
+theorem corp_meeting_request_threshold_rejecting_assignment :
+    corp_meeting_request_threshold false = false := rfl
+
+/- Reviewed on 2026-12-18. The request must satisfy the four formal requirements. No proposed resolution is inferred.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249D Calling of general meeting by directors when requested by members / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1. -/
+def corp_meeting_request_form (written statesProposedResolutions signed givenToCompany : Bool) : Bool :=
+  (written && statesProposedResolutions && signed && givenToCompany)
+theorem corp_meeting_request_form_satisfying_assignment :
+    corp_meeting_request_form true true true true = true := rfl
+theorem corp_meeting_request_form_depends_on_written :
+    (corp_meeting_request_form false true true true = false) ∧
+      corp_meeting_request_form true true true true = true := by constructor <;> rfl
+theorem corp_meeting_request_form_depends_on_statesProposedResolutions :
+    (corp_meeting_request_form true false true true = false) ∧
+      corp_meeting_request_form true true true true = true := by constructor <;> rfl
+theorem corp_meeting_request_form_depends_on_signed :
+    (corp_meeting_request_form true true false true = false) ∧
+      corp_meeting_request_form true true true true = true := by constructor <;> rfl
+theorem corp_meeting_request_form_depends_on_givenToCompany :
+    (corp_meeting_request_form true true true false = false) ∧
+      corp_meeting_request_form true true true true = true := by constructor <;> rfl
+theorem corp_meeting_request_form_rejecting_assignment :
+    corp_meeting_request_form false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Separate signing copies require identical wording. This gate does not establish the other request conditions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249D Calling of general meeting by directors when requested by members / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1. -/
+def corp_meeting_copies_compliant (separateCopies identicalWording : Bool) : Bool :=
+  ((!separateCopies) || identicalWording)
+theorem corp_meeting_copies_compliant_satisfying_assignment :
+    corp_meeting_copies_compliant false false = true := rfl
+theorem corp_meeting_copies_compliant_depends_on_separateCopies :
+    (corp_meeting_copies_compliant false false = true) ∧
+      corp_meeting_copies_compliant true false = false := by constructor <;> rfl
+theorem corp_meeting_copies_compliant_depends_on_identicalWording :
+    (corp_meeting_copies_compliant true false = false) ∧
+      corp_meeting_copies_compliant true true = true := by constructor <;> rfl
+theorem corp_meeting_copies_compliant_rejecting_assignment :
+    corp_meeting_copies_compliant true false = false := rfl
+
+/- Reviewed on 2026-12-18. A valid request triggers the 21-day call requirement. The second fact is timely calling, not a meeting held within 21 days.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249D Calling of general meeting by directors when requested by members / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1. -/
+def corp_meeting_call_deadline (validRequest calledWithin21Days : Bool) : Bool :=
+  (validRequest && calledWithin21Days)
+theorem corp_meeting_call_deadline_satisfying_assignment :
+    corp_meeting_call_deadline true true = true := rfl
+theorem corp_meeting_call_deadline_depends_on_validRequest :
+    (corp_meeting_call_deadline false true = false) ∧
+      corp_meeting_call_deadline true true = true := by constructor <;> rfl
+theorem corp_meeting_call_deadline_depends_on_calledWithin21Days :
+    (corp_meeting_call_deadline true false = false) ∧
+      corp_meeting_call_deadline true true = true := by constructor <;> rfl
+theorem corp_meeting_call_deadline_rejecting_assignment :
+    corp_meeting_call_deadline false false = false := rfl
+
+/- Reviewed on 2026-12-18. The meeting must be held within two months of the request being given. Calendar-month calculation is supplied.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249D Calling of general meeting by directors when requested by members / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1. -/
+def corp_meeting_hold_deadline (validRequest heldWithinTwoMonths : Bool) : Bool :=
+  (validRequest && heldWithinTwoMonths)
+theorem corp_meeting_hold_deadline_satisfying_assignment :
+    corp_meeting_hold_deadline true true = true := rfl
+theorem corp_meeting_hold_deadline_depends_on_validRequest :
+    (corp_meeting_hold_deadline false true = false) ∧
+      corp_meeting_hold_deadline true true = true := by constructor <;> rfl
+theorem corp_meeting_hold_deadline_depends_on_heldWithinTwoMonths :
+    (corp_meeting_hold_deadline true false = false) ∧
+      corp_meeting_hold_deadline true true = true := by constructor <;> rfl
+theorem corp_meeting_hold_deadline_rejecting_assignment :
+    corp_meeting_hold_deadline false false = false := rfl
+
+/- Reviewed on 2026-12-18. The strict majority is of votes of all members making the section 249D request.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83. -/
+def corp_meeting_member_call (requestingMembers moreThanHalfRequestVotes directorsFailedWithin21Days : Bool) : Bool :=
+  (requestingMembers && moreThanHalfRequestVotes && directorsFailedWithin21Days)
+theorem corp_meeting_member_call_satisfying_assignment :
+    corp_meeting_member_call true true true = true := rfl
+theorem corp_meeting_member_call_depends_on_requestingMembers :
+    (corp_meeting_member_call false true true = false) ∧
+      corp_meeting_member_call true true true = true := by constructor <;> rfl
+theorem corp_meeting_member_call_depends_on_moreThanHalfRequestVotes :
+    (corp_meeting_member_call true false true = false) ∧
+      corp_meeting_member_call true true true = true := by constructor <;> rfl
+theorem corp_meeting_member_call_depends_on_directorsFailedWithin21Days :
+    (corp_meeting_member_call true true false = false) ∧
+      corp_meeting_member_call true true true = true := by constructor <;> rfl
+theorem corp_meeting_member_call_rejecting_assignment :
+    corp_meeting_member_call false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The ordinary method applies so far as possible. This screens that requirement only.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83. -/
+def corp_meeting_same_way (possibleToFollowOrdinaryMethod ordinaryMethodFollowed : Bool) : Bool :=
+  ((!possibleToFollowOrdinaryMethod) || ordinaryMethodFollowed)
+theorem corp_meeting_same_way_satisfying_assignment :
+    corp_meeting_same_way false false = true := rfl
+theorem corp_meeting_same_way_depends_on_possibleToFollowOrdinaryMethod :
+    (corp_meeting_same_way false false = true) ∧
+      corp_meeting_same_way true false = false := by constructor <;> rfl
+theorem corp_meeting_same_way_depends_on_ordinaryMethodFollowed :
+    (corp_meeting_same_way true false = false) ∧
+      corp_meeting_same_way true true = true := by constructor <;> rfl
+theorem corp_meeting_same_way_rejecting_assignment :
+    corp_meeting_same_way true false = false := rfl
+
+/- Reviewed on 2026-12-18. The deadline runs from the request being given to the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83. -/
+def corp_meeting_member_hold_deadline (heldWithinThreeMonths : Bool) : Bool :=
+  heldWithinThreeMonths
+theorem corp_meeting_member_hold_deadline_satisfying_assignment :
+    corp_meeting_member_hold_deadline true = true := rfl
+theorem corp_meeting_member_hold_deadline_depends_on_heldWithinThreeMonths :
+    (corp_meeting_member_hold_deadline false = false) ∧
+      corp_meeting_member_hold_deadline true = true := by constructor <;> rfl
+theorem corp_meeting_member_hold_deadline_rejecting_assignment :
+    corp_meeting_member_hold_deadline false = false := rfl
+
+/- Reviewed on 2026-12-18. A qualifying request for the register to call the meeting must be met without charge, despite 173(3)(b).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83. -/
+def corp_meeting_register_copy (requestingMember forCallingMeeting requestUnder173 : Bool) : Bool :=
+  (requestingMember && forCallingMeeting && requestUnder173)
+theorem corp_meeting_register_copy_satisfying_assignment :
+    corp_meeting_register_copy true true true = true := rfl
+theorem corp_meeting_register_copy_depends_on_requestingMember :
+    (corp_meeting_register_copy false true true = false) ∧
+      corp_meeting_register_copy true true true = true := by constructor <;> rfl
+theorem corp_meeting_register_copy_depends_on_forCallingMeeting :
+    (corp_meeting_register_copy true false true = false) ∧
+      corp_meeting_register_copy true true true = true := by constructor <;> rfl
+theorem corp_meeting_register_copy_depends_on_requestUnder173 :
+    (corp_meeting_register_copy true true false = false) ∧
+      corp_meeting_register_copy true true true = true := by constructor <;> rfl
+theorem corp_meeting_register_copy_rejecting_assignment :
+    corp_meeting_register_copy false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The company must pay reasonable expenses incurred because the directors failed to call and arrange the meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83. -/
+def corp_meeting_expense_payment (reasonableExpense causedByDirectorsFailure : Bool) : Bool :=
+  (reasonableExpense && causedByDirectorsFailure)
+theorem corp_meeting_expense_payment_satisfying_assignment :
+    corp_meeting_expense_payment true true = true := rfl
+theorem corp_meeting_expense_payment_depends_on_reasonableExpense :
+    (corp_meeting_expense_payment false true = false) ∧
+      corp_meeting_expense_payment true true = true := by constructor <;> rfl
+theorem corp_meeting_expense_payment_depends_on_causedByDirectorsFailure :
+    (corp_meeting_expense_payment true false = false) ∧
+      corp_meeting_expense_payment true true = true := by constructor <;> rfl
+theorem corp_meeting_expense_payment_rejecting_assignment :
+    corp_meeting_expense_payment false false = false := rfl
+
+/- Reviewed on 2026-12-18. An offence based on subsection (3) or (4) is strict liability. The offence itself is a supplied finding.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (4A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83. -/
+def corp_meeting_strict_liability (offenceBasedOn3Or4 : Bool) : Bool :=
+  offenceBasedOn3Or4
+theorem corp_meeting_strict_liability_satisfying_assignment :
+    corp_meeting_strict_liability true = true := rfl
+theorem corp_meeting_strict_liability_depends_on_offenceBasedOn3Or4 :
+    (corp_meeting_strict_liability false = false) ∧
+      corp_meeting_strict_liability true = true := by constructor <;> rfl
+theorem corp_meeting_strict_liability_rejecting_assignment :
+    corp_meeting_strict_liability false = false := rfl
+
+/- Reviewed on 2026-12-18. Recovery from a director is permitted for the relevant expenses unless that director proves all reasonable steps.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83. -/
+def corp_meeting_recover_director (expenseWithin4 reasonableStepsProved : Bool) : Bool :=
+  (expenseWithin4 && (!reasonableStepsProved))
+theorem corp_meeting_recover_director_satisfying_assignment :
+    corp_meeting_recover_director true false = true := rfl
+theorem corp_meeting_recover_director_depends_on_expenseWithin4 :
+    (corp_meeting_recover_director false false = false) ∧
+      corp_meeting_recover_director true false = true := by constructor <;> rfl
+theorem corp_meeting_recover_director_depends_on_reasonableStepsProved :
+    (corp_meeting_recover_director true false = true) ∧
+      corp_meeting_recover_director true true = false := by constructor <;> rfl
+theorem corp_meeting_recover_director_rejecting_assignment :
+    corp_meeting_recover_director false false = false := rfl
+
+/- Reviewed on 2026-12-18. If a liable director does not reimburse, the company must deduct the amount from payable fees or remuneration.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249E Failure of directors to call general meeting / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ba4597202fd597c249d858c05718edb178ab243db81b573aec9bdf0c53418d83. -/
+def corp_meeting_deduct_remuneration (directorLiable notReimbursed : Bool) : Bool :=
+  (directorLiable && notReimbursed)
+theorem corp_meeting_deduct_remuneration_satisfying_assignment :
+    corp_meeting_deduct_remuneration true true = true := rfl
+theorem corp_meeting_deduct_remuneration_depends_on_directorLiable :
+    (corp_meeting_deduct_remuneration false true = false) ∧
+      corp_meeting_deduct_remuneration true true = true := by constructor <;> rfl
+theorem corp_meeting_deduct_remuneration_depends_on_notReimbursed :
+    (corp_meeting_deduct_remuneration true false = false) ∧
+      corp_meeting_deduct_remuneration true true = true := by constructor <;> rfl
+theorem corp_meeting_deduct_remuneration_rejecting_assignment :
+    corp_meeting_deduct_remuneration false false = false := rfl
+
+/- Reviewed on 2026-12-18. Members with at least 5% of votes at the general meeting may call and arrange it. They must pay the expenses.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249F Calling of general meetings by members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: aa4e19687c5e22d4defc3382b770766023d824103308b6ed5a869e6e1b4f05f6. -/
+def corp_meeting_direct_member_call (atLeastFivePercent : Bool) : Bool :=
+  atLeastFivePercent
+theorem corp_meeting_direct_member_call_satisfying_assignment :
+    corp_meeting_direct_member_call true = true := rfl
+theorem corp_meeting_direct_member_call_depends_on_atLeastFivePercent :
+    (corp_meeting_direct_member_call false = false) ∧
+      corp_meeting_direct_member_call true = true := by constructor <;> rfl
+theorem corp_meeting_direct_member_call_rejecting_assignment :
+    corp_meeting_direct_member_call false = false := rfl
+
+/- Reviewed on 2026-12-18. A member-called meeting follows the ordinary method so far as possible.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249F Calling of general meetings by members / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: aa4e19687c5e22d4defc3382b770766023d824103308b6ed5a869e6e1b4f05f6. -/
+def corp_meeting_direct_same_way (possibleToFollowOrdinaryMethod ordinaryMethodFollowed : Bool) : Bool :=
+  ((!possibleToFollowOrdinaryMethod) || ordinaryMethodFollowed)
+theorem corp_meeting_direct_same_way_satisfying_assignment :
+    corp_meeting_direct_same_way false false = true := rfl
+theorem corp_meeting_direct_same_way_depends_on_possibleToFollowOrdinaryMethod :
+    (corp_meeting_direct_same_way false false = true) ∧
+      corp_meeting_direct_same_way true false = false := by constructor <;> rfl
+theorem corp_meeting_direct_same_way_depends_on_ordinaryMethodFollowed :
+    (corp_meeting_direct_same_way true false = false) ∧
+      corp_meeting_direct_same_way true true = true := by constructor <;> rfl
+theorem corp_meeting_direct_same_way_rejecting_assignment :
+    corp_meeting_direct_same_way true false = false := rfl
+
+/- Reviewed on 2026-12-18. Impracticability of calling otherwise permits a court order, subject to the applicant rule in subsection (2).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249G Calling of meetings of members by the Court / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 93ac4b088e0f4f6ac12d3c20c0888655a7917e36085df24099524119e310729f. -/
+def corp_meeting_court_impracticable (otherwiseImpracticable : Bool) : Bool :=
+  otherwiseImpracticable
+theorem corp_meeting_court_impracticable_satisfying_assignment :
+    corp_meeting_court_impracticable true = true := rfl
+theorem corp_meeting_court_impracticable_depends_on_otherwiseImpracticable :
+    (corp_meeting_court_impracticable false = false) ∧
+      corp_meeting_court_impracticable true = true := by constructor <;> rfl
+theorem corp_meeting_court_impracticable_rejecting_assignment :
+    corp_meeting_court_impracticable false = false := rfl
+
+/- Reviewed on 2026-12-18. An application may be made by any director or a member entitled to vote at the meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 2 — Who may call meetings of members / section 249G Calling of meetings of members by the Court / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 93ac4b088e0f4f6ac12d3c20c0888655a7917e36085df24099524119e310729f. -/
+def corp_meeting_court_applicant (director member entitledToVote : Bool) : Bool :=
+  (director || (member && entitledToVote))
+theorem corp_meeting_court_applicant_satisfying_assignment :
+    corp_meeting_court_applicant false true true = true := rfl
+theorem corp_meeting_court_applicant_depends_on_director :
+    (corp_meeting_court_applicant false false false = false) ∧
+      corp_meeting_court_applicant true false false = true := by constructor <;> rfl
+theorem corp_meeting_court_applicant_depends_on_member :
+    (corp_meeting_court_applicant false false true = false) ∧
+      corp_meeting_court_applicant false true true = true := by constructor <;> rfl
+theorem corp_meeting_court_applicant_depends_on_entitledToVote :
+    (corp_meeting_court_applicant false true false = false) ∧
+      corp_meeting_court_applicant false true true = true := by constructor <;> rfl
+theorem corp_meeting_court_applicant_rejecting_assignment :
+    corp_meeting_court_applicant false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subject to subsection (2) and sections 249HA and 249H(3)-(4), the ordinary minimum is 21 days or a longer constitutional minimum.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249H Amount of notice of meetings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8. -/
+def corp_meeting_general_notice (shorterNoticeAgreed meetsOrdinaryMinimum : Bool) : Bool :=
+  (shorterNoticeAgreed || meetsOrdinaryMinimum)
+theorem corp_meeting_general_notice_satisfying_assignment :
+    corp_meeting_general_notice false true = true := rfl
+theorem corp_meeting_general_notice_depends_on_shorterNoticeAgreed :
+    (corp_meeting_general_notice false false = false) ∧
+      corp_meeting_general_notice true false = true := by constructor <;> rfl
+theorem corp_meeting_general_notice_depends_on_meetsOrdinaryMinimum :
+    (corp_meeting_general_notice false false = false) ∧
+      corp_meeting_general_notice false true = true := by constructor <;> rfl
+theorem corp_meeting_general_notice_rejecting_assignment :
+    corp_meeting_general_notice false false = false := rfl
+
+/- Reviewed on 2026-12-18. Short AGM notice requires prior agreement of all members entitled to attend and vote, subject to (3)-(4) and 249HA.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249H Amount of notice of meetings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8. -/
+def corp_meeting_short_agm (agm allEntitledMembersAgreeBefore excludedMeeting : Bool) : Bool :=
+  (agm && allEntitledMembersAgreeBefore && (!excludedMeeting))
+theorem corp_meeting_short_agm_satisfying_assignment :
+    corp_meeting_short_agm true true false = true := rfl
+theorem corp_meeting_short_agm_depends_on_agm :
+    (corp_meeting_short_agm false true false = false) ∧
+      corp_meeting_short_agm true true false = true := by constructor <;> rfl
+theorem corp_meeting_short_agm_depends_on_allEntitledMembersAgreeBefore :
+    (corp_meeting_short_agm true false false = false) ∧
+      corp_meeting_short_agm true true false = true := by constructor <;> rfl
+theorem corp_meeting_short_agm_depends_on_excludedMeeting :
+    (corp_meeting_short_agm true true false = true) ∧
+      corp_meeting_short_agm true true true = false := by constructor <;> rfl
+theorem corp_meeting_short_agm_rejecting_assignment :
+    corp_meeting_short_agm false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other general meetings require prior agreement of members with at least 95% of votes, subject to (3)-(4) and 249HA.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249H Amount of notice of meetings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8. -/
+def corp_meeting_short_other (otherGeneralMeeting atLeast95PercentAgreeBefore excludedMeeting : Bool) : Bool :=
+  (otherGeneralMeeting && atLeast95PercentAgreeBefore && (!excludedMeeting))
+theorem corp_meeting_short_other_satisfying_assignment :
+    corp_meeting_short_other true true false = true := rfl
+theorem corp_meeting_short_other_depends_on_otherGeneralMeeting :
+    (corp_meeting_short_other false true false = false) ∧
+      corp_meeting_short_other true true false = true := by constructor <;> rfl
+theorem corp_meeting_short_other_depends_on_atLeast95PercentAgreeBefore :
+    (corp_meeting_short_other true false false = false) ∧
+      corp_meeting_short_other true true false = true := by constructor <;> rfl
+theorem corp_meeting_short_other_depends_on_excludedMeeting :
+    (corp_meeting_short_other true true false = true) ∧
+      corp_meeting_short_other true true true = false := by constructor <;> rfl
+theorem corp_meeting_short_other_rejecting_assignment :
+    corp_meeting_short_other false false false = false := rfl
+
+/- Reviewed on 2026-12-18. At least 21 days notice is required for removal under 203D or appointment in place of the removed director at a public company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249H Amount of notice of meetings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8. -/
+def corp_meeting_director_short_bar (publicCompany remove203DOrReplacement : Bool) : Bool :=
+  (publicCompany && remove203DOrReplacement)
+theorem corp_meeting_director_short_bar_satisfying_assignment :
+    corp_meeting_director_short_bar true true = true := rfl
+theorem corp_meeting_director_short_bar_depends_on_publicCompany :
+    (corp_meeting_director_short_bar false true = false) ∧
+      corp_meeting_director_short_bar true true = true := by constructor <;> rfl
+theorem corp_meeting_director_short_bar_depends_on_remove203DOrReplacement :
+    (corp_meeting_director_short_bar true false = false) ∧
+      corp_meeting_director_short_bar true true = true := by constructor <;> rfl
+theorem corp_meeting_director_short_bar_rejecting_assignment :
+    corp_meeting_director_short_bar false false = false := rfl
+
+/- Reviewed on 2026-12-18. At least 21 days notice is required for a meeting moving to remove an auditor under section 329.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249H Amount of notice of meetings / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7c6aa427b643da8934c8c599156e1cefb90e6e158a0fbe5adc5c1e650748a2c8. -/
+def corp_meeting_auditor_short_bar (removeAuditor329 : Bool) : Bool :=
+  removeAuditor329
+theorem corp_meeting_auditor_short_bar_satisfying_assignment :
+    corp_meeting_auditor_short_bar true = true := rfl
+theorem corp_meeting_auditor_short_bar_depends_on_removeAuditor329 :
+    (corp_meeting_auditor_short_bar false = false) ∧
+      corp_meeting_auditor_short_bar true = true := by constructor <;> rfl
+theorem corp_meeting_auditor_short_bar_rejecting_assignment :
+    corp_meeting_auditor_short_bar false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 249HA applies to listed companies and requires at least 28 days notice despite section 249H.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249HA Amount of notice of meetings of listed company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: eb0db98dd30fbe65588fd1f922b858baa4c5fb7cc713438335c9f7ebf2dcf56c. -/
+def corp_meeting_listed_notice (listed : Bool) : Bool :=
+  listed
+theorem corp_meeting_listed_notice_satisfying_assignment :
+    corp_meeting_listed_notice true = true := rfl
+theorem corp_meeting_listed_notice_depends_on_listed :
+    (corp_meeting_listed_notice false = false) ∧
+      corp_meeting_listed_notice true = true := by constructor <;> rfl
+theorem corp_meeting_listed_notice_rejecting_assignment :
+    corp_meeting_listed_notice false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed-company rule applies despite anything in the company constitution.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249HA Amount of notice of meetings of listed company / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: eb0db98dd30fbe65588fd1f922b858baa4c5fb7cc713438335c9f7ebf2dcf56c. -/
+def corp_meeting_listed_constitution_override (listed : Bool) : Bool :=
+  listed
+theorem corp_meeting_listed_constitution_override_satisfying_assignment :
+    corp_meeting_listed_constitution_override true = true := rfl
+theorem corp_meeting_listed_constitution_override_depends_on_listed :
+    (corp_meeting_listed_constitution_override false = false) ∧
+      corp_meeting_listed_constitution_override true = true := by constructor <;> rfl
+theorem corp_meeting_listed_constitution_override_rejecting_assignment :
+    corp_meeting_listed_constitution_override false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -10562,5 +10991,293 @@ theorem corporations_202c_expenses_may_be_paid_input_assignments_are_distinct : 
 theorem corporations_202c_expenses_may_be_paid_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem corporations_202c_expenses_may_be_paid_truth_table_true_count : booleanTrueCount corporations_202c_expenses_may_be_paid_truth_table = 1 := by decide
 theorem corporations_202c_expenses_may_be_paid_truth_table_false_count : booleanFalseCount corporations_202c_expenses_may_be_paid_truth_table = 15 := by decide
+
+def corp_meeting_request_threshold_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [atLeastFivePercent] =>
+        corp_meeting_request_threshold atLeastFivePercent
+    | _ => false)
+theorem corp_meeting_request_threshold_truth_table_row_count : corp_meeting_request_threshold_truth_table.length = 2 := by simp [corp_meeting_request_threshold_truth_table, booleanAssignments_length]
+theorem corp_meeting_request_threshold_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_meeting_request_threshold_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_meeting_request_threshold_truth_table_true_count : booleanTrueCount corp_meeting_request_threshold_truth_table = 1 := by decide
+theorem corp_meeting_request_threshold_truth_table_false_count : booleanFalseCount corp_meeting_request_threshold_truth_table = 1 := by decide
+
+def corp_meeting_request_form_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [written, statesProposedResolutions, signed, givenToCompany] =>
+        corp_meeting_request_form written statesProposedResolutions signed givenToCompany
+    | _ => false)
+theorem corp_meeting_request_form_truth_table_row_count : corp_meeting_request_form_truth_table.length = 16 := by simp [corp_meeting_request_form_truth_table, booleanAssignments_length]
+theorem corp_meeting_request_form_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_meeting_request_form_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_meeting_request_form_truth_table_true_count : booleanTrueCount corp_meeting_request_form_truth_table = 1 := by decide
+theorem corp_meeting_request_form_truth_table_false_count : booleanFalseCount corp_meeting_request_form_truth_table = 15 := by decide
+
+def corp_meeting_copies_compliant_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [separateCopies, identicalWording] =>
+        corp_meeting_copies_compliant separateCopies identicalWording
+    | _ => false)
+theorem corp_meeting_copies_compliant_truth_table_row_count : corp_meeting_copies_compliant_truth_table.length = 4 := by simp [corp_meeting_copies_compliant_truth_table, booleanAssignments_length]
+theorem corp_meeting_copies_compliant_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_meeting_copies_compliant_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_meeting_copies_compliant_truth_table_true_count : booleanTrueCount corp_meeting_copies_compliant_truth_table = 3 := by decide
+theorem corp_meeting_copies_compliant_truth_table_false_count : booleanFalseCount corp_meeting_copies_compliant_truth_table = 1 := by decide
+
+def corp_meeting_call_deadline_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validRequest, calledWithin21Days] =>
+        corp_meeting_call_deadline validRequest calledWithin21Days
+    | _ => false)
+theorem corp_meeting_call_deadline_truth_table_row_count : corp_meeting_call_deadline_truth_table.length = 4 := by simp [corp_meeting_call_deadline_truth_table, booleanAssignments_length]
+theorem corp_meeting_call_deadline_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_meeting_call_deadline_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_meeting_call_deadline_truth_table_true_count : booleanTrueCount corp_meeting_call_deadline_truth_table = 1 := by decide
+theorem corp_meeting_call_deadline_truth_table_false_count : booleanFalseCount corp_meeting_call_deadline_truth_table = 3 := by decide
+
+def corp_meeting_hold_deadline_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validRequest, heldWithinTwoMonths] =>
+        corp_meeting_hold_deadline validRequest heldWithinTwoMonths
+    | _ => false)
+theorem corp_meeting_hold_deadline_truth_table_row_count : corp_meeting_hold_deadline_truth_table.length = 4 := by simp [corp_meeting_hold_deadline_truth_table, booleanAssignments_length]
+theorem corp_meeting_hold_deadline_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_meeting_hold_deadline_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_meeting_hold_deadline_truth_table_true_count : booleanTrueCount corp_meeting_hold_deadline_truth_table = 1 := by decide
+theorem corp_meeting_hold_deadline_truth_table_false_count : booleanFalseCount corp_meeting_hold_deadline_truth_table = 3 := by decide
+
+def corp_meeting_member_call_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requestingMembers, moreThanHalfRequestVotes, directorsFailedWithin21Days] =>
+        corp_meeting_member_call requestingMembers moreThanHalfRequestVotes directorsFailedWithin21Days
+    | _ => false)
+theorem corp_meeting_member_call_truth_table_row_count : corp_meeting_member_call_truth_table.length = 8 := by simp [corp_meeting_member_call_truth_table, booleanAssignments_length]
+theorem corp_meeting_member_call_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_meeting_member_call_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_meeting_member_call_truth_table_true_count : booleanTrueCount corp_meeting_member_call_truth_table = 1 := by decide
+theorem corp_meeting_member_call_truth_table_false_count : booleanFalseCount corp_meeting_member_call_truth_table = 7 := by decide
+
+def corp_meeting_same_way_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [possibleToFollowOrdinaryMethod, ordinaryMethodFollowed] =>
+        corp_meeting_same_way possibleToFollowOrdinaryMethod ordinaryMethodFollowed
+    | _ => false)
+theorem corp_meeting_same_way_truth_table_row_count : corp_meeting_same_way_truth_table.length = 4 := by simp [corp_meeting_same_way_truth_table, booleanAssignments_length]
+theorem corp_meeting_same_way_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_meeting_same_way_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_meeting_same_way_truth_table_true_count : booleanTrueCount corp_meeting_same_way_truth_table = 3 := by decide
+theorem corp_meeting_same_way_truth_table_false_count : booleanFalseCount corp_meeting_same_way_truth_table = 1 := by decide
+
+def corp_meeting_member_hold_deadline_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [heldWithinThreeMonths] =>
+        corp_meeting_member_hold_deadline heldWithinThreeMonths
+    | _ => false)
+theorem corp_meeting_member_hold_deadline_truth_table_row_count : corp_meeting_member_hold_deadline_truth_table.length = 2 := by simp [corp_meeting_member_hold_deadline_truth_table, booleanAssignments_length]
+theorem corp_meeting_member_hold_deadline_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_meeting_member_hold_deadline_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_meeting_member_hold_deadline_truth_table_true_count : booleanTrueCount corp_meeting_member_hold_deadline_truth_table = 1 := by decide
+theorem corp_meeting_member_hold_deadline_truth_table_false_count : booleanFalseCount corp_meeting_member_hold_deadline_truth_table = 1 := by decide
+
+def corp_meeting_register_copy_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requestingMember, forCallingMeeting, requestUnder173] =>
+        corp_meeting_register_copy requestingMember forCallingMeeting requestUnder173
+    | _ => false)
+theorem corp_meeting_register_copy_truth_table_row_count : corp_meeting_register_copy_truth_table.length = 8 := by simp [corp_meeting_register_copy_truth_table, booleanAssignments_length]
+theorem corp_meeting_register_copy_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_meeting_register_copy_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_meeting_register_copy_truth_table_true_count : booleanTrueCount corp_meeting_register_copy_truth_table = 1 := by decide
+theorem corp_meeting_register_copy_truth_table_false_count : booleanFalseCount corp_meeting_register_copy_truth_table = 7 := by decide
+
+def corp_meeting_expense_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reasonableExpense, causedByDirectorsFailure] =>
+        corp_meeting_expense_payment reasonableExpense causedByDirectorsFailure
+    | _ => false)
+theorem corp_meeting_expense_payment_truth_table_row_count : corp_meeting_expense_payment_truth_table.length = 4 := by simp [corp_meeting_expense_payment_truth_table, booleanAssignments_length]
+theorem corp_meeting_expense_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_meeting_expense_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_meeting_expense_payment_truth_table_true_count : booleanTrueCount corp_meeting_expense_payment_truth_table = 1 := by decide
+theorem corp_meeting_expense_payment_truth_table_false_count : booleanFalseCount corp_meeting_expense_payment_truth_table = 3 := by decide
+
+def corp_meeting_strict_liability_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOn3Or4] =>
+        corp_meeting_strict_liability offenceBasedOn3Or4
+    | _ => false)
+theorem corp_meeting_strict_liability_truth_table_row_count : corp_meeting_strict_liability_truth_table.length = 2 := by simp [corp_meeting_strict_liability_truth_table, booleanAssignments_length]
+theorem corp_meeting_strict_liability_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_meeting_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_meeting_strict_liability_truth_table_true_count : booleanTrueCount corp_meeting_strict_liability_truth_table = 1 := by decide
+theorem corp_meeting_strict_liability_truth_table_false_count : booleanFalseCount corp_meeting_strict_liability_truth_table = 1 := by decide
+
+def corp_meeting_recover_director_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [expenseWithin4, reasonableStepsProved] =>
+        corp_meeting_recover_director expenseWithin4 reasonableStepsProved
+    | _ => false)
+theorem corp_meeting_recover_director_truth_table_row_count : corp_meeting_recover_director_truth_table.length = 4 := by simp [corp_meeting_recover_director_truth_table, booleanAssignments_length]
+theorem corp_meeting_recover_director_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_meeting_recover_director_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_meeting_recover_director_truth_table_true_count : booleanTrueCount corp_meeting_recover_director_truth_table = 1 := by decide
+theorem corp_meeting_recover_director_truth_table_false_count : booleanFalseCount corp_meeting_recover_director_truth_table = 3 := by decide
+
+def corp_meeting_deduct_remuneration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directorLiable, notReimbursed] =>
+        corp_meeting_deduct_remuneration directorLiable notReimbursed
+    | _ => false)
+theorem corp_meeting_deduct_remuneration_truth_table_row_count : corp_meeting_deduct_remuneration_truth_table.length = 4 := by simp [corp_meeting_deduct_remuneration_truth_table, booleanAssignments_length]
+theorem corp_meeting_deduct_remuneration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_meeting_deduct_remuneration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_meeting_deduct_remuneration_truth_table_true_count : booleanTrueCount corp_meeting_deduct_remuneration_truth_table = 1 := by decide
+theorem corp_meeting_deduct_remuneration_truth_table_false_count : booleanFalseCount corp_meeting_deduct_remuneration_truth_table = 3 := by decide
+
+def corp_meeting_direct_member_call_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [atLeastFivePercent] =>
+        corp_meeting_direct_member_call atLeastFivePercent
+    | _ => false)
+theorem corp_meeting_direct_member_call_truth_table_row_count : corp_meeting_direct_member_call_truth_table.length = 2 := by simp [corp_meeting_direct_member_call_truth_table, booleanAssignments_length]
+theorem corp_meeting_direct_member_call_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_meeting_direct_member_call_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_meeting_direct_member_call_truth_table_true_count : booleanTrueCount corp_meeting_direct_member_call_truth_table = 1 := by decide
+theorem corp_meeting_direct_member_call_truth_table_false_count : booleanFalseCount corp_meeting_direct_member_call_truth_table = 1 := by decide
+
+def corp_meeting_direct_same_way_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [possibleToFollowOrdinaryMethod, ordinaryMethodFollowed] =>
+        corp_meeting_direct_same_way possibleToFollowOrdinaryMethod ordinaryMethodFollowed
+    | _ => false)
+theorem corp_meeting_direct_same_way_truth_table_row_count : corp_meeting_direct_same_way_truth_table.length = 4 := by simp [corp_meeting_direct_same_way_truth_table, booleanAssignments_length]
+theorem corp_meeting_direct_same_way_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_meeting_direct_same_way_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_meeting_direct_same_way_truth_table_true_count : booleanTrueCount corp_meeting_direct_same_way_truth_table = 3 := by decide
+theorem corp_meeting_direct_same_way_truth_table_false_count : booleanFalseCount corp_meeting_direct_same_way_truth_table = 1 := by decide
+
+def corp_meeting_court_impracticable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherwiseImpracticable] =>
+        corp_meeting_court_impracticable otherwiseImpracticable
+    | _ => false)
+theorem corp_meeting_court_impracticable_truth_table_row_count : corp_meeting_court_impracticable_truth_table.length = 2 := by simp [corp_meeting_court_impracticable_truth_table, booleanAssignments_length]
+theorem corp_meeting_court_impracticable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_meeting_court_impracticable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_meeting_court_impracticable_truth_table_true_count : booleanTrueCount corp_meeting_court_impracticable_truth_table = 1 := by decide
+theorem corp_meeting_court_impracticable_truth_table_false_count : booleanFalseCount corp_meeting_court_impracticable_truth_table = 1 := by decide
+
+def corp_meeting_court_applicant_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [director, member, entitledToVote] =>
+        corp_meeting_court_applicant director member entitledToVote
+    | _ => false)
+theorem corp_meeting_court_applicant_truth_table_row_count : corp_meeting_court_applicant_truth_table.length = 8 := by simp [corp_meeting_court_applicant_truth_table, booleanAssignments_length]
+theorem corp_meeting_court_applicant_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_meeting_court_applicant_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_meeting_court_applicant_truth_table_true_count : booleanTrueCount corp_meeting_court_applicant_truth_table = 5 := by decide
+theorem corp_meeting_court_applicant_truth_table_false_count : booleanFalseCount corp_meeting_court_applicant_truth_table = 3 := by decide
+
+def corp_meeting_general_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [shorterNoticeAgreed, meetsOrdinaryMinimum] =>
+        corp_meeting_general_notice shorterNoticeAgreed meetsOrdinaryMinimum
+    | _ => false)
+theorem corp_meeting_general_notice_truth_table_row_count : corp_meeting_general_notice_truth_table.length = 4 := by simp [corp_meeting_general_notice_truth_table, booleanAssignments_length]
+theorem corp_meeting_general_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_meeting_general_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_meeting_general_notice_truth_table_true_count : booleanTrueCount corp_meeting_general_notice_truth_table = 3 := by decide
+theorem corp_meeting_general_notice_truth_table_false_count : booleanFalseCount corp_meeting_general_notice_truth_table = 1 := by decide
+
+def corp_meeting_short_agm_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agm, allEntitledMembersAgreeBefore, excludedMeeting] =>
+        corp_meeting_short_agm agm allEntitledMembersAgreeBefore excludedMeeting
+    | _ => false)
+theorem corp_meeting_short_agm_truth_table_row_count : corp_meeting_short_agm_truth_table.length = 8 := by simp [corp_meeting_short_agm_truth_table, booleanAssignments_length]
+theorem corp_meeting_short_agm_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_meeting_short_agm_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_meeting_short_agm_truth_table_true_count : booleanTrueCount corp_meeting_short_agm_truth_table = 1 := by decide
+theorem corp_meeting_short_agm_truth_table_false_count : booleanFalseCount corp_meeting_short_agm_truth_table = 7 := by decide
+
+def corp_meeting_short_other_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [otherGeneralMeeting, atLeast95PercentAgreeBefore, excludedMeeting] =>
+        corp_meeting_short_other otherGeneralMeeting atLeast95PercentAgreeBefore excludedMeeting
+    | _ => false)
+theorem corp_meeting_short_other_truth_table_row_count : corp_meeting_short_other_truth_table.length = 8 := by simp [corp_meeting_short_other_truth_table, booleanAssignments_length]
+theorem corp_meeting_short_other_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_meeting_short_other_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_meeting_short_other_truth_table_true_count : booleanTrueCount corp_meeting_short_other_truth_table = 1 := by decide
+theorem corp_meeting_short_other_truth_table_false_count : booleanFalseCount corp_meeting_short_other_truth_table = 7 := by decide
+
+def corp_meeting_director_short_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [publicCompany, remove203DOrReplacement] =>
+        corp_meeting_director_short_bar publicCompany remove203DOrReplacement
+    | _ => false)
+theorem corp_meeting_director_short_bar_truth_table_row_count : corp_meeting_director_short_bar_truth_table.length = 4 := by simp [corp_meeting_director_short_bar_truth_table, booleanAssignments_length]
+theorem corp_meeting_director_short_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_meeting_director_short_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_meeting_director_short_bar_truth_table_true_count : booleanTrueCount corp_meeting_director_short_bar_truth_table = 1 := by decide
+theorem corp_meeting_director_short_bar_truth_table_false_count : booleanFalseCount corp_meeting_director_short_bar_truth_table = 3 := by decide
+
+def corp_meeting_auditor_short_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [removeAuditor329] =>
+        corp_meeting_auditor_short_bar removeAuditor329
+    | _ => false)
+theorem corp_meeting_auditor_short_bar_truth_table_row_count : corp_meeting_auditor_short_bar_truth_table.length = 2 := by simp [corp_meeting_auditor_short_bar_truth_table, booleanAssignments_length]
+theorem corp_meeting_auditor_short_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_meeting_auditor_short_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_meeting_auditor_short_bar_truth_table_true_count : booleanTrueCount corp_meeting_auditor_short_bar_truth_table = 1 := by decide
+theorem corp_meeting_auditor_short_bar_truth_table_false_count : booleanFalseCount corp_meeting_auditor_short_bar_truth_table = 1 := by decide
+
+def corp_meeting_listed_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [listed] =>
+        corp_meeting_listed_notice listed
+    | _ => false)
+theorem corp_meeting_listed_notice_truth_table_row_count : corp_meeting_listed_notice_truth_table.length = 2 := by simp [corp_meeting_listed_notice_truth_table, booleanAssignments_length]
+theorem corp_meeting_listed_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_meeting_listed_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_meeting_listed_notice_truth_table_true_count : booleanTrueCount corp_meeting_listed_notice_truth_table = 1 := by decide
+theorem corp_meeting_listed_notice_truth_table_false_count : booleanFalseCount corp_meeting_listed_notice_truth_table = 1 := by decide
+
+def corp_meeting_listed_constitution_override_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [listed] =>
+        corp_meeting_listed_constitution_override listed
+    | _ => false)
+theorem corp_meeting_listed_constitution_override_truth_table_row_count : corp_meeting_listed_constitution_override_truth_table.length = 2 := by simp [corp_meeting_listed_constitution_override_truth_table, booleanAssignments_length]
+theorem corp_meeting_listed_constitution_override_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_meeting_listed_constitution_override_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_meeting_listed_constitution_override_truth_table_true_count : booleanTrueCount corp_meeting_listed_constitution_override_truth_table = 1 := by decide
+theorem corp_meeting_listed_constitution_override_truth_table_false_count : booleanFalseCount corp_meeting_listed_constitution_override_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

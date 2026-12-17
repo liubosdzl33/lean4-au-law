@@ -1,0 +1,156 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249D",
+  "provision_key": "v3:0415174fce23d10c37dedc96164064d0ddd37d9c6ee3a98acb59f1a499f90aef",
+  "provision_sha256": "8d0d5ea11a95bf4b4166e53100e5ff198a18a2833daabdc4bfe79f6af97ad5b1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249D(1)": {
+      "start": 71,
+      "end": 246,
+      "sha256": "4b364c0e3e93349d5db31895881304a6a2ea83fd2dbd279ba2a9162a3c90447d"
+    },
+    "249D(2)": {
+      "start": 247,
+      "end": 433,
+      "sha256": "9e7f5c8b72ed7310ee9067117e85e082b461302630762d1d5ca5d5c29ba9fe6f"
+    },
+    "249D(3)": {
+      "start": 434,
+      "end": 583,
+      "sha256": "ae1723ec1a0366ea20a8ae4b1036d294bd6212d6138d36f0f5c3d45697d9a8d4"
+    },
+    "249D(4)": {
+      "start": 584,
+      "end": 712,
+      "sha256": "b962338c084a558aae5884c58bee0e909e650c704f43d6913954d772e2a0e3a4"
+    },
+    "249D(5)": {
+      "start": 713,
+      "end": 903,
+      "sha256": "66b60ba6022967930cd9dcf018501815f5b9705029233a0d5a4a3b940e1d497e"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_meeting_request_threshold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "atLeastFivePercent"
+      ],
+      "formula": {
+        "var": "atLeastFivePercent"
+      },
+      "review_note": "The threshold uses votes cast at the meeting, measured at the time in subsection (4).",
+      "passage_ids": [
+        "249D(1)"
+      ]
+    },
+    {
+      "id": "corp_meeting_request_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "written",
+        "statesProposedResolutions",
+        "signed",
+        "givenToCompany"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "statesProposedResolutions"
+          },
+          {
+            "var": "signed"
+          },
+          {
+            "var": "givenToCompany"
+          }
+        ]
+      },
+      "review_note": "The request must satisfy the four formal requirements. No proposed resolution is inferred.",
+      "passage_ids": [
+        "249D(2)"
+      ]
+    },
+    {
+      "id": "corp_meeting_copies_compliant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "separateCopies",
+        "identicalWording"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "separateCopies"
+            }
+          },
+          {
+            "var": "identicalWording"
+          }
+        ]
+      },
+      "review_note": "Separate signing copies require identical wording. This gate does not establish the other request conditions.",
+      "passage_ids": [
+        "249D(3)"
+      ]
+    },
+    {
+      "id": "corp_meeting_call_deadline",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "validRequest",
+        "calledWithin21Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRequest"
+          },
+          {
+            "var": "calledWithin21Days"
+          }
+        ]
+      },
+      "review_note": "A valid request triggers the 21-day call requirement. The second fact is timely calling, not a meeting held within 21 days.",
+      "passage_ids": [
+        "249D(5)"
+      ]
+    },
+    {
+      "id": "corp_meeting_hold_deadline",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "validRequest",
+        "heldWithinTwoMonths"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRequest"
+          },
+          {
+            "var": "heldWithinTwoMonths"
+          }
+        ]
+      },
+      "review_note": "The meeting must be held within two months of the request being given. Calendar-month calculation is supplied.",
+      "passage_ids": [
+        "249D(5)"
+      ]
+    }
+  ]
+}

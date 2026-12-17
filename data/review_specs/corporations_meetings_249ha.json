@@ -1,0 +1,59 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249HA",
+  "provision_key": "v3:4238cdf9901a4b61bdf999f45b5b15805985399cfbcb6323e6e21489e6794be0",
+  "provision_sha256": "eb0db98dd30fbe65588fd1f922b858baa4c5fb7cc713438335c9f7ebf2dcf56c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249HA(1)": {
+      "start": 53,
+      "end": 153,
+      "sha256": "58a7a90bbe964f8fa28d520a27e867174ae5195b5bb973ab6babd4bb272b9c3c"
+    },
+    "249HA(2)": {
+      "start": 154,
+      "end": 212,
+      "sha256": "ba199d2924ab3bd0e2e131626708c9112c0ed9f6c397ace2713c20cb32959a13"
+    },
+    "249HA(3)": {
+      "start": 213,
+      "end": 285,
+      "sha256": "5430f386926cde517c294a3ca86419e7e0272724eb9a7f8a76ee9fb707042252"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_meeting_listed_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listed"
+      ],
+      "formula": {
+        "var": "listed"
+      },
+      "review_note": "Section 249HA applies to listed companies and requires at least 28 days notice despite section 249H.",
+      "passage_ids": [
+        "249HA(1)"
+      ]
+    },
+    {
+      "id": "corp_meeting_listed_constitution_override",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "listed"
+      ],
+      "formula": {
+        "var": "listed"
+      },
+      "review_note": "The listed-company rule applies despite anything in the company constitution.",
+      "passage_ids": [
+        "249HA(3)"
+      ]
+    }
+  ]
+}

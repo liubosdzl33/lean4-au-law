@@ -1,0 +1,69 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249F",
+  "provision_key": "v3:c481e6fe4f32a23fb51659d16648ac247eafb772453299d2640f4fe393b7b9bf",
+  "provision_sha256": "aa4e19687c5e22d4defc3382b770766023d824103308b6ed5a869e6e1b4f05f6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249F(1)": {
+      "start": 44,
+      "end": 278,
+      "sha256": "3f1dd10e806354ec33952b40b90b906932038fea13aee949ce1731642bae7b38"
+    },
+    "249F(2)": {
+      "start": 279,
+      "end": 403,
+      "sha256": "693ac66c5eb96f832d43449506eaa299dbe91a311d8d409cf42992283fd4c076"
+    },
+    "249F(3)": {
+      "start": 404,
+      "end": 518,
+      "sha256": "359d5a1bdebe1dce2b03238cc34c76fbe371ad3866007ce0ec88839ec90d30ee"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_meeting_direct_member_call",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "atLeastFivePercent"
+      ],
+      "formula": {
+        "var": "atLeastFivePercent"
+      },
+      "review_note": "Members with at least 5% of votes at the general meeting may call and arrange it. They must pay the expenses.",
+      "passage_ids": [
+        "249F(1)"
+      ]
+    },
+    {
+      "id": "corp_meeting_direct_same_way",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "possibleToFollowOrdinaryMethod",
+        "ordinaryMethodFollowed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "possibleToFollowOrdinaryMethod"
+            }
+          },
+          {
+            "var": "ordinaryMethodFollowed"
+          }
+        ]
+      },
+      "review_note": "A member-called meeting follows the ordinary method so far as possible.",
+      "passage_ids": [
+        "249F(2)"
+      ]
+    }
+  ]
+}

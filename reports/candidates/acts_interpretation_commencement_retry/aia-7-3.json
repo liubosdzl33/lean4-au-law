@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:30:23.419356+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "7",
+  "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+  "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act",
+  "extractor_version": 5,
+  "provision_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+  "focus": "3",
+  "focus_span": {
+    "start": 1645,
+    "end": 2073,
+    "sha256": "91f69fb2aa3209b16b9bfcf222138ff6a17d72dbe17749cf7a27b6b65d572e6a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify expiry, lapsing or cessation as an extended meaning of repeal.",
+  "usage": {
+    "elapsed_ms": 2286.68,
+    "prompt_sha256": "66935d528c5bc1bde26dff9796606014ff81c4c835ecdc99443b6b0d6249b8f1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 406,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 178,
+    "load_duration_ns": 130344437
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2286.68,
+        "prompt_sha256": "66935d528c5bc1bde26dff9796606014ff81c4c835ecdc99443b6b0d6249b8f1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 406,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 130344437
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_repeal_extended_meaning",
+    "meaning": "true means the Act or part is no longer in force or effect",
+    "inputs": [
+      "expiry_declared",
+      "lapsing_declared",
+      "cessation_declared"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "expiry_declared",
+          "value": true
+        },
+        {
+          "input": "lapsing_declared",
+          "value": true
+        },
+        {
+          "input": "cessation_declared",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the legal effect of the repeal or amendment",
+      "does not model the context of implication or other forms of repeal",
+      "does not model the distinction between expiry and other forms of cessation"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "expiry_declared"
+      },
+      {
+        "var": "lapsing_declared"
+      },
+      {
+        "var": "cessation_declared"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1826,
+    "end": 1896,
+    "sha256": "b58d5eab1d44c16bfdf85fa339abdfa0deea53071a30c66f1a318755e6e77722"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

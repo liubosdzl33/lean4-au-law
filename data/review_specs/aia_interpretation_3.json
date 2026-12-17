@@ -1,0 +1,34 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "3",
+  "provision_key": "v3:49ffb2b0737ef89bc582daf28a3531380242dcb56f63bcdd18271647625da87f",
+  "provision_sha256": "5e0d4546489e973980c7fb87c90e04f83495d2fc69ef7351762ba85c95f80289",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "3": {
+      "start": 0,
+      "end": 241,
+      "sha256": "5e0d4546489e973980c7fb87c90e04f83495d2fc69ef7351762ba85c95f80289"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_commencement_start_day",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "expressedParticularDay"
+      ],
+      "formula": {
+        "var": "expressedParticularDay"
+      },
+      "review_note": "Section 3 places an expressed particular commencement day at its start.",
+      "passage_ids": [
+        "3"
+      ]
+    }
+  ]
+}

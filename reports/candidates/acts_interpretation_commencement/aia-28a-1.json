@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:29:18.517096+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "28A",
+  "provision_key": "v3:4d1fc3e6194f59c24cc25ebe0cebf7bb0f35004cb00d90034fc31558203f7523",
+  "locator": "Part 6 — Service of documents / section 28A Service of documents",
+  "extractor_version": 5,
+  "provision_sha256": "01f8f8527d7b9d06465628b125bd4750f0e3ac18e41c1eb7c83d594a3a5f83c1",
+  "focus": "1",
+  "focus_span": {
+    "start": 25,
+    "end": 772,
+    "sha256": "d7de5facaaeb4a34a115beed209660361d31875ab90b5a0ba6e53022f72cac90"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify permitted service on natural persons and bodies corporate.",
+  "usage": {
+    "elapsed_ms": 1598.83,
+    "prompt_sha256": "4ea5bc46b8d2fc0ea83c7a220bbfdecb0968aaf928e4e0eb18c3b743d311c212",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 467,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 125,
+    "load_duration_ns": 128899483
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1598.83,
+        "prompt_sha256": "4ea5bc46b8d2fc0ea83c7a220bbfdecb0968aaf928e4e0eb18c3b743d311c212",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 467,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 125,
+        "load_duration_ns": 128899483
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "permitted_service",
+    "meaning": "true means the document may be served in accordance with the method described.",
+    "inputs": [
+      "notice_given",
+      "address_known"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "address_known",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "address_known",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4, L5",
+    "limitations": [
+      "method of service not modeled",
+      "legal interpretation not verified"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "address_known"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "address_known"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 25,
+    "end": 646,
+    "sha256": "b1d2ebe6ff8c89e7ae4bdbcc0b186c882cf89e00ecd9b672b4a7241041894624"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

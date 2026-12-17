@@ -1,0 +1,312 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-3-whole.json",
+      "reviewed_rule": "aia_commencement_start_day",
+      "variables": [
+        "expressed",
+        "day"
+      ],
+      "candidate_bindings": {
+        "expressed_to_come_into_operation": {
+          "var": "expressed"
+        },
+        "particular_day_specified": {
+          "var": "day"
+        }
+      },
+      "reviewed_bindings": {
+        "expressedParticularDay": {
+          "and": [
+            {
+              "var": "expressed"
+            },
+            {
+              "var": "day"
+            }
+          ]
+        }
+      },
+      "assumptions": "The expressed commencement and specified particular day refer to the same Act or provision."
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-3a-1.json",
+      "reviewed_rule": "aia_commencement_own_excluded",
+      "variables": [
+        "own"
+      ],
+      "candidate_bindings": {
+        "provides_for_its_own_commencement": {
+          "var": "own"
+        }
+      },
+      "reviewed_bindings": {
+        "ownCommencement": {
+          "var": "own"
+        }
+      },
+      "assumptions": "Own means the Act provides for commencement to the extent assessed."
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-3a-2.json",
+      "reviewed_rule": "aia_commencement_default",
+      "variables": [
+        "own",
+        "constitutional",
+        "date"
+      ],
+      "candidate_bindings": {
+        "act_not_constitutional": {
+          "not": {
+            "var": "constitutional"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "ownCommencement": {
+          "var": "own"
+        },
+        "constitutionalAlteration": {
+          "var": "constitutional"
+        },
+        "assentPlus28": {
+          "var": "date"
+        }
+      },
+      "assumptions": "The candidate only tests the non-constitutional classification. It omits the own-commencement and date conditions."
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-3a-3.json",
+      "reviewed_rule": "aia_commencement_constitution",
+      "variables": [
+        "own",
+        "constitutional",
+        "date"
+      ],
+      "candidate_bindings": {
+        "royal_assent_received": {
+          "var": "date"
+        }
+      },
+      "reviewed_bindings": {
+        "ownCommencement": {
+          "var": "own"
+        },
+        "constitutionalAlteration": {
+          "var": "constitutional"
+        },
+        "assentDay": {
+          "var": "date"
+        }
+      },
+      "assumptions": "Date means the assessed day is the assent day. The candidate does not restrict the Act to constitutional alterations or exclude own commencement."
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement_retry/aia-4-1.json",
+      "reviewed_rule": "aia_early_power_scope",
+      "variables": [
+        "enacted",
+        "amended",
+        "amending",
+        "starts"
+      ],
+      "candidate_bindings": {
+        "act_enacted": {
+          "var": "enacted"
+        },
+        "act_amended_at_start_time": {
+          "var": "amended"
+        },
+        "amending_act_enacted": {
+          "var": "amending"
+        },
+        "amending_act_commences_at_start_time": {
+          "var": "starts"
+        }
+      },
+      "reviewed_bindings": {
+        "enacted": {
+          "var": "enacted"
+        },
+        "laterStart": true,
+        "appointmentOrInstrumentPower": true,
+        "commencesAtStart": false,
+        "enactedAmendmentCommencesAtStart": {
+          "and": [
+            {
+              "var": "amended"
+            },
+            {
+              "var": "amending"
+            },
+            {
+              "var": "starts"
+            }
+          ]
+        }
+      },
+      "assumptions": "Restrict to a later appointment or instrument power conferred through amendment. Other commencement route is absent."
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-4-2.json",
+      "reviewed_rule": "aia_early_power_exercise",
+      "variables": [
+        "scope",
+        "commenced"
+      ],
+      "candidate_bindings": {
+        "relevant_commencement_occurred": {
+          "var": "commenced"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "scope"
+        },
+        "beforeStart": {
+          "not": {
+            "var": "commenced"
+          }
+        }
+      },
+      "assumptions": "The candidate expresses commencement occurrence, while the reviewed rule permits exercise before commencement for qualifying powers."
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-7-2.json",
+      "reviewed_rule": "aia_repeal_preserves_rights",
+      "variables": [
+        "changed",
+        "accrued"
+      ],
+      "candidate_bindings": {
+        "repeal_or_amendment_occurred": {
+          "var": "changed"
+        },
+        "right_acquired_accrued_or_incurred": {
+          "var": "accrued"
+        }
+      },
+      "reviewed_bindings": {
+        "repealOrAmend": {
+          "var": "changed"
+        },
+        "accruedRightPrivilegeObligationOrLiability": {
+          "var": "accrued"
+        }
+      },
+      "assumptions": "Restrict the protected matter to the acquired, accrued or incurred right category."
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement_retry/aia-7-3.json",
+      "reviewed_rule": "aia_repeal_extended_meaning",
+      "variables": [
+        "expiry",
+        "lapsing",
+        "cessation"
+      ],
+      "candidate_bindings": {
+        "expiry_declared": {
+          "var": "expiry"
+        },
+        "lapsing_declared": {
+          "var": "lapsing"
+        },
+        "cessation_declared": {
+          "var": "cessation"
+        }
+      },
+      "reviewed_bindings": {
+        "implied": false,
+        "expiryLapseCessation": {
+          "or": [
+            {
+              "var": "expiry"
+            },
+            {
+              "var": "lapsing"
+            },
+            {
+              "var": "cessation"
+            }
+          ]
+        },
+        "abrogationLimitation": false,
+        "excludedApplication": false
+      },
+      "assumptions": "Restrict to expiry, lapsing and cessation classifications. The candidate requires all three; the statute lists alternatives."
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-25c-whole.json",
+      "reviewed_rule": "aia_forms_substantial",
+      "variables": [
+        "prescribed",
+        "substantial"
+      ],
+      "candidate_bindings": {
+        "form_prescribed": {
+          "var": "prescribed"
+        }
+      },
+      "reviewed_bindings": {
+        "prescribedForm": {
+          "var": "prescribed"
+        },
+        "substantialCompliance": {
+          "var": "substantial"
+        }
+      },
+      "assumptions": "The reviewed screen also requires substantial compliance. A prescribed form alone is insufficient."
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-28a-1.json",
+      "reviewed_rule": "aia_service_natural",
+      "variables": [
+        "given",
+        "address"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "given"
+        },
+        "address_known": {
+          "var": "address"
+        }
+      },
+      "reviewed_bindings": {
+        "serviceRequiredOrPermitted": true,
+        "naturalPerson": true,
+        "personalDelivery": false,
+        "leftAt": false,
+        "prepaidPost": {
+          "var": "given"
+        },
+        "lastKnownResidenceOrBusiness": {
+          "var": "address"
+        }
+      },
+      "assumptions": "Restrict to prepaid postal service on a natural person. Assume address means the last known residence or business, and given means posted as a prepaid letter."
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-33b-3.json",
+      "reviewed_rule": "aia_meeting_presence",
+      "variables": [
+        "participates",
+        "permission"
+      ],
+      "candidate_bindings": {
+        "permission_granted": {
+          "var": "permission"
+        }
+      },
+      "reviewed_bindings": {
+        "participates": {
+          "var": "participates"
+        },
+        "permissionUnderTwo": {
+          "var": "permission"
+        }
+      },
+      "assumptions": "Permission means permission under subsection (2). The candidate omits actual participation."
+    }
+  ]
+}

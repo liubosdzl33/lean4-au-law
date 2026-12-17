@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:28:52.072134+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "7",
+  "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+  "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act",
+  "extractor_version": 5,
+  "provision_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+  "focus": "2",
+  "focus_span": {
+    "start": 329,
+    "end": 1645,
+    "sha256": "8fb7f3b78978087fd0b61541e6ed4f7ac64b92d95b8bb35ab1c9ddab23ca716c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the preservation of accrued rights and proceedings on repeal or amendment.",
+  "usage": {
+    "elapsed_ms": 2138.92,
+    "prompt_sha256": "9d44bfb8c69dda40f01137248c9630d178bb11f4bd7363eef1d22ff49b47ebd5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 584,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 200,
+    "load_duration_ns": 132384574
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2138.92,
+        "prompt_sha256": "9d44bfb8c69dda40f01137248c9630d178bb11f4bd7363eef1d22ff49b47ebd5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 584,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 200,
+        "load_duration_ns": 132384574
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "preservation_of_accrued_rights",
+    "meaning": "true means the repeal or amendment does not affect any right, privilege, obligation or liability acquired, accrued or incurred under the affected Act or part",
+    "inputs": [
+      "repeal_or_amendment_occurred",
+      "right_acquired_accrued_or_incurred"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "repeal_or_amendment_occurred",
+          "value": true
+        },
+        {
+          "input": "right_acquired_accrued_or_incurred",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the specific nature of the right, privilege, obligation or liability",
+      "does not model the legal status of the affected Act or part",
+      "does not model the timing of the accrual or incurrence of the right"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "repeal_or_amendment_occurred"
+      },
+      {
+        "var": "right_acquired_accrued_or_incurred"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 778,
+    "end": 899,
+    "sha256": "1cdc86f25958cd25799f063c6cab56824ed34c001167b9e93c6fd9ce11a5bb81"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

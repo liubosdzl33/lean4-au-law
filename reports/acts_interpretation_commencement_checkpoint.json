@@ -1,0 +1,86 @@
+{
+  "updated_at_utc": "2026-12-17T20:29:51.677550+00:00",
+  "jobs_sha256": "605988b5c2fb9e1e2a42cad98768cea250dbdb3375ad6ff0d32bdfe321102976",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "aia-3-whole",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "49d6683724a649f5b3d777d27f5751c607376d51cbeb6d4d0986336fb59c5048"
+    },
+    {
+      "name": "aia-3a-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "84e888a8ce12bb013733732ef9db6feea83c9740ac65e8907cf873e23b676e98"
+    },
+    {
+      "name": "aia-3a-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "79400a0c697caab5b72ee11edfa0458f4a26b67f5d66ae6cbf7884fcdc207169"
+    },
+    {
+      "name": "aia-3a-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b4500f352e8871425f24fb66cc1d8a987f28026d15209a436b7ed958819643d2"
+    },
+    {
+      "name": "aia-4-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/acts_interpretation_commencement/aia-4-1.acts_interpretation_commencement_checkpoint.605988b5c2fb.failure.json",
+      "failure_report_sha256": "923a34ecb5993df53b50b5b46755dccb81a4ecf7aabe4310c5e835661d1ebfdc"
+    },
+    {
+      "name": "aia-4-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8b1e8a28ac8fd92b5d1c0f171f9f640e43403dae7432edfb6fef0f1890c73b19"
+    },
+    {
+      "name": "aia-4-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a29dc6751ed9c4d12fe1569b05c8e0dc8df3c9a2085f0fcccb482c917c489b6c"
+    },
+    {
+      "name": "aia-4-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5eb2d3acf022bad4a1a5b3f0e5fb299d6077317161b99f55a024317bee9c0568"
+    },
+    {
+      "name": "aia-7-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9052eaa9f458991dbe9bb4ae6aef033690fec40f680136e2955b69c28f5554d0"
+    },
+    {
+      "name": "aia-7-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f18d1661943719d1887d11ba0cf83d7502674f804908bfb1f6f1611ca2df56fc"
+    },
+    {
+      "name": "aia-7-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/acts_interpretation_commencement/aia-7-3.acts_interpretation_commencement_checkpoint.605988b5c2fb.failure.json",
+      "failure_report_sha256": "deb498d74d8dd2b03ef06413aa6bb2301a9e4c53c3f8f65f4036b53b224049fd"
+    },
+    {
+      "name": "aia-25c-whole",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3b07427b2e643fff84da43252af2b024f445c17808b9c96d5aa74db92e9aec07"
+    },
+    {
+      "name": "aia-28a-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "273f31d66dc9605d4832432da368878bf7e978b05cb8e8a4ca3e4467cbf76cd1"
+    },
+    {
+      "name": "aia-28a-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "499b1ab38f76b1cd48739c53b825e6981292a5e35493434954fa6a6c8f14d9c4"
+    },
+    {
+      "name": "aia-33b-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "02fc636e1ed1e46095cfa45029906e88ae9d4009ecb6376b74f4b02c73218778"
+    }
+  ]
+}

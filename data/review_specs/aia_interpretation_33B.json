@@ -1,0 +1,147 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "33B",
+  "provision_key": "v3:e427db55dd8bf8591b502215898ddb9a68c07229a466dab11aa9f9320e8f74fe",
+  "provision_sha256": "ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "33B": {
+      "start": 0,
+      "end": 871,
+      "sha256": "ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448"
+    },
+    "33B(1)": {
+      "start": 48,
+      "end": 213,
+      "sha256": "072afaf30e41792a0920a841cb94f88f0baf4f081d10ca3f256d62f8b86a1837"
+    },
+    "33B(2)": {
+      "start": 214,
+      "end": 391,
+      "sha256": "390dd8d9993f78c95aa8abe8ef27c81aad4dacf3aaa8b7278496a781087b8a91"
+    },
+    "33B(3)": {
+      "start": 392,
+      "end": 560,
+      "sha256": "9b93942d88560fb502c92b634f7b8adbcb6ac47d481c14101271c1a470ffd001"
+    },
+    "33B(4)": {
+      "start": 561,
+      "end": 750,
+      "sha256": "ce5823cf3486dd185be236dfe49945a612d7076c58c1499ff23327081b74b5e3"
+    },
+    "33B(5)": {
+      "start": 751,
+      "end": 871,
+      "sha256": "d229b3c77fdd662becaaf549eccfa1677b2c630eead8a7e982ae4f087cdf6d50"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_meeting_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyEstablishedByAct",
+        "meetingsRequiredOrPermitted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyEstablishedByAct"
+          },
+          {
+            "var": "meetingsRequiredOrPermitted"
+          }
+        ]
+      },
+      "review_note": "Section 33B applies to a body established by an Act that requires or permits meetings.",
+      "passage_ids": [
+        "33B(1)"
+      ]
+    },
+    {
+      "id": "aia_meeting_permission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "bodyPermits",
+        "communicationMeans"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "bodyPermits"
+          },
+          {
+            "var": "communicationMeans"
+          }
+        ]
+      },
+      "review_note": "The body may permit participation by telephone, closed-circuit television or other communication means.",
+      "passage_ids": [
+        "33B(2)"
+      ]
+    },
+    {
+      "id": "aia_meeting_presence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "participates",
+        "permissionUnderTwo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participates"
+          },
+          {
+            "var": "permissionUnderTwo"
+          }
+        ]
+      },
+      "review_note": "A member participating under subsection (2) is taken to be present and part of the quorum.",
+      "passage_ids": [
+        "33B(3)"
+      ]
+    },
+    {
+      "id": "aia_meeting_all_remote",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "permissionInEffect"
+      ],
+      "formula": {
+        "var": "permissionInEffect"
+      },
+      "review_note": "All participating members may use the specified means while permission is in effect.",
+      "passage_ids": [
+        "33B(4)"
+      ]
+    },
+    {
+      "id": "aia_meeting_multiple_places",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "permissionInEffect"
+      ],
+      "formula": {
+        "var": "permissionInEffect"
+      },
+      "review_note": "A meeting with permission in effect may occur at multiple places simultaneously.",
+      "passage_ids": [
+        "33B(5)"
+      ]
+    }
+  ]
+}

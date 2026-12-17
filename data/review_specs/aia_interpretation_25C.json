@@ -1,0 +1,42 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "25C",
+  "provision_key": "v3:b6e49ac2e1e9f30365d69757349a7d9db4c7655505bd827a7af428e1382bb9c7",
+  "provision_sha256": "4df5ec15ab4cb453220d38523931f90f37eaf7c32cac10d374e63ff00e4d7369",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "25C": {
+      "start": 0,
+      "end": 152,
+      "sha256": "4df5ec15ab4cb453220d38523931f90f37eaf7c32cac10d374e63ff00e4d7369"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_forms_substantial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "prescribedForm",
+        "substantialCompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedForm"
+          },
+          {
+            "var": "substantialCompliance"
+          }
+        ]
+      },
+      "review_note": "Substantial compliance suffices where an Act prescribes a form.",
+      "passage_ids": [
+        "25C"
+      ]
+    }
+  ]
+}

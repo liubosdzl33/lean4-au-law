@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "aia-4-1",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "task": "Identify only the enacted amendment route for a future appointment power.",
+      "focus": "1"
+    },
+    {
+      "name": "aia-7-3",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "task": "Identify expiry, lapsing or cessation as an extended meaning of repeal.",
+      "focus": "3"
+    }
+  ]
+}

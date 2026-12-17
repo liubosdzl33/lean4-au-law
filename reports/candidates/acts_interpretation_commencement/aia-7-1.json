@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:28:45.584061+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "7",
+  "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+  "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act",
+  "extractor_version": 5,
+  "provision_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+  "focus": "1",
+  "focus_span": {
+    "start": 71,
+    "end": 329,
+    "sha256": "0447612d71f4f3b865f50bb2498f9ff8a3c1c8ae70b589fcb44d80c7019afc27"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the no revival rule and express revival exception.",
+  "usage": {
+    "elapsed_ms": 1521.67,
+    "prompt_sha256": "116ac1f241fa3f03f6bb01795de894adde4fca08300db0ef222645958539c346",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 347,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 142,
+    "load_duration_ns": 127346158
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1521.67,
+        "prompt_sha256": "116ac1f241fa3f03f6bb01795de894adde4fca08300db0ef222645958539c346",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 347,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 142,
+        "load_duration_ns": 127346158
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "revival_exception",
+    "meaning": "true means express provision is made for revival",
+    "inputs": [
+      "express_provision_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "express_provision_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "revival_exception does not apply to repeal of Act or part of Act that repealed an Act",
+      "no modeling of 'old Act' or 'old part' as inputs",
+      "no modeling of 'no effect on previous operation of Act or part' as inputs"
+    ]
+  },
+  "formula": {
+    "var": "express_provision_made"
+  },
+  "evidence_span": {
+    "start": 71,
+    "end": 281,
+    "sha256": "4c9704b0f1ba1349fc6ab207b0cb4208c01579e9c07d990573ea3b1e5f98d57c"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

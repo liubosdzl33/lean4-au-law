@@ -6600,7 +6600,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "Failure to table on time does not itself affect the determination\u2019s validity."
+      "interpretation": "Failure to table on time does not itself affect the determination’s validity."
     },
     {
       "id": "arrival-repeal-endpoints",
@@ -8277,7 +8277,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "A substantial-compliance declaration requires an interested person\u2019s application."
+      "interpretation": "A substantial-compliance declaration requires an interested person’s application."
     },
     {
       "id": "limits-cancellation-carrier-ordered-consent",
@@ -10679,7 +10679,7 @@
         "var": "specialCircumstancesAppropriate"
       },
       "expect": "disjoint",
-      "interpretation": "Special circumstances may permit consideration of another person\u2019s resources."
+      "interpretation": "Special circumstances may permit consideration of another person’s resources."
     },
     {
       "id": "opinion-resignation-child-needs-factors",
@@ -11897,7 +11897,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The deputy title pathways depend on the appointee\u2019s choice."
+      "interpretation": "The deputy title pathways depend on the appointee’s choice."
     },
     {
       "id": "notices-streams-secretary-effect",
@@ -12558,7 +12558,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The substitution power requires the Minister\u2019s public-interest view."
+      "interpretation": "The substitution power requires the Minister’s public-interest view."
     },
     {
       "id": "positions-homes-protection-redaction",
@@ -14701,7 +14701,7 @@
         ]
       },
       "expect": "disjoint",
-      "interpretation": "Sections 11A\u201311C cannot qualify by the division route; the other listed routes are held false.",
+      "interpretation": "Sections 11A–11C cannot qualify by the division route; the other listed routes are held false.",
       "domain": true
     },
     {
@@ -15633,7 +15633,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary\u2019s start-of-period payability expectation is a separate finding."
+      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary’s start-of-period payability expectation is a separate finding."
     },
     {
       "id": "youth-repeated-start-branches",
@@ -17796,7 +17796,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 362 requires hypothetical contravention by the second person for the first person\u2019s reason."
+      "interpretation": "Section 362 requires hypothetical contravention by the second person for the first person’s reason."
     },
     {
       "id": "procedure-steps-exclude-member",
@@ -18076,7 +18076,7 @@
         "var": "interim_injunction"
       },
       "expect": "disjoint",
-      "interpretation": "An application including an interim injunction is excepted from section 370\u2019s restriction."
+      "interpretation": "An application including an interim injunction is excepted from section 370’s restriction."
     },
     {
       "id": "costs-non-dismissal-excludes-365",
@@ -18345,7 +18345,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The FWC must be satisfied that the representative caused the other party\u2019s costs."
+      "interpretation": "The FWC must be satisfied that the representative caused the other party’s costs."
     },
     {
       "id": "costs-order-needs-covered-order",
@@ -18930,7 +18930,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 397(2) requires the FWC to consider determination in the parties\u2019 absence adequate."
+      "interpretation": "Section 397(2) requires the FWC to consider determination in the parties’ absence adequate."
     },
     {
       "id": "dismissal-procedure-contested-paper",
@@ -18998,7 +18998,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 399(1) requires consideration of the parties\u2019 views."
+      "interpretation": "Section 399(1) requires consideration of the parties’ views."
     },
     {
       "id": "dismissal-procedure-hearing-efficiency",
@@ -19182,7 +19182,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 401(1A) requires causation of the other party\u2019s costs."
+      "interpretation": "Section 401(1A) requires causation of the other party’s costs."
     },
     {
       "id": "dismissal-procedure-representative-permission",
@@ -26026,6 +26026,250 @@
       },
       "expect": "overlap",
       "interpretation": "A supplied effective substitution can add an effect outside the configured direct route. Other direct routes are assumed absent."
+    },
+    {
+      "id": "aia-commencement-own",
+      "variables": [
+        "own",
+        "constitutional",
+        "day"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_commencement_default",
+          "inputs": {
+            "ownCommencement": {
+              "var": "own"
+            },
+            "constitutionalAlteration": {
+              "var": "constitutional"
+            },
+            "assentPlus28": {
+              "var": "day"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "own"
+      },
+      "expect": "disjoint",
+      "interpretation": "An Act providing for its own commencement is outside the section 3A default."
+    },
+    {
+      "id": "aia-commencement-alternatives",
+      "variables": [
+        "own",
+        "constitutional",
+        "ordinaryDay",
+        "assentDay"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_commencement_default",
+          "inputs": {
+            "ownCommencement": {
+              "var": "own"
+            },
+            "constitutionalAlteration": {
+              "var": "constitutional"
+            },
+            "assentPlus28": {
+              "var": "ordinaryDay"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "aia_commencement_constitution",
+          "inputs": {
+            "ownCommencement": {
+              "var": "own"
+            },
+            "constitutionalAlteration": {
+              "var": "constitutional"
+            },
+            "assentDay": {
+              "var": "assentDay"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The ordinary and constitutional default routes require opposite classifications."
+    },
+    {
+      "id": "aia-early-exercise-without-early-effect",
+      "variables": [
+        "scope",
+        "before",
+        "appointment",
+        "operation",
+        "full"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_early_power_exercise",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "beforeStart": {
+              "var": "before"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "aia_early_power_effect_limit",
+            "inputs": {
+              "earlyExercise": {
+                "var": "scope"
+              },
+              "necessaryOrConvenientForAppointmentEffect": {
+                "var": "appointment"
+              },
+              "necessaryOrConvenientForActOperation": {
+                "var": "operation"
+              },
+              "necessaryOrConvenientForFullEffectAtOrAfterStart": {
+                "var": "full"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Early exercise can be permitted while early conferral is outside the specified necessary or convenient purposes. Scope denotes a qualifying exercise."
+    },
+    {
+      "id": "aia-repeal-preserved-and-no-revival",
+      "variables": [
+        "changed",
+        "accrued",
+        "existing"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_repeal_preserves_rights",
+          "inputs": {
+            "repealOrAmend": {
+              "var": "changed"
+            },
+            "accruedRightPrivilegeObligationOrLiability": {
+              "var": "accrued"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "aia_repeal_no_revival_existing",
+          "inputs": {
+            "repealOrAmend": {
+              "var": "changed"
+            },
+            "inForceOrExistingAtChange": {
+              "var": "existing"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Preservation of an accrued right can coexist with the rule against reviving something absent at the change. These may concern different things."
+    },
+    {
+      "id": "aia-service-person-corporate",
+      "variables": [
+        "required",
+        "natural",
+        "personal",
+        "left",
+        "post",
+        "residence",
+        "office"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_service_natural",
+          "inputs": {
+            "serviceRequiredOrPermitted": {
+              "var": "required"
+            },
+            "naturalPerson": {
+              "var": "natural"
+            },
+            "personalDelivery": {
+              "var": "personal"
+            },
+            "leftAt": {
+              "var": "left"
+            },
+            "prepaidPost": {
+              "var": "post"
+            },
+            "lastKnownResidenceOrBusiness": {
+              "var": "residence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "aia_service_corporate",
+          "inputs": {
+            "serviceRequiredOrPermitted": {
+              "var": "required"
+            },
+            "bodyCorporate": {
+              "not": {
+                "var": "natural"
+              }
+            },
+            "leftAt": {
+              "var": "left"
+            },
+            "prepaidPost": {
+              "var": "post"
+            },
+            "headRegisteredOrPrincipalOffice": {
+              "var": "office"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The scenario treats natural persons and bodies corporate as mutually exclusive recipients."
+    },
+    {
+      "id": "aia-remote-without-permission",
+      "variables": [
+        "participates",
+        "permission"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_meeting_presence",
+          "inputs": {
+            "participates": {
+              "var": "participates"
+            },
+            "permissionUnderTwo": {
+              "var": "permission"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "permission"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Deemed presence and quorum require participation under subsection 33B(2) permission."
     }
   ]
 }

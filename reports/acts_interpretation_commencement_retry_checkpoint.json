@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-17T20:30:23.432030+00:00",
+  "jobs_sha256": "75a6c9e4173507293a1145bb2944e1785e263f4843030e09a9b7c367953d8b42",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "aia-4-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "185bf7e1143064f28082f1a1248bbdd0a8309754d0beb90a7180cbabd3a373af"
+    },
+    {
+      "name": "aia-7-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "be4d96bd86af616a9e436b6f9c07d591b38982f12596ee9153c5be5c2a809a0d"
+    }
+  ]
+}

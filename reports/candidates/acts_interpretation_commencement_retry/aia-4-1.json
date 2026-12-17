@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:30:12.913065+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "4",
+  "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+  "locator": "Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act",
+  "extractor_version": 5,
+  "provision_sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe",
+  "focus": "1",
+  "focus_span": {
+    "start": 86,
+    "end": 553,
+    "sha256": "74764df4343baecd6548a713045cc556772453b1ccdf96c236bc89535b2f47ad"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify only the enacted amendment route for a future appointment power.",
+  "usage": {
+    "elapsed_ms": 2453.52,
+    "prompt_sha256": "b5d75b19f7bb6ebb526b046d9eb0952371793cde3af19d9069424a0bb3e9fe9f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 395,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 133244350
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2453.52,
+        "prompt_sha256": "b5d75b19f7bb6ebb526b046d9eb0952371793cde3af19d9069424a0bb3e9fe9f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 395,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 133244350
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "enacted_amendment_route",
+    "meaning": "true means the power to make an appointment or instrument is conferred by an Act that is amended at the start time by an Act that has been enacted and that commences at that time.",
+    "inputs": [
+      "act_enacted",
+      "act_amended_at_start_time",
+      "amending_act_enacted",
+      "amending_act_commences_at_start_time"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "act_enacted",
+          "value": true
+        },
+        {
+          "input": "act_amended_at_start_time",
+          "value": true
+        },
+        {
+          "input": "amending_act_enacted",
+          "value": true
+        },
+        {
+          "input": "amending_act_commences_at_start_time",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the commencement of the Act is not modeled",
+      "the timing of the start time is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "act_enacted"
+      },
+      {
+        "var": "act_amended_at_start_time"
+      },
+      {
+        "var": "amending_act_enacted"
+      },
+      {
+        "var": "amending_act_commences_at_start_time"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 406,
+    "end": 516,
+    "sha256": "8576a394e723f4a340567436fc1cd6bb1e10959fd1540c6334e23bc7379dfb2d"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,239 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "7",
+  "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+  "provision_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "7": {
+      "start": 0,
+      "end": 2217,
+      "sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9"
+    },
+    "7(1)": {
+      "start": 71,
+      "end": 328,
+      "sha256": "0d5e9d9b02899ddbce1af6b93576fe7cdb632ec756a2bb3e246a32101c1403e1"
+    },
+    "7(2)": {
+      "start": 329,
+      "end": 1644,
+      "sha256": "c71f62e55e4a254fee4ca7e5b54e83a65c9f5c0c24a856b7a70df3bf78651e64"
+    },
+    "7(3)": {
+      "start": 1645,
+      "end": 2072,
+      "sha256": "020e667c50ae5c291faaad544efe091d5038e9ef05f3f761cf5c8749f6946efd"
+    },
+    "7(4)": {
+      "start": 2073,
+      "end": 2217,
+      "sha256": "6b35bc461d085fee45d85e9552113071fada75be00e1977b642b1e954a47bb3b"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_repeal_no_revival",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "repealsRepealingLaw",
+        "oldLawOrPart",
+        "expressRevival"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealsRepealingLaw"
+          },
+          {
+            "var": "oldLawOrPart"
+          },
+          {
+            "not": {
+              "var": "expressRevival"
+            }
+          }
+        ]
+      },
+      "review_note": "Repeal of a repealing law does not revive the old law unless expressly provided.",
+      "passage_ids": [
+        "7(1)"
+      ]
+    },
+    {
+      "id": "aia_repeal_no_revival_existing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "repealOrAmend",
+        "inForceOrExistingAtChange"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealOrAmend"
+          },
+          {
+            "not": {
+              "var": "inForceOrExistingAtChange"
+            }
+          }
+        ]
+      },
+      "review_note": "A repeal or amendment does not revive anything not in force or existing when the change takes effect.",
+      "passage_ids": [
+        "7(2)"
+      ]
+    },
+    {
+      "id": "aia_repeal_preserves_operation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "repealOrAmend",
+        "previousOperationOrDulyDone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealOrAmend"
+          },
+          {
+            "var": "previousOperationOrDulyDone"
+          }
+        ]
+      },
+      "review_note": "The prior operation and things duly done or suffered are preserved.",
+      "passage_ids": [
+        "7(2)"
+      ]
+    },
+    {
+      "id": "aia_repeal_preserves_rights",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "repealOrAmend",
+        "accruedRightPrivilegeObligationOrLiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealOrAmend"
+          },
+          {
+            "var": "accruedRightPrivilegeObligationOrLiability"
+          }
+        ]
+      },
+      "review_note": "Rights, privileges, obligations and liabilities acquired, accrued or incurred are preserved.",
+      "passage_ids": [
+        "7(2)"
+      ]
+    },
+    {
+      "id": "aia_repeal_preserves_penalties",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "repealOrAmend",
+        "incurredPenaltyForfeitureOrPunishment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealOrAmend"
+          },
+          {
+            "var": "incurredPenaltyForfeitureOrPunishment"
+          }
+        ]
+      },
+      "review_note": "Incurred penalties, forfeitures and punishments are preserved.",
+      "passage_ids": [
+        "7(2)"
+      ]
+    },
+    {
+      "id": "aia_repeal_preserves_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "repealOrAmend",
+        "relatedInvestigationProceedingOrRemedy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealOrAmend"
+          },
+          {
+            "var": "relatedInvestigationProceedingOrRemedy"
+          }
+        ]
+      },
+      "review_note": "Related investigations, proceedings and remedies may continue or be instituted as if the change had not occurred.",
+      "passage_ids": [
+        "7(2)"
+      ]
+    },
+    {
+      "id": "aia_repeal_extended_meaning",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "implied",
+        "expiryLapseCessation",
+        "abrogationLimitation",
+        "excludedApplication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "implied"
+          },
+          {
+            "var": "expiryLapseCessation"
+          },
+          {
+            "var": "abrogationLimitation"
+          },
+          {
+            "var": "excludedApplication"
+          }
+        ]
+      },
+      "review_note": "Repeal or amendment includes the listed extended forms.",
+      "passage_ids": [
+        "7(3)"
+      ]
+    },
+    {
+      "id": "aia_repeal_part_meaning",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "provision",
+        "wordsFiguresDrawingsOrSymbols"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "provision"
+          },
+          {
+            "var": "wordsFiguresDrawingsOrSymbols"
+          }
+        ]
+      },
+      "review_note": "A part includes a provision or words, figures, drawings or symbols.",
+      "passage_ids": [
+        "7(4)"
+      ]
+    }
+  ]
+}

@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 21 Commonwealth sources and 23,783 extracted
-heading candidates. **1,266** have at least one matching rule and **22,517**
-have none. All **4,556** ledger rules match a heading. These counts describe
+heading candidates. **1,273** have at least one matching rule and **22,510**
+have none. All **4,584** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -30,3 +30,14 @@ establishes complete statutory interpretation or nationwide coverage.
 
 The [campaign version reconciliation](CAMPAIGN_VERSION_RECONCILIATION.md) separately
 compares pinned versions with dated federal metadata.
+
+
+## Acts Interpretation commencement and service
+
+The [model](ACTS_COMMENCEMENT_AND_SERVICE.md) adds 28 source-bound rules
+across seven headings. The [finite checks](../reports/acts_commencement_service_checks.json)
+exercise 222 assignments and six configured interactions extend the
+[conflict checks](../reports/rule_conflict_checks.json). The
+[local comparisons](../reports/acts_interpretation_commencement_bindings.json)
+show five matching and six differing encodings under the supplied mappings.
+Four drafts remain unbound. These are not findings of statutory conflict.

@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:27:50.995056+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "3A",
+  "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+  "locator": "Part 3 — Commencement of Acts / section 3A Commencement of Acts",
+  "extractor_version": 5,
+  "provision_sha256": "44991d346bc10cd6a61db30226fbc46edf594c36ffab025adf929dbc712d09b3",
+  "focus": "1",
+  "focus_span": {
+    "start": 24,
+    "end": 110,
+    "sha256": "9363f36d45dc88b17ee39155bbbc39f77c2486ad4fe5df32c3aeecf091530ee9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the exception for Acts providing their own commencement.",
+  "usage": {
+    "elapsed_ms": 1328.48,
+    "prompt_sha256": "8ad43ef5203497f843a06299ef2adbca3105d01f725f5d01fbbb94fb6d6da887",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 297,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 101,
+    "load_duration_ns": 131480973
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1328.48,
+        "prompt_sha256": "8ad43ef5203497f843a06299ef2adbca3105d01f725f5d01fbbb94fb6d6da887",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 297,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 101,
+        "load_duration_ns": 131480973
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "commencement_exception",
+    "meaning": "true means the Act provides for its own commencement",
+    "inputs": [
+      "provides_for_its_own_commencement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "provides_for_its_own_commencement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the scope of the Act excluded by this exception",
+      "does not model the legal effect of the exception"
+    ]
+  },
+  "formula": {
+    "var": "provides_for_its_own_commencement"
+  },
+  "evidence_span": {
+    "start": 24,
+    "end": 109,
+    "sha256": "d3a28647eda756fa998d28cedc69705ee3e3b28b45f270f388e33940e18535bb"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

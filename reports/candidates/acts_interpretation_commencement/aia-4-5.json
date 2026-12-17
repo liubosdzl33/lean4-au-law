@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:28:40.271008+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "4",
+  "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+  "locator": "Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act",
+  "extractor_version": 5,
+  "provision_sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe",
+  "focus": "5",
+  "focus_span": {
+    "start": 1269,
+    "end": 1500,
+    "sha256": "7422f2628f7b680628e458bf3f495d0df408d11331ec7f048a38a029b16a5e21"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when an appointment or instrument takes effect.",
+  "usage": {
+    "elapsed_ms": 1455.79,
+    "prompt_sha256": "61634b77d00079c4413c33dd129a8cb371f483434d53a55aa7ed50f3d986fe49",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 330,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 136,
+    "load_duration_ns": 130550497
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1455.79,
+        "prompt_sha256": "61634b77d00079c4413c33dd129a8cb371f483434d53a55aa7ed50f3d986fe49",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 330,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 136,
+        "load_duration_ns": 130550497
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "appointment_takes_effect",
+    "meaning": "true means the appointment or instrument begins to have legal effect",
+    "inputs": [
+      "start_time_specified",
+      "later_time_specified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "start_time_specified",
+          "value": true
+        },
+        {
+          "input": "later_time_specified",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "start_time_specified",
+          "value": true
+        },
+        {
+          "input": "later_time_specified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the legal effect is not modeled",
+      "the conditions for relying on subsection (2) are not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "start_time_specified"
+          },
+          {
+            "var": "later_time_specified"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "start_time_specified"
+          },
+          {
+            "var": "later_time_specified"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1269,
+    "end": 1438,
+    "sha256": "8b7cffc6e0e3f6942ff9b472680783ec8c54c18ecd5a58515884778eb808a3d0"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

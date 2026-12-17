@@ -4784,3 +4784,17 @@ differences in alternative effects, qualifying employers and combinations
 of substitutions. The focused paragraph 338(1)(e) retry remains incomplete
 under its supplied mapping. Sections 30H and 30S remain unbound. These
 findings do not establish a statutory contradiction.
+
+## Acts Interpretation commencement and service
+
+The [model](../docs/ACTS_COMMENCEMENT_AND_SERVICE.md) covers sections
+3, 3A, 4, 7, 25C, 28A and 33B. Six additional configured checks distinguish
+commencement defaults, early exercise and effect, preservation and revival,
+service recipients, and remote meeting permission. Early exercise can
+coexist with limits on early effects. Preservation of an accrued right
+can coexist with the no-revival rule for a different matter.
+
+The [draft comparisons](acts_interpretation_commencement_bindings.json)
+show omissions and alternative-versus-conjunctive readings under the
+stated mappings. Four drafts remain unbound. These results do not
+establish a conflict in the legislation.

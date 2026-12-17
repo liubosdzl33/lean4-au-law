@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:27:44.565579+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "3",
+  "provision_key": "v3:49ffb2b0737ef89bc582daf28a3531380242dcb56f63bcdd18271647625da87f",
+  "locator": "Part 3 — Commencement of Acts / section 3 When Acts come into operation",
+  "extractor_version": 5,
+  "provision_sha256": "5e0d4546489e973980c7fb87c90e04f83495d2fc69ef7351762ba85c95f80289",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 241,
+    "sha256": "5e0d4546489e973980c7fb87c90e04f83495d2fc69ef7351762ba85c95f80289"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the start of day rule for an expressed commencement date.",
+  "usage": {
+    "elapsed_ms": 2214.92,
+    "prompt_sha256": "16de40014dcbe656abcdad3d64889d58aa986ddd7ce2e40e15475ded9142dd13",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 470,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 165,
+    "load_duration_ns": 128135237
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1467.68,
+        "prompt_sha256": "8e44e58a13cf22c965cf03f2619c82856a3a16ef336065c682b8667154e30f36",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 335,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 113,
+        "load_duration_ns": 126947006
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2214.92,
+        "prompt_sha256": "16de40014dcbe656abcdad3d64889d58aa986ddd7ce2e40e15475ded9142dd13",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 470,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 165,
+        "load_duration_ns": 128135237
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "start_of_day_rule",
+    "meaning": "the commencement date is the start of the day as defined by the Act",
+    "inputs": [
+      "expressed_to_come_into_operation",
+      "particular_day_specified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "expressed_to_come_into_operation",
+          "value": true
+        },
+        {
+          "input": "particular_day_specified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the definition of 'start of the day' is not explicitly modeled",
+      "the condition of 'expressed to come into operation' is not modeled",
+      "the relationship between the day and the start of the day is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "expressed_to_come_into_operation"
+      },
+      {
+        "var": "particular_day_specified"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 32,
+    "end": 241,
+    "sha256": "f0ff0d97380ac83d93adf799081831ae6a6e53e0b158fc8b9baa7856061cc930"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

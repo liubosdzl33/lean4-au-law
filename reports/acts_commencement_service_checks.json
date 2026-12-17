@@ -1,0 +1,35 @@
+{
+  "model_sha256": "a9806d3d82a5b104e694c2d19d98f605309b8976abd6cecc57efad8a26e469d7",
+  "spec_sha256": {
+    "3": "4734493b7436bdf40fa6b815579f11cb691f4206279e956a9ab9e1c7588e6e17",
+    "3A": "accac99f734966d199e448b1b34f7f37445505d0945cb89e06b728335b66ab4c",
+    "4": "c52ec7b2c6c1d9e4128b402b61096d6a58a1280a7892dcb1edaa13a066cfaaee",
+    "7": "9c7b9ed7bc246d70ff6b8c98cbe8f25ea579419791a5111951dfa9be8d5399ea",
+    "25C": "8de1232a9e4b693ab18d68eb9ac8cc385ebf8ba26336f65f7a39f2b0f455cacc",
+    "28A": "46f2b7f0f815cc717578501efd23cd9455d15d7edc1688c7f5be0a3c69d8f36f",
+    "33B": "5f1ff28f99a95b10e8b693ed3ed78f39c3a2ff20ee402c9c535d297fe3ea90aa"
+  },
+  "scope": "Sections 3, 3A, 4, 7, 25C, 28A and 33B. Classifications and contrary intentions are supplied.",
+  "checks": [
+    {
+      "scenario": "early-power",
+      "assignments": 64
+    },
+    {
+      "scenario": "early-effect",
+      "assignments": 16
+    },
+    {
+      "scenario": "service",
+      "assignments": 128
+    },
+    {
+      "scenario": "preservation",
+      "assignments": 10
+    },
+    {
+      "scenario": "meeting",
+      "assignments": 4
+    }
+  ]
+}

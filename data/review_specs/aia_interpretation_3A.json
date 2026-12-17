@@ -1,0 +1,109 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "3A",
+  "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+  "provision_sha256": "44991d346bc10cd6a61db30226fbc46edf594c36ffab025adf929dbc712d09b3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "3A": {
+      "start": 0,
+      "end": 354,
+      "sha256": "44991d346bc10cd6a61db30226fbc46edf594c36ffab025adf929dbc712d09b3"
+    },
+    "3A(1)": {
+      "start": 24,
+      "end": 109,
+      "sha256": "d3a28647eda756fa998d28cedc69705ee3e3b28b45f270f388e33940e18535bb"
+    },
+    "3A(2)": {
+      "start": 110,
+      "end": 251,
+      "sha256": "45c3932c83172c6673e702e1031d7dbf573166e7c32ab64afec33cffb7507575"
+    },
+    "3A(3)": {
+      "start": 252,
+      "end": 354,
+      "sha256": "19d7711a7885464414843644ba2aa351c66cca0d5f654e45dd32f2a96c314437"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_commencement_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ownCommencement",
+        "constitutionalAlteration",
+        "assentPlus28"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "ownCommencement"
+            }
+          },
+          {
+            "not": {
+              "var": "constitutionalAlteration"
+            }
+          },
+          {
+            "var": "assentPlus28"
+          }
+        ]
+      },
+      "review_note": "The default for an ordinary Act without its own commencement is the 28th day after assent. The date finding is supplied.",
+      "passage_ids": [
+        "3A(2)"
+      ]
+    },
+    {
+      "id": "aia_commencement_constitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "ownCommencement",
+        "constitutionalAlteration",
+        "assentDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "ownCommencement"
+            }
+          },
+          {
+            "var": "constitutionalAlteration"
+          },
+          {
+            "var": "assentDay"
+          }
+        ]
+      },
+      "review_note": "An Act altering the Constitution commences on the assent day unless it provides its own commencement.",
+      "passage_ids": [
+        "3A(3)"
+      ]
+    },
+    {
+      "id": "aia_commencement_own_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ownCommencement"
+      ],
+      "formula": {
+        "var": "ownCommencement"
+      },
+      "review_note": "Section 3A does not apply so far as the Act provides for its commencement.",
+      "passage_ids": [
+        "3A(1)"
+      ]
+    }
+  ]
+}

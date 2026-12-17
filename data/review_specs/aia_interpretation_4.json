@@ -1,0 +1,267 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "4",
+  "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+  "provision_sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "4": {
+      "start": 0,
+      "end": 1828,
+      "sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe"
+    },
+    "4(1)": {
+      "start": 86,
+      "end": 552,
+      "sha256": "6d5d7f4657fc101f14e2dd9360144d01d45086b3396c332dc9a8805743219fdf"
+    },
+    "4(2)": {
+      "start": 553,
+      "end": 651,
+      "sha256": "8e716c95c47ba7da38abddb00a0c3f34b44bcf6d5f699944e80c92f86425459d"
+    },
+    "4(3)": {
+      "start": 652,
+      "end": 857,
+      "sha256": "7fcac0996826a486a0a19c5089faf6cc84e63b20a860bbd6f98005562b76eaba"
+    },
+    "4(4)": {
+      "start": 858,
+      "end": 1268,
+      "sha256": "575042e40627523b4231654fb3106278867d609012d73ef8493f35d2ca89d69b"
+    },
+    "4(5)": {
+      "start": 1269,
+      "end": 1499,
+      "sha256": "a3e5b2e26e94367e255fae9c6e6dcec2c404df34284da2f822ce70109119684e"
+    },
+    "4(6)": {
+      "start": 1500,
+      "end": 1700,
+      "sha256": "f056be1c3f98158c90e34dc1c9248e2d7c51c8d543f87eab09ae69e470a0be85"
+    },
+    "4(7)": {
+      "start": 1701,
+      "end": 1828,
+      "sha256": "2a70aedada9a59cf5e9e59ef5211d8cf4dc97b39361b1596fa3c775776b30b09"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_early_power_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "enacted",
+        "laterStart",
+        "appointmentOrInstrumentPower",
+        "commencesAtStart",
+        "enactedAmendmentCommencesAtStart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enacted"
+          },
+          {
+            "var": "laterStart"
+          },
+          {
+            "var": "appointmentOrInstrumentPower"
+          },
+          {
+            "or": [
+              {
+                "var": "commencesAtStart"
+              },
+              {
+                "var": "enactedAmendmentCommencesAtStart"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The future power must be conferred by commencement or an enacted amendment commencing at the start time.",
+      "passage_ids": [
+        "4(1)"
+      ]
+    },
+    {
+      "id": "aia_early_power_exercise",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "beforeStart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "beforeStart"
+          }
+        ]
+      },
+      "review_note": "A qualifying power may be exercised before the start as if commencement had occurred.",
+      "passage_ids": [
+        "4(2)"
+      ]
+    },
+    {
+      "id": "aia_early_power_preparation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "sectionApplies",
+        "beforeStart",
+        "enablesExercise",
+        "bringsAppointmentOrInstrumentIntoEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "beforeStart"
+          },
+          {
+            "or": [
+              {
+                "var": "enablesExercise"
+              },
+              {
+                "var": "bringsAppointmentOrInstrumentIntoEffect"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Preparatory acts may be done for the specified purposes.",
+      "passage_ids": [
+        "4(3)"
+      ]
+    },
+    {
+      "id": "aia_early_power_effect_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "earlyExercise",
+        "necessaryOrConvenientForAppointmentEffect",
+        "necessaryOrConvenientForActOperation",
+        "necessaryOrConvenientForFullEffectAtOrAfterStart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlyExercise"
+          },
+          {
+            "or": [
+              {
+                "var": "necessaryOrConvenientForAppointmentEffect"
+              },
+              {
+                "var": "necessaryOrConvenientForActOperation"
+              },
+              {
+                "var": "necessaryOrConvenientForFullEffectAtOrAfterStart"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Early conferral or obligation is limited to the specified necessary or convenient purposes.",
+      "passage_ids": [
+        "4(4)"
+      ]
+    },
+    {
+      "id": "aia_early_power_effect_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "madeUnderEarlyPower",
+        "atStart",
+        "specifiedLaterTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "madeUnderEarlyPower"
+          },
+          {
+            "or": [
+              {
+                "var": "atStart"
+              },
+              {
+                "var": "specifiedLaterTime"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An appointment or instrument provision made under subsection (2) takes effect at the start or a specified later time.",
+      "passage_ids": [
+        "4(5)"
+      ]
+    },
+    {
+      "id": "aia_early_power_mixed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "singleInstrument",
+        "partlyEarlyPower",
+        "partlyExistingPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "singleInstrument"
+          },
+          {
+            "var": "partlyEarlyPower"
+          },
+          {
+            "var": "partlyExistingPower"
+          }
+        ]
+      },
+      "review_note": "A single instrument may rely on both early and existing powers.",
+      "passage_ids": [
+        "4(6)"
+      ]
+    },
+    {
+      "id": "aia_early_power_provision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "provisionOfAct",
+        "otherwiseQualifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provisionOfAct"
+          },
+          {
+            "var": "otherwiseQualifies"
+          }
+        ]
+      },
+      "review_note": "The section extends to provisions of Acts.",
+      "passage_ids": [
+        "4(7)"
+      ]
+    }
+  ]
+}

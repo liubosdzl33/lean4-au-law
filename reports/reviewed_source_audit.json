@@ -1,11 +1,11 @@
 {
-  "created_at_utc": "2026-12-17T20:23:03.933730+00:00",
-  "ledger_sha256": "a5140fdeeaae8d7634b36db71b3da662fb81ec3e7fdc18a18bd2689c15ada938",
+  "created_at_utc": "2026-12-17T20:33:48.123101+00:00",
+  "ledger_sha256": "3de9a6bacc5c82ed52921e9995708059080eb28be64aa389c57c13d175d77321",
   "manifest_sha256": "0855d4dd468b4eefd3cf049b64407351b9c9c7ef1d5c778934b96342d9904edb",
   "checked_in_lean_sha256": "86d797aa354eb920d2c302d80ba39a89ecba391a831c11029c91f299f16e05ec",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
-    "Reviewed/SourceActsInterpretationAct1901.lean": "06332ec5dd281e8a2af82081262ec1f2e08ca4279652d10320b798a487a1a4ff",
+    "Reviewed/SourceActsInterpretationAct1901.lean": "f595e1e440690c25a53915febc0181274897e75ecdcff119fa9e697c5c554f55",
     "Reviewed/SourceBankingAct1959.lean": "3591cfa65cc2d157deec048a240ed52561b117bb4b35247cdbc134bbd4913818",
     "Reviewed/SourceCommonwealthOfAustraliaConstitutionAct.lean": "2a8efd9e04465c2d85d799d32da49c19fa6294d3e13698bf2656ac1053fc0187",
     "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "bb37e2eedc6bd5bbd08a3129f11e64d7b68c3dd5e5fbccbdaadab202739eb5b2",
@@ -28,8 +28,8 @@
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
     "ReviewedRules.lean": "86d797aa354eb920d2c302d80ba39a89ecba391a831c11029c91f299f16e05ec"
   },
-  "rule_count": 4556,
-  "title_section_pairs": 1265,
+  "rule_count": 4584,
+  "title_section_pairs": 1272,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -144,6 +144,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 43.173,
+  "elapsed_seconds": 43.35,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:29:12.903859+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "25C",
+  "provision_key": "v3:b6e49ac2e1e9f30365d69757349a7d9db4c7655505bd827a7af428e1382bb9c7",
+  "locator": "Part 5 — General interpretation rules / section 25C Compliance with forms",
+  "extractor_version": 5,
+  "provision_sha256": "4df5ec15ab4cb453220d38523931f90f37eaf7c32cac10d374e63ff00e4d7369",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 152,
+    "sha256": "4df5ec15ab4cb453220d38523931f90f37eaf7c32cac10d374e63ff00e4d7369"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify substantial compliance with prescribed forms.",
+  "usage": {
+    "elapsed_ms": 1563.31,
+    "prompt_sha256": "c734e1a4ef8d4983552e6c9ba9b91833cb5b496f9ae25474f4f9567806059b36",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 306,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 95,
+    "load_duration_ns": 132897595
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1563.31,
+        "prompt_sha256": "c734e1a4ef8d4983552e6c9ba9b91833cb5b496f9ae25474f4f9567806059b36",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 306,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 95,
+        "load_duration_ns": 132897595
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "substantial_compliance_with_prescribed_forms",
+    "meaning": "true means the form is complied with in substance, even if not in every detail",
+    "inputs": [
+      "form_prescribed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "form_prescribed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model what constitutes 'substantial' compliance",
+      "does not model the exceptions to this rule"
+    ]
+  },
+  "formula": {
+    "var": "form_prescribed"
+  },
+  "evidence_span": {
+    "start": 26,
+    "end": 152,
+    "sha256": "bfc6cb1a1c6ada43f3325241fa30bf19f7ee8cbab97d0427c90db8df8d17986e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

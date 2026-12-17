@@ -1054,6 +1054,564 @@ theorem aia_coastal_territory_water_depends_on_withinTerritory :
 theorem aia_coastal_territory_water_rejecting_assignment :
     aia_coastal_territory_water false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Section 3 places an expressed particular commencement day at its start.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 3 When Acts come into operation.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 5e0d4546489e973980c7fb87c90e04f83495d2fc69ef7351762ba85c95f80289. -/
+def aia_commencement_start_day (expressedParticularDay : Bool) : Bool :=
+  expressedParticularDay
+theorem aia_commencement_start_day_satisfying_assignment :
+    aia_commencement_start_day true = true := rfl
+theorem aia_commencement_start_day_depends_on_expressedParticularDay :
+    (aia_commencement_start_day false = false) ∧
+      aia_commencement_start_day true = true := by constructor <;> rfl
+theorem aia_commencement_start_day_rejecting_assignment :
+    aia_commencement_start_day false = false := rfl
+
+/- Reviewed on 2026-12-18. The default for an ordinary Act without its own commencement is the 28th day after assent. The date finding is supplied.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 3A Commencement of Acts / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 44991d346bc10cd6a61db30226fbc46edf594c36ffab025adf929dbc712d09b3. -/
+def aia_commencement_default (ownCommencement constitutionalAlteration assentPlus28 : Bool) : Bool :=
+  ((!ownCommencement) && (!constitutionalAlteration) && assentPlus28)
+theorem aia_commencement_default_satisfying_assignment :
+    aia_commencement_default false false true = true := rfl
+theorem aia_commencement_default_depends_on_ownCommencement :
+    (aia_commencement_default false false true = true) ∧
+      aia_commencement_default true false true = false := by constructor <;> rfl
+theorem aia_commencement_default_depends_on_constitutionalAlteration :
+    (aia_commencement_default false false true = true) ∧
+      aia_commencement_default false true true = false := by constructor <;> rfl
+theorem aia_commencement_default_depends_on_assentPlus28 :
+    (aia_commencement_default false false false = false) ∧
+      aia_commencement_default false false true = true := by constructor <;> rfl
+theorem aia_commencement_default_rejecting_assignment :
+    aia_commencement_default false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An Act altering the Constitution commences on the assent day unless it provides its own commencement.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 3A Commencement of Acts / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 44991d346bc10cd6a61db30226fbc46edf594c36ffab025adf929dbc712d09b3. -/
+def aia_commencement_constitution (ownCommencement constitutionalAlteration assentDay : Bool) : Bool :=
+  ((!ownCommencement) && constitutionalAlteration && assentDay)
+theorem aia_commencement_constitution_satisfying_assignment :
+    aia_commencement_constitution false true true = true := rfl
+theorem aia_commencement_constitution_depends_on_ownCommencement :
+    (aia_commencement_constitution false true true = true) ∧
+      aia_commencement_constitution true true true = false := by constructor <;> rfl
+theorem aia_commencement_constitution_depends_on_constitutionalAlteration :
+    (aia_commencement_constitution false false true = false) ∧
+      aia_commencement_constitution false true true = true := by constructor <;> rfl
+theorem aia_commencement_constitution_depends_on_assentDay :
+    (aia_commencement_constitution false true false = false) ∧
+      aia_commencement_constitution false true true = true := by constructor <;> rfl
+theorem aia_commencement_constitution_rejecting_assignment :
+    aia_commencement_constitution false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 3A does not apply so far as the Act provides for its commencement.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 3A Commencement of Acts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 44991d346bc10cd6a61db30226fbc46edf594c36ffab025adf929dbc712d09b3. -/
+def aia_commencement_own_excluded (ownCommencement : Bool) : Bool :=
+  ownCommencement
+theorem aia_commencement_own_excluded_satisfying_assignment :
+    aia_commencement_own_excluded true = true := rfl
+theorem aia_commencement_own_excluded_depends_on_ownCommencement :
+    (aia_commencement_own_excluded false = false) ∧
+      aia_commencement_own_excluded true = true := by constructor <;> rfl
+theorem aia_commencement_own_excluded_rejecting_assignment :
+    aia_commencement_own_excluded false = false := rfl
+
+/- Reviewed on 2026-12-18. The future power must be conferred by commencement or an enacted amendment commencing at the start time.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe. -/
+def aia_early_power_scope (enacted laterStart appointmentOrInstrumentPower commencesAtStart enactedAmendmentCommencesAtStart : Bool) : Bool :=
+  (enacted && laterStart && appointmentOrInstrumentPower && (commencesAtStart || enactedAmendmentCommencesAtStart))
+theorem aia_early_power_scope_satisfying_assignment :
+    aia_early_power_scope true true true false true = true := rfl
+theorem aia_early_power_scope_depends_on_enacted :
+    (aia_early_power_scope false true true false true = false) ∧
+      aia_early_power_scope true true true false true = true := by constructor <;> rfl
+theorem aia_early_power_scope_depends_on_laterStart :
+    (aia_early_power_scope true false true false true = false) ∧
+      aia_early_power_scope true true true false true = true := by constructor <;> rfl
+theorem aia_early_power_scope_depends_on_appointmentOrInstrumentPower :
+    (aia_early_power_scope true true false false true = false) ∧
+      aia_early_power_scope true true true false true = true := by constructor <;> rfl
+theorem aia_early_power_scope_depends_on_commencesAtStart :
+    (aia_early_power_scope true true true false false = false) ∧
+      aia_early_power_scope true true true true false = true := by constructor <;> rfl
+theorem aia_early_power_scope_depends_on_enactedAmendmentCommencesAtStart :
+    (aia_early_power_scope true true true false false = false) ∧
+      aia_early_power_scope true true true false true = true := by constructor <;> rfl
+theorem aia_early_power_scope_rejecting_assignment :
+    aia_early_power_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A qualifying power may be exercised before the start as if commencement had occurred.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe. -/
+def aia_early_power_exercise (sectionApplies beforeStart : Bool) : Bool :=
+  (sectionApplies && beforeStart)
+theorem aia_early_power_exercise_satisfying_assignment :
+    aia_early_power_exercise true true = true := rfl
+theorem aia_early_power_exercise_depends_on_sectionApplies :
+    (aia_early_power_exercise false true = false) ∧
+      aia_early_power_exercise true true = true := by constructor <;> rfl
+theorem aia_early_power_exercise_depends_on_beforeStart :
+    (aia_early_power_exercise true false = false) ∧
+      aia_early_power_exercise true true = true := by constructor <;> rfl
+theorem aia_early_power_exercise_rejecting_assignment :
+    aia_early_power_exercise false false = false := rfl
+
+/- Reviewed on 2026-12-18. Preparatory acts may be done for the specified purposes.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe. -/
+def aia_early_power_preparation (sectionApplies beforeStart enablesExercise bringsAppointmentOrInstrumentIntoEffect : Bool) : Bool :=
+  (sectionApplies && beforeStart && (enablesExercise || bringsAppointmentOrInstrumentIntoEffect))
+theorem aia_early_power_preparation_satisfying_assignment :
+    aia_early_power_preparation true true false true = true := rfl
+theorem aia_early_power_preparation_depends_on_sectionApplies :
+    (aia_early_power_preparation false true false true = false) ∧
+      aia_early_power_preparation true true false true = true := by constructor <;> rfl
+theorem aia_early_power_preparation_depends_on_beforeStart :
+    (aia_early_power_preparation true false false true = false) ∧
+      aia_early_power_preparation true true false true = true := by constructor <;> rfl
+theorem aia_early_power_preparation_depends_on_enablesExercise :
+    (aia_early_power_preparation true true false false = false) ∧
+      aia_early_power_preparation true true true false = true := by constructor <;> rfl
+theorem aia_early_power_preparation_depends_on_bringsAppointmentOrInstrumentIntoEffect :
+    (aia_early_power_preparation true true false false = false) ∧
+      aia_early_power_preparation true true false true = true := by constructor <;> rfl
+theorem aia_early_power_preparation_rejecting_assignment :
+    aia_early_power_preparation false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Early conferral or obligation is limited to the specified necessary or convenient purposes.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe. -/
+def aia_early_power_effect_limit (earlyExercise necessaryOrConvenientForAppointmentEffect necessaryOrConvenientForActOperation necessaryOrConvenientForFullEffectAtOrAfterStart : Bool) : Bool :=
+  (earlyExercise && (necessaryOrConvenientForAppointmentEffect || necessaryOrConvenientForActOperation || necessaryOrConvenientForFullEffectAtOrAfterStart))
+theorem aia_early_power_effect_limit_satisfying_assignment :
+    aia_early_power_effect_limit true false false true = true := rfl
+theorem aia_early_power_effect_limit_depends_on_earlyExercise :
+    (aia_early_power_effect_limit false false false true = false) ∧
+      aia_early_power_effect_limit true false false true = true := by constructor <;> rfl
+theorem aia_early_power_effect_limit_depends_on_necessaryOrConvenientForAppointmentEffect :
+    (aia_early_power_effect_limit true false false false = false) ∧
+      aia_early_power_effect_limit true true false false = true := by constructor <;> rfl
+theorem aia_early_power_effect_limit_depends_on_necessaryOrConvenientForActOperation :
+    (aia_early_power_effect_limit true false false false = false) ∧
+      aia_early_power_effect_limit true false true false = true := by constructor <;> rfl
+theorem aia_early_power_effect_limit_depends_on_necessaryOrConvenientForFullEffectAtOrAfterStart :
+    (aia_early_power_effect_limit true false false false = false) ∧
+      aia_early_power_effect_limit true false false true = true := by constructor <;> rfl
+theorem aia_early_power_effect_limit_rejecting_assignment :
+    aia_early_power_effect_limit false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An appointment or instrument provision made under subsection (2) takes effect at the start or a specified later time.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe. -/
+def aia_early_power_effect_time (madeUnderEarlyPower atStart specifiedLaterTime : Bool) : Bool :=
+  (madeUnderEarlyPower && (atStart || specifiedLaterTime))
+theorem aia_early_power_effect_time_satisfying_assignment :
+    aia_early_power_effect_time true false true = true := rfl
+theorem aia_early_power_effect_time_depends_on_madeUnderEarlyPower :
+    (aia_early_power_effect_time false false true = false) ∧
+      aia_early_power_effect_time true false true = true := by constructor <;> rfl
+theorem aia_early_power_effect_time_depends_on_atStart :
+    (aia_early_power_effect_time true false false = false) ∧
+      aia_early_power_effect_time true true false = true := by constructor <;> rfl
+theorem aia_early_power_effect_time_depends_on_specifiedLaterTime :
+    (aia_early_power_effect_time true false false = false) ∧
+      aia_early_power_effect_time true false true = true := by constructor <;> rfl
+theorem aia_early_power_effect_time_rejecting_assignment :
+    aia_early_power_effect_time false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A single instrument may rely on both early and existing powers.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe. -/
+def aia_early_power_mixed (singleInstrument partlyEarlyPower partlyExistingPower : Bool) : Bool :=
+  (singleInstrument && partlyEarlyPower && partlyExistingPower)
+theorem aia_early_power_mixed_satisfying_assignment :
+    aia_early_power_mixed true true true = true := rfl
+theorem aia_early_power_mixed_depends_on_singleInstrument :
+    (aia_early_power_mixed false true true = false) ∧
+      aia_early_power_mixed true true true = true := by constructor <;> rfl
+theorem aia_early_power_mixed_depends_on_partlyEarlyPower :
+    (aia_early_power_mixed true false true = false) ∧
+      aia_early_power_mixed true true true = true := by constructor <;> rfl
+theorem aia_early_power_mixed_depends_on_partlyExistingPower :
+    (aia_early_power_mixed true true false = false) ∧
+      aia_early_power_mixed true true true = true := by constructor <;> rfl
+theorem aia_early_power_mixed_rejecting_assignment :
+    aia_early_power_mixed false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section extends to provisions of Acts.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe. -/
+def aia_early_power_provision (provisionOfAct otherwiseQualifies : Bool) : Bool :=
+  (provisionOfAct && otherwiseQualifies)
+theorem aia_early_power_provision_satisfying_assignment :
+    aia_early_power_provision true true = true := rfl
+theorem aia_early_power_provision_depends_on_provisionOfAct :
+    (aia_early_power_provision false true = false) ∧
+      aia_early_power_provision true true = true := by constructor <;> rfl
+theorem aia_early_power_provision_depends_on_otherwiseQualifies :
+    (aia_early_power_provision true false = false) ∧
+      aia_early_power_provision true true = true := by constructor <;> rfl
+theorem aia_early_power_provision_rejecting_assignment :
+    aia_early_power_provision false false = false := rfl
+
+/- Reviewed on 2026-12-18. Repeal of a repealing law does not revive the old law unless expressly provided.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9. -/
+def aia_repeal_no_revival (repealsRepealingLaw oldLawOrPart expressRevival : Bool) : Bool :=
+  (repealsRepealingLaw && oldLawOrPart && (!expressRevival))
+theorem aia_repeal_no_revival_satisfying_assignment :
+    aia_repeal_no_revival true true false = true := rfl
+theorem aia_repeal_no_revival_depends_on_repealsRepealingLaw :
+    (aia_repeal_no_revival false true false = false) ∧
+      aia_repeal_no_revival true true false = true := by constructor <;> rfl
+theorem aia_repeal_no_revival_depends_on_oldLawOrPart :
+    (aia_repeal_no_revival true false false = false) ∧
+      aia_repeal_no_revival true true false = true := by constructor <;> rfl
+theorem aia_repeal_no_revival_depends_on_expressRevival :
+    (aia_repeal_no_revival true true false = true) ∧
+      aia_repeal_no_revival true true true = false := by constructor <;> rfl
+theorem aia_repeal_no_revival_rejecting_assignment :
+    aia_repeal_no_revival false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The prior operation and things duly done or suffered are preserved.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9. -/
+def aia_repeal_preserves_operation (repealOrAmend previousOperationOrDulyDone : Bool) : Bool :=
+  (repealOrAmend && previousOperationOrDulyDone)
+theorem aia_repeal_preserves_operation_satisfying_assignment :
+    aia_repeal_preserves_operation true true = true := rfl
+theorem aia_repeal_preserves_operation_depends_on_repealOrAmend :
+    (aia_repeal_preserves_operation false true = false) ∧
+      aia_repeal_preserves_operation true true = true := by constructor <;> rfl
+theorem aia_repeal_preserves_operation_depends_on_previousOperationOrDulyDone :
+    (aia_repeal_preserves_operation true false = false) ∧
+      aia_repeal_preserves_operation true true = true := by constructor <;> rfl
+theorem aia_repeal_preserves_operation_rejecting_assignment :
+    aia_repeal_preserves_operation false false = false := rfl
+
+/- Reviewed on 2026-12-18. Rights, privileges, obligations and liabilities acquired, accrued or incurred are preserved.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9. -/
+def aia_repeal_preserves_rights (repealOrAmend accruedRightPrivilegeObligationOrLiability : Bool) : Bool :=
+  (repealOrAmend && accruedRightPrivilegeObligationOrLiability)
+theorem aia_repeal_preserves_rights_satisfying_assignment :
+    aia_repeal_preserves_rights true true = true := rfl
+theorem aia_repeal_preserves_rights_depends_on_repealOrAmend :
+    (aia_repeal_preserves_rights false true = false) ∧
+      aia_repeal_preserves_rights true true = true := by constructor <;> rfl
+theorem aia_repeal_preserves_rights_depends_on_accruedRightPrivilegeObligationOrLiability :
+    (aia_repeal_preserves_rights true false = false) ∧
+      aia_repeal_preserves_rights true true = true := by constructor <;> rfl
+theorem aia_repeal_preserves_rights_rejecting_assignment :
+    aia_repeal_preserves_rights false false = false := rfl
+
+/- Reviewed on 2026-12-18. Incurred penalties, forfeitures and punishments are preserved.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9. -/
+def aia_repeal_preserves_penalties (repealOrAmend incurredPenaltyForfeitureOrPunishment : Bool) : Bool :=
+  (repealOrAmend && incurredPenaltyForfeitureOrPunishment)
+theorem aia_repeal_preserves_penalties_satisfying_assignment :
+    aia_repeal_preserves_penalties true true = true := rfl
+theorem aia_repeal_preserves_penalties_depends_on_repealOrAmend :
+    (aia_repeal_preserves_penalties false true = false) ∧
+      aia_repeal_preserves_penalties true true = true := by constructor <;> rfl
+theorem aia_repeal_preserves_penalties_depends_on_incurredPenaltyForfeitureOrPunishment :
+    (aia_repeal_preserves_penalties true false = false) ∧
+      aia_repeal_preserves_penalties true true = true := by constructor <;> rfl
+theorem aia_repeal_preserves_penalties_rejecting_assignment :
+    aia_repeal_preserves_penalties false false = false := rfl
+
+/- Reviewed on 2026-12-18. Related investigations, proceedings and remedies may continue or be instituted as if the change had not occurred.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9. -/
+def aia_repeal_preserves_proceedings (repealOrAmend relatedInvestigationProceedingOrRemedy : Bool) : Bool :=
+  (repealOrAmend && relatedInvestigationProceedingOrRemedy)
+theorem aia_repeal_preserves_proceedings_satisfying_assignment :
+    aia_repeal_preserves_proceedings true true = true := rfl
+theorem aia_repeal_preserves_proceedings_depends_on_repealOrAmend :
+    (aia_repeal_preserves_proceedings false true = false) ∧
+      aia_repeal_preserves_proceedings true true = true := by constructor <;> rfl
+theorem aia_repeal_preserves_proceedings_depends_on_relatedInvestigationProceedingOrRemedy :
+    (aia_repeal_preserves_proceedings true false = false) ∧
+      aia_repeal_preserves_proceedings true true = true := by constructor <;> rfl
+theorem aia_repeal_preserves_proceedings_rejecting_assignment :
+    aia_repeal_preserves_proceedings false false = false := rfl
+
+/- Reviewed on 2026-12-18. Repeal or amendment includes the listed extended forms.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9. -/
+def aia_repeal_extended_meaning (implied expiryLapseCessation abrogationLimitation excludedApplication : Bool) : Bool :=
+  (implied || expiryLapseCessation || abrogationLimitation || excludedApplication)
+theorem aia_repeal_extended_meaning_satisfying_assignment :
+    aia_repeal_extended_meaning false false false true = true := rfl
+theorem aia_repeal_extended_meaning_depends_on_implied :
+    (aia_repeal_extended_meaning false false false false = false) ∧
+      aia_repeal_extended_meaning true false false false = true := by constructor <;> rfl
+theorem aia_repeal_extended_meaning_depends_on_expiryLapseCessation :
+    (aia_repeal_extended_meaning false false false false = false) ∧
+      aia_repeal_extended_meaning false true false false = true := by constructor <;> rfl
+theorem aia_repeal_extended_meaning_depends_on_abrogationLimitation :
+    (aia_repeal_extended_meaning false false false false = false) ∧
+      aia_repeal_extended_meaning false false true false = true := by constructor <;> rfl
+theorem aia_repeal_extended_meaning_depends_on_excludedApplication :
+    (aia_repeal_extended_meaning false false false false = false) ∧
+      aia_repeal_extended_meaning false false false true = true := by constructor <;> rfl
+theorem aia_repeal_extended_meaning_rejecting_assignment :
+    aia_repeal_extended_meaning false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A part includes a provision or words, figures, drawings or symbols.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9. -/
+def aia_repeal_part_meaning (provision wordsFiguresDrawingsOrSymbols : Bool) : Bool :=
+  (provision || wordsFiguresDrawingsOrSymbols)
+theorem aia_repeal_part_meaning_satisfying_assignment :
+    aia_repeal_part_meaning false true = true := rfl
+theorem aia_repeal_part_meaning_depends_on_provision :
+    (aia_repeal_part_meaning false false = false) ∧
+      aia_repeal_part_meaning true false = true := by constructor <;> rfl
+theorem aia_repeal_part_meaning_depends_on_wordsFiguresDrawingsOrSymbols :
+    (aia_repeal_part_meaning false false = false) ∧
+      aia_repeal_part_meaning false true = true := by constructor <;> rfl
+theorem aia_repeal_part_meaning_rejecting_assignment :
+    aia_repeal_part_meaning false false = false := rfl
+
+/- Reviewed on 2026-12-18. Substantial compliance suffices where an Act prescribes a form.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 25C Compliance with forms.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 4df5ec15ab4cb453220d38523931f90f37eaf7c32cac10d374e63ff00e4d7369. -/
+def aia_forms_substantial (prescribedForm substantialCompliance : Bool) : Bool :=
+  (prescribedForm && substantialCompliance)
+theorem aia_forms_substantial_satisfying_assignment :
+    aia_forms_substantial true true = true := rfl
+theorem aia_forms_substantial_depends_on_prescribedForm :
+    (aia_forms_substantial false true = false) ∧
+      aia_forms_substantial true true = true := by constructor <;> rfl
+theorem aia_forms_substantial_depends_on_substantialCompliance :
+    (aia_forms_substantial true false = false) ∧
+      aia_forms_substantial true true = true := by constructor <;> rfl
+theorem aia_forms_substantial_rejecting_assignment :
+    aia_forms_substantial false false = false := rfl
+
+/- Reviewed on 2026-12-18. Natural-person service may be personal or at the last known residence or business by leaving or prepaid post.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 6 — Service of documents / section 28A Service of documents / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 01f8f8527d7b9d06465628b125bd4750f0e3ac18e41c1eb7c83d594a3a5f83c1. -/
+def aia_service_natural (serviceRequiredOrPermitted naturalPerson personalDelivery leftAt prepaidPost lastKnownResidenceOrBusiness : Bool) : Bool :=
+  (serviceRequiredOrPermitted && naturalPerson && (personalDelivery || ((leftAt || prepaidPost) && lastKnownResidenceOrBusiness)))
+theorem aia_service_natural_satisfying_assignment :
+    aia_service_natural true true false false true true = true := rfl
+theorem aia_service_natural_depends_on_serviceRequiredOrPermitted :
+    (aia_service_natural false true false false true true = false) ∧
+      aia_service_natural true true false false true true = true := by constructor <;> rfl
+theorem aia_service_natural_depends_on_naturalPerson :
+    (aia_service_natural true false false false true true = false) ∧
+      aia_service_natural true true false false true true = true := by constructor <;> rfl
+theorem aia_service_natural_depends_on_personalDelivery :
+    (aia_service_natural true true false false false false = false) ∧
+      aia_service_natural true true true false false false = true := by constructor <;> rfl
+theorem aia_service_natural_depends_on_leftAt :
+    (aia_service_natural true true false false false true = false) ∧
+      aia_service_natural true true false true false true = true := by constructor <;> rfl
+theorem aia_service_natural_depends_on_prepaidPost :
+    (aia_service_natural true true false false false true = false) ∧
+      aia_service_natural true true false false true true = true := by constructor <;> rfl
+theorem aia_service_natural_depends_on_lastKnownResidenceOrBusiness :
+    (aia_service_natural true true false false true false = false) ∧
+      aia_service_natural true true false false true true = true := by constructor <;> rfl
+theorem aia_service_natural_rejecting_assignment :
+    aia_service_natural false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Corporate service may be left or prepaid posted to the specified office.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 6 — Service of documents / section 28A Service of documents / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 01f8f8527d7b9d06465628b125bd4750f0e3ac18e41c1eb7c83d594a3a5f83c1. -/
+def aia_service_corporate (serviceRequiredOrPermitted bodyCorporate leftAt prepaidPost headRegisteredOrPrincipalOffice : Bool) : Bool :=
+  (serviceRequiredOrPermitted && bodyCorporate && (leftAt || prepaidPost) && headRegisteredOrPrincipalOffice)
+theorem aia_service_corporate_satisfying_assignment :
+    aia_service_corporate true true false true true = true := rfl
+theorem aia_service_corporate_depends_on_serviceRequiredOrPermitted :
+    (aia_service_corporate false true false true true = false) ∧
+      aia_service_corporate true true false true true = true := by constructor <;> rfl
+theorem aia_service_corporate_depends_on_bodyCorporate :
+    (aia_service_corporate true false false true true = false) ∧
+      aia_service_corporate true true false true true = true := by constructor <;> rfl
+theorem aia_service_corporate_depends_on_leftAt :
+    (aia_service_corporate true true false false true = false) ∧
+      aia_service_corporate true true true false true = true := by constructor <;> rfl
+theorem aia_service_corporate_depends_on_prepaidPost :
+    (aia_service_corporate true true false false true = false) ∧
+      aia_service_corporate true true false true true = true := by constructor <;> rfl
+theorem aia_service_corporate_depends_on_headRegisteredOrPrincipalOffice :
+    (aia_service_corporate true true false true false = false) ∧
+      aia_service_corporate true true false true true = true := by constructor <;> rfl
+theorem aia_service_corporate_rejecting_assignment :
+    aia_service_corporate false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) does not affect other service laws or court authorisation powers.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 6 — Service of documents / section 28A Service of documents / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 01f8f8527d7b9d06465628b125bd4750f0e3ac18e41c1eb7c83d594a3a5f83c1. -/
+def aia_service_other_authority (otherLawAuthorises courtAuthorises : Bool) : Bool :=
+  (otherLawAuthorises || courtAuthorises)
+theorem aia_service_other_authority_satisfying_assignment :
+    aia_service_other_authority false true = true := rfl
+theorem aia_service_other_authority_depends_on_otherLawAuthorises :
+    (aia_service_other_authority false false = false) ∧
+      aia_service_other_authority true false = true := by constructor <;> rfl
+theorem aia_service_other_authority_depends_on_courtAuthorises :
+    (aia_service_other_authority false false = false) ∧
+      aia_service_other_authority false true = true := by constructor <;> rfl
+theorem aia_service_other_authority_rejecting_assignment :
+    aia_service_other_authority false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 33B applies to a body established by an Act that requires or permits meetings.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448. -/
+def aia_meeting_scope (bodyEstablishedByAct meetingsRequiredOrPermitted : Bool) : Bool :=
+  (bodyEstablishedByAct && meetingsRequiredOrPermitted)
+theorem aia_meeting_scope_satisfying_assignment :
+    aia_meeting_scope true true = true := rfl
+theorem aia_meeting_scope_depends_on_bodyEstablishedByAct :
+    (aia_meeting_scope false true = false) ∧
+      aia_meeting_scope true true = true := by constructor <;> rfl
+theorem aia_meeting_scope_depends_on_meetingsRequiredOrPermitted :
+    (aia_meeting_scope true false = false) ∧
+      aia_meeting_scope true true = true := by constructor <;> rfl
+theorem aia_meeting_scope_rejecting_assignment :
+    aia_meeting_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. The body may permit participation by telephone, closed-circuit television or other communication means.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448. -/
+def aia_meeting_permission (sectionApplies bodyPermits communicationMeans : Bool) : Bool :=
+  (sectionApplies && bodyPermits && communicationMeans)
+theorem aia_meeting_permission_satisfying_assignment :
+    aia_meeting_permission true true true = true := rfl
+theorem aia_meeting_permission_depends_on_sectionApplies :
+    (aia_meeting_permission false true true = false) ∧
+      aia_meeting_permission true true true = true := by constructor <;> rfl
+theorem aia_meeting_permission_depends_on_bodyPermits :
+    (aia_meeting_permission true false true = false) ∧
+      aia_meeting_permission true true true = true := by constructor <;> rfl
+theorem aia_meeting_permission_depends_on_communicationMeans :
+    (aia_meeting_permission true true false = false) ∧
+      aia_meeting_permission true true true = true := by constructor <;> rfl
+theorem aia_meeting_permission_rejecting_assignment :
+    aia_meeting_permission false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A member participating under subsection (2) is taken to be present and part of the quorum.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448. -/
+def aia_meeting_presence (participates permissionUnderTwo : Bool) : Bool :=
+  (participates && permissionUnderTwo)
+theorem aia_meeting_presence_satisfying_assignment :
+    aia_meeting_presence true true = true := rfl
+theorem aia_meeting_presence_depends_on_participates :
+    (aia_meeting_presence false true = false) ∧
+      aia_meeting_presence true true = true := by constructor <;> rfl
+theorem aia_meeting_presence_depends_on_permissionUnderTwo :
+    (aia_meeting_presence true false = false) ∧
+      aia_meeting_presence true true = true := by constructor <;> rfl
+theorem aia_meeting_presence_rejecting_assignment :
+    aia_meeting_presence false false = false := rfl
+
+/- Reviewed on 2026-12-18. All participating members may use the specified means while permission is in effect.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448. -/
+def aia_meeting_all_remote (permissionInEffect : Bool) : Bool :=
+  permissionInEffect
+theorem aia_meeting_all_remote_satisfying_assignment :
+    aia_meeting_all_remote true = true := rfl
+theorem aia_meeting_all_remote_depends_on_permissionInEffect :
+    (aia_meeting_all_remote false = false) ∧
+      aia_meeting_all_remote true = true := by constructor <;> rfl
+theorem aia_meeting_all_remote_rejecting_assignment :
+    aia_meeting_all_remote false = false := rfl
+
+/- Reviewed on 2026-12-18. A meeting with permission in effect may occur at multiple places simultaneously.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc. / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448. -/
+def aia_meeting_multiple_places (permissionInEffect : Bool) : Bool :=
+  permissionInEffect
+theorem aia_meeting_multiple_places_satisfying_assignment :
+    aia_meeting_multiple_places true = true := rfl
+theorem aia_meeting_multiple_places_depends_on_permissionInEffect :
+    (aia_meeting_multiple_places false = false) ∧
+      aia_meeting_multiple_places true = true := by constructor <;> rfl
+theorem aia_meeting_multiple_places_rejecting_assignment :
+    aia_meeting_multiple_places false = false := rfl
+
+/- Reviewed on 2026-12-18. A repeal or amendment does not revive anything not in force or existing when the change takes effect.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9. -/
+def aia_repeal_no_revival_existing (repealOrAmend inForceOrExistingAtChange : Bool) : Bool :=
+  (repealOrAmend && (!inForceOrExistingAtChange))
+theorem aia_repeal_no_revival_existing_satisfying_assignment :
+    aia_repeal_no_revival_existing true false = true := rfl
+theorem aia_repeal_no_revival_existing_depends_on_repealOrAmend :
+    (aia_repeal_no_revival_existing false false = false) ∧
+      aia_repeal_no_revival_existing true false = true := by constructor <;> rfl
+theorem aia_repeal_no_revival_existing_depends_on_inForceOrExistingAtChange :
+    (aia_repeal_no_revival_existing true false = true) ∧
+      aia_repeal_no_revival_existing true true = false := by constructor <;> rfl
+theorem aia_repeal_no_revival_existing_rejecting_assignment :
+    aia_repeal_no_revival_existing false false = false := rfl
+
 def aia_s2g_single_corresponding_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -1749,5 +2307,341 @@ theorem aia_coastal_territory_water_input_assignments_are_distinct : (booleanAss
 theorem aia_coastal_territory_water_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem aia_coastal_territory_water_truth_table_true_count : booleanTrueCount aia_coastal_territory_water_truth_table = 5 := by decide
 theorem aia_coastal_territory_water_truth_table_false_count : booleanFalseCount aia_coastal_territory_water_truth_table = 3 := by decide
+
+def aia_commencement_start_day_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [expressedParticularDay] =>
+        aia_commencement_start_day expressedParticularDay
+    | _ => false)
+theorem aia_commencement_start_day_truth_table_row_count : aia_commencement_start_day_truth_table.length = 2 := by simp [aia_commencement_start_day_truth_table, booleanAssignments_length]
+theorem aia_commencement_start_day_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem aia_commencement_start_day_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem aia_commencement_start_day_truth_table_true_count : booleanTrueCount aia_commencement_start_day_truth_table = 1 := by decide
+theorem aia_commencement_start_day_truth_table_false_count : booleanFalseCount aia_commencement_start_day_truth_table = 1 := by decide
+
+def aia_commencement_default_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ownCommencement, constitutionalAlteration, assentPlus28] =>
+        aia_commencement_default ownCommencement constitutionalAlteration assentPlus28
+    | _ => false)
+theorem aia_commencement_default_truth_table_row_count : aia_commencement_default_truth_table.length = 8 := by simp [aia_commencement_default_truth_table, booleanAssignments_length]
+theorem aia_commencement_default_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem aia_commencement_default_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem aia_commencement_default_truth_table_true_count : booleanTrueCount aia_commencement_default_truth_table = 1 := by decide
+theorem aia_commencement_default_truth_table_false_count : booleanFalseCount aia_commencement_default_truth_table = 7 := by decide
+
+def aia_commencement_constitution_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ownCommencement, constitutionalAlteration, assentDay] =>
+        aia_commencement_constitution ownCommencement constitutionalAlteration assentDay
+    | _ => false)
+theorem aia_commencement_constitution_truth_table_row_count : aia_commencement_constitution_truth_table.length = 8 := by simp [aia_commencement_constitution_truth_table, booleanAssignments_length]
+theorem aia_commencement_constitution_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem aia_commencement_constitution_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem aia_commencement_constitution_truth_table_true_count : booleanTrueCount aia_commencement_constitution_truth_table = 1 := by decide
+theorem aia_commencement_constitution_truth_table_false_count : booleanFalseCount aia_commencement_constitution_truth_table = 7 := by decide
+
+def aia_commencement_own_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ownCommencement] =>
+        aia_commencement_own_excluded ownCommencement
+    | _ => false)
+theorem aia_commencement_own_excluded_truth_table_row_count : aia_commencement_own_excluded_truth_table.length = 2 := by simp [aia_commencement_own_excluded_truth_table, booleanAssignments_length]
+theorem aia_commencement_own_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem aia_commencement_own_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem aia_commencement_own_excluded_truth_table_true_count : booleanTrueCount aia_commencement_own_excluded_truth_table = 1 := by decide
+theorem aia_commencement_own_excluded_truth_table_false_count : booleanFalseCount aia_commencement_own_excluded_truth_table = 1 := by decide
+
+def aia_early_power_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [enacted, laterStart, appointmentOrInstrumentPower, commencesAtStart, enactedAmendmentCommencesAtStart] =>
+        aia_early_power_scope enacted laterStart appointmentOrInstrumentPower commencesAtStart enactedAmendmentCommencesAtStart
+    | _ => false)
+theorem aia_early_power_scope_truth_table_row_count : aia_early_power_scope_truth_table.length = 32 := by simp [aia_early_power_scope_truth_table, booleanAssignments_length]
+theorem aia_early_power_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem aia_early_power_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem aia_early_power_scope_truth_table_true_count : booleanTrueCount aia_early_power_scope_truth_table = 3 := by decide
+theorem aia_early_power_scope_truth_table_false_count : booleanFalseCount aia_early_power_scope_truth_table = 29 := by decide
+
+def aia_early_power_exercise_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, beforeStart] =>
+        aia_early_power_exercise sectionApplies beforeStart
+    | _ => false)
+theorem aia_early_power_exercise_truth_table_row_count : aia_early_power_exercise_truth_table.length = 4 := by simp [aia_early_power_exercise_truth_table, booleanAssignments_length]
+theorem aia_early_power_exercise_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_early_power_exercise_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_early_power_exercise_truth_table_true_count : booleanTrueCount aia_early_power_exercise_truth_table = 1 := by decide
+theorem aia_early_power_exercise_truth_table_false_count : booleanFalseCount aia_early_power_exercise_truth_table = 3 := by decide
+
+def aia_early_power_preparation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, beforeStart, enablesExercise, bringsAppointmentOrInstrumentIntoEffect] =>
+        aia_early_power_preparation sectionApplies beforeStart enablesExercise bringsAppointmentOrInstrumentIntoEffect
+    | _ => false)
+theorem aia_early_power_preparation_truth_table_row_count : aia_early_power_preparation_truth_table.length = 16 := by simp [aia_early_power_preparation_truth_table, booleanAssignments_length]
+theorem aia_early_power_preparation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem aia_early_power_preparation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem aia_early_power_preparation_truth_table_true_count : booleanTrueCount aia_early_power_preparation_truth_table = 3 := by decide
+theorem aia_early_power_preparation_truth_table_false_count : booleanFalseCount aia_early_power_preparation_truth_table = 13 := by decide
+
+def aia_early_power_effect_limit_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [earlyExercise, necessaryOrConvenientForAppointmentEffect, necessaryOrConvenientForActOperation, necessaryOrConvenientForFullEffectAtOrAfterStart] =>
+        aia_early_power_effect_limit earlyExercise necessaryOrConvenientForAppointmentEffect necessaryOrConvenientForActOperation necessaryOrConvenientForFullEffectAtOrAfterStart
+    | _ => false)
+theorem aia_early_power_effect_limit_truth_table_row_count : aia_early_power_effect_limit_truth_table.length = 16 := by simp [aia_early_power_effect_limit_truth_table, booleanAssignments_length]
+theorem aia_early_power_effect_limit_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem aia_early_power_effect_limit_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem aia_early_power_effect_limit_truth_table_true_count : booleanTrueCount aia_early_power_effect_limit_truth_table = 7 := by decide
+theorem aia_early_power_effect_limit_truth_table_false_count : booleanFalseCount aia_early_power_effect_limit_truth_table = 9 := by decide
+
+def aia_early_power_effect_time_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [madeUnderEarlyPower, atStart, specifiedLaterTime] =>
+        aia_early_power_effect_time madeUnderEarlyPower atStart specifiedLaterTime
+    | _ => false)
+theorem aia_early_power_effect_time_truth_table_row_count : aia_early_power_effect_time_truth_table.length = 8 := by simp [aia_early_power_effect_time_truth_table, booleanAssignments_length]
+theorem aia_early_power_effect_time_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem aia_early_power_effect_time_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem aia_early_power_effect_time_truth_table_true_count : booleanTrueCount aia_early_power_effect_time_truth_table = 3 := by decide
+theorem aia_early_power_effect_time_truth_table_false_count : booleanFalseCount aia_early_power_effect_time_truth_table = 5 := by decide
+
+def aia_early_power_mixed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [singleInstrument, partlyEarlyPower, partlyExistingPower] =>
+        aia_early_power_mixed singleInstrument partlyEarlyPower partlyExistingPower
+    | _ => false)
+theorem aia_early_power_mixed_truth_table_row_count : aia_early_power_mixed_truth_table.length = 8 := by simp [aia_early_power_mixed_truth_table, booleanAssignments_length]
+theorem aia_early_power_mixed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem aia_early_power_mixed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem aia_early_power_mixed_truth_table_true_count : booleanTrueCount aia_early_power_mixed_truth_table = 1 := by decide
+theorem aia_early_power_mixed_truth_table_false_count : booleanFalseCount aia_early_power_mixed_truth_table = 7 := by decide
+
+def aia_early_power_provision_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [provisionOfAct, otherwiseQualifies] =>
+        aia_early_power_provision provisionOfAct otherwiseQualifies
+    | _ => false)
+theorem aia_early_power_provision_truth_table_row_count : aia_early_power_provision_truth_table.length = 4 := by simp [aia_early_power_provision_truth_table, booleanAssignments_length]
+theorem aia_early_power_provision_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_early_power_provision_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_early_power_provision_truth_table_true_count : booleanTrueCount aia_early_power_provision_truth_table = 1 := by decide
+theorem aia_early_power_provision_truth_table_false_count : booleanFalseCount aia_early_power_provision_truth_table = 3 := by decide
+
+def aia_repeal_no_revival_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [repealsRepealingLaw, oldLawOrPart, expressRevival] =>
+        aia_repeal_no_revival repealsRepealingLaw oldLawOrPart expressRevival
+    | _ => false)
+theorem aia_repeal_no_revival_truth_table_row_count : aia_repeal_no_revival_truth_table.length = 8 := by simp [aia_repeal_no_revival_truth_table, booleanAssignments_length]
+theorem aia_repeal_no_revival_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem aia_repeal_no_revival_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem aia_repeal_no_revival_truth_table_true_count : booleanTrueCount aia_repeal_no_revival_truth_table = 1 := by decide
+theorem aia_repeal_no_revival_truth_table_false_count : booleanFalseCount aia_repeal_no_revival_truth_table = 7 := by decide
+
+def aia_repeal_preserves_operation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [repealOrAmend, previousOperationOrDulyDone] =>
+        aia_repeal_preserves_operation repealOrAmend previousOperationOrDulyDone
+    | _ => false)
+theorem aia_repeal_preserves_operation_truth_table_row_count : aia_repeal_preserves_operation_truth_table.length = 4 := by simp [aia_repeal_preserves_operation_truth_table, booleanAssignments_length]
+theorem aia_repeal_preserves_operation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_repeal_preserves_operation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_repeal_preserves_operation_truth_table_true_count : booleanTrueCount aia_repeal_preserves_operation_truth_table = 1 := by decide
+theorem aia_repeal_preserves_operation_truth_table_false_count : booleanFalseCount aia_repeal_preserves_operation_truth_table = 3 := by decide
+
+def aia_repeal_preserves_rights_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [repealOrAmend, accruedRightPrivilegeObligationOrLiability] =>
+        aia_repeal_preserves_rights repealOrAmend accruedRightPrivilegeObligationOrLiability
+    | _ => false)
+theorem aia_repeal_preserves_rights_truth_table_row_count : aia_repeal_preserves_rights_truth_table.length = 4 := by simp [aia_repeal_preserves_rights_truth_table, booleanAssignments_length]
+theorem aia_repeal_preserves_rights_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_repeal_preserves_rights_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_repeal_preserves_rights_truth_table_true_count : booleanTrueCount aia_repeal_preserves_rights_truth_table = 1 := by decide
+theorem aia_repeal_preserves_rights_truth_table_false_count : booleanFalseCount aia_repeal_preserves_rights_truth_table = 3 := by decide
+
+def aia_repeal_preserves_penalties_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [repealOrAmend, incurredPenaltyForfeitureOrPunishment] =>
+        aia_repeal_preserves_penalties repealOrAmend incurredPenaltyForfeitureOrPunishment
+    | _ => false)
+theorem aia_repeal_preserves_penalties_truth_table_row_count : aia_repeal_preserves_penalties_truth_table.length = 4 := by simp [aia_repeal_preserves_penalties_truth_table, booleanAssignments_length]
+theorem aia_repeal_preserves_penalties_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_repeal_preserves_penalties_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_repeal_preserves_penalties_truth_table_true_count : booleanTrueCount aia_repeal_preserves_penalties_truth_table = 1 := by decide
+theorem aia_repeal_preserves_penalties_truth_table_false_count : booleanFalseCount aia_repeal_preserves_penalties_truth_table = 3 := by decide
+
+def aia_repeal_preserves_proceedings_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [repealOrAmend, relatedInvestigationProceedingOrRemedy] =>
+        aia_repeal_preserves_proceedings repealOrAmend relatedInvestigationProceedingOrRemedy
+    | _ => false)
+theorem aia_repeal_preserves_proceedings_truth_table_row_count : aia_repeal_preserves_proceedings_truth_table.length = 4 := by simp [aia_repeal_preserves_proceedings_truth_table, booleanAssignments_length]
+theorem aia_repeal_preserves_proceedings_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_repeal_preserves_proceedings_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_repeal_preserves_proceedings_truth_table_true_count : booleanTrueCount aia_repeal_preserves_proceedings_truth_table = 1 := by decide
+theorem aia_repeal_preserves_proceedings_truth_table_false_count : booleanFalseCount aia_repeal_preserves_proceedings_truth_table = 3 := by decide
+
+def aia_repeal_extended_meaning_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [implied, expiryLapseCessation, abrogationLimitation, excludedApplication] =>
+        aia_repeal_extended_meaning implied expiryLapseCessation abrogationLimitation excludedApplication
+    | _ => false)
+theorem aia_repeal_extended_meaning_truth_table_row_count : aia_repeal_extended_meaning_truth_table.length = 16 := by simp [aia_repeal_extended_meaning_truth_table, booleanAssignments_length]
+theorem aia_repeal_extended_meaning_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem aia_repeal_extended_meaning_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem aia_repeal_extended_meaning_truth_table_true_count : booleanTrueCount aia_repeal_extended_meaning_truth_table = 15 := by decide
+theorem aia_repeal_extended_meaning_truth_table_false_count : booleanFalseCount aia_repeal_extended_meaning_truth_table = 1 := by decide
+
+def aia_repeal_part_meaning_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [provision, wordsFiguresDrawingsOrSymbols] =>
+        aia_repeal_part_meaning provision wordsFiguresDrawingsOrSymbols
+    | _ => false)
+theorem aia_repeal_part_meaning_truth_table_row_count : aia_repeal_part_meaning_truth_table.length = 4 := by simp [aia_repeal_part_meaning_truth_table, booleanAssignments_length]
+theorem aia_repeal_part_meaning_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_repeal_part_meaning_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_repeal_part_meaning_truth_table_true_count : booleanTrueCount aia_repeal_part_meaning_truth_table = 3 := by decide
+theorem aia_repeal_part_meaning_truth_table_false_count : booleanFalseCount aia_repeal_part_meaning_truth_table = 1 := by decide
+
+def aia_forms_substantial_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prescribedForm, substantialCompliance] =>
+        aia_forms_substantial prescribedForm substantialCompliance
+    | _ => false)
+theorem aia_forms_substantial_truth_table_row_count : aia_forms_substantial_truth_table.length = 4 := by simp [aia_forms_substantial_truth_table, booleanAssignments_length]
+theorem aia_forms_substantial_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_forms_substantial_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_forms_substantial_truth_table_true_count : booleanTrueCount aia_forms_substantial_truth_table = 1 := by decide
+theorem aia_forms_substantial_truth_table_false_count : booleanFalseCount aia_forms_substantial_truth_table = 3 := by decide
+
+def aia_service_natural_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [serviceRequiredOrPermitted, naturalPerson, personalDelivery, leftAt, prepaidPost, lastKnownResidenceOrBusiness] =>
+        aia_service_natural serviceRequiredOrPermitted naturalPerson personalDelivery leftAt prepaidPost lastKnownResidenceOrBusiness
+    | _ => false)
+theorem aia_service_natural_truth_table_row_count : aia_service_natural_truth_table.length = 64 := by simp [aia_service_natural_truth_table, booleanAssignments_length]
+theorem aia_service_natural_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem aia_service_natural_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem aia_service_natural_truth_table_true_count : booleanTrueCount aia_service_natural_truth_table = 11 := by decide
+theorem aia_service_natural_truth_table_false_count : booleanFalseCount aia_service_natural_truth_table = 53 := by decide
+
+def aia_service_corporate_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [serviceRequiredOrPermitted, bodyCorporate, leftAt, prepaidPost, headRegisteredOrPrincipalOffice] =>
+        aia_service_corporate serviceRequiredOrPermitted bodyCorporate leftAt prepaidPost headRegisteredOrPrincipalOffice
+    | _ => false)
+theorem aia_service_corporate_truth_table_row_count : aia_service_corporate_truth_table.length = 32 := by simp [aia_service_corporate_truth_table, booleanAssignments_length]
+theorem aia_service_corporate_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem aia_service_corporate_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem aia_service_corporate_truth_table_true_count : booleanTrueCount aia_service_corporate_truth_table = 3 := by decide
+theorem aia_service_corporate_truth_table_false_count : booleanFalseCount aia_service_corporate_truth_table = 29 := by decide
+
+def aia_service_other_authority_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherLawAuthorises, courtAuthorises] =>
+        aia_service_other_authority otherLawAuthorises courtAuthorises
+    | _ => false)
+theorem aia_service_other_authority_truth_table_row_count : aia_service_other_authority_truth_table.length = 4 := by simp [aia_service_other_authority_truth_table, booleanAssignments_length]
+theorem aia_service_other_authority_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_service_other_authority_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_service_other_authority_truth_table_true_count : booleanTrueCount aia_service_other_authority_truth_table = 3 := by decide
+theorem aia_service_other_authority_truth_table_false_count : booleanFalseCount aia_service_other_authority_truth_table = 1 := by decide
+
+def aia_meeting_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyEstablishedByAct, meetingsRequiredOrPermitted] =>
+        aia_meeting_scope bodyEstablishedByAct meetingsRequiredOrPermitted
+    | _ => false)
+theorem aia_meeting_scope_truth_table_row_count : aia_meeting_scope_truth_table.length = 4 := by simp [aia_meeting_scope_truth_table, booleanAssignments_length]
+theorem aia_meeting_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_meeting_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_meeting_scope_truth_table_true_count : booleanTrueCount aia_meeting_scope_truth_table = 1 := by decide
+theorem aia_meeting_scope_truth_table_false_count : booleanFalseCount aia_meeting_scope_truth_table = 3 := by decide
+
+def aia_meeting_permission_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, bodyPermits, communicationMeans] =>
+        aia_meeting_permission sectionApplies bodyPermits communicationMeans
+    | _ => false)
+theorem aia_meeting_permission_truth_table_row_count : aia_meeting_permission_truth_table.length = 8 := by simp [aia_meeting_permission_truth_table, booleanAssignments_length]
+theorem aia_meeting_permission_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem aia_meeting_permission_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem aia_meeting_permission_truth_table_true_count : booleanTrueCount aia_meeting_permission_truth_table = 1 := by decide
+theorem aia_meeting_permission_truth_table_false_count : booleanFalseCount aia_meeting_permission_truth_table = 7 := by decide
+
+def aia_meeting_presence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [participates, permissionUnderTwo] =>
+        aia_meeting_presence participates permissionUnderTwo
+    | _ => false)
+theorem aia_meeting_presence_truth_table_row_count : aia_meeting_presence_truth_table.length = 4 := by simp [aia_meeting_presence_truth_table, booleanAssignments_length]
+theorem aia_meeting_presence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_meeting_presence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_meeting_presence_truth_table_true_count : booleanTrueCount aia_meeting_presence_truth_table = 1 := by decide
+theorem aia_meeting_presence_truth_table_false_count : booleanFalseCount aia_meeting_presence_truth_table = 3 := by decide
+
+def aia_meeting_all_remote_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [permissionInEffect] =>
+        aia_meeting_all_remote permissionInEffect
+    | _ => false)
+theorem aia_meeting_all_remote_truth_table_row_count : aia_meeting_all_remote_truth_table.length = 2 := by simp [aia_meeting_all_remote_truth_table, booleanAssignments_length]
+theorem aia_meeting_all_remote_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem aia_meeting_all_remote_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem aia_meeting_all_remote_truth_table_true_count : booleanTrueCount aia_meeting_all_remote_truth_table = 1 := by decide
+theorem aia_meeting_all_remote_truth_table_false_count : booleanFalseCount aia_meeting_all_remote_truth_table = 1 := by decide
+
+def aia_meeting_multiple_places_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [permissionInEffect] =>
+        aia_meeting_multiple_places permissionInEffect
+    | _ => false)
+theorem aia_meeting_multiple_places_truth_table_row_count : aia_meeting_multiple_places_truth_table.length = 2 := by simp [aia_meeting_multiple_places_truth_table, booleanAssignments_length]
+theorem aia_meeting_multiple_places_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem aia_meeting_multiple_places_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem aia_meeting_multiple_places_truth_table_true_count : booleanTrueCount aia_meeting_multiple_places_truth_table = 1 := by decide
+theorem aia_meeting_multiple_places_truth_table_false_count : booleanFalseCount aia_meeting_multiple_places_truth_table = 1 := by decide
+
+def aia_repeal_no_revival_existing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [repealOrAmend, inForceOrExistingAtChange] =>
+        aia_repeal_no_revival_existing repealOrAmend inForceOrExistingAtChange
+    | _ => false)
+theorem aia_repeal_no_revival_existing_truth_table_row_count : aia_repeal_no_revival_existing_truth_table.length = 4 := by simp [aia_repeal_no_revival_existing_truth_table, booleanAssignments_length]
+theorem aia_repeal_no_revival_existing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_repeal_no_revival_existing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_repeal_no_revival_existing_truth_table_true_count : booleanTrueCount aia_repeal_no_revival_existing_truth_table = 1 := by decide
+theorem aia_repeal_no_revival_existing_truth_table_false_count : booleanFalseCount aia_repeal_no_revival_existing_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

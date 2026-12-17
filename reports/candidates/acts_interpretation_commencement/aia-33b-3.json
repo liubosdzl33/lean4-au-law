@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:29:51.665399+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "33B",
+  "provision_key": "v3:e427db55dd8bf8591b502215898ddb9a68c07229a466dab11aa9f9320e8f74fe",
+  "locator": "Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc.",
+  "extractor_version": 5,
+  "provision_sha256": "ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448",
+  "focus": "3",
+  "focus_span": {
+    "start": 392,
+    "end": 561,
+    "sha256": "6318889db58a64c88a68f803d743684a8817f26272b6094bbc4fab408cc51096"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify deemed presence and quorum for permitted remote participation.",
+  "usage": {
+    "elapsed_ms": 1432.29,
+    "prompt_sha256": "0aa3f05e1554e747e6df9e12991651be15016bfc026c1c885120349a16a53482",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 319,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 132,
+    "load_duration_ns": 128315191
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1432.29,
+        "prompt_sha256": "0aa3f05e1554e747e6df9e12991651be15016bfc026c1c885120349a16a53482",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 319,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 132,
+        "load_duration_ns": 128315191
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "deemed_presence_and_quorum",
+    "meaning": "true means a member is taken to be present and forms part of any quorum for the meeting",
+    "inputs": [
+      "permission_granted"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "permission_granted",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the conditions under which permission is granted",
+      "does not model the definition of a meeting",
+      "does not model the definition of a member"
+    ]
+  },
+  "formula": {
+    "var": "permission_granted"
+  },
+  "evidence_span": {
+    "start": 392,
+    "end": 560,
+    "sha256": "9b93942d88560fb502c92b634f7b8adbcb6ac47d481c14101271c1a470ffd001"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

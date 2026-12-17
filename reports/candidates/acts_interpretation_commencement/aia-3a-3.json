@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:28:02.167130+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "3A",
+  "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+  "locator": "Part 3 — Commencement of Acts / section 3A Commencement of Acts",
+  "extractor_version": 5,
+  "provision_sha256": "44991d346bc10cd6a61db30226fbc46edf594c36ffab025adf929dbc712d09b3",
+  "focus": "3",
+  "focus_span": {
+    "start": 252,
+    "end": 354,
+    "sha256": "19d7711a7885464414843644ba2aa351c66cca0d5f654e45dd32f2a96c314437"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify commencement of an Act altering the Constitution.",
+  "usage": {
+    "elapsed_ms": 1614.52,
+    "prompt_sha256": "2dd3e4678f4f176ada09f459b594c5a5f20ffaa55ee5cb9f94b9addaeef03422",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 300,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 144,
+    "load_duration_ns": 130873777
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1614.52,
+        "prompt_sha256": "2dd3e4678f4f176ada09f459b594c5a5f20ffaa55ee5cb9f94b9addaeef03422",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 300,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 144,
+        "load_duration_ns": 130873777
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "commencement_of_act_altering_constitution",
+    "meaning": "true means the Act to alter the Constitution has received the Royal Assent",
+    "inputs": [
+      "royal_assent_received"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "royal_assent_received",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal process of obtaining Royal Assent",
+      "does not model the definition of 'Act to alter the Constitution'",
+      "does not model the role of the Governor-General or other constitutional bodies"
+    ]
+  },
+  "formula": {
+    "var": "royal_assent_received"
+  },
+  "evidence_span": {
+    "start": 252,
+    "end": 354,
+    "sha256": "19d7711a7885464414843644ba2aa351c66cca0d5f654e45dd32f2a96c314437"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

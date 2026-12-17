@@ -1,0 +1,109 @@
+{
+  "jobs": [
+    {
+      "name": "aia-3-whole",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:49ffb2b0737ef89bc582daf28a3531380242dcb56f63bcdd18271647625da87f",
+      "task": "Identify the start of day rule for an expressed commencement date.",
+      "focus": ""
+    },
+    {
+      "name": "aia-3a-1",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+      "task": "Identify the exception for Acts providing their own commencement.",
+      "focus": "1"
+    },
+    {
+      "name": "aia-3a-2",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+      "task": "Identify default commencement on the 28th day after Royal Assent.",
+      "focus": "2"
+    },
+    {
+      "name": "aia-3a-3",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+      "task": "Identify commencement of an Act altering the Constitution.",
+      "focus": "3"
+    },
+    {
+      "name": "aia-4-1",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "task": "Identify the pre-commencement appointment or instrument power conditions.",
+      "focus": "1"
+    },
+    {
+      "name": "aia-4-2",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "task": "Identify when a future power may be exercised early.",
+      "focus": "2"
+    },
+    {
+      "name": "aia-4-4",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "task": "Identify the limits on early conferral of rights or obligations.",
+      "focus": "4"
+    },
+    {
+      "name": "aia-4-5",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "task": "Identify when an appointment or instrument takes effect.",
+      "focus": "5"
+    },
+    {
+      "name": "aia-7-1",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "task": "Identify the no revival rule and express revival exception.",
+      "focus": "1"
+    },
+    {
+      "name": "aia-7-2",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "task": "Identify the preservation of accrued rights and proceedings on repeal or amendment.",
+      "focus": "2"
+    },
+    {
+      "name": "aia-7-3",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "task": "Identify extended meanings of repeal or amendment.",
+      "focus": "3"
+    },
+    {
+      "name": "aia-25c-whole",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:b6e49ac2e1e9f30365d69757349a7d9db4c7655505bd827a7af428e1382bb9c7",
+      "task": "Identify substantial compliance with prescribed forms.",
+      "focus": ""
+    },
+    {
+      "name": "aia-28a-1",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:4d1fc3e6194f59c24cc25ebe0cebf7bb0f35004cb00d90034fc31558203f7523",
+      "task": "Identify permitted service on natural persons and bodies corporate.",
+      "focus": "1"
+    },
+    {
+      "name": "aia-28a-2",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:4d1fc3e6194f59c24cc25ebe0cebf7bb0f35004cb00d90034fc31558203f7523",
+      "task": "Identify preservation of other service laws and court powers.",
+      "focus": "2"
+    },
+    {
+      "name": "aia-33b-3",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:e427db55dd8bf8591b502215898ddb9a68c07229a466dab11aa9f9320e8f74fe",
+      "task": "Identify deemed presence and quorum for permitted remote participation.",
+      "focus": "3"
+    }
+  ]
+}

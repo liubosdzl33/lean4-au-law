@@ -151209,6 +151209,832 @@
       "excerpt_sha256": "eb423c3bf438fb2d42ab7de14bed0f34171c1cb26478f21c11ec5d61a910c83f",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 339 Additional effect of this Part"
+    },
+    {
+      "id": "aia_commencement_start_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 3 places an expressed particular commencement day at its start.",
+      "boolean_inputs": [
+        "expressedParticularDay"
+      ],
+      "formula": {
+        "var": "expressedParticularDay"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "3",
+      "provision_key": "v3:49ffb2b0737ef89bc582daf28a3531380242dcb56f63bcdd18271647625da87f",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e0d4546489e973980c7fb87c90e04f83495d2fc69ef7351762ba85c95f80289",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 3 When Acts come into operation"
+    },
+    {
+      "id": "aia_commencement_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The default for an ordinary Act without its own commencement is the 28th day after assent. The date finding is supplied.",
+      "boolean_inputs": [
+        "ownCommencement",
+        "constitutionalAlteration",
+        "assentPlus28"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "ownCommencement"
+            }
+          },
+          {
+            "not": {
+              "var": "constitutionalAlteration"
+            }
+          },
+          {
+            "var": "assentPlus28"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "3A",
+      "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+      "extractor_version": 5,
+      "excerpt_sha256": "44991d346bc10cd6a61db30226fbc46edf594c36ffab025adf929dbc712d09b3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 3A Commencement of Acts / subsection (2)"
+    },
+    {
+      "id": "aia_commencement_constitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An Act altering the Constitution commences on the assent day unless it provides its own commencement.",
+      "boolean_inputs": [
+        "ownCommencement",
+        "constitutionalAlteration",
+        "assentDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "ownCommencement"
+            }
+          },
+          {
+            "var": "constitutionalAlteration"
+          },
+          {
+            "var": "assentDay"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "3A",
+      "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+      "extractor_version": 5,
+      "excerpt_sha256": "44991d346bc10cd6a61db30226fbc46edf594c36ffab025adf929dbc712d09b3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 3A Commencement of Acts / subsection (3)"
+    },
+    {
+      "id": "aia_commencement_own_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 3A does not apply so far as the Act provides for its commencement.",
+      "boolean_inputs": [
+        "ownCommencement"
+      ],
+      "formula": {
+        "var": "ownCommencement"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "3A",
+      "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+      "extractor_version": 5,
+      "excerpt_sha256": "44991d346bc10cd6a61db30226fbc46edf594c36ffab025adf929dbc712d09b3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 3A Commencement of Acts / subsection (1)"
+    },
+    {
+      "id": "aia_early_power_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The future power must be conferred by commencement or an enacted amendment commencing at the start time.",
+      "boolean_inputs": [
+        "enacted",
+        "laterStart",
+        "appointmentOrInstrumentPower",
+        "commencesAtStart",
+        "enactedAmendmentCommencesAtStart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enacted"
+          },
+          {
+            "var": "laterStart"
+          },
+          {
+            "var": "appointmentOrInstrumentPower"
+          },
+          {
+            "or": [
+              {
+                "var": "commencesAtStart"
+              },
+              {
+                "var": "enactedAmendmentCommencesAtStart"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "4",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (1)"
+    },
+    {
+      "id": "aia_early_power_exercise",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying power may be exercised before the start as if commencement had occurred.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "beforeStart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "beforeStart"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "4",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (2)"
+    },
+    {
+      "id": "aia_early_power_preparation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Preparatory acts may be done for the specified purposes.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "beforeStart",
+        "enablesExercise",
+        "bringsAppointmentOrInstrumentIntoEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "beforeStart"
+          },
+          {
+            "or": [
+              {
+                "var": "enablesExercise"
+              },
+              {
+                "var": "bringsAppointmentOrInstrumentIntoEffect"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "4",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (3)"
+    },
+    {
+      "id": "aia_early_power_effect_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Early conferral or obligation is limited to the specified necessary or convenient purposes.",
+      "boolean_inputs": [
+        "earlyExercise",
+        "necessaryOrConvenientForAppointmentEffect",
+        "necessaryOrConvenientForActOperation",
+        "necessaryOrConvenientForFullEffectAtOrAfterStart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlyExercise"
+          },
+          {
+            "or": [
+              {
+                "var": "necessaryOrConvenientForAppointmentEffect"
+              },
+              {
+                "var": "necessaryOrConvenientForActOperation"
+              },
+              {
+                "var": "necessaryOrConvenientForFullEffectAtOrAfterStart"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "4",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (4)"
+    },
+    {
+      "id": "aia_early_power_effect_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An appointment or instrument provision made under subsection (2) takes effect at the start or a specified later time.",
+      "boolean_inputs": [
+        "madeUnderEarlyPower",
+        "atStart",
+        "specifiedLaterTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "madeUnderEarlyPower"
+          },
+          {
+            "or": [
+              {
+                "var": "atStart"
+              },
+              {
+                "var": "specifiedLaterTime"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "4",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (5)"
+    },
+    {
+      "id": "aia_early_power_mixed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A single instrument may rely on both early and existing powers.",
+      "boolean_inputs": [
+        "singleInstrument",
+        "partlyEarlyPower",
+        "partlyExistingPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "singleInstrument"
+          },
+          {
+            "var": "partlyEarlyPower"
+          },
+          {
+            "var": "partlyExistingPower"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "4",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (6)"
+    },
+    {
+      "id": "aia_early_power_provision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section extends to provisions of Acts.",
+      "boolean_inputs": [
+        "provisionOfAct",
+        "otherwiseQualifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provisionOfAct"
+          },
+          {
+            "var": "otherwiseQualifies"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "4",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b9b92fd1354f2fd24e99643c8aa5f0d8019f2cfd65129724cf4bad88ebe94fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Commencement of Acts / section 4 Exercise of powers between enactment and commencement of Act / subsection (7)"
+    },
+    {
+      "id": "aia_repeal_no_revival",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Repeal of a repealing law does not revive the old law unless expressly provided.",
+      "boolean_inputs": [
+        "repealsRepealingLaw",
+        "oldLawOrPart",
+        "expressRevival"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealsRepealingLaw"
+          },
+          {
+            "var": "oldLawOrPart"
+          },
+          {
+            "not": {
+              "var": "expressRevival"
+            }
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "7",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (1)"
+    },
+    {
+      "id": "aia_repeal_preserves_operation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prior operation and things duly done or suffered are preserved.",
+      "boolean_inputs": [
+        "repealOrAmend",
+        "previousOperationOrDulyDone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealOrAmend"
+          },
+          {
+            "var": "previousOperationOrDulyDone"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "7",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2)"
+    },
+    {
+      "id": "aia_repeal_preserves_rights",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Rights, privileges, obligations and liabilities acquired, accrued or incurred are preserved.",
+      "boolean_inputs": [
+        "repealOrAmend",
+        "accruedRightPrivilegeObligationOrLiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealOrAmend"
+          },
+          {
+            "var": "accruedRightPrivilegeObligationOrLiability"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "7",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2)"
+    },
+    {
+      "id": "aia_repeal_preserves_penalties",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Incurred penalties, forfeitures and punishments are preserved.",
+      "boolean_inputs": [
+        "repealOrAmend",
+        "incurredPenaltyForfeitureOrPunishment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealOrAmend"
+          },
+          {
+            "var": "incurredPenaltyForfeitureOrPunishment"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "7",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2)"
+    },
+    {
+      "id": "aia_repeal_preserves_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Related investigations, proceedings and remedies may continue or be instituted as if the change had not occurred.",
+      "boolean_inputs": [
+        "repealOrAmend",
+        "relatedInvestigationProceedingOrRemedy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealOrAmend"
+          },
+          {
+            "var": "relatedInvestigationProceedingOrRemedy"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "7",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2)"
+    },
+    {
+      "id": "aia_repeal_extended_meaning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Repeal or amendment includes the listed extended forms.",
+      "boolean_inputs": [
+        "implied",
+        "expiryLapseCessation",
+        "abrogationLimitation",
+        "excludedApplication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "implied"
+          },
+          {
+            "var": "expiryLapseCessation"
+          },
+          {
+            "var": "abrogationLimitation"
+          },
+          {
+            "var": "excludedApplication"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "7",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (3)"
+    },
+    {
+      "id": "aia_repeal_part_meaning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A part includes a provision or words, figures, drawings or symbols.",
+      "boolean_inputs": [
+        "provision",
+        "wordsFiguresDrawingsOrSymbols"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "provision"
+          },
+          {
+            "var": "wordsFiguresDrawingsOrSymbols"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "7",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (4)"
+    },
+    {
+      "id": "aia_forms_substantial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Substantial compliance suffices where an Act prescribes a form.",
+      "boolean_inputs": [
+        "prescribedForm",
+        "substantialCompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedForm"
+          },
+          {
+            "var": "substantialCompliance"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "25C",
+      "provision_key": "v3:b6e49ac2e1e9f30365d69757349a7d9db4c7655505bd827a7af428e1382bb9c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "4df5ec15ab4cb453220d38523931f90f37eaf7c32cac10d374e63ff00e4d7369",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — General interpretation rules / section 25C Compliance with forms"
+    },
+    {
+      "id": "aia_service_natural",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Natural-person service may be personal or at the last known residence or business by leaving or prepaid post.",
+      "boolean_inputs": [
+        "serviceRequiredOrPermitted",
+        "naturalPerson",
+        "personalDelivery",
+        "leftAt",
+        "prepaidPost",
+        "lastKnownResidenceOrBusiness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "serviceRequiredOrPermitted"
+          },
+          {
+            "var": "naturalPerson"
+          },
+          {
+            "or": [
+              {
+                "var": "personalDelivery"
+              },
+              {
+                "and": [
+                  {
+                    "or": [
+                      {
+                        "var": "leftAt"
+                      },
+                      {
+                        "var": "prepaidPost"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "lastKnownResidenceOrBusiness"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "28A",
+      "provision_key": "v3:4d1fc3e6194f59c24cc25ebe0cebf7bb0f35004cb00d90034fc31558203f7523",
+      "extractor_version": 5,
+      "excerpt_sha256": "01f8f8527d7b9d06465628b125bd4750f0e3ac18e41c1eb7c83d594a3a5f83c1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Service of documents / section 28A Service of documents / subsection (1)"
+    },
+    {
+      "id": "aia_service_corporate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Corporate service may be left or prepaid posted to the specified office.",
+      "boolean_inputs": [
+        "serviceRequiredOrPermitted",
+        "bodyCorporate",
+        "leftAt",
+        "prepaidPost",
+        "headRegisteredOrPrincipalOffice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "serviceRequiredOrPermitted"
+          },
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "or": [
+              {
+                "var": "leftAt"
+              },
+              {
+                "var": "prepaidPost"
+              }
+            ]
+          },
+          {
+            "var": "headRegisteredOrPrincipalOffice"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "28A",
+      "provision_key": "v3:4d1fc3e6194f59c24cc25ebe0cebf7bb0f35004cb00d90034fc31558203f7523",
+      "extractor_version": 5,
+      "excerpt_sha256": "01f8f8527d7b9d06465628b125bd4750f0e3ac18e41c1eb7c83d594a3a5f83c1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Service of documents / section 28A Service of documents / subsection (1)"
+    },
+    {
+      "id": "aia_service_other_authority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not affect other service laws or court authorisation powers.",
+      "boolean_inputs": [
+        "otherLawAuthorises",
+        "courtAuthorises"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "otherLawAuthorises"
+          },
+          {
+            "var": "courtAuthorises"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "28A",
+      "provision_key": "v3:4d1fc3e6194f59c24cc25ebe0cebf7bb0f35004cb00d90034fc31558203f7523",
+      "extractor_version": 5,
+      "excerpt_sha256": "01f8f8527d7b9d06465628b125bd4750f0e3ac18e41c1eb7c83d594a3a5f83c1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Service of documents / section 28A Service of documents / subsection (2)"
+    },
+    {
+      "id": "aia_meeting_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 33B applies to a body established by an Act that requires or permits meetings.",
+      "boolean_inputs": [
+        "bodyEstablishedByAct",
+        "meetingsRequiredOrPermitted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyEstablishedByAct"
+          },
+          {
+            "var": "meetingsRequiredOrPermitted"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33B",
+      "provision_key": "v3:e427db55dd8bf8591b502215898ddb9a68c07229a466dab11aa9f9320e8f74fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc. / subsection (1)"
+    },
+    {
+      "id": "aia_meeting_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The body may permit participation by telephone, closed-circuit television or other communication means.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "bodyPermits",
+        "communicationMeans"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "bodyPermits"
+          },
+          {
+            "var": "communicationMeans"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33B",
+      "provision_key": "v3:e427db55dd8bf8591b502215898ddb9a68c07229a466dab11aa9f9320e8f74fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc. / subsection (2)"
+    },
+    {
+      "id": "aia_meeting_presence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member participating under subsection (2) is taken to be present and part of the quorum.",
+      "boolean_inputs": [
+        "participates",
+        "permissionUnderTwo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participates"
+          },
+          {
+            "var": "permissionUnderTwo"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33B",
+      "provision_key": "v3:e427db55dd8bf8591b502215898ddb9a68c07229a466dab11aa9f9320e8f74fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc. / subsection (3)"
+    },
+    {
+      "id": "aia_meeting_all_remote",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All participating members may use the specified means while permission is in effect.",
+      "boolean_inputs": [
+        "permissionInEffect"
+      ],
+      "formula": {
+        "var": "permissionInEffect"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33B",
+      "provision_key": "v3:e427db55dd8bf8591b502215898ddb9a68c07229a466dab11aa9f9320e8f74fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc. / subsection (4)"
+    },
+    {
+      "id": "aia_meeting_multiple_places",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A meeting with permission in effect may occur at multiple places simultaneously.",
+      "boolean_inputs": [
+        "permissionInEffect"
+      ],
+      "formula": {
+        "var": "permissionInEffect"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33B",
+      "provision_key": "v3:e427db55dd8bf8591b502215898ddb9a68c07229a466dab11aa9f9320e8f74fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "ecba5615ea46fa7bfe755da54f680b4711d3d10e355a86fb074a2a4972d6a448",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Powers, functions and duties / section 33B Participation in meetings by telephone etc. / subsection (5)"
+    },
+    {
+      "id": "aia_repeal_no_revival_existing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A repeal or amendment does not revive anything not in force or existing when the change takes effect.",
+      "boolean_inputs": [
+        "repealOrAmend",
+        "inForceOrExistingAtChange"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repealOrAmend"
+          },
+          {
+            "not": {
+              "var": "inForceOrExistingAtChange"
+            }
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "7",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2)"
     }
   ]
 }

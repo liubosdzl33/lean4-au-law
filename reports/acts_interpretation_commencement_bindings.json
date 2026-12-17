@@ -1,0 +1,475 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-3-whole.json",
+      "candidate_sha256": "49d6683724a649f5b3d777d27f5751c607376d51cbeb6d4d0986336fb59c5048",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:49ffb2b0737ef89bc582daf28a3531380242dcb56f63bcdd18271647625da87f",
+      "reviewed_rule": "aia_commencement_start_day",
+      "reviewed_formula_sha256": "8d91b936d534d1530290563e7858ee1021b8ebe7f8662aae1842669b7f714f4d",
+      "assumptions": "The expressed commencement and specified particular day refer to the same Act or provision.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-3a-1.json",
+      "candidate_sha256": "84e888a8ce12bb013733732ef9db6feea83c9740ac65e8907cf873e23b676e98",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+      "reviewed_rule": "aia_commencement_own_excluded",
+      "reviewed_formula_sha256": "73b85f1606d69d7852946fa20e0de28e505b741a33ec0d447b854a3a49f015f3",
+      "assumptions": "Own means the Act provides for commencement to the extent assessed.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-3a-2.json",
+      "candidate_sha256": "79400a0c697caab5b72ee11edfa0458f4a26b67f5d66ae6cbf7884fcdc207169",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+      "reviewed_rule": "aia_commencement_default",
+      "reviewed_formula_sha256": "6e439d8dca8144b439ce19587bbbdf6fc37f0f66a6c17df1f978c4d9fdd4fbc8",
+      "assumptions": "The candidate only tests the non-constitutional classification. It omits the own-commencement and date conditions.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "own": false,
+            "constitutional": false,
+            "date": false
+          },
+          "candidate_inputs": {
+            "act_not_constitutional": true
+          },
+          "reviewed_inputs": {
+            "ownCommencement": false,
+            "constitutionalAlteration": false,
+            "assentPlus28": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "own": true,
+            "constitutional": false,
+            "date": false
+          },
+          "candidate_inputs": {
+            "act_not_constitutional": true
+          },
+          "reviewed_inputs": {
+            "ownCommencement": true,
+            "constitutionalAlteration": false,
+            "assentPlus28": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "own": true,
+            "constitutional": false,
+            "date": true
+          },
+          "candidate_inputs": {
+            "act_not_constitutional": true
+          },
+          "reviewed_inputs": {
+            "ownCommencement": true,
+            "constitutionalAlteration": false,
+            "assentPlus28": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-3a-3.json",
+      "candidate_sha256": "b4500f352e8871425f24fb66cc1d8a987f28026d15209a436b7ed958819643d2",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:cc4cffe9e195940b220a61ce911a68a159b94f93dbd48b14d610afcfa0e44fbf",
+      "reviewed_rule": "aia_commencement_constitution",
+      "reviewed_formula_sha256": "3b8ab3851428749ab3f562178db2d2a9fcf67e52a4ba8c9d4209b27bfa4bfb98",
+      "assumptions": "Date means the assessed day is the assent day. The candidate does not restrict the Act to constitutional alterations or exclude own commencement.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "own": false,
+            "constitutional": false,
+            "date": true
+          },
+          "candidate_inputs": {
+            "royal_assent_received": true
+          },
+          "reviewed_inputs": {
+            "ownCommencement": false,
+            "constitutionalAlteration": false,
+            "assentDay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "own": true,
+            "constitutional": false,
+            "date": true
+          },
+          "candidate_inputs": {
+            "royal_assent_received": true
+          },
+          "reviewed_inputs": {
+            "ownCommencement": true,
+            "constitutionalAlteration": false,
+            "assentDay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "own": true,
+            "constitutional": true,
+            "date": true
+          },
+          "candidate_inputs": {
+            "royal_assent_received": true
+          },
+          "reviewed_inputs": {
+            "ownCommencement": true,
+            "constitutionalAlteration": true,
+            "assentDay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement_retry/aia-4-1.json",
+      "candidate_sha256": "185bf7e1143064f28082f1a1248bbdd0a8309754d0beb90a7180cbabd3a373af",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "reviewed_rule": "aia_early_power_scope",
+      "reviewed_formula_sha256": "766df4b6956803ba34466b0aa742cdc2507e85da8f0e890983a0121a45033284",
+      "assumptions": "Restrict to a later appointment or instrument power conferred through amendment. Other commencement route is absent.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-4-2.json",
+      "candidate_sha256": "8b1e8a28ac8fd92b5d1c0f171f9f640e43403dae7432edfb6fef0f1890c73b19",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:af0e0e8f92320dd29f88d6a2f0c1cb1a983f5cd63170c8185f53469f30e3ac62",
+      "reviewed_rule": "aia_early_power_exercise",
+      "reviewed_formula_sha256": "0ba28424c714a936e4eed906c7601ade3209ca81236e106a2a4052095ed852e7",
+      "assumptions": "The candidate expresses commencement occurrence, while the reviewed rule permits exercise before commencement for qualifying powers.",
+      "assignments": 4,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "scope": false,
+            "commenced": true
+          },
+          "candidate_inputs": {
+            "relevant_commencement_occurred": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": false,
+            "beforeStart": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "scope": true,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "relevant_commencement_occurred": false
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "beforeStart": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "scope": true,
+            "commenced": true
+          },
+          "candidate_inputs": {
+            "relevant_commencement_occurred": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "beforeStart": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-7-2.json",
+      "candidate_sha256": "f18d1661943719d1887d11ba0cf83d7502674f804908bfb1f6f1611ca2df56fc",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "reviewed_rule": "aia_repeal_preserves_rights",
+      "reviewed_formula_sha256": "9dfcb29e10c4e578b517a75e572eb50dbc82e8bad8e8105fb761bdaec7c73786",
+      "assumptions": "Restrict the protected matter to the acquired, accrued or incurred right category.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement_retry/aia-7-3.json",
+      "candidate_sha256": "be4d96bd86af616a9e436b6f9c07d591b38982f12596ee9153c5be5c2a809a0d",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:61dbef3d44e0fedf3c921e3c0298aedee3541759d89c1f08ce1320f143867959",
+      "reviewed_rule": "aia_repeal_extended_meaning",
+      "reviewed_formula_sha256": "375f11af53e590ec166b06c071e4ca149e25c71036a18df19e6bdcd4143b3dcb",
+      "assumptions": "Restrict to expiry, lapsing and cessation classifications. The candidate requires all three; the statute lists alternatives.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "expiry": false,
+            "lapsing": false,
+            "cessation": true
+          },
+          "candidate_inputs": {
+            "expiry_declared": false,
+            "lapsing_declared": false,
+            "cessation_declared": true
+          },
+          "reviewed_inputs": {
+            "implied": false,
+            "expiryLapseCessation": true,
+            "abrogationLimitation": false,
+            "excludedApplication": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "expiry": false,
+            "lapsing": true,
+            "cessation": false
+          },
+          "candidate_inputs": {
+            "expiry_declared": false,
+            "lapsing_declared": true,
+            "cessation_declared": false
+          },
+          "reviewed_inputs": {
+            "implied": false,
+            "expiryLapseCessation": true,
+            "abrogationLimitation": false,
+            "excludedApplication": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "expiry": false,
+            "lapsing": true,
+            "cessation": true
+          },
+          "candidate_inputs": {
+            "expiry_declared": false,
+            "lapsing_declared": true,
+            "cessation_declared": true
+          },
+          "reviewed_inputs": {
+            "implied": false,
+            "expiryLapseCessation": true,
+            "abrogationLimitation": false,
+            "excludedApplication": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "expiry": true,
+            "lapsing": false,
+            "cessation": false
+          },
+          "candidate_inputs": {
+            "expiry_declared": true,
+            "lapsing_declared": false,
+            "cessation_declared": false
+          },
+          "reviewed_inputs": {
+            "implied": false,
+            "expiryLapseCessation": true,
+            "abrogationLimitation": false,
+            "excludedApplication": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "expiry": true,
+            "lapsing": false,
+            "cessation": true
+          },
+          "candidate_inputs": {
+            "expiry_declared": true,
+            "lapsing_declared": false,
+            "cessation_declared": true
+          },
+          "reviewed_inputs": {
+            "implied": false,
+            "expiryLapseCessation": true,
+            "abrogationLimitation": false,
+            "excludedApplication": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "expiry": true,
+            "lapsing": true,
+            "cessation": false
+          },
+          "candidate_inputs": {
+            "expiry_declared": true,
+            "lapsing_declared": true,
+            "cessation_declared": false
+          },
+          "reviewed_inputs": {
+            "implied": false,
+            "expiryLapseCessation": true,
+            "abrogationLimitation": false,
+            "excludedApplication": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-25c-whole.json",
+      "candidate_sha256": "3b07427b2e643fff84da43252af2b024f445c17808b9c96d5aa74db92e9aec07",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:b6e49ac2e1e9f30365d69757349a7d9db4c7655505bd827a7af428e1382bb9c7",
+      "reviewed_rule": "aia_forms_substantial",
+      "reviewed_formula_sha256": "0adccb79305dd2e18b6c024cb1b46b849896d846a37bda2f8e306e65f1811473",
+      "assumptions": "The reviewed screen also requires substantial compliance. A prescribed form alone is insufficient.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "prescribed": true,
+            "substantial": false
+          },
+          "candidate_inputs": {
+            "form_prescribed": true
+          },
+          "reviewed_inputs": {
+            "prescribedForm": true,
+            "substantialCompliance": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-28a-1.json",
+      "candidate_sha256": "273f31d66dc9605d4832432da368878bf7e978b05cb8e8a4ca3e4467cbf76cd1",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:4d1fc3e6194f59c24cc25ebe0cebf7bb0f35004cb00d90034fc31558203f7523",
+      "reviewed_rule": "aia_service_natural",
+      "reviewed_formula_sha256": "920f6e4cd29c9332d7e83cb026a9366e30b694152460c202f1201e2df0736a8a",
+      "assumptions": "Restrict to prepaid postal service on a natural person. Assume address means the last known residence or business, and given means posted as a prepaid letter.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acts_interpretation_commencement/aia-33b-3.json",
+      "candidate_sha256": "02fc636e1ed1e46095cfa45029906e88ae9d4009ecb6376b74f4b02c73218778",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:e427db55dd8bf8591b502215898ddb9a68c07229a466dab11aa9f9320e8f74fe",
+      "reviewed_rule": "aia_meeting_presence",
+      "reviewed_formula_sha256": "438542b0180fdfdf9a7bb6311ff6b54b47a2a71f03e52acee35f2db6f759ef41",
+      "assumptions": "Permission means permission under subsection (2). The candidate omits actual participation.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "participates": false,
+            "permission": true
+          },
+          "candidate_inputs": {
+            "permission_granted": true
+          },
+          "reviewed_inputs": {
+            "participates": false,
+            "permissionUnderTwo": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "af95adc97ca1825b2098e2dce2a05e5275197b660264738f0d7c89827ac8725e"
+}

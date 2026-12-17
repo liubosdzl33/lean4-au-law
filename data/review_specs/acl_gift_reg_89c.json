@@ -1,0 +1,181 @@
+{
+  "source_key": "competition-and-consumer-regulations-2010",
+  "version_id": "F2026C01330",
+  "source_sha256": "25851a0bf798ee973726dd50a407580a41300f6e0eb6612433425c2ec5171b8d",
+  "provision": "89C",
+  "provision_key": "v3:807df665d8844b72f06f2f8a84be75b7fad7f477597341e543ae4be88bfdd47b",
+  "provision_sha256": "7d2d8b0de83aaf1490de7cb02b763acea4b407a3c46634deb28a883a93a263a7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "89C": {
+      "start": 0,
+      "end": 2885,
+      "sha256": "7d2d8b0de83aaf1490de7cb02b763acea4b407a3c46634deb28a883a93a263a7"
+    },
+    "89C(1)": {
+      "start": 199,
+      "end": 839,
+      "sha256": "4255ad9f600a61fc0c75460db0bf042d7c6588cf218a947fad4e15b6ea0193f0"
+    },
+    "89C(2)": {
+      "start": 840,
+      "end": 1677,
+      "sha256": "8d84d4aaeff005a7dc803773bfb48641a7d519bb6f96c64c02f189528e6fc331"
+    },
+    "89C(3)": {
+      "start": 1678,
+      "end": 2885,
+      "sha256": "f14cf70d48e0a37c0e0f76138640f2832f233acf47e5c414b96f466e332903db"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_gc_reg_period",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "onlyParticularGoodOrService",
+        "availableOnlySpecifiedPeriod",
+        "expiresAtPeriodEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onlyParticularGoodOrService"
+          },
+          {
+            "var": "availableOnlySpecifiedPeriod"
+          },
+          {
+            "var": "expiresAtPeriodEnd"
+          }
+        ]
+      },
+      "review_note": "The specified-period kind is exempt from section 99B and paragraph 99F(1)(b).",
+      "passage_ids": [
+        "89C(1)"
+      ]
+    },
+    {
+      "id": "acl_gc_reg_discount",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "onlyParticularGoodOrService",
+        "genuineDiscountReasonablePerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onlyParticularGoodOrService"
+          },
+          {
+            "var": "genuineDiscountReasonablePerson"
+          }
+        ]
+      },
+      "review_note": "A card for a particular good or service at a genuine discount is exempt from section 99B and paragraph 99F(1)(b).",
+      "passage_ids": [
+        "89C(1)"
+      ]
+    },
+    {
+      "id": "acl_gc_reg_promotion",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "temporaryPromotionToPurchaser",
+        "donatedPromotion",
+        "employeeReward",
+        "loyalty",
+        "exchangedSameExpiry"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "temporaryPromotionToPurchaser"
+          },
+          {
+            "var": "donatedPromotion"
+          },
+          {
+            "var": "employeeReward"
+          },
+          {
+            "var": "loyalty"
+          },
+          {
+            "var": "exchangedSameExpiry"
+          }
+        ]
+      },
+      "review_note": "The listed supply circumstances exempt section 99B and paragraph 99F(1)(b).",
+      "passage_ids": [
+        "89C(2)"
+      ]
+    },
+    {
+      "id": "acl_gc_reg_second_hand",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "trade",
+        "earlierTradeSupply",
+        "secondHand",
+        "cannotVaryExpiry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "earlierTradeSupply"
+          },
+          {
+            "var": "secondHand"
+          },
+          {
+            "var": "cannotVaryExpiry"
+          }
+        ]
+      },
+      "review_note": "A second-hand supply satisfying all conditions is outside Subdivision B.",
+      "passage_ids": [
+        "89C(3)"
+      ]
+    },
+    {
+      "id": "acl_gc_reg_recipient",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "registeredWelfareEntity",
+        "department",
+        "agencyNotWhollyOrPrimarilyCommercial",
+        "localGovernmentBody"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "registeredWelfareEntity"
+          },
+          {
+            "var": "department"
+          },
+          {
+            "var": "agencyNotWhollyOrPrimarilyCommercial"
+          },
+          {
+            "var": "localGovernmentBody"
+          }
+        ]
+      },
+      "review_note": "Supplies to specified welfare or government recipients are outside Subdivision B.",
+      "passage_ids": [
+        "89C(3)"
+      ]
+    }
+  ]
+}

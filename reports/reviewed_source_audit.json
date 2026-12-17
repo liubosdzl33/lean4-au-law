@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-12-17T17:32:49.929322+00:00",
-  "ledger_sha256": "8dcd1bd6ae538b92be10ad1555ac623d1560d09c4f503c61f60f07675bb2675d",
+  "created_at_utc": "2026-12-17T17:40:07.625883+00:00",
+  "ledger_sha256": "f4a2865955d61d421d8b129e4c2c461bce3dd98a92e15ca3186a58d8ea6ab25c",
   "manifest_sha256": "13ef6ef6959b8066fe021351d6e249bc95d8676806b8df004ec8528cfc9470e2",
   "checked_in_lean_sha256": "686a8b89a993d2586eedbaccc6a5a8d6858527562c3ccc3fc689aa86a6867b59",
   "checked_in_module_sha256": {
@@ -8,8 +8,8 @@
     "Reviewed/SourceActsInterpretationAct1901.lean": "06332ec5dd281e8a2af82081262ec1f2e08ca4279652d10320b798a487a1a4ff",
     "Reviewed/SourceBankingAct1959.lean": "3591cfa65cc2d157deec048a240ed52561b117bb4b35247cdbc134bbd4913818",
     "Reviewed/SourceCommonwealthOfAustraliaConstitutionAct.lean": "2a8efd9e04465c2d85d799d32da49c19fa6294d3e13698bf2656ac1053fc0187",
-    "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "8f784a9ab39238dfa62f7e9345b1d39ae5af7af5d889b16ae4e175ae347ebb25",
-    "Reviewed/SourceCompetitionConsumerAct2010.lean": "803e4b1838520ee31e31a648d96b0335d64a777e1a970707cebcf563e6524afa",
+    "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "bb37e2eedc6bd5bbd08a3129f11e64d7b68c3dd5e5fbccbdaadab202739eb5b2",
+    "Reviewed/SourceCompetitionConsumerAct2010.lean": "175ea42a4ee78e8b2efc49322a5b4a3acb99cde0ae95124c983e2592d064a395",
     "Reviewed/SourceCorporationsAct2001.lean": "19eedee004e40e20ff9d6a8a555b775caf5d922f0ff4c8e836dec8bc6282103b",
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
     "Reviewed/SourceCriminalCodeAct1995.lean": "b75227257ecc5a2f857ed205595d67b2e741aac90ab6b5dc384759e8dae63c1f",
@@ -27,8 +27,8 @@
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
     "ReviewedRules.lean": "686a8b89a993d2586eedbaccc6a5a8d6858527562c3ccc3fc689aa86a6867b59"
   },
-  "rule_count": 4442,
-  "title_section_pairs": 1231,
+  "rule_count": 4462,
+  "title_section_pairs": 1240,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -138,6 +138,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 42.921,
+  "elapsed_seconds": 42.968,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

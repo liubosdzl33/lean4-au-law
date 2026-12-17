@@ -1,0 +1,89 @@
+{
+  "source_key": "competition-and-consumer-regulations-2010",
+  "version_id": "F2026C01330",
+  "source_sha256": "25851a0bf798ee973726dd50a407580a41300f6e0eb6612433425c2ec5171b8d",
+  "provision": "89A",
+  "provision_key": "v3:842fc04001b2043d6b8c145df3672fbdb4a21896b10e60b34912c4cd7fd8e540",
+  "provision_sha256": "0b23a330c60a121073bab83861c142b1aff447b35a1e954a2963f4e6b50db524",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "89A": {
+      "start": 0,
+      "end": 507,
+      "sha256": "0b23a330c60a121073bab83861c142b1aff447b35a1e954a2963f4e6b50db524"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_gc_reg_reloadable",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "redeemable",
+        "canIncreaseAfterSupply",
+        "onlyReversalOrError"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "redeemable"
+              },
+              {
+                "var": "canIncreaseAfterSupply"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "onlyReversalOrError"
+            }
+          }
+        ]
+      },
+      "review_note": "A redeemable article whose value can increase after supply is excluded unless increases are only payment reversals or error corrections.",
+      "passage_ids": [
+        "89A"
+      ]
+    },
+    {
+      "id": "acl_gc_reg_utilities",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "electricity",
+        "gas",
+        "telecommunications",
+        "otherRedemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "electricity"
+              },
+              {
+                "var": "gas"
+              },
+              {
+                "var": "telecommunications"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "otherRedemption"
+            }
+          }
+        ]
+      },
+      "review_note": "Articles only redeemable for one or more of electricity, gas or telecommunications are excluded.",
+      "passage_ids": [
+        "89A"
+      ]
+    }
+  ]
+}

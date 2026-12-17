@@ -1,0 +1,85 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "99D",
+  "provision_key": "v3:f32b06dcd373e39d8d8686619b5d31673ae136ac2a2279d1c0729f8c0d3fa350",
+  "provision_sha256": "1d4244b95827fa88b9aab7268c3680e8ee6d8231986ea031a0fe7e24a126bdc2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "99D": {
+      "start": 0,
+      "end": 542,
+      "sha256": "1d4244b95827fa88b9aab7268c3680e8ee6d8231986ea031a0fe7e24a126bdc2"
+    },
+    "99D(1)": {
+      "start": 57,
+      "end": 361,
+      "sha256": "58dc7d2cd1305654be9ed7093a5c31caa12dd82c44895aaa67b0740f81c4db30"
+    },
+    "99D(2)": {
+      "start": 362,
+      "end": 542,
+      "sha256": "ad4c0df1d02547bd3c446b273ace3cd653b48a6ad4acb8c47385c34914b3a0d4"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_gc_fee_terms",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "trade",
+        "giftCard",
+        "consumer",
+        "termsAllowOrRequirePostFee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "giftCard"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "termsAllowOrRequirePostFee"
+          }
+        ]
+      },
+      "review_note": "A trade supply to a consumer is prohibited where terms allow or require a post-supply fee.",
+      "passage_ids": [
+        "99D(1)"
+      ]
+    },
+    {
+      "id": "acl_gc_post_fee",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "payableAfterConsumerSupply",
+        "excludedByRegulation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payableAfterConsumerSupply"
+          },
+          {
+            "not": {
+              "var": "excludedByRegulation"
+            }
+          }
+        ]
+      },
+      "review_note": "A fee payable after supply is a post-supply fee unless of a kind specified by regulation.",
+      "passage_ids": [
+        "99D(2)"
+      ]
+    }
+  ]
+}

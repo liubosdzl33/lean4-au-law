@@ -38,6 +38,8 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check consumer gift-card source links
+        run: python3 tools/check_review_spec_links.py data/review_specs/acl_gift_*.json
       - name: Check Commonwealth interpretation links
         run: python3 tools/check_review_spec_links.py data/review_specs/aia_15*.json
       - name: Check income tax classification and deduction links

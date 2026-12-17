@@ -1,0 +1,88 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "99F",
+  "provision_key": "v3:987b262213061165f6dc93c7cd7f79c6fa9844e7d57a8fc92d864b363b552e8a",
+  "provision_sha256": "938c9eec4adc3665fd5facb504bed2837b1006e24a53ade887167685416caaf3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "99F": {
+      "start": 0,
+      "end": 994,
+      "sha256": "938c9eec4adc3665fd5facb504bed2837b1006e24a53ade887167685416caaf3"
+    },
+    "99F(1)": {
+      "start": 51,
+      "end": 436,
+      "sha256": "3384d0abba39684645ac4570f6432ec6d8e943ce33a63ba7b992045b0eda63d6"
+    },
+    "99F(2)": {
+      "start": 437,
+      "end": 740,
+      "sha256": "3e43451da0cf8765e51a83d48531d9d314223543146635ac6372013927e462b3"
+    },
+    "99F(3)": {
+      "start": 741,
+      "end": 994,
+      "sha256": "025ad023fd3cad05307756f8ba75d1813394a818b45f79f4c09ddc9ca3932203"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_gc_void_term",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "allowsOrRequiresPostFee",
+        "reducesPeriod",
+        "endsBeforeThreeYears"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "allowsOrRequiresPostFee"
+          },
+          {
+            "and": [
+              {
+                "var": "reducesPeriod"
+              },
+              {
+                "var": "endsBeforeThreeYears"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A term is void if it has or purports to have the effect of allowing a post-supply fee or reducing expiry to before three years.",
+      "passage_ids": [
+        "99F(1)"
+      ]
+    },
+    {
+      "id": "acl_gc_supplier_terms",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "supplier",
+        "includesOrPurportsVoidTerm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplier"
+          },
+          {
+            "var": "includesOrPurportsVoidTerm"
+          }
+        ]
+      },
+      "review_note": "The supplier must ensure terms do not include or purport to include a term void under subsection (1).",
+      "passage_ids": [
+        "99F(2)"
+      ]
+    }
+  ]
+}

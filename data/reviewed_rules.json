@@ -147735,6 +147735,676 @@
       "excerpt_sha256": "e5e7164343891452a7e79457acb5cd8240e926742a5984db172ac301fe1af5b2",
       "reviewed_on": "2026-12-18",
       "locator": "Part 5 — General interpretation rules / section 15B Application of Acts in coastal sea / subsection (4)"
+    },
+    {
+      "id": "acl_gc_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A commonly known gift card or voucher redeemable for goods or services, or a prescribed kind, is included unless excluded by regulation.",
+      "boolean_inputs": [
+        "commonGiftKind",
+        "redeemable",
+        "prescribedKind",
+        "excludedKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "commonGiftKind"
+                  },
+                  {
+                    "var": "redeemable"
+                  }
+                ]
+              },
+              {
+                "var": "prescribedKind"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "excludedKind"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99A",
+      "provision_key": "v3:8b99fe4fcafd36837353357a43e6ac68cd3f34dd5e5cbd921e31fc8aa132c84e",
+      "extractor_version": 5,
+      "excerpt_sha256": "d557edd94391549ce06d7fd9574877d46cd01bd1b4505a669f6dd9827bc32c93",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 99A Meaning of gift card"
+    },
+    {
+      "id": "acl_gc_short_supply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Supply in trade or commerce to a consumer with expiry earlier than three years is prohibited.",
+      "boolean_inputs": [
+        "trade",
+        "giftCard",
+        "consumer",
+        "expiresEarly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "giftCard"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "expiresEarly"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99B",
+      "provision_key": "v3:335c726a52a401745bfe43b2b640249ba6aa81b31f81f6733fa5262604e0a585",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4ab260f2a4ece90e29c01e6e88ea1c0fb949ee305f09872681a2f13cb69643a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99B Gift cards to be redeemable for at least 3 years / subsection (1)"
+    },
+    {
+      "id": "acl_gc_deemed_expiry",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a qualifying supply with early expiry, the expiry day is deemed to be three years after supply. Subsection (3) preserves liability.",
+      "boolean_inputs": [
+        "trade",
+        "giftCard",
+        "consumer",
+        "expiresEarly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "giftCard"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "expiresEarly"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99B",
+      "provision_key": "v3:335c726a52a401745bfe43b2b640249ba6aa81b31f81f6733fa5262604e0a585",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4ab260f2a4ece90e29c01e6e88ea1c0fb949ee305f09872681a2f13cb69643a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99B Gift cards to be redeemable for at least 3 years / subsection (2)"
+    },
+    {
+      "id": "acl_gc_display",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A trade supply to a consumer is prohibited if none of the five specified forms of expiry information appears prominently.",
+      "boolean_inputs": [
+        "trade",
+        "giftCard",
+        "consumer",
+        "expiryDate",
+        "monthYear",
+        "supplyDatePeriod",
+        "supplyMonthPeriod",
+        "noExpiry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "trade"
+              },
+              {
+                "var": "giftCard"
+              },
+              {
+                "var": "consumer"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "expiryDate"
+                },
+                {
+                  "var": "monthYear"
+                },
+                {
+                  "var": "supplyDatePeriod"
+                },
+                {
+                  "var": "supplyMonthPeriod"
+                },
+                {
+                  "var": "noExpiry"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99C",
+      "provision_key": "v3:73c26d4d70c85db4f8b8d5802f5bea43b6d25246a0b8081f695b67bab320725a",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ebbd003b82a1ffac23ffadcc59207d80d555d8a4e96915b7576b39b12ed675c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99C When gift card ceases to be redeemable to appear prominently on gift card"
+    },
+    {
+      "id": "acl_gc_fee_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A trade supply to a consumer is prohibited where terms allow or require a post-supply fee.",
+      "boolean_inputs": [
+        "trade",
+        "giftCard",
+        "consumer",
+        "termsAllowOrRequirePostFee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "giftCard"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "termsAllowOrRequirePostFee"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99D",
+      "provision_key": "v3:f32b06dcd373e39d8d8686619b5d31673ae136ac2a2279d1c0729f8c0d3fa350",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d4244b95827fa88b9aab7268c3680e8ee6d8231986ea031a0fe7e24a126bdc2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99D Terms and conditions not to allow post ‑ supply fees / subsection (1)"
+    },
+    {
+      "id": "acl_gc_post_fee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A fee payable after supply is a post-supply fee unless of a kind specified by regulation.",
+      "boolean_inputs": [
+        "payableAfterConsumerSupply",
+        "excludedByRegulation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payableAfterConsumerSupply"
+          },
+          {
+            "not": {
+              "var": "excludedByRegulation"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99D",
+      "provision_key": "v3:f32b06dcd373e39d8d8686619b5d31673ae136ac2a2279d1c0729f8c0d3fa350",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d4244b95827fa88b9aab7268c3680e8ee6d8231986ea031a0fe7e24a126bdc2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99D Terms and conditions not to allow post ‑ supply fees / subsection (2)"
+    },
+    {
+      "id": "acl_gc_fee_demand",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person in trade or commerce must not demand or receive a post-supply fee.",
+      "boolean_inputs": [
+        "trade",
+        "postSupplyFee",
+        "demand",
+        "receive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "postSupplyFee"
+          },
+          {
+            "or": [
+              {
+                "var": "demand"
+              },
+              {
+                "var": "receive"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99E",
+      "provision_key": "v3:00085c17dca614d60aeb80e5b56b9289e7c0f24f487a3324afd21c82718efb1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "f850962d75371a697f781b0c3972208e39305618ef828448206f313e78138bc6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99E Post ‑ supply fees not to be demanded or received"
+    },
+    {
+      "id": "acl_gc_void_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term is void if it has or purports to have the effect of allowing a post-supply fee or reducing expiry to before three years.",
+      "boolean_inputs": [
+        "allowsOrRequiresPostFee",
+        "reducesPeriod",
+        "endsBeforeThreeYears"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "allowsOrRequiresPostFee"
+          },
+          {
+            "and": [
+              {
+                "var": "reducesPeriod"
+              },
+              {
+                "var": "endsBeforeThreeYears"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99F",
+      "provision_key": "v3:987b262213061165f6dc93c7cd7f79c6fa9844e7d57a8fc92d864b363b552e8a",
+      "extractor_version": 5,
+      "excerpt_sha256": "938c9eec4adc3665fd5facb504bed2837b1006e24a53ade887167685416caaf3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99F Certain terms and conditions of gift card void / subsection (1)"
+    },
+    {
+      "id": "acl_gc_supplier_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier must ensure terms do not include or purport to include a term void under subsection (1).",
+      "boolean_inputs": [
+        "supplier",
+        "includesOrPurportsVoidTerm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplier"
+          },
+          {
+            "var": "includesOrPurportsVoidTerm"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99F",
+      "provision_key": "v3:987b262213061165f6dc93c7cd7f79c6fa9844e7d57a8fc92d864b363b552e8a",
+      "extractor_version": 5,
+      "excerpt_sha256": "938c9eec4adc3665fd5facb504bed2837b1006e24a53ade887167685416caaf3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99F Certain terms and conditions of gift card void / subsection (2)"
+    },
+    {
+      "id": "acl_gc_reg_reloadable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A redeemable article whose value can increase after supply is excluded unless increases are only payment reversals or error corrections.",
+      "boolean_inputs": [
+        "redeemable",
+        "canIncreaseAfterSupply",
+        "onlyReversalOrError"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "redeemable"
+              },
+              {
+                "var": "canIncreaseAfterSupply"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "onlyReversalOrError"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89A",
+      "provision_key": "v3:842fc04001b2043d6b8c145df3672fbdb4a21896b10e60b34912c4cd7fd8e540",
+      "extractor_version": 5,
+      "excerpt_sha256": "0b23a330c60a121073bab83861c142b1aff447b35a1e954a2963f4e6b50db524",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89A Gift cards"
+    },
+    {
+      "id": "acl_gc_reg_utilities",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Articles only redeemable for one or more of electricity, gas or telecommunications are excluded.",
+      "boolean_inputs": [
+        "electricity",
+        "gas",
+        "telecommunications",
+        "otherRedemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "electricity"
+              },
+              {
+                "var": "gas"
+              },
+              {
+                "var": "telecommunications"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "otherRedemption"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89A",
+      "provision_key": "v3:842fc04001b2043d6b8c145df3672fbdb4a21896b10e60b34912c4cd7fd8e540",
+      "extractor_version": 5,
+      "excerpt_sha256": "0b23a330c60a121073bab83861c142b1aff447b35a1e954a2963f4e6b50db524",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89A Gift cards"
+    },
+    {
+      "id": "acl_gc_reg_booking",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Booking fees the same or substantially the same as with another payment method are excluded.",
+      "boolean_inputs": [
+        "bookingFee",
+        "sameOrSubstantiallySameOtherPayment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bookingFee"
+          },
+          {
+            "var": "sameOrSubstantiallySameOtherPayment"
+          }
+        ]
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89B",
+      "provision_key": "v3:174b967c342ea8ed0088fa621df0847fc03726595bd67eb1ba8e80434f87074d",
+      "extractor_version": 5,
+      "excerpt_sha256": "c279d64f5dea6b9f8ae3e5bd1f97a5f22b8754740cb63cb425fdb1daaf0e019a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89B Gift cards—fees or charges that are not post ‑ supply fees and charges"
+    },
+    {
+      "id": "acl_gc_reg_currency",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Currency exchange fees are excluded.",
+      "boolean_inputs": [
+        "currencyExchangeFee"
+      ],
+      "formula": {
+        "var": "currencyExchangeFee"
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89B",
+      "provision_key": "v3:174b967c342ea8ed0088fa621df0847fc03726595bd67eb1ba8e80434f87074d",
+      "extractor_version": 5,
+      "excerpt_sha256": "c279d64f5dea6b9f8ae3e5bd1f97a5f22b8754740cb63cb425fdb1daaf0e019a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89B Gift cards—fees or charges that are not post ‑ supply fees and charges"
+    },
+    {
+      "id": "acl_gc_reg_reissue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Fees for reissuing a lost, stolen or damaged card are excluded.",
+      "boolean_inputs": [
+        "reissue",
+        "lost",
+        "stolen",
+        "damaged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reissue"
+          },
+          {
+            "or": [
+              {
+                "var": "lost"
+              },
+              {
+                "var": "stolen"
+              },
+              {
+                "var": "damaged"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89B",
+      "provision_key": "v3:174b967c342ea8ed0088fa621df0847fc03726595bd67eb1ba8e80434f87074d",
+      "extractor_version": 5,
+      "excerpt_sha256": "c279d64f5dea6b9f8ae3e5bd1f97a5f22b8754740cb63cb425fdb1daaf0e019a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89B Gift cards—fees or charges that are not post ‑ supply fees and charges"
+    },
+    {
+      "id": "acl_gc_reg_surcharge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A payment surcharge within section 55A is excluded.",
+      "boolean_inputs": [
+        "paymentSurchargeUnder55A"
+      ],
+      "formula": {
+        "var": "paymentSurchargeUnder55A"
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89B",
+      "provision_key": "v3:174b967c342ea8ed0088fa621df0847fc03726595bd67eb1ba8e80434f87074d",
+      "extractor_version": 5,
+      "excerpt_sha256": "c279d64f5dea6b9f8ae3e5bd1f97a5f22b8754740cb63cb425fdb1daaf0e019a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89B Gift cards—fees or charges that are not post ‑ supply fees and charges"
+    },
+    {
+      "id": "acl_gc_reg_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified-period kind is exempt from section 99B and paragraph 99F(1)(b).",
+      "boolean_inputs": [
+        "onlyParticularGoodOrService",
+        "availableOnlySpecifiedPeriod",
+        "expiresAtPeriodEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onlyParticularGoodOrService"
+          },
+          {
+            "var": "availableOnlySpecifiedPeriod"
+          },
+          {
+            "var": "expiresAtPeriodEnd"
+          }
+        ]
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89C",
+      "provision_key": "v3:807df665d8844b72f06f2f8a84be75b7fad7f477597341e543ae4be88bfdd47b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d2d8b0de83aaf1490de7cb02b763acea4b407a3c46634deb28a883a93a263a7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89C Application of Division 3A of Part 3 ‑ 2 of the Australian Consumer Law to gift cards / subsection (1)"
+    },
+    {
+      "id": "acl_gc_reg_discount",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A card for a particular good or service at a genuine discount is exempt from section 99B and paragraph 99F(1)(b).",
+      "boolean_inputs": [
+        "onlyParticularGoodOrService",
+        "genuineDiscountReasonablePerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onlyParticularGoodOrService"
+          },
+          {
+            "var": "genuineDiscountReasonablePerson"
+          }
+        ]
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89C",
+      "provision_key": "v3:807df665d8844b72f06f2f8a84be75b7fad7f477597341e543ae4be88bfdd47b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d2d8b0de83aaf1490de7cb02b763acea4b407a3c46634deb28a883a93a263a7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89C Application of Division 3A of Part 3 ‑ 2 of the Australian Consumer Law to gift cards / subsection (1)"
+    },
+    {
+      "id": "acl_gc_reg_promotion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed supply circumstances exempt section 99B and paragraph 99F(1)(b).",
+      "boolean_inputs": [
+        "temporaryPromotionToPurchaser",
+        "donatedPromotion",
+        "employeeReward",
+        "loyalty",
+        "exchangedSameExpiry"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "temporaryPromotionToPurchaser"
+          },
+          {
+            "var": "donatedPromotion"
+          },
+          {
+            "var": "employeeReward"
+          },
+          {
+            "var": "loyalty"
+          },
+          {
+            "var": "exchangedSameExpiry"
+          }
+        ]
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89C",
+      "provision_key": "v3:807df665d8844b72f06f2f8a84be75b7fad7f477597341e543ae4be88bfdd47b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d2d8b0de83aaf1490de7cb02b763acea4b407a3c46634deb28a883a93a263a7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89C Application of Division 3A of Part 3 ‑ 2 of the Australian Consumer Law to gift cards / subsection (2)"
+    },
+    {
+      "id": "acl_gc_reg_second_hand",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A second-hand supply satisfying all conditions is outside Subdivision B.",
+      "boolean_inputs": [
+        "trade",
+        "earlierTradeSupply",
+        "secondHand",
+        "cannotVaryExpiry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "earlierTradeSupply"
+          },
+          {
+            "var": "secondHand"
+          },
+          {
+            "var": "cannotVaryExpiry"
+          }
+        ]
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89C",
+      "provision_key": "v3:807df665d8844b72f06f2f8a84be75b7fad7f477597341e543ae4be88bfdd47b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d2d8b0de83aaf1490de7cb02b763acea4b407a3c46634deb28a883a93a263a7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89C Application of Division 3A of Part 3 ‑ 2 of the Australian Consumer Law to gift cards / subsection (3)"
+    },
+    {
+      "id": "acl_gc_reg_recipient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Supplies to specified welfare or government recipients are outside Subdivision B.",
+      "boolean_inputs": [
+        "registeredWelfareEntity",
+        "department",
+        "agencyNotWhollyOrPrimarilyCommercial",
+        "localGovernmentBody"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "registeredWelfareEntity"
+          },
+          {
+            "var": "department"
+          },
+          {
+            "var": "agencyNotWhollyOrPrimarilyCommercial"
+          },
+          {
+            "var": "localGovernmentBody"
+          }
+        ]
+      },
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "89C",
+      "provision_key": "v3:807df665d8844b72f06f2f8a84be75b7fad7f477597341e543ae4be88bfdd47b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d2d8b0de83aaf1490de7cb02b763acea4b407a3c46634deb28a883a93a263a7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — Australian Consumer Law / section 89C Application of Division 3A of Part 3 ‑ 2 of the Australian Consumer Law to gift cards / subsection (3)"
     }
   ]
 }

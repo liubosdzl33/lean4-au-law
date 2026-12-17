@@ -1,0 +1,54 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "99E",
+  "provision_key": "v3:00085c17dca614d60aeb80e5b56b9289e7c0f24f487a3324afd21c82718efb1e",
+  "provision_sha256": "f850962d75371a697f781b0c3972208e39305618ef828448206f313e78138bc6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "99E": {
+      "start": 0,
+      "end": 252,
+      "sha256": "f850962d75371a697f781b0c3972208e39305618ef828448206f313e78138bc6"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_gc_fee_demand",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "trade",
+        "postSupplyFee",
+        "demand",
+        "receive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "postSupplyFee"
+          },
+          {
+            "or": [
+              {
+                "var": "demand"
+              },
+              {
+                "var": "receive"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A person in trade or commerce must not demand or receive a post-supply fee.",
+      "passage_ids": [
+        "99E"
+      ]
+    }
+  ]
+}

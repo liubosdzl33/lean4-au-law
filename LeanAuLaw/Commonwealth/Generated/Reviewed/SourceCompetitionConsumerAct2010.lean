@@ -7798,6 +7798,219 @@ theorem acl_rem_contract_exception_depends_on_term_referred_to_276a_4 :
 theorem acl_rem_contract_exception_rejecting_assignment :
     acl_rem_contract_exception false = false := rfl
 
+/- Reviewed on 2026-12-18. A commonly known gift card or voucher redeemable for goods or services, or a prescribed kind, is included unless excluded by regulation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 99A Meaning of gift card.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d557edd94391549ce06d7fd9574877d46cd01bd1b4505a669f6dd9827bc32c93. -/
+def acl_gc_definition (commonGiftKind redeemable prescribedKind excludedKind : Bool) : Bool :=
+  (((commonGiftKind && redeemable) || prescribedKind) && (!excludedKind))
+theorem acl_gc_definition_satisfying_assignment :
+    acl_gc_definition false false true false = true := rfl
+theorem acl_gc_definition_depends_on_commonGiftKind :
+    (acl_gc_definition false true false false = false) ∧
+      acl_gc_definition true true false false = true := by constructor <;> rfl
+theorem acl_gc_definition_depends_on_redeemable :
+    (acl_gc_definition true false false false = false) ∧
+      acl_gc_definition true true false false = true := by constructor <;> rfl
+theorem acl_gc_definition_depends_on_prescribedKind :
+    (acl_gc_definition false false false false = false) ∧
+      acl_gc_definition false false true false = true := by constructor <;> rfl
+theorem acl_gc_definition_depends_on_excludedKind :
+    (acl_gc_definition false false true false = true) ∧
+      acl_gc_definition false false true true = false := by constructor <;> rfl
+theorem acl_gc_definition_rejecting_assignment :
+    acl_gc_definition false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Supply in trade or commerce to a consumer with expiry earlier than three years is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99B Gift cards to be redeemable for at least 3 years / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d4ab260f2a4ece90e29c01e6e88ea1c0fb949ee305f09872681a2f13cb69643a. -/
+def acl_gc_short_supply (trade giftCard consumer expiresEarly : Bool) : Bool :=
+  (trade && giftCard && consumer && expiresEarly)
+theorem acl_gc_short_supply_satisfying_assignment :
+    acl_gc_short_supply true true true true = true := rfl
+theorem acl_gc_short_supply_depends_on_trade :
+    (acl_gc_short_supply false true true true = false) ∧
+      acl_gc_short_supply true true true true = true := by constructor <;> rfl
+theorem acl_gc_short_supply_depends_on_giftCard :
+    (acl_gc_short_supply true false true true = false) ∧
+      acl_gc_short_supply true true true true = true := by constructor <;> rfl
+theorem acl_gc_short_supply_depends_on_consumer :
+    (acl_gc_short_supply true true false true = false) ∧
+      acl_gc_short_supply true true true true = true := by constructor <;> rfl
+theorem acl_gc_short_supply_depends_on_expiresEarly :
+    (acl_gc_short_supply true true true false = false) ∧
+      acl_gc_short_supply true true true true = true := by constructor <;> rfl
+theorem acl_gc_short_supply_rejecting_assignment :
+    acl_gc_short_supply false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a qualifying supply with early expiry, the expiry day is deemed to be three years after supply. Subsection (3) preserves liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99B Gift cards to be redeemable for at least 3 years / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d4ab260f2a4ece90e29c01e6e88ea1c0fb949ee305f09872681a2f13cb69643a. -/
+def acl_gc_deemed_expiry (trade giftCard consumer expiresEarly : Bool) : Bool :=
+  (trade && giftCard && consumer && expiresEarly)
+theorem acl_gc_deemed_expiry_satisfying_assignment :
+    acl_gc_deemed_expiry true true true true = true := rfl
+theorem acl_gc_deemed_expiry_depends_on_trade :
+    (acl_gc_deemed_expiry false true true true = false) ∧
+      acl_gc_deemed_expiry true true true true = true := by constructor <;> rfl
+theorem acl_gc_deemed_expiry_depends_on_giftCard :
+    (acl_gc_deemed_expiry true false true true = false) ∧
+      acl_gc_deemed_expiry true true true true = true := by constructor <;> rfl
+theorem acl_gc_deemed_expiry_depends_on_consumer :
+    (acl_gc_deemed_expiry true true false true = false) ∧
+      acl_gc_deemed_expiry true true true true = true := by constructor <;> rfl
+theorem acl_gc_deemed_expiry_depends_on_expiresEarly :
+    (acl_gc_deemed_expiry true true true false = false) ∧
+      acl_gc_deemed_expiry true true true true = true := by constructor <;> rfl
+theorem acl_gc_deemed_expiry_rejecting_assignment :
+    acl_gc_deemed_expiry false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A trade supply to a consumer is prohibited if none of the five specified forms of expiry information appears prominently.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99C When gift card ceases to be redeemable to appear prominently on gift card.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8ebbd003b82a1ffac23ffadcc59207d80d555d8a4e96915b7576b39b12ed675c. -/
+def acl_gc_display (trade giftCard consumer expiryDate monthYear supplyDatePeriod supplyMonthPeriod noExpiry : Bool) : Bool :=
+  ((trade && giftCard && consumer) && (!(expiryDate || monthYear || supplyDatePeriod || supplyMonthPeriod || noExpiry)))
+theorem acl_gc_display_satisfying_assignment :
+    acl_gc_display true true true false false false false false = true := rfl
+theorem acl_gc_display_depends_on_trade :
+    (acl_gc_display false true true false false false false false = false) ∧
+      acl_gc_display true true true false false false false false = true := by constructor <;> rfl
+theorem acl_gc_display_depends_on_giftCard :
+    (acl_gc_display true false true false false false false false = false) ∧
+      acl_gc_display true true true false false false false false = true := by constructor <;> rfl
+theorem acl_gc_display_depends_on_consumer :
+    (acl_gc_display true true false false false false false false = false) ∧
+      acl_gc_display true true true false false false false false = true := by constructor <;> rfl
+theorem acl_gc_display_depends_on_expiryDate :
+    (acl_gc_display true true true false false false false false = true) ∧
+      acl_gc_display true true true true false false false false = false := by constructor <;> rfl
+theorem acl_gc_display_depends_on_monthYear :
+    (acl_gc_display true true true false false false false false = true) ∧
+      acl_gc_display true true true false true false false false = false := by constructor <;> rfl
+theorem acl_gc_display_depends_on_supplyDatePeriod :
+    (acl_gc_display true true true false false false false false = true) ∧
+      acl_gc_display true true true false false true false false = false := by constructor <;> rfl
+theorem acl_gc_display_depends_on_supplyMonthPeriod :
+    (acl_gc_display true true true false false false false false = true) ∧
+      acl_gc_display true true true false false false true false = false := by constructor <;> rfl
+theorem acl_gc_display_depends_on_noExpiry :
+    (acl_gc_display true true true false false false false false = true) ∧
+      acl_gc_display true true true false false false false true = false := by constructor <;> rfl
+theorem acl_gc_display_rejecting_assignment :
+    acl_gc_display false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A trade supply to a consumer is prohibited where terms allow or require a post-supply fee.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99D Terms and conditions not to allow post ‑ supply fees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1d4244b95827fa88b9aab7268c3680e8ee6d8231986ea031a0fe7e24a126bdc2. -/
+def acl_gc_fee_terms (trade giftCard consumer termsAllowOrRequirePostFee : Bool) : Bool :=
+  (trade && giftCard && consumer && termsAllowOrRequirePostFee)
+theorem acl_gc_fee_terms_satisfying_assignment :
+    acl_gc_fee_terms true true true true = true := rfl
+theorem acl_gc_fee_terms_depends_on_trade :
+    (acl_gc_fee_terms false true true true = false) ∧
+      acl_gc_fee_terms true true true true = true := by constructor <;> rfl
+theorem acl_gc_fee_terms_depends_on_giftCard :
+    (acl_gc_fee_terms true false true true = false) ∧
+      acl_gc_fee_terms true true true true = true := by constructor <;> rfl
+theorem acl_gc_fee_terms_depends_on_consumer :
+    (acl_gc_fee_terms true true false true = false) ∧
+      acl_gc_fee_terms true true true true = true := by constructor <;> rfl
+theorem acl_gc_fee_terms_depends_on_termsAllowOrRequirePostFee :
+    (acl_gc_fee_terms true true true false = false) ∧
+      acl_gc_fee_terms true true true true = true := by constructor <;> rfl
+theorem acl_gc_fee_terms_rejecting_assignment :
+    acl_gc_fee_terms false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A fee payable after supply is a post-supply fee unless of a kind specified by regulation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99D Terms and conditions not to allow post ‑ supply fees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1d4244b95827fa88b9aab7268c3680e8ee6d8231986ea031a0fe7e24a126bdc2. -/
+def acl_gc_post_fee (payableAfterConsumerSupply excludedByRegulation : Bool) : Bool :=
+  (payableAfterConsumerSupply && (!excludedByRegulation))
+theorem acl_gc_post_fee_satisfying_assignment :
+    acl_gc_post_fee true false = true := rfl
+theorem acl_gc_post_fee_depends_on_payableAfterConsumerSupply :
+    (acl_gc_post_fee false false = false) ∧
+      acl_gc_post_fee true false = true := by constructor <;> rfl
+theorem acl_gc_post_fee_depends_on_excludedByRegulation :
+    (acl_gc_post_fee true false = true) ∧
+      acl_gc_post_fee true true = false := by constructor <;> rfl
+theorem acl_gc_post_fee_rejecting_assignment :
+    acl_gc_post_fee false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person in trade or commerce must not demand or receive a post-supply fee.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99E Post ‑ supply fees not to be demanded or received.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f850962d75371a697f781b0c3972208e39305618ef828448206f313e78138bc6. -/
+def acl_gc_fee_demand (trade postSupplyFee demand receive : Bool) : Bool :=
+  (trade && postSupplyFee && (demand || receive))
+theorem acl_gc_fee_demand_satisfying_assignment :
+    acl_gc_fee_demand true true false true = true := rfl
+theorem acl_gc_fee_demand_depends_on_trade :
+    (acl_gc_fee_demand false true false true = false) ∧
+      acl_gc_fee_demand true true false true = true := by constructor <;> rfl
+theorem acl_gc_fee_demand_depends_on_postSupplyFee :
+    (acl_gc_fee_demand true false false true = false) ∧
+      acl_gc_fee_demand true true false true = true := by constructor <;> rfl
+theorem acl_gc_fee_demand_depends_on_demand :
+    (acl_gc_fee_demand true true false false = false) ∧
+      acl_gc_fee_demand true true true false = true := by constructor <;> rfl
+theorem acl_gc_fee_demand_depends_on_receive :
+    (acl_gc_fee_demand true true false false = false) ∧
+      acl_gc_fee_demand true true false true = true := by constructor <;> rfl
+theorem acl_gc_fee_demand_rejecting_assignment :
+    acl_gc_fee_demand false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A term is void if it has or purports to have the effect of allowing a post-supply fee or reducing expiry to before three years.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99F Certain terms and conditions of gift card void / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 938c9eec4adc3665fd5facb504bed2837b1006e24a53ade887167685416caaf3. -/
+def acl_gc_void_term (allowsOrRequiresPostFee reducesPeriod endsBeforeThreeYears : Bool) : Bool :=
+  (allowsOrRequiresPostFee || (reducesPeriod && endsBeforeThreeYears))
+theorem acl_gc_void_term_satisfying_assignment :
+    acl_gc_void_term false true true = true := rfl
+theorem acl_gc_void_term_depends_on_allowsOrRequiresPostFee :
+    (acl_gc_void_term false false false = false) ∧
+      acl_gc_void_term true false false = true := by constructor <;> rfl
+theorem acl_gc_void_term_depends_on_reducesPeriod :
+    (acl_gc_void_term false false true = false) ∧
+      acl_gc_void_term false true true = true := by constructor <;> rfl
+theorem acl_gc_void_term_depends_on_endsBeforeThreeYears :
+    (acl_gc_void_term false true false = false) ∧
+      acl_gc_void_term false true true = true := by constructor <;> rfl
+theorem acl_gc_void_term_rejecting_assignment :
+    acl_gc_void_term false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The supplier must ensure terms do not include or purport to include a term void under subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99F Certain terms and conditions of gift card void / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 938c9eec4adc3665fd5facb504bed2837b1006e24a53ade887167685416caaf3. -/
+def acl_gc_supplier_terms (supplier includesOrPurportsVoidTerm : Bool) : Bool :=
+  (supplier && includesOrPurportsVoidTerm)
+theorem acl_gc_supplier_terms_satisfying_assignment :
+    acl_gc_supplier_terms true true = true := rfl
+theorem acl_gc_supplier_terms_depends_on_supplier :
+    (acl_gc_supplier_terms false true = false) ∧
+      acl_gc_supplier_terms true true = true := by constructor <;> rfl
+theorem acl_gc_supplier_terms_depends_on_includesOrPurportsVoidTerm :
+    (acl_gc_supplier_terms true false = false) ∧
+      acl_gc_supplier_terms true true = true := by constructor <;> rfl
+theorem acl_gc_supplier_terms_rejecting_assignment :
+    acl_gc_supplier_terms false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -12381,5 +12594,113 @@ theorem acl_rem_contract_exception_input_assignments_are_distinct : (booleanAssi
 theorem acl_rem_contract_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_rem_contract_exception_truth_table_true_count : booleanTrueCount acl_rem_contract_exception_truth_table = 1 := by decide
 theorem acl_rem_contract_exception_truth_table_false_count : booleanFalseCount acl_rem_contract_exception_truth_table = 1 := by decide
+
+def acl_gc_definition_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commonGiftKind, redeemable, prescribedKind, excludedKind] =>
+        acl_gc_definition commonGiftKind redeemable prescribedKind excludedKind
+    | _ => false)
+theorem acl_gc_definition_truth_table_row_count : acl_gc_definition_truth_table.length = 16 := by simp [acl_gc_definition_truth_table, booleanAssignments_length]
+theorem acl_gc_definition_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_gc_definition_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_gc_definition_truth_table_true_count : booleanTrueCount acl_gc_definition_truth_table = 5 := by decide
+theorem acl_gc_definition_truth_table_false_count : booleanFalseCount acl_gc_definition_truth_table = 11 := by decide
+
+def acl_gc_short_supply_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, giftCard, consumer, expiresEarly] =>
+        acl_gc_short_supply trade giftCard consumer expiresEarly
+    | _ => false)
+theorem acl_gc_short_supply_truth_table_row_count : acl_gc_short_supply_truth_table.length = 16 := by simp [acl_gc_short_supply_truth_table, booleanAssignments_length]
+theorem acl_gc_short_supply_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_gc_short_supply_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_gc_short_supply_truth_table_true_count : booleanTrueCount acl_gc_short_supply_truth_table = 1 := by decide
+theorem acl_gc_short_supply_truth_table_false_count : booleanFalseCount acl_gc_short_supply_truth_table = 15 := by decide
+
+def acl_gc_deemed_expiry_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, giftCard, consumer, expiresEarly] =>
+        acl_gc_deemed_expiry trade giftCard consumer expiresEarly
+    | _ => false)
+theorem acl_gc_deemed_expiry_truth_table_row_count : acl_gc_deemed_expiry_truth_table.length = 16 := by simp [acl_gc_deemed_expiry_truth_table, booleanAssignments_length]
+theorem acl_gc_deemed_expiry_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_gc_deemed_expiry_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_gc_deemed_expiry_truth_table_true_count : booleanTrueCount acl_gc_deemed_expiry_truth_table = 1 := by decide
+theorem acl_gc_deemed_expiry_truth_table_false_count : booleanFalseCount acl_gc_deemed_expiry_truth_table = 15 := by decide
+
+def acl_gc_display_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [trade, giftCard, consumer, expiryDate, monthYear, supplyDatePeriod, supplyMonthPeriod, noExpiry] =>
+        acl_gc_display trade giftCard consumer expiryDate monthYear supplyDatePeriod supplyMonthPeriod noExpiry
+    | _ => false)
+theorem acl_gc_display_truth_table_row_count : acl_gc_display_truth_table.length = 256 := by simp [acl_gc_display_truth_table, booleanAssignments_length]
+theorem acl_gc_display_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem acl_gc_display_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem acl_gc_display_truth_table_true_count : booleanTrueCount acl_gc_display_truth_table = 1 := by decide
+theorem acl_gc_display_truth_table_false_count : booleanFalseCount acl_gc_display_truth_table = 255 := by decide
+
+def acl_gc_fee_terms_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, giftCard, consumer, termsAllowOrRequirePostFee] =>
+        acl_gc_fee_terms trade giftCard consumer termsAllowOrRequirePostFee
+    | _ => false)
+theorem acl_gc_fee_terms_truth_table_row_count : acl_gc_fee_terms_truth_table.length = 16 := by simp [acl_gc_fee_terms_truth_table, booleanAssignments_length]
+theorem acl_gc_fee_terms_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_gc_fee_terms_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_gc_fee_terms_truth_table_true_count : booleanTrueCount acl_gc_fee_terms_truth_table = 1 := by decide
+theorem acl_gc_fee_terms_truth_table_false_count : booleanFalseCount acl_gc_fee_terms_truth_table = 15 := by decide
+
+def acl_gc_post_fee_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [payableAfterConsumerSupply, excludedByRegulation] =>
+        acl_gc_post_fee payableAfterConsumerSupply excludedByRegulation
+    | _ => false)
+theorem acl_gc_post_fee_truth_table_row_count : acl_gc_post_fee_truth_table.length = 4 := by simp [acl_gc_post_fee_truth_table, booleanAssignments_length]
+theorem acl_gc_post_fee_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_gc_post_fee_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_gc_post_fee_truth_table_true_count : booleanTrueCount acl_gc_post_fee_truth_table = 1 := by decide
+theorem acl_gc_post_fee_truth_table_false_count : booleanFalseCount acl_gc_post_fee_truth_table = 3 := by decide
+
+def acl_gc_fee_demand_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, postSupplyFee, demand, receive] =>
+        acl_gc_fee_demand trade postSupplyFee demand receive
+    | _ => false)
+theorem acl_gc_fee_demand_truth_table_row_count : acl_gc_fee_demand_truth_table.length = 16 := by simp [acl_gc_fee_demand_truth_table, booleanAssignments_length]
+theorem acl_gc_fee_demand_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_gc_fee_demand_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_gc_fee_demand_truth_table_true_count : booleanTrueCount acl_gc_fee_demand_truth_table = 3 := by decide
+theorem acl_gc_fee_demand_truth_table_false_count : booleanFalseCount acl_gc_fee_demand_truth_table = 13 := by decide
+
+def acl_gc_void_term_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [allowsOrRequiresPostFee, reducesPeriod, endsBeforeThreeYears] =>
+        acl_gc_void_term allowsOrRequiresPostFee reducesPeriod endsBeforeThreeYears
+    | _ => false)
+theorem acl_gc_void_term_truth_table_row_count : acl_gc_void_term_truth_table.length = 8 := by simp [acl_gc_void_term_truth_table, booleanAssignments_length]
+theorem acl_gc_void_term_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_gc_void_term_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_gc_void_term_truth_table_true_count : booleanTrueCount acl_gc_void_term_truth_table = 5 := by decide
+theorem acl_gc_void_term_truth_table_false_count : booleanFalseCount acl_gc_void_term_truth_table = 3 := by decide
+
+def acl_gc_supplier_terms_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [supplier, includesOrPurportsVoidTerm] =>
+        acl_gc_supplier_terms supplier includesOrPurportsVoidTerm
+    | _ => false)
+theorem acl_gc_supplier_terms_truth_table_row_count : acl_gc_supplier_terms_truth_table.length = 4 := by simp [acl_gc_supplier_terms_truth_table, booleanAssignments_length]
+theorem acl_gc_supplier_terms_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_gc_supplier_terms_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_gc_supplier_terms_truth_table_true_count : booleanTrueCount acl_gc_supplier_terms_truth_table = 1 := by decide
+theorem acl_gc_supplier_terms_truth_table_false_count : booleanFalseCount acl_gc_supplier_terms_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

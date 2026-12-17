@@ -1,0 +1,96 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "99B",
+  "provision_key": "v3:335c726a52a401745bfe43b2b640249ba6aa81b31f81f6733fa5262604e0a585",
+  "provision_sha256": "d4ab260f2a4ece90e29c01e6e88ea1c0fb949ee305f09872681a2f13cb69643a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "99B": {
+      "start": 0,
+      "end": 730,
+      "sha256": "d4ab260f2a4ece90e29c01e6e88ea1c0fb949ee305f09872681a2f13cb69643a"
+    },
+    "99B(1)": {
+      "start": 53,
+      "end": 319,
+      "sha256": "b164a5d7241f5edad7a0df99d0adccf9b2b8b3db5f11153ebf982eb09509d829"
+    },
+    "99B(2)": {
+      "start": 320,
+      "end": 610,
+      "sha256": "c6cde37603412e9219ebd7b5f18e8c954f87db06ab51bd895c5bc1d3be9fded7"
+    },
+    "99B(3)": {
+      "start": 611,
+      "end": 730,
+      "sha256": "850358490c1f46b9db9a1776d0607064d11eb4ecd3239fd7bc1bb574bf0ed15f"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_gc_short_supply",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "trade",
+        "giftCard",
+        "consumer",
+        "expiresEarly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "giftCard"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "expiresEarly"
+          }
+        ]
+      },
+      "review_note": "Supply in trade or commerce to a consumer with expiry earlier than three years is prohibited.",
+      "passage_ids": [
+        "99B(1)"
+      ]
+    },
+    {
+      "id": "acl_gc_deemed_expiry",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "trade",
+        "giftCard",
+        "consumer",
+        "expiresEarly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "giftCard"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "expiresEarly"
+          }
+        ]
+      },
+      "review_note": "For a qualifying supply with early expiry, the expiry day is deemed to be three years after supply. Subsection (3) preserves liability.",
+      "passage_ids": [
+        "99B(2)"
+      ]
+    }
+  ]
+}

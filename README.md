@@ -169,8 +169,8 @@ to the shared ledger and existing Lean models.
 
 ## Current scope
 
-The pinned-source audit currently matches **1,232 of 23,600 extracted
-heading candidates**, with **4,442** source-linked rule records. These
+The pinned-source audit currently matches **1,241 of 23,600 extracted
+heading candidates**, with **4,462** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
 conditions. National coverage is incomplete. A [provisional NSW interpretation model](docs/NSW_INTERPRETATION.md) is tracked separately pending source-byte verification. The [WA statutory powers pilot](docs/WESTERN_AUSTRALIA_STATUTORY_POWERS.md) is tracked separately. The [Victorian models](docs/VICTORIA_FORMALISATION.md) and [Queensland models](docs/QUEENSLAND_FORMALISATION.md) are tracked separately. See the
@@ -178,6 +178,7 @@ conditions. National coverage is incomplete. A [provisional NSW interpretation m
 [banking and royalty models](docs/BANKING_AND_ROYALTIES.md),
 [income tax recoupment models](docs/TAX_RECOUPMENTS.md),
 [Commonwealth interpretation models](docs/ACTS_INTERPRETATION_INTERACTIONS.md),
+[consumer gift-card models](docs/CONSUMER_GIFT_CARDS.md),
 [trading-stock models](docs/TRADING_STOCK.md),
 [youth-allowance models](docs/YOUTH_ALLOWANCE.md),
 [youth payment periods](docs/YOUTH_PAYMENT_PERIODS.md),

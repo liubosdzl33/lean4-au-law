@@ -4374,3 +4374,17 @@ The local draft's description of section 15AB suggested an overly narrow
 priority rule. The encoded confirmation route remains available independently.
 These checks identify no conflict in the modeled conditions. Constitutional
 power, purpose, material relevance and geographic findings remain external.
+
+## Consumer gift-card interactions
+
+The [gift-card model](../docs/CONSUMER_GIFT_CARDS.md) checks the distinction
+between deeming a three-year expiry and liability for early supply.
+A three-year exemption does not remove the fee-term rule, while the broader
+subdivision exemption does. The model also checks mixed utilities, reversal
+and error exceptions, and the expiry boundary.
+
+The local section 99C draft treated alternatives as cumulative, and the
+regulation 89A draft omitted the reversal and error qualification. The
+reviewed screens preserve these distinctions. No contradiction was found in
+the encoded properties. Actual classifications and calendar dates remain
+supplied findings.

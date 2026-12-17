@@ -1,7 +1,7 @@
 {
   "manifest_sha256": "13ef6ef6959b8066fe021351d6e249bc95d8676806b8df004ec8528cfc9470e2",
-  "ledger_sha256": "8dcd1bd6ae538b92be10ad1555ac623d1560d09c4f503c61f60f07675bb2675d",
-  "evidence_sha256": "84738ce6430c9487484c5eceb2fb70097514b080badd4c356f3840efca03073c",
+  "ledger_sha256": "f4a2865955d61d421d8b129e4c2c461bce3dd98a92e15ca3186a58d8ea6ab25c",
+  "evidence_sha256": "ddec448c4cf82cd6dc129509f295a265dea1e4592cb912c58a1eb8735bdf6048",
   "offset": 0,
   "limit": 50,
   "include_linked": false,
@@ -23,9 +23,9 @@
       "version_id": "C2026C00486",
       "units": 6649,
       "statuses": {
-        "no_linked_span": 6406,
+        "no_linked_span": 6397,
         "partly_linked_text": 4,
-        "entire_text_linked": 239
+        "entire_text_linked": 248
       },
       "different_extractor_rule_ids": []
     },
@@ -177,9 +177,9 @@
       "version_id": "F2026C01330",
       "units": 313,
       "statuses": {
-        "no_linked_span": 312,
+        "no_linked_span": 307,
         "partly_linked_text": 0,
-        "entire_text_linked": 1
+        "entire_text_linked": 6
       },
       "different_extractor_rule_ids": []
     },

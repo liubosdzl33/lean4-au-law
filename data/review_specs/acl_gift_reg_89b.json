@@ -1,0 +1,107 @@
+{
+  "source_key": "competition-and-consumer-regulations-2010",
+  "version_id": "F2026C01330",
+  "source_sha256": "25851a0bf798ee973726dd50a407580a41300f6e0eb6612433425c2ec5171b8d",
+  "provision": "89B",
+  "provision_key": "v3:174b967c342ea8ed0088fa621df0847fc03726595bd67eb1ba8e80434f87074d",
+  "provision_sha256": "c279d64f5dea6b9f8ae3e5bd1f97a5f22b8754740cb63cb425fdb1daaf0e019a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "89B": {
+      "start": 0,
+      "end": 638,
+      "sha256": "c279d64f5dea6b9f8ae3e5bd1f97a5f22b8754740cb63cb425fdb1daaf0e019a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_gc_reg_booking",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "bookingFee",
+        "sameOrSubstantiallySameOtherPayment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bookingFee"
+          },
+          {
+            "var": "sameOrSubstantiallySameOtherPayment"
+          }
+        ]
+      },
+      "review_note": "Booking fees the same or substantially the same as with another payment method are excluded.",
+      "passage_ids": [
+        "89B"
+      ]
+    },
+    {
+      "id": "acl_gc_reg_currency",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "currencyExchangeFee"
+      ],
+      "formula": {
+        "var": "currencyExchangeFee"
+      },
+      "review_note": "Currency exchange fees are excluded.",
+      "passage_ids": [
+        "89B"
+      ]
+    },
+    {
+      "id": "acl_gc_reg_reissue",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "reissue",
+        "lost",
+        "stolen",
+        "damaged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reissue"
+          },
+          {
+            "or": [
+              {
+                "var": "lost"
+              },
+              {
+                "var": "stolen"
+              },
+              {
+                "var": "damaged"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Fees for reissuing a lost, stolen or damaged card are excluded.",
+      "passage_ids": [
+        "89B"
+      ]
+    },
+    {
+      "id": "acl_gc_reg_surcharge",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "paymentSurchargeUnder55A"
+      ],
+      "formula": {
+        "var": "paymentSurchargeUnder55A"
+      },
+      "review_note": "A payment surcharge within section 55A is excluded.",
+      "passage_ids": [
+        "89B"
+      ]
+    }
+  ]
+}

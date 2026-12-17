@@ -91,10 +91,11 @@ until checkpoints are transferred back. No automatic network sync is provided.
 
 ## Expected benefit
 
-The [17 December snapshot](../reports/segment_campaign_estimate.json) recorded
-about 736 first-pass segments per hour on the primary. An equally fast second
-worker with balanced work could reduce the remaining 16,266 segments from
-about 22.1 hours to roughly 11.1 hours. This is an untested projection.
+The [17 December snapshot](../reports/segment_campaign_estimate.json), taken at
+04:35 UTC, recorded about 710 first-pass segments per hour on the primary.
+It had 14,985 pending segments. At that rate one worker would need about
+21.1 more hours. Two equally fast workers with balanced work would need
+roughly 10.6 hours. This is an untested projection for first-pass drafting only.
 
 Two comparable GPUs can approach twice the aggregate drafting throughput
 when both have independent work. Actual speed depends on source mix, failures,
@@ -110,7 +111,7 @@ PC and a private route such as Tailscale or an existing VPN, then configure
 an SSH host alias on this machine. Verify the host key and test
 `ssh <worker-alias> nvidia-smi`. Keep port 11434 private.
 
-No SSH host alias or online Tailscale peer was available at the 17 December
-check. Once the alias is available, the worker can be prepared and measured
+At the 17 December check, this computer had no SSH host alias configured and
+Tailscale was logged out. No connection to the second PC was verified. Once the alias is available, the worker can be prepared and measured
 using the steps above. Assign disjoint sources before starting both workers.
 The plan assumes equal speeds until a second measurement is available.

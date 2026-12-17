@@ -8,9 +8,10 @@
       "commonwealth-of-australia-constitution-act",
       "competition-and-consumer-regulations-2010",
       "competition-consumer-act-2010",
-      "criminal-code-act-1995",
+      "crimes-act-1914",
       "defence-act-1903",
       "evidence-act-1995",
+      "fair-work-act-2009",
       "governor-general-act-1974",
       "income-tax-assessment-act-1997",
       "judiciary-act-1903",
@@ -20,21 +21,20 @@
       "social-security-act-1991",
       "taxation-administration-act-1953"
     ],
-    "pending_segments": 8140
+    "pending_segments": 7503
   },
   "secondary": {
     "source_keys": [
       "biosecurity-act-2015",
       "corporations-act-2001",
       "corporations-regulations-2001",
-      "crimes-act-1914",
-      "fair-work-act-2009",
+      "criminal-code-act-1995",
       "family-law-act-1975",
       "migration-act-1958",
       "migration-regulations-1994"
     ],
-    "pending_segments": 8126
+    "pending_segments": 7482
   },
   "limits": "First-pass pending segments only. Failures, retries and differing source complexity are excluded. Stop workers and transfer checkpoints before changing ownership.",
-  "estimate_sha256": "11da58ce3bd5df03034e5363c468f5aa41bd84fe25d56039d4de6dc4f435f799"
+  "estimate_sha256": "980fc6c62d88b9e204b6f75f029785c3bf1570db15e3ea1ffc9db638f3788951"
 }

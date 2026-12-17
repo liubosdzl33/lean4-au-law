@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "bf469f61b79bad9e9c7b09eb1e0990da75b2547f99db6e62008f23a8b4552d97",
+  "scenarios_sha256": "11579d5f09d2467b6efbfaa9fffc8be84d392145b2a7e1cb5763355ec146021d",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -10111,6 +10111,154 @@
           "source_key": "fair-work-act-2009",
           "provision": "350",
           "sha256": "f77f693e12a215c6f1a0150cd3e5e1890b190aa908ac28fe506691c9a2df71ed"
+        }
+      ]
+    },
+    {
+      "id": "fw-table-authorised-exclusion",
+      "interpretation": "Authorisation under 342(3) excludes an otherwise covered action.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 15,
+      "barred": 224,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_adverse_authorised",
+          "source_key": "fair-work-act-2009",
+          "provision": "342",
+          "sha256": "131872b65303669539ebfe5b612e89131a81e45cf1283026e3891f0bc454bc78"
+        },
+        {
+          "id": "fw_adverse_item_1",
+          "source_key": "fair-work-act-2009",
+          "provision": "342",
+          "sha256": "b018a82d23baed4f6608d6f015b0691f56b6cb5364b01cf52b2592671cc2d0a6"
+        }
+      ]
+    },
+    {
+      "id": "fw-table-standdown-exclusion",
+      "interpretation": "The specific contractual stand-down in 342(4)(a) is excluded.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 105,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_adverse_item_1",
+          "source_key": "fair-work-act-2009",
+          "provision": "342",
+          "sha256": "b018a82d23baed4f6608d6f015b0691f56b6cb5364b01cf52b2592671cc2d0a6"
+        },
+        {
+          "id": "fw_adverse_stand_down",
+          "source_key": "fair-work-act-2009",
+          "provision": "342",
+          "sha256": "ef47ca932a59dbceba02b1cea75beeadaf9113d9e01ca97c544ba362b35b274f"
+        }
+      ]
+    },
+    {
+      "id": "fw-table-penalty-owed",
+      "interpretation": "A member penalty concerning legally owed money does not itself satisfy item 7(d).",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 29,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_adverse_item_7",
+          "source_key": "fair-work-act-2009",
+          "provision": "342",
+          "sha256": "c4e2f113968a43181e49a84078bc2305eb9c98958b715c748f0c581ba8ecf80b"
+        }
+      ]
+    },
+    {
+      "id": "fw-table-other-action-with-owed-money",
+      "interpretation": "The money exception in item 7(d) does not remove the other item 7 branches.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 29,
+      "barred": 32,
+      "overlap": 14,
+      "witnesses": [
+        {
+          "actor": true,
+          "industrial": false,
+          "employment": false,
+          "contractor": true,
+          "penalty": false,
+          "owed": true
+        },
+        {
+          "actor": true,
+          "industrial": false,
+          "employment": false,
+          "contractor": true,
+          "penalty": true,
+          "owed": true
+        },
+        {
+          "actor": true,
+          "industrial": false,
+          "employment": true,
+          "contractor": false,
+          "penalty": false,
+          "owed": true
+        },
+        {
+          "actor": true,
+          "industrial": false,
+          "employment": true,
+          "contractor": false,
+          "penalty": true,
+          "owed": true
+        },
+        {
+          "actor": true,
+          "industrial": false,
+          "employment": true,
+          "contractor": true,
+          "penalty": false,
+          "owed": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_adverse_item_7",
+          "source_key": "fair-work-act-2009",
+          "provision": "342",
+          "sha256": "c4e2f113968a43181e49a84078bc2305eb9c98958b715c748f0c581ba8ecf80b"
+        }
+      ]
+    },
+    {
+      "id": "fw-table-threat-or-organise",
+      "interpretation": "Subsection 342(2) requires a threat or organisation of a table action.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_adverse_threat_or_organise",
+          "source_key": "fair-work-act-2009",
+          "provision": "342",
+          "sha256": "eaf999823469f6050c6bd68e420ba08950145064be1eb54f35979596e824b69d"
         }
       ]
     }

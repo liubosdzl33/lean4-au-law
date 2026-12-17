@@ -1,0 +1,244 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/adverse_table/adverse-table-3.json",
+      "reviewed_rule": "fw_adverse_item_3",
+      "variables": [
+        "contract",
+        "terminate",
+        "injure",
+        "alter",
+        "services",
+        "supply"
+      ],
+      "candidate_bindings": {
+        "contract_exists": {
+          "var": "contract"
+        },
+        "principal_terminates": {
+          "var": "terminate"
+        },
+        "injures_independent_contractor": {
+          "var": "injure"
+        },
+        "alters_position_prejudice": {
+          "var": "alter"
+        },
+        "refuses_use_services": {
+          "var": "services"
+        },
+        "refuses_supply_goods_services": {
+          "var": "supply"
+        }
+      },
+      "reviewed_bindings": {
+        "contracting_principal_against_contractor_or_engaged_person": {
+          "var": "contract"
+        },
+        "terminates_services_contract": {
+          "var": "terminate"
+        },
+        "injures_contractor_contract_terms": {
+          "var": "injure"
+        },
+        "alters_contractor_position_prejudicially": {
+          "var": "alter"
+        },
+        "refuses_contractor_services": {
+          "var": "services"
+        },
+        "refuses_supply_to_contractor": {
+          "var": "supply"
+        }
+      },
+      "assumptions": "Assume the contract and target relationship and that injury concerns the contract terms. Compare item 3 only."
+    },
+    {
+      "candidate": "reports/candidates/adverse_table/adverse-table-3a.json",
+      "reviewed_rule": "fw_adverse_item_3a",
+      "variables": [
+        "operator",
+        "worker",
+        "contract",
+        "action",
+        "listed"
+      ],
+      "candidate_bindings": {
+        "digital_labour_platform_operator": {
+          "var": "operator"
+        },
+        "employee_like_worker": {
+          "var": "worker"
+        },
+        "contract_exists": {
+          "var": "contract"
+        },
+        "action_taken": {
+          "var": "action"
+        }
+      },
+      "reviewed_bindings": {
+        "contracted_platform_operator_against_employee_like_worker": {
+          "and": [
+            {
+              "var": "operator"
+            },
+            {
+              "var": "worker"
+            },
+            {
+              "var": "contract"
+            }
+          ]
+        },
+        "terminates_platform_contract": {
+          "and": [
+            {
+              "var": "action"
+            },
+            {
+              "var": "listed"
+            }
+          ]
+        },
+        "injures_worker_contract_terms": false,
+        "alters_worker_position_prejudicially": false,
+        "refuses_worker_services": false,
+        "refuses_platform_access": false
+      },
+      "assumptions": "Restrict the listed action to contract termination. An arbitrary action need not be a table action. The contract is assumed to concern platform access."
+    },
+    {
+      "candidate": "reports/candidates/adverse_table/adverse-table-7.json",
+      "reviewed_rule": "fw_adverse_item_8",
+      "variables": [
+        "association",
+        "officer",
+        "worker",
+        "action",
+        "prejudice",
+        "contract"
+      ],
+      "candidate_bindings": {
+        "action_takes_effect": {
+          "var": "action"
+        },
+        "prejudicing_worker": {
+          "and": [
+            {
+              "var": "worker"
+            },
+            {
+              "var": "prejudice"
+            }
+          ]
+        },
+        "contract_for_use": {
+          "var": "contract"
+        }
+      },
+      "reviewed_bindings": {
+        "association_officer_or_member_against_employee_like_worker": {
+          "and": [
+            {
+              "or": [
+                {
+                  "var": "association"
+                },
+                {
+                  "var": "officer"
+                }
+              ]
+            },
+            {
+              "var": "worker"
+            }
+          ]
+        },
+        "prejudices_platform_contract_directly_or_indirectly": {
+          "and": [
+            {
+              "var": "action"
+            },
+            {
+              "var": "prejudice"
+            },
+            {
+              "var": "contract"
+            }
+          ]
+        }
+      },
+      "assumptions": "The draft requested item 7 but describes item 8. Compare its apparent item 8 meaning only. The draft omits the actor condition."
+    },
+    {
+      "candidate": "reports/candidates/adverse_table/adverse-table-8.json",
+      "reviewed_rule": "fw_adverse_item_8",
+      "variables": [
+        "association",
+        "officer",
+        "worker",
+        "action",
+        "prejudice",
+        "contract"
+      ],
+      "candidate_bindings": {
+        "industrial_association": {
+          "var": "association"
+        },
+        "officer_or_member": {
+          "var": "officer"
+        },
+        "takes_action": {
+          "var": "action"
+        },
+        "prejudicing_employee_like_worker": {
+          "and": [
+            {
+              "var": "worker"
+            },
+            {
+              "var": "prejudice"
+            }
+          ]
+        },
+        "contract_for_use_or_access": {
+          "var": "contract"
+        }
+      },
+      "reviewed_bindings": {
+        "association_officer_or_member_against_employee_like_worker": {
+          "and": [
+            {
+              "or": [
+                {
+                  "var": "association"
+                },
+                {
+                  "var": "officer"
+                }
+              ]
+            },
+            {
+              "var": "worker"
+            }
+          ]
+        },
+        "prejudices_platform_contract_directly_or_indirectly": {
+          "and": [
+            {
+              "var": "action"
+            },
+            {
+              "var": "prejudice"
+            },
+            {
+              "var": "contract"
+            }
+          ]
+        }
+      },
+      "assumptions": "The draft conjoins association and officer/member, which are alternative actors. Contract refers to platform use or access."
+    }
+  ]
+}

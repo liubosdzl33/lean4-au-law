@@ -3477,3 +3477,11 @@ exceptions, discrimination exceptions, bargaining fees and overlapping
 industrial protections. All 394 configured checks meet their expectations.
 The checks use supplied legal findings and do not establish the absence of
 conflicts across the Act.
+
+## Fair Work adverse action
+
+Five [additional checks](../docs/FAIR_WORK_ADVERSE_ACTION.md) cover statutory
+authorisation, stand-down, the item 7(d) money exception and threats or
+organisation. All 399 configured checks meet their expectations. The table
+uses supplied relationship and action findings. Section 354 still requires
+separate classification.

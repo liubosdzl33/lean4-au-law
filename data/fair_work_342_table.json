@@ -1,0 +1,64 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision_key": "v3:96fb8012c229750768f5070cdb9c5d9a941d6b55e4d60f518677681059c67124",
+  "provision_sha256": "fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5",
+  "items": [
+    {
+      "item": "1",
+      "sha256": "6beaef29284c41f8ea047f9fff54835ec6c8988c7625bf627ca01eab3b2de468",
+      "rule_id": "fw_adverse_item_1"
+    },
+    {
+      "item": "2",
+      "sha256": "818bffb3f796e9d1fb20a6c71e52136d6d4527344d7c79c734d0e892ee78b56a",
+      "rule_id": "fw_adverse_item_2"
+    },
+    {
+      "item": "3",
+      "sha256": "b0ced8739b8207132f900bc74283e479a6288837bd393ec0b6ee6634e67be770",
+      "rule_id": "fw_adverse_item_3"
+    },
+    {
+      "item": "3A",
+      "sha256": "8673d4dcb11468f43eb221c56aafa67852c30dfa0f8cb2b4dd116d819df4d576",
+      "rule_id": "fw_adverse_item_3a"
+    },
+    {
+      "item": "4",
+      "sha256": "2ca47bfccd4678cb80eade8913c865324bb0d5026db23216c33d2bef267bfe84",
+      "rule_id": "fw_adverse_item_4"
+    },
+    {
+      "item": "4A",
+      "sha256": "9222926f6bf3e8486f1807967efef72f1ec39b18f1f765c462e03f42506c5131",
+      "rule_id": "fw_adverse_item_4a"
+    },
+    {
+      "item": "5",
+      "sha256": "c9b7716766d167c948ebd16cb66ee7105a36c2f819d163e2c914b3a372e51b2b",
+      "rule_id": "fw_adverse_item_5"
+    },
+    {
+      "item": "6",
+      "sha256": "497d8bad53f09b4ea9bfa7f4a7075cf825a683a2fe20db9c6f8f42f5c4610c21",
+      "rule_id": "fw_adverse_item_6"
+    },
+    {
+      "item": "6A",
+      "sha256": "2c64bb0c26f78b87c5f3d7639fbe59a7fe1ff6b0efeae6344295774f592dbc35",
+      "rule_id": "fw_adverse_item_6a"
+    },
+    {
+      "item": "7",
+      "sha256": "05cb5b2c7c51fff2062c6cda59fa05bfc999e5e6ea924990741e9ff4985c29a3",
+      "rule_id": "fw_adverse_item_7"
+    },
+    {
+      "item": "8",
+      "sha256": "cf3d839345c83aec6489c286b8434b38da99998fcfffe31804c8126f54c8c5e3",
+      "rule_id": "fw_adverse_item_8"
+    }
+  ]
+}

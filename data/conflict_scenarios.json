@@ -16816,6 +16816,298 @@
       "expect": "overlap",
       "interpretation": "Membership inducement and adverse action can coexist. Each provision has separate elements.",
       "domain": true
+    },
+    {
+      "id": "fw-table-authorised-exclusion",
+      "variables": [
+        "relationship",
+        "dismiss",
+        "injure",
+        "alter",
+        "discriminate",
+        "act",
+        "commonwealth",
+        "state"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_adverse_item_1",
+              "inputs": {
+                "employer_against_employee": {
+                  "var": "relationship"
+                },
+                "dismisses": {
+                  "var": "dismiss"
+                },
+                "injures_in_employment": {
+                  "var": "injure"
+                },
+                "alters_position_prejudicially": {
+                  "var": "alter"
+                },
+                "discriminates_between_employees": {
+                  "var": "discriminate"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "fw_adverse_authorised",
+                "inputs": {
+                  "authorised_under_this_act": {
+                    "var": "act"
+                  },
+                  "authorised_under_other_commonwealth_law": {
+                    "var": "commonwealth"
+                  },
+                  "authorised_under_prescribed_state_territory_law": {
+                    "var": "state"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "fw_adverse_authorised",
+          "inputs": {
+            "authorised_under_this_act": {
+              "var": "act"
+            },
+            "authorised_under_other_commonwealth_law": {
+              "var": "commonwealth"
+            },
+            "authorised_under_prescribed_state_territory_law": {
+              "var": "state"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Authorisation under 342(3) excludes an otherwise covered action.",
+      "domain": true
+    },
+    {
+      "id": "fw-table-standdown-exclusion",
+      "variables": [
+        "relationship",
+        "dismiss",
+        "injure",
+        "alter",
+        "discriminate",
+        "stand",
+        "protected",
+        "contract"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_adverse_item_1",
+              "inputs": {
+                "employer_against_employee": {
+                  "var": "relationship"
+                },
+                "dismisses": {
+                  "var": "dismiss"
+                },
+                "injures_in_employment": {
+                  "var": "injure"
+                },
+                "alters_position_prejudicially": {
+                  "var": "alter"
+                },
+                "discriminates_between_employees": {
+                  "var": "discriminate"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "fw_adverse_stand_down",
+                "inputs": {
+                  "employer_stands_down_employee": {
+                    "var": "stand"
+                  },
+                  "employee_engaged_protected_industrial_action": {
+                    "var": "protected"
+                  },
+                  "contract_permits_stand_down_in_circumstances": {
+                    "var": "contract"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "fw_adverse_stand_down",
+          "inputs": {
+            "employer_stands_down_employee": {
+              "var": "stand"
+            },
+            "employee_engaged_protected_industrial_action": {
+              "var": "protected"
+            },
+            "contract_permits_stand_down_in_circumstances": {
+              "var": "contract"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specific contractual stand-down in 342(4)(a) is excluded.",
+      "domain": true
+    },
+    {
+      "id": "fw-table-penalty-owed",
+      "variables": [
+        "actor",
+        "industrial",
+        "employment",
+        "contractor",
+        "penalty",
+        "owed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_adverse_item_7",
+          "inputs": {
+            "association_officer_or_member_against_person": {
+              "var": "actor"
+            },
+            "organises_or_takes_industrial_action": {
+              "var": "industrial"
+            },
+            "prejudices_employment_or_prospective": {
+              "var": "employment"
+            },
+            "contractor_prejudice_in_services_contract": {
+              "var": "contractor"
+            },
+            "member_penalty_forfeiture_or_disability": {
+              "var": "penalty"
+            },
+            "penalty_relates_to_legally_owed_money": {
+              "var": "owed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "owed"
+          },
+          {
+            "not": {
+              "var": "industrial"
+            }
+          },
+          {
+            "not": {
+              "var": "employment"
+            }
+          },
+          {
+            "not": {
+              "var": "contractor"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A member penalty concerning legally owed money does not itself satisfy item 7(d).",
+      "domain": true
+    },
+    {
+      "id": "fw-table-other-action-with-owed-money",
+      "variables": [
+        "actor",
+        "industrial",
+        "employment",
+        "contractor",
+        "penalty",
+        "owed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_adverse_item_7",
+          "inputs": {
+            "association_officer_or_member_against_person": {
+              "var": "actor"
+            },
+            "organises_or_takes_industrial_action": {
+              "var": "industrial"
+            },
+            "prejudices_employment_or_prospective": {
+              "var": "employment"
+            },
+            "contractor_prejudice_in_services_contract": {
+              "var": "contractor"
+            },
+            "member_penalty_forfeiture_or_disability": {
+              "var": "penalty"
+            },
+            "penalty_relates_to_legally_owed_money": {
+              "var": "owed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "owed"
+      },
+      "expect": "overlap",
+      "interpretation": "The money exception in item 7(d) does not remove the other item 7 branches.",
+      "domain": true
+    },
+    {
+      "id": "fw-table-threat-or-organise",
+      "variables": [
+        "threat",
+        "organise"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_adverse_threat_or_organise",
+          "inputs": {
+            "threatens_table_action": {
+              "var": "threat"
+            },
+            "organises_table_action": {
+              "var": "organise"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "threat"
+            }
+          },
+          {
+            "not": {
+              "var": "organise"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 342(2) requires a threat or organisation of a table action.",
+      "domain": true
     }
   ]
 }

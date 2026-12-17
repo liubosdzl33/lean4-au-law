@@ -8813,6 +8813,348 @@ theorem fw_protection_allocation_coercion_depends_on_designate_or_not_particular
 theorem fw_protection_allocation_coercion_rejecting_assignment :
     fw_protection_allocation_coercion false false false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Item 1 concerns an employer against an employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_1 (employer_against_employee dismisses injures_in_employment alters_position_prejudicially discriminates_between_employees : Bool) : Bool :=
+  (employer_against_employee && (dismisses || injures_in_employment || alters_position_prejudicially || discriminates_between_employees))
+theorem fw_adverse_item_1_satisfying_assignment :
+    fw_adverse_item_1 true false false false true = true := rfl
+theorem fw_adverse_item_1_depends_on_employer_against_employee :
+    (fw_adverse_item_1 false false false false true = false) ∧
+      fw_adverse_item_1 true false false false true = true := by constructor <;> rfl
+theorem fw_adverse_item_1_depends_on_dismisses :
+    (fw_adverse_item_1 true false false false false = false) ∧
+      fw_adverse_item_1 true true false false false = true := by constructor <;> rfl
+theorem fw_adverse_item_1_depends_on_injures_in_employment :
+    (fw_adverse_item_1 true false false false false = false) ∧
+      fw_adverse_item_1 true false true false false = true := by constructor <;> rfl
+theorem fw_adverse_item_1_depends_on_alters_position_prejudicially :
+    (fw_adverse_item_1 true false false false false = false) ∧
+      fw_adverse_item_1 true false false true false = true := by constructor <;> rfl
+theorem fw_adverse_item_1_depends_on_discriminates_between_employees :
+    (fw_adverse_item_1 true false false false false = false) ∧
+      fw_adverse_item_1 true false false false true = true := by constructor <;> rfl
+theorem fw_adverse_item_1_rejecting_assignment :
+    fw_adverse_item_1 false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Item 2 concerns a prospective employer and prospective employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_2 (prospective_employer_against_prospective_employee refuses_employment discriminates_in_offer_terms : Bool) : Bool :=
+  (prospective_employer_against_prospective_employee && (refuses_employment || discriminates_in_offer_terms))
+theorem fw_adverse_item_2_satisfying_assignment :
+    fw_adverse_item_2 true false true = true := rfl
+theorem fw_adverse_item_2_depends_on_prospective_employer_against_prospective_employee :
+    (fw_adverse_item_2 false false true = false) ∧
+      fw_adverse_item_2 true false true = true := by constructor <;> rfl
+theorem fw_adverse_item_2_depends_on_refuses_employment :
+    (fw_adverse_item_2 true false false = false) ∧
+      fw_adverse_item_2 true true false = true := by constructor <;> rfl
+theorem fw_adverse_item_2_depends_on_discriminates_in_offer_terms :
+    (fw_adverse_item_2 true false false = false) ∧
+      fw_adverse_item_2 true false true = true := by constructor <;> rfl
+theorem fw_adverse_item_2_rejecting_assignment :
+    fw_adverse_item_2 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Item 3 covers an existing contract for services, including the specified target engaged by the contractor. Refusal includes refusal to agree to use or supply.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_3 (contracting_principal_against_contractor_or_engaged_person terminates_services_contract injures_contractor_contract_terms alters_contractor_position_prejudicially refuses_contractor_services refuses_supply_to_contractor : Bool) : Bool :=
+  (contracting_principal_against_contractor_or_engaged_person && (terminates_services_contract || injures_contractor_contract_terms || alters_contractor_position_prejudicially || refuses_contractor_services || refuses_supply_to_contractor))
+theorem fw_adverse_item_3_satisfying_assignment :
+    fw_adverse_item_3 true false false false false true = true := rfl
+theorem fw_adverse_item_3_depends_on_contracting_principal_against_contractor_or_engaged_person :
+    (fw_adverse_item_3 false false false false false true = false) ∧
+      fw_adverse_item_3 true false false false false true = true := by constructor <;> rfl
+theorem fw_adverse_item_3_depends_on_terminates_services_contract :
+    (fw_adverse_item_3 true false false false false false = false) ∧
+      fw_adverse_item_3 true true false false false false = true := by constructor <;> rfl
+theorem fw_adverse_item_3_depends_on_injures_contractor_contract_terms :
+    (fw_adverse_item_3 true false false false false false = false) ∧
+      fw_adverse_item_3 true false true false false false = true := by constructor <;> rfl
+theorem fw_adverse_item_3_depends_on_alters_contractor_position_prejudicially :
+    (fw_adverse_item_3 true false false false false false = false) ∧
+      fw_adverse_item_3 true false false true false false = true := by constructor <;> rfl
+theorem fw_adverse_item_3_depends_on_refuses_contractor_services :
+    (fw_adverse_item_3 true false false false false false = false) ∧
+      fw_adverse_item_3 true false false false true false = true := by constructor <;> rfl
+theorem fw_adverse_item_3_depends_on_refuses_supply_to_contractor :
+    (fw_adverse_item_3 true false false false false false = false) ∧
+      fw_adverse_item_3 true false false false false true = true := by constructor <;> rfl
+theorem fw_adverse_item_3_rejecting_assignment :
+    fw_adverse_item_3 false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Item 3A covers an existing digital labour platform use or access contract.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_3a (contracted_platform_operator_against_employee_like_worker terminates_platform_contract injures_worker_contract_terms alters_worker_position_prejudicially refuses_worker_services refuses_platform_access : Bool) : Bool :=
+  (contracted_platform_operator_against_employee_like_worker && (terminates_platform_contract || injures_worker_contract_terms || alters_worker_position_prejudicially || refuses_worker_services || refuses_platform_access))
+theorem fw_adverse_item_3a_satisfying_assignment :
+    fw_adverse_item_3a true false false false false true = true := rfl
+theorem fw_adverse_item_3a_depends_on_contracted_platform_operator_against_employee_like_worker :
+    (fw_adverse_item_3a false false false false false true = false) ∧
+      fw_adverse_item_3a true false false false false true = true := by constructor <;> rfl
+theorem fw_adverse_item_3a_depends_on_terminates_platform_contract :
+    (fw_adverse_item_3a true false false false false false = false) ∧
+      fw_adverse_item_3a true true false false false false = true := by constructor <;> rfl
+theorem fw_adverse_item_3a_depends_on_injures_worker_contract_terms :
+    (fw_adverse_item_3a true false false false false false = false) ∧
+      fw_adverse_item_3a true false true false false false = true := by constructor <;> rfl
+theorem fw_adverse_item_3a_depends_on_alters_worker_position_prejudicially :
+    (fw_adverse_item_3a true false false false false false = false) ∧
+      fw_adverse_item_3a true false false true false false = true := by constructor <;> rfl
+theorem fw_adverse_item_3a_depends_on_refuses_worker_services :
+    (fw_adverse_item_3a true false false false false false = false) ∧
+      fw_adverse_item_3a true false false false true false = true := by constructor <;> rfl
+theorem fw_adverse_item_3a_depends_on_refuses_platform_access :
+    (fw_adverse_item_3a true false false false false false = false) ∧
+      fw_adverse_item_3a true false false false false true = true := by constructor <;> rfl
+theorem fw_adverse_item_3a_rejecting_assignment :
+    fw_adverse_item_3a false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Item 4 concerns a proposed contract for services. Refusals include refusal to agree to use or supply.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_4 (prospective_principal_against_contractor_or_engaged_person refuses_engagement discriminates_in_engagement_terms refuses_contractor_services refuses_supply_to_contractor : Bool) : Bool :=
+  (prospective_principal_against_contractor_or_engaged_person && (refuses_engagement || discriminates_in_engagement_terms || refuses_contractor_services || refuses_supply_to_contractor))
+theorem fw_adverse_item_4_satisfying_assignment :
+    fw_adverse_item_4 true false false false true = true := rfl
+theorem fw_adverse_item_4_depends_on_prospective_principal_against_contractor_or_engaged_person :
+    (fw_adverse_item_4 false false false false true = false) ∧
+      fw_adverse_item_4 true false false false true = true := by constructor <;> rfl
+theorem fw_adverse_item_4_depends_on_refuses_engagement :
+    (fw_adverse_item_4 true false false false false = false) ∧
+      fw_adverse_item_4 true true false false false = true := by constructor <;> rfl
+theorem fw_adverse_item_4_depends_on_discriminates_in_engagement_terms :
+    (fw_adverse_item_4 true false false false false = false) ∧
+      fw_adverse_item_4 true false true false false = true := by constructor <;> rfl
+theorem fw_adverse_item_4_depends_on_refuses_contractor_services :
+    (fw_adverse_item_4 true false false false false = false) ∧
+      fw_adverse_item_4 true false false true false = true := by constructor <;> rfl
+theorem fw_adverse_item_4_depends_on_refuses_supply_to_contractor :
+    (fw_adverse_item_4 true false false false false = false) ∧
+      fw_adverse_item_4 true false false false true = true := by constructor <;> rfl
+theorem fw_adverse_item_4_rejecting_assignment :
+    fw_adverse_item_4 false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Item 4A concerns a proposed digital labour platform use or access contract.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_4a (prospective_platform_operator_against_employee_like_worker refuses_platform_access_agreement discriminates_in_platform_terms refuses_worker_services : Bool) : Bool :=
+  (prospective_platform_operator_against_employee_like_worker && (refuses_platform_access_agreement || discriminates_in_platform_terms || refuses_worker_services))
+theorem fw_adverse_item_4a_satisfying_assignment :
+    fw_adverse_item_4a true false false true = true := rfl
+theorem fw_adverse_item_4a_depends_on_prospective_platform_operator_against_employee_like_worker :
+    (fw_adverse_item_4a false false false true = false) ∧
+      fw_adverse_item_4a true false false true = true := by constructor <;> rfl
+theorem fw_adverse_item_4a_depends_on_refuses_platform_access_agreement :
+    (fw_adverse_item_4a true false false false = false) ∧
+      fw_adverse_item_4a true true false false = true := by constructor <;> rfl
+theorem fw_adverse_item_4a_depends_on_discriminates_in_platform_terms :
+    (fw_adverse_item_4a true false false false = false) ∧
+      fw_adverse_item_4a true false true false = true := by constructor <;> rfl
+theorem fw_adverse_item_4a_depends_on_refuses_worker_services :
+    (fw_adverse_item_4a true false false false = false) ∧
+      fw_adverse_item_4a true false false true = true := by constructor <;> rfl
+theorem fw_adverse_item_4a_rejecting_assignment :
+    fw_adverse_item_4a false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Item 5 concerns an employee against their employer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_5 (employee_against_employer ceases_employer_work industrial_action_against_employer : Bool) : Bool :=
+  (employee_against_employer && (ceases_employer_work || industrial_action_against_employer))
+theorem fw_adverse_item_5_satisfying_assignment :
+    fw_adverse_item_5 true false true = true := rfl
+theorem fw_adverse_item_5_depends_on_employee_against_employer :
+    (fw_adverse_item_5 false false true = false) ∧
+      fw_adverse_item_5 true false true = true := by constructor <;> rfl
+theorem fw_adverse_item_5_depends_on_ceases_employer_work :
+    (fw_adverse_item_5 true false false = false) ∧
+      fw_adverse_item_5 true true false = true := by constructor <;> rfl
+theorem fw_adverse_item_5_depends_on_industrial_action_against_employer :
+    (fw_adverse_item_5 true false false = false) ∧
+      fw_adverse_item_5 true false true = true := by constructor <;> rfl
+theorem fw_adverse_item_5_rejecting_assignment :
+    fw_adverse_item_5 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Item 6 concerns an independent contractor against the person contracting for services.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_6 (contractor_against_contracting_principal ceases_contract_work industrial_action_against_principal : Bool) : Bool :=
+  (contractor_against_contracting_principal && (ceases_contract_work || industrial_action_against_principal))
+theorem fw_adverse_item_6_satisfying_assignment :
+    fw_adverse_item_6 true false true = true := rfl
+theorem fw_adverse_item_6_depends_on_contractor_against_contracting_principal :
+    (fw_adverse_item_6 false false true = false) ∧
+      fw_adverse_item_6 true false true = true := by constructor <;> rfl
+theorem fw_adverse_item_6_depends_on_ceases_contract_work :
+    (fw_adverse_item_6 true false false = false) ∧
+      fw_adverse_item_6 true true false = true := by constructor <;> rfl
+theorem fw_adverse_item_6_depends_on_industrial_action_against_principal :
+    (fw_adverse_item_6 true false false = false) ∧
+      fw_adverse_item_6 true false true = true := by constructor <;> rfl
+theorem fw_adverse_item_6_rejecting_assignment :
+    fw_adverse_item_6 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Item 6A concerns an employee-like worker against their contracted digital labour platform operator.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_6a (employee_like_worker_against_contracted_platform industrial_action_against_platform : Bool) : Bool :=
+  (employee_like_worker_against_contracted_platform && industrial_action_against_platform)
+theorem fw_adverse_item_6a_satisfying_assignment :
+    fw_adverse_item_6a true true = true := rfl
+theorem fw_adverse_item_6a_depends_on_employee_like_worker_against_contracted_platform :
+    (fw_adverse_item_6a false true = false) ∧
+      fw_adverse_item_6a true true = true := by constructor <;> rfl
+theorem fw_adverse_item_6a_depends_on_industrial_action_against_platform :
+    (fw_adverse_item_6a true false = false) ∧
+      fw_adverse_item_6a true true = true := by constructor <;> rfl
+theorem fw_adverse_item_6a_rejecting_assignment :
+    fw_adverse_item_6a false false = false := rfl
+
+/- Reviewed on 2026-12-17. Item 7 includes direct or indirect prejudice. The legally owed money exception applies to the member penalty branch only.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_7 (association_officer_or_member_against_person organises_or_takes_industrial_action prejudices_employment_or_prospective contractor_prejudice_in_services_contract member_penalty_forfeiture_or_disability penalty_relates_to_legally_owed_money : Bool) : Bool :=
+  (association_officer_or_member_against_person && (organises_or_takes_industrial_action || prejudices_employment_or_prospective || contractor_prejudice_in_services_contract || (member_penalty_forfeiture_or_disability && (!penalty_relates_to_legally_owed_money))))
+theorem fw_adverse_item_7_satisfying_assignment :
+    fw_adverse_item_7 true false false false true false = true := rfl
+theorem fw_adverse_item_7_depends_on_association_officer_or_member_against_person :
+    (fw_adverse_item_7 false false false false true false = false) ∧
+      fw_adverse_item_7 true false false false true false = true := by constructor <;> rfl
+theorem fw_adverse_item_7_depends_on_organises_or_takes_industrial_action :
+    (fw_adverse_item_7 true false false false false false = false) ∧
+      fw_adverse_item_7 true true false false false false = true := by constructor <;> rfl
+theorem fw_adverse_item_7_depends_on_prejudices_employment_or_prospective :
+    (fw_adverse_item_7 true false false false false false = false) ∧
+      fw_adverse_item_7 true false true false false false = true := by constructor <;> rfl
+theorem fw_adverse_item_7_depends_on_contractor_prejudice_in_services_contract :
+    (fw_adverse_item_7 true false false false false false = false) ∧
+      fw_adverse_item_7 true false false true false false = true := by constructor <;> rfl
+theorem fw_adverse_item_7_depends_on_member_penalty_forfeiture_or_disability :
+    (fw_adverse_item_7 true false false false false false = false) ∧
+      fw_adverse_item_7 true false false false true false = true := by constructor <;> rfl
+theorem fw_adverse_item_7_depends_on_penalty_relates_to_legally_owed_money :
+    (fw_adverse_item_7 true false false false true false = true) ∧
+      fw_adverse_item_7 true false false false true true = false := by constructor <;> rfl
+theorem fw_adverse_item_7_rejecting_assignment :
+    fw_adverse_item_7 false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Item 8 concerns prejudice in relation to a contract for digital labour platform use or access.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_item_8 (association_officer_or_member_against_employee_like_worker prejudices_platform_contract_directly_or_indirectly : Bool) : Bool :=
+  (association_officer_or_member_against_employee_like_worker && prejudices_platform_contract_directly_or_indirectly)
+theorem fw_adverse_item_8_satisfying_assignment :
+    fw_adverse_item_8 true true = true := rfl
+theorem fw_adverse_item_8_depends_on_association_officer_or_member_against_employee_like_worker :
+    (fw_adverse_item_8 false true = false) ∧
+      fw_adverse_item_8 true true = true := by constructor <;> rfl
+theorem fw_adverse_item_8_depends_on_prejudices_platform_contract_directly_or_indirectly :
+    (fw_adverse_item_8 true false = false) ∧
+      fw_adverse_item_8 true true = true := by constructor <;> rfl
+theorem fw_adverse_item_8_rejecting_assignment :
+    fw_adverse_item_8 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) includes threatening or organising an action covered by the table.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_threat_or_organise (threatens_table_action organises_table_action : Bool) : Bool :=
+  (threatens_table_action || organises_table_action)
+theorem fw_adverse_threat_or_organise_satisfying_assignment :
+    fw_adverse_threat_or_organise false true = true := rfl
+theorem fw_adverse_threat_or_organise_depends_on_threatens_table_action :
+    (fw_adverse_threat_or_organise false false = false) ∧
+      fw_adverse_threat_or_organise true false = true := by constructor <;> rfl
+theorem fw_adverse_threat_or_organise_depends_on_organises_table_action :
+    (fw_adverse_threat_or_organise false false = false) ∧
+      fw_adverse_threat_or_organise false true = true := by constructor <;> rfl
+theorem fw_adverse_threat_or_organise_rejecting_assignment :
+    fw_adverse_threat_or_organise false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) excludes action authorised by or under the specified laws.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_authorised (authorised_under_this_act authorised_under_other_commonwealth_law authorised_under_prescribed_state_territory_law : Bool) : Bool :=
+  (authorised_under_this_act || authorised_under_other_commonwealth_law || authorised_under_prescribed_state_territory_law)
+theorem fw_adverse_authorised_satisfying_assignment :
+    fw_adverse_authorised false false true = true := rfl
+theorem fw_adverse_authorised_depends_on_authorised_under_this_act :
+    (fw_adverse_authorised false false false = false) ∧
+      fw_adverse_authorised true false false = true := by constructor <;> rfl
+theorem fw_adverse_authorised_depends_on_authorised_under_other_commonwealth_law :
+    (fw_adverse_authorised false false false = false) ∧
+      fw_adverse_authorised false true false = true := by constructor <;> rfl
+theorem fw_adverse_authorised_depends_on_authorised_under_prescribed_state_territory_law :
+    (fw_adverse_authorised false false false = false) ∧
+      fw_adverse_authorised false false true = true := by constructor <;> rfl
+theorem fw_adverse_authorised_rejecting_assignment :
+    fw_adverse_authorised false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4)(a) excludes the specified contractual stand-down.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_stand_down (employer_stands_down_employee employee_engaged_protected_industrial_action contract_permits_stand_down_in_circumstances : Bool) : Bool :=
+  (employer_stands_down_employee && employee_engaged_protected_industrial_action && contract_permits_stand_down_in_circumstances)
+theorem fw_adverse_stand_down_satisfying_assignment :
+    fw_adverse_stand_down true true true = true := rfl
+theorem fw_adverse_stand_down_depends_on_employer_stands_down_employee :
+    (fw_adverse_stand_down false true true = false) ∧
+      fw_adverse_stand_down true true true = true := by constructor <;> rfl
+theorem fw_adverse_stand_down_depends_on_employee_engaged_protected_industrial_action :
+    (fw_adverse_stand_down true false true = false) ∧
+      fw_adverse_stand_down true true true = true := by constructor <;> rfl
+theorem fw_adverse_stand_down_depends_on_contract_permits_stand_down_in_circumstances :
+    (fw_adverse_stand_down true true false = false) ∧
+      fw_adverse_stand_down true true true = true := by constructor <;> rfl
+theorem fw_adverse_stand_down_rejecting_assignment :
+    fw_adverse_stand_down false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4)(b) excludes discrimination in the circumstances of 354(2A) or (2B).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5. -/
+def fw_adverse_employer_exception (discrimination_against_employer_354_2a_or_2b : Bool) : Bool :=
+  discrimination_against_employer_354_2a_or_2b
+theorem fw_adverse_employer_exception_satisfying_assignment :
+    fw_adverse_employer_exception true = true := rfl
+theorem fw_adverse_employer_exception_depends_on_discrimination_against_employer_354_2a_or_2b :
+    (fw_adverse_employer_exception false = false) ∧
+      fw_adverse_employer_exception true = true := by constructor <;> rfl
+theorem fw_adverse_employer_exception_rejecting_assignment :
+    fw_adverse_employer_exception false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -13816,5 +14158,185 @@ theorem fw_protection_allocation_coercion_input_assignments_are_distinct : (bool
 theorem fw_protection_allocation_coercion_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
 theorem fw_protection_allocation_coercion_truth_table_true_count : booleanTrueCount fw_protection_allocation_coercion_truth_table = 15 := by decide
 theorem fw_protection_allocation_coercion_truth_table_false_count : booleanFalseCount fw_protection_allocation_coercion_truth_table = 49 := by decide
+
+def fw_adverse_item_1_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [employer_against_employee, dismisses, injures_in_employment, alters_position_prejudicially, discriminates_between_employees] =>
+        fw_adverse_item_1 employer_against_employee dismisses injures_in_employment alters_position_prejudicially discriminates_between_employees
+    | _ => false)
+theorem fw_adverse_item_1_truth_table_row_count : fw_adverse_item_1_truth_table.length = 32 := by simp [fw_adverse_item_1_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_1_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_adverse_item_1_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_adverse_item_1_truth_table_true_count : booleanTrueCount fw_adverse_item_1_truth_table = 15 := by decide
+theorem fw_adverse_item_1_truth_table_false_count : booleanFalseCount fw_adverse_item_1_truth_table = 17 := by decide
+
+def fw_adverse_item_2_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [prospective_employer_against_prospective_employee, refuses_employment, discriminates_in_offer_terms] =>
+        fw_adverse_item_2 prospective_employer_against_prospective_employee refuses_employment discriminates_in_offer_terms
+    | _ => false)
+theorem fw_adverse_item_2_truth_table_row_count : fw_adverse_item_2_truth_table.length = 8 := by simp [fw_adverse_item_2_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_2_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_adverse_item_2_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_adverse_item_2_truth_table_true_count : booleanTrueCount fw_adverse_item_2_truth_table = 3 := by decide
+theorem fw_adverse_item_2_truth_table_false_count : booleanFalseCount fw_adverse_item_2_truth_table = 5 := by decide
+
+def fw_adverse_item_3_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [contracting_principal_against_contractor_or_engaged_person, terminates_services_contract, injures_contractor_contract_terms, alters_contractor_position_prejudicially, refuses_contractor_services, refuses_supply_to_contractor] =>
+        fw_adverse_item_3 contracting_principal_against_contractor_or_engaged_person terminates_services_contract injures_contractor_contract_terms alters_contractor_position_prejudicially refuses_contractor_services refuses_supply_to_contractor
+    | _ => false)
+theorem fw_adverse_item_3_truth_table_row_count : fw_adverse_item_3_truth_table.length = 64 := by simp [fw_adverse_item_3_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_3_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_adverse_item_3_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_adverse_item_3_truth_table_true_count : booleanTrueCount fw_adverse_item_3_truth_table = 31 := by decide
+theorem fw_adverse_item_3_truth_table_false_count : booleanFalseCount fw_adverse_item_3_truth_table = 33 := by decide
+
+def fw_adverse_item_3a_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [contracted_platform_operator_against_employee_like_worker, terminates_platform_contract, injures_worker_contract_terms, alters_worker_position_prejudicially, refuses_worker_services, refuses_platform_access] =>
+        fw_adverse_item_3a contracted_platform_operator_against_employee_like_worker terminates_platform_contract injures_worker_contract_terms alters_worker_position_prejudicially refuses_worker_services refuses_platform_access
+    | _ => false)
+theorem fw_adverse_item_3a_truth_table_row_count : fw_adverse_item_3a_truth_table.length = 64 := by simp [fw_adverse_item_3a_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_3a_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_adverse_item_3a_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_adverse_item_3a_truth_table_true_count : booleanTrueCount fw_adverse_item_3a_truth_table = 31 := by decide
+theorem fw_adverse_item_3a_truth_table_false_count : booleanFalseCount fw_adverse_item_3a_truth_table = 33 := by decide
+
+def fw_adverse_item_4_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [prospective_principal_against_contractor_or_engaged_person, refuses_engagement, discriminates_in_engagement_terms, refuses_contractor_services, refuses_supply_to_contractor] =>
+        fw_adverse_item_4 prospective_principal_against_contractor_or_engaged_person refuses_engagement discriminates_in_engagement_terms refuses_contractor_services refuses_supply_to_contractor
+    | _ => false)
+theorem fw_adverse_item_4_truth_table_row_count : fw_adverse_item_4_truth_table.length = 32 := by simp [fw_adverse_item_4_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_4_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_adverse_item_4_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_adverse_item_4_truth_table_true_count : booleanTrueCount fw_adverse_item_4_truth_table = 15 := by decide
+theorem fw_adverse_item_4_truth_table_false_count : booleanFalseCount fw_adverse_item_4_truth_table = 17 := by decide
+
+def fw_adverse_item_4a_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [prospective_platform_operator_against_employee_like_worker, refuses_platform_access_agreement, discriminates_in_platform_terms, refuses_worker_services] =>
+        fw_adverse_item_4a prospective_platform_operator_against_employee_like_worker refuses_platform_access_agreement discriminates_in_platform_terms refuses_worker_services
+    | _ => false)
+theorem fw_adverse_item_4a_truth_table_row_count : fw_adverse_item_4a_truth_table.length = 16 := by simp [fw_adverse_item_4a_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_4a_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_adverse_item_4a_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_adverse_item_4a_truth_table_true_count : booleanTrueCount fw_adverse_item_4a_truth_table = 7 := by decide
+theorem fw_adverse_item_4a_truth_table_false_count : booleanFalseCount fw_adverse_item_4a_truth_table = 9 := by decide
+
+def fw_adverse_item_5_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employee_against_employer, ceases_employer_work, industrial_action_against_employer] =>
+        fw_adverse_item_5 employee_against_employer ceases_employer_work industrial_action_against_employer
+    | _ => false)
+theorem fw_adverse_item_5_truth_table_row_count : fw_adverse_item_5_truth_table.length = 8 := by simp [fw_adverse_item_5_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_5_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_adverse_item_5_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_adverse_item_5_truth_table_true_count : booleanTrueCount fw_adverse_item_5_truth_table = 3 := by decide
+theorem fw_adverse_item_5_truth_table_false_count : booleanFalseCount fw_adverse_item_5_truth_table = 5 := by decide
+
+def fw_adverse_item_6_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [contractor_against_contracting_principal, ceases_contract_work, industrial_action_against_principal] =>
+        fw_adverse_item_6 contractor_against_contracting_principal ceases_contract_work industrial_action_against_principal
+    | _ => false)
+theorem fw_adverse_item_6_truth_table_row_count : fw_adverse_item_6_truth_table.length = 8 := by simp [fw_adverse_item_6_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_6_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_adverse_item_6_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_adverse_item_6_truth_table_true_count : booleanTrueCount fw_adverse_item_6_truth_table = 3 := by decide
+theorem fw_adverse_item_6_truth_table_false_count : booleanFalseCount fw_adverse_item_6_truth_table = 5 := by decide
+
+def fw_adverse_item_6a_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employee_like_worker_against_contracted_platform, industrial_action_against_platform] =>
+        fw_adverse_item_6a employee_like_worker_against_contracted_platform industrial_action_against_platform
+    | _ => false)
+theorem fw_adverse_item_6a_truth_table_row_count : fw_adverse_item_6a_truth_table.length = 4 := by simp [fw_adverse_item_6a_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_6a_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_adverse_item_6a_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_adverse_item_6a_truth_table_true_count : booleanTrueCount fw_adverse_item_6a_truth_table = 1 := by decide
+theorem fw_adverse_item_6a_truth_table_false_count : booleanFalseCount fw_adverse_item_6a_truth_table = 3 := by decide
+
+def fw_adverse_item_7_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [association_officer_or_member_against_person, organises_or_takes_industrial_action, prejudices_employment_or_prospective, contractor_prejudice_in_services_contract, member_penalty_forfeiture_or_disability, penalty_relates_to_legally_owed_money] =>
+        fw_adverse_item_7 association_officer_or_member_against_person organises_or_takes_industrial_action prejudices_employment_or_prospective contractor_prejudice_in_services_contract member_penalty_forfeiture_or_disability penalty_relates_to_legally_owed_money
+    | _ => false)
+theorem fw_adverse_item_7_truth_table_row_count : fw_adverse_item_7_truth_table.length = 64 := by simp [fw_adverse_item_7_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_7_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_adverse_item_7_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_adverse_item_7_truth_table_true_count : booleanTrueCount fw_adverse_item_7_truth_table = 29 := by decide
+theorem fw_adverse_item_7_truth_table_false_count : booleanFalseCount fw_adverse_item_7_truth_table = 35 := by decide
+
+def fw_adverse_item_8_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [association_officer_or_member_against_employee_like_worker, prejudices_platform_contract_directly_or_indirectly] =>
+        fw_adverse_item_8 association_officer_or_member_against_employee_like_worker prejudices_platform_contract_directly_or_indirectly
+    | _ => false)
+theorem fw_adverse_item_8_truth_table_row_count : fw_adverse_item_8_truth_table.length = 4 := by simp [fw_adverse_item_8_truth_table, booleanAssignments_length]
+theorem fw_adverse_item_8_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_adverse_item_8_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_adverse_item_8_truth_table_true_count : booleanTrueCount fw_adverse_item_8_truth_table = 1 := by decide
+theorem fw_adverse_item_8_truth_table_false_count : booleanFalseCount fw_adverse_item_8_truth_table = 3 := by decide
+
+def fw_adverse_threat_or_organise_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [threatens_table_action, organises_table_action] =>
+        fw_adverse_threat_or_organise threatens_table_action organises_table_action
+    | _ => false)
+theorem fw_adverse_threat_or_organise_truth_table_row_count : fw_adverse_threat_or_organise_truth_table.length = 4 := by simp [fw_adverse_threat_or_organise_truth_table, booleanAssignments_length]
+theorem fw_adverse_threat_or_organise_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_adverse_threat_or_organise_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_adverse_threat_or_organise_truth_table_true_count : booleanTrueCount fw_adverse_threat_or_organise_truth_table = 3 := by decide
+theorem fw_adverse_threat_or_organise_truth_table_false_count : booleanFalseCount fw_adverse_threat_or_organise_truth_table = 1 := by decide
+
+def fw_adverse_authorised_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [authorised_under_this_act, authorised_under_other_commonwealth_law, authorised_under_prescribed_state_territory_law] =>
+        fw_adverse_authorised authorised_under_this_act authorised_under_other_commonwealth_law authorised_under_prescribed_state_territory_law
+    | _ => false)
+theorem fw_adverse_authorised_truth_table_row_count : fw_adverse_authorised_truth_table.length = 8 := by simp [fw_adverse_authorised_truth_table, booleanAssignments_length]
+theorem fw_adverse_authorised_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_adverse_authorised_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_adverse_authorised_truth_table_true_count : booleanTrueCount fw_adverse_authorised_truth_table = 7 := by decide
+theorem fw_adverse_authorised_truth_table_false_count : booleanFalseCount fw_adverse_authorised_truth_table = 1 := by decide
+
+def fw_adverse_stand_down_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employer_stands_down_employee, employee_engaged_protected_industrial_action, contract_permits_stand_down_in_circumstances] =>
+        fw_adverse_stand_down employer_stands_down_employee employee_engaged_protected_industrial_action contract_permits_stand_down_in_circumstances
+    | _ => false)
+theorem fw_adverse_stand_down_truth_table_row_count : fw_adverse_stand_down_truth_table.length = 8 := by simp [fw_adverse_stand_down_truth_table, booleanAssignments_length]
+theorem fw_adverse_stand_down_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_adverse_stand_down_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_adverse_stand_down_truth_table_true_count : booleanTrueCount fw_adverse_stand_down_truth_table = 1 := by decide
+theorem fw_adverse_stand_down_truth_table_false_count : booleanFalseCount fw_adverse_stand_down_truth_table = 7 := by decide
+
+def fw_adverse_employer_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [discrimination_against_employer_354_2a_or_2b] =>
+        fw_adverse_employer_exception discrimination_against_employer_354_2a_or_2b
+    | _ => false)
+theorem fw_adverse_employer_exception_truth_table_row_count : fw_adverse_employer_exception_truth_table.length = 2 := by simp [fw_adverse_employer_exception_truth_table, booleanAssignments_length]
+theorem fw_adverse_employer_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_adverse_employer_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_adverse_employer_exception_truth_table_true_count : booleanTrueCount fw_adverse_employer_exception_truth_table = 1 := by decide
+theorem fw_adverse_employer_exception_truth_table_false_count : booleanFalseCount fw_adverse_employer_exception_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

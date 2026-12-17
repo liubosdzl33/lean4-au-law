@@ -151,11 +151,14 @@ do not establish conflicts in the Act.
 ## Section inventory
 
 The [section inventory](../reports/sa_foi_section_coverage.json) links selected
-conditions to 39 of 54 Act sections. Fifteen have no section link, including
-the objects, principles, amendment notices, restricted-document proceedings,
-fees and reporting provisions. A link can cover only part of a section.
-The inventory does not count Schedule 1 or Schedule 2 as sections and does
-not establish complete legal fidelity.
+conditions to 54 of 55 Act sections. The remaining unlinked section is the
+short title. An earlier inventory missed section 54AA because its parser
+accepted only one letter after a section number. The extractor now handles
+multi-letter suffixes and separates 54AA from section 54.
+
+A link can cover only part of a section. The inventory does not count
+Schedule 1 or Schedule 2 as sections and does not establish complete legal
+fidelity.
 
 Reproduce the source, model and draft checks after building Lean
 
@@ -171,3 +174,31 @@ python3 -m tools.audit_sa_foi_inventory --check --verify-source
 python3 tools/draft_sa_foi_publication.py --check
 python3 tools/draft_sa_foi_consultation.py --check
 ```
+
+
+## Principles, amendment notices and administration
+
+The [procedure model](../LeanAuLaw/SouthAustralia/FreedomOfInformationProcedure.lean)
+adds incomplete amendment applications, notice contents, restricted-document
+hearings, disciplinary referrals and service. The
+[administration model](../LeanAuLaw/SouthAustralia/FreedomOfInformationAdministration.lean)
+adds the limits on protections, fee powers and reviews, parliamentary
+reporting and training. The [principles model](../LeanAuLaw/SouthAustralia/FreedomOfInformationPrinciples.lean)
+represents sections 3 and 3A. The discretion guidance does not itself
+authorise disclosure or override privacy law.
+
+The [40 check groups](../reports/sa_foi_procedure_checks.json) cover
+selected conditions and interactions. The fee model does not calculate
+amounts prescribed by the separate fees regulations. The
+[local draft comparison](../reports/sa_foi_procedure_comparisons.json)
+records assumptions and counterexamples. All draft outputs remain unreviewed.
+Run `python3 -m tools.verify_sa_foi_procedure --download`,
+`python3 -m tools.check_sa_foi_procedure --check --verify-lean` and
+`python3 -m tools.compare_sa_foi_procedure --check --verify-lean` after
+building Lean. The source-bound draft check is
+`python3 tools/draft_sa_foi_procedure.py --check`.
+
+All 24 local procedure drafts passed structural and Lean checks. Ten were
+comparable under the recorded assumptions, and three differed from the
+encoded rules. The run recorded 24 attempts, 8,161 prompt tokens and 3,397
+generated tokens. Compilation alone does not establish legal fidelity.

@@ -1,0 +1,158 @@
+{
+  "pins_sha256": "2c887bc3c28b46554b30560fee0cd977a8374ea71742d2e94bc0d01bd097aced",
+  "model_sha256": {
+    "FreedomOfInformationProcedure.lean": "d8930210f2d79eecbbc6c20fedaa5ef6d6dee2854deba6d9aafb500939af6f81",
+    "FreedomOfInformationAdministration.lean": "909bc6623b8bccad789b96bb924beced8697bd942411ee226675f74494d827d0"
+  },
+  "drafts_sha256": "5b55e76d7512d97ff2a5f4fc3ebb572aae66eb92088b9cb364db1d4e2e83fa15",
+  "comparisons": [
+    {
+      "clause": "36(1)",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "The finding concerns an amendment application. The result means written notice is required.",
+      "counterexamples": [
+        {
+          "findings": {
+            "determination_made": false,
+            "records_not_held": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "determination_made": true,
+            "records_not_held": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "36(2)",
+      "assignments": 128,
+      "differences": 0,
+      "assumptions": "The determination refuses amendment. No notice item is omitted under subsection 3.",
+      "counterexamples": []
+    },
+    {
+      "clause": "36(3)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Including the matter would make the notice an exempt document. The result means omission is permitted.",
+      "counterexamples": []
+    },
+    {
+      "clause": "41(1)",
+      "assignments": 8,
+      "differences": 3,
+      "assumptions": "The claim concerns a restricted document in Division 2 proceedings and the agency is a State Government agency. Disclosure risk affects exclusion of the representative, not the closed-hearing trigger.",
+      "counterexamples": [
+        {
+          "findings": {
+            "application_by_agency": false,
+            "application_by_minister": false,
+            "exempt_matter_disclosure_risk": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "application_by_agency": false,
+            "application_by_minister": true,
+            "exempt_matter_disclosure_risk": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "application_by_agency": true,
+            "application_by_minister": false,
+            "exempt_matter_disclosure_risk": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "41(2)",
+      "assignments": 4,
+      "differences": 1,
+      "assumptions": "SACAT is considering a restricted-document claim. Not satisfied means reasonable grounds have not been established to SACAT, irrespective of whether grounds actually exist.",
+      "counterexamples": [
+        {
+          "findings": {
+            "sacat_not_satisfied": true,
+            "reasonable_grounds_for_claim": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "42",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Proceedings have completed and the evidence concerns an officer's breach of duty or misconduct in administering the Act.",
+      "counterexamples": []
+    },
+    {
+      "clause": "50(1)",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "The determination is under the Act, and access is pursuant to it. Good faith means honest belief at decision time that the Act permits or requires the determination.",
+      "counterexamples": []
+    },
+    {
+      "clause": "52",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The functions are under the Act; exercise includes purported exercise.",
+      "counterexamples": []
+    },
+    {
+      "clause": "53(2aa)",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "The cost is for consultation in the proper exercise of a function under the Act; other cost categories are outside this comparison.",
+      "counterexamples": []
+    },
+    {
+      "clause": "53(4)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The decision is the agency's decision on a fee review application, not its initial charge.",
+      "counterexamples": []
+    }
+  ],
+  "uncompared": {
+    "33": "No sufficiently precise mapping to the model.",
+    "41(3)": "No sufficiently precise mapping to the model.",
+    "47": "No sufficiently precise mapping to the model.",
+    "50(2)": "No sufficiently precise mapping to the model.",
+    "51": "No sufficiently precise mapping to the model.",
+    "53(1)": "No sufficiently precise mapping to the model.",
+    "53(2)": "No sufficiently precise mapping to the model.",
+    "53(2a)": "No sufficiently precise mapping to the model.",
+    "53(3)": "No sufficiently precise mapping to the model.",
+    "53(5)": "No sufficiently precise mapping to the model.",
+    "54(1)": "No sufficiently precise mapping to the model.",
+    "54AA": "No sufficiently precise mapping to the model.",
+    "54A": "No sufficiently precise mapping to the model.",
+    "55": "No sufficiently precise mapping to the model."
+  },
+  "usage": {
+    "attempts": 24,
+    "missing_usage": 0,
+    "prompt_tokens": 8161,
+    "generated_tokens": 3397,
+    "elapsed_ms": 47818.42
+  },
+  "limits": "Comparisons use supplied assumptions. Differences do not establish conflicts in the legislation."
+}

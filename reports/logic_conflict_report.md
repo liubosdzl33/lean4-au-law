@@ -4085,3 +4085,18 @@ differences in five of ten and four of twelve comparable drafts respectively.
 These are model or binding discrepancies. The reports do not establish
 conflicts in the legislation. The [section inventory](sa_foi_section_coverage.json)
 links selected conditions to 39 of 54 sections, with 15 unlinked.
+
+## South Australian FOI procedure and administration
+
+The [40 procedure and administration check groups](sa_foi_procedure_checks.json)
+cover principles, amendment notices, restricted hearings, service, protections,
+fees and reporting. They use supplied findings about evidence and legal
+classifications. The [draft comparison](sa_foi_procedure_comparisons.json)
+compares 10 of 24 local drafts. Three differ under the recorded assumptions,
+in sections 36(1), 41(1) and 41(2). These are candidate-model differences,
+not established conflicts in the legislation.
+
+The corrected [section inventory](sa_foi_section_coverage.json) includes
+section 54AA separately from section 54. It links selected conditions to
+54 of 55 sections. The short title remains unlinked. Section links do not
+establish complete interpretation or legal verification.

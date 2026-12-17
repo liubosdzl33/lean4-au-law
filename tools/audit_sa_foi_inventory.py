@@ -14,11 +14,14 @@ INVENTORY = ROOT / "data/sa_foi_section_inventory.json"
 REPORT = ROOT / "reports/sa_foi_section_coverage.json"
 # These modules encode selected conditions only. A link does not certify a section.
 MODELS = {
+    "FreedomOfInformationPrinciples": "3 3A",
     "FreedomOfInformationScope": "4 5 5A 6 7 8",
     "FreedomOfInformationPublication": "9 10 11 17",
     "FreedomOfInformation": "12 13 14 14A 15 16 18 19 20 21 29 30 31 32 34 35 37 38 48 49",
     "FreedomOfInformationConsultation": "22 23 24 25 26 27 28",
     "FreedomOfInformationReview": "39 40",
+    "FreedomOfInformationProcedure": "33 36 41 42 47",
+    "FreedomOfInformationAdministration": "50 51 52 53 54 54AA 54A 55",
     "FreedomOfInformationExemptions": "",
 }
 
@@ -26,7 +29,7 @@ MODELS = {
 def extract(source, payload):
     text = pdf_text(payload).split("The Parliament of South Australia enacts as follows:", 1)[1]
     text = re.split(r"^Schedule 1—Exempt documents", text, maxsplit=1, flags=re.M)[0]
-    matches = list(re.finditer(r"^\s*(\d+[A-Z]?)—([^\n]+)", text, re.M))
+    matches = list(re.finditer(r"^\s*(\d+[A-Z]*)—([^\n]+)", text, re.M))
     sections = {}
     for i, m in enumerate(matches):
         label = m[1]

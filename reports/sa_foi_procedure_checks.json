@@ -1,0 +1,173 @@
+{
+  "model_sha256": {
+    "FreedomOfInformationProcedure.lean": "d8930210f2d79eecbbc6c20fedaa5ef6d6dee2854deba6d9aafb500939af6f81",
+    "FreedomOfInformationAdministration.lean": "909bc6623b8bccad789b96bb924beced8697bd942411ee226675f74494d827d0",
+    "FreedomOfInformationPrinciples.lean": "f4977be72f16c3a61aa56fb12607c39d0607defc3713ef4cb4a1fe3f29650f64"
+  },
+  "inventory_sha256": "46f445b3f446283b91bfd5df5be5af0e5cccd2380a2a888475ea052c089c2b61",
+  "pins_sha256": "2c887bc3c28b46554b30560fee0cd977a8374ea71742d2e94bc0d01bd097aced",
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "checks": [
+    {
+      "name": "identificationRefusalBarCleared",
+      "assignments": 4
+    },
+    {
+      "name": "amendmentDeterminationNoticeRequired",
+      "assignments": 4
+    },
+    {
+      "name": "amendment notices",
+      "assignments": 512
+    },
+    {
+      "name": "amendmentNoticeItemRequired",
+      "assignments": 4
+    },
+    {
+      "name": "closedHearingRequired",
+      "assignments": 16
+    },
+    {
+      "name": "representativeExcluded",
+      "assignments": 4
+    },
+    {
+      "name": "productionPermitted",
+      "assignments": 4
+    },
+    {
+      "name": "ministerParty",
+      "assignments": 2
+    },
+    {
+      "name": "determinationAfterMinisterParticipation",
+      "assignments": 8
+    },
+    {
+      "name": "disciplinaryReferralPermitted",
+      "assignments": 8
+    },
+    {
+      "name": "personalServiceValid",
+      "assignments": 2
+    },
+    {
+      "name": "postalServiceValid",
+      "assignments": 4
+    },
+    {
+      "name": "postal service dates",
+      "assignments": 32
+    },
+    {
+      "name": "honestAccessDetermination",
+      "assignments": 8
+    },
+    {
+      "name": "defamation and confidence actors",
+      "assignments": 96
+    },
+    {
+      "name": "recipient publication",
+      "assignments": 1
+    },
+    {
+      "name": "criminalProtection",
+      "assignments": 8
+    },
+    {
+      "name": "personalLiabilityProtection",
+      "assignments": 4
+    },
+    {
+      "name": "eligible fee costs",
+      "assignments": 24
+    },
+    {
+      "name": "feeMayBeRequired",
+      "assignments": 16
+    },
+    {
+      "name": "hardshipProvisionRequired",
+      "assignments": 2
+    },
+    {
+      "name": "parliamentAccessWithoutCharge",
+      "assignments": 4
+    },
+    {
+      "name": "feeScaleCompliant",
+      "assignments": 8
+    },
+    {
+      "name": "discretionaryWaiverPermitted",
+      "assignments": 2
+    },
+    {
+      "name": "agencyFeeReviewRequired",
+      "assignments": 4
+    },
+    {
+      "name": "ombudsmanFeeReviewAvailable",
+      "assignments": 2
+    },
+    {
+      "name": "feeRecoverableAsDebt",
+      "assignments": 2
+    },
+    {
+      "name": "ombudsman fee outcomes",
+      "assignments": 16
+    },
+    {
+      "name": "annual report dates and sitting days",
+      "assignments": 128
+    },
+    {
+      "name": "agencyReportingCompliant",
+      "assignments": 8
+    },
+    {
+      "name": "trainingDutyMet",
+      "assignments": 16
+    },
+    {
+      "name": "regulationPower",
+      "assignments": 8
+    },
+    {
+      "name": "objectsFurthered",
+      "assignments": 4
+    },
+    {
+      "name": "outsideActNotDiscouraged",
+      "assignments": 16
+    },
+    {
+      "name": "accessObjectMechanism",
+      "assignments": 8
+    },
+    {
+      "name": "amendmentObjectMechanism",
+      "assignments": 32
+    },
+    {
+      "name": "interpretationFurthersObjects",
+      "assignments": 2
+    },
+    {
+      "name": "disclosurePreferenceApplies",
+      "assignments": 8
+    },
+    {
+      "name": "disclosureGuidanceMet",
+      "assignments": 4
+    },
+    {
+      "name": "agencyAdministrationPrincipleMet",
+      "assignments": 8
+    }
+  ],
+  "limits": "Legal findings, honest belief, reasonable costs and timing facts are supplied. These checks concern encoded conditions."
+}

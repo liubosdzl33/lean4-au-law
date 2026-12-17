@@ -210,7 +210,11 @@
     },
     "54": {
       "title": "Reports to Parliament",
-      "text_sha256": "9819522e2b2d8f14da8f6569d900d2137159b6cf3fadf0af53053de0ee6e0e87"
+      "text_sha256": "d066df0998b74e10f05e62073d5b6604ef643c771b600eee7919934ce7419f1e"
+    },
+    "54AA": {
+      "title": "Provision of information to Minister",
+      "text_sha256": "2661edd019e884142dd186cb77acd0f356bf2ffc2a17df1c66fb22ef555cdd15"
     },
     "54A": {
       "title": "Training to be provided to agencies",

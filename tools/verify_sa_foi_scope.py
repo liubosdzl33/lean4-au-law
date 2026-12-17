@@ -30,7 +30,7 @@ def split_headings(text, pattern, labels, normalize):
         if label in result:
             raise ValueError(f"duplicate heading {label}")
         raw = text[m.start():matches[i + 1].start() if i + 1 < len(matches) else len(text)]
-        subs = list(re.finditer(r"^\s*\((\d+[A-Za-z]?)\)\s", raw, re.M))
+        subs = list(re.finditer(r"^\s*\((\d+[A-Za-z]*)\)\s", raw, re.M))
         result[label] = dict(text=normalize(raw), subsections={
             s[1]: normalize(raw[s.start():subs[j + 1].start() if j + 1 < len(subs) else len(raw)])
             for j, s in enumerate(subs)})

@@ -1,12 +1,15 @@
 {
   "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
-  "inventory_sha256": "0001e50c7d53707223192b94c54bcffb20d093daf545b415dffb21ea18f8e9b0",
+  "inventory_sha256": "46f445b3f446283b91bfd5df5be5af0e5cccd2380a2a888475ea052c089c2b61",
   "module_sha256": {
+    "FreedomOfInformationPrinciples": "f4977be72f16c3a61aa56fb12607c39d0607defc3713ef4cb4a1fe3f29650f64",
     "FreedomOfInformationScope": "74728779bd46d74404af067f295f6bfea272c9ac986a0b93903af0386aeff1ec",
     "FreedomOfInformationPublication": "2a623dd6bd38396b2f533285c05f58d24b755a9f82de6131a5aff1737f57053d",
     "FreedomOfInformation": "284d268ad43d0396cd3210519323187a402b8c172accf9239523ca9b2c56710d",
     "FreedomOfInformationConsultation": "34249d1c9b061b26654ffc5c8fe3ee128722dea43a6d5f3fed7765324e270f67",
     "FreedomOfInformationReview": "41084bcf268b10a318c9b80932db576e5d6ed7a4c2b45be00389430ca6afdd79",
+    "FreedomOfInformationProcedure": "d8930210f2d79eecbbc6c20fedaa5ef6d6dee2854deba6d9aafb500939af6f81",
+    "FreedomOfInformationAdministration": "909bc6623b8bccad789b96bb924beced8697bd942411ee226675f74494d827d0",
     "FreedomOfInformationExemptions": "f629ac17893b191fce4e134d0342dca08417175b02cf17f1a49109b01972ea70"
   },
   "sections": {
@@ -17,13 +20,13 @@
     },
     "3": {
       "title": "Objects",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationPrinciples",
+      "status": "selected_conditions"
     },
     "3A": {
       "title": "Principles of administration",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationPrinciples",
+      "status": "selected_conditions"
     },
     "4": {
       "title": "Interpretation",
@@ -182,8 +185,8 @@
     },
     "33": {
       "title": "Incomplete applications",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationProcedure",
+      "status": "selected_conditions"
     },
     "34": {
       "title": "Determination of applications",
@@ -197,8 +200,8 @@
     },
     "36": {
       "title": "Notices of determination",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationProcedure",
+      "status": "selected_conditions"
     },
     "37": {
       "title": "Notations to be added to records",
@@ -222,18 +225,18 @@
     },
     "41": {
       "title": "Consideration of restricted documents",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationProcedure",
+      "status": "selected_conditions"
     },
     "42": {
       "title": "Disciplinary actions",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationProcedure",
+      "status": "selected_conditions"
     },
     "47": {
       "title": "Service of notices",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationProcedure",
+      "status": "selected_conditions"
     },
     "48": {
       "title": "Burden of proof",
@@ -247,44 +250,49 @@
     },
     "50": {
       "title": "Protection in respect of actions for defamation or breach of confidence",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationAdministration",
+      "status": "selected_conditions"
     },
     "51": {
       "title": "Protection in respect of certain criminal actions",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationAdministration",
+      "status": "selected_conditions"
     },
     "52": {
       "title": "Personal liability",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationAdministration",
+      "status": "selected_conditions"
     },
     "53": {
       "title": "Fees and charges",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationAdministration",
+      "status": "selected_conditions"
     },
     "54": {
       "title": "Reports to Parliament",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationAdministration",
+      "status": "selected_conditions"
+    },
+    "54AA": {
+      "title": "Provision of information to Minister",
+      "model": "FreedomOfInformationAdministration",
+      "status": "selected_conditions"
     },
     "54A": {
       "title": "Training to be provided to agencies",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationAdministration",
+      "status": "selected_conditions"
     },
     "55": {
       "title": "Regulations",
-      "model": null,
-      "status": "no_section_link"
+      "model": "FreedomOfInformationAdministration",
+      "status": "selected_conditions"
     }
   },
   "summary": {
-    "sections": 54,
-    "with_selected_conditions": 39,
-    "without_link": 15
+    "sections": 55,
+    "with_selected_conditions": 54,
+    "without_link": 1
   },
   "limits": "A section link may cover only selected conditions. Schedules, definitions, cross-references and legal fidelity require separate review."
 }

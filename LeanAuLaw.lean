@@ -349,3 +349,9 @@ import LeanAuLaw.SouthAustralia.FreedomOfInformationScope
 import LeanAuLaw.SouthAustralia.FreedomOfInformationPublication
 
 import LeanAuLaw.SouthAustralia.FreedomOfInformationConsultation
+
+import LeanAuLaw.SouthAustralia.FreedomOfInformationProcedure
+
+import LeanAuLaw.SouthAustralia.FreedomOfInformationAdministration
+
+import LeanAuLaw.SouthAustralia.FreedomOfInformationPrinciples

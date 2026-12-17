@@ -40,3 +40,5 @@ python3 -m tools.compare_privacy_protection --check --verify-lean
 For source-dependent checks, run `python3 tools/verify_privacy_protection_source.py`
 and `python3 tools/draft_privacy_protection.py --check`. These checks do not
 call a model.
+
+The [source-link proofs](PRIVACY_SOURCE_LINKS.md) connect these gates to the shared ledger.

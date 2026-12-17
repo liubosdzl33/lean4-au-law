@@ -140077,6 +140077,1260 @@
       "excerpt_sha256": "aea2b771ada436e89f46f6c56751b0cdd1c3cbbde2c8851f5338547ff896efef",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250Y Term of office of director reappointed at spill meeting"
+    },
+    {
+      "id": "privacy_app8_steps_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "APP 8.1 requires reasonable steps before the specified overseas disclosure unless an exception applies.",
+      "boolean_inputs": [
+        "appEntity",
+        "discloses",
+        "outsideAustraliaAndTerritories",
+        "recipientIsEntity",
+        "recipientIsDataSubject",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appEntity"
+          },
+          {
+            "var": "discloses"
+          },
+          {
+            "var": "outsideAustraliaAndTerritories"
+          },
+          {
+            "not": {
+              "var": "recipientIsEntity"
+            }
+          },
+          {
+            "not": {
+              "var": "recipientIsDataSubject"
+            }
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "8",
+      "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+      "extractor_version": 5,
+      "excerpt_sha256": "55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information"
+    },
+    {
+      "id": "privacy_app8_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prescribed country or binding scheme and any prescribed conditions are required.",
+      "boolean_inputs": [
+        "prescribedCountryOrScheme",
+        "prescribedConditions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedCountryOrScheme"
+          },
+          {
+            "var": "prescribedConditions"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "8",
+      "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+      "extractor_version": 5,
+      "excerpt_sha256": "55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information"
+    },
+    {
+      "id": "privacy_app9_adoption_restricted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An organisation cannot adopt a government related identifier as its own unless a listed exception applies.",
+      "boolean_inputs": [
+        "organisation",
+        "governmentIdentifier",
+        "adoptingAsOwn",
+        "requiredOrAuthorised",
+        "prescribedGround"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "governmentIdentifier"
+          },
+          {
+            "var": "adoptingAsOwn"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "requiredOrAuthorised"
+                },
+                {
+                  "var": "prescribedGround"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "9",
+      "provision_key": "v3:9b0f2f1e3ff94fa4d5defecfa07d454998a771150967bfd11f234a7598753aec",
+      "extractor_version": 5,
+      "excerpt_sha256": "744dc22d8e76302b693e392f4fd8fd1f0d5ff438143f3b075a9b6ce1f30b9cd1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 9 Australian Privacy Principle 9—adoption, use or disclosure of government related identifiers"
+    },
+    {
+      "id": "privacy_app9_use_restricted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The use or disclosure exceptions are alternatives; permitted general situations exclude items 4 and 5.",
+      "boolean_inputs": [
+        "organisation",
+        "governmentIdentifier",
+        "usingOrDisclosing",
+        "necessaryToVerify",
+        "necessaryForAuthorityObligations",
+        "requiredOrAuthorised",
+        "permittedGeneral",
+        "enforcementNecessary",
+        "prescribedGround"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "governmentIdentifier"
+          },
+          {
+            "var": "usingOrDisclosing"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "necessaryToVerify"
+                },
+                {
+                  "var": "necessaryForAuthorityObligations"
+                },
+                {
+                  "var": "requiredOrAuthorised"
+                },
+                {
+                  "var": "permittedGeneral"
+                },
+                {
+                  "var": "enforcementNecessary"
+                },
+                {
+                  "var": "prescribedGround"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "9",
+      "provision_key": "v3:9b0f2f1e3ff94fa4d5defecfa07d454998a771150967bfd11f234a7598753aec",
+      "extractor_version": 5,
+      "excerpt_sha256": "744dc22d8e76302b693e392f4fd8fd1f0d5ff438143f3b075a9b6ce1f30b9cd1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 9 Australian Privacy Principle 9—adoption, use or disclosure of government related identifiers"
+    },
+    {
+      "id": "privacy_app9_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All three regulatory conditions are required.",
+      "boolean_inputs": [
+        "identifierPrescribed",
+        "organisationPrescribed",
+        "circumstancesPrescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifierPrescribed"
+          },
+          {
+            "var": "organisationPrescribed"
+          },
+          {
+            "var": "circumstancesPrescribed"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "9",
+      "provision_key": "v3:9b0f2f1e3ff94fa4d5defecfa07d454998a771150967bfd11f234a7598753aec",
+      "extractor_version": 5,
+      "excerpt_sha256": "744dc22d8e76302b693e392f4fd8fd1f0d5ff438143f3b075a9b6ce1f30b9cd1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 9 Australian Privacy Principle 9—adoption, use or disclosure of government related identifiers"
+    },
+    {
+      "id": "privacy_app10_collection_target",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The collection quality target is accuracy, currency and completeness.",
+      "boolean_inputs": [
+        "accurate",
+        "current",
+        "complete"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accurate"
+          },
+          {
+            "var": "current"
+          },
+          {
+            "var": "complete"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "10",
+      "provision_key": "v3:d624dbd6c6ce4c2ce9222ffa22e41435e14b93b06cfb7111017030bb1fca52a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "42e77398f68c947d45f8130faff0891005991b060f1a2d2b266e9865d54a61b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 10 Australian Privacy Principle 10—quality of personal information"
+    },
+    {
+      "id": "privacy_app10_collection_steps",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The entity must take such reasonable steps, if any, for collection quality.",
+      "boolean_inputs": [
+        "collects",
+        "reasonableStepsTaken"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "collects"
+            }
+          },
+          {
+            "var": "reasonableStepsTaken"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "10",
+      "provision_key": "v3:d624dbd6c6ce4c2ce9222ffa22e41435e14b93b06cfb7111017030bb1fca52a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "42e77398f68c947d45f8130faff0891005991b060f1a2d2b266e9865d54a61b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 10 Australian Privacy Principle 10—quality of personal information"
+    },
+    {
+      "id": "privacy_app10_use_target",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use and disclosure quality also includes relevance having regard to purpose.",
+      "boolean_inputs": [
+        "accurate",
+        "current",
+        "complete",
+        "relevantForPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accurate"
+          },
+          {
+            "var": "current"
+          },
+          {
+            "var": "complete"
+          },
+          {
+            "var": "relevantForPurpose"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "10",
+      "provision_key": "v3:d624dbd6c6ce4c2ce9222ffa22e41435e14b93b06cfb7111017030bb1fca52a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "42e77398f68c947d45f8130faff0891005991b060f1a2d2b266e9865d54a61b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 10 Australian Privacy Principle 10—quality of personal information"
+    },
+    {
+      "id": "privacy_app10_use_steps",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reasonable steps are required for the use or disclosure quality target.",
+      "boolean_inputs": [
+        "usesOrDiscloses",
+        "reasonableStepsTaken"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "usesOrDiscloses"
+            }
+          },
+          {
+            "var": "reasonableStepsTaken"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "10",
+      "provision_key": "v3:d624dbd6c6ce4c2ce9222ffa22e41435e14b93b06cfb7111017030bb1fca52a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "42e77398f68c947d45f8130faff0891005991b060f1a2d2b266e9865d54a61b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 10 Australian Privacy Principle 10—quality of personal information"
+    },
+    {
+      "id": "privacy_app11_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A holding entity must take reasonable protection steps for both categories.",
+      "boolean_inputs": [
+        "holds",
+        "reasonableMisuseInterferenceLossSteps",
+        "reasonableUnauthorisedAccessModificationDisclosureSteps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "holds"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "reasonableMisuseInterferenceLossSteps"
+              },
+              {
+                "var": "reasonableUnauthorisedAccessModificationDisclosureSteps"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "11",
+      "provision_key": "v3:64f5853e55647764dfaabbb3fef528868a2d8f72b6dbff6009a6e3e81bd601fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "0073bb2e0f84978129da7aa4dede8faefe807095c6ba4cf35973a54d62d58880",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 11 Australian Privacy Principle 11—security of personal information"
+    },
+    {
+      "id": "privacy_app11_destroy_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Destruction or deidentification steps are required when the information is no longer needed and neither retention exception applies.",
+      "boolean_inputs": [
+        "holds",
+        "noLongerNeeded",
+        "commonwealthRecord",
+        "requiredToRetain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holds"
+          },
+          {
+            "var": "noLongerNeeded"
+          },
+          {
+            "not": {
+              "var": "commonwealthRecord"
+            }
+          },
+          {
+            "not": {
+              "var": "requiredToRetain"
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "11",
+      "provision_key": "v3:64f5853e55647764dfaabbb3fef528868a2d8f72b6dbff6009a6e3e81bd601fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "0073bb2e0f84978129da7aa4dede8faefe807095c6ba4cf35973a54d62d58880",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 11 Australian Privacy Principle 11—security of personal information"
+    },
+    {
+      "id": "privacy_app11_destroy_steps",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where required, the entity must take reasonable destruction or deidentification steps.",
+      "boolean_inputs": [
+        "required",
+        "reasonableStepsTaken"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "var": "reasonableStepsTaken"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "11",
+      "provision_key": "v3:64f5853e55647764dfaabbb3fef528868a2d8f72b6dbff6009a6e3e81bd601fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "0073bb2e0f84978129da7aa4dede8faefe807095c6ba4cf35973a54d62d58880",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 11 Australian Privacy Principle 11—security of personal information"
+    },
+    {
+      "id": "privacy_app11_measure_kind",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Technical and organisational measures are examples, not an exhaustive list or automatic compliance.",
+      "boolean_inputs": [
+        "technical",
+        "organisational"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "technical"
+          },
+          {
+            "var": "organisational"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "11",
+      "provision_key": "v3:64f5853e55647764dfaabbb3fef528868a2d8f72b6dbff6009a6e3e81bd601fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "0073bb2e0f84978129da7aa4dede8faefe807095c6ba4cf35973a54d62d58880",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 11 Australian Privacy Principle 11—security of personal information"
+    },
+    {
+      "id": "privacy_app8_comparable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "APP 8.2(a) requires reasonable belief in comparable protection and accessible enforcement mechanisms.",
+      "boolean_inputs": [
+        "comparableProtection",
+        "enforcementMechanisms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "comparableProtection"
+          },
+          {
+            "var": "enforcementMechanisms"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "8",
+      "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+      "extractor_version": 5,
+      "excerpt_sha256": "55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information"
+    },
+    {
+      "id": "privacy_app8_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "APP 8.2(b) requires express information followed by consent.",
+      "boolean_inputs": [
+        "informedOfEffect",
+        "consentAfterInforming"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informedOfEffect"
+          },
+          {
+            "var": "consentAfterInforming"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "8",
+      "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+      "extractor_version": 5,
+      "excerpt_sha256": "55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information"
+    },
+    {
+      "id": "privacy_app8_international",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "APP 8.2(e) applies to an agency and the specified international agreement authority.",
+      "boolean_inputs": [
+        "agency",
+        "internationalAuthority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agency"
+          },
+          {
+            "var": "internationalAuthority"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "8",
+      "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+      "extractor_version": 5,
+      "excerpt_sha256": "55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information"
+    },
+    {
+      "id": "privacy_app8_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "APP 8.2(f) requires an agency, reasonable belief in necessity and similar recipient functions.",
+      "boolean_inputs": [
+        "agency",
+        "enforcementNecessary",
+        "recipientSimilarFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agency"
+          },
+          {
+            "var": "enforcementNecessary"
+          },
+          {
+            "var": "recipientSimilarFunctions"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "8",
+      "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+      "extractor_version": 5,
+      "excerpt_sha256": "55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information"
+    },
+    {
+      "id": "privacy_app8_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "APP 8.2 provides alternative exceptions, including the separate grounds in paragraphs (a)–(f). The permitted general situation excludes items 4 and 5.",
+      "boolean_inputs": [
+        "comparableGround",
+        "prescribedGround",
+        "consentGround",
+        "requiredOrAuthorised",
+        "permittedGeneral",
+        "internationalGround",
+        "enforcementGround"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "comparableGround"
+          },
+          {
+            "var": "prescribedGround"
+          },
+          {
+            "var": "consentGround"
+          },
+          {
+            "var": "requiredOrAuthorised"
+          },
+          {
+            "var": "permittedGeneral"
+          },
+          {
+            "var": "internationalGround"
+          },
+          {
+            "var": "enforcementGround"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "8",
+      "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+      "extractor_version": 5,
+      "excerpt_sha256": "55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information"
+    },
+    {
+      "id": "privacy_app12_access",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Access is due on request for held personal information to the extent no applicable refusal ground applies.",
+      "boolean_inputs": [
+        "holds",
+        "requested",
+        "refusalGround"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holds"
+          },
+          {
+            "var": "requested"
+          },
+          {
+            "not": {
+              "var": "refusalGround"
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_agency_refusal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agency may refuse to the extent an applicable access law requires or authorises refusal.",
+      "boolean_inputs": [
+        "requiredOrAuthorisedByAccessLaw"
+      ],
+      "formula": {
+        "var": "requiredOrAuthorisedByAccessLaw"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Both proceedings relation and inaccessibility by discovery are required.",
+      "boolean_inputs": [
+        "proceedingsRelated",
+        "inaccessibleByDiscovery"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsRelated"
+          },
+          {
+            "var": "inaccessibleByDiscovery"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_misconduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Both the specified suspicion and likely prejudice to appropriate action are required.",
+      "boolean_inputs": [
+        "seriousRelatedMisconductSuspected",
+        "accessPrejudicesAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seriousRelatedMisconductSuspected"
+          },
+          {
+            "var": "accessPrejudicesAction"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_org_refusal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed organisation refusal grounds are alternatives, evaluated for the information concerned.",
+      "boolean_inputs": [
+        "seriousThreat",
+        "privacyImpact",
+        "frivolous",
+        "proceedingsGround",
+        "negotiations",
+        "unlawful",
+        "lawOrOrder",
+        "misconductGround",
+        "enforcement",
+        "commercialEvaluation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "seriousThreat"
+          },
+          {
+            "var": "privacyImpact"
+          },
+          {
+            "var": "frivolous"
+          },
+          {
+            "var": "proceedingsGround"
+          },
+          {
+            "var": "negotiations"
+          },
+          {
+            "var": "unlawful"
+          },
+          {
+            "var": "lawOrOrder"
+          },
+          {
+            "var": "misconductGround"
+          },
+          {
+            "var": "enforcement"
+          },
+          {
+            "var": "commercialEvaluation"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agency responds within 30 days; an organisation within a reasonable period.",
+      "boolean_inputs": [
+        "agency",
+        "within30Days",
+        "withinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agency"
+              },
+              {
+                "var": "within30Days"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "agency"
+                }
+              },
+              {
+                "var": "withinReasonablePeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_manner",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The requested manner is required when access is owed and that manner is reasonable and practicable.",
+      "boolean_inputs": [
+        "accessOwed",
+        "reasonableAndPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accessOwed"
+          },
+          {
+            "var": "reasonableAndPracticable"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_alternative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Either refusal triggers reasonable alternative access steps, if any.",
+      "boolean_inputs": [
+        "refusedOnGround",
+        "refusedManner"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "refusedOnGround"
+          },
+          {
+            "var": "refusedManner"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_intermediary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreed intermediary is a possible means of alternative access.",
+      "boolean_inputs": [
+        "alternativeTriggered",
+        "mutuallyAgreed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "alternativeTriggered"
+          },
+          {
+            "var": "mutuallyAgreed"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_charges",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agency cannot charge for access or request; an organisation cannot charge for the request or charge excessively for access.",
+      "boolean_inputs": [
+        "requestCharged",
+        "agency",
+        "accessCharged",
+        "excessive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "requestCharged"
+            }
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "agency"
+                  },
+                  {
+                    "not": {
+                      "var": "accessCharged"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "agency"
+                    }
+                  },
+                  {
+                    "not": {
+                      "and": [
+                        {
+                          "var": "accessCharged"
+                        },
+                        {
+                          "var": "excessive"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A refusal notice is written and includes reasons unless unreasonable, complaint mechanisms and prescribed matters.",
+      "boolean_inputs": [
+        "required",
+        "written",
+        "reasonsProvided",
+        "reasonsUnreasonable",
+        "complaintMechanisms",
+        "prescribedMatters"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "written"
+              },
+              {
+                "or": [
+                  {
+                    "var": "reasonsProvided"
+                  },
+                  {
+                    "var": "reasonsUnreasonable"
+                  }
+                ]
+              },
+              {
+                "var": "complaintMechanisms"
+              },
+              {
+                "var": "prescribedMatters"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app12_commercial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a refusal under 12.3(j), reasons may include an explanation of the commercially sensitive decision.",
+      "boolean_inputs": [
+        "refusedCommercialEvaluation"
+      ],
+      "formula": {
+        "var": "refusedCommercialEvaluation"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "12",
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information"
+    },
+    {
+      "id": "privacy_app13_correct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Holding information and either a purpose-relative defect finding or request triggers reasonable correction steps.",
+      "boolean_inputs": [
+        "holds",
+        "satisfiedDefect",
+        "requested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holds"
+          },
+          {
+            "or": [
+              {
+                "var": "satisfiedDefect"
+              },
+              {
+                "var": "requested"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "13",
+      "provision_key": "v3:44aa32d4942b586cb4c1b152b5e46f6acc01534bcda154b7e0217ccd26f90f7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information"
+    },
+    {
+      "id": "privacy_app13_notify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notification steps are required after correction and previous disclosure to another APP entity on request, unless impracticable or unlawful.",
+      "boolean_inputs": [
+        "corrected",
+        "previouslyDisclosed",
+        "requested",
+        "impracticable",
+        "unlawful"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corrected"
+          },
+          {
+            "var": "previouslyDisclosed"
+          },
+          {
+            "var": "requested"
+          },
+          {
+            "not": {
+              "var": "impracticable"
+            }
+          },
+          {
+            "not": {
+              "var": "unlawful"
+            }
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "13",
+      "provision_key": "v3:44aa32d4942b586cb4c1b152b5e46f6acc01534bcda154b7e0217ccd26f90f7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information"
+    },
+    {
+      "id": "privacy_app13_refusal_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Refusal of requested correction requires written notice with reasons subject to reasonableness, complaint mechanisms and prescribed matters.",
+      "boolean_inputs": [
+        "refusedRequestedCorrection",
+        "written",
+        "reasonsProvided",
+        "reasonsUnreasonable",
+        "complaintMechanisms",
+        "prescribedMatters"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "refusedRequestedCorrection"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "written"
+              },
+              {
+                "or": [
+                  {
+                    "var": "reasonsProvided"
+                  },
+                  {
+                    "var": "reasonsUnreasonable"
+                  }
+                ]
+              },
+              {
+                "var": "complaintMechanisms"
+              },
+              {
+                "var": "prescribedMatters"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "13",
+      "provision_key": "v3:44aa32d4942b586cb4c1b152b5e46f6acc01534bcda154b7e0217ccd26f90f7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information"
+    },
+    {
+      "id": "privacy_app13_associate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Refusal and a request to associate a statement trigger reasonable association steps.",
+      "boolean_inputs": [
+        "refusedRequestedCorrection",
+        "statementRequested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusedRequestedCorrection"
+          },
+          {
+            "var": "statementRequested"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "13",
+      "provision_key": "v3:44aa32d4942b586cb4c1b152b5e46f6acc01534bcda154b7e0217ccd26f90f7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information"
+    },
+    {
+      "id": "privacy_app13_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Respond within 30 days for an agency or a reasonable period for an organisation.",
+      "boolean_inputs": [
+        "agency",
+        "within30Days",
+        "withinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agency"
+              },
+              {
+                "var": "within30Days"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "agency"
+                }
+              },
+              {
+                "var": "withinReasonablePeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "13",
+      "provision_key": "v3:44aa32d4942b586cb4c1b152b5e46f6acc01534bcda154b7e0217ccd26f90f7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information"
+    },
+    {
+      "id": "privacy_app13_charges",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "No charge is permitted for the request, correction or statement association.",
+      "boolean_inputs": [
+        "requestCharged",
+        "correctionCharged",
+        "statementCharged"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "requestCharged"
+            },
+            {
+              "var": "correctionCharged"
+            },
+            {
+              "var": "statementCharged"
+            }
+          ]
+        }
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "13",
+      "provision_key": "v3:44aa32d4942b586cb4c1b152b5e46f6acc01534bcda154b7e0217ccd26f90f7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information"
     }
   ]
 }

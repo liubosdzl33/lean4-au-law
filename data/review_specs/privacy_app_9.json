@@ -1,0 +1,154 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "9",
+  "provision_key": "v3:9b0f2f1e3ff94fa4d5defecfa07d454998a771150967bfd11f234a7598753aec",
+  "provision_sha256": "744dc22d8e76302b693e392f4fd8fd1f0d5ff438143f3b075a9b6ce1f30b9cd1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "9.1": {
+      "start": 138,
+      "end": 627,
+      "sha256": "fd107ffb6ed04fa0c067e8853bcab25c7f42fb51e1c1491f830ecbf2f57f4129"
+    },
+    "9.2": {
+      "start": 628,
+      "end": 1904,
+      "sha256": "0e5ebe3c8a0cb1ac2a00fbaee1107d4e369373b86c13f79021af902b2512eab4"
+    },
+    "9.3": {
+      "start": 1905,
+      "end": 2486,
+      "sha256": "799b898206aa139ce9d86c06843ff0ee5315661d9c6f60ab82d34e1b8042425f"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app9_adoption_restricted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organisation",
+        "governmentIdentifier",
+        "adoptingAsOwn",
+        "requiredOrAuthorised",
+        "prescribedGround"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "governmentIdentifier"
+          },
+          {
+            "var": "adoptingAsOwn"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "requiredOrAuthorised"
+                },
+                {
+                  "var": "prescribedGround"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "An organisation cannot adopt a government related identifier as its own unless a listed exception applies.",
+      "passage_ids": [
+        "9.1"
+      ]
+    },
+    {
+      "id": "privacy_app9_use_restricted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "organisation",
+        "governmentIdentifier",
+        "usingOrDisclosing",
+        "necessaryToVerify",
+        "necessaryForAuthorityObligations",
+        "requiredOrAuthorised",
+        "permittedGeneral",
+        "enforcementNecessary",
+        "prescribedGround"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "governmentIdentifier"
+          },
+          {
+            "var": "usingOrDisclosing"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "necessaryToVerify"
+                },
+                {
+                  "var": "necessaryForAuthorityObligations"
+                },
+                {
+                  "var": "requiredOrAuthorised"
+                },
+                {
+                  "var": "permittedGeneral"
+                },
+                {
+                  "var": "enforcementNecessary"
+                },
+                {
+                  "var": "prescribedGround"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The use or disclosure exceptions are alternatives; permitted general situations exclude items 4 and 5.",
+      "passage_ids": [
+        "9.2"
+      ]
+    },
+    {
+      "id": "privacy_app9_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "identifierPrescribed",
+        "organisationPrescribed",
+        "circumstancesPrescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifierPrescribed"
+          },
+          {
+            "var": "organisationPrescribed"
+          },
+          {
+            "var": "circumstancesPrescribed"
+          }
+        ]
+      },
+      "review_note": "All three regulatory conditions are required.",
+      "passage_ids": [
+        "9.3"
+      ]
+    }
+  ]
+}

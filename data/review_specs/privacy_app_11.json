@@ -1,0 +1,145 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "11",
+  "provision_key": "v3:64f5853e55647764dfaabbb3fef528868a2d8f72b6dbff6009a6e3e81bd601fc",
+  "provision_sha256": "0073bb2e0f84978129da7aa4dede8faefe807095c6ba4cf35973a54d62d58880",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "11.1": {
+      "start": 68,
+      "end": 318,
+      "sha256": "1321345be2c59983b629afa664242a9003b221ebb338afa6a42ba33bf89e1cf6"
+    },
+    "11.2": {
+      "start": 319,
+      "end": 885,
+      "sha256": "8aa8a5f5e2b7c8715b561b501cc17771b47f44b88ce746064a0cb001a4f99c73"
+    },
+    "11.3": {
+      "start": 886,
+      "end": 1064,
+      "sha256": "52e3a030a7926abeb758289af2679b2b40c60d527a29c97ca03c7047e3b1e601"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app11_protection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "holds",
+        "reasonableMisuseInterferenceLossSteps",
+        "reasonableUnauthorisedAccessModificationDisclosureSteps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "holds"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "reasonableMisuseInterferenceLossSteps"
+              },
+              {
+                "var": "reasonableUnauthorisedAccessModificationDisclosureSteps"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A holding entity must take reasonable protection steps for both categories.",
+      "passage_ids": [
+        "11.1"
+      ]
+    },
+    {
+      "id": "privacy_app11_destroy_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "holds",
+        "noLongerNeeded",
+        "commonwealthRecord",
+        "requiredToRetain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holds"
+          },
+          {
+            "var": "noLongerNeeded"
+          },
+          {
+            "not": {
+              "var": "commonwealthRecord"
+            }
+          },
+          {
+            "not": {
+              "var": "requiredToRetain"
+            }
+          }
+        ]
+      },
+      "review_note": "Destruction or deidentification steps are required when the information is no longer needed and neither retention exception applies.",
+      "passage_ids": [
+        "11.2"
+      ]
+    },
+    {
+      "id": "privacy_app11_destroy_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "required",
+        "reasonableStepsTaken"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "var": "reasonableStepsTaken"
+          }
+        ]
+      },
+      "review_note": "Where required, the entity must take reasonable destruction or deidentification steps.",
+      "passage_ids": [
+        "11.2"
+      ]
+    },
+    {
+      "id": "privacy_app11_measure_kind",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "technical",
+        "organisational"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "technical"
+          },
+          {
+            "var": "organisational"
+          }
+        ]
+      },
+      "review_note": "Technical and organisational measures are examples, not an exhaustive list or automatic compliance.",
+      "passage_ids": [
+        "11.3"
+      ]
+    }
+  ]
+}

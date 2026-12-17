@@ -38,6 +38,8 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check privacy source links
+        run: python3 tools/check_privacy_source_links.py --check
       - name: Check spill meetings
         run: |
           python3 tools/check_spill_meetings.py --check --verify-lean

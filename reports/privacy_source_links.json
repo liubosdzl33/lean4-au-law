@@ -1,0 +1,32 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "sections": {
+    "8": {
+      "clauses": 3,
+      "rules": 7
+    },
+    "9": {
+      "clauses": 3,
+      "rules": 3
+    },
+    "10": {
+      "clauses": 2,
+      "rules": 4
+    },
+    "11": {
+      "clauses": 3,
+      "rules": 4
+    },
+    "12": {
+      "clauses": 10,
+      "rules": 12
+    },
+    "13": {
+      "clauses": 5,
+      "rules": 6
+    }
+  },
+  "limits": "Clause links and encoding agreement do not establish complete legal interpretation."
+}

@@ -1,0 +1,132 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "10",
+  "provision_key": "v3:d624dbd6c6ce4c2ce9222ffa22e41435e14b93b06cfb7111017030bb1fca52a8",
+  "provision_sha256": "42e77398f68c947d45f8130faff0891005991b060f1a2d2b266e9865d54a61b2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "10.1": {
+      "start": 67,
+      "end": 261,
+      "sha256": "b0289c0d40c488ac4cdbb3e27863415bf376359b0548ce0347b6fa8f620b50b9"
+    },
+    "10.2": {
+      "start": 262,
+      "end": 531,
+      "sha256": "37c068d9f392b830d9e928009b85665837495fc683f6fd8e24f36d0e64486359"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app10_collection_target",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "accurate",
+        "current",
+        "complete"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accurate"
+          },
+          {
+            "var": "current"
+          },
+          {
+            "var": "complete"
+          }
+        ]
+      },
+      "review_note": "The collection quality target is accuracy, currency and completeness.",
+      "passage_ids": [
+        "10.1"
+      ]
+    },
+    {
+      "id": "privacy_app10_collection_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "collects",
+        "reasonableStepsTaken"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "collects"
+            }
+          },
+          {
+            "var": "reasonableStepsTaken"
+          }
+        ]
+      },
+      "review_note": "The entity must take such reasonable steps, if any, for collection quality.",
+      "passage_ids": [
+        "10.1"
+      ]
+    },
+    {
+      "id": "privacy_app10_use_target",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "accurate",
+        "current",
+        "complete",
+        "relevantForPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accurate"
+          },
+          {
+            "var": "current"
+          },
+          {
+            "var": "complete"
+          },
+          {
+            "var": "relevantForPurpose"
+          }
+        ]
+      },
+      "review_note": "Use and disclosure quality also includes relevance having regard to purpose.",
+      "passage_ids": [
+        "10.2"
+      ]
+    },
+    {
+      "id": "privacy_app10_use_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "usesOrDiscloses",
+        "reasonableStepsTaken"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "usesOrDiscloses"
+            }
+          },
+          {
+            "var": "reasonableStepsTaken"
+          }
+        ]
+      },
+      "review_note": "Reasonable steps are required for the use or disclosure quality target.",
+      "passage_ids": [
+        "10.2"
+      ]
+    }
+  ]
+}

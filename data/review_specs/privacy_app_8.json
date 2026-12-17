@@ -1,0 +1,236 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "8",
+  "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+  "provision_sha256": "55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "8.1": {
+      "start": 83,
+      "end": 770,
+      "sha256": "c8c4da9e7e59cd435a16590eeb06738a549122588656ac18e217ab777b535043"
+    },
+    "8.2": {
+      "start": 771,
+      "end": 2687,
+      "sha256": "60e9d34c228384edee865b7afa6b33775deaade35dfd9396d576366280a9d057"
+    },
+    "8.3": {
+      "start": 2688,
+      "end": 3336,
+      "sha256": "aa5723d207a7561cbd3aea2db76a3f9d23b2959a30c20e2bbb061d63c66d73a3"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app8_steps_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appEntity",
+        "discloses",
+        "outsideAustraliaAndTerritories",
+        "recipientIsEntity",
+        "recipientIsDataSubject",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appEntity"
+          },
+          {
+            "var": "discloses"
+          },
+          {
+            "var": "outsideAustraliaAndTerritories"
+          },
+          {
+            "not": {
+              "var": "recipientIsEntity"
+            }
+          },
+          {
+            "not": {
+              "var": "recipientIsDataSubject"
+            }
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "APP 8.1 requires reasonable steps before the specified overseas disclosure unless an exception applies.",
+      "passage_ids": [
+        "8.1"
+      ]
+    },
+    {
+      "id": "privacy_app8_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "prescribedCountryOrScheme",
+        "prescribedConditions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedCountryOrScheme"
+          },
+          {
+            "var": "prescribedConditions"
+          }
+        ]
+      },
+      "review_note": "A prescribed country or binding scheme and any prescribed conditions are required.",
+      "passage_ids": [
+        "8.3"
+      ]
+    },
+    {
+      "id": "privacy_app8_comparable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "comparableProtection",
+        "enforcementMechanisms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "comparableProtection"
+          },
+          {
+            "var": "enforcementMechanisms"
+          }
+        ]
+      },
+      "review_note": "APP 8.2(a) requires reasonable belief in comparable protection and accessible enforcement mechanisms.",
+      "passage_ids": [
+        "8.2"
+      ]
+    },
+    {
+      "id": "privacy_app8_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "informedOfEffect",
+        "consentAfterInforming"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informedOfEffect"
+          },
+          {
+            "var": "consentAfterInforming"
+          }
+        ]
+      },
+      "review_note": "APP 8.2(b) requires express information followed by consent.",
+      "passage_ids": [
+        "8.2"
+      ]
+    },
+    {
+      "id": "privacy_app8_international",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agency",
+        "internationalAuthority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agency"
+          },
+          {
+            "var": "internationalAuthority"
+          }
+        ]
+      },
+      "review_note": "APP 8.2(e) applies to an agency and the specified international agreement authority.",
+      "passage_ids": [
+        "8.2"
+      ]
+    },
+    {
+      "id": "privacy_app8_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agency",
+        "enforcementNecessary",
+        "recipientSimilarFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agency"
+          },
+          {
+            "var": "enforcementNecessary"
+          },
+          {
+            "var": "recipientSimilarFunctions"
+          }
+        ]
+      },
+      "review_note": "APP 8.2(f) requires an agency, reasonable belief in necessity and similar recipient functions.",
+      "passage_ids": [
+        "8.2"
+      ]
+    },
+    {
+      "id": "privacy_app8_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "comparableGround",
+        "prescribedGround",
+        "consentGround",
+        "requiredOrAuthorised",
+        "permittedGeneral",
+        "internationalGround",
+        "enforcementGround"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "comparableGround"
+          },
+          {
+            "var": "prescribedGround"
+          },
+          {
+            "var": "consentGround"
+          },
+          {
+            "var": "requiredOrAuthorised"
+          },
+          {
+            "var": "permittedGeneral"
+          },
+          {
+            "var": "internationalGround"
+          },
+          {
+            "var": "enforcementGround"
+          }
+        ]
+      },
+      "review_note": "APP 8.2 provides alternative exceptions, including the separate grounds in paragraphs (a)–(f). The permitted general situation excludes items 4 and 5.",
+      "passage_ids": [
+        "8.2"
+      ]
+    }
+  ]
+}

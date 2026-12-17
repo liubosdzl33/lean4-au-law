@@ -25,5 +25,17 @@ class ReviewedPassageTests(unittest.TestCase):
             validate_passage("67(1A)", {**span, "sha256": "0" * 64}, "67", text)
 
 
+class AppPassageTests(unittest.TestCase):
+    def test_only_explicit_app_clauses_accept_dotted_labels(self):
+        text = "8 Australian Privacy Principle 8—test\n8.1 First rule.\n8.2 Second rule."
+        start = text.index("8.1")
+        end = text.index("\n8.2")
+        span = {"start": start, "end": end, "sha256": digest(text[start:end])}
+        validate_passage("8.1", span, "8", text, app_clause=True)
+        for label, enabled in (("8.1", False), ("8.2", True), ("9.1", True)):
+            with self.subTest(label=label, enabled=enabled), self.assertRaises(ValueError):
+                validate_passage(label, span, "8", text, app_clause=enabled)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -381,3 +381,6 @@ import LeanAuLaw.Commonwealth.AnnualGeneralMeetings
 import LeanAuLaw.Commonwealth.AGMParticipation
 
 import LeanAuLaw.Commonwealth.SpillMeetings
+
+import LeanAuLaw.Commonwealth.PrivacyProtectionSource
+import LeanAuLaw.Commonwealth.PrivacyAccessSource

@@ -1,0 +1,444 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "12",
+  "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+  "provision_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12.1": {
+      "start": 73,
+      "end": 263,
+      "sha256": "8b996aadb32eaa88d775f49e2c1026e1e459099b845110df8db68805f0f25055"
+    },
+    "12.2": {
+      "start": 264,
+      "end": 791,
+      "sha256": "43c0cecc08d883f450c544797b2456b3318619114a7f3a08ac9ece4e9c68f284"
+    },
+    "12.3": {
+      "start": 792,
+      "end": 2453,
+      "sha256": "d2fb25b39933accca0da3625c85bbc3297833ec3b8330fe0b3e360b8a8a20f8c"
+    },
+    "12.4": {
+      "start": 2454,
+      "end": 2864,
+      "sha256": "50a4fac24a70150524de4f7af0e5d1b8706e913e68c0d657a5f8cdf704fa5626"
+    },
+    "12.5": {
+      "start": 2865,
+      "end": 3202,
+      "sha256": "e0679fdf226f33f7a57862bfe3d9e63fba25d0b677a26ba2aa87f13e44e51cc7"
+    },
+    "12.6": {
+      "start": 3203,
+      "end": 3326,
+      "sha256": "5a4efd943dd0a334d9f921f82a75cf44cb860e30ea89d25f5ecd390c4dc86b40"
+    },
+    "12.7": {
+      "start": 3327,
+      "end": 3485,
+      "sha256": "6b193e9b1e867992501cb568d98ede048e4e521e2f07703e6cf09efae31522e3"
+    },
+    "12.8": {
+      "start": 3486,
+      "end": 3727,
+      "sha256": "688542bed6401e069127cd6ec474087560b329c9d7e5e3a622c43fc708e62abe"
+    },
+    "12.9": {
+      "start": 3728,
+      "end": 4225,
+      "sha256": "3e0c458b8005910d33ac7822847ec8bc63d4f8b3e25f23058d1d77f5317c1741"
+    },
+    "12.10": {
+      "start": 4226,
+      "end": 4426,
+      "sha256": "be3be2b06611dcce69ceaa0a1b1e2e88b4e1fcb412976608e90a0c3ccb6744a8"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app12_access",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "holds",
+        "requested",
+        "refusalGround"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holds"
+          },
+          {
+            "var": "requested"
+          },
+          {
+            "not": {
+              "var": "refusalGround"
+            }
+          }
+        ]
+      },
+      "review_note": "Access is due on request for held personal information to the extent no applicable refusal ground applies.",
+      "passage_ids": [
+        "12.1"
+      ]
+    },
+    {
+      "id": "privacy_app12_agency_refusal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requiredOrAuthorisedByAccessLaw"
+      ],
+      "formula": {
+        "var": "requiredOrAuthorisedByAccessLaw"
+      },
+      "review_note": "An agency may refuse to the extent an applicable access law requires or authorises refusal.",
+      "passage_ids": [
+        "12.2"
+      ]
+    },
+    {
+      "id": "privacy_app12_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "proceedingsRelated",
+        "inaccessibleByDiscovery"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsRelated"
+          },
+          {
+            "var": "inaccessibleByDiscovery"
+          }
+        ]
+      },
+      "review_note": "Both proceedings relation and inaccessibility by discovery are required.",
+      "passage_ids": [
+        "12.3"
+      ]
+    },
+    {
+      "id": "privacy_app12_misconduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "seriousRelatedMisconductSuspected",
+        "accessPrejudicesAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seriousRelatedMisconductSuspected"
+          },
+          {
+            "var": "accessPrejudicesAction"
+          }
+        ]
+      },
+      "review_note": "Both the specified suspicion and likely prejudice to appropriate action are required.",
+      "passage_ids": [
+        "12.3"
+      ]
+    },
+    {
+      "id": "privacy_app12_org_refusal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "seriousThreat",
+        "privacyImpact",
+        "frivolous",
+        "proceedingsGround",
+        "negotiations",
+        "unlawful",
+        "lawOrOrder",
+        "misconductGround",
+        "enforcement",
+        "commercialEvaluation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "seriousThreat"
+          },
+          {
+            "var": "privacyImpact"
+          },
+          {
+            "var": "frivolous"
+          },
+          {
+            "var": "proceedingsGround"
+          },
+          {
+            "var": "negotiations"
+          },
+          {
+            "var": "unlawful"
+          },
+          {
+            "var": "lawOrOrder"
+          },
+          {
+            "var": "misconductGround"
+          },
+          {
+            "var": "enforcement"
+          },
+          {
+            "var": "commercialEvaluation"
+          }
+        ]
+      },
+      "review_note": "The listed organisation refusal grounds are alternatives, evaluated for the information concerned.",
+      "passage_ids": [
+        "12.3"
+      ]
+    },
+    {
+      "id": "privacy_app12_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agency",
+        "within30Days",
+        "withinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agency"
+              },
+              {
+                "var": "within30Days"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "agency"
+                }
+              },
+              {
+                "var": "withinReasonablePeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An agency responds within 30 days; an organisation within a reasonable period.",
+      "passage_ids": [
+        "12.4"
+      ]
+    },
+    {
+      "id": "privacy_app12_manner",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "accessOwed",
+        "reasonableAndPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accessOwed"
+          },
+          {
+            "var": "reasonableAndPracticable"
+          }
+        ]
+      },
+      "review_note": "The requested manner is required when access is owed and that manner is reasonable and practicable.",
+      "passage_ids": [
+        "12.4"
+      ]
+    },
+    {
+      "id": "privacy_app12_alternative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "refusedOnGround",
+        "refusedManner"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "refusedOnGround"
+          },
+          {
+            "var": "refusedManner"
+          }
+        ]
+      },
+      "review_note": "Either refusal triggers reasonable alternative access steps, if any.",
+      "passage_ids": [
+        "12.5"
+      ]
+    },
+    {
+      "id": "privacy_app12_intermediary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "alternativeTriggered",
+        "mutuallyAgreed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "alternativeTriggered"
+          },
+          {
+            "var": "mutuallyAgreed"
+          }
+        ]
+      },
+      "review_note": "An agreed intermediary is a possible means of alternative access.",
+      "passage_ids": [
+        "12.6"
+      ]
+    },
+    {
+      "id": "privacy_app12_charges",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestCharged",
+        "agency",
+        "accessCharged",
+        "excessive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "requestCharged"
+            }
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "agency"
+                  },
+                  {
+                    "not": {
+                      "var": "accessCharged"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "agency"
+                    }
+                  },
+                  {
+                    "not": {
+                      "and": [
+                        {
+                          "var": "accessCharged"
+                        },
+                        {
+                          "var": "excessive"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An agency cannot charge for access or request; an organisation cannot charge for the request or charge excessively for access.",
+      "passage_ids": [
+        "12.7",
+        "12.8"
+      ]
+    },
+    {
+      "id": "privacy_app12_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "required",
+        "written",
+        "reasonsProvided",
+        "reasonsUnreasonable",
+        "complaintMechanisms",
+        "prescribedMatters"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "written"
+              },
+              {
+                "or": [
+                  {
+                    "var": "reasonsProvided"
+                  },
+                  {
+                    "var": "reasonsUnreasonable"
+                  }
+                ]
+              },
+              {
+                "var": "complaintMechanisms"
+              },
+              {
+                "var": "prescribedMatters"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A refusal notice is written and includes reasons unless unreasonable, complaint mechanisms and prescribed matters.",
+      "passage_ids": [
+        "12.9"
+      ]
+    },
+    {
+      "id": "privacy_app12_commercial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "refusedCommercialEvaluation"
+      ],
+      "formula": {
+        "var": "refusedCommercialEvaluation"
+      },
+      "review_note": "For a refusal under 12.3(j), reasons may include an explanation of the commercially sensitive decision.",
+      "passage_ids": [
+        "12.10"
+      ]
+    }
+  ]
+}

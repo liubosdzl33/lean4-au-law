@@ -41,3 +41,5 @@ For source-dependent checks, run
 The source verifier uses the pinned official compilation and the local cache,
 populating the cache from the manifest when needed. Draft checks make no
 model calls.
+
+The [source-link proofs](PRIVACY_SOURCE_LINKS.md) connect these gates to the shared ledger.

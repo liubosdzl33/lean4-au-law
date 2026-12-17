@@ -1,0 +1,250 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "13",
+  "provision_key": "v3:44aa32d4942b586cb4c1b152b5e46f6acc01534bcda154b7e0217ccd26f90f7c",
+  "provision_sha256": "f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "13.1": {
+      "start": 81,
+      "end": 727,
+      "sha256": "5d334a7d1c0fe44f23eef3bb0bd55d3dc70a4cfd7f12dd17f14919486bcf0e96"
+    },
+    "13.2": {
+      "start": 728,
+      "end": 1144,
+      "sha256": "6860d086f045fdbdb77761c681880e6f2c0c7ba675a383046c54c519c031f419"
+    },
+    "13.3": {
+      "start": 1145,
+      "end": 1557,
+      "sha256": "666dd4370f79ffeeccadb97c129a971091398c8de88adb7a903f3076326c4a8d"
+    },
+    "13.4": {
+      "start": 1558,
+      "end": 2042,
+      "sha256": "03c189e2d556e3357013b04162a3cd99729b8a045d48c89ce59048a9d439e3f1"
+    },
+    "13.5": {
+      "start": 2043,
+      "end": 2510,
+      "sha256": "c0e74e10afceea63ad6ed4a3200fc42fc51add3a5b38eabdac9fecd84fbe2dff"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app13_correct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "holds",
+        "satisfiedDefect",
+        "requested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holds"
+          },
+          {
+            "or": [
+              {
+                "var": "satisfiedDefect"
+              },
+              {
+                "var": "requested"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Holding information and either a purpose-relative defect finding or request triggers reasonable correction steps.",
+      "passage_ids": [
+        "13.1"
+      ]
+    },
+    {
+      "id": "privacy_app13_notify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "corrected",
+        "previouslyDisclosed",
+        "requested",
+        "impracticable",
+        "unlawful"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corrected"
+          },
+          {
+            "var": "previouslyDisclosed"
+          },
+          {
+            "var": "requested"
+          },
+          {
+            "not": {
+              "var": "impracticable"
+            }
+          },
+          {
+            "not": {
+              "var": "unlawful"
+            }
+          }
+        ]
+      },
+      "review_note": "Notification steps are required after correction and previous disclosure to another APP entity on request, unless impracticable or unlawful.",
+      "passage_ids": [
+        "13.2"
+      ]
+    },
+    {
+      "id": "privacy_app13_refusal_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "refusedRequestedCorrection",
+        "written",
+        "reasonsProvided",
+        "reasonsUnreasonable",
+        "complaintMechanisms",
+        "prescribedMatters"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "refusedRequestedCorrection"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "written"
+              },
+              {
+                "or": [
+                  {
+                    "var": "reasonsProvided"
+                  },
+                  {
+                    "var": "reasonsUnreasonable"
+                  }
+                ]
+              },
+              {
+                "var": "complaintMechanisms"
+              },
+              {
+                "var": "prescribedMatters"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Refusal of requested correction requires written notice with reasons subject to reasonableness, complaint mechanisms and prescribed matters.",
+      "passage_ids": [
+        "13.3"
+      ]
+    },
+    {
+      "id": "privacy_app13_associate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "refusedRequestedCorrection",
+        "statementRequested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusedRequestedCorrection"
+          },
+          {
+            "var": "statementRequested"
+          }
+        ]
+      },
+      "review_note": "Refusal and a request to associate a statement trigger reasonable association steps.",
+      "passage_ids": [
+        "13.4"
+      ]
+    },
+    {
+      "id": "privacy_app13_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agency",
+        "within30Days",
+        "withinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agency"
+              },
+              {
+                "var": "within30Days"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "agency"
+                }
+              },
+              {
+                "var": "withinReasonablePeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Respond within 30 days for an agency or a reasonable period for an organisation.",
+      "passage_ids": [
+        "13.5"
+      ]
+    },
+    {
+      "id": "privacy_app13_charges",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestCharged",
+        "correctionCharged",
+        "statementCharged"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "requestCharged"
+            },
+            {
+              "var": "correctionCharged"
+            },
+            {
+              "var": "statementCharged"
+            }
+          ]
+        }
+      },
+      "review_note": "No charge is permitted for the request, correction or statement association.",
+      "passage_ids": [
+        "13.5"
+      ]
+    }
+  ]
+}

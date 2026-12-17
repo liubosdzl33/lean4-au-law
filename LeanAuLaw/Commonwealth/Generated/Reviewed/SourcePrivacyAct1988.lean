@@ -1000,6 +1000,807 @@ theorem privacy_ndb_commissioner_extend_s26wq_depends_on_writtenExtensionNotice 
 theorem privacy_ndb_commissioner_extend_s26wq_rejecting_assignment :
     privacy_ndb_commissioner_extend_s26wq false false = false := rfl
 
+/- Reviewed on 2026-12-18. APP 8.1 requires reasonable steps before the specified overseas disclosure unless an exception applies.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b. -/
+def privacy_app8_steps_required (appEntity discloses outsideAustraliaAndTerritories recipientIsEntity recipientIsDataSubject exception : Bool) : Bool :=
+  (appEntity && discloses && outsideAustraliaAndTerritories && (!recipientIsEntity) && (!recipientIsDataSubject) && (!exception))
+theorem privacy_app8_steps_required_satisfying_assignment :
+    privacy_app8_steps_required true true true false false false = true := rfl
+theorem privacy_app8_steps_required_depends_on_appEntity :
+    (privacy_app8_steps_required false true true false false false = false) ∧
+      privacy_app8_steps_required true true true false false false = true := by constructor <;> rfl
+theorem privacy_app8_steps_required_depends_on_discloses :
+    (privacy_app8_steps_required true false true false false false = false) ∧
+      privacy_app8_steps_required true true true false false false = true := by constructor <;> rfl
+theorem privacy_app8_steps_required_depends_on_outsideAustraliaAndTerritories :
+    (privacy_app8_steps_required true true false false false false = false) ∧
+      privacy_app8_steps_required true true true false false false = true := by constructor <;> rfl
+theorem privacy_app8_steps_required_depends_on_recipientIsEntity :
+    (privacy_app8_steps_required true true true false false false = true) ∧
+      privacy_app8_steps_required true true true true false false = false := by constructor <;> rfl
+theorem privacy_app8_steps_required_depends_on_recipientIsDataSubject :
+    (privacy_app8_steps_required true true true false false false = true) ∧
+      privacy_app8_steps_required true true true false true false = false := by constructor <;> rfl
+theorem privacy_app8_steps_required_depends_on_exception :
+    (privacy_app8_steps_required true true true false false false = true) ∧
+      privacy_app8_steps_required true true true false false true = false := by constructor <;> rfl
+theorem privacy_app8_steps_required_rejecting_assignment :
+    privacy_app8_steps_required false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A prescribed country or binding scheme and any prescribed conditions are required.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b. -/
+def privacy_app8_prescribed (prescribedCountryOrScheme prescribedConditions : Bool) : Bool :=
+  (prescribedCountryOrScheme && prescribedConditions)
+theorem privacy_app8_prescribed_satisfying_assignment :
+    privacy_app8_prescribed true true = true := rfl
+theorem privacy_app8_prescribed_depends_on_prescribedCountryOrScheme :
+    (privacy_app8_prescribed false true = false) ∧
+      privacy_app8_prescribed true true = true := by constructor <;> rfl
+theorem privacy_app8_prescribed_depends_on_prescribedConditions :
+    (privacy_app8_prescribed true false = false) ∧
+      privacy_app8_prescribed true true = true := by constructor <;> rfl
+theorem privacy_app8_prescribed_rejecting_assignment :
+    privacy_app8_prescribed false false = false := rfl
+
+/- Reviewed on 2026-12-18. An organisation cannot adopt a government related identifier as its own unless a listed exception applies.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 9 Australian Privacy Principle 9—adoption, use or disclosure of government related identifiers.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 744dc22d8e76302b693e392f4fd8fd1f0d5ff438143f3b075a9b6ce1f30b9cd1. -/
+def privacy_app9_adoption_restricted (organisation governmentIdentifier adoptingAsOwn requiredOrAuthorised prescribedGround : Bool) : Bool :=
+  (organisation && governmentIdentifier && adoptingAsOwn && (!(requiredOrAuthorised || prescribedGround)))
+theorem privacy_app9_adoption_restricted_satisfying_assignment :
+    privacy_app9_adoption_restricted true true true false false = true := rfl
+theorem privacy_app9_adoption_restricted_depends_on_organisation :
+    (privacy_app9_adoption_restricted false true true false false = false) ∧
+      privacy_app9_adoption_restricted true true true false false = true := by constructor <;> rfl
+theorem privacy_app9_adoption_restricted_depends_on_governmentIdentifier :
+    (privacy_app9_adoption_restricted true false true false false = false) ∧
+      privacy_app9_adoption_restricted true true true false false = true := by constructor <;> rfl
+theorem privacy_app9_adoption_restricted_depends_on_adoptingAsOwn :
+    (privacy_app9_adoption_restricted true true false false false = false) ∧
+      privacy_app9_adoption_restricted true true true false false = true := by constructor <;> rfl
+theorem privacy_app9_adoption_restricted_depends_on_requiredOrAuthorised :
+    (privacy_app9_adoption_restricted true true true false false = true) ∧
+      privacy_app9_adoption_restricted true true true true false = false := by constructor <;> rfl
+theorem privacy_app9_adoption_restricted_depends_on_prescribedGround :
+    (privacy_app9_adoption_restricted true true true false false = true) ∧
+      privacy_app9_adoption_restricted true true true false true = false := by constructor <;> rfl
+theorem privacy_app9_adoption_restricted_rejecting_assignment :
+    privacy_app9_adoption_restricted false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The use or disclosure exceptions are alternatives; permitted general situations exclude items 4 and 5.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 9 Australian Privacy Principle 9—adoption, use or disclosure of government related identifiers.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 744dc22d8e76302b693e392f4fd8fd1f0d5ff438143f3b075a9b6ce1f30b9cd1. -/
+def privacy_app9_use_restricted (organisation governmentIdentifier usingOrDisclosing necessaryToVerify necessaryForAuthorityObligations requiredOrAuthorised permittedGeneral enforcementNecessary prescribedGround : Bool) : Bool :=
+  (organisation && governmentIdentifier && usingOrDisclosing && (!(necessaryToVerify || necessaryForAuthorityObligations || requiredOrAuthorised || permittedGeneral || enforcementNecessary || prescribedGround)))
+theorem privacy_app9_use_restricted_satisfying_assignment :
+    privacy_app9_use_restricted true true true false false false false false false = true := rfl
+theorem privacy_app9_use_restricted_depends_on_organisation :
+    (privacy_app9_use_restricted false true true false false false false false false = false) ∧
+      privacy_app9_use_restricted true true true false false false false false false = true := by constructor <;> rfl
+theorem privacy_app9_use_restricted_depends_on_governmentIdentifier :
+    (privacy_app9_use_restricted true false true false false false false false false = false) ∧
+      privacy_app9_use_restricted true true true false false false false false false = true := by constructor <;> rfl
+theorem privacy_app9_use_restricted_depends_on_usingOrDisclosing :
+    (privacy_app9_use_restricted true true false false false false false false false = false) ∧
+      privacy_app9_use_restricted true true true false false false false false false = true := by constructor <;> rfl
+theorem privacy_app9_use_restricted_depends_on_necessaryToVerify :
+    (privacy_app9_use_restricted true true true false false false false false false = true) ∧
+      privacy_app9_use_restricted true true true true false false false false false = false := by constructor <;> rfl
+theorem privacy_app9_use_restricted_depends_on_necessaryForAuthorityObligations :
+    (privacy_app9_use_restricted true true true false false false false false false = true) ∧
+      privacy_app9_use_restricted true true true false true false false false false = false := by constructor <;> rfl
+theorem privacy_app9_use_restricted_depends_on_requiredOrAuthorised :
+    (privacy_app9_use_restricted true true true false false false false false false = true) ∧
+      privacy_app9_use_restricted true true true false false true false false false = false := by constructor <;> rfl
+theorem privacy_app9_use_restricted_depends_on_permittedGeneral :
+    (privacy_app9_use_restricted true true true false false false false false false = true) ∧
+      privacy_app9_use_restricted true true true false false false true false false = false := by constructor <;> rfl
+theorem privacy_app9_use_restricted_depends_on_enforcementNecessary :
+    (privacy_app9_use_restricted true true true false false false false false false = true) ∧
+      privacy_app9_use_restricted true true true false false false false true false = false := by constructor <;> rfl
+theorem privacy_app9_use_restricted_depends_on_prescribedGround :
+    (privacy_app9_use_restricted true true true false false false false false false = true) ∧
+      privacy_app9_use_restricted true true true false false false false false true = false := by constructor <;> rfl
+theorem privacy_app9_use_restricted_rejecting_assignment :
+    privacy_app9_use_restricted false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. All three regulatory conditions are required.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 9 Australian Privacy Principle 9—adoption, use or disclosure of government related identifiers.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 744dc22d8e76302b693e392f4fd8fd1f0d5ff438143f3b075a9b6ce1f30b9cd1. -/
+def privacy_app9_prescribed (identifierPrescribed organisationPrescribed circumstancesPrescribed : Bool) : Bool :=
+  (identifierPrescribed && organisationPrescribed && circumstancesPrescribed)
+theorem privacy_app9_prescribed_satisfying_assignment :
+    privacy_app9_prescribed true true true = true := rfl
+theorem privacy_app9_prescribed_depends_on_identifierPrescribed :
+    (privacy_app9_prescribed false true true = false) ∧
+      privacy_app9_prescribed true true true = true := by constructor <;> rfl
+theorem privacy_app9_prescribed_depends_on_organisationPrescribed :
+    (privacy_app9_prescribed true false true = false) ∧
+      privacy_app9_prescribed true true true = true := by constructor <;> rfl
+theorem privacy_app9_prescribed_depends_on_circumstancesPrescribed :
+    (privacy_app9_prescribed true true false = false) ∧
+      privacy_app9_prescribed true true true = true := by constructor <;> rfl
+theorem privacy_app9_prescribed_rejecting_assignment :
+    privacy_app9_prescribed false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The collection quality target is accuracy, currency and completeness.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 10 Australian Privacy Principle 10—quality of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 42e77398f68c947d45f8130faff0891005991b060f1a2d2b266e9865d54a61b2. -/
+def privacy_app10_collection_target (accurate current complete : Bool) : Bool :=
+  (accurate && current && complete)
+theorem privacy_app10_collection_target_satisfying_assignment :
+    privacy_app10_collection_target true true true = true := rfl
+theorem privacy_app10_collection_target_depends_on_accurate :
+    (privacy_app10_collection_target false true true = false) ∧
+      privacy_app10_collection_target true true true = true := by constructor <;> rfl
+theorem privacy_app10_collection_target_depends_on_current :
+    (privacy_app10_collection_target true false true = false) ∧
+      privacy_app10_collection_target true true true = true := by constructor <;> rfl
+theorem privacy_app10_collection_target_depends_on_complete :
+    (privacy_app10_collection_target true true false = false) ∧
+      privacy_app10_collection_target true true true = true := by constructor <;> rfl
+theorem privacy_app10_collection_target_rejecting_assignment :
+    privacy_app10_collection_target false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The entity must take such reasonable steps, if any, for collection quality.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 10 Australian Privacy Principle 10—quality of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 42e77398f68c947d45f8130faff0891005991b060f1a2d2b266e9865d54a61b2. -/
+def privacy_app10_collection_steps (collects reasonableStepsTaken : Bool) : Bool :=
+  ((!collects) || reasonableStepsTaken)
+theorem privacy_app10_collection_steps_satisfying_assignment :
+    privacy_app10_collection_steps false false = true := rfl
+theorem privacy_app10_collection_steps_depends_on_collects :
+    (privacy_app10_collection_steps false false = true) ∧
+      privacy_app10_collection_steps true false = false := by constructor <;> rfl
+theorem privacy_app10_collection_steps_depends_on_reasonableStepsTaken :
+    (privacy_app10_collection_steps true false = false) ∧
+      privacy_app10_collection_steps true true = true := by constructor <;> rfl
+theorem privacy_app10_collection_steps_rejecting_assignment :
+    privacy_app10_collection_steps true false = false := rfl
+
+/- Reviewed on 2026-12-18. Use and disclosure quality also includes relevance having regard to purpose.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 10 Australian Privacy Principle 10—quality of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 42e77398f68c947d45f8130faff0891005991b060f1a2d2b266e9865d54a61b2. -/
+def privacy_app10_use_target (accurate current complete relevantForPurpose : Bool) : Bool :=
+  (accurate && current && complete && relevantForPurpose)
+theorem privacy_app10_use_target_satisfying_assignment :
+    privacy_app10_use_target true true true true = true := rfl
+theorem privacy_app10_use_target_depends_on_accurate :
+    (privacy_app10_use_target false true true true = false) ∧
+      privacy_app10_use_target true true true true = true := by constructor <;> rfl
+theorem privacy_app10_use_target_depends_on_current :
+    (privacy_app10_use_target true false true true = false) ∧
+      privacy_app10_use_target true true true true = true := by constructor <;> rfl
+theorem privacy_app10_use_target_depends_on_complete :
+    (privacy_app10_use_target true true false true = false) ∧
+      privacy_app10_use_target true true true true = true := by constructor <;> rfl
+theorem privacy_app10_use_target_depends_on_relevantForPurpose :
+    (privacy_app10_use_target true true true false = false) ∧
+      privacy_app10_use_target true true true true = true := by constructor <;> rfl
+theorem privacy_app10_use_target_rejecting_assignment :
+    privacy_app10_use_target false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Reasonable steps are required for the use or disclosure quality target.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 10 Australian Privacy Principle 10—quality of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 42e77398f68c947d45f8130faff0891005991b060f1a2d2b266e9865d54a61b2. -/
+def privacy_app10_use_steps (usesOrDiscloses reasonableStepsTaken : Bool) : Bool :=
+  ((!usesOrDiscloses) || reasonableStepsTaken)
+theorem privacy_app10_use_steps_satisfying_assignment :
+    privacy_app10_use_steps false false = true := rfl
+theorem privacy_app10_use_steps_depends_on_usesOrDiscloses :
+    (privacy_app10_use_steps false false = true) ∧
+      privacy_app10_use_steps true false = false := by constructor <;> rfl
+theorem privacy_app10_use_steps_depends_on_reasonableStepsTaken :
+    (privacy_app10_use_steps true false = false) ∧
+      privacy_app10_use_steps true true = true := by constructor <;> rfl
+theorem privacy_app10_use_steps_rejecting_assignment :
+    privacy_app10_use_steps true false = false := rfl
+
+/- Reviewed on 2026-12-18. A holding entity must take reasonable protection steps for both categories.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 11 Australian Privacy Principle 11—security of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 0073bb2e0f84978129da7aa4dede8faefe807095c6ba4cf35973a54d62d58880. -/
+def privacy_app11_protection (holds reasonableMisuseInterferenceLossSteps reasonableUnauthorisedAccessModificationDisclosureSteps : Bool) : Bool :=
+  ((!holds) || (reasonableMisuseInterferenceLossSteps && reasonableUnauthorisedAccessModificationDisclosureSteps))
+theorem privacy_app11_protection_satisfying_assignment :
+    privacy_app11_protection false false false = true := rfl
+theorem privacy_app11_protection_depends_on_holds :
+    (privacy_app11_protection false false false = true) ∧
+      privacy_app11_protection true false false = false := by constructor <;> rfl
+theorem privacy_app11_protection_depends_on_reasonableMisuseInterferenceLossSteps :
+    (privacy_app11_protection true false true = false) ∧
+      privacy_app11_protection true true true = true := by constructor <;> rfl
+theorem privacy_app11_protection_depends_on_reasonableUnauthorisedAccessModificationDisclosureSteps :
+    (privacy_app11_protection true true false = false) ∧
+      privacy_app11_protection true true true = true := by constructor <;> rfl
+theorem privacy_app11_protection_rejecting_assignment :
+    privacy_app11_protection true false false = false := rfl
+
+/- Reviewed on 2026-12-18. Destruction or deidentification steps are required when the information is no longer needed and neither retention exception applies.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 11 Australian Privacy Principle 11—security of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 0073bb2e0f84978129da7aa4dede8faefe807095c6ba4cf35973a54d62d58880. -/
+def privacy_app11_destroy_required (holds noLongerNeeded commonwealthRecord requiredToRetain : Bool) : Bool :=
+  (holds && noLongerNeeded && (!commonwealthRecord) && (!requiredToRetain))
+theorem privacy_app11_destroy_required_satisfying_assignment :
+    privacy_app11_destroy_required true true false false = true := rfl
+theorem privacy_app11_destroy_required_depends_on_holds :
+    (privacy_app11_destroy_required false true false false = false) ∧
+      privacy_app11_destroy_required true true false false = true := by constructor <;> rfl
+theorem privacy_app11_destroy_required_depends_on_noLongerNeeded :
+    (privacy_app11_destroy_required true false false false = false) ∧
+      privacy_app11_destroy_required true true false false = true := by constructor <;> rfl
+theorem privacy_app11_destroy_required_depends_on_commonwealthRecord :
+    (privacy_app11_destroy_required true true false false = true) ∧
+      privacy_app11_destroy_required true true true false = false := by constructor <;> rfl
+theorem privacy_app11_destroy_required_depends_on_requiredToRetain :
+    (privacy_app11_destroy_required true true false false = true) ∧
+      privacy_app11_destroy_required true true false true = false := by constructor <;> rfl
+theorem privacy_app11_destroy_required_rejecting_assignment :
+    privacy_app11_destroy_required false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where required, the entity must take reasonable destruction or deidentification steps.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 11 Australian Privacy Principle 11—security of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 0073bb2e0f84978129da7aa4dede8faefe807095c6ba4cf35973a54d62d58880. -/
+def privacy_app11_destroy_steps (required reasonableStepsTaken : Bool) : Bool :=
+  ((!required) || reasonableStepsTaken)
+theorem privacy_app11_destroy_steps_satisfying_assignment :
+    privacy_app11_destroy_steps false false = true := rfl
+theorem privacy_app11_destroy_steps_depends_on_required :
+    (privacy_app11_destroy_steps false false = true) ∧
+      privacy_app11_destroy_steps true false = false := by constructor <;> rfl
+theorem privacy_app11_destroy_steps_depends_on_reasonableStepsTaken :
+    (privacy_app11_destroy_steps true false = false) ∧
+      privacy_app11_destroy_steps true true = true := by constructor <;> rfl
+theorem privacy_app11_destroy_steps_rejecting_assignment :
+    privacy_app11_destroy_steps true false = false := rfl
+
+/- Reviewed on 2026-12-18. Technical and organisational measures are examples, not an exhaustive list or automatic compliance.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 11 Australian Privacy Principle 11—security of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 0073bb2e0f84978129da7aa4dede8faefe807095c6ba4cf35973a54d62d58880. -/
+def privacy_app11_measure_kind (technical organisational : Bool) : Bool :=
+  (technical || organisational)
+theorem privacy_app11_measure_kind_satisfying_assignment :
+    privacy_app11_measure_kind false true = true := rfl
+theorem privacy_app11_measure_kind_depends_on_technical :
+    (privacy_app11_measure_kind false false = false) ∧
+      privacy_app11_measure_kind true false = true := by constructor <;> rfl
+theorem privacy_app11_measure_kind_depends_on_organisational :
+    (privacy_app11_measure_kind false false = false) ∧
+      privacy_app11_measure_kind false true = true := by constructor <;> rfl
+theorem privacy_app11_measure_kind_rejecting_assignment :
+    privacy_app11_measure_kind false false = false := rfl
+
+/- Reviewed on 2026-12-18. APP 8.2(a) requires reasonable belief in comparable protection and accessible enforcement mechanisms.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b. -/
+def privacy_app8_comparable (comparableProtection enforcementMechanisms : Bool) : Bool :=
+  (comparableProtection && enforcementMechanisms)
+theorem privacy_app8_comparable_satisfying_assignment :
+    privacy_app8_comparable true true = true := rfl
+theorem privacy_app8_comparable_depends_on_comparableProtection :
+    (privacy_app8_comparable false true = false) ∧
+      privacy_app8_comparable true true = true := by constructor <;> rfl
+theorem privacy_app8_comparable_depends_on_enforcementMechanisms :
+    (privacy_app8_comparable true false = false) ∧
+      privacy_app8_comparable true true = true := by constructor <;> rfl
+theorem privacy_app8_comparable_rejecting_assignment :
+    privacy_app8_comparable false false = false := rfl
+
+/- Reviewed on 2026-12-18. APP 8.2(b) requires express information followed by consent.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b. -/
+def privacy_app8_consent (informedOfEffect consentAfterInforming : Bool) : Bool :=
+  (informedOfEffect && consentAfterInforming)
+theorem privacy_app8_consent_satisfying_assignment :
+    privacy_app8_consent true true = true := rfl
+theorem privacy_app8_consent_depends_on_informedOfEffect :
+    (privacy_app8_consent false true = false) ∧
+      privacy_app8_consent true true = true := by constructor <;> rfl
+theorem privacy_app8_consent_depends_on_consentAfterInforming :
+    (privacy_app8_consent true false = false) ∧
+      privacy_app8_consent true true = true := by constructor <;> rfl
+theorem privacy_app8_consent_rejecting_assignment :
+    privacy_app8_consent false false = false := rfl
+
+/- Reviewed on 2026-12-18. APP 8.2(e) applies to an agency and the specified international agreement authority.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b. -/
+def privacy_app8_international (agency internationalAuthority : Bool) : Bool :=
+  (agency && internationalAuthority)
+theorem privacy_app8_international_satisfying_assignment :
+    privacy_app8_international true true = true := rfl
+theorem privacy_app8_international_depends_on_agency :
+    (privacy_app8_international false true = false) ∧
+      privacy_app8_international true true = true := by constructor <;> rfl
+theorem privacy_app8_international_depends_on_internationalAuthority :
+    (privacy_app8_international true false = false) ∧
+      privacy_app8_international true true = true := by constructor <;> rfl
+theorem privacy_app8_international_rejecting_assignment :
+    privacy_app8_international false false = false := rfl
+
+/- Reviewed on 2026-12-18. APP 8.2(f) requires an agency, reasonable belief in necessity and similar recipient functions.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b. -/
+def privacy_app8_enforcement (agency enforcementNecessary recipientSimilarFunctions : Bool) : Bool :=
+  (agency && enforcementNecessary && recipientSimilarFunctions)
+theorem privacy_app8_enforcement_satisfying_assignment :
+    privacy_app8_enforcement true true true = true := rfl
+theorem privacy_app8_enforcement_depends_on_agency :
+    (privacy_app8_enforcement false true true = false) ∧
+      privacy_app8_enforcement true true true = true := by constructor <;> rfl
+theorem privacy_app8_enforcement_depends_on_enforcementNecessary :
+    (privacy_app8_enforcement true false true = false) ∧
+      privacy_app8_enforcement true true true = true := by constructor <;> rfl
+theorem privacy_app8_enforcement_depends_on_recipientSimilarFunctions :
+    (privacy_app8_enforcement true true false = false) ∧
+      privacy_app8_enforcement true true true = true := by constructor <;> rfl
+theorem privacy_app8_enforcement_rejecting_assignment :
+    privacy_app8_enforcement false false false = false := rfl
+
+/- Reviewed on 2026-12-18. APP 8.2 provides alternative exceptions, including the separate grounds in paragraphs (a)–(f). The permitted general situation excludes items 4 and 5.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b. -/
+def privacy_app8_exception (comparableGround prescribedGround consentGround requiredOrAuthorised permittedGeneral internationalGround enforcementGround : Bool) : Bool :=
+  (comparableGround || prescribedGround || consentGround || requiredOrAuthorised || permittedGeneral || internationalGround || enforcementGround)
+theorem privacy_app8_exception_satisfying_assignment :
+    privacy_app8_exception false false false false false false true = true := rfl
+theorem privacy_app8_exception_depends_on_comparableGround :
+    (privacy_app8_exception false false false false false false false = false) ∧
+      privacy_app8_exception true false false false false false false = true := by constructor <;> rfl
+theorem privacy_app8_exception_depends_on_prescribedGround :
+    (privacy_app8_exception false false false false false false false = false) ∧
+      privacy_app8_exception false true false false false false false = true := by constructor <;> rfl
+theorem privacy_app8_exception_depends_on_consentGround :
+    (privacy_app8_exception false false false false false false false = false) ∧
+      privacy_app8_exception false false true false false false false = true := by constructor <;> rfl
+theorem privacy_app8_exception_depends_on_requiredOrAuthorised :
+    (privacy_app8_exception false false false false false false false = false) ∧
+      privacy_app8_exception false false false true false false false = true := by constructor <;> rfl
+theorem privacy_app8_exception_depends_on_permittedGeneral :
+    (privacy_app8_exception false false false false false false false = false) ∧
+      privacy_app8_exception false false false false true false false = true := by constructor <;> rfl
+theorem privacy_app8_exception_depends_on_internationalGround :
+    (privacy_app8_exception false false false false false false false = false) ∧
+      privacy_app8_exception false false false false false true false = true := by constructor <;> rfl
+theorem privacy_app8_exception_depends_on_enforcementGround :
+    (privacy_app8_exception false false false false false false false = false) ∧
+      privacy_app8_exception false false false false false false true = true := by constructor <;> rfl
+theorem privacy_app8_exception_rejecting_assignment :
+    privacy_app8_exception false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Access is due on request for held personal information to the extent no applicable refusal ground applies.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_access (holds requested refusalGround : Bool) : Bool :=
+  (holds && requested && (!refusalGround))
+theorem privacy_app12_access_satisfying_assignment :
+    privacy_app12_access true true false = true := rfl
+theorem privacy_app12_access_depends_on_holds :
+    (privacy_app12_access false true false = false) ∧
+      privacy_app12_access true true false = true := by constructor <;> rfl
+theorem privacy_app12_access_depends_on_requested :
+    (privacy_app12_access true false false = false) ∧
+      privacy_app12_access true true false = true := by constructor <;> rfl
+theorem privacy_app12_access_depends_on_refusalGround :
+    (privacy_app12_access true true false = true) ∧
+      privacy_app12_access true true true = false := by constructor <;> rfl
+theorem privacy_app12_access_rejecting_assignment :
+    privacy_app12_access false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An agency may refuse to the extent an applicable access law requires or authorises refusal.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_agency_refusal (requiredOrAuthorisedByAccessLaw : Bool) : Bool :=
+  requiredOrAuthorisedByAccessLaw
+theorem privacy_app12_agency_refusal_satisfying_assignment :
+    privacy_app12_agency_refusal true = true := rfl
+theorem privacy_app12_agency_refusal_depends_on_requiredOrAuthorisedByAccessLaw :
+    (privacy_app12_agency_refusal false = false) ∧
+      privacy_app12_agency_refusal true = true := by constructor <;> rfl
+theorem privacy_app12_agency_refusal_rejecting_assignment :
+    privacy_app12_agency_refusal false = false := rfl
+
+/- Reviewed on 2026-12-18. Both proceedings relation and inaccessibility by discovery are required.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_proceedings (proceedingsRelated inaccessibleByDiscovery : Bool) : Bool :=
+  (proceedingsRelated && inaccessibleByDiscovery)
+theorem privacy_app12_proceedings_satisfying_assignment :
+    privacy_app12_proceedings true true = true := rfl
+theorem privacy_app12_proceedings_depends_on_proceedingsRelated :
+    (privacy_app12_proceedings false true = false) ∧
+      privacy_app12_proceedings true true = true := by constructor <;> rfl
+theorem privacy_app12_proceedings_depends_on_inaccessibleByDiscovery :
+    (privacy_app12_proceedings true false = false) ∧
+      privacy_app12_proceedings true true = true := by constructor <;> rfl
+theorem privacy_app12_proceedings_rejecting_assignment :
+    privacy_app12_proceedings false false = false := rfl
+
+/- Reviewed on 2026-12-18. Both the specified suspicion and likely prejudice to appropriate action are required.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_misconduct (seriousRelatedMisconductSuspected accessPrejudicesAction : Bool) : Bool :=
+  (seriousRelatedMisconductSuspected && accessPrejudicesAction)
+theorem privacy_app12_misconduct_satisfying_assignment :
+    privacy_app12_misconduct true true = true := rfl
+theorem privacy_app12_misconduct_depends_on_seriousRelatedMisconductSuspected :
+    (privacy_app12_misconduct false true = false) ∧
+      privacy_app12_misconduct true true = true := by constructor <;> rfl
+theorem privacy_app12_misconduct_depends_on_accessPrejudicesAction :
+    (privacy_app12_misconduct true false = false) ∧
+      privacy_app12_misconduct true true = true := by constructor <;> rfl
+theorem privacy_app12_misconduct_rejecting_assignment :
+    privacy_app12_misconduct false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed organisation refusal grounds are alternatives, evaluated for the information concerned.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_org_refusal (seriousThreat privacyImpact frivolous proceedingsGround negotiations unlawful lawOrOrder misconductGround enforcement commercialEvaluation : Bool) : Bool :=
+  (seriousThreat || privacyImpact || frivolous || proceedingsGround || negotiations || unlawful || lawOrOrder || misconductGround || enforcement || commercialEvaluation)
+theorem privacy_app12_org_refusal_satisfying_assignment :
+    privacy_app12_org_refusal false false false false false false false false false true = true := rfl
+theorem privacy_app12_org_refusal_depends_on_seriousThreat :
+    (privacy_app12_org_refusal false false false false false false false false false false = false) ∧
+      privacy_app12_org_refusal true false false false false false false false false false = true := by constructor <;> rfl
+theorem privacy_app12_org_refusal_depends_on_privacyImpact :
+    (privacy_app12_org_refusal false false false false false false false false false false = false) ∧
+      privacy_app12_org_refusal false true false false false false false false false false = true := by constructor <;> rfl
+theorem privacy_app12_org_refusal_depends_on_frivolous :
+    (privacy_app12_org_refusal false false false false false false false false false false = false) ∧
+      privacy_app12_org_refusal false false true false false false false false false false = true := by constructor <;> rfl
+theorem privacy_app12_org_refusal_depends_on_proceedingsGround :
+    (privacy_app12_org_refusal false false false false false false false false false false = false) ∧
+      privacy_app12_org_refusal false false false true false false false false false false = true := by constructor <;> rfl
+theorem privacy_app12_org_refusal_depends_on_negotiations :
+    (privacy_app12_org_refusal false false false false false false false false false false = false) ∧
+      privacy_app12_org_refusal false false false false true false false false false false = true := by constructor <;> rfl
+theorem privacy_app12_org_refusal_depends_on_unlawful :
+    (privacy_app12_org_refusal false false false false false false false false false false = false) ∧
+      privacy_app12_org_refusal false false false false false true false false false false = true := by constructor <;> rfl
+theorem privacy_app12_org_refusal_depends_on_lawOrOrder :
+    (privacy_app12_org_refusal false false false false false false false false false false = false) ∧
+      privacy_app12_org_refusal false false false false false false true false false false = true := by constructor <;> rfl
+theorem privacy_app12_org_refusal_depends_on_misconductGround :
+    (privacy_app12_org_refusal false false false false false false false false false false = false) ∧
+      privacy_app12_org_refusal false false false false false false false true false false = true := by constructor <;> rfl
+theorem privacy_app12_org_refusal_depends_on_enforcement :
+    (privacy_app12_org_refusal false false false false false false false false false false = false) ∧
+      privacy_app12_org_refusal false false false false false false false false true false = true := by constructor <;> rfl
+theorem privacy_app12_org_refusal_depends_on_commercialEvaluation :
+    (privacy_app12_org_refusal false false false false false false false false false false = false) ∧
+      privacy_app12_org_refusal false false false false false false false false false true = true := by constructor <;> rfl
+theorem privacy_app12_org_refusal_rejecting_assignment :
+    privacy_app12_org_refusal false false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An agency responds within 30 days; an organisation within a reasonable period.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_response (agency within30Days withinReasonablePeriod : Bool) : Bool :=
+  ((agency && within30Days) || ((!agency) && withinReasonablePeriod))
+theorem privacy_app12_response_satisfying_assignment :
+    privacy_app12_response false false true = true := rfl
+theorem privacy_app12_response_depends_on_agency :
+    (privacy_app12_response false false true = true) ∧
+      privacy_app12_response true false true = false := by constructor <;> rfl
+theorem privacy_app12_response_depends_on_within30Days :
+    (privacy_app12_response true false false = false) ∧
+      privacy_app12_response true true false = true := by constructor <;> rfl
+theorem privacy_app12_response_depends_on_withinReasonablePeriod :
+    (privacy_app12_response false false false = false) ∧
+      privacy_app12_response false false true = true := by constructor <;> rfl
+theorem privacy_app12_response_rejecting_assignment :
+    privacy_app12_response false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The requested manner is required when access is owed and that manner is reasonable and practicable.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_manner (accessOwed reasonableAndPracticable : Bool) : Bool :=
+  (accessOwed && reasonableAndPracticable)
+theorem privacy_app12_manner_satisfying_assignment :
+    privacy_app12_manner true true = true := rfl
+theorem privacy_app12_manner_depends_on_accessOwed :
+    (privacy_app12_manner false true = false) ∧
+      privacy_app12_manner true true = true := by constructor <;> rfl
+theorem privacy_app12_manner_depends_on_reasonableAndPracticable :
+    (privacy_app12_manner true false = false) ∧
+      privacy_app12_manner true true = true := by constructor <;> rfl
+theorem privacy_app12_manner_rejecting_assignment :
+    privacy_app12_manner false false = false := rfl
+
+/- Reviewed on 2026-12-18. Either refusal triggers reasonable alternative access steps, if any.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_alternative (refusedOnGround refusedManner : Bool) : Bool :=
+  (refusedOnGround || refusedManner)
+theorem privacy_app12_alternative_satisfying_assignment :
+    privacy_app12_alternative false true = true := rfl
+theorem privacy_app12_alternative_depends_on_refusedOnGround :
+    (privacy_app12_alternative false false = false) ∧
+      privacy_app12_alternative true false = true := by constructor <;> rfl
+theorem privacy_app12_alternative_depends_on_refusedManner :
+    (privacy_app12_alternative false false = false) ∧
+      privacy_app12_alternative false true = true := by constructor <;> rfl
+theorem privacy_app12_alternative_rejecting_assignment :
+    privacy_app12_alternative false false = false := rfl
+
+/- Reviewed on 2026-12-18. An agreed intermediary is a possible means of alternative access.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_intermediary (alternativeTriggered mutuallyAgreed : Bool) : Bool :=
+  (alternativeTriggered && mutuallyAgreed)
+theorem privacy_app12_intermediary_satisfying_assignment :
+    privacy_app12_intermediary true true = true := rfl
+theorem privacy_app12_intermediary_depends_on_alternativeTriggered :
+    (privacy_app12_intermediary false true = false) ∧
+      privacy_app12_intermediary true true = true := by constructor <;> rfl
+theorem privacy_app12_intermediary_depends_on_mutuallyAgreed :
+    (privacy_app12_intermediary true false = false) ∧
+      privacy_app12_intermediary true true = true := by constructor <;> rfl
+theorem privacy_app12_intermediary_rejecting_assignment :
+    privacy_app12_intermediary false false = false := rfl
+
+/- Reviewed on 2026-12-18. An agency cannot charge for access or request; an organisation cannot charge for the request or charge excessively for access.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_charges (requestCharged agency accessCharged excessive : Bool) : Bool :=
+  ((!requestCharged) && ((agency && (!accessCharged)) || ((!agency) && (!(accessCharged && excessive)))))
+theorem privacy_app12_charges_satisfying_assignment :
+    privacy_app12_charges false false false false = true := rfl
+theorem privacy_app12_charges_depends_on_requestCharged :
+    (privacy_app12_charges false false false false = true) ∧
+      privacy_app12_charges true false false false = false := by constructor <;> rfl
+theorem privacy_app12_charges_depends_on_agency :
+    (privacy_app12_charges false false true false = true) ∧
+      privacy_app12_charges false true true false = false := by constructor <;> rfl
+theorem privacy_app12_charges_depends_on_accessCharged :
+    (privacy_app12_charges false false false true = true) ∧
+      privacy_app12_charges false false true true = false := by constructor <;> rfl
+theorem privacy_app12_charges_depends_on_excessive :
+    (privacy_app12_charges false false true false = true) ∧
+      privacy_app12_charges false false true true = false := by constructor <;> rfl
+theorem privacy_app12_charges_rejecting_assignment :
+    privacy_app12_charges false false true true = false := rfl
+
+/- Reviewed on 2026-12-18. A refusal notice is written and includes reasons unless unreasonable, complaint mechanisms and prescribed matters.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_notice (required written reasonsProvided reasonsUnreasonable complaintMechanisms prescribedMatters : Bool) : Bool :=
+  ((!required) || (written && (reasonsProvided || reasonsUnreasonable) && complaintMechanisms && prescribedMatters))
+theorem privacy_app12_notice_satisfying_assignment :
+    privacy_app12_notice false false false false false false = true := rfl
+theorem privacy_app12_notice_depends_on_required :
+    (privacy_app12_notice false false false false false false = true) ∧
+      privacy_app12_notice true false false false false false = false := by constructor <;> rfl
+theorem privacy_app12_notice_depends_on_written :
+    (privacy_app12_notice true false false true true true = false) ∧
+      privacy_app12_notice true true false true true true = true := by constructor <;> rfl
+theorem privacy_app12_notice_depends_on_reasonsProvided :
+    (privacy_app12_notice true true false false true true = false) ∧
+      privacy_app12_notice true true true false true true = true := by constructor <;> rfl
+theorem privacy_app12_notice_depends_on_reasonsUnreasonable :
+    (privacy_app12_notice true true false false true true = false) ∧
+      privacy_app12_notice true true false true true true = true := by constructor <;> rfl
+theorem privacy_app12_notice_depends_on_complaintMechanisms :
+    (privacy_app12_notice true true false true false true = false) ∧
+      privacy_app12_notice true true false true true true = true := by constructor <;> rfl
+theorem privacy_app12_notice_depends_on_prescribedMatters :
+    (privacy_app12_notice true true false true true false = false) ∧
+      privacy_app12_notice true true false true true true = true := by constructor <;> rfl
+theorem privacy_app12_notice_rejecting_assignment :
+    privacy_app12_notice true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a refusal under 12.3(j), reasons may include an explanation of the commercially sensitive decision.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 12 Australian Privacy Principle 12—access to personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e. -/
+def privacy_app12_commercial (refusedCommercialEvaluation : Bool) : Bool :=
+  refusedCommercialEvaluation
+theorem privacy_app12_commercial_satisfying_assignment :
+    privacy_app12_commercial true = true := rfl
+theorem privacy_app12_commercial_depends_on_refusedCommercialEvaluation :
+    (privacy_app12_commercial false = false) ∧
+      privacy_app12_commercial true = true := by constructor <;> rfl
+theorem privacy_app12_commercial_rejecting_assignment :
+    privacy_app12_commercial false = false := rfl
+
+/- Reviewed on 2026-12-18. Holding information and either a purpose-relative defect finding or request triggers reasonable correction steps.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59. -/
+def privacy_app13_correct (holds satisfiedDefect requested : Bool) : Bool :=
+  (holds && (satisfiedDefect || requested))
+theorem privacy_app13_correct_satisfying_assignment :
+    privacy_app13_correct true false true = true := rfl
+theorem privacy_app13_correct_depends_on_holds :
+    (privacy_app13_correct false false true = false) ∧
+      privacy_app13_correct true false true = true := by constructor <;> rfl
+theorem privacy_app13_correct_depends_on_satisfiedDefect :
+    (privacy_app13_correct true false false = false) ∧
+      privacy_app13_correct true true false = true := by constructor <;> rfl
+theorem privacy_app13_correct_depends_on_requested :
+    (privacy_app13_correct true false false = false) ∧
+      privacy_app13_correct true false true = true := by constructor <;> rfl
+theorem privacy_app13_correct_rejecting_assignment :
+    privacy_app13_correct false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Notification steps are required after correction and previous disclosure to another APP entity on request, unless impracticable or unlawful.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59. -/
+def privacy_app13_notify (corrected previouslyDisclosed requested impracticable unlawful : Bool) : Bool :=
+  (corrected && previouslyDisclosed && requested && (!impracticable) && (!unlawful))
+theorem privacy_app13_notify_satisfying_assignment :
+    privacy_app13_notify true true true false false = true := rfl
+theorem privacy_app13_notify_depends_on_corrected :
+    (privacy_app13_notify false true true false false = false) ∧
+      privacy_app13_notify true true true false false = true := by constructor <;> rfl
+theorem privacy_app13_notify_depends_on_previouslyDisclosed :
+    (privacy_app13_notify true false true false false = false) ∧
+      privacy_app13_notify true true true false false = true := by constructor <;> rfl
+theorem privacy_app13_notify_depends_on_requested :
+    (privacy_app13_notify true true false false false = false) ∧
+      privacy_app13_notify true true true false false = true := by constructor <;> rfl
+theorem privacy_app13_notify_depends_on_impracticable :
+    (privacy_app13_notify true true true false false = true) ∧
+      privacy_app13_notify true true true true false = false := by constructor <;> rfl
+theorem privacy_app13_notify_depends_on_unlawful :
+    (privacy_app13_notify true true true false false = true) ∧
+      privacy_app13_notify true true true false true = false := by constructor <;> rfl
+theorem privacy_app13_notify_rejecting_assignment :
+    privacy_app13_notify false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Refusal of requested correction requires written notice with reasons subject to reasonableness, complaint mechanisms and prescribed matters.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59. -/
+def privacy_app13_refusal_notice (refusedRequestedCorrection written reasonsProvided reasonsUnreasonable complaintMechanisms prescribedMatters : Bool) : Bool :=
+  ((!refusedRequestedCorrection) || (written && (reasonsProvided || reasonsUnreasonable) && complaintMechanisms && prescribedMatters))
+theorem privacy_app13_refusal_notice_satisfying_assignment :
+    privacy_app13_refusal_notice false false false false false false = true := rfl
+theorem privacy_app13_refusal_notice_depends_on_refusedRequestedCorrection :
+    (privacy_app13_refusal_notice false false false false false false = true) ∧
+      privacy_app13_refusal_notice true false false false false false = false := by constructor <;> rfl
+theorem privacy_app13_refusal_notice_depends_on_written :
+    (privacy_app13_refusal_notice true false false true true true = false) ∧
+      privacy_app13_refusal_notice true true false true true true = true := by constructor <;> rfl
+theorem privacy_app13_refusal_notice_depends_on_reasonsProvided :
+    (privacy_app13_refusal_notice true true false false true true = false) ∧
+      privacy_app13_refusal_notice true true true false true true = true := by constructor <;> rfl
+theorem privacy_app13_refusal_notice_depends_on_reasonsUnreasonable :
+    (privacy_app13_refusal_notice true true false false true true = false) ∧
+      privacy_app13_refusal_notice true true false true true true = true := by constructor <;> rfl
+theorem privacy_app13_refusal_notice_depends_on_complaintMechanisms :
+    (privacy_app13_refusal_notice true true false true false true = false) ∧
+      privacy_app13_refusal_notice true true false true true true = true := by constructor <;> rfl
+theorem privacy_app13_refusal_notice_depends_on_prescribedMatters :
+    (privacy_app13_refusal_notice true true false true true false = false) ∧
+      privacy_app13_refusal_notice true true false true true true = true := by constructor <;> rfl
+theorem privacy_app13_refusal_notice_rejecting_assignment :
+    privacy_app13_refusal_notice true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Refusal and a request to associate a statement trigger reasonable association steps.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59. -/
+def privacy_app13_associate (refusedRequestedCorrection statementRequested : Bool) : Bool :=
+  (refusedRequestedCorrection && statementRequested)
+theorem privacy_app13_associate_satisfying_assignment :
+    privacy_app13_associate true true = true := rfl
+theorem privacy_app13_associate_depends_on_refusedRequestedCorrection :
+    (privacy_app13_associate false true = false) ∧
+      privacy_app13_associate true true = true := by constructor <;> rfl
+theorem privacy_app13_associate_depends_on_statementRequested :
+    (privacy_app13_associate true false = false) ∧
+      privacy_app13_associate true true = true := by constructor <;> rfl
+theorem privacy_app13_associate_rejecting_assignment :
+    privacy_app13_associate false false = false := rfl
+
+/- Reviewed on 2026-12-18. Respond within 30 days for an agency or a reasonable period for an organisation.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59. -/
+def privacy_app13_response (agency within30Days withinReasonablePeriod : Bool) : Bool :=
+  ((agency && within30Days) || ((!agency) && withinReasonablePeriod))
+theorem privacy_app13_response_satisfying_assignment :
+    privacy_app13_response false false true = true := rfl
+theorem privacy_app13_response_depends_on_agency :
+    (privacy_app13_response false false true = true) ∧
+      privacy_app13_response true false true = false := by constructor <;> rfl
+theorem privacy_app13_response_depends_on_within30Days :
+    (privacy_app13_response true false false = false) ∧
+      privacy_app13_response true true false = true := by constructor <;> rfl
+theorem privacy_app13_response_depends_on_withinReasonablePeriod :
+    (privacy_app13_response false false false = false) ∧
+      privacy_app13_response false false true = true := by constructor <;> rfl
+theorem privacy_app13_response_rejecting_assignment :
+    privacy_app13_response false false false = false := rfl
+
+/- Reviewed on 2026-12-18. No charge is permitted for the request, correction or statement association.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 5 — Access to, and correction of, personal information / section 13 Australian Privacy Principle 13—correction of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59. -/
+def privacy_app13_charges (requestCharged correctionCharged statementCharged : Bool) : Bool :=
+  (!(requestCharged || correctionCharged || statementCharged))
+theorem privacy_app13_charges_satisfying_assignment :
+    privacy_app13_charges false false false = true := rfl
+theorem privacy_app13_charges_depends_on_requestCharged :
+    (privacy_app13_charges false false false = true) ∧
+      privacy_app13_charges true false false = false := by constructor <;> rfl
+theorem privacy_app13_charges_depends_on_correctionCharged :
+    (privacy_app13_charges false false false = true) ∧
+      privacy_app13_charges false true false = false := by constructor <;> rfl
+theorem privacy_app13_charges_depends_on_statementCharged :
+    (privacy_app13_charges false false false = true) ∧
+      privacy_app13_charges false false true = false := by constructor <;> rfl
+theorem privacy_app13_charges_rejecting_assignment :
+    privacy_app13_charges false false true = false := rfl
+
 def privacy_principle_contrary_s6a_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -1575,5 +2376,437 @@ theorem privacy_ndb_commissioner_extend_s26wq_input_assignments_are_distinct : (
 theorem privacy_ndb_commissioner_extend_s26wq_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem privacy_ndb_commissioner_extend_s26wq_truth_table_true_count : booleanTrueCount privacy_ndb_commissioner_extend_s26wq_truth_table = 1 := by decide
 theorem privacy_ndb_commissioner_extend_s26wq_truth_table_false_count : booleanFalseCount privacy_ndb_commissioner_extend_s26wq_truth_table = 3 := by decide
+
+def privacy_app8_steps_required_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [appEntity, discloses, outsideAustraliaAndTerritories, recipientIsEntity, recipientIsDataSubject, exception] =>
+        privacy_app8_steps_required appEntity discloses outsideAustraliaAndTerritories recipientIsEntity recipientIsDataSubject exception
+    | _ => false)
+theorem privacy_app8_steps_required_truth_table_row_count : privacy_app8_steps_required_truth_table.length = 64 := by simp [privacy_app8_steps_required_truth_table, booleanAssignments_length]
+theorem privacy_app8_steps_required_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem privacy_app8_steps_required_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem privacy_app8_steps_required_truth_table_true_count : booleanTrueCount privacy_app8_steps_required_truth_table = 1 := by decide
+theorem privacy_app8_steps_required_truth_table_false_count : booleanFalseCount privacy_app8_steps_required_truth_table = 63 := by decide
+
+def privacy_app8_prescribed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prescribedCountryOrScheme, prescribedConditions] =>
+        privacy_app8_prescribed prescribedCountryOrScheme prescribedConditions
+    | _ => false)
+theorem privacy_app8_prescribed_truth_table_row_count : privacy_app8_prescribed_truth_table.length = 4 := by simp [privacy_app8_prescribed_truth_table, booleanAssignments_length]
+theorem privacy_app8_prescribed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app8_prescribed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app8_prescribed_truth_table_true_count : booleanTrueCount privacy_app8_prescribed_truth_table = 1 := by decide
+theorem privacy_app8_prescribed_truth_table_false_count : booleanFalseCount privacy_app8_prescribed_truth_table = 3 := by decide
+
+def privacy_app9_adoption_restricted_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [organisation, governmentIdentifier, adoptingAsOwn, requiredOrAuthorised, prescribedGround] =>
+        privacy_app9_adoption_restricted organisation governmentIdentifier adoptingAsOwn requiredOrAuthorised prescribedGround
+    | _ => false)
+theorem privacy_app9_adoption_restricted_truth_table_row_count : privacy_app9_adoption_restricted_truth_table.length = 32 := by simp [privacy_app9_adoption_restricted_truth_table, booleanAssignments_length]
+theorem privacy_app9_adoption_restricted_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem privacy_app9_adoption_restricted_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem privacy_app9_adoption_restricted_truth_table_true_count : booleanTrueCount privacy_app9_adoption_restricted_truth_table = 1 := by decide
+theorem privacy_app9_adoption_restricted_truth_table_false_count : booleanFalseCount privacy_app9_adoption_restricted_truth_table = 31 := by decide
+
+def privacy_app9_use_restricted_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [organisation, governmentIdentifier, usingOrDisclosing, necessaryToVerify, necessaryForAuthorityObligations, requiredOrAuthorised, permittedGeneral, enforcementNecessary, prescribedGround] =>
+        privacy_app9_use_restricted organisation governmentIdentifier usingOrDisclosing necessaryToVerify necessaryForAuthorityObligations requiredOrAuthorised permittedGeneral enforcementNecessary prescribedGround
+    | _ => false)
+theorem privacy_app9_use_restricted_truth_table_row_count : privacy_app9_use_restricted_truth_table.length = 512 := by simp [privacy_app9_use_restricted_truth_table, booleanAssignments_length]
+theorem privacy_app9_use_restricted_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem privacy_app9_use_restricted_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem privacy_app9_use_restricted_truth_table_true_count : booleanTrueCount privacy_app9_use_restricted_truth_table = 1 := by decide
+theorem privacy_app9_use_restricted_truth_table_false_count : booleanFalseCount privacy_app9_use_restricted_truth_table = 511 := by decide
+
+def privacy_app9_prescribed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [identifierPrescribed, organisationPrescribed, circumstancesPrescribed] =>
+        privacy_app9_prescribed identifierPrescribed organisationPrescribed circumstancesPrescribed
+    | _ => false)
+theorem privacy_app9_prescribed_truth_table_row_count : privacy_app9_prescribed_truth_table.length = 8 := by simp [privacy_app9_prescribed_truth_table, booleanAssignments_length]
+theorem privacy_app9_prescribed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app9_prescribed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app9_prescribed_truth_table_true_count : booleanTrueCount privacy_app9_prescribed_truth_table = 1 := by decide
+theorem privacy_app9_prescribed_truth_table_false_count : booleanFalseCount privacy_app9_prescribed_truth_table = 7 := by decide
+
+def privacy_app10_collection_target_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [accurate, current, complete] =>
+        privacy_app10_collection_target accurate current complete
+    | _ => false)
+theorem privacy_app10_collection_target_truth_table_row_count : privacy_app10_collection_target_truth_table.length = 8 := by simp [privacy_app10_collection_target_truth_table, booleanAssignments_length]
+theorem privacy_app10_collection_target_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app10_collection_target_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app10_collection_target_truth_table_true_count : booleanTrueCount privacy_app10_collection_target_truth_table = 1 := by decide
+theorem privacy_app10_collection_target_truth_table_false_count : booleanFalseCount privacy_app10_collection_target_truth_table = 7 := by decide
+
+def privacy_app10_collection_steps_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [collects, reasonableStepsTaken] =>
+        privacy_app10_collection_steps collects reasonableStepsTaken
+    | _ => false)
+theorem privacy_app10_collection_steps_truth_table_row_count : privacy_app10_collection_steps_truth_table.length = 4 := by simp [privacy_app10_collection_steps_truth_table, booleanAssignments_length]
+theorem privacy_app10_collection_steps_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app10_collection_steps_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app10_collection_steps_truth_table_true_count : booleanTrueCount privacy_app10_collection_steps_truth_table = 3 := by decide
+theorem privacy_app10_collection_steps_truth_table_false_count : booleanFalseCount privacy_app10_collection_steps_truth_table = 1 := by decide
+
+def privacy_app10_use_target_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [accurate, current, complete, relevantForPurpose] =>
+        privacy_app10_use_target accurate current complete relevantForPurpose
+    | _ => false)
+theorem privacy_app10_use_target_truth_table_row_count : privacy_app10_use_target_truth_table.length = 16 := by simp [privacy_app10_use_target_truth_table, booleanAssignments_length]
+theorem privacy_app10_use_target_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_app10_use_target_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_app10_use_target_truth_table_true_count : booleanTrueCount privacy_app10_use_target_truth_table = 1 := by decide
+theorem privacy_app10_use_target_truth_table_false_count : booleanFalseCount privacy_app10_use_target_truth_table = 15 := by decide
+
+def privacy_app10_use_steps_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [usesOrDiscloses, reasonableStepsTaken] =>
+        privacy_app10_use_steps usesOrDiscloses reasonableStepsTaken
+    | _ => false)
+theorem privacy_app10_use_steps_truth_table_row_count : privacy_app10_use_steps_truth_table.length = 4 := by simp [privacy_app10_use_steps_truth_table, booleanAssignments_length]
+theorem privacy_app10_use_steps_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app10_use_steps_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app10_use_steps_truth_table_true_count : booleanTrueCount privacy_app10_use_steps_truth_table = 3 := by decide
+theorem privacy_app10_use_steps_truth_table_false_count : booleanFalseCount privacy_app10_use_steps_truth_table = 1 := by decide
+
+def privacy_app11_protection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [holds, reasonableMisuseInterferenceLossSteps, reasonableUnauthorisedAccessModificationDisclosureSteps] =>
+        privacy_app11_protection holds reasonableMisuseInterferenceLossSteps reasonableUnauthorisedAccessModificationDisclosureSteps
+    | _ => false)
+theorem privacy_app11_protection_truth_table_row_count : privacy_app11_protection_truth_table.length = 8 := by simp [privacy_app11_protection_truth_table, booleanAssignments_length]
+theorem privacy_app11_protection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app11_protection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app11_protection_truth_table_true_count : booleanTrueCount privacy_app11_protection_truth_table = 5 := by decide
+theorem privacy_app11_protection_truth_table_false_count : booleanFalseCount privacy_app11_protection_truth_table = 3 := by decide
+
+def privacy_app11_destroy_required_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [holds, noLongerNeeded, commonwealthRecord, requiredToRetain] =>
+        privacy_app11_destroy_required holds noLongerNeeded commonwealthRecord requiredToRetain
+    | _ => false)
+theorem privacy_app11_destroy_required_truth_table_row_count : privacy_app11_destroy_required_truth_table.length = 16 := by simp [privacy_app11_destroy_required_truth_table, booleanAssignments_length]
+theorem privacy_app11_destroy_required_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_app11_destroy_required_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_app11_destroy_required_truth_table_true_count : booleanTrueCount privacy_app11_destroy_required_truth_table = 1 := by decide
+theorem privacy_app11_destroy_required_truth_table_false_count : booleanFalseCount privacy_app11_destroy_required_truth_table = 15 := by decide
+
+def privacy_app11_destroy_steps_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [required, reasonableStepsTaken] =>
+        privacy_app11_destroy_steps required reasonableStepsTaken
+    | _ => false)
+theorem privacy_app11_destroy_steps_truth_table_row_count : privacy_app11_destroy_steps_truth_table.length = 4 := by simp [privacy_app11_destroy_steps_truth_table, booleanAssignments_length]
+theorem privacy_app11_destroy_steps_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app11_destroy_steps_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app11_destroy_steps_truth_table_true_count : booleanTrueCount privacy_app11_destroy_steps_truth_table = 3 := by decide
+theorem privacy_app11_destroy_steps_truth_table_false_count : booleanFalseCount privacy_app11_destroy_steps_truth_table = 1 := by decide
+
+def privacy_app11_measure_kind_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [technical, organisational] =>
+        privacy_app11_measure_kind technical organisational
+    | _ => false)
+theorem privacy_app11_measure_kind_truth_table_row_count : privacy_app11_measure_kind_truth_table.length = 4 := by simp [privacy_app11_measure_kind_truth_table, booleanAssignments_length]
+theorem privacy_app11_measure_kind_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app11_measure_kind_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app11_measure_kind_truth_table_true_count : booleanTrueCount privacy_app11_measure_kind_truth_table = 3 := by decide
+theorem privacy_app11_measure_kind_truth_table_false_count : booleanFalseCount privacy_app11_measure_kind_truth_table = 1 := by decide
+
+def privacy_app8_comparable_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [comparableProtection, enforcementMechanisms] =>
+        privacy_app8_comparable comparableProtection enforcementMechanisms
+    | _ => false)
+theorem privacy_app8_comparable_truth_table_row_count : privacy_app8_comparable_truth_table.length = 4 := by simp [privacy_app8_comparable_truth_table, booleanAssignments_length]
+theorem privacy_app8_comparable_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app8_comparable_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app8_comparable_truth_table_true_count : booleanTrueCount privacy_app8_comparable_truth_table = 1 := by decide
+theorem privacy_app8_comparable_truth_table_false_count : booleanFalseCount privacy_app8_comparable_truth_table = 3 := by decide
+
+def privacy_app8_consent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [informedOfEffect, consentAfterInforming] =>
+        privacy_app8_consent informedOfEffect consentAfterInforming
+    | _ => false)
+theorem privacy_app8_consent_truth_table_row_count : privacy_app8_consent_truth_table.length = 4 := by simp [privacy_app8_consent_truth_table, booleanAssignments_length]
+theorem privacy_app8_consent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app8_consent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app8_consent_truth_table_true_count : booleanTrueCount privacy_app8_consent_truth_table = 1 := by decide
+theorem privacy_app8_consent_truth_table_false_count : booleanFalseCount privacy_app8_consent_truth_table = 3 := by decide
+
+def privacy_app8_international_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agency, internationalAuthority] =>
+        privacy_app8_international agency internationalAuthority
+    | _ => false)
+theorem privacy_app8_international_truth_table_row_count : privacy_app8_international_truth_table.length = 4 := by simp [privacy_app8_international_truth_table, booleanAssignments_length]
+theorem privacy_app8_international_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app8_international_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app8_international_truth_table_true_count : booleanTrueCount privacy_app8_international_truth_table = 1 := by decide
+theorem privacy_app8_international_truth_table_false_count : booleanFalseCount privacy_app8_international_truth_table = 3 := by decide
+
+def privacy_app8_enforcement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agency, enforcementNecessary, recipientSimilarFunctions] =>
+        privacy_app8_enforcement agency enforcementNecessary recipientSimilarFunctions
+    | _ => false)
+theorem privacy_app8_enforcement_truth_table_row_count : privacy_app8_enforcement_truth_table.length = 8 := by simp [privacy_app8_enforcement_truth_table, booleanAssignments_length]
+theorem privacy_app8_enforcement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app8_enforcement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app8_enforcement_truth_table_true_count : booleanTrueCount privacy_app8_enforcement_truth_table = 1 := by decide
+theorem privacy_app8_enforcement_truth_table_false_count : booleanFalseCount privacy_app8_enforcement_truth_table = 7 := by decide
+
+def privacy_app8_exception_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [comparableGround, prescribedGround, consentGround, requiredOrAuthorised, permittedGeneral, internationalGround, enforcementGround] =>
+        privacy_app8_exception comparableGround prescribedGround consentGround requiredOrAuthorised permittedGeneral internationalGround enforcementGround
+    | _ => false)
+theorem privacy_app8_exception_truth_table_row_count : privacy_app8_exception_truth_table.length = 128 := by simp [privacy_app8_exception_truth_table, booleanAssignments_length]
+theorem privacy_app8_exception_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem privacy_app8_exception_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem privacy_app8_exception_truth_table_true_count : booleanTrueCount privacy_app8_exception_truth_table = 127 := by decide
+theorem privacy_app8_exception_truth_table_false_count : booleanFalseCount privacy_app8_exception_truth_table = 1 := by decide
+
+def privacy_app12_access_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [holds, requested, refusalGround] =>
+        privacy_app12_access holds requested refusalGround
+    | _ => false)
+theorem privacy_app12_access_truth_table_row_count : privacy_app12_access_truth_table.length = 8 := by simp [privacy_app12_access_truth_table, booleanAssignments_length]
+theorem privacy_app12_access_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app12_access_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app12_access_truth_table_true_count : booleanTrueCount privacy_app12_access_truth_table = 1 := by decide
+theorem privacy_app12_access_truth_table_false_count : booleanFalseCount privacy_app12_access_truth_table = 7 := by decide
+
+def privacy_app12_agency_refusal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [requiredOrAuthorisedByAccessLaw] =>
+        privacy_app12_agency_refusal requiredOrAuthorisedByAccessLaw
+    | _ => false)
+theorem privacy_app12_agency_refusal_truth_table_row_count : privacy_app12_agency_refusal_truth_table.length = 2 := by simp [privacy_app12_agency_refusal_truth_table, booleanAssignments_length]
+theorem privacy_app12_agency_refusal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app12_agency_refusal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app12_agency_refusal_truth_table_true_count : booleanTrueCount privacy_app12_agency_refusal_truth_table = 1 := by decide
+theorem privacy_app12_agency_refusal_truth_table_false_count : booleanFalseCount privacy_app12_agency_refusal_truth_table = 1 := by decide
+
+def privacy_app12_proceedings_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proceedingsRelated, inaccessibleByDiscovery] =>
+        privacy_app12_proceedings proceedingsRelated inaccessibleByDiscovery
+    | _ => false)
+theorem privacy_app12_proceedings_truth_table_row_count : privacy_app12_proceedings_truth_table.length = 4 := by simp [privacy_app12_proceedings_truth_table, booleanAssignments_length]
+theorem privacy_app12_proceedings_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app12_proceedings_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app12_proceedings_truth_table_true_count : booleanTrueCount privacy_app12_proceedings_truth_table = 1 := by decide
+theorem privacy_app12_proceedings_truth_table_false_count : booleanFalseCount privacy_app12_proceedings_truth_table = 3 := by decide
+
+def privacy_app12_misconduct_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [seriousRelatedMisconductSuspected, accessPrejudicesAction] =>
+        privacy_app12_misconduct seriousRelatedMisconductSuspected accessPrejudicesAction
+    | _ => false)
+theorem privacy_app12_misconduct_truth_table_row_count : privacy_app12_misconduct_truth_table.length = 4 := by simp [privacy_app12_misconduct_truth_table, booleanAssignments_length]
+theorem privacy_app12_misconduct_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app12_misconduct_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app12_misconduct_truth_table_true_count : booleanTrueCount privacy_app12_misconduct_truth_table = 1 := by decide
+theorem privacy_app12_misconduct_truth_table_false_count : booleanFalseCount privacy_app12_misconduct_truth_table = 3 := by decide
+
+def privacy_app12_org_refusal_truth_table : List Bool :=
+  (booleanAssignments 10).map (fun inputs =>
+    match inputs with
+    | [seriousThreat, privacyImpact, frivolous, proceedingsGround, negotiations, unlawful, lawOrOrder, misconductGround, enforcement, commercialEvaluation] =>
+        privacy_app12_org_refusal seriousThreat privacyImpact frivolous proceedingsGround negotiations unlawful lawOrOrder misconductGround enforcement commercialEvaluation
+    | _ => false)
+theorem privacy_app12_org_refusal_truth_table_row_count : privacy_app12_org_refusal_truth_table.length = 1024 := by simp [privacy_app12_org_refusal_truth_table, booleanAssignments_length]
+theorem privacy_app12_org_refusal_input_assignments_are_distinct : (booleanAssignments 10).Nodup := booleanAssignments_nodup 10
+theorem privacy_app12_org_refusal_input_rows_have_expected_width : (booleanAssignments 10).all (fun row => row.length == 10) = true := booleanAssignments_width_all 10
+theorem privacy_app12_org_refusal_truth_table_true_count : booleanTrueCount privacy_app12_org_refusal_truth_table = 1023 := by decide
+theorem privacy_app12_org_refusal_truth_table_false_count : booleanFalseCount privacy_app12_org_refusal_truth_table = 1 := by decide
+
+def privacy_app12_response_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agency, within30Days, withinReasonablePeriod] =>
+        privacy_app12_response agency within30Days withinReasonablePeriod
+    | _ => false)
+theorem privacy_app12_response_truth_table_row_count : privacy_app12_response_truth_table.length = 8 := by simp [privacy_app12_response_truth_table, booleanAssignments_length]
+theorem privacy_app12_response_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app12_response_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app12_response_truth_table_true_count : booleanTrueCount privacy_app12_response_truth_table = 4 := by decide
+theorem privacy_app12_response_truth_table_false_count : booleanFalseCount privacy_app12_response_truth_table = 4 := by decide
+
+def privacy_app12_manner_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [accessOwed, reasonableAndPracticable] =>
+        privacy_app12_manner accessOwed reasonableAndPracticable
+    | _ => false)
+theorem privacy_app12_manner_truth_table_row_count : privacy_app12_manner_truth_table.length = 4 := by simp [privacy_app12_manner_truth_table, booleanAssignments_length]
+theorem privacy_app12_manner_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app12_manner_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app12_manner_truth_table_true_count : booleanTrueCount privacy_app12_manner_truth_table = 1 := by decide
+theorem privacy_app12_manner_truth_table_false_count : booleanFalseCount privacy_app12_manner_truth_table = 3 := by decide
+
+def privacy_app12_alternative_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [refusedOnGround, refusedManner] =>
+        privacy_app12_alternative refusedOnGround refusedManner
+    | _ => false)
+theorem privacy_app12_alternative_truth_table_row_count : privacy_app12_alternative_truth_table.length = 4 := by simp [privacy_app12_alternative_truth_table, booleanAssignments_length]
+theorem privacy_app12_alternative_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app12_alternative_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app12_alternative_truth_table_true_count : booleanTrueCount privacy_app12_alternative_truth_table = 3 := by decide
+theorem privacy_app12_alternative_truth_table_false_count : booleanFalseCount privacy_app12_alternative_truth_table = 1 := by decide
+
+def privacy_app12_intermediary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [alternativeTriggered, mutuallyAgreed] =>
+        privacy_app12_intermediary alternativeTriggered mutuallyAgreed
+    | _ => false)
+theorem privacy_app12_intermediary_truth_table_row_count : privacy_app12_intermediary_truth_table.length = 4 := by simp [privacy_app12_intermediary_truth_table, booleanAssignments_length]
+theorem privacy_app12_intermediary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app12_intermediary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app12_intermediary_truth_table_true_count : booleanTrueCount privacy_app12_intermediary_truth_table = 1 := by decide
+theorem privacy_app12_intermediary_truth_table_false_count : booleanFalseCount privacy_app12_intermediary_truth_table = 3 := by decide
+
+def privacy_app12_charges_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [requestCharged, agency, accessCharged, excessive] =>
+        privacy_app12_charges requestCharged agency accessCharged excessive
+    | _ => false)
+theorem privacy_app12_charges_truth_table_row_count : privacy_app12_charges_truth_table.length = 16 := by simp [privacy_app12_charges_truth_table, booleanAssignments_length]
+theorem privacy_app12_charges_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_app12_charges_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_app12_charges_truth_table_true_count : booleanTrueCount privacy_app12_charges_truth_table = 5 := by decide
+theorem privacy_app12_charges_truth_table_false_count : booleanFalseCount privacy_app12_charges_truth_table = 11 := by decide
+
+def privacy_app12_notice_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [required, written, reasonsProvided, reasonsUnreasonable, complaintMechanisms, prescribedMatters] =>
+        privacy_app12_notice required written reasonsProvided reasonsUnreasonable complaintMechanisms prescribedMatters
+    | _ => false)
+theorem privacy_app12_notice_truth_table_row_count : privacy_app12_notice_truth_table.length = 64 := by simp [privacy_app12_notice_truth_table, booleanAssignments_length]
+theorem privacy_app12_notice_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem privacy_app12_notice_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem privacy_app12_notice_truth_table_true_count : booleanTrueCount privacy_app12_notice_truth_table = 35 := by decide
+theorem privacy_app12_notice_truth_table_false_count : booleanFalseCount privacy_app12_notice_truth_table = 29 := by decide
+
+def privacy_app12_commercial_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [refusedCommercialEvaluation] =>
+        privacy_app12_commercial refusedCommercialEvaluation
+    | _ => false)
+theorem privacy_app12_commercial_truth_table_row_count : privacy_app12_commercial_truth_table.length = 2 := by simp [privacy_app12_commercial_truth_table, booleanAssignments_length]
+theorem privacy_app12_commercial_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_app12_commercial_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_app12_commercial_truth_table_true_count : booleanTrueCount privacy_app12_commercial_truth_table = 1 := by decide
+theorem privacy_app12_commercial_truth_table_false_count : booleanFalseCount privacy_app12_commercial_truth_table = 1 := by decide
+
+def privacy_app13_correct_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [holds, satisfiedDefect, requested] =>
+        privacy_app13_correct holds satisfiedDefect requested
+    | _ => false)
+theorem privacy_app13_correct_truth_table_row_count : privacy_app13_correct_truth_table.length = 8 := by simp [privacy_app13_correct_truth_table, booleanAssignments_length]
+theorem privacy_app13_correct_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app13_correct_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app13_correct_truth_table_true_count : booleanTrueCount privacy_app13_correct_truth_table = 3 := by decide
+theorem privacy_app13_correct_truth_table_false_count : booleanFalseCount privacy_app13_correct_truth_table = 5 := by decide
+
+def privacy_app13_notify_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [corrected, previouslyDisclosed, requested, impracticable, unlawful] =>
+        privacy_app13_notify corrected previouslyDisclosed requested impracticable unlawful
+    | _ => false)
+theorem privacy_app13_notify_truth_table_row_count : privacy_app13_notify_truth_table.length = 32 := by simp [privacy_app13_notify_truth_table, booleanAssignments_length]
+theorem privacy_app13_notify_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem privacy_app13_notify_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem privacy_app13_notify_truth_table_true_count : booleanTrueCount privacy_app13_notify_truth_table = 1 := by decide
+theorem privacy_app13_notify_truth_table_false_count : booleanFalseCount privacy_app13_notify_truth_table = 31 := by decide
+
+def privacy_app13_refusal_notice_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [refusedRequestedCorrection, written, reasonsProvided, reasonsUnreasonable, complaintMechanisms, prescribedMatters] =>
+        privacy_app13_refusal_notice refusedRequestedCorrection written reasonsProvided reasonsUnreasonable complaintMechanisms prescribedMatters
+    | _ => false)
+theorem privacy_app13_refusal_notice_truth_table_row_count : privacy_app13_refusal_notice_truth_table.length = 64 := by simp [privacy_app13_refusal_notice_truth_table, booleanAssignments_length]
+theorem privacy_app13_refusal_notice_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem privacy_app13_refusal_notice_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem privacy_app13_refusal_notice_truth_table_true_count : booleanTrueCount privacy_app13_refusal_notice_truth_table = 35 := by decide
+theorem privacy_app13_refusal_notice_truth_table_false_count : booleanFalseCount privacy_app13_refusal_notice_truth_table = 29 := by decide
+
+def privacy_app13_associate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [refusedRequestedCorrection, statementRequested] =>
+        privacy_app13_associate refusedRequestedCorrection statementRequested
+    | _ => false)
+theorem privacy_app13_associate_truth_table_row_count : privacy_app13_associate_truth_table.length = 4 := by simp [privacy_app13_associate_truth_table, booleanAssignments_length]
+theorem privacy_app13_associate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app13_associate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app13_associate_truth_table_true_count : booleanTrueCount privacy_app13_associate_truth_table = 1 := by decide
+theorem privacy_app13_associate_truth_table_false_count : booleanFalseCount privacy_app13_associate_truth_table = 3 := by decide
+
+def privacy_app13_response_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agency, within30Days, withinReasonablePeriod] =>
+        privacy_app13_response agency within30Days withinReasonablePeriod
+    | _ => false)
+theorem privacy_app13_response_truth_table_row_count : privacy_app13_response_truth_table.length = 8 := by simp [privacy_app13_response_truth_table, booleanAssignments_length]
+theorem privacy_app13_response_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app13_response_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app13_response_truth_table_true_count : booleanTrueCount privacy_app13_response_truth_table = 4 := by decide
+theorem privacy_app13_response_truth_table_false_count : booleanFalseCount privacy_app13_response_truth_table = 4 := by decide
+
+def privacy_app13_charges_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requestCharged, correctionCharged, statementCharged] =>
+        privacy_app13_charges requestCharged correctionCharged statementCharged
+    | _ => false)
+theorem privacy_app13_charges_truth_table_row_count : privacy_app13_charges_truth_table.length = 8 := by simp [privacy_app13_charges_truth_table, booleanAssignments_length]
+theorem privacy_app13_charges_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app13_charges_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app13_charges_truth_table_true_count : booleanTrueCount privacy_app13_charges_truth_table = 1 := by decide
+theorem privacy_app13_charges_truth_table_false_count : booleanFalseCount privacy_app13_charges_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

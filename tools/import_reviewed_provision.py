@@ -35,11 +35,13 @@ def digest(text: str) -> str:
     return sha256(text.encode()).hexdigest()
 
 
-def validate_passage(label: str, span: dict, provision: str, text: str) -> None:
+def validate_passage(label: str, span: dict, provision: str, text: str, *, app_clause: bool = False) -> None:
     """Validate either a complete provision or a labelled passage."""
     whole = label == provision
+    app_label = (app_clause and isinstance(label, str)
+                 and re.fullmatch(re.escape(provision) + r"\.[1-9][0-9]*", label))
     if (not isinstance(label, str)
-            or not (whole or re.fullmatch(re.escape(provision) + r"(?:\([A-Za-z0-9]+\))+", label))
+            or not (whole or app_label or re.fullmatch(re.escape(provision) + r"(?:\([A-Za-z0-9]+\))+", label))
             or not isinstance(span, dict) or set(span) != {"start", "end", "sha256"}):
         raise ValueError(f"invalid passage label or fields: {label}")
     start, end = span["start"], span["end"]
@@ -49,6 +51,9 @@ def validate_passage(label: str, span: dict, provision: str, text: str) -> None:
     if whole:
         if start != 0 or end != len(text):
             raise ValueError(f"whole provision passage must cover all text: {label}")
+    elif app_label:
+        if not re.match(re.escape(label) + r"\s", text[start:end]):
+            raise ValueError(f"APP passage does not match source: {label}")
     elif not text[start:end].startswith("(" + label.rsplit("(", 1)[1]):
         raise ValueError(f"passage does not match source: {label}")
 
@@ -79,8 +84,10 @@ def prepare(spec: dict, ledger: dict, evidence: dict, manifest: dict, manifest_n
     passages = spec["passages"]
     if not isinstance(passages, dict) or not passages:
         raise ValueError("review requires passage bindings")
+    is_app = (source["key"] == "privacy-act-1988" and "Schedule 1" in provision.get("locator", "")
+              and text.startswith(f"{spec['provision']} Australian Privacy Principle {spec['provision']}—"))
     for label, span in passages.items():
-        validate_passage(label, span, spec["provision"], text)
+        validate_passage(label, span, spec["provision"], text, app_clause=is_app)
     # Work on copies so validation failures leave the caller's state unchanged.
     ledger = json.loads(json.dumps(ledger))
     evidence = json.loads(json.dumps(evidence))

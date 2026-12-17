@@ -4251,3 +4251,10 @@ including exact vote fractions and candidate ties. The
 16 assignments for the first section 250U draft. The revised draft agrees
 under the supplied mapping. These are encoding differences and do not
 establish a conflict in the legislation.
+
+## Privacy source links
+
+The [APP 8–13 source proofs](../docs/PRIVACY_SOURCE_LINKS.md) establish
+agreement between selected ledger gates and the existing privacy model.
+This closes a source-linking gap. It does not establish a new legal conclusion
+or resolve the supplied reasonableness and classification findings.

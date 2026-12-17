@@ -1,0 +1,25 @@
+{
+  "model_sha256": "63e16cbae00917cd9fcb29b9724ebaf2e42c349fcd0637f08bd242c9f0287834",
+  "pins_sha256": "78ebf20f5d3a05ce0746c8051599372173306c1ebc257631e8b8f6d5a52a9a69",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "checks": [
+    {
+      "name": "listed-kinds",
+      "assignments": 88
+    },
+    {
+      "name": "testimonial-deeming-and-evidence",
+      "assignments": 88
+    },
+    {
+      "name": "no-automatic-negative-finding-or-onus-shift",
+      "assignments": 3
+    },
+    {
+      "name": "scope-paid-right-and-document-exclusion",
+      "assignments": 768,
+      "scope": "Representative kinds and one document exclusion; all document alternatives are checked separately."
+    }
+  ],
+  "limits": "Legal classifications and actual misleading character are supplied. Deeming does not determine burdens or all evidence."
+}

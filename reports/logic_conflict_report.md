@@ -3992,3 +3992,13 @@ for territorial reach, Crown treatment and misleading conduct. The
 differences in four of five comparable drafts. Three drafts lack precise
 comparable inputs and one failed validation. These discrepancies concern
 candidate encodings and do not establish a conflict in the Act.
+
+## ASIC representations
+
+The [section 12DB model](../docs/ASIC_REPRESENTATIONS.md) adds four check
+groups covering representation categories, evidentiary deeming and document
+exclusions. The [paragraph comparisons](asic_representation_kinds_comparisons.json)
+find differences in two of five comparable drafts. Five other paragraph
+drafts failed validation. The [subsection comparisons](asic_representations_comparisons.json)
+also record differences in 12DB(2). These concern candidate encodings under
+supplied findings and do not establish conflicts in the Act.

@@ -333,3 +333,5 @@ import LeanAuLaw.Commonwealth.PrivacyProtection
 import LeanAuLaw.Commonwealth.PrivacyTransparency
 
 import LeanAuLaw.Commonwealth.ASICFinancialConduct
+
+import LeanAuLaw.Commonwealth.ASICRepresentations

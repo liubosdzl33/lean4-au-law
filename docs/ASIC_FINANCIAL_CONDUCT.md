@@ -43,3 +43,6 @@ python3 tools/draft_asic_financial_conduct.py --check
 
 The final two commands need the pinned source cache or official source access.
 They do not call a model.
+
+The [section 12DB model](ASIC_REPRESENTATIONS.md) covers the listed
+representation categories and evidentiary rules.

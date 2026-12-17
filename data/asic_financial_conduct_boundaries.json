@@ -36,6 +36,30 @@
         "4": "16c5a0ecca622b5a8c337d28b32eb552d1237d5324687768f3424b3de210efac"
       }
     },
+    "12DB": {
+      "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DB False or misleading representations",
+      "text_sha256": "f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084",
+      "subsections": {
+        "1": "5110624e39c6ecd97afe9cda966731bff72016e55fa991aa4ddbeac1b5660319",
+        "1A": "7ac06b5d23678cc9b23216a9976614be8395cf17097c57583223202f7579b095",
+        "1B": "d7b6f0b875258a4521393e24bfbb1f1c2f06c67bf32d489ba9524d91ae2f909e",
+        "2": "1f5673afbb4cddb46f5b144971265a722c993644a92c12c1848e5b23255a0d3e",
+        "3": "602ffceab410f6c0d8e213f0365f7e8a46237267381cb6148940eabbf1aba382"
+      },
+      "paragraphs_1": {
+        "a": "de97ee4796b139e7991dd3b630244d1ae276a643f474cc77b78f17dcc7e4d800",
+        "b": "7095a1ef59e7bd3d679c9cbb52564aa5f54be46e91efc3c2661545be43a41172",
+        "c": "50a0134ca4b83dd8c15a62f1cc3c709e5d6e1cde5c5c7d299708db847de85e9e",
+        "d": "e4ec896e22c99e5ab12d8c3d6c994c8a3a7ea6fdfd97eddb6aacd7fce9ca71c3",
+        "e": "717542fc51984efcb4ba004f921c090b194348f642bb92f7fc3d11aba1fc24f2",
+        "f": "7b99fe8b088bc2ef6feacc471283758892e6c4af06951c78389c222fd1d53cca",
+        "g": "07a3b480bd005f63f55b58ecea7df38f0ac2c5809d1cdea4ce2264d9731c1323",
+        "h": "cd1dabdd0d2653bed941547e7ac474f9ae2395b40181148e8b32318ed422ca20",
+        "i": "cfcd0e1905bdc84bfe26d97e81e155da19062dc5805fed9b58836fa28f8575a8",
+        "j": "7c90530ed98172547b9dff1982a15f2f6a3cf25f10799837de60d2482b59dfff"
+      }
+    },
     "12DF": {
       "provision_key": "v3:b9fb73ac8f108ef1c1809154954b8c68effc9b963e26e14ce9cf924c6a9176e8",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DF Certain misleading conduct in relation to financial services",

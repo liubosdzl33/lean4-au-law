@@ -1,0 +1,96 @@
+{
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "model_sha256": "63e16cbae00917cd9fcb29b9724ebaf2e42c349fcd0637f08bd242c9f0287834",
+  "pins_sha256": "78ebf20f5d3a05ce0746c8051599372173306c1ebc257631e8b8f6d5a52a9a69",
+  "drafts_sha256": "4a086398583fc2d67c86ab8db17a2b067a15daa0bb16e2ae2f4b4d52c9960b0a",
+  "comparisons": [
+    {
+      "clause": "12DB(1)(b)",
+      "assignments": 8,
+      "differences": 2,
+      "assumptions": "Assume trade and service connection, with no document exclusion.",
+      "counterexamples": [
+        {
+          "findings": {
+            "false": false,
+            "misleading": false,
+            "agreed": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "false": true,
+            "misleading": true,
+            "agreed": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "12DB(1)(c)",
+      "assignments": 16,
+      "differences": 0,
+      "assumptions": "Assume trade and service connection, with no document exclusion.",
+      "counterexamples": []
+    },
+    {
+      "clause": "12DB(1)(d)",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "Assume a false or misleading representation in scope and no document exclusion.",
+      "counterexamples": []
+    },
+    {
+      "clause": "12DB(1)(g)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Assume a false or misleading representation in scope and no document exclusion.",
+      "counterexamples": []
+    },
+    {
+      "clause": "12DB(1)(h)",
+      "assignments": 8,
+      "differences": 2,
+      "assumptions": "Assume trade and service connection, with no document exclusion.",
+      "counterexamples": [
+        {
+          "findings": {
+            "false": false,
+            "misleading": false,
+            "need": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "false": true,
+            "misleading": true,
+            "need": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    }
+  ],
+  "uncompared": [
+    "12DB(1)(a)",
+    "12DB(1)(e)",
+    "12DB(1)(f)",
+    "12DB(1)(i)",
+    "12DB(1)(j)"
+  ],
+  "usage": {
+    "attempts": 20,
+    "missing_usage": 0,
+    "prompt_tokens": 9433,
+    "generated_tokens": 3689,
+    "elapsed_ms": 50494.12
+  },
+  "limits": "Restricted supplied bindings do not establish legal fidelity. Drafts remain unreviewed."
+}

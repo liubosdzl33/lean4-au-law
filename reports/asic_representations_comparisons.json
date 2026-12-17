@@ -1,0 +1,90 @@
+{
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "model_sha256": "63e16cbae00917cd9fcb29b9724ebaf2e42c349fcd0637f08bd242c9f0287834",
+  "pins_sha256": "78ebf20f5d3a05ce0746c8051599372173306c1ebc257631e8b8f6d5a52a9a69",
+  "drafts_sha256": "4167b410ee61e5fb0a2114fc41646dc2916976a993e3b8fbcff80aedf09281ed",
+  "comparisons": [
+    {
+      "clause": "12DB(1A)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Assume a proceeding concerning a paragraph (1)(c) or (d) representation and evidence to the contrary.",
+      "counterexamples": []
+    },
+    {
+      "clause": "12DB(2)",
+      "assignments": 32,
+      "differences": 15,
+      "assumptions": "Each finding means the specified contravention or document relationship, including contraventions despite a defence.",
+      "counterexamples": [
+        {
+          "findings": {
+            "s670A": false,
+            "s728": false,
+            "s738Y": false,
+            "s953A": false,
+            "s1022A": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "s670A": false,
+            "s728": false,
+            "s738Y": true,
+            "s953A": false,
+            "s1022A": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "s670A": false,
+            "s728": false,
+            "s738Y": true,
+            "s953A": true,
+            "s1022A": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "s670A": false,
+            "s728": true,
+            "s738Y": false,
+            "s953A": false,
+            "s1022A": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "s670A": false,
+            "s728": true,
+            "s738Y": false,
+            "s953A": true,
+            "s1022A": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ],
+  "uncompared": {
+    "12DB(1)": "Draft validation failed.",
+    "12DB(1B)": "The candidate mixes evidence and onus without a clear inference to compare."
+  },
+  "usage": {
+    "attempts": 6,
+    "missing_usage": 0,
+    "prompt_tokens": 4459,
+    "generated_tokens": 1818,
+    "elapsed_ms": 25073.3
+  },
+  "limits": "Finite supplied bindings do not establish legal fidelity. Drafts remain unreviewed."
+}

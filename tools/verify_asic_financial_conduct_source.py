@@ -15,7 +15,7 @@ from tools.source_files import fetch_or_load_source
 
 MANIFEST = ROOT / "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json"
 PINS = ROOT / "data/asic_financial_conduct_boundaries.json"
-LABELS = ("12AC", "12AD", "12DA", "12DF")
+LABELS = ("12AC", "12AD", "12DA", "12DB", "12DF")
 
 
 def digest(text):
@@ -25,6 +25,19 @@ def digest(text):
 def subsections(text):
     matches = list(re.finditer(r"^\((\d+[A-Z]*)\)\s", text, re.M))
     return {m[1]: text[m.start():matches[i + 1].start() if i + 1 < len(matches) else len(text)].strip()
+            for i, m in enumerate(matches)}
+
+
+def representation_paragraphs(parent):
+    # Roman subparagraphs reuse letters such as i. Read the outer labels in order.
+    matches, offset = [], 0
+    for letter in "abcdefghij":
+        match = re.compile(rf"^\({letter}\)\s", re.M).search(parent, offset)
+        if not match:
+            raise ValueError(f"missing 12DB(1)({letter})")
+        matches.append(match)
+        offset = match.end()
+    return {m[0][1]: parent[m.start():matches[i + 1].start() if i + 1 < len(matches) else len(parent)].strip()
             for i, m in enumerate(matches)}
 
 
@@ -40,6 +53,9 @@ def evidence(source, payload):
         sections[label] = dict(provision_key=p["provision_key"], locator=p["locator"],
                                text_sha256=digest(p["text"]),
                                subsections={k: digest(v) for k, v in subsections(p["text"]).items()})
+        if label == "12DB":
+            sections[label]["paragraphs_1"] = {k: digest(v) for k, v in
+                                               representation_paragraphs(subsections(p["text"])["1"]).items()}
     return dict(source_key=source["key"], version_id=source["version_id"],
                 source_sha256=source["sha256"], source_url=source["url"],
                 extractor_version=5, sections=sections)

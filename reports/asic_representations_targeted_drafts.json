@@ -1,0 +1,352 @@
+{
+  "config": {
+    "source_key": "australian-securities-and-investments-commission-act-2001",
+    "version_id": "C2026C00504",
+    "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+    "model": "qwen3:8b",
+    "jobs": {
+      "12DB(1)": "When is a representation prohibited? Model the scope and listed categories, assuming no subsection 2 exclusion.",
+      "12DB(1A)": "When is a testimonial representation taken to be misleading in a proceeding?",
+      "12DB(1B)": "What does subsection 1A not establish when contrary evidence is adduced?",
+      "12DB(2)": "When does the disclosure document exception apply?"
+    }
+  },
+  "drafts": {
+    "12DB(1)": {
+      "binding": {
+        "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+        "clause_sha256": "5110624e39c6ecd97afe9cda966731bff72016e55fa991aa4ddbeac1b5660319"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6041.26,
+            "prompt_sha256": "06bbe1e3711b01cbd8c31fb82740beac3136ef687e381c445363b9105358dd50",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 769,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 415,
+            "load_duration_ns": 131942608
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5258.47,
+            "prompt_sha256": "5e82874663ae8599e5576950992c094c3e3948ef0a9635ba7684a624871e2287",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1196,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 404,
+            "load_duration_ns": 139726997
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5210.59,
+            "prompt_sha256": "3e3a7d373665d192532f225825cbddbeb50987ebfa6fe51c69e2ff24cb331b28",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1197,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 404,
+            "load_duration_ns": 134522838
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      ]
+    },
+    "12DB(1A)": {
+      "binding": {
+        "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+        "clause_sha256": "7ac06b5d23678cc9b23216a9976614be8395cf17097c57583223202f7579b095"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1790.94,
+            "prompt_sha256": "188ef681ede7ec829cf474a5317b0c3c23760006072e6082aeaf9a10c203eeee",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 376,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 119,
+            "load_duration_ns": 127677903
+          }
+        }
+      ],
+      "candidate": {
+        "name": "misleading_representation",
+        "meaning": "true means the representation is taken to be misleading in a proceeding",
+        "inputs": [
+          "evidence_adduced"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "evidence_adduced",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the nature of the representation",
+          "the context of the proceeding",
+          "the intent of the person making the representation"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "evidence_adduced"
+        }
+      },
+      "evidence": {
+        "start": 0,
+        "end": 243,
+        "sha256": "7ac06b5d23678cc9b23216a9976614be8395cf17097c57583223202f7579b095",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_misleading_representation (arg_evidence_adduced : Bool) : Bool :=\n  (!arg_evidence_adduced)\ntheorem candidate_misleading_representation_has_true_case : candidate_misleading_representation false = true := by decide\ntheorem candidate_misleading_representation_has_false_case : candidate_misleading_representation true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "12DB(1B)": {
+      "binding": {
+        "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+        "clause_sha256": "d7b6f0b875258a4521393e24bfbb1f1c2f06c67bf32d489ba9524d91ae2f909e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2405.24,
+            "prompt_sha256": "5169e5bf6dab52f0c6a931fc1082a03e6ef8cc7ac75e1c4350c848790cd894bc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 396,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 128713003
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_1a_negation",
+        "meaning": "true means subsection 1A does not negate the possibility of a misleading representation when contrary evidence is presented",
+        "inputs": [
+          "evidence_adduced",
+          "onus_on_person"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "evidence_adduced",
+              "value": true
+            },
+            {
+              "input": "onus_on_person",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "evidence_adduced",
+              "value": false
+            },
+            {
+              "input": "onus_on_person",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the nature of the representation",
+          "does not model the legal standard of misleading",
+          "does not model the burden of proof in other contexts"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "evidence_adduced"
+              },
+              {
+                "not": {
+                  "var": "onus_on_person"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "evidence_adduced"
+                }
+              },
+              {
+                "var": "onus_on_person"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 277,
+        "sha256": "d7b6f0b875258a4521393e24bfbb1f1c2f06c67bf32d489ba9524d91ae2f909e",
+        "truth_table_rows": 4,
+        "true_rows": 2,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_1a_negation (arg_evidence_adduced arg_onus_on_person : Bool) : Bool :=\n  ((arg_evidence_adduced && (!arg_onus_on_person)) || ((!arg_evidence_adduced) && arg_onus_on_person))\ntheorem candidate_gate_1a_negation_has_true_case : candidate_gate_1a_negation false true = true := by decide\ntheorem candidate_gate_1a_negation_has_false_case : candidate_gate_1a_negation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "12DB(2)": {
+      "binding": {
+        "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+        "clause_sha256": "1f5673afbb4cddb46f5b144971265a722c993644a92c12c1848e5b23255a0d3e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4366.8,
+            "prompt_sha256": "3c4fd2542c8cfaea69f8eb92d524a3f55f8a7166bb9a6601583522e2ebc97fd5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 525,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 284,
+            "load_duration_ns": 130104881
+          }
+        }
+      ],
+      "candidate": {
+        "name": "disclosure_document_exception_applies",
+        "meaning": "true means the conduct does not contravene subsection (1) of section 12DB",
+        "inputs": [
+          "section_670a_corporations_act",
+          "section_728_corporations_act",
+          "section_738y_corporations_act",
+          "section_953a_corporations_act",
+          "section_1022a_corporations_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "section_670a_corporations_act",
+              "value": false
+            },
+            {
+              "input": "section_728_corporations_act",
+              "value": false
+            },
+            {
+              "input": "section_738y_corporations_act",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "section_953a_corporations_act",
+              "value": true
+            },
+            {
+              "input": "section_1022a_corporations_act",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "section_953a_corporations_act",
+              "value": false
+            },
+            {
+              "input": "section_1022a_corporations_act",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L8",
+        "limitations": [
+          "the availability of a defence",
+          "the conduct not constituting an offence",
+          "the conduct not leading to any liability"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "section_670a_corporations_act"
+                }
+              },
+              {
+                "not": {
+                  "var": "section_728_corporations_act"
+                }
+              },
+              {
+                "not": {
+                  "var": "section_738y_corporations_act"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "section_953a_corporations_act"
+              },
+              {
+                "var": "section_1022a_corporations_act"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "section_953a_corporations_act"
+                }
+              },
+              {
+                "not": {
+                  "var": "section_1022a_corporations_act"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 547,
+        "end": 763,
+        "sha256": "e9895cfc61ff7d4a291eff6ce511e7c7187f7e770c6618c7de42c7967eb59929",
+        "truth_table_rows": 32,
+        "true_rows": 18
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_disclosure_document_exception_applies (arg_section_670a_corporations_act arg_section_728_corporations_act arg_section_738y_corporations_act arg_section_953a_corporations_act arg_section_1022a_corporations_act : Bool) : Bool :=\n  (((!arg_section_670a_corporations_act) && (!arg_section_728_corporations_act) && (!arg_section_738y_corporations_act)) || (arg_section_953a_corporations_act && arg_section_1022a_corporations_act) || ((!arg_section_953a_corporations_act) && (!arg_section_1022a_corporations_act)))\ntheorem candidate_disclosure_document_exception_applies_has_true_case : candidate_disclosure_document_exception_applies false false false false false = true := by decide\ntheorem candidate_disclosure_document_exception_applies_has_false_case : candidate_disclosure_document_exception_applies false false true false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

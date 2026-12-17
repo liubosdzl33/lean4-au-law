@@ -1,0 +1,203 @@
+{
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "model_sha256": "42101563ecd6392546cdccd2190d5dc5682d2aab6f90e8c9d3da5c4456225daf",
+  "pins_sha256": "dd79de05ccf8f8c6548f50772f2f86aec0a0d5663a496d99ab8df8764cb01b13",
+  "drafts_sha256": "5d397f6523eff4dae4beb37f7a8f0c42fd0f5c6894c28c1bd431e60e8eb690cd",
+  "comparisons": [
+    {
+      "clause": "8.1",
+      "assignments": 32,
+      "differences": 0,
+      "assumptions": "Assume an APP entity and no exception. Interpret not_app_entity as distinct from the disclosing entity; overseas_recipient as disclosure to a person.",
+      "counterexamples": []
+    },
+    {
+      "clause": "8.3",
+      "assignments": 8,
+      "differences": 2,
+      "assumptions": "Country and scheme are alternative routes. Conditions are satisfied or none are prescribed.",
+      "counterexamples": [
+        {
+          "findings": {
+            "country": false,
+            "scheme": false,
+            "conditions": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "country": true,
+            "scheme": true,
+            "conditions": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "9.1",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "Assume adoption by an organisation of a government related identifier as its own. Law includes a court or tribunal order.",
+      "counterexamples": [
+        {
+          "findings": {
+            "law": false,
+            "prescribed": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "law": true,
+            "prescribed": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "9.2",
+      "assignments": 64,
+      "differences": 62,
+      "assumptions": "Assume in-scope use or disclosure. Each finding includes its statutory qualifications, including excluded general situations and reasonable belief.",
+      "counterexamples": [
+        {
+          "findings": {
+            "identity": false,
+            "authority": false,
+            "law": false,
+            "general": false,
+            "enforcement": false,
+            "prescribed": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "identity": false,
+            "authority": false,
+            "law": false,
+            "general": false,
+            "enforcement": true,
+            "prescribed": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "identity": false,
+            "authority": false,
+            "law": false,
+            "general": false,
+            "enforcement": true,
+            "prescribed": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "identity": false,
+            "authority": false,
+            "law": false,
+            "general": true,
+            "enforcement": false,
+            "prescribed": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "identity": false,
+            "authority": false,
+            "law": false,
+            "general": true,
+            "enforcement": false,
+            "prescribed": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "9.3",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "Organisation includes a prescribed class of organisations.",
+      "counterexamples": []
+    },
+    {
+      "clause": "10.1",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Assume collection by an APP entity. Steps include the accuracy, currency and completeness requirements.",
+      "counterexamples": []
+    },
+    {
+      "clause": "10.2",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Assume use or disclosure. Purpose alignment represents the quality steps assessed having regard to the purpose, including relevance.",
+      "counterexamples": []
+    },
+    {
+      "clause": "11.1",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Assume information is held. Each finding includes the whole corresponding category of protection steps.",
+      "counterexamples": []
+    },
+    {
+      "clause": "11.2",
+      "assignments": 16,
+      "differences": 0,
+      "assumptions": "Assume an APP entity. Unneeded means no permitted use or disclosure purpose remains. Retention includes court or tribunal orders.",
+      "counterexamples": []
+    },
+    {
+      "clause": "11.3",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "Compare inclusion of measure kinds only. Neither kind automatically establishes reasonable steps, and the list is non-exhaustive.",
+      "counterexamples": [
+        {
+          "findings": {
+            "technical": false,
+            "organisational": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "technical": true,
+            "organisational": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ],
+  "uncompared": [
+    "8.2"
+  ],
+  "usage": {
+    "attempts": 13,
+    "missing_usage": 0,
+    "prompt_tokens": 7017,
+    "generated_tokens": 2682,
+    "elapsed_ms": 33570.26
+  },
+  "limits": "Finite supplied bindings do not establish legal fidelity. Drafts remain unreviewed."
+}

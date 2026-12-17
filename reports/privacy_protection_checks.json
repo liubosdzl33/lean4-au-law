@@ -1,0 +1,73 @@
+{
+  "model_sha256": "42101563ecd6392546cdccd2190d5dc5682d2aab6f90e8c9d3da5c4456225daf",
+  "pins_sha256": "dd79de05ccf8f8c6548f50772f2f86aec0a0d5663a496d99ab8df8764cb01b13",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "checks": [
+    {
+      "name": "overseas-grounds",
+      "assignments": 466,
+      "scope": "All singletons, pairs, triples and all true for both entity types."
+    },
+    {
+      "name": "overseas-scope",
+      "assignments": 64
+    },
+    {
+      "name": "identifier-prescription",
+      "assignments": 8
+    },
+    {
+      "name": "adoption-exception",
+      "assignments": 4
+    },
+    {
+      "name": "use-exception",
+      "assignments": 64
+    },
+    {
+      "name": "adoption-scope",
+      "assignments": 32
+    },
+    {
+      "name": "use-scope",
+      "assignments": 512
+    },
+    {
+      "name": "overseas-steps",
+      "assignments": 4
+    },
+    {
+      "name": "collection-quality-target",
+      "assignments": 8
+    },
+    {
+      "name": "use-quality-target",
+      "assignments": 16
+    },
+    {
+      "name": "collection-quality-steps",
+      "assignments": 4
+    },
+    {
+      "name": "use-quality-steps",
+      "assignments": 4
+    },
+    {
+      "name": "protection-steps",
+      "assignments": 8
+    },
+    {
+      "name": "destruction-trigger",
+      "assignments": 16
+    },
+    {
+      "name": "destruction-steps",
+      "assignments": 4
+    },
+    {
+      "name": "included-measure-kinds",
+      "assignments": 4
+    }
+  ],
+  "limits": "Supplied legal findings; finite checks do not establish legal fidelity."
+}

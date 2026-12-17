@@ -1,0 +1,48 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "source_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+  "extractor_version": 5,
+  "sections": {
+    "8": {
+      "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 8 Australian Privacy Principle 8—cross ‑ border disclosure of personal information",
+      "text_sha256": "55ebd0cfd8b3ecf55a90c4251b9cfa51f1aed1665c7cd7640008fe79ea30278b",
+      "clauses": {
+        "8.1": "c8c4da9e7e59cd435a16590eeb06738a549122588656ac18e217ab777b535043",
+        "8.2": "60e9d34c228384edee865b7afa6b33775deaade35dfd9396d576366280a9d057",
+        "8.3": "aa5723d207a7561cbd3aea2db76a3f9d23b2959a30c20e2bbb061d63c66d73a3"
+      }
+    },
+    "9": {
+      "provision_key": "v3:9b0f2f1e3ff94fa4d5defecfa07d454998a771150967bfd11f234a7598753aec",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 9 Australian Privacy Principle 9—adoption, use or disclosure of government related identifiers",
+      "text_sha256": "744dc22d8e76302b693e392f4fd8fd1f0d5ff438143f3b075a9b6ce1f30b9cd1",
+      "clauses": {
+        "9.1": "fd107ffb6ed04fa0c067e8853bcab25c7f42fb51e1c1491f830ecbf2f57f4129",
+        "9.2": "0e5ebe3c8a0cb1ac2a00fbaee1107d4e369373b86c13f79021af902b2512eab4",
+        "9.3": "799b898206aa139ce9d86c06843ff0ee5315661d9c6f60ab82d34e1b8042425f"
+      }
+    },
+    "10": {
+      "provision_key": "v3:d624dbd6c6ce4c2ce9222ffa22e41435e14b93b06cfb7111017030bb1fca52a8",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 10 Australian Privacy Principle 10—quality of personal information",
+      "text_sha256": "42e77398f68c947d45f8130faff0891005991b060f1a2d2b266e9865d54a61b2",
+      "clauses": {
+        "10.1": "b0289c0d40c488ac4cdbb3e27863415bf376359b0548ce0347b6fa8f620b50b9",
+        "10.2": "37c068d9f392b830d9e928009b85665837495fc683f6fd8e24f36d0e64486359"
+      }
+    },
+    "11": {
+      "provision_key": "v3:64f5853e55647764dfaabbb3fef528868a2d8f72b6dbff6009a6e3e81bd601fc",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 4 — Integrity of personal information / section 11 Australian Privacy Principle 11—security of personal information",
+      "text_sha256": "0073bb2e0f84978129da7aa4dede8faefe807095c6ba4cf35973a54d62d58880",
+      "clauses": {
+        "11.1": "1321345be2c59983b629afa664242a9003b221ebb338afa6a42ba33bf89e1cf6",
+        "11.2": "8aa8a5f5e2b7c8715b561b501cc17771b47f44b88ce746064a0cb001a4f99c73",
+        "11.3": "52e3a030a7926abeb758289af2679b2b40c60d527a29c97ca03c7047e3b1e601"
+      }
+    }
+  }
+}

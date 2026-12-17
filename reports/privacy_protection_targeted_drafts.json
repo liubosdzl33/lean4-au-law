@@ -1,0 +1,931 @@
+{
+  "config": {
+    "source_key": "privacy-act-1988",
+    "version_id": "C2026C00555",
+    "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+    "model": "qwen3:8b",
+    "jobs": {
+      "8.1": "When are reasonable overseas disclosure steps required? Assume no 8.2 exception.",
+      "8.2": "When does an exception under 8.2 apply? Model the alternative grounds.",
+      "8.3": "When does the prescribed country or scheme ground apply?",
+      "9.1": "When is adoption of a government identifier permitted? Assume an organisation adopting it as its own.",
+      "9.2": "When is use or disclosure of a government identifier permitted? Assume an organisation.",
+      "9.3": "When does the prescribed identifier exception apply?",
+      "10.1": "When are collection quality steps compliant? Model the steps obligation.",
+      "10.2": "When are use or disclosure quality steps compliant? Model the steps obligation.",
+      "11.1": "When are protection steps compliant? Both categories of reasonable steps matter.",
+      "11.2": "When are destruction or deidentification steps required? Model the trigger.",
+      "11.3": "What kinds of measures may contribute to reasonable steps? Model inclusion only."
+    }
+  },
+  "drafts": {
+    "8.1": {
+      "binding": {
+        "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+        "clause_sha256": "c8c4da9e7e59cd435a16590eeb06738a549122588656ac18e217ab777b535043"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3145.82,
+            "prompt_sha256": "1e67ccd9a2fc8fc26c7afa3b81440c2c29d00e5c36c1e80a9a87972b3454068f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 454,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 128106877
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reasonable_steps_required",
+        "meaning": "true means the entity must take reasonable steps to prevent breach of Australian Privacy Principles by the overseas recipient",
+        "inputs": [
+          "overseas_recipient",
+          "not_app_entity",
+          "not_individual",
+          "not_in_australia",
+          "not_in_external_territory"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "overseas_recipient",
+              "value": true
+            },
+            {
+              "input": "not_app_entity",
+              "value": true
+            },
+            {
+              "input": "not_individual",
+              "value": true
+            },
+            {
+              "input": "not_in_australia",
+              "value": true
+            },
+            {
+              "input": "not_in_external_territory",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model what constitutes 'reasonable steps'",
+          "does not model the specific circumstances in L5",
+          "does not model the application of section 16C"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "overseas_recipient"
+          },
+          {
+            "var": "not_app_entity"
+          },
+          {
+            "var": "not_individual"
+          },
+          {
+            "var": "not_in_australia"
+          },
+          {
+            "var": "not_in_external_territory"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 217,
+        "sha256": "4b80128f4a8244d1dc96de07eb19df69ee2b22764576d2ef3a963c11f4895577",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reasonable_steps_required (arg_overseas_recipient arg_not_app_entity arg_not_individual arg_not_in_australia arg_not_in_external_territory : Bool) : Bool :=\n  (arg_overseas_recipient && arg_not_app_entity && arg_not_individual && arg_not_in_australia && arg_not_in_external_territory)\ntheorem candidate_reasonable_steps_required_has_true_case : candidate_reasonable_steps_required true true true true true = true := by decide\ntheorem candidate_reasonable_steps_required_has_false_case : candidate_reasonable_steps_required false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "8.2": {
+      "binding": {
+        "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+        "clause_sha256": "60e9d34c228384edee865b7afa6b33775deaade35dfd9396d576366280a9d057"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4462.15,
+            "prompt_sha256": "bc9fd30f0acc4ce57fa65f06086e1a7d572dbbf868f74c73bfa83c2873f01cbc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 758,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 324,
+            "load_duration_ns": 131068862
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3685.13,
+            "prompt_sha256": "a7de6de853bbb7fd019bba1530ded221ef441044579920b990fbe88c3dd320cf",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1046,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 279,
+            "load_duration_ns": 134572761
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3825.89,
+            "prompt_sha256": "a7de6de853bbb7fd019bba1530ded221ef441044579920b990fbe88c3dd320cf",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1046,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 279,
+            "load_duration_ns": 133784992
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      ]
+    },
+    "8.3": {
+      "binding": {
+        "provision_key": "v3:2f5c8d1615e356a94646b10096bdac5d0f6201eda2343bcf648a5d780a7b505a",
+        "clause_sha256": "aa5723d207a7561cbd3aea2db76a3f9d23b2959a30c20e2bbb061d63c66d73a3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2037.72,
+            "prompt_sha256": "a6b840941c6ea50e05ff15a5e51b3daf7cb9712f1eba0566b0a707bc3c5ba4d8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 441,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 134794479
+          }
+        }
+      ],
+      "candidate": {
+        "name": "applies_country_or_scheme_ground",
+        "meaning": "true means the prescribed country or scheme ground applies for cross-border disclosure",
+        "inputs": [
+          "country_prescribed_by_regulations",
+          "scheme_prescribed_by_regulations",
+          "conditions_satisfied"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "country_prescribed_by_regulations",
+              "value": true
+            },
+            {
+              "input": "scheme_prescribed_by_regulations",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "conditions_satisfied",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "prerequisites_not_modeled",
+          "regulations_not_specified",
+          "conditions_not_explicitly_defined"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "country_prescribed_by_regulations"
+              },
+              {
+                "var": "scheme_prescribed_by_regulations"
+              }
+            ]
+          },
+          {
+            "var": "conditions_satisfied"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 321,
+        "sha256": "0967720aa694062117b1745b1619d2efc834d074f5bb457f81ab9db964ed5ffb",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_applies_country_or_scheme_ground (arg_country_prescribed_by_regulations arg_scheme_prescribed_by_regulations arg_conditions_satisfied : Bool) : Bool :=\n  ((arg_country_prescribed_by_regulations && arg_scheme_prescribed_by_regulations) || arg_conditions_satisfied)\ntheorem candidate_applies_country_or_scheme_ground_has_true_case : candidate_applies_country_or_scheme_ground false false true = true := by decide\ntheorem candidate_applies_country_or_scheme_ground_has_false_case : candidate_applies_country_or_scheme_ground false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "9.1": {
+      "binding": {
+        "provision_key": "v3:9b0f2f1e3ff94fa4d5defecfa07d454998a771150967bfd11f234a7598753aec",
+        "clause_sha256": "fd107ffb6ed04fa0c067e8853bcab25c7f42fb51e1c1491f830ecbf2f57f4129"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2484.73,
+            "prompt_sha256": "773c8e5666d72afb9dc2f2ecbe78d5759fdfe121f6fd5838e6ee96cd0baba5cf",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 420,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 130907124
+          }
+        }
+      ],
+      "candidate": {
+        "name": "adoption_permitted",
+        "meaning": "true means adoption is permitted under the Privacy Act 1988",
+        "inputs": [
+          "law_authorisation",
+          "subclause_9_3_applies"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "law_authorisation",
+              "value": true
+            },
+            {
+              "input": "subclause_9_3_applies",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'government related identifier'",
+          "does not model the specifics of subclause 9.3",
+          "does not model the context of 'organisation' and 'individual'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "law_authorisation"
+          },
+          {
+            "var": "subclause_9_3_applies"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 326,
+        "sha256": "f514c5419c20edb087744916693309bfe841af8187f150a6a3105281ff279e9d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_adoption_permitted (arg_law_authorisation arg_subclause_9_3_applies : Bool) : Bool :=\n  (arg_law_authorisation && arg_subclause_9_3_applies)\ntheorem candidate_adoption_permitted_has_true_case : candidate_adoption_permitted true true = true := by decide\ntheorem candidate_adoption_permitted_has_false_case : candidate_adoption_permitted false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "9.2": {
+      "binding": {
+        "provision_key": "v3:9b0f2f1e3ff94fa4d5defecfa07d454998a771150967bfd11f234a7598753aec",
+        "clause_sha256": "0e5ebe3c8a0cb1ac2a00fbaee1107d4e369373b86c13f79021af902b2512eab4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2803.86,
+            "prompt_sha256": "b6b6708a53e82c7497cd829c66a74029477219593c9221c9fafe3fd5affc43af",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 602,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 266,
+            "load_duration_ns": 127994579
+          }
+        }
+      ],
+      "candidate": {
+        "name": "use_or_disclosure_permitted",
+        "meaning": "true means the use or disclosure of a government related identifier is permitted under the Privacy Act 1988",
+        "inputs": [
+          "use_for_identity_verification",
+          "fulfill_obligations_to_authority",
+          "required_by_law",
+          "permitted_general_situation",
+          "enforcement_related_activity",
+          "subclause_9_3_applies"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "use_for_identity_verification",
+              "value": true
+            },
+            {
+              "input": "fulfill_obligations_to_authority",
+              "value": true
+            },
+            {
+              "input": "required_by_law",
+              "value": true
+            },
+            {
+              "input": "permitted_general_situation",
+              "value": true
+            },
+            {
+              "input": "enforcement_related_activity",
+              "value": true
+            },
+            {
+              "input": "subclause_9_3_applies",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "permitted_general_situation is defined in section 16A",
+          "subclause 9.3 is not detailed in the source text"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "use_for_identity_verification"
+          },
+          {
+            "var": "fulfill_obligations_to_authority"
+          },
+          {
+            "var": "required_by_law"
+          },
+          {
+            "var": "permitted_general_situation"
+          },
+          {
+            "var": "enforcement_related_activity"
+          },
+          {
+            "var": "subclause_9_3_applies"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 464,
+        "sha256": "b7980b896b11e438769b1a3de250af5132428027797337d20f0ed8c050e7b688",
+        "truth_table_rows": 64,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_use_or_disclosure_permitted (arg_use_for_identity_verification arg_fulfill_obligations_to_authority arg_required_by_law arg_permitted_general_situation arg_enforcement_related_activity arg_subclause_9_3_applies : Bool) : Bool :=\n  (arg_use_for_identity_verification && arg_fulfill_obligations_to_authority && arg_required_by_law && arg_permitted_general_situation && arg_enforcement_related_activity && arg_subclause_9_3_applies)\ntheorem candidate_use_or_disclosure_permitted_has_true_case : candidate_use_or_disclosure_permitted true true true true true true = true := by decide\ntheorem candidate_use_or_disclosure_permitted_has_false_case : candidate_use_or_disclosure_permitted false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "9.3": {
+      "binding": {
+        "provision_key": "v3:9b0f2f1e3ff94fa4d5defecfa07d454998a771150967bfd11f234a7598753aec",
+        "clause_sha256": "799b898206aa139ce9d86c06843ff0ee5315661d9c6f60ab82d34e1b8042425f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2471.41,
+            "prompt_sha256": "ac988f0c2320e8d1cf4f744333348a63fa057afeb58371e150e891d87ab57911",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 425,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 127004423
+          }
+        }
+      ],
+      "candidate": {
+        "name": "applies_prescribed_identifier_exception",
+        "meaning": "true means the prescribed identifier exception applies under the conditions stated",
+        "inputs": [
+          "identifier_prescribed",
+          "organisation_prescribed",
+          "circumstances_prescribed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "identifier_prescribed",
+              "value": true
+            },
+            {
+              "input": "organisation_prescribed",
+              "value": true
+            },
+            {
+              "input": "circumstances_prescribed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "prerequisites_not_modelled",
+          "regulations_not_modelled",
+          "prescribed_matters_not_modelled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "identifier_prescribed"
+          },
+          {
+            "var": "organisation_prescribed"
+          },
+          {
+            "var": "circumstances_prescribed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 338,
+        "sha256": "035d13fcec5ce4ba8be4cd555bf7f9f14da398abb5d8b4a74d9fff9b565e64f9",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_applies_prescribed_identifier_exception (arg_identifier_prescribed arg_organisation_prescribed arg_circumstances_prescribed : Bool) : Bool :=\n  (arg_identifier_prescribed && arg_organisation_prescribed && arg_circumstances_prescribed)\ntheorem candidate_applies_prescribed_identifier_exception_has_true_case : candidate_applies_prescribed_identifier_exception true true true = true := by decide\ntheorem candidate_applies_prescribed_identifier_exception_has_false_case : candidate_applies_prescribed_identifier_exception false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "10.1": {
+      "binding": {
+        "provision_key": "v3:d624dbd6c6ce4c2ce9222ffa22e41435e14b93b06cfb7111017030bb1fca52a8",
+        "clause_sha256": "b0289c0d40c488ac4cdbb3e27863415bf376359b0548ce0347b6fa8f620b50b9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1197.53,
+            "prompt_sha256": "14e23e2a0cc8031cc4abf4ba8d753a308d043df84a7be8e95c3fca017b071ff9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 338,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 103,
+            "load_duration_ns": 136814157
+          }
+        }
+      ],
+      "candidate": {
+        "name": "collection_quality_compliant",
+        "meaning": "true means the entity has taken reasonable steps to ensure accuracy, up-to-date, and completeness of personal information",
+        "inputs": [
+          "reasonable_steps_taken"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonable_steps_taken",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "reasonableness is context-dependent and not explicitly defined in the text",
+          "does not model the criteria for what constitutes 'reasonable steps'"
+        ]
+      },
+      "formula": {
+        "var": "reasonable_steps_taken"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 194,
+        "sha256": "b0289c0d40c488ac4cdbb3e27863415bf376359b0548ce0347b6fa8f620b50b9",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_collection_quality_compliant (arg_reasonable_steps_taken : Bool) : Bool :=\n  arg_reasonable_steps_taken\ntheorem candidate_collection_quality_compliant_has_true_case : candidate_collection_quality_compliant true = true := by decide\ntheorem candidate_collection_quality_compliant_has_false_case : candidate_collection_quality_compliant false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "10.2": {
+      "binding": {
+        "provision_key": "v3:d624dbd6c6ce4c2ce9222ffa22e41435e14b93b06cfb7111017030bb1fca52a8",
+        "clause_sha256": "37c068d9f392b830d9e928009b85665837495fc683f6fd8e24f36d0e64486359"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1890.78,
+            "prompt_sha256": "685d152b1e82e1bee792730200c3423d0f276fde3b7365604b96c91716ebe630",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 357,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 139586737
+          }
+        }
+      ],
+      "candidate": {
+        "name": "steps_obligation_compliant",
+        "meaning": "true means the entity has taken reasonable steps to ensure the personal information is accurate, up-to-date, complete, and relevant for the purpose of use or disclosure",
+        "inputs": [
+          "reasonableness_in_circumstances",
+          "purpose_aligned"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonableness_in_circumstances",
+              "value": true
+            },
+            {
+              "input": "purpose_aligned",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "reasonableness_in_circumstances",
+              "value": true
+            },
+            {
+              "input": "purpose_aligned",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "reasonableness is context-dependent and not explicitly defined in the text",
+          "the assessment of 'purpose aligned' is not quantified in the source"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "reasonableness_in_circumstances"
+              },
+              {
+                "var": "purpose_aligned"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "reasonableness_in_circumstances"
+              },
+              {
+                "var": "purpose_aligned"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 269,
+        "sha256": "37c068d9f392b830d9e928009b85665837495fc683f6fd8e24f36d0e64486359",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_steps_obligation_compliant (arg_reasonableness_in_circumstances arg_purpose_aligned : Bool) : Bool :=\n  ((arg_reasonableness_in_circumstances && arg_purpose_aligned) || (arg_reasonableness_in_circumstances && arg_purpose_aligned))\ntheorem candidate_steps_obligation_compliant_has_true_case : candidate_steps_obligation_compliant true true = true := by decide\ntheorem candidate_steps_obligation_compliant_has_false_case : candidate_steps_obligation_compliant false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "11.1": {
+      "binding": {
+        "provision_key": "v3:64f5853e55647764dfaabbb3fef528868a2d8f72b6dbff6009a6e3e81bd601fc",
+        "clause_sha256": "1321345be2c59983b629afa664242a9003b221ebb338afa6a42ba33bf89e1cf6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1637.38,
+            "prompt_sha256": "e74ef1130abd6f4d735d1cdfb27019dfc45fc181d3b913bbdf0b79456683537a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 355,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 135427798
+          }
+        }
+      ],
+      "candidate": {
+        "name": "compliant_protection_steps",
+        "meaning": "true means both categories of reasonable steps are taken as required by law",
+        "inputs": [
+          "steps_against_misuse",
+          "steps_against_unauthorized_access"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "steps_against_misuse",
+              "value": true
+            },
+            {
+              "input": "steps_against_unauthorized_access",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "steps_against_misuse",
+              "value": true
+            },
+            {
+              "input": "steps_against_unauthorized_access",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "reasonableness is not modeled",
+          "circumstances are not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "steps_against_misuse"
+              },
+              {
+                "var": "steps_against_unauthorized_access"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "steps_against_misuse"
+              },
+              {
+                "var": "steps_against_unauthorized_access"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 250,
+        "sha256": "1321345be2c59983b629afa664242a9003b221ebb338afa6a42ba33bf89e1cf6",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_compliant_protection_steps (arg_steps_against_misuse arg_steps_against_unauthorized_access : Bool) : Bool :=\n  ((arg_steps_against_misuse && arg_steps_against_unauthorized_access) || (arg_steps_against_misuse && arg_steps_against_unauthorized_access))\ntheorem candidate_compliant_protection_steps_has_true_case : candidate_compliant_protection_steps true true = true := by decide\ntheorem candidate_compliant_protection_steps_has_false_case : candidate_compliant_protection_steps false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "11.2": {
+      "binding": {
+        "provision_key": "v3:64f5853e55647764dfaabbb3fef528868a2d8f72b6dbff6009a6e3e81bd601fc",
+        "clause_sha256": "8aa8a5f5e2b7c8715b561b501cc17771b47f44b88ce746064a0cb001a4f99c73"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2138.49,
+            "prompt_sha256": "2f0d070c709190f58212650506a98671c0c220ad036def2ef77efce1713b9c91",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 433,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 128980480
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_required_destruction_or_deidentification",
+        "meaning": "true means the entity must take steps to destroy or deidentify the information",
+        "inputs": [
+          "app_entity_holds_personal_information",
+          "no_longer_needs_for_purpose",
+          "not_in_commonwealth_record",
+          "not_required_by_law_to_retain"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "app_entity_holds_personal_information",
+              "value": true
+            },
+            {
+              "input": "no_longer_needs_for_purpose",
+              "value": true
+            },
+            {
+              "input": "not_in_commonwealth_record",
+              "value": true
+            },
+            {
+              "input": "not_required_by_law_to_retain",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "reasonableness is not modeled as a factor",
+          "legal verification is not claimed"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "app_entity_holds_personal_information"
+          },
+          {
+            "var": "no_longer_needs_for_purpose"
+          },
+          {
+            "var": "not_in_commonwealth_record"
+          },
+          {
+            "var": "not_required_by_law_to_retain"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 231,
+        "sha256": "142ac6a1845a8d5b1ca2ca0c3872e29ebf1bd48ce63e15df10ed3502386a0ad9",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_required_destruction_or_deidentification (arg_app_entity_holds_personal_information arg_no_longer_needs_for_purpose arg_not_in_commonwealth_record arg_not_required_by_law_to_retain : Bool) : Bool :=\n  (arg_app_entity_holds_personal_information && arg_no_longer_needs_for_purpose && arg_not_in_commonwealth_record && arg_not_required_by_law_to_retain)\ntheorem candidate_gate_required_destruction_or_deidentification_has_true_case : candidate_gate_required_destruction_or_deidentification true true true true = true := by decide\ntheorem candidate_gate_required_destruction_or_deidentification_has_false_case : candidate_gate_required_destruction_or_deidentification false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "11.3": {
+      "binding": {
+        "provision_key": "v3:64f5853e55647764dfaabbb3fef528868a2d8f72b6dbff6009a6e3e81bd601fc",
+        "clause_sha256": "52e3a030a7926abeb758289af2679b2b40c60d527a29c97ca03c7047e3b1e601"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1789.37,
+            "prompt_sha256": "a437289c6d4ebff0a9ca224e7bb9e842b19464f1242a4656768cf4c8927fcfa0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 342,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 139164361
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reasonable_steps_included",
+        "meaning": "true means the measures are technical or organisational as defined in the source text",
+        "inputs": [
+          "technical_measures",
+          "organisational_measures"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "technical_measures",
+              "value": true
+            },
+            {
+              "input": "organisational_measures",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "technical_measures",
+              "value": true
+            },
+            {
+              "input": "organisational_measures",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the definition of 'reasonable steps' beyond technical and organisational measures",
+          "does not model the context of 'subclauses 11.1 and 11.2'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "technical_measures"
+              },
+              {
+                "var": "organisational_measures"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "technical_measures"
+              },
+              {
+                "var": "organisational_measures"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 178,
+        "sha256": "52e3a030a7926abeb758289af2679b2b40c60d527a29c97ca03c7047e3b1e601",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reasonable_steps_included (arg_technical_measures arg_organisational_measures : Bool) : Bool :=\n  ((arg_technical_measures && arg_organisational_measures) || (arg_technical_measures && arg_organisational_measures))\ntheorem candidate_reasonable_steps_included_has_true_case : candidate_reasonable_steps_included true true = true := by decide\ntheorem candidate_reasonable_steps_included_has_false_case : candidate_reasonable_steps_included false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

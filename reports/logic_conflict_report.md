@@ -3966,3 +3966,11 @@ marketing exceptions, opt-out requests and response duties. The
 [local comparisons](privacy_marketing_comparisons.json) show differences
 in five of seven compared drafts. Clause 7.5 failed draft validation.
 These differences concern candidate encodings and supplied findings.
+
+## Privacy cross-border disclosure and protection
+
+The [APP 8–11 model](../docs/PRIVACY_PROTECTION.md) adds 16 configured checks.
+The [draft comparisons](privacy_protection_comparisons.json) find differences
+in 8.3, 9.1, 9.2 and 11.3 under the recorded bindings. Clause 8.2 failed
+draft validation. These differences concern candidate encodings and do not
+establish a conflict in the Act.

@@ -125,6 +125,8 @@ building and testing. To run drafting, see the
 | [`docs/`](docs/) | Guides, scope notes, [posters](docs/posters/) and roadmap |
 | [`tests/`](tests/) | Python tests and fixtures |
 
+The [privacy protection model](docs/PRIVACY_PROTECTION.md) covers selected APP 8–11 conditions and their draft comparisons.
+
 ## Current scope
 
 The pinned-source audit currently matches **1,072 of 23,248 extracted

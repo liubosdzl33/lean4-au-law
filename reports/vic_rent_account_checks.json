@@ -1,0 +1,103 @@
+{
+  "model_sha256": "dca01d70160865f41ee5bfff224eb826f4cf2f5ee86a83b5e1ac6079c8e53550",
+  "pins_sha256": "a0e816a356ee95661e92bfec900e09a135b4490997cb35cad7105120dfa6604a",
+  "scope": "Sections 77\u201380. Document classifications, hardship, notice and calendar findings are supplied.",
+  "checks": [
+    {
+      "scenario": "application",
+      "assignments": 2
+    },
+    {
+      "scenario": "hardship",
+      "assignments": 4
+    },
+    {
+      "scenario": "required-order",
+      "assignments": 32
+    },
+    {
+      "scenario": "end-payment",
+      "assignments": 4
+    },
+    {
+      "scenario": "early-order",
+      "assignments": 8
+    },
+    {
+      "scenario": "early-agreement",
+      "assignments": 4
+    },
+    {
+      "scenario": "renter-payment",
+      "assignments": 8
+    },
+    {
+      "scenario": "notice-permitted",
+      "assignments": 4
+    },
+    {
+      "scenario": "notice-content",
+      "assignments": 128
+    },
+    {
+      "scenario": "renter-route-content",
+      "assignments": 8
+    },
+    {
+      "scenario": "provider-route-content",
+      "assignments": 4
+    },
+    {
+      "scenario": "compliance-application",
+      "assignments": 2
+    },
+    {
+      "scenario": "provider-after-renter",
+      "assignments": 8
+    },
+    {
+      "scenario": "provider-own-notice",
+      "assignments": 2
+    },
+    {
+      "scenario": "cost-liability",
+      "assignments": 8
+    },
+    {
+      "scenario": "extension",
+      "assignments": 4
+    },
+    {
+      "scenario": "hardship-notice",
+      "assignments": 4
+    },
+    {
+      "scenario": "hardship-proof",
+      "assignments": 8
+    },
+    {
+      "scenario": "declaration",
+      "assignments": 4
+    },
+    {
+      "scenario": "repair-right",
+      "assignments": 4
+    },
+    {
+      "scenario": "urgent-declaration-override",
+      "assignments": 128
+    },
+    {
+      "scenario": "tribunal-declaration-override",
+      "assignments": 64
+    },
+    {
+      "scenario": "hardship-document-categories",
+      "assignments": 13
+    },
+    {
+      "scenario": "reimbursement-deadline",
+      "assignments": 4
+    }
+  ]
+}

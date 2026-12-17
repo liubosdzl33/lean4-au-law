@@ -4473,3 +4473,19 @@ cost exceeds an applicable cap needs legal interpretation.
 The [draft comparisons](vic_draft_comparisons.json) show differences for
 sections 72AA, 72, 73, 74, 75 and 75A under the supplied bindings.
 These are differences between draft encodings and the reviewed model.
+
+## Victorian rent accounts and repair notices
+
+The [rent-account checks](vic_rent_account_checks.json) cover 459 assignments.
+Section 77 requires an account order when its findings are satisfied and
+hardship has not been demonstrated. Early release by Tribunal order and
+early payment by agreement are separate routes.
+
+The section 80 model excludes the modeled repair rights when the breach
+results from an in-force declaration for the premises. It preserves rights
+for unrelated breaches. Sections 78–79 distinguish a notice requiring the
+renter to repair from a notice that the provider will undertake repairs.
+
+The [local draft comparisons](vic_draft_comparisons.json) agree for the
+sampled gates in sections 77–80 under supplied assumptions. This does not
+establish complete interpretation of those sections.

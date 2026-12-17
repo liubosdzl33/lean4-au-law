@@ -26,6 +26,7 @@ MODELS = {
     "locks": ROOT / "reports/vic_locks_drafts.json",
     "pets": ROOT / "reports/vic_pets_drafts.json",
     "repairs": ROOT / "reports/vic_repairs_drafts.json",
+    "rent_account": ROOT / "reports/vic_rent_account_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -417,6 +418,30 @@ def cases():
            "Compare the breach finding only, excluding the content of any order.")
 
 
+    yield ("rent_account", "77", ["notice", "failed", "current", "future"],
+           lambda x: {"notice_given": x["notice"], "provider_failed_to_comply": x["failed"],
+                      "provider_not_demonstrated_hardship": not (x["current"] or x["future"])},
+           lambda x: x["notice"] and x["failed"] and not (x["current"] or x["future"]),
+           lambda x: f"rentAccountOrderRequired true {b(x['notice'])} {b(x['failed'])} "
+                     f"{b(x['current'])} {b(x['future'])}",
+           "Assume an application under section 77(1). Hardship means demonstrated hardship.")
+    yield ("rent_account", "78", ["damage", "notice"],
+           lambda x: {"damage_caused_by_renter_failure": x["damage"], "breach_of_duty_notice_not_given": not x["notice"]},
+           lambda x: x["damage"] and not x["notice"],
+           lambda x: f"repairNoticePermitted {b(x['damage'])} {b(x['notice'])}",
+           "Damage means damage caused by failure to comply with section 61(1).")
+    yield ("rent_account", "79", ["unable", "agreed"],
+           lambda x: {"unable_to_reimburse": x["unable"], "provider_does_not_agree": not x["agreed"]},
+           lambda x: x["unable"] and not x["agreed"],
+           lambda x: f"extensionApplicationPermitted {b(x['unable'])} {b(x['agreed'])}",
+           "Agreement means agreement to a longer reimbursement period.")
+    yield ("rent_account", "80", ["inForce", "resulting"],
+           lambda x: {"declaration_in_force": x["inForce"], "breach_from_declaration": x["resulting"]},
+           lambda x: x["inForce"] and x["resulting"],
+           lambda x: f"(! (repairRightAvailable true (declarationBreach true {b(x['inForce'])} && {b(x['resulting'])})))",
+           "Assume the premises are in the declared house and a right under sections 72–75 is otherwise available.")
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -445,7 +470,8 @@ def compare(verify_lean: bool) -> dict:
                          "provision": "ResidentialTenancyProvision",
                          "maintenance": "ResidentialTenancyMaintenance",
                          "safety_records": "ResidentialTenancySafetyRecords",
-                         "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs"}[source]
+                         "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
+                         "rent_account": "ResidentialTenancyRentAccount"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -466,7 +492,8 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancySafetyRecords\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyLocks\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyPets\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyRepairs\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyRepairs\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyRentAccount\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -489,7 +516,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount")},
             "comparisons": rows}
 
 

@@ -152,6 +152,31 @@ across 26 scenarios. The [draft comparisons](../reports/vic_draft_comparisons.js
 identify errors involving alternative grounds, notice periods and joinder.
 The comparisons use stated assumptions and do not approve model output.
 
+The [rent-account model](../LeanAuLaw/Victoria/ResidentialTenancyRentAccount.lean)
+covers selected rules in sections 77–80. It distinguishes mandatory account
+orders from discretionary early payments, the two repair-notice routes,
+cost liability and hardship extensions. The section 80 restriction is
+applied to the modeled urgent and non-urgent repair routes for breaches
+resulting from the declaration. A declaration does not exclude rights for
+an unrelated breach. Document categories and hardship findings are supplied.
+
+The [rent-account checks](../reports/vic_rent_account_checks.json) cover
+459 assignments in 24 scenarios, including the 14-day boundary and the
+interaction with the [repair model](../LeanAuLaw/Victoria/ResidentialTenancyRepairs.lean).
+
+The [rent-account model](../LeanAuLaw/Victoria/ResidentialTenancyRentAccount.lean)
+covers selected rules in sections 77–80. It distinguishes required account
+orders, early payment by order or agreement, repair notices, cost liability
+and hardship extensions. The section 80 restriction is composed with the
+earlier urgent and non-urgent repair routes. It applies to breaches resulting
+from the declaration. Legal classifications, hardship and dates are supplied.
+
+The [rent-account checks](../reports/vic_rent_account_checks.json) cover
+459 assignments in 24 scenarios, including the reimbursement deadline.
+The [local draft comparisons](../reports/vic_draft_comparisons.json) agree
+for the four sampled gates under the stated assumptions. These gates cover
+only selected parts of each section.
+
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
@@ -187,4 +212,20 @@ Use `--check` to validate saved drafts without inference.
 
 ```sh
 python3 tools/check_victoria_repairs.py --check --verify-lean
+```
+
+For rent accounts and provider repair notices, run
+`python3 -m tools.draft_victoria --source rent-account`.
+Use `--check` to validate saved drafts without inference.
+
+```sh
+python3 tools/check_victoria_rent_account.py --check --verify-lean
+```
+
+For rent accounts and provider repair notices, run
+`python3 -m tools.draft_victoria --source rent-account`.
+Use `--check` to validate saved drafts without inference.
+
+```sh
+python3 tools/check_victoria_rent_account.py --check --verify-lean
 ```

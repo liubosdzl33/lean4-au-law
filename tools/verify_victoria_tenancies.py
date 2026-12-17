@@ -65,6 +65,10 @@ HEADINGS = {
     "75": "Application to Tribunal for non-urgent repairs",
     "75A": "Residential rental provider may join owners",
     "76": "What can the Tribunal order?", "77": "Payment of rent into Rent Special Account",
+    "78": "Residential rental provider may give renter repair",
+    "79": "Residential rental provider may do repairs and",
+    "80": "Declaration under Housing Act 1983 that house",
+    "81": "Assignment and sub-letting by a renter",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -78,7 +82,7 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("68B", "68C"), ("68C", "69"), ("69", "70"), ("70", "70A"),
     ("70A", "70B"), ("70B", "71"), ("71", "71A"),
     ("71A", "71B"), ("71B", "71C"), ("71C", "71D"), ("71D", "71E"), ("71E", "72AA"), ("72AA", "72"), ("72", "73"),
-    ("73", "74"), ("74", "75"), ("75", "75A"), ("75A", "76"), ("76", "77"),
+    ("73", "74"), ("74", "75"), ("75", "75A"), ("75A", "76"), ("76", "77"), ("77", "78"), ("78", "79"), ("79", "80"), ("80", "81"),
 ]
 
 

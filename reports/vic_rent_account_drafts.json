@@ -1,0 +1,315 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "77": "When must the Tribunal make an order under section 77(2)? Focus on the hardship exception.",
+      "78": "When may the provider give a repair notice under section 78(1)?",
+      "79": "When may the renter apply for an extension under section 79(5)?",
+      "80": "When does section 80(2) restrict a renter's repair rights? Focus on the resulting breach."
+    }
+  },
+  "drafts": {
+    "77": {
+      "binding": {
+        "section": "77",
+        "text_sha256": "58deb01e41da6710939dde45c4db9042fde8e8a6f45c26ef6cfcf3d3a9ace943"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3041.34,
+            "prompt_sha256": "e0e93e93d98acfdc20f4ffa61c3be4874e96cb5b81628899980bfee2ea791d51",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2150,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 210,
+            "load_duration_ns": 141575243
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_make_order_under_77_2",
+        "meaning": "the tribunal must make an order under section 77(2) when the conditions in subsection (2) are satisfied",
+        "inputs": [
+          "notice_given",
+          "provider_failed_to_comply",
+          "provider_not_demonstrated_hardship"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "provider_failed_to_comply",
+              "value": true
+            },
+            {
+              "input": "provider_not_demonstrated_hardship",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L18, L19, L20",
+        "limitations": [
+          "the hardship exception is not explicitly defined in the text",
+          "the Tribunal's discretion in determining hardship is not modeled",
+          "the interaction between subsections (1) and (2) is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "provider_failed_to_comply"
+          },
+          {
+            "var": "provider_not_demonstrated_hardship"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1078,
+        "end": 1244,
+        "sha256": "ed42651e48343edecfcbfad047a572c5dd58c8f32f55fd78e880017c6d3b8cb2",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L18",
+          "L19",
+          "L20"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_make_order_under_77_2 (arg_notice_given arg_provider_failed_to_comply arg_provider_not_demonstrated_hardship : Bool) : Bool :=\n  (arg_notice_given && arg_provider_failed_to_comply && arg_provider_not_demonstrated_hardship)\ntheorem candidate_must_make_order_under_77_2_has_true_case : candidate_must_make_order_under_77_2 true true true = true := by decide\ntheorem candidate_must_make_order_under_77_2_has_false_case : candidate_must_make_order_under_77_2 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "78": {
+      "binding": {
+        "section": "78",
+        "text_sha256": "29776b2b915f2439300507e04523f1f7f8f9a615e9584427cbda2b6abcefb3db"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3022.35,
+            "prompt_sha256": "dfd23927a2ee320027525120ee8518ee4179a48ed5907cf46f43e77bf1de103f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1238,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 138936509
+          }
+        }
+      ],
+      "candidate": {
+        "name": "repair_notice_allowed",
+        "meaning": "true means the provider may give a repair notice under section 78(1) as per the conditions stated",
+        "inputs": [
+          "damage_caused_by_renter_failure",
+          "breach_of_duty_notice_not_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "damage_caused_by_renter_failure",
+              "value": true
+            },
+            {
+              "input": "breach_of_duty_notice_not_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "the text does not specify what constitutes 'damage' or 'failure to comply with section 61(1)'",
+          "the text does not define 'breach of duty notice'",
+          "the text does not specify the form or content of the breach of duty notice"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "damage_caused_by_renter_failure"
+          },
+          {
+            "var": "breach_of_duty_notice_not_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 279,
+        "end": 483,
+        "sha256": "afc8feeb9dbd608e6a5c4a7a8ee4dc87ac3658172a396b06a01de5e213a0f744",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_repair_notice_allowed (arg_damage_caused_by_renter_failure arg_breach_of_duty_notice_not_given : Bool) : Bool :=\n  (arg_damage_caused_by_renter_failure && arg_breach_of_duty_notice_not_given)\ntheorem candidate_repair_notice_allowed_has_true_case : candidate_repair_notice_allowed true true = true := by decide\ntheorem candidate_repair_notice_allowed_has_false_case : candidate_repair_notice_allowed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "79": {
+      "binding": {
+        "section": "79",
+        "text_sha256": "ec736fc56f1b35da9e5ca81f0eb794f7b66469458fc8b681659d228842e92b44"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2089.04,
+            "prompt_sha256": "2783cff87f8278da2bd9cf6f3ec7000f2d0bfaa528a556dc38159e8b7a9c7f6a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1390,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 134770869
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_extension",
+        "meaning": "true means the renter is eligible to apply for an extension of the 14-day reimbursement period",
+        "inputs": [
+          "unable_to_reimburse",
+          "provider_does_not_agree"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "unable_to_reimburse",
+              "value": true
+            },
+            {
+              "input": "provider_does_not_agree",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L35, L36, L37",
+        "limitations": [
+          "hardship_not_modelled",
+          "proof_of_hardship_not_modelled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "unable_to_reimburse"
+          },
+          {
+            "var": "provider_does_not_agree"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1839,
+        "end": 1983,
+        "sha256": "9efbefa338d222beb3f42d38f6fbae2a74af9c694e92d5adee1de4aeb2ef5a1d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L35",
+          "L36",
+          "L37"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_extension (arg_unable_to_reimburse arg_provider_does_not_agree : Bool) : Bool :=\n  (arg_unable_to_reimburse && arg_provider_does_not_agree)\ntheorem candidate_may_apply_for_extension_has_true_case : candidate_may_apply_for_extension true true = true := by decide\ntheorem candidate_may_apply_for_extension_has_false_case : candidate_may_apply_for_extension false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "80": {
+      "binding": {
+        "section": "80",
+        "text_sha256": "1eab95bb3949d4f984b3bebea278a5f2ef08bd55ea29c03f273d715a2f0fd016"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2145.86,
+            "prompt_sha256": "e20bb4187dbb72826cd11673cc67360c6563cc86252a3f41873a9d322f6d3518",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 512,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 132795247
+          }
+        }
+      ],
+      "candidate": {
+        "name": "repair_rights_restricted",
+        "meaning": "true means the renter's repair rights are restricted under section 80(2) due to a breach resulting from a declaration under subsection (1)",
+        "inputs": [
+          "declaration_in_force",
+          "breach_from_declaration"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "declaration_in_force",
+              "value": true
+            },
+            {
+              "input": "breach_from_declaration",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "the specific nature of the breach is not modeled",
+          "the exact conditions of the declaration are not modeled",
+          "the impact on repair rights beyond restriction is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "declaration_in_force"
+          },
+          {
+            "var": "breach_from_declaration"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 430,
+        "end": 653,
+        "sha256": "48c32ddd146b24e1d86b9d703eab1e60d1251f3319ae6352625588484c24f5ee",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_repair_rights_restricted (arg_declaration_in_force arg_breach_from_declaration : Bool) : Bool :=\n  (arg_declaration_in_force && arg_breach_from_declaration)\ntheorem candidate_repair_rights_restricted_has_true_case : candidate_repair_rights_restricted true true = true := by decide\ntheorem candidate_repair_rights_restricted_has_false_case : candidate_repair_rights_restricted false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

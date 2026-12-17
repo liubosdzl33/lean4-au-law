@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "beae6c86f5c31122147e3ebde6b1ebffa66d2109a3c3523ca045c75a9037de1e",
+  "scenarios_sha256": "5f20e519fe934e4086d0707daf96e2c755849bfe503a8d8a6fab4c1696d81665",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -16969,6 +16969,214 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "36-10",
           "sha256": "89b2fd5586e547816e36e1ac7e9becc628129e8a8893b01de749da7555ff2f50"
+        }
+      ]
+    },
+    {
+      "id": "asic-12da-raw-exception",
+      "interpretation": "The general conduct screen may overlap a document exception before applying the exception.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 8,
+      "barred": 56,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "trade": true,
+          "financial": true,
+          "misleading": true,
+          "listed": false,
+          "d953": false,
+          "d1022": true
+        },
+        {
+          "trade": true,
+          "financial": true,
+          "misleading": true,
+          "listed": false,
+          "d953": true,
+          "d1022": false
+        },
+        {
+          "trade": true,
+          "financial": true,
+          "misleading": true,
+          "listed": false,
+          "d953": true,
+          "d1022": true
+        },
+        {
+          "trade": true,
+          "financial": true,
+          "misleading": true,
+          "listed": true,
+          "d953": false,
+          "d1022": false
+        },
+        {
+          "trade": true,
+          "financial": true,
+          "misleading": true,
+          "listed": true,
+          "d953": false,
+          "d1022": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12da_base",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DA",
+          "sha256": "bdf3d4c3d31bc8b96a68530e77a617dc21f7aa779b8bed6f831109b111f38d38"
+        },
+        {
+          "id": "asic_12da_document_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DA",
+          "sha256": "edc43d14d55b331985144d383d950da5b58aeb0acc8b0fef7d4ef315c58642ac"
+        }
+      ]
+    },
+    {
+      "id": "asic-12da-effective-exceptions",
+      "interpretation": "The effective subsection (1) screen excludes both statutory exception classes.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 1,
+      "barred": 248,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12da_base",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DA",
+          "sha256": "bdf3d4c3d31bc8b96a68530e77a617dc21f7aa779b8bed6f831109b111f38d38"
+        },
+        {
+          "id": "asic_12da_disclosure_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DA",
+          "sha256": "ff4234758db1957c37999edee91770d9de87d127cb4543df9b55ab3ae9656c57"
+        },
+        {
+          "id": "asic_12da_document_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DA",
+          "sha256": "edc43d14d55b331985144d383d950da5b58aeb0acc8b0fef7d4ef315c58642ac"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dd-effective-securities",
+      "interpretation": "The part-price screen is excluded for Chapter 6 securities dealings.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dd_part_price",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DD",
+          "sha256": "ffdfa4cea007ec66ed8a331de0dc0ff046ab557b0010417d64d077761db3e063"
+        },
+        {
+          "id": "asic_12dd_scope",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DD",
+          "sha256": "afbeeeefab95164ca6ed5cdb7a95938e56b4e6f7cb81cf06a908248d649ad290"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dg-duty-and-defence",
+      "interpretation": "A prosecution defence concerning an offer to a customer can coexist with a general supply failure. The defence does not erase the duty.",
+      "expect": "overlap",
+      "assignments": 1024,
+      "enabled": 224,
+      "barred": 288,
+      "overlap": 63,
+      "witnesses": [
+        {
+          "trade": true,
+          "ad": true,
+          "period": false,
+          "quantity": false,
+          "price": false,
+          "prosecution": true,
+          "advertisedOffer": false,
+          "equivalentOffer": true,
+          "accepted": false,
+          "supplied": false
+        },
+        {
+          "trade": true,
+          "ad": true,
+          "period": false,
+          "quantity": false,
+          "price": false,
+          "prosecution": true,
+          "advertisedOffer": false,
+          "equivalentOffer": true,
+          "accepted": false,
+          "supplied": true
+        },
+        {
+          "trade": true,
+          "ad": true,
+          "period": false,
+          "quantity": false,
+          "price": false,
+          "prosecution": true,
+          "advertisedOffer": false,
+          "equivalentOffer": true,
+          "accepted": true,
+          "supplied": true
+        },
+        {
+          "trade": true,
+          "ad": true,
+          "period": false,
+          "quantity": false,
+          "price": false,
+          "prosecution": true,
+          "advertisedOffer": true,
+          "equivalentOffer": false,
+          "accepted": false,
+          "supplied": false
+        },
+        {
+          "trade": true,
+          "ad": true,
+          "period": false,
+          "quantity": false,
+          "price": false,
+          "prosecution": true,
+          "advertisedOffer": true,
+          "equivalentOffer": false,
+          "accepted": false,
+          "supplied": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dg_defence",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DG",
+          "sha256": "9705f36cb2c17207c91bc59b454a5adcdd5a9178ee353cd98cb05c9624e5d3ab"
+        },
+        {
+          "id": "asic_12dg_supply_duty",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DG",
+          "sha256": "22866887cdb9e3149d3a8507761d519e2bb8c29de6b51ca185c3f7f674471877"
         }
       ]
     }

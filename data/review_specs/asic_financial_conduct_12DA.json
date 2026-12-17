@@ -1,0 +1,122 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DA",
+  "provision_key": "v3:440e401fdced10b3db5a1533d4c66dab921d50b488784004a41ba3466654c92c",
+  "provision_sha256": "6fa05d9a24546b57e3d342eb22b66e796c1054cda0a1ab52f5f882c002d9ed66",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DA": {
+      "start": 0,
+      "end": 1999,
+      "sha256": "6fa05d9a24546b57e3d342eb22b66e796c1054cda0a1ab52f5f882c002d9ed66"
+    },
+    "12DA(1)": {
+      "start": 37,
+      "end": 201,
+      "sha256": "37dbdc5269408451e0d8a6d5119b655b45904d623d56b3e185253e43b361613f"
+    },
+    "12DA(1A)": {
+      "start": 202,
+      "end": 966,
+      "sha256": "6730b599e85dcf626f010782e3e11979d1438541f8a7462473668178262f7826"
+    },
+    "12DA(2)": {
+      "start": 967,
+      "end": 1059,
+      "sha256": "36217d50ca0c4f97f94ce281816040f2446345636f47891d5ceb231a7c266e32"
+    },
+    "12DA(3)": {
+      "start": 1060,
+      "end": 1772,
+      "sha256": "9aac71093d25c092ace96c4cb62a3b69f7b4008a6bda992e6170234cda081424"
+    },
+    "12DA(4)": {
+      "start": 1773,
+      "end": 1999,
+      "sha256": "16c5a0ecca622b5a8c337d28b32eb552d1237d5324687768f3424b3de210efac"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12da_base",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "financialServices",
+        "misleadingOrLikely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "financialServices"
+          },
+          {
+            "var": "misleadingOrLikely"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires trade or commerce, financial services and misleading or deceptive conduct or likelihood.",
+      "passage_ids": [
+        "12DA(1)"
+      ]
+    },
+    {
+      "id": "asic_12da_document_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "listedContraventionIgnoringDefence",
+        "disclosure953A",
+        "disclosure1022A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "listedContraventionIgnoringDefence"
+          },
+          {
+            "var": "disclosure953A"
+          },
+          {
+            "var": "disclosure1022A"
+          }
+        ]
+      },
+      "review_note": "Subsection (1A) excludes the specified Corporations Act conduct and disclosures. Contravention is assessed ignoring an available defence.",
+      "passage_ids": [
+        "12DA(1A)"
+      ]
+    },
+    {
+      "id": "asic_12da_disclosure_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "counterfactual674A",
+        "counterfactual675A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "counterfactual674A"
+          },
+          {
+            "var": "counterfactual675A"
+          }
+        ]
+      },
+      "review_note": "Subsections (3)–(4) exclude conduct meeting either specified hypothetical continuous-disclosure test, including contraventions subject to a defence.",
+      "passage_ids": [
+        "12DA(3)",
+        "12DA(4)"
+      ]
+    }
+  ]
+}

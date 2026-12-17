@@ -1,0 +1,84 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DD",
+  "provision_key": "v3:2f6d237e4f5cb58bb5dc95a25ebd64fb2e1e39f4269138e7da9bbc9162aea64a",
+  "provision_sha256": "c0ca7c358b563937ef1e79728219a029db601deb303b1ca7e3ec548dd1fb8951",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DD": {
+      "start": 0,
+      "end": 830,
+      "sha256": "c0ca7c358b563937ef1e79728219a029db601deb303b1ca7e3ec548dd1fb8951"
+    },
+    "12DD(1)": {
+      "start": 54,
+      "end": 527,
+      "sha256": "a5e08c06090755f18ab81f53a77ae24dce2386346b3af710537dcbb8c035497c"
+    },
+    "12DD(2)": {
+      "start": 528,
+      "end": 644,
+      "sha256": "d35f3ec5669e69343edf25f691be12e6e54d905c82a7e189a6a98ad107860568"
+    },
+    "12DD(3)": {
+      "start": 645,
+      "end": 830,
+      "sha256": "602ffceab410f6c0d8e213f0365f7e8a46237267381cb6148940eabbf1aba382"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dd_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "securitiesDealing"
+      ],
+      "formula": {
+        "not": {
+          "var": "securitiesDealing"
+        }
+      },
+      "review_note": "Section 12DD does not apply to dealings in securities within Chapter 6 of the Corporations Act.",
+      "passage_ids": [
+        "12DD(2)"
+      ]
+    },
+    {
+      "id": "asic_12dd_part_price",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "supplyOrPromotion",
+        "partConsideration",
+        "cashPriceSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "supplyOrPromotion"
+          },
+          {
+            "var": "partConsideration"
+          },
+          {
+            "not": {
+              "var": "cashPriceSpecified"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1) prohibits representing a part of the consideration without also specifying the cash price, subject to subsection (2).",
+      "passage_ids": [
+        "12DD(1)"
+      ]
+    }
+  ]
+}

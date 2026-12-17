@@ -159184,6 +159184,308 @@
       "excerpt_sha256": "978f1a5c18e4290c7df3b9075a3bbac72fb0bfc762134815faa7b37a5d00454f",
       "reviewed_on": "2026-12-18",
       "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16C Fines / subsection (2)"
+    },
+    {
+      "id": "asic_12da_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires trade or commerce, financial services and misleading or deceptive conduct or likelihood.",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "financialServices",
+        "misleadingOrLikely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "financialServices"
+          },
+          {
+            "var": "misleadingOrLikely"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DA",
+      "provision_key": "v3:440e401fdced10b3db5a1533d4c66dab921d50b488784004a41ba3466654c92c",
+      "extractor_version": 5,
+      "excerpt_sha256": "6fa05d9a24546b57e3d342eb22b66e796c1054cda0a1ab52f5f882c002d9ed66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DA Misleading or deceptive conduct / subsection (1)"
+    },
+    {
+      "id": "asic_12da_document_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1A) excludes the specified Corporations Act conduct and disclosures. Contravention is assessed ignoring an available defence.",
+      "boolean_inputs": [
+        "listedContraventionIgnoringDefence",
+        "disclosure953A",
+        "disclosure1022A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "listedContraventionIgnoringDefence"
+          },
+          {
+            "var": "disclosure953A"
+          },
+          {
+            "var": "disclosure1022A"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DA",
+      "provision_key": "v3:440e401fdced10b3db5a1533d4c66dab921d50b488784004a41ba3466654c92c",
+      "extractor_version": 5,
+      "excerpt_sha256": "6fa05d9a24546b57e3d342eb22b66e796c1054cda0a1ab52f5f882c002d9ed66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DA Misleading or deceptive conduct / subsection (1A)"
+    },
+    {
+      "id": "asic_12da_disclosure_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (3)–(4) exclude conduct meeting either specified hypothetical continuous-disclosure test, including contraventions subject to a defence.",
+      "boolean_inputs": [
+        "counterfactual674A",
+        "counterfactual675A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "counterfactual674A"
+          },
+          {
+            "var": "counterfactual675A"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DA",
+      "provision_key": "v3:440e401fdced10b3db5a1533d4c66dab921d50b488784004a41ba3466654c92c",
+      "extractor_version": 5,
+      "excerpt_sha256": "6fa05d9a24546b57e3d342eb22b66e796c1054cda0a1ab52f5f882c002d9ed66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DA Misleading or deceptive conduct / subsection (3)"
+    },
+    {
+      "id": "asic_12dd_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12DD does not apply to dealings in securities within Chapter 6 of the Corporations Act.",
+      "boolean_inputs": [
+        "securitiesDealing"
+      ],
+      "formula": {
+        "not": {
+          "var": "securitiesDealing"
+        }
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DD",
+      "provision_key": "v3:2f6d237e4f5cb58bb5dc95a25ebd64fb2e1e39f4269138e7da9bbc9162aea64a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0ca7c358b563937ef1e79728219a029db601deb303b1ca7e3ec548dd1fb8951",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DD Cash price to be stated in certain circumstances / subsection (2)"
+    },
+    {
+      "id": "asic_12dd_part_price",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) prohibits representing a part of the consideration without also specifying the cash price, subject to subsection (2).",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "supplyOrPromotion",
+        "partConsideration",
+        "cashPriceSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "supplyOrPromotion"
+          },
+          {
+            "var": "partConsideration"
+          },
+          {
+            "not": {
+              "var": "cashPriceSpecified"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DD",
+      "provision_key": "v3:2f6d237e4f5cb58bb5dc95a25ebd64fb2e1e39f4269138e7da9bbc9162aea64a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0ca7c358b563937ef1e79728219a029db601deb303b1ca7e3ec548dd1fb8951",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DD Cash price to be stated in certain circumstances / subsection (1)"
+    },
+    {
+      "id": "asic_12df_public",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers conduct liable to mislead the public about nature, characteristics, suitability for purpose or quantity of financial services.",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "liableToMisleadPublic",
+        "listedAspect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "liableToMisleadPublic"
+          },
+          {
+            "var": "listedAspect"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DF",
+      "provision_key": "v3:b9fb73ac8f108ef1c1809154954b8c68effc9b963e26e14ce9cf924c6a9176e8",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d391fb3e6c31f213a2833137fccef752845e75f7848e82e05ce882553c143dd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DF Certain misleading conduct in relation to financial services / subsection (1)"
+    },
+    {
+      "id": "asic_12dg_advertising",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) prohibits specified-price advertising on reasonable grounds known or reasonably knowable for believing reasonable period and quantity supply is unavailable.",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "specifiedPriceAd",
+        "reasonableGrounds",
+        "knownOrOught",
+        "groundsForBelievingUnable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "specifiedPriceAd"
+          },
+          {
+            "var": "reasonableGrounds"
+          },
+          {
+            "var": "knownOrOught"
+          },
+          {
+            "var": "groundsForBelievingUnable"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DG",
+      "provision_key": "v3:74e29b8be5ce44477803981d288a7e7965eb969459caabf4299dba2d16e1991e",
+      "extractor_version": 5,
+      "excerpt_sha256": "93861d7da8ee5b631cbe08a70e274ba2951e1cfc1eac389dea5ebda37be304ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DG Bait advertising / subsection (1)"
+    },
+    {
+      "id": "asic_12dg_supply_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires an offer at the advertised price for a reasonable period and in reasonable quantities. This screen flags failure of any requirement.",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "specifiedPriceAd",
+        "reasonablePeriodOffered",
+        "reasonableQuantityOffered",
+        "samePriceOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "specifiedPriceAd"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "reasonablePeriodOffered"
+                },
+                {
+                  "var": "reasonableQuantityOffered"
+                },
+                {
+                  "var": "samePriceOffered"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DG",
+      "provision_key": "v3:74e29b8be5ce44477803981d288a7e7965eb969459caabf4299dba2d16e1991e",
+      "extractor_version": 5,
+      "excerpt_sha256": "93861d7da8ee5b631cbe08a70e274ba2951e1cfc1eac389dea5ebda37be304ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DG Bait advertising / subsection (2)"
+    },
+    {
+      "id": "asic_12dg_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) provides a defence in the specified prosecution if either qualifying offer is made and, when accepted, supply or procurement follows.",
+      "boolean_inputs": [
+        "relevantProsecution",
+        "qualifyingAdvertisedOffer",
+        "qualifyingEquivalentOffer",
+        "accepted",
+        "suppliedAsOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantProsecution"
+          },
+          {
+            "or": [
+              {
+                "var": "qualifyingAdvertisedOffer"
+              },
+              {
+                "var": "qualifyingEquivalentOffer"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "accepted"
+                }
+              },
+              {
+                "var": "suppliedAsOffered"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DG",
+      "provision_key": "v3:74e29b8be5ce44477803981d288a7e7965eb969459caabf4299dba2d16e1991e",
+      "extractor_version": 5,
+      "excerpt_sha256": "93861d7da8ee5b631cbe08a70e274ba2951e1cfc1eac389dea5ebda37be304ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DG Bait advertising / subsection (3)"
     }
   ]
 }

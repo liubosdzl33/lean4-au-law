@@ -1,0 +1,160 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DG",
+  "provision_key": "v3:74e29b8be5ce44477803981d288a7e7965eb969459caabf4299dba2d16e1991e",
+  "provision_sha256": "93861d7da8ee5b631cbe08a70e274ba2951e1cfc1eac389dea5ebda37be304ea",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DG": {
+      "start": 0,
+      "end": 2174,
+      "sha256": "93861d7da8ee5b631cbe08a70e274ba2951e1cfc1eac389dea5ebda37be304ea"
+    },
+    "12DG(1)": {
+      "start": 22,
+      "end": 587,
+      "sha256": "4f3276db90c09e078c4e0b30e0e1255d25a5fc4bc4afd80891280297b6625013"
+    },
+    "12DG(2)": {
+      "start": 588,
+      "end": 1012,
+      "sha256": "3a8baa8318f19cd0bd9444b30ff9e10fa1db8bce952ffba42eb307ecd79a2c05"
+    },
+    "12DG(2A)": {
+      "start": 1013,
+      "end": 1206,
+      "sha256": "875ca3d900220aea97c8cc491c5f2640adda25829d2f1438cf57161061a6145f"
+    },
+    "12DG(3)": {
+      "start": 1207,
+      "end": 2174,
+      "sha256": "b9ad7de5021b6aad0d3a41abd4cd455756a6c2ae60017b7f9208b93211d8ff5a"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dg_advertising",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "specifiedPriceAd",
+        "reasonableGrounds",
+        "knownOrOught",
+        "groundsForBelievingUnable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "specifiedPriceAd"
+          },
+          {
+            "var": "reasonableGrounds"
+          },
+          {
+            "var": "knownOrOught"
+          },
+          {
+            "var": "groundsForBelievingUnable"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) prohibits specified-price advertising on reasonable grounds known or reasonably knowable for believing reasonable period and quantity supply is unavailable.",
+      "passage_ids": [
+        "12DG(1)"
+      ]
+    },
+    {
+      "id": "asic_12dg_supply_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "specifiedPriceAd",
+        "reasonablePeriodOffered",
+        "reasonableQuantityOffered",
+        "samePriceOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "specifiedPriceAd"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "reasonablePeriodOffered"
+                },
+                {
+                  "var": "reasonableQuantityOffered"
+                },
+                {
+                  "var": "samePriceOffered"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires an offer at the advertised price for a reasonable period and in reasonable quantities. This screen flags failure of any requirement.",
+      "passage_ids": [
+        "12DG(2)"
+      ]
+    },
+    {
+      "id": "asic_12dg_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "relevantProsecution",
+        "qualifyingAdvertisedOffer",
+        "qualifyingEquivalentOffer",
+        "accepted",
+        "suppliedAsOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantProsecution"
+          },
+          {
+            "or": [
+              {
+                "var": "qualifyingAdvertisedOffer"
+              },
+              {
+                "var": "qualifyingEquivalentOffer"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "accepted"
+                }
+              },
+              {
+                "var": "suppliedAsOffered"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (3) provides a defence in the specified prosecution if either qualifying offer is made and, when accepted, supply or procurement follows.",
+      "passage_ids": [
+        "12DG(3)"
+      ]
+    }
+  ]
+}

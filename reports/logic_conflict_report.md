@@ -4928,3 +4928,17 @@ differences in four section 16B assignments. Section 16C matches under
 the stated findings. The initial section 16A draft failed validation.
 The subsection 2A retry differed in 62 of 64 assignments under the restricted
 mapping. No statutory contradiction is established by these comparisons.
+
+## ASIC Act financial services conduct
+
+The [conduct model](../docs/FINANCIAL_SERVICES_CONDUCT.md) checks sections
+12DA, 12DD, 12DF and 12DG over 392 synthetic assignments. Four additional
+[interaction checks](rule_conflict_checks.json) find raw overlap between
+the general misleading-conduct screen and its document exception. The
+effective screen excludes both document and continuous-disclosure exceptions.
+The part-price screen excludes Chapter 6 securities dealings.
+
+A section 12DG prosecution defence can coexist with a failure of the
+general supply duty. The defence concerns a qualifying offer to a customer.
+These findings use supplied legal classifications and do not establish a
+contradiction in the Act.

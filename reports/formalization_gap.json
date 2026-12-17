@@ -1,15 +1,15 @@
 {
-  "created_at_utc": "2026-12-17T22:36:02.699284+00:00",
-  "manifest_sha256": "3ef18bc9c55a64341316ad22f92eaf38ed152b4237a8ca8950c7289e635fae7d",
-  "ledger_sha256": "c1ed99a924ee36db9fd34b78bb17dccd61d892ace93a498a36518e9f2535c73d",
+  "created_at_utc": "2026-12-17T22:51:47.401393+00:00",
+  "manifest_sha256": "d400bf564f6a678c55521271645209f4c0e64131862786089e8d6155711b713a",
+  "ledger_sha256": "90227f7db3cf0b450677ed64e5a849075e10bbb0faf7a8def7104e106255cfbd",
   "extractor_version": 5,
-  "source_count": 23,
+  "source_count": 24,
   "summary": {
-    "extracted_headings": 24607,
-    "headings_with_matching_rules": 1317,
-    "headings_without_matching_rules": 23290,
-    "reviewed_rules": 4826,
-    "matched_rules": 4826,
+    "extracted_headings": 25180,
+    "headings_with_matching_rules": 1321,
+    "headings_without_matching_rules": 23859,
+    "reviewed_rules": 4835,
+    "matched_rules": 4835,
     "unmatched_rules": 0
   },
   "sources": [
@@ -264,6 +264,17 @@
       "headings_without_matching_rules": 669,
       "reviewed_rules": 10,
       "matched_rules": 10,
+      "unmatched_rule_ids": []
+    },
+    {
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "version_id": "C2026C00504",
+      "sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+      "extracted_headings": 573,
+      "headings_with_matching_rules": 4,
+      "headings_without_matching_rules": 569,
+      "reviewed_rules": 9,
+      "matched_rules": 9,
       "unmatched_rule_ids": []
     }
   ],

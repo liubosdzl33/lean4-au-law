@@ -28426,6 +28426,270 @@
       },
       "expect": "overlap",
       "interpretation": "Franking conversion can create a loss year where the ordinary calculation produces no loss."
+    },
+    {
+      "id": "asic-12da-raw-exception",
+      "variables": [
+        "trade",
+        "financial",
+        "misleading",
+        "listed",
+        "d953",
+        "d1022"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12da_base",
+          "inputs": {
+            "tradeCommerce": {
+              "var": "trade"
+            },
+            "financialServices": {
+              "var": "financial"
+            },
+            "misleadingOrLikely": {
+              "var": "misleading"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12da_document_exception",
+          "inputs": {
+            "listedContraventionIgnoringDefence": {
+              "var": "listed"
+            },
+            "disclosure953A": {
+              "var": "d953"
+            },
+            "disclosure1022A": {
+              "var": "d1022"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The general conduct screen may overlap a document exception before applying the exception."
+    },
+    {
+      "id": "asic-12da-effective-exceptions",
+      "variables": [
+        "trade",
+        "financial",
+        "misleading",
+        "listed",
+        "d953",
+        "d1022",
+        "c674",
+        "c675"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12da_base",
+              "inputs": {
+                "tradeCommerce": {
+                  "var": "trade"
+                },
+                "financialServices": {
+                  "var": "financial"
+                },
+                "misleadingOrLikely": {
+                  "var": "misleading"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12da_document_exception",
+                "inputs": {
+                  "listedContraventionIgnoringDefence": {
+                    "var": "listed"
+                  },
+                  "disclosure953A": {
+                    "var": "d953"
+                  },
+                  "disclosure1022A": {
+                    "var": "d1022"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12da_disclosure_exception",
+                "inputs": {
+                  "counterfactual674A": {
+                    "var": "c674"
+                  },
+                  "counterfactual675A": {
+                    "var": "c675"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "or": [
+          {
+            "rule": {
+              "id": "asic_12da_document_exception",
+              "inputs": {
+                "listedContraventionIgnoringDefence": {
+                  "var": "listed"
+                },
+                "disclosure953A": {
+                  "var": "d953"
+                },
+                "disclosure1022A": {
+                  "var": "d1022"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12da_disclosure_exception",
+              "inputs": {
+                "counterfactual674A": {
+                  "var": "c674"
+                },
+                "counterfactual675A": {
+                  "var": "c675"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The effective subsection (1) screen excludes both statutory exception classes."
+    },
+    {
+      "id": "asic-12dd-effective-securities",
+      "variables": [
+        "trade",
+        "context",
+        "part",
+        "cash",
+        "securities"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12dd_part_price",
+              "inputs": {
+                "tradeCommerce": {
+                  "var": "trade"
+                },
+                "supplyOrPromotion": {
+                  "var": "context"
+                },
+                "partConsideration": {
+                  "var": "part"
+                },
+                "cashPriceSpecified": {
+                  "var": "cash"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12dd_scope",
+              "inputs": {
+                "securitiesDealing": {
+                  "var": "securities"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "asic_12dd_scope",
+            "inputs": {
+              "securitiesDealing": {
+                "var": "securities"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The part-price screen is excluded for Chapter 6 securities dealings."
+    },
+    {
+      "id": "asic-12dg-duty-and-defence",
+      "variables": [
+        "trade",
+        "ad",
+        "period",
+        "quantity",
+        "price",
+        "prosecution",
+        "advertisedOffer",
+        "equivalentOffer",
+        "accepted",
+        "supplied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12dg_supply_duty",
+          "inputs": {
+            "tradeCommerce": {
+              "var": "trade"
+            },
+            "specifiedPriceAd": {
+              "var": "ad"
+            },
+            "reasonablePeriodOffered": {
+              "var": "period"
+            },
+            "reasonableQuantityOffered": {
+              "var": "quantity"
+            },
+            "samePriceOffered": {
+              "var": "price"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12dg_defence",
+          "inputs": {
+            "relevantProsecution": {
+              "var": "prosecution"
+            },
+            "qualifyingAdvertisedOffer": {
+              "var": "advertisedOffer"
+            },
+            "qualifyingEquivalentOffer": {
+              "var": "equivalentOffer"
+            },
+            "accepted": {
+              "var": "accepted"
+            },
+            "suppliedAsOffered": {
+              "var": "supplied"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A prosecution defence concerning an offer to a customer can coexist with a general supply failure. The defence does not erase the duty."
     }
   ]
 }

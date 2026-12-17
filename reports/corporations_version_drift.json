@@ -17,10 +17,10 @@
     "url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub"
   },
   "inputs": {
-    "data/manifest_reviewed_rules.json": "3ef18bc9c55a64341316ad22f92eaf38ed152b4237a8ca8950c7289e635fae7d",
+    "data/manifest_reviewed_rules.json": "d400bf564f6a678c55521271645209f4c0e64131862786089e8d6155711b713a",
     "data/campaign_manifests/corporations-act-2001-C2026C00553.json": "b3d27b04b435f4a2a71e069b411cc766f4fd89600dd7bb39c0347cc099cdeb67",
-    "data/reviewed_rules.json": "c1ed99a924ee36db9fd34b78bb17dccd61d892ace93a498a36518e9f2535c73d",
-    "data/reviewed_passages.json": "960aff95806ee640ea87806deaa969db71409e6a4513b1104cdd19e9c5705b86"
+    "data/reviewed_rules.json": "90227f7db3cf0b450677ed64e5a849075e10bbb0faf7a8def7104e106255cfbd",
+    "data/reviewed_passages.json": "06aca9b604c83ad164e9c770616503f0e88951c706c704bfac01d9c666ce02cb"
   },
   "extractor_version": 5,
   "reviewed_rules": 604,

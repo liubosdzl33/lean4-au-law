@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Exercise selected ASIC Act conduct screens with independent truth tables."""
+import argparse
+from collections import Counter
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = ROOT / "LeanAuLaw/Commonwealth/FinancialServicesConduct.lean"
+OUT = ROOT / "reports/financial_services_conduct_checks.json"
+LABELS = ("12DA", "12DD", "12DF", "12DG")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--verify-lean", action="store_true")
+    args = parser.parse_args()
+    examples, counts = [], Counter()
+    b = lambda x: "true" if x else "false"
+    fields = lambda xs: "⟨" + ", ".join(map(b, xs)) + "⟩"
+    def record(name, expression, expected):
+        counts[name] += 1
+        examples.append(f"example : {expression} = {b(expected)} := by decide")
+    for xs in product((False, True), repeat=8):
+        trade, financial, misleading, listed, d953, d1022, c674, c675 = xs
+        expected = trade and financial and misleading and not any((listed, d953, d1022, c674, c675))
+        record("misleading", f"misleadingScreen {fields(xs)}", expected)
+    for xs in product((False, True), repeat=5):
+        trade, context, part, cash, securities = xs
+        record("part-price", "partPriceScreen " + " ".join(map(b, xs)),
+               trade and context and part and not cash and not securities)
+        trade, ad, grounds, known, unable = xs
+        record("bait-advertising", f"baitAdvertising {fields((*xs, False, False, False))}",
+               all(xs))
+        relevant, advertised, equivalent, accepted, supplied = xs
+        record("prosecution-defence", "prosecutionDefence " + " ".join(map(b, xs)),
+               relevant and (advertised or equivalent) and (not accepted or supplied))
+    for xs in product((False, True), repeat=3):
+        record("public-misleading", "publicMisleadingScreen " + " ".join(map(b, xs)), all(xs))
+    for xs in product((False, True), repeat=5):
+        trade, ad, period, quantity, price = xs
+        record("supply-failure", f"supplyFailure {fields((trade, ad, False, False, False, period, quantity, price))}",
+               trade and ad and not (period and quantity and price))
+    if args.verify_lean:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".lean") as f:
+            f.write("import LeanAuLaw.Commonwealth.FinancialServicesConduct\n"
+                    "set_option maxHeartbeats 4000000\n"
+                    "open LeanAuLaw.Commonwealth.FinancialServicesConduct\n")
+            f.write("\n".join(examples) + "\n")
+            f.flush()
+            subprocess.run(["lake", "env", "lean", f.name], cwd=ROOT, check=True)
+    digest = lambda p: sha256(p.read_bytes()).hexdigest()
+    report = {"model_sha256": digest(MODEL),
+              "spec_sha256": {s: digest(ROOT / f"data/review_specs/asic_financial_conduct_{s}.json") for s in LABELS},
+              "scope": "Selected ASIC Act conduct screens. Legal classifications and external tests are supplied.",
+              "checks": [{"scenario": k, "assignments": n} for k, n in counts.items()]}
+    if args.check:
+        if json.loads(OUT.read_text()) != report:
+            raise ValueError("financial services conduct report differs")
+    else:
+        OUT.write_text(json.dumps(report, indent=2) + "\n")
+    print(f"PASS: {len(counts)} scenarios, {len(examples)} assignments")
+
+
+if __name__ == "__main__":
+    main()

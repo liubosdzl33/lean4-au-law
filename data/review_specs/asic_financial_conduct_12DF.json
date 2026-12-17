@@ -1,0 +1,56 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DF",
+  "provision_key": "v3:b9fb73ac8f108ef1c1809154954b8c68effc9b963e26e14ce9cf924c6a9176e8",
+  "provision_sha256": "1d391fb3e6c31f213a2833137fccef752845e75f7848e82e05ce882553c143dd",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DF": {
+      "start": 0,
+      "end": 546,
+      "sha256": "1d391fb3e6c31f213a2833137fccef752845e75f7848e82e05ce882553c143dd"
+    },
+    "12DF(1)": {
+      "start": 66,
+      "end": 360,
+      "sha256": "402a0c1049520b7a7a96c9c778b149a8d57da52b7fbed00ca3d28d5e9cfb8e07"
+    },
+    "12DF(2)": {
+      "start": 361,
+      "end": 546,
+      "sha256": "42d7d861dc07bbb13803bae34e783011df20b7388623a4482a2731df02fd17e3"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12df_public",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "liableToMisleadPublic",
+        "listedAspect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "liableToMisleadPublic"
+          },
+          {
+            "var": "listedAspect"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers conduct liable to mislead the public about nature, characteristics, suitability for purpose or quantity of financial services.",
+      "passage_ids": [
+        "12DF(1)"
+      ]
+    }
+  ]
+}

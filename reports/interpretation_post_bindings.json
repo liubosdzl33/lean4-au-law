@@ -1,0 +1,84 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/interpretation_post/interpretation-29-service.json",
+      "candidate_sha256": "7a2f75f1bc2985e2724abf19b912de235d87833d7b56aede333825bb0c4ac139",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:ffe5cc879c119e00fe601fb16be31a8292b144b2d576ce0a0fa355ad82b96f23",
+      "reviewed_rule": "aia_post_service_s29",
+      "reviewed_formula_sha256": "84580b78a14d666878d08f4af916d2bf4682d8457928dc5d8d234d60b9de3989",
+      "assumptions": "Interpret notice_given literally as a notice already given, independently of the Act authorising or requiring postal service. The candidate does not expressly represent the statutory authority; this binding is a hypothesis.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "authorised": false,
+            "given": true,
+            "addressed": true,
+            "prepaid": true,
+            "posted": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "proper_address": true,
+            "prepaid_letter": true,
+            "posted_letter": true
+          },
+          "reviewed_inputs": {
+            "actAuthorisesOrRequiresPost": false,
+            "properlyAddressed": true,
+            "prepaid": true,
+            "postedAsLetter": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "authorised": true,
+            "given": false,
+            "addressed": true,
+            "prepaid": true,
+            "posted": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "proper_address": true,
+            "prepaid_letter": true,
+            "posted_letter": true
+          },
+          "reviewed_inputs": {
+            "actAuthorisesOrRequiresPost": true,
+            "properlyAddressed": true,
+            "prepaid": true,
+            "postedAsLetter": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/interpretation_post/interpretation-29-time.json",
+      "candidate_sha256": "0aed856acee12a647ee32e0d7ad2b93c5de1bbd9ba7f6f90ff452cc2be3d8ce3",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:ffe5cc879c119e00fe601fb16be31a8292b144b2d576ce0a0fa355ad82b96f23",
+      "reviewed_rule": "aia_post_time_s29",
+      "reviewed_formula_sha256": "2b34a814c31b9ea9ab287ffdcad5114a96701c976deb0246fc3d9071a23c4006",
+      "assumptions": "The document is in the Act-authorised postal-service scope and some expression is used. The statute does not require the specific word serve. ServiceByPost is the subsection (1) deemed-service condition.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "7fcad1748905a2faa21eef9796c170b995a1b0ee4495ba0f811d9787542fd0c6"
+}

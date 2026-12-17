@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:55:45.455920+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "6A",
+  "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+  "locator": "Part II — Interpretation / Division 1 — General definitions / section 6A Breach of an Australian Privacy Principle",
+  "extractor_version": 5,
+  "provision_sha256": "f17e2c9e28afe9ad06ee24b6ae21279761d415f0fe42e6e4dedf49b5ae918e83",
+  "focus": "4",
+  "focus_span": {
+    "start": 1214,
+    "end": 1502,
+    "sha256": "74ba8763fdbdf76055e2d775524f2f8340e421286d219752262c63bb2d5b4b67"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition in section 6A(4) for foreign. Preserve all conditions and exceptions in this subsection. Name the rule draft_principle_foreign.",
+  "usage": {
+    "elapsed_ms": 1989.3,
+    "prompt_sha256": "bf1f0466e4a67bc4f872c73998c21488d4bdaa9dd6dcbe195a809da4f9a80d7f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 375,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 188,
+    "load_duration_ns": 136504139
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1989.3,
+        "prompt_sha256": "bf1f0466e4a67bc4f872c73998c21488d4bdaa9dd6dcbe195a809da4f9a80d7f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 375,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 188,
+        "load_duration_ns": 136504139
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_principle_foreign",
+    "meaning": "true means the act or practice is done outside Australia and the external territories, and is required by an applicable law of a foreign country",
+    "inputs": [
+      "act_outside_australia",
+      "practice_engaged_foreign_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "act_outside_australia",
+          "value": true
+        },
+        {
+          "input": "practice_engaged_foreign_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the interaction with other subsections of section 6A",
+      "does not model the 'effect despite subsection (1)' clause",
+      "does not model the full context of the Australian Privacy Principle"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "act_outside_australia"
+      },
+      {
+        "var": "practice_engaged_foreign_law"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1214,
+    "end": 1471,
+    "sha256": "ce1df4789ef08689da6aebd75a094fd3866e567a80bb89cd7c8c685b64d893df"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

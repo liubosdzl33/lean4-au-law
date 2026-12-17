@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "31187c0bbb3047c350e3e6ae01e8b5e7fdb6f0b77bf8ef25d7da70fa5e0dca2c",
+  "scenarios_sha256": "5ef8aa9d533fbd6c4efc3faf5861d735ac134b69afdea68d3184991bdeb55b1e",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -14060,6 +14060,313 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "65-40",
           "sha256": "fd946ce9f4a5f87b00c8d36f2801168f0ada4c117752ca26dc46331a200fba51"
+        }
+      ]
+    },
+    {
+      "id": "aia-post-time-and-receipt",
+      "interpretation": "Ordinary-course service and seventh-working-day receipt can both be presumed; they concern distinct events. This scenario excludes contract proceedings.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 4,
+      "barred": 16,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "authority": true,
+          "address": true,
+          "prepaid": true,
+          "posted": true,
+          "contrary": false,
+          "receiptAddress": true,
+          "doubt": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "aia_post_service_s29",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "29",
+          "sha256": "7bcff4c5456fc78e813710359c7d9c87690dea8364be877066ec5b31865df980"
+        },
+        {
+          "id": "aia_post_time_s29",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "29",
+          "sha256": "b3acad2a85f2c2ea6a36a4b0ebc394b7df05274c67def115734b0f325649ad33"
+        },
+        {
+          "id": "evidence_act_1995_s160_seventh_working_day_receipt_presumption",
+          "source_key": "evidence-act-1995",
+          "provision": "160",
+          "sha256": "917a543b51db8917b1a4a77728ce8a656cf6d4db14584f9587190326bc0dc122"
+        }
+      ]
+    },
+    {
+      "id": "aia-post-time-contrary-proof",
+      "interpretation": "Proof to the contrary defeats the ordinary-course service time presumption.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "aia_post_service_s29",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "29",
+          "sha256": "7bcff4c5456fc78e813710359c7d9c87690dea8364be877066ec5b31865df980"
+        },
+        {
+          "id": "aia_post_time_s29",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "29",
+          "sha256": "b3acad2a85f2c2ea6a36a4b0ebc394b7df05274c67def115734b0f325649ad33"
+        }
+      ]
+    },
+    {
+      "id": "evidence-post-receipt-doubt",
+      "interpretation": "Sufficient doubt evidence defeats the section 160 receipt presumption, independently of section 29 service.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_act_1995_s160_seventh_working_day_receipt_presumption",
+          "source_key": "evidence-act-1995",
+          "provision": "160",
+          "sha256": "917a543b51db8917b1a4a77728ce8a656cf6d4db14584f9587190326bc0dc122"
+        }
+      ]
+    },
+    {
+      "id": "privacy-6a-provider-override",
+      "interpretation": "Section 6A(5) gives the provider exception priority over the subsection (1) breach test.",
+      "expect": "disjoint",
+      "assignments": 2048,
+      "enabled": 1017,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_principle_archives_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "85c7bf0c633021d30f8592442efad83a7f7ead655616d7b1b242baac5726166b"
+        },
+        {
+          "id": "privacy_principle_contrary_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "263495b52ff01607eabf1e3b33f3eaca68387c4250694cde1b4ccbd526abec33"
+        },
+        {
+          "id": "privacy_principle_foreign_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "caa9602eef1d8ed19c93d0f4844f56469a97ac4923a6680b07ccb2f75d5458f3"
+        },
+        {
+          "id": "privacy_principle_provider_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "c5c7adb06cea6b63e501a87dacbfd2df71589688783635cd47f768a4684eb5d6"
+        }
+      ]
+    },
+    {
+      "id": "privacy-6a-archives-override",
+      "interpretation": "Section 6A(5) gives the archives exception priority over the subsection (1) breach test.",
+      "expect": "disjoint",
+      "assignments": 2048,
+      "enabled": 1017,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_principle_archives_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "85c7bf0c633021d30f8592442efad83a7f7ead655616d7b1b242baac5726166b"
+        },
+        {
+          "id": "privacy_principle_contrary_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "263495b52ff01607eabf1e3b33f3eaca68387c4250694cde1b4ccbd526abec33"
+        },
+        {
+          "id": "privacy_principle_foreign_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "caa9602eef1d8ed19c93d0f4844f56469a97ac4923a6680b07ccb2f75d5458f3"
+        },
+        {
+          "id": "privacy_principle_provider_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "c5c7adb06cea6b63e501a87dacbfd2df71589688783635cd47f768a4684eb5d6"
+        }
+      ]
+    },
+    {
+      "id": "privacy-6a-foreign-override",
+      "interpretation": "Section 6A(5) gives the foreign exception priority over the subsection (1) breach test.",
+      "expect": "disjoint",
+      "assignments": 2048,
+      "enabled": 1017,
+      "barred": 512,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_principle_archives_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "85c7bf0c633021d30f8592442efad83a7f7ead655616d7b1b242baac5726166b"
+        },
+        {
+          "id": "privacy_principle_contrary_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "263495b52ff01607eabf1e3b33f3eaca68387c4250694cde1b4ccbd526abec33"
+        },
+        {
+          "id": "privacy_principle_foreign_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "caa9602eef1d8ed19c93d0f4844f56469a97ac4923a6680b07ccb2f75d5458f3"
+        },
+        {
+          "id": "privacy_principle_provider_s6a",
+          "source_key": "privacy-act-1988",
+          "provision": "6A",
+          "sha256": "c5c7adb06cea6b63e501a87dacbfd2df71589688783635cd47f768a4684eb5d6"
+        }
+      ]
+    },
+    {
+      "id": "privacy-6b-provider-override",
+      "interpretation": "Section 6B(5) gives the provider exception priority over the subsection (1) breach test.",
+      "expect": "disjoint",
+      "assignments": 2048,
+      "enabled": 1017,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_code_archives_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "f9d92367e66fb619bd742078ff4ec1930686829c45a691180a0ef26f0665f005"
+        },
+        {
+          "id": "privacy_code_contrary_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "cade7de65ec3a8e32453aee07dfe794c52b52bda36bba941f51c6070154d8be6"
+        },
+        {
+          "id": "privacy_code_foreign_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "6b3a9419c9ded9b3b50a2f8d2cfb6d1bca2bce46432e0a5b55597d18c5e86a2f"
+        },
+        {
+          "id": "privacy_code_provider_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "e564d5342e72d3813dd4a3f06958217d503722f421d8e19b960436355168313a"
+        }
+      ]
+    },
+    {
+      "id": "privacy-6b-archives-override",
+      "interpretation": "Section 6B(5) gives the archives exception priority over the subsection (1) breach test.",
+      "expect": "disjoint",
+      "assignments": 2048,
+      "enabled": 1017,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_code_archives_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "f9d92367e66fb619bd742078ff4ec1930686829c45a691180a0ef26f0665f005"
+        },
+        {
+          "id": "privacy_code_contrary_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "cade7de65ec3a8e32453aee07dfe794c52b52bda36bba941f51c6070154d8be6"
+        },
+        {
+          "id": "privacy_code_foreign_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "6b3a9419c9ded9b3b50a2f8d2cfb6d1bca2bce46432e0a5b55597d18c5e86a2f"
+        },
+        {
+          "id": "privacy_code_provider_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "e564d5342e72d3813dd4a3f06958217d503722f421d8e19b960436355168313a"
+        }
+      ]
+    },
+    {
+      "id": "privacy-6b-foreign-override",
+      "interpretation": "Section 6B(5) gives the foreign exception priority over the subsection (1) breach test.",
+      "expect": "disjoint",
+      "assignments": 2048,
+      "enabled": 1017,
+      "barred": 512,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "privacy_code_archives_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "f9d92367e66fb619bd742078ff4ec1930686829c45a691180a0ef26f0665f005"
+        },
+        {
+          "id": "privacy_code_contrary_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "cade7de65ec3a8e32453aee07dfe794c52b52bda36bba941f51c6070154d8be6"
+        },
+        {
+          "id": "privacy_code_foreign_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "6b3a9419c9ded9b3b50a2f8d2cfb6d1bca2bce46432e0a5b55597d18c5e86a2f"
+        },
+        {
+          "id": "privacy_code_provider_s6b",
+          "source_key": "privacy-act-1988",
+          "provision": "6B",
+          "sha256": "e564d5342e72d3813dd4a3f06958217d503722f421d8e19b960436355168313a"
         }
       ]
     }

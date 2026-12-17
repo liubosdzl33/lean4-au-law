@@ -158,6 +158,7 @@ The [subsection guide](docs/SUBSECTION_WORKLIST.md) explains passage-level
 planning and the local drafting pilot.
 The [review packet and PDF guide](docs/PDF_REVIEW_PACKETS.md) explains how to
 inspect local drafts and check page continuations. The
+[privacy breach rules](docs/PRIVACY_BREACH.md), [postal service](docs/INTERPRETATION_POST.md),
 [relationship rules](docs/INTERPRETATION_RELATIONSHIPS.md) show a recent
 source-linked increment and its interaction check.
 The [conflict validation report](docs/CONFLICT_VALIDATION.md) explains the

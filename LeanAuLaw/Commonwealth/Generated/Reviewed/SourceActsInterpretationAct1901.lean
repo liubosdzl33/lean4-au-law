@@ -685,6 +685,48 @@ theorem acts_interpretation_s2m_deemed_adjournment_depends_on_representatives_ho
 theorem acts_interpretation_s2m_deemed_adjournment_rejecting_assignment :
     acts_interpretation_s2m_deemed_adjournment false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Where an Act authorises or requires service by post, proper addressing, prepayment and posting as a letter effect deemed service.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 6 — Service of documents / section 29 Meaning of service by post / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 39452d48e57e06528129e32bb922662d1f30cea4df200e97fcb469446755e977. -/
+def aia_post_service_s29 (actAuthorisesOrRequiresPost properlyAddressed prepaid postedAsLetter : Bool) : Bool :=
+  (actAuthorisesOrRequiresPost && properlyAddressed && prepaid && postedAsLetter)
+theorem aia_post_service_s29_satisfying_assignment :
+    aia_post_service_s29 true true true true = true := rfl
+theorem aia_post_service_s29_depends_on_actAuthorisesOrRequiresPost :
+    (aia_post_service_s29 false true true true = false) ∧
+      aia_post_service_s29 true true true true = true := by constructor <;> rfl
+theorem aia_post_service_s29_depends_on_properlyAddressed :
+    (aia_post_service_s29 true false true true = false) ∧
+      aia_post_service_s29 true true true true = true := by constructor <;> rfl
+theorem aia_post_service_s29_depends_on_prepaid :
+    (aia_post_service_s29 true true false true = false) ∧
+      aia_post_service_s29 true true true true = true := by constructor <;> rfl
+theorem aia_post_service_s29_depends_on_postedAsLetter :
+    (aia_post_service_s29 true true true false = false) ∧
+      aia_post_service_s29 true true true true = true := by constructor <;> rfl
+theorem aia_post_service_s29_rejecting_assignment :
+    aia_post_service_s29 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The ordinary course delivery time is presumed for service by post unless the contrary is proved. This does not alter section 160 of the Evidence Act 1995.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 6 — Service of documents / section 29 Meaning of service by post / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 39452d48e57e06528129e32bb922662d1f30cea4df200e97fcb469446755e977. -/
+def aia_post_time_s29 (serviceByPost contraryProved : Bool) : Bool :=
+  (serviceByPost && (!contraryProved))
+theorem aia_post_time_s29_satisfying_assignment :
+    aia_post_time_s29 true false = true := rfl
+theorem aia_post_time_s29_depends_on_serviceByPost :
+    (aia_post_time_s29 false false = false) ∧
+      aia_post_time_s29 true false = true := by constructor <;> rfl
+theorem aia_post_time_s29_depends_on_contraryProved :
+    (aia_post_time_s29 true false = true) ∧
+      aia_post_time_s29 true true = false := by constructor <;> rfl
+theorem aia_post_time_s29_rejecting_assignment :
+    aia_post_time_s29 false false = false := rfl
+
 def aia_s2g_single_corresponding_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -1140,5 +1182,29 @@ theorem acts_interpretation_s2m_deemed_adjournment_input_assignments_are_distinc
 theorem acts_interpretation_s2m_deemed_adjournment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem acts_interpretation_s2m_deemed_adjournment_truth_table_true_count : booleanTrueCount acts_interpretation_s2m_deemed_adjournment_truth_table = 7 := by decide
 theorem acts_interpretation_s2m_deemed_adjournment_truth_table_false_count : booleanFalseCount acts_interpretation_s2m_deemed_adjournment_truth_table = 1 := by decide
+
+def aia_post_service_s29_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [actAuthorisesOrRequiresPost, properlyAddressed, prepaid, postedAsLetter] =>
+        aia_post_service_s29 actAuthorisesOrRequiresPost properlyAddressed prepaid postedAsLetter
+    | _ => false)
+theorem aia_post_service_s29_truth_table_row_count : aia_post_service_s29_truth_table.length = 16 := by simp [aia_post_service_s29_truth_table, booleanAssignments_length]
+theorem aia_post_service_s29_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem aia_post_service_s29_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem aia_post_service_s29_truth_table_true_count : booleanTrueCount aia_post_service_s29_truth_table = 1 := by decide
+theorem aia_post_service_s29_truth_table_false_count : booleanFalseCount aia_post_service_s29_truth_table = 15 := by decide
+
+def aia_post_time_s29_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [serviceByPost, contraryProved] =>
+        aia_post_time_s29 serviceByPost contraryProved
+    | _ => false)
+theorem aia_post_time_s29_truth_table_row_count : aia_post_time_s29_truth_table.length = 4 := by simp [aia_post_time_s29_truth_table, booleanAssignments_length]
+theorem aia_post_time_s29_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_post_time_s29_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_post_time_s29_truth_table_true_count : booleanTrueCount aia_post_time_s29_truth_table = 1 := by decide
+theorem aia_post_time_s29_truth_table_false_count : booleanFalseCount aia_post_time_s29_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

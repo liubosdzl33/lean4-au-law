@@ -1,0 +1,303 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6a-contrary.json",
+      "reviewed_rule": "privacy_principle_contrary_s6a",
+      "variables": [
+        "contrary",
+        "inconsistent"
+      ],
+      "candidate_bindings": {
+        "contrary_to_principle": {
+          "var": "contrary"
+        },
+        "inconsistent_with_principle": {
+          "var": "inconsistent"
+        }
+      },
+      "reviewed_bindings": {
+        "contrary": {
+          "var": "contrary"
+        },
+        "inconsistent": {
+          "var": "inconsistent"
+        }
+      },
+      "assumptions": "The two findings are independent. Either is sufficient under subsection (1)."
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6b-contrary.json",
+      "reviewed_rule": "privacy_code_contrary_s6b",
+      "variables": [
+        "contrary",
+        "inconsistent"
+      ],
+      "candidate_bindings": {
+        "code_registered": true,
+        "act_contra_code": {
+          "var": "contrary"
+        }
+      },
+      "reviewed_bindings": {
+        "contrary": {
+          "var": "contrary"
+        },
+        "inconsistent": {
+          "var": "inconsistent"
+        }
+      },
+      "assumptions": "A registered code is already selected. Interpret act_contra_code as contrary only, with inconsistency a separate finding."
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6a-provider.json",
+      "reviewed_rule": "privacy_principle_provider_s6a",
+      "variables": [
+        "org",
+        "provider",
+        "meeting",
+        "authorises",
+        "inconsistent"
+      ],
+      "candidate_bindings": {
+        "contracted_service_provider": {
+          "var": "provider"
+        },
+        "meeting_obligation": {
+          "var": "meeting"
+        },
+        "contract_authorizes": {
+          "var": "authorises"
+        }
+      },
+      "reviewed_bindings": {
+        "organisation": {
+          "var": "org"
+        },
+        "contractedProvider": {
+          "var": "provider"
+        },
+        "meetingObligation": {
+          "var": "meeting"
+        },
+        "inconsistentContractAuthorises": {
+          "and": [
+            {
+              "var": "authorises"
+            },
+            {
+              "var": "inconsistent"
+            }
+          ]
+        }
+      },
+      "assumptions": "Provider means a contracted service provider for a Commonwealth contract. Authorisation and inconsistency of the contract provision are distinct findings."
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6b-provider.json",
+      "reviewed_rule": "privacy_code_provider_s6b",
+      "variables": [
+        "org",
+        "provider",
+        "meeting",
+        "authorises",
+        "inconsistent"
+      ],
+      "candidate_bindings": {
+        "contracted_service_provider": {
+          "var": "provider"
+        },
+        "meeting_obligation": {
+          "var": "meeting"
+        },
+        "contract_authorises": {
+          "var": "authorises"
+        }
+      },
+      "reviewed_bindings": {
+        "organisation": {
+          "var": "org"
+        },
+        "contractedProvider": {
+          "var": "provider"
+        },
+        "meetingObligation": {
+          "var": "meeting"
+        },
+        "inconsistentContractAuthorises": {
+          "and": [
+            {
+              "var": "authorises"
+            },
+            {
+              "var": "inconsistent"
+            }
+          ]
+        }
+      },
+      "assumptions": "Provider means a contracted service provider for a Commonwealth contract. Authorisation and inconsistency of the contract provision are distinct findings."
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6a-archives.json",
+      "reviewed_rule": "privacy_principle_archives_s6a",
+      "variables": [
+        "org",
+        "disclosure",
+        "personal",
+        "record",
+        "sole",
+        "decision"
+      ],
+      "candidate_bindings": {
+        "record_defined_archives_act_1983": {
+          "var": "record"
+        },
+        "disclosure_by_organisation": {
+          "and": [
+            {
+              "var": "org"
+            },
+            {
+              "var": "disclosure"
+            }
+          ]
+        },
+        "solely_for_purpose_of_national_archives": {
+          "var": "sole"
+        },
+        "decision_to_accept_or_care": {
+          "var": "decision"
+        }
+      },
+      "reviewed_bindings": {
+        "organisation": {
+          "var": "org"
+        },
+        "personalInformationInRecord": {
+          "and": [
+            {
+              "var": "personal"
+            },
+            {
+              "var": "record"
+            }
+          ]
+        },
+        "solelyArchivesPurpose": {
+          "and": [
+            {
+              "var": "sole"
+            },
+            {
+              "var": "decision"
+            }
+          ]
+        },
+        "disclosure": {
+          "var": "disclosure"
+        }
+      },
+      "assumptions": "Decision denotes deciding whether to accept or arranging care of the record by the National Archives. Personal information is an independent finding."
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6b-archives.json",
+      "reviewed_rule": "privacy_code_archives_s6b",
+      "variables": [
+        "org",
+        "disclosure",
+        "personal",
+        "record",
+        "sole"
+      ],
+      "candidate_bindings": {
+        "record_disclosed": {
+          "and": [
+            {
+              "var": "disclosure"
+            },
+            {
+              "var": "personal"
+            }
+          ]
+        },
+        "solely_for_national_archives_purpose": {
+          "var": "sole"
+        },
+        "record_defined_in_archives_act_1983": {
+          "var": "record"
+        }
+      },
+      "reviewed_bindings": {
+        "organisation": {
+          "var": "org"
+        },
+        "personalInformationInRecord": {
+          "and": [
+            {
+              "var": "personal"
+            },
+            {
+              "var": "record"
+            }
+          ]
+        },
+        "solelyArchivesPurpose": {
+          "var": "sole"
+        },
+        "disclosure": {
+          "var": "disclosure"
+        }
+      },
+      "assumptions": "The purpose input means solely enabling the National Archives to decide acceptance or arrange care. Record disclosure does not itself establish disclosure by an organisation."
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6a-foreign.json",
+      "reviewed_rule": "privacy_principle_foreign_s6a",
+      "variables": [
+        "outside",
+        "required"
+      ],
+      "candidate_bindings": {
+        "act_outside_australia": {
+          "var": "outside"
+        },
+        "practice_engaged_foreign_law": {
+          "var": "required"
+        }
+      },
+      "reviewed_bindings": {
+        "outsideAustraliaAndTerritories": {
+          "var": "outside"
+        },
+        "requiredByApplicableForeignLaw": {
+          "var": "required"
+        }
+      },
+      "assumptions": "The location input is read as outside Australia and the external Territories. The foreign-law input is read as required by an applicable foreign law."
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6b-foreign.json",
+      "reviewed_rule": "privacy_code_foreign_s6b",
+      "variables": [
+        "outside",
+        "required"
+      ],
+      "candidate_bindings": {
+        "location_outside_australia": {
+          "var": "outside"
+        },
+        "required_by_foreign_law": {
+          "var": "required"
+        }
+      },
+      "reviewed_bindings": {
+        "outsideAustraliaAndTerritories": {
+          "var": "outside"
+        },
+        "requiredByApplicableForeignLaw": {
+          "var": "required"
+        }
+      },
+      "assumptions": "The location input includes external Territories, and foreign law must be applicable and require the act or practice."
+    }
+  ]
+}

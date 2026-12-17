@@ -23414,6 +23414,798 @@
       "barred": true,
       "expect": "disjoint",
       "interpretation": "An unreasonable attribution cannot qualify under subsection (2)."
+    },
+    {
+      "id": "aia-post-time-and-receipt",
+      "variables": [
+        "authority",
+        "address",
+        "prepaid",
+        "posted",
+        "contrary",
+        "receiptAddress",
+        "doubt"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_post_time_s29",
+          "inputs": {
+            "serviceByPost": {
+              "rule": {
+                "id": "aia_post_service_s29",
+                "inputs": {
+                  "actAuthorisesOrRequiresPost": {
+                    "var": "authority"
+                  },
+                  "properlyAddressed": {
+                    "var": "address"
+                  },
+                  "prepaid": {
+                    "var": "prepaid"
+                  },
+                  "postedAsLetter": {
+                    "var": "posted"
+                  }
+                }
+              }
+            },
+            "contraryProved": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_act_1995_s160_seventh_working_day_receipt_presumption",
+          "inputs": {
+            "postalArticleSentByPrepaidPost": {
+              "var": "prepaid"
+            },
+            "articleAddressedToPersonAtSpecifiedAddressInAustraliaOrExternalTerritory": {
+              "var": "receiptAddress"
+            },
+            "proceedingRelatesToContract": false,
+            "allProceedingPartiesArePartiesToThatContract": false,
+            "section160_1InconsistentWithContractTerm": false,
+            "sufficientDoubtEvidenceAdduced": {
+              "var": "doubt"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Ordinary-course service and seventh-working-day receipt can both be presumed; they concern distinct events. This scenario excludes contract proceedings."
+    },
+    {
+      "id": "aia-post-time-contrary-proof",
+      "variables": [
+        "authority",
+        "address",
+        "prepaid",
+        "posted",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_post_time_s29",
+          "inputs": {
+            "serviceByPost": {
+              "rule": {
+                "id": "aia_post_service_s29",
+                "inputs": {
+                  "actAuthorisesOrRequiresPost": {
+                    "var": "authority"
+                  },
+                  "properlyAddressed": {
+                    "var": "address"
+                  },
+                  "prepaid": {
+                    "var": "prepaid"
+                  },
+                  "postedAsLetter": {
+                    "var": "posted"
+                  }
+                }
+              }
+            },
+            "contraryProved": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contrary"
+      },
+      "expect": "disjoint",
+      "interpretation": "Proof to the contrary defeats the ordinary-course service time presumption."
+    },
+    {
+      "id": "evidence-post-receipt-doubt",
+      "variables": [
+        "prepaid",
+        "receiptAddress",
+        "doubt"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_act_1995_s160_seventh_working_day_receipt_presumption",
+          "inputs": {
+            "postalArticleSentByPrepaidPost": {
+              "var": "prepaid"
+            },
+            "articleAddressedToPersonAtSpecifiedAddressInAustraliaOrExternalTerritory": {
+              "var": "receiptAddress"
+            },
+            "proceedingRelatesToContract": false,
+            "allProceedingPartiesArePartiesToThatContract": false,
+            "section160_1InconsistentWithContractTerm": false,
+            "sufficientDoubtEvidenceAdduced": {
+              "var": "doubt"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "doubt"
+      },
+      "expect": "disjoint",
+      "interpretation": "Sufficient doubt evidence defeats the section 160 receipt presumption, independently of section 29 service."
+    },
+    {
+      "id": "privacy-6a-provider-override",
+      "variables": [
+        "contrary",
+        "inconsistent",
+        "org",
+        "provider",
+        "meeting",
+        "authorises",
+        "record",
+        "sole",
+        "outside",
+        "required",
+        "disclosure"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "privacy_principle_contrary_s6a",
+              "inputs": {
+                "contrary": {
+                  "var": "contrary"
+                },
+                "inconsistent": {
+                  "var": "inconsistent"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "rule": {
+                    "id": "privacy_principle_provider_s6a",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "contractedProvider": {
+                        "var": "provider"
+                      },
+                      "meetingObligation": {
+                        "var": "meeting"
+                      },
+                      "inconsistentContractAuthorises": {
+                        "var": "authorises"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_principle_archives_s6a",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "personalInformationInRecord": {
+                        "var": "record"
+                      },
+                      "solelyArchivesPurpose": {
+                        "var": "sole"
+                      },
+                      "disclosure": {
+                        "var": "disclosure"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_principle_foreign_s6a",
+                    "inputs": {
+                      "outsideAustraliaAndTerritories": {
+                        "var": "outside"
+                      },
+                      "requiredByApplicableForeignLaw": {
+                        "var": "required"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_principle_provider_s6a",
+          "inputs": {
+            "organisation": {
+              "var": "org"
+            },
+            "contractedProvider": {
+              "var": "provider"
+            },
+            "meetingObligation": {
+              "var": "meeting"
+            },
+            "inconsistentContractAuthorises": {
+              "var": "authorises"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 6A(5) gives the provider exception priority over the subsection (1) breach test."
+    },
+    {
+      "id": "privacy-6a-archives-override",
+      "variables": [
+        "contrary",
+        "inconsistent",
+        "org",
+        "provider",
+        "meeting",
+        "authorises",
+        "record",
+        "sole",
+        "outside",
+        "required",
+        "disclosure"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "privacy_principle_contrary_s6a",
+              "inputs": {
+                "contrary": {
+                  "var": "contrary"
+                },
+                "inconsistent": {
+                  "var": "inconsistent"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "rule": {
+                    "id": "privacy_principle_provider_s6a",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "contractedProvider": {
+                        "var": "provider"
+                      },
+                      "meetingObligation": {
+                        "var": "meeting"
+                      },
+                      "inconsistentContractAuthorises": {
+                        "var": "authorises"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_principle_archives_s6a",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "personalInformationInRecord": {
+                        "var": "record"
+                      },
+                      "solelyArchivesPurpose": {
+                        "var": "sole"
+                      },
+                      "disclosure": {
+                        "var": "disclosure"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_principle_foreign_s6a",
+                    "inputs": {
+                      "outsideAustraliaAndTerritories": {
+                        "var": "outside"
+                      },
+                      "requiredByApplicableForeignLaw": {
+                        "var": "required"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_principle_archives_s6a",
+          "inputs": {
+            "organisation": {
+              "var": "org"
+            },
+            "personalInformationInRecord": {
+              "var": "record"
+            },
+            "solelyArchivesPurpose": {
+              "var": "sole"
+            },
+            "disclosure": {
+              "var": "disclosure"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 6A(5) gives the archives exception priority over the subsection (1) breach test."
+    },
+    {
+      "id": "privacy-6a-foreign-override",
+      "variables": [
+        "contrary",
+        "inconsistent",
+        "org",
+        "provider",
+        "meeting",
+        "authorises",
+        "record",
+        "sole",
+        "outside",
+        "required",
+        "disclosure"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "privacy_principle_contrary_s6a",
+              "inputs": {
+                "contrary": {
+                  "var": "contrary"
+                },
+                "inconsistent": {
+                  "var": "inconsistent"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "rule": {
+                    "id": "privacy_principle_provider_s6a",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "contractedProvider": {
+                        "var": "provider"
+                      },
+                      "meetingObligation": {
+                        "var": "meeting"
+                      },
+                      "inconsistentContractAuthorises": {
+                        "var": "authorises"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_principle_archives_s6a",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "personalInformationInRecord": {
+                        "var": "record"
+                      },
+                      "solelyArchivesPurpose": {
+                        "var": "sole"
+                      },
+                      "disclosure": {
+                        "var": "disclosure"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_principle_foreign_s6a",
+                    "inputs": {
+                      "outsideAustraliaAndTerritories": {
+                        "var": "outside"
+                      },
+                      "requiredByApplicableForeignLaw": {
+                        "var": "required"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_principle_foreign_s6a",
+          "inputs": {
+            "outsideAustraliaAndTerritories": {
+              "var": "outside"
+            },
+            "requiredByApplicableForeignLaw": {
+              "var": "required"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 6A(5) gives the foreign exception priority over the subsection (1) breach test."
+    },
+    {
+      "id": "privacy-6b-provider-override",
+      "variables": [
+        "contrary",
+        "inconsistent",
+        "org",
+        "provider",
+        "meeting",
+        "authorises",
+        "record",
+        "sole",
+        "outside",
+        "required",
+        "disclosure"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "privacy_code_contrary_s6b",
+              "inputs": {
+                "contrary": {
+                  "var": "contrary"
+                },
+                "inconsistent": {
+                  "var": "inconsistent"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "rule": {
+                    "id": "privacy_code_provider_s6b",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "contractedProvider": {
+                        "var": "provider"
+                      },
+                      "meetingObligation": {
+                        "var": "meeting"
+                      },
+                      "inconsistentContractAuthorises": {
+                        "var": "authorises"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_code_archives_s6b",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "personalInformationInRecord": {
+                        "var": "record"
+                      },
+                      "solelyArchivesPurpose": {
+                        "var": "sole"
+                      },
+                      "disclosure": {
+                        "var": "disclosure"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_code_foreign_s6b",
+                    "inputs": {
+                      "outsideAustraliaAndTerritories": {
+                        "var": "outside"
+                      },
+                      "requiredByApplicableForeignLaw": {
+                        "var": "required"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_code_provider_s6b",
+          "inputs": {
+            "organisation": {
+              "var": "org"
+            },
+            "contractedProvider": {
+              "var": "provider"
+            },
+            "meetingObligation": {
+              "var": "meeting"
+            },
+            "inconsistentContractAuthorises": {
+              "var": "authorises"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 6B(5) gives the provider exception priority over the subsection (1) breach test."
+    },
+    {
+      "id": "privacy-6b-archives-override",
+      "variables": [
+        "contrary",
+        "inconsistent",
+        "org",
+        "provider",
+        "meeting",
+        "authorises",
+        "record",
+        "sole",
+        "outside",
+        "required",
+        "disclosure"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "privacy_code_contrary_s6b",
+              "inputs": {
+                "contrary": {
+                  "var": "contrary"
+                },
+                "inconsistent": {
+                  "var": "inconsistent"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "rule": {
+                    "id": "privacy_code_provider_s6b",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "contractedProvider": {
+                        "var": "provider"
+                      },
+                      "meetingObligation": {
+                        "var": "meeting"
+                      },
+                      "inconsistentContractAuthorises": {
+                        "var": "authorises"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_code_archives_s6b",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "personalInformationInRecord": {
+                        "var": "record"
+                      },
+                      "solelyArchivesPurpose": {
+                        "var": "sole"
+                      },
+                      "disclosure": {
+                        "var": "disclosure"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_code_foreign_s6b",
+                    "inputs": {
+                      "outsideAustraliaAndTerritories": {
+                        "var": "outside"
+                      },
+                      "requiredByApplicableForeignLaw": {
+                        "var": "required"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_code_archives_s6b",
+          "inputs": {
+            "organisation": {
+              "var": "org"
+            },
+            "personalInformationInRecord": {
+              "var": "record"
+            },
+            "solelyArchivesPurpose": {
+              "var": "sole"
+            },
+            "disclosure": {
+              "var": "disclosure"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 6B(5) gives the archives exception priority over the subsection (1) breach test."
+    },
+    {
+      "id": "privacy-6b-foreign-override",
+      "variables": [
+        "contrary",
+        "inconsistent",
+        "org",
+        "provider",
+        "meeting",
+        "authorises",
+        "record",
+        "sole",
+        "outside",
+        "required",
+        "disclosure"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "privacy_code_contrary_s6b",
+              "inputs": {
+                "contrary": {
+                  "var": "contrary"
+                },
+                "inconsistent": {
+                  "var": "inconsistent"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "rule": {
+                    "id": "privacy_code_provider_s6b",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "contractedProvider": {
+                        "var": "provider"
+                      },
+                      "meetingObligation": {
+                        "var": "meeting"
+                      },
+                      "inconsistentContractAuthorises": {
+                        "var": "authorises"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_code_archives_s6b",
+                    "inputs": {
+                      "organisation": {
+                        "var": "org"
+                      },
+                      "personalInformationInRecord": {
+                        "var": "record"
+                      },
+                      "solelyArchivesPurpose": {
+                        "var": "sole"
+                      },
+                      "disclosure": {
+                        "var": "disclosure"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "privacy_code_foreign_s6b",
+                    "inputs": {
+                      "outsideAustraliaAndTerritories": {
+                        "var": "outside"
+                      },
+                      "requiredByApplicableForeignLaw": {
+                        "var": "required"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "privacy_code_foreign_s6b",
+          "inputs": {
+            "outsideAustraliaAndTerritories": {
+              "var": "outside"
+            },
+            "requiredByApplicableForeignLaw": {
+              "var": "required"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 6B(5) gives the foreign exception priority over the subsection (1) breach test."
     }
   ]
 }

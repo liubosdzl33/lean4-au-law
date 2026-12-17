@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:56:08.225057+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "6B",
+  "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+  "locator": "Part II — Interpretation / Division 1 — General definitions / section 6B Breach of a registered APP code",
+  "extractor_version": 5,
+  "provision_sha256": "5161e7b485ef506e55d52a6fbead4a441498cfc233b17caeb1c948f100664107",
+  "focus": "4",
+  "focus_span": {
+    "start": 1213,
+    "end": 1491,
+    "sha256": "2f0c74f49d041d4a10b2818be8b3f43ff9d1d882d8ffc12a14b877b28d084726"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition in section 6B(4) for foreign. Preserve all conditions and exceptions in this subsection. Name the rule draft_code_foreign.",
+  "usage": {
+    "elapsed_ms": 1948.2,
+    "prompt_sha256": "ced1cfac629e4cc675968e142300857ccb88398e4f6ad9a6dcdbb382b9b2e6c8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 374,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 130518403
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1948.2,
+        "prompt_sha256": "ced1cfac629e4cc675968e142300857ccb88398e4f6ad9a6dcdbb382b9b2e6c8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 374,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 130518403
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_code_foreign",
+    "meaning": "true means the act or practice is not a breach of a registered APP code when performed outside Australia and under foreign law",
+    "inputs": [
+      "location_outside_australia",
+      "required_by_foreign_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "location_outside_australia",
+          "value": true
+        },
+        {
+          "input": "required_by_foreign_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the interaction with other subsections of section 6B",
+      "does not model the definition of 'external Territories'",
+      "does not model the definition of 'applicable law of a foreign country'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "location_outside_australia"
+      },
+      {
+        "var": "required_by_foreign_law"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1213,
+    "end": 1490,
+    "sha256": "7bcbae4e5f5f3ba628a3bdf1660d06996dfbdb3212b2bf9eaa8696a2aa6ca5a1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

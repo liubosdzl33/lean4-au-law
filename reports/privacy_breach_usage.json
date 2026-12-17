@@ -1,0 +1,180 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/privacy_breach_checkpoint.json",
+      "sha256": "f2e255d1f2cc9e0e59c4ab20a44699b384b2b393a801feda767358fdca166f68",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "privacy-6a-contrary",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1500.55,
+                "prompt_sha256": "f305b0218831b6721e9c2b24f46c25a0497255bb4b1bf7a9a9217b2f26f6bb67",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 351,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 133,
+                "load_duration_ns": 133589556
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-6a-provider",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1997.32,
+                "prompt_sha256": "c20327ebf01e83e5f0e291fc4fa427d8b6090ede549caa3949399eef060a9f8c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 435,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 187,
+                "load_duration_ns": 133361153
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-6a-archives",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2731.12,
+                "prompt_sha256": "a6233479917514432256033d0de09b560b400ca87e325989ca0e0fb4fa3e0c36",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 392,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 252,
+                "load_duration_ns": 129337466
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-6a-foreign",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1989.3,
+                "prompt_sha256": "bf1f0466e4a67bc4f872c73998c21488d4bdaa9dd6dcbe195a809da4f9a80d7f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 375,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 188,
+                "load_duration_ns": 136504139
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-6b-contrary",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1559.8,
+                "prompt_sha256": "1517d7598ecaf0594dab0271bea463e806692feebe2c78cef7a38f8d8edcaf6d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 350,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 143,
+                "load_duration_ns": 134000793
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-6b-provider",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2182.74,
+                "prompt_sha256": "116b958a3ab96962b730f572530d1c0b2759e51a2e4357d1d4869f206483263f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 434,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 188,
+                "load_duration_ns": 134240686
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-6b-archives",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2483.92,
+                "prompt_sha256": "5119fb860209ce9ea79f4dd4882e39179e5c572d8113f410372cce854f34346d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 391,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 225,
+                "load_duration_ns": 130048146
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "privacy-6b-foreign",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1948.2,
+                "prompt_sha256": "ced1cfac629e4cc675968e142300857ccb88398e4f6ad9a6dcdbb382b9b2e6c8",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 374,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 185,
+                "load_duration_ns": 130518403
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 8,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 3102,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 1501,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 16392.95,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

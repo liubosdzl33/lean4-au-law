@@ -1,0 +1,151 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "6B",
+  "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+  "provision_sha256": "5161e7b485ef506e55d52a6fbead4a441498cfc233b17caeb1c948f100664107",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "6B": {
+      "start": 0,
+      "end": 1559,
+      "sha256": "5161e7b485ef506e55d52a6fbead4a441498cfc233b17caeb1c948f100664107"
+    },
+    "6B(1)": {
+      "start": 85,
+      "end": 275,
+      "sha256": "fe0637ccf4e38b667501d4a300729b981aedaf55844fdb50082d32e7f5ea5959"
+    },
+    "6B(2)": {
+      "start": 275,
+      "end": 807,
+      "sha256": "b6536c59d5a564feb5d2921243fc012f9c9e50a3f7f215be4ce2e123ad711a86"
+    },
+    "6B(3)": {
+      "start": 807,
+      "end": 1213,
+      "sha256": "e0a4b7618c3143462b5100242301cf5fd268f1e68a4ff4fea0cfacc44df7531e"
+    },
+    "6B(4)": {
+      "start": 1213,
+      "end": 1491,
+      "sha256": "2f0c74f49d041d4a10b2818be8b3f43ff9d1d882d8ffc12a14b877b28d084726"
+    },
+    "6B(5)": {
+      "start": 1491,
+      "end": 1559,
+      "sha256": "ea5b667215a56f31578892ec9de67b0d92ec8cd43d63f68b65bccda537c97a1e"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_code_contrary_s6b",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "contrary",
+        "inconsistent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "contrary"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "review_note": "The act or practice is contrary to or inconsistent with the relevant principle or registered code, before the exceptions.",
+      "passage_ids": [
+        "6B(1)"
+      ]
+    },
+    {
+      "id": "privacy_code_provider_s6b",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "organisation",
+        "contractedProvider",
+        "meetingObligation",
+        "inconsistentContractAuthorises"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "contractedProvider"
+          },
+          {
+            "var": "meetingObligation"
+          },
+          {
+            "var": "inconsistentContractAuthorises"
+          }
+        ]
+      },
+      "review_note": "The contracted service provider exception requires an organisation, a Commonwealth contract, an act meeting an obligation and authorisation by an inconsistent contract provision.",
+      "passage_ids": [
+        "6B(2)"
+      ]
+    },
+    {
+      "id": "privacy_code_archives_s6b",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "organisation",
+        "disclosure",
+        "personalInformationInRecord",
+        "solelyArchivesPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisation"
+          },
+          {
+            "var": "disclosure"
+          },
+          {
+            "var": "personalInformationInRecord"
+          },
+          {
+            "var": "solelyArchivesPurpose"
+          }
+        ]
+      },
+      "review_note": "Disclosure by an organisation of personal information in an Archives Act record solely to enable the National Archives to decide on acceptance or arrange care is excepted.",
+      "passage_ids": [
+        "6B(3)"
+      ]
+    },
+    {
+      "id": "privacy_code_foreign_s6b",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "outsideAustraliaAndTerritories",
+        "requiredByApplicableForeignLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outsideAustraliaAndTerritories"
+          },
+          {
+            "var": "requiredByApplicableForeignLaw"
+          }
+        ]
+      },
+      "review_note": "An act or practice outside Australia and external Territories required by an applicable foreign law is excepted.",
+      "passage_ids": [
+        "6B(4)"
+      ]
+    }
+  ]
+}

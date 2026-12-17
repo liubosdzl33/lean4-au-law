@@ -1,11 +1,11 @@
 {
-  "created_at_utc": "2026-12-17T07:43:29.746598+00:00",
-  "ledger_sha256": "87bb8111fceda4104c503338e5352d6b3926fb1e14732e5977be3e90abc950a8",
-  "manifest_sha256": "653d021cbc9224c265d8c2decb00d49dc7c3bb5d68e925bbcc4a656cdafc05ff",
-  "checked_in_lean_sha256": "46de2be6ab42d8095cc7e0b69b412791d7a147fefcf026c92aada173f8b5f633",
+  "created_at_utc": "2026-12-17T08:02:21.778890+00:00",
+  "ledger_sha256": "90e7d5eb46a3d04cd73bebb8816b610a34f5144a99b107c54c1f59722083c6a9",
+  "manifest_sha256": "13ef6ef6959b8066fe021351d6e249bc95d8676806b8df004ec8528cfc9470e2",
+  "checked_in_lean_sha256": "686a8b89a993d2586eedbaccc6a5a8d6858527562c3ccc3fc689aa86a6867b59",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
-    "Reviewed/SourceActsInterpretationAct1901.lean": "25a380805bcc57bf5002814033735d6491bb20ee5880ec4b97c38c94eea2945e",
+    "Reviewed/SourceActsInterpretationAct1901.lean": "97b76d2969a4a8e99a2f3e141077ac0d5b87b5abfe4e583ab5ab9b4d2ceab540",
     "Reviewed/SourceBankingAct1959.lean": "3591cfa65cc2d157deec048a240ed52561b117bb4b35247cdbc134bbd4913818",
     "Reviewed/SourceCommonwealthOfAustraliaConstitutionAct.lean": "2a8efd9e04465c2d85d799d32da49c19fa6294d3e13698bf2656ac1053fc0187",
     "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "8f784a9ab39238dfa62f7e9345b1d39ae5af7af5d889b16ae4e175ae347ebb25",
@@ -22,12 +22,13 @@
     "Reviewed/SourceMigrationRegulations1994.lean": "1810090cc7f62a47259eddc27941b0a6118b98c6af135687c3bb8f45c8677d0b",
     "Reviewed/SourceNationalDisabilityInsuranceSchemeAct2013.lean": "42dab513ce398091bdc3146be86d1899432a77a13bfa03e4da54517729c527cf",
     "Reviewed/SourceNdisSupportsForParticipantsRules2013.lean": "d1d9fc08365f75252bd462d294f7ff6f625d169a03f6dba5eb7e0b7a8286a88c",
+    "Reviewed/SourcePrivacyAct1988.lean": "568ebcfaa48a7a6153ec758f2a24ff487d816e924f12a6a60ff490171d9e5a35",
     "Reviewed/SourceSocialSecurityAct1991.lean": "c15afb707eb85eb711c7fb587d50645f7eb68811f42029a6af54afd541f704c4",
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
-    "ReviewedRules.lean": "46de2be6ab42d8095cc7e0b69b412791d7a147fefcf026c92aada173f8b5f633"
+    "ReviewedRules.lean": "686a8b89a993d2586eedbaccc6a5a8d6858527562c3ccc3fc689aa86a6867b59"
   },
-  "rule_count": 3936,
-  "title_section_pairs": 1115,
+  "rule_count": 3946,
+  "title_section_pairs": 1118,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -115,6 +116,11 @@
       "sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9"
     },
     {
+      "key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+    },
+    {
       "key": "social-security-act-1991",
       "version_id": "C2026C00519",
       "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
@@ -132,6 +138,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 42.533,
+  "elapsed_seconds": 43.039,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

@@ -1,0 +1,47 @@
+{
+  "updated_at_utc": "2026-12-17T07:56:08.239059+00:00",
+  "jobs_sha256": "a6b7ebc8a85754c181d5c4caf6dc72ab2d7a6bc85e5e5ef7f66d82db23d626d0",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "privacy-6a-contrary",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fb493b24cdfdfce9a847fe551c3188ca0e7d7c0ec8833c81a2b62edee5741774"
+    },
+    {
+      "name": "privacy-6a-provider",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d8cb4262a78e4ece9daf7ba2c8c0b4ccdade44114401c14948fdd5f1cef4e0fb"
+    },
+    {
+      "name": "privacy-6a-archives",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4002e5b762384a8589c425b9eca003e5029f6b7ec2da7ac370b428bb5ee24c8b"
+    },
+    {
+      "name": "privacy-6a-foreign",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "567474052ef06004a0b8f7cd9bd842b1b37db1d41d93e1ff3c631c89cf2a95a5"
+    },
+    {
+      "name": "privacy-6b-contrary",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "91aaf52cd0bd4066199eed840ee9c239cb58d98819d5b777ee2f74bb00a9b32c"
+    },
+    {
+      "name": "privacy-6b-provider",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "45f160d5016f9f0cbee6bf422cc20e55caea0c783107de43fbc974c65ee8fba3"
+    },
+    {
+      "name": "privacy-6b-archives",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6e9903e6e83cd0d57199aaa557aae3af2c6a8c153c32501198229bd2360f60ff"
+    },
+    {
+      "name": "privacy-6b-foreign",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "33b9e22cff0e76921e46bba76e30d596dd4a58536bdce8085b4d8db8834ae471"
+    }
+  ]
+}

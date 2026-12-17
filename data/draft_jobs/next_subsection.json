@@ -135,11 +135,11 @@
       "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f85a30c4c0b810199c43."
     },
     {
-      "name": "draft-8bda79586057d2524eb9",
-      "source_key": "acts-interpretation-act-1901",
-      "provision_key": "v3:47de82f3edff5b5835785ee83fb41ca4045a479038051dc50e7cd6fdc4a43eb2",
+      "name": "draft-fc6666490d5ec347d8a6",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:b156cb0b98ab09b0c524343d2fe211b32713b3492aa952d8b18b353d063cdca4",
       "focus": "",
-      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_8bda79586057d2524eb9."
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_fc6666490d5ec347d8a6."
     }
   ],
   "skipped": [
@@ -157,5 +157,5 @@
     }
   ],
   "limits": "Drafts require independent source review.",
-  "worklist_sha256": "0eb0ca76979b758a524c4cb39b6de94f7cfe46f2ed7470703aaf34e73b7300ac"
+  "worklist_sha256": "d70a3144693ec074fdd412498af9b9a8b1dfb75b1bdc3d878c846c012c77b944"
 }

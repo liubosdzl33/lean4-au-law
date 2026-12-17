@@ -1,0 +1,85 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "29",
+  "provision_key": "v3:ffe5cc879c119e00fe601fb16be31a8292b144b2d576ce0a0fa355ad82b96f23",
+  "provision_sha256": "39452d48e57e06528129e32bb922662d1f30cea4df200e97fcb469446755e977",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "29": {
+      "start": 0,
+      "end": 552,
+      "sha256": "39452d48e57e06528129e32bb922662d1f30cea4df200e97fcb469446755e977"
+    },
+    "29(1)": {
+      "start": 30,
+      "end": 464,
+      "sha256": "9960f0b487fe4cf66f29d47fec2312f0b29e18501ad32679e3a9bde5bf41a95a"
+    },
+    "29(2)": {
+      "start": 464,
+      "end": 552,
+      "sha256": "8c7095fbb312b88a03b8d27df5419ee055840929283a2af27b233e79e795ac3d"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_post_service_s29",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "actAuthorisesOrRequiresPost",
+        "properlyAddressed",
+        "prepaid",
+        "postedAsLetter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actAuthorisesOrRequiresPost"
+          },
+          {
+            "var": "properlyAddressed"
+          },
+          {
+            "var": "prepaid"
+          },
+          {
+            "var": "postedAsLetter"
+          }
+        ]
+      },
+      "review_note": "Where an Act authorises or requires service by post, proper addressing, prepayment and posting as a letter effect deemed service.",
+      "passage_ids": [
+        "29(1)"
+      ]
+    },
+    {
+      "id": "aia_post_time_s29",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "serviceByPost",
+        "contraryProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "serviceByPost"
+          },
+          {
+            "not": {
+              "var": "contraryProved"
+            }
+          }
+        ]
+      },
+      "review_note": "The ordinary course delivery time is presumed for service by post unless the contrary is proved. This does not alter section 160 of the Evidence Act 1995.",
+      "passage_ids": [
+        "29(1)",
+        "29(2)"
+      ]
+    }
+  ]
+}

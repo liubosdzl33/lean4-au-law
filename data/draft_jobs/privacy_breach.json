@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "privacy-6a-contrary",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+      "focus": "1",
+      "task": "Express the Boolean condition in section 6A(1) for contrary. Preserve all conditions and exceptions in this subsection. Name the rule draft_principle_contrary."
+    },
+    {
+      "name": "privacy-6a-provider",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+      "focus": "2",
+      "task": "Express the Boolean condition in section 6A(2) for provider. Preserve all conditions and exceptions in this subsection. Name the rule draft_principle_provider."
+    },
+    {
+      "name": "privacy-6a-archives",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+      "focus": "3",
+      "task": "Express the Boolean condition in section 6A(3) for archives. Preserve all conditions and exceptions in this subsection. Name the rule draft_principle_archives."
+    },
+    {
+      "name": "privacy-6a-foreign",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+      "focus": "4",
+      "task": "Express the Boolean condition in section 6A(4) for foreign. Preserve all conditions and exceptions in this subsection. Name the rule draft_principle_foreign."
+    },
+    {
+      "name": "privacy-6b-contrary",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+      "focus": "1",
+      "task": "Express the Boolean condition in section 6B(1) for contrary. Preserve all conditions and exceptions in this subsection. Name the rule draft_code_contrary."
+    },
+    {
+      "name": "privacy-6b-provider",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+      "focus": "2",
+      "task": "Express the Boolean condition in section 6B(2) for provider. Preserve all conditions and exceptions in this subsection. Name the rule draft_code_provider."
+    },
+    {
+      "name": "privacy-6b-archives",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+      "focus": "3",
+      "task": "Express the Boolean condition in section 6B(3) for archives. Preserve all conditions and exceptions in this subsection. Name the rule draft_code_archives."
+    },
+    {
+      "name": "privacy-6b-foreign",
+      "source_key": "privacy-act-1988",
+      "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+      "focus": "4",
+      "task": "Express the Boolean condition in section 6B(4) for foreign. Preserve all conditions and exceptions in this subsection. Name the rule draft_code_foreign."
+    }
+  ]
+}

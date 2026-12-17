@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:55:59.069299+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "6B",
+  "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+  "locator": "Part II — Interpretation / Division 1 — General definitions / section 6B Breach of a registered APP code",
+  "extractor_version": 5,
+  "provision_sha256": "5161e7b485ef506e55d52a6fbead4a441498cfc233b17caeb1c948f100664107",
+  "focus": "3",
+  "focus_span": {
+    "start": 807,
+    "end": 1213,
+    "sha256": "e0a4b7618c3143462b5100242301cf5fd268f1e68a4ff4fea0cfacc44df7531e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition in section 6B(3) for archives. Preserve all conditions and exceptions in this subsection. Name the rule draft_code_archives.",
+  "usage": {
+    "elapsed_ms": 2483.92,
+    "prompt_sha256": "5119fb860209ce9ea79f4dd4882e39179e5c572d8113f410372cce854f34346d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 391,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 225,
+    "load_duration_ns": 130048146
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2483.92,
+        "prompt_sha256": "5119fb860209ce9ea79f4dd4882e39179e5c572d8113f410372cce854f34346d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 391,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 225,
+        "load_duration_ns": 130048146
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_code_archives",
+    "meaning": "true means the disclosure is solely for the purpose of enabling the National Archives of Australia to decide whether to accept or arrange care of the record",
+    "inputs": [
+      "record_disclosed",
+      "solely_for_national_archives_purpose",
+      "record_defined_in_archives_act_1983"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "record_disclosed",
+          "value": true
+        },
+        {
+          "input": "solely_for_national_archives_purpose",
+          "value": true
+        },
+        {
+          "input": "record_defined_in_archives_act_1983",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exception for acts or practices outside Australia",
+      "does not model the full legal context of the Privacy Act 1988",
+      "does not model the definition of 'record' from the Archives Act 1983"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "record_disclosed"
+      },
+      {
+        "var": "solely_for_national_archives_purpose"
+      },
+      {
+        "var": "record_defined_in_archives_act_1983"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 807,
+    "end": 1168,
+    "sha256": "9068f94adfa999fe43a7477a96f7d02d1a05409272a7b644a72929307653f1ab"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

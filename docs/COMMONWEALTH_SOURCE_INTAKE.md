@@ -105,3 +105,12 @@ hash conflicts, and unsupported renditions. It does not yet bulk-enumerate the
 Commonwealth inventory or adapt the eight state and territory registers.
 Every proposal remains a draft until source review, deterministic Lean
 generation, Lean build and axiom audit, and semantic review are complete.
+
+## Privacy Act 1988
+
+The [pinned campaign manifest](../data/campaign_manifests/privacy-act-1988-C2026C00555.json)
+records the live register resolution for compilation C2026C00555, effective
+10 December 2026. Its official EPUB SHA-256 is
+`a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac`.
+Sections 6A and 6B have a [separate reviewed model](PRIVACY_BREACH.md).
+The remaining source text still requires review and formalisation.

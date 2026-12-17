@@ -19,3 +19,4 @@ import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceSocialSecurityAct1991
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceTaxationAdministrationAct1953
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceBankingAct1959
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceCommonwealthOfAustraliaConstitutionAct
+import LeanAuLaw.Commonwealth.Generated.Reviewed.SourcePrivacyAct1988

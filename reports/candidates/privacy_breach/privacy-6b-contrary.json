@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:55:49.538090+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "6B",
+  "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+  "locator": "Part II — Interpretation / Division 1 — General definitions / section 6B Breach of a registered APP code",
+  "extractor_version": 5,
+  "provision_sha256": "5161e7b485ef506e55d52a6fbead4a441498cfc233b17caeb1c948f100664107",
+  "focus": "1",
+  "focus_span": {
+    "start": 85,
+    "end": 275,
+    "sha256": "fe0637ccf4e38b667501d4a300729b981aedaf55844fdb50082d32e7f5ea5959"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition in section 6B(1) for contrary. Preserve all conditions and exceptions in this subsection. Name the rule draft_code_contrary.",
+  "usage": {
+    "elapsed_ms": 1559.8,
+    "prompt_sha256": "1517d7598ecaf0594dab0271bea463e806692feebe2c78cef7a38f8d8edcaf6d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 350,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 143,
+    "load_duration_ns": 134000793
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1559.8,
+        "prompt_sha256": "1517d7598ecaf0594dab0271bea463e806692feebe2c78cef7a38f8d8edcaf6d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 143,
+        "load_duration_ns": 134000793
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_code_contrary",
+    "meaning": "true means the act or practice is contrary to, or inconsistent with, the registered APP code",
+    "inputs": [
+      "code_registered",
+      "act_contra_code"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "code_registered",
+          "value": true
+        },
+        {
+          "input": "act_contra_code",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes contracted service provider exceptions (refer to L2)",
+      "does not model the full legal context or implications of a breach"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "code_registered"
+      },
+      {
+        "var": "act_contra_code"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 85,
+    "end": 236,
+    "sha256": "5bd3f22e46437ea51205b4f29de7206943fbf1dc3b133ef29acedcbdc8992b51"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

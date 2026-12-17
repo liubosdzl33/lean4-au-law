@@ -236,6 +236,18 @@
       "format": "epub",
       "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
       "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+    },
+    {
+      "key": "privacy-act-1988",
+      "title": "Privacy Act 1988",
+      "series_id": "C2004A03712",
+      "version_id": "C2026C00555",
+      "version_date": "2026-12-10",
+      "status": "inForce",
+      "status_as_at": "2026-12-17",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+      "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
     }
   ],
   "purpose": "Pinned Commonwealth sources used by the source-reviewed Lean rule generator."

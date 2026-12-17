@@ -5,6 +5,24 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Privacy breach exceptions
+
+The [Privacy Act model](../docs/PRIVACY_BREACH.md) adds six checks that the
+section 6A and 6B exceptions override the initial breach test. The
+[local draft comparisons](privacy_breach_bindings.json) record differences
+under explicit bindings, including the distinction between “or” and “and”
+and omitted contract conditions. These are encoding differences.
+
+## Postal service and receipt
+
+The [postal model](../docs/INTERPRETATION_POST.md) adds three checks for
+Acts Interpretation Act section 29 and Evidence Act section 160. Both
+presumptions can apply to distinct events. Proof contrary to the service
+time and evidence sufficient to raise doubt about receipt are separate
+inputs. One [draft comparison](interpretation_post_bindings.json) finds
+two differences under a literal binding of `notice_given`. This is an
+encoding ambiguity and does not establish a statutory conflict.
+
 ## Company tax offsets
 
 The [company offset increment](../docs/TAX_OFFSET_PRIORITY.md#company-carry-forward-restriction)

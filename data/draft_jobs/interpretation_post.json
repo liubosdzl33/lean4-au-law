@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "interpretation-29-service",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:ffe5cc879c119e00fe601fb16be31a8292b144b2d576ce0a0fa355ad82b96f23",
+      "focus": "1",
+      "task": "Express when service by post is deemed effected under section 29(1). Separate the method from timing. Name the rule draft_post_service."
+    },
+    {
+      "name": "interpretation-29-time",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:ffe5cc879c119e00fe601fb16be31a8292b144b2d576ce0a0fa355ad82b96f23",
+      "focus": "1",
+      "task": "Express when section 29(1) presumes the ordinary course delivery time. Name the rule draft_post_time."
+    }
+  ]
+}

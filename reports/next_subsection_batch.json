@@ -1,7 +1,7 @@
 {
-  "manifest_sha256": "653d021cbc9224c265d8c2decb00d49dc7c3bb5d68e925bbcc4a656cdafc05ff",
-  "ledger_sha256": "87bb8111fceda4104c503338e5352d6b3926fb1e14732e5977be3e90abc950a8",
-  "evidence_sha256": "c1cf0045f4cea7740352bb9d2bdb3a9f5134e8f436ccb99e3c9028bbf86a63d0",
+  "manifest_sha256": "13ef6ef6959b8066fe021351d6e249bc95d8676806b8df004ec8528cfc9470e2",
+  "ledger_sha256": "90e7d5eb46a3d04cd73bebb8816b610a34f5144a99b107c54c1f59722083c6a9",
+  "evidence_sha256": "42570b17bb2afbc2e14ecebea5925770343e222402447dab0ce40f9791a9f5ba",
   "offset": 0,
   "limit": 50,
   "include_linked": false,
@@ -12,9 +12,9 @@
       "version_id": "C2026C00117",
       "units": 205,
       "statuses": {
-        "no_linked_span": 179,
+        "no_linked_span": 177,
         "partly_linked_text": 0,
-        "entire_text_linked": 26
+        "entire_text_linked": 28
       },
       "different_extractor_rule_ids": []
     },
@@ -213,6 +213,17 @@
         "no_linked_span": 119,
         "partly_linked_text": 0,
         "entire_text_linked": 18
+      },
+      "different_extractor_rule_ids": []
+    },
+    {
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "units": 1348,
+      "statuses": {
+        "no_linked_span": 1340,
+        "partly_linked_text": 0,
+        "entire_text_linked": 8
       },
       "different_extractor_rule_ids": []
     }
@@ -599,6 +610,26 @@
       "unlocalized_rule_ids": []
     },
     {
+      "id": "fc6666490d5ec347d8a6663e8dbcaabbb266d6738cc0f90a113436c1dc8be2a1",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "source_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:b156cb0b98ab09b0c524343d2fe211b32713b3492aa952d8b18b353d063cdca4",
+      "provision_sha256": "8bbd722153ea2b6b4af355ee9825f2e4d674e664613d824f7611cfc3a680b702",
+      "extractor_version": 5,
+      "locator": "Part I — Preliminary / section 1 Short title",
+      "unit": "1",
+      "start": 14,
+      "end": 61,
+      "text_sha256": "c8a496b1ffdbc5212730446b16a07d5fa3e2d16ea2b540c8717427626f882e02",
+      "status": "no_linked_span",
+      "span_rule_ids": [],
+      "linked_ranges": [],
+      "unlocalized_rule_ids": []
+    },
+    {
       "id": "8bda79586057d2524eb9f9dc3253086aa4d55906f930e539d1ccd813c803147b",
       "source_key": "acts-interpretation-act-1901",
       "version_id": "C2026C00117",
@@ -979,6 +1010,26 @@
       "unlocalized_rule_ids": []
     },
     {
+      "id": "28a105d058c54fe48410424656cfdb0ba14860b3bae134f524adae81ff67d88b",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "source_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:3649376fb403cf0d682d4f91a2e7f051de285f23f5a8ee51ecfff776f490963e",
+      "provision_sha256": "eb317887d0c6649f8eb949e35cea0743ed046a1ff13b5e05db3f5786512d5581",
+      "extractor_version": 5,
+      "locator": "Part I — Preliminary / section 2 Commencement",
+      "unit": "2",
+      "start": 15,
+      "end": 71,
+      "text_sha256": "1bc774c48dfd1587544dcf6ab305170def8924c02d11d7517edf9de81693b229",
+      "status": "no_linked_span",
+      "span_rule_ids": [],
+      "linked_ranges": [],
+      "unlocalized_rule_ids": []
+    },
+    {
       "id": "b21a1aade641757228ba61a4651047d3a10c19044d139b8a405ce1a158b0db87",
       "source_key": "acts-interpretation-act-1901",
       "version_id": "C2026C00117",
@@ -1173,46 +1224,6 @@
       "start": 49,
       "end": 141,
       "text_sha256": "1f77e0b0199d6f54d9df40db641625568b102157eb6040239557305f35cdb964",
-      "status": "no_linked_span",
-      "span_rule_ids": [],
-      "linked_ranges": [],
-      "unlocalized_rule_ids": []
-    },
-    {
-      "id": "e14d54b0364d6f77ffd04cfe1223010f18e067f2a7a8adb11d41e3d5d73235d5",
-      "source_key": "migration-act-1958",
-      "version_id": "C2026C00522",
-      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
-      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
-      "provision": "3",
-      "provision_key": "v3:8219fda7eddbcb378318014803c9bfafcaf14f299ad0e56c58dbff67bb0719a2",
-      "provision_sha256": "231376c3ed2b8ad1b92dc2a7ff2a3f7d5cfbe7ea3f3bd3cfc3fa0ef5acf5e258",
-      "extractor_version": 5,
-      "locator": "Part 1 — Preliminary / section 3 Repeal and savings",
-      "unit": "3(1)",
-      "start": 21,
-      "end": 86,
-      "text_sha256": "ec9c841f02ed1d356057ceac7398fcc3116714ba65afca79dd3b3327794907f9",
-      "status": "no_linked_span",
-      "span_rule_ids": [],
-      "linked_ranges": [],
-      "unlocalized_rule_ids": []
-    },
-    {
-      "id": "b11eb1c9698161cc0d4805f1b97c413e2a2632955f9258e27eb71a46b16b1912",
-      "source_key": "migration-regulations-1994",
-      "version_id": "F2026C01289",
-      "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
-      "source_url": "https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub",
-      "provision": "1.04A",
-      "provision_key": "v3:11b5f259315faf5540037079b39812d5f358c956439f03236010213e8b09999c",
-      "provision_sha256": "7e76ef83895fff7597788429ed6d21bd5d1eaa92a309e22d791e9d0ba8acf9c2",
-      "extractor_version": 5,
-      "locator": "Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04A Foreign Affairs recipients and Foreign Affairs students",
-      "unit": "1.04A(1)",
-      "start": 62,
-      "end": 550,
-      "text_sha256": "b29e86bb14af401833f5785ccd95e8067658f62f1c0ca0a81e2d1115364c18e2",
       "status": "no_linked_span",
       "span_rule_ids": [],
       "linked_ranges": [],

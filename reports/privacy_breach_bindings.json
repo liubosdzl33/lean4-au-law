@@ -1,0 +1,359 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6a-contrary.json",
+      "candidate_sha256": "fb493b24cdfdfce9a847fe551c3188ca0e7d7c0ec8833c81a2b62edee5741774",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+      "reviewed_rule": "privacy_principle_contrary_s6a",
+      "reviewed_formula_sha256": "3b56dc4b6c7f1c510e0a6e9bbdcc54de880017ddf808765017e1f80014ee890f",
+      "assumptions": "The two findings are independent. Either is sufficient under subsection (1).",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "contrary": false,
+            "inconsistent": true
+          },
+          "candidate_inputs": {
+            "contrary_to_principle": false,
+            "inconsistent_with_principle": true
+          },
+          "reviewed_inputs": {
+            "contrary": false,
+            "inconsistent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "contrary": true,
+            "inconsistent": false
+          },
+          "candidate_inputs": {
+            "contrary_to_principle": true,
+            "inconsistent_with_principle": false
+          },
+          "reviewed_inputs": {
+            "contrary": true,
+            "inconsistent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6b-contrary.json",
+      "candidate_sha256": "91aaf52cd0bd4066199eed840ee9c239cb58d98819d5b777ee2f74bb00a9b32c",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+      "reviewed_rule": "privacy_code_contrary_s6b",
+      "reviewed_formula_sha256": "3b56dc4b6c7f1c510e0a6e9bbdcc54de880017ddf808765017e1f80014ee890f",
+      "assumptions": "A registered code is already selected. Interpret act_contra_code as contrary only, with inconsistency a separate finding.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "contrary": false,
+            "inconsistent": true
+          },
+          "candidate_inputs": {
+            "code_registered": true,
+            "act_contra_code": false
+          },
+          "reviewed_inputs": {
+            "contrary": false,
+            "inconsistent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6a-provider.json",
+      "candidate_sha256": "d8cb4262a78e4ece9daf7ba2c8c0b4ccdade44114401c14948fdd5f1cef4e0fb",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+      "reviewed_rule": "privacy_principle_provider_s6a",
+      "reviewed_formula_sha256": "5ba47f1f780772a4ebcf51b5196eda7410f77dc9e5bef34f55d84b6dd0608db5",
+      "assumptions": "Provider means a contracted service provider for a Commonwealth contract. Authorisation and inconsistency of the contract provision are distinct findings.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "org": false,
+            "provider": true,
+            "meeting": true,
+            "authorises": true,
+            "inconsistent": false
+          },
+          "candidate_inputs": {
+            "contracted_service_provider": true,
+            "meeting_obligation": true,
+            "contract_authorizes": true
+          },
+          "reviewed_inputs": {
+            "organisation": false,
+            "contractedProvider": true,
+            "meetingObligation": true,
+            "inconsistentContractAuthorises": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "org": false,
+            "provider": true,
+            "meeting": true,
+            "authorises": true,
+            "inconsistent": true
+          },
+          "candidate_inputs": {
+            "contracted_service_provider": true,
+            "meeting_obligation": true,
+            "contract_authorizes": true
+          },
+          "reviewed_inputs": {
+            "organisation": false,
+            "contractedProvider": true,
+            "meetingObligation": true,
+            "inconsistentContractAuthorises": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "org": true,
+            "provider": true,
+            "meeting": true,
+            "authorises": true,
+            "inconsistent": false
+          },
+          "candidate_inputs": {
+            "contracted_service_provider": true,
+            "meeting_obligation": true,
+            "contract_authorizes": true
+          },
+          "reviewed_inputs": {
+            "organisation": true,
+            "contractedProvider": true,
+            "meetingObligation": true,
+            "inconsistentContractAuthorises": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6b-provider.json",
+      "candidate_sha256": "45f160d5016f9f0cbee6bf422cc20e55caea0c783107de43fbc974c65ee8fba3",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+      "reviewed_rule": "privacy_code_provider_s6b",
+      "reviewed_formula_sha256": "5ba47f1f780772a4ebcf51b5196eda7410f77dc9e5bef34f55d84b6dd0608db5",
+      "assumptions": "Provider means a contracted service provider for a Commonwealth contract. Authorisation and inconsistency of the contract provision are distinct findings.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "org": false,
+            "provider": true,
+            "meeting": true,
+            "authorises": true,
+            "inconsistent": false
+          },
+          "candidate_inputs": {
+            "contracted_service_provider": true,
+            "meeting_obligation": true,
+            "contract_authorises": true
+          },
+          "reviewed_inputs": {
+            "organisation": false,
+            "contractedProvider": true,
+            "meetingObligation": true,
+            "inconsistentContractAuthorises": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "org": false,
+            "provider": true,
+            "meeting": true,
+            "authorises": true,
+            "inconsistent": true
+          },
+          "candidate_inputs": {
+            "contracted_service_provider": true,
+            "meeting_obligation": true,
+            "contract_authorises": true
+          },
+          "reviewed_inputs": {
+            "organisation": false,
+            "contractedProvider": true,
+            "meetingObligation": true,
+            "inconsistentContractAuthorises": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "org": true,
+            "provider": true,
+            "meeting": true,
+            "authorises": true,
+            "inconsistent": false
+          },
+          "candidate_inputs": {
+            "contracted_service_provider": true,
+            "meeting_obligation": true,
+            "contract_authorises": true
+          },
+          "reviewed_inputs": {
+            "organisation": true,
+            "contractedProvider": true,
+            "meetingObligation": true,
+            "inconsistentContractAuthorises": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6a-archives.json",
+      "candidate_sha256": "4002e5b762384a8589c425b9eca003e5029f6b7ec2da7ac370b428bb5ee24c8b",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+      "reviewed_rule": "privacy_principle_archives_s6a",
+      "reviewed_formula_sha256": "26d7d24a29c8306474ffb9997df5b5884dbcbd407eec88392696e0abdc3bb77d",
+      "assumptions": "Decision denotes deciding whether to accept or arranging care of the record by the National Archives. Personal information is an independent finding.",
+      "assignments": 64,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "org": true,
+            "disclosure": true,
+            "personal": false,
+            "record": true,
+            "sole": true,
+            "decision": true
+          },
+          "candidate_inputs": {
+            "record_defined_archives_act_1983": true,
+            "disclosure_by_organisation": true,
+            "solely_for_purpose_of_national_archives": true,
+            "decision_to_accept_or_care": true
+          },
+          "reviewed_inputs": {
+            "organisation": true,
+            "personalInformationInRecord": false,
+            "solelyArchivesPurpose": true,
+            "disclosure": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6b-archives.json",
+      "candidate_sha256": "6e9903e6e83cd0d57199aaa557aae3af2c6a8c153c32501198229bd2360f60ff",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+      "reviewed_rule": "privacy_code_archives_s6b",
+      "reviewed_formula_sha256": "26d7d24a29c8306474ffb9997df5b5884dbcbd407eec88392696e0abdc3bb77d",
+      "assumptions": "The purpose input means solely enabling the National Archives to decide acceptance or arrange care. Record disclosure does not itself establish disclosure by an organisation.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "org": false,
+            "disclosure": true,
+            "personal": true,
+            "record": true,
+            "sole": true
+          },
+          "candidate_inputs": {
+            "record_disclosed": true,
+            "solely_for_national_archives_purpose": true,
+            "record_defined_in_archives_act_1983": true
+          },
+          "reviewed_inputs": {
+            "organisation": false,
+            "personalInformationInRecord": true,
+            "solelyArchivesPurpose": true,
+            "disclosure": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6a-foreign.json",
+      "candidate_sha256": "567474052ef06004a0b8f7cd9bd842b1b37db1d41d93e1ff3c631c89cf2a95a5",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+      "reviewed_rule": "privacy_principle_foreign_s6a",
+      "reviewed_formula_sha256": "93d58839d6937db84cffe6e55c32e33a0f793fe8b45323da62d76ac156be652d",
+      "assumptions": "The location input is read as outside Australia and the external Territories. The foreign-law input is read as required by an applicable foreign law.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/privacy_breach/privacy-6b-foreign.json",
+      "candidate_sha256": "33b9e22cff0e76921e46bba76e30d596dd4a58536bdce8085b4d8db8834ae471",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+      "reviewed_rule": "privacy_code_foreign_s6b",
+      "reviewed_formula_sha256": "93d58839d6937db84cffe6e55c32e33a0f793fe8b45323da62d76ac156be652d",
+      "assumptions": "The location input includes external Territories, and foreign law must be applicable and require the act or practice.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "e03b33a44c4cbb34fce580d37dbfa44a7950ce567fab224313c3aa376cec686d"
+}

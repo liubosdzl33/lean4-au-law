@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:55:29.847065+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "6A",
+  "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+  "locator": "Part II — Interpretation / Division 1 — General definitions / section 6A Breach of an Australian Privacy Principle",
+  "extractor_version": 5,
+  "provision_sha256": "f17e2c9e28afe9ad06ee24b6ae21279761d415f0fe42e6e4dedf49b5ae918e83",
+  "focus": "2",
+  "focus_span": {
+    "start": 251,
+    "end": 798,
+    "sha256": "9b6cd60995cd0b440f04d7799bb2ade1a1aae11a95324729e86598a749393478"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition in section 6A(2) for provider. Preserve all conditions and exceptions in this subsection. Name the rule draft_principle_provider.",
+  "usage": {
+    "elapsed_ms": 1997.32,
+    "prompt_sha256": "c20327ebf01e83e5f0e291fc4fa427d8b6090ede549caa3949399eef060a9f8c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 435,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 133361153
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1997.32,
+        "prompt_sha256": "c20327ebf01e83e5f0e291fc4fa427d8b6090ede549caa3949399eef060a9f8c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 435,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 133361153
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_principle_provider",
+    "meaning": "true means the act or practice does not breach an Australian Privacy Principle",
+    "inputs": [
+      "contracted_service_provider",
+      "meeting_obligation",
+      "contract_authorizes"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contracted_service_provider",
+          "value": true
+        },
+        {
+          "input": "meeting_obligation",
+          "value": true
+        },
+        {
+          "input": "contract_authorizes",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4, L5",
+    "limitations": [
+      "the principle must be inconsistent with the contract",
+      "the act or practice must be for the purposes of meeting an obligation under the contract",
+      "the organisation must be a contracted service provider for a Commonwealth contract"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "contracted_service_provider"
+      },
+      {
+        "var": "meeting_obligation"
+      },
+      {
+        "var": "contract_authorizes"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 251,
+    "end": 738,
+    "sha256": "e7e9cdacf6b464a1c3ea688d744b481661ad92a483ab255f9f732c62330d2777"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

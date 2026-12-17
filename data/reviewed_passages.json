@@ -22712,6 +22712,27 @@
               "sha256": "cb77f0b8a607fe9a0e9d53b0e2e6207c0a81ca9db71b09b0b2356e2ab7007280"
             }
           }
+        },
+        "29": {
+          "provision_key": "v3:ffe5cc879c119e00fe601fb16be31a8292b144b2d576ce0a0fa355ad82b96f23",
+          "text_sha256": "39452d48e57e06528129e32bb922662d1f30cea4df200e97fcb469446755e977",
+          "passages": {
+            "29": {
+              "start": 0,
+              "end": 552,
+              "sha256": "39452d48e57e06528129e32bb922662d1f30cea4df200e97fcb469446755e977"
+            },
+            "29(1)": {
+              "start": 30,
+              "end": 464,
+              "sha256": "9960f0b487fe4cf66f29d47fec2312f0b29e18501ad32679e3a9bde5bf41a95a"
+            },
+            "29(2)": {
+              "start": 464,
+              "end": 552,
+              "sha256": "8c7095fbb312b88a03b8d27df5419ee055840929283a2af27b233e79e795ac3d"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -22828,6 +22849,13 @@
         ],
         "acts_interpretation_s2m_deemed_adjournment": [
           "2M(3)"
+        ],
+        "aia_post_service_s29": [
+          "29(1)"
+        ],
+        "aia_post_time_s29": [
+          "29(1)",
+          "29(2)"
         ]
       }
     },
@@ -29754,6 +29782,113 @@
         ],
         "constitution_other_venue": [
           "80"
+        ]
+      }
+    },
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "privacy-act-1988",
+      "version_id": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "extractor_version": 5,
+      "provisions": {
+        "6A": {
+          "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+          "text_sha256": "f17e2c9e28afe9ad06ee24b6ae21279761d415f0fe42e6e4dedf49b5ae918e83",
+          "passages": {
+            "6A": {
+              "start": 0,
+              "end": 1570,
+              "sha256": "f17e2c9e28afe9ad06ee24b6ae21279761d415f0fe42e6e4dedf49b5ae918e83"
+            },
+            "6A(1)": {
+              "start": 45,
+              "end": 251,
+              "sha256": "7e94f0c40c4dbf3d849fde6c587e177852f259ef0ab6eafd20e0df57f601f05c"
+            },
+            "6A(2)": {
+              "start": 251,
+              "end": 798,
+              "sha256": "9b6cd60995cd0b440f04d7799bb2ade1a1aae11a95324729e86598a749393478"
+            },
+            "6A(3)": {
+              "start": 798,
+              "end": 1214,
+              "sha256": "0f494a9fc61264f2f150045409a3d1978d087a421343768900ba17ca3e500b68"
+            },
+            "6A(4)": {
+              "start": 1214,
+              "end": 1502,
+              "sha256": "74ba8763fdbdf76055e2d775524f2f8340e421286d219752262c63bb2d5b4b67"
+            },
+            "6A(5)": {
+              "start": 1502,
+              "end": 1570,
+              "sha256": "ea5b667215a56f31578892ec9de67b0d92ec8cd43d63f68b65bccda537c97a1e"
+            }
+          }
+        },
+        "6B": {
+          "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+          "text_sha256": "5161e7b485ef506e55d52a6fbead4a441498cfc233b17caeb1c948f100664107",
+          "passages": {
+            "6B": {
+              "start": 0,
+              "end": 1559,
+              "sha256": "5161e7b485ef506e55d52a6fbead4a441498cfc233b17caeb1c948f100664107"
+            },
+            "6B(1)": {
+              "start": 85,
+              "end": 275,
+              "sha256": "fe0637ccf4e38b667501d4a300729b981aedaf55844fdb50082d32e7f5ea5959"
+            },
+            "6B(2)": {
+              "start": 275,
+              "end": 807,
+              "sha256": "b6536c59d5a564feb5d2921243fc012f9c9e50a3f7f215be4ce2e123ad711a86"
+            },
+            "6B(3)": {
+              "start": 807,
+              "end": 1213,
+              "sha256": "e0a4b7618c3143462b5100242301cf5fd268f1e68a4ff4fea0cfacc44df7531e"
+            },
+            "6B(4)": {
+              "start": 1213,
+              "end": 1491,
+              "sha256": "2f0c74f49d041d4a10b2818be8b3f43ff9d1d882d8ffc12a14b877b28d084726"
+            },
+            "6B(5)": {
+              "start": 1491,
+              "end": 1559,
+              "sha256": "ea5b667215a56f31578892ec9de67b0d92ec8cd43d63f68b65bccda537c97a1e"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "privacy_principle_contrary_s6a": [
+          "6A(1)"
+        ],
+        "privacy_principle_provider_s6a": [
+          "6A(2)"
+        ],
+        "privacy_principle_archives_s6a": [
+          "6A(3)"
+        ],
+        "privacy_principle_foreign_s6a": [
+          "6A(4)"
+        ],
+        "privacy_code_contrary_s6b": [
+          "6B(1)"
+        ],
+        "privacy_code_provider_s6b": [
+          "6B(2)"
+        ],
+        "privacy_code_archives_s6b": [
+          "6B(3)"
+        ],
+        "privacy_code_foreign_s6b": [
+          "6B(4)"
         ]
       }
     }

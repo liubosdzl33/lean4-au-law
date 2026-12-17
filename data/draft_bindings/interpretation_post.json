@@ -1,0 +1,96 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/interpretation_post/interpretation-29-service.json",
+      "reviewed_rule": "aia_post_service_s29",
+      "variables": [
+        "authorised",
+        "given",
+        "addressed",
+        "prepaid",
+        "posted"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "given"
+        },
+        "proper_address": {
+          "var": "addressed"
+        },
+        "prepaid_letter": {
+          "var": "prepaid"
+        },
+        "posted_letter": {
+          "var": "posted"
+        }
+      },
+      "reviewed_bindings": {
+        "actAuthorisesOrRequiresPost": {
+          "var": "authorised"
+        },
+        "properlyAddressed": {
+          "var": "addressed"
+        },
+        "prepaid": {
+          "var": "prepaid"
+        },
+        "postedAsLetter": {
+          "var": "posted"
+        }
+      },
+      "assumptions": "Interpret notice_given literally as a notice already given, independently of the Act authorising or requiring postal service. The candidate does not expressly represent the statutory authority; this binding is a hypothesis."
+    },
+    {
+      "candidate": "reports/candidates/interpretation_post/interpretation-29-time.json",
+      "reviewed_rule": "aia_post_time_s29",
+      "variables": [
+        "authorised",
+        "addressed",
+        "prepaid",
+        "posted",
+        "contrary"
+      ],
+      "candidate_bindings": {
+        "act_authorises_or_requires": {
+          "var": "authorised"
+        },
+        "document_to_be_served_by_post": true,
+        "expression_used": true,
+        "properly_addressed": {
+          "var": "addressed"
+        },
+        "prepaid": {
+          "var": "prepaid"
+        },
+        "posted_as_letter": {
+          "var": "posted"
+        },
+        "contrary_proved": {
+          "var": "contrary"
+        }
+      },
+      "reviewed_bindings": {
+        "serviceByPost": {
+          "and": [
+            {
+              "var": "authorised"
+            },
+            {
+              "var": "addressed"
+            },
+            {
+              "var": "prepaid"
+            },
+            {
+              "var": "posted"
+            }
+          ]
+        },
+        "contraryProved": {
+          "var": "contrary"
+        }
+      },
+      "assumptions": "The document is in the Act-authorised postal-service scope and some expression is used. The statute does not require the specific word serve. ServiceByPost is the subsection (1) deemed-service condition."
+    }
+  ]
+}

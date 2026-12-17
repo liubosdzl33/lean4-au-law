@@ -1,0 +1,66 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/interpretation_post_checkpoint.json",
+      "sha256": "755ae60066f110dc60a6c2095e21a1bc2e4c99bf9e47abc3f2f7ad8022764fee",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "interpretation-29-service",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2245.54,
+                "prompt_sha256": "b255c1edcf2f6088df4e47e10bc32a20fc89b11327f98491b9341565de3c77db",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 387,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 209,
+                "load_duration_ns": 129394191
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "interpretation-29-time",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3374.73,
+                "prompt_sha256": "a28f5f009a1ad32547dfb48431bb92f83a0f05418c6011b20ee5c3fc80073445",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 382,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 282,
+                "load_duration_ns": 132578167
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 2,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 769,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 491,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 5620.27,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

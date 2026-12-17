@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:55:22.544495+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "6A",
+  "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+  "locator": "Part II — Interpretation / Division 1 — General definitions / section 6A Breach of an Australian Privacy Principle",
+  "extractor_version": 5,
+  "provision_sha256": "f17e2c9e28afe9ad06ee24b6ae21279761d415f0fe42e6e4dedf49b5ae918e83",
+  "focus": "1",
+  "focus_span": {
+    "start": 45,
+    "end": 251,
+    "sha256": "7e94f0c40c4dbf3d849fde6c587e177852f259ef0ab6eafd20e0df57f601f05c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the Boolean condition in section 6A(1) for contrary. Preserve all conditions and exceptions in this subsection. Name the rule draft_principle_contrary.",
+  "usage": {
+    "elapsed_ms": 1500.55,
+    "prompt_sha256": "f305b0218831b6721e9c2b24f46c25a0497255bb4b1bf7a9a9217b2f26f6bb67",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 351,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 133589556
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1500.55,
+        "prompt_sha256": "f305b0218831b6721e9c2b24f46c25a0497255bb4b1bf7a9a9217b2f26f6bb67",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 351,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 133589556
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_principle_contrary",
+    "meaning": "true means the act or practice is contrary to, or inconsistent with, the Australian Privacy Principle",
+    "inputs": [
+      "contrary_to_principle",
+      "inconsistent_with_principle"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contrary_to_principle",
+          "value": true
+        },
+        {
+          "input": "inconsistent_with_principle",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "no_breach_contracted_service_provider"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "contrary_to_principle"
+      },
+      {
+        "var": "inconsistent_with_principle"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 45,
+    "end": 212,
+    "sha256": "70a3137a0c74dc512b103bb2eebe00a6558b49d62bbac4d72ce76d832c8292a1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

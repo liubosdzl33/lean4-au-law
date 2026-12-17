@@ -449,10 +449,26 @@
         "consolidated and as-made texts",
         "point-in-time material for supported dates"
       ],
-      "inventory_status": "registered_not_catalogued",
-      "title_count": null,
+      "inventory_status": "partial_catalogued",
+      "title_count": 590,
+      "partial_catalogues": [
+        {
+          "collection": "Numbered Act headings in the 1 September 2026 index",
+          "source_url": "https://www.legislation.tas.gov.au/file/IndexActSR_1September2026.pdf",
+          "index_date": "2026-09-01",
+          "download_date": "2026-12-18",
+          "record_count": 590,
+          "snapshot_file": "data/inventory_snapshots/tasmania_act_index_2026-09-01.json",
+          "source_sha256": "1be7924a33b402396b94f6bd30c6d312618c20251b689137d4ec7feba6d3acae",
+          "source_text_downloaded": false,
+          "independent_publisher_reconciliation": false
+        }
+      ],
+      "reuse_terms_url": "https://www.legislation.tas.gov.au/copyrightanddisclaimer",
+      "reuse_license": "CC BY 4.0 unless otherwise noted, subject to exclusions; attribution in snapshot.",
       "gaps": [
-        "Complete current title and instrument list not yet captured",
+        "The dated index is not a current inventory as at 18 December 2026; only numbered Act headings were extracted",
+        "Statutory rules, unnumbered headings and other subordinate instruments remain uncatalogued",
         "Local laws and gazette instruments not yet audited",
         "Historical/version ranges vary by document class"
       ]

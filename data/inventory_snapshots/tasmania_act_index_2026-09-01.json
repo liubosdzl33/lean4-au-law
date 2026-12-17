@@ -1,0 +1,4735 @@
+{
+  "schema_version": 1,
+  "jurisdiction": "tasmania",
+  "source_url": "https://www.legislation.tas.gov.au/file/IndexActSR_1September2026.pdf",
+  "source_sha256": "1be7924a33b402396b94f6bd30c6d312618c20251b689137d4ec7feba6d3acae",
+  "index_date": "2026-09-01",
+  "download_date": "2026-12-18",
+  "copyright": "© The State of Tasmania (Department of Premier and Cabinet)",
+  "attribution": "Based on material from the Tasmanian Legislation website at 18 December 2026. For the latest information on Tasmanian Government legislation please go to www.legislation.tas.gov.au.",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "copyright_notice_url": "https://www.legislation.tas.gov.au/copyrightanddisclaimer",
+  "scope": "Numbered Act headings in the dated index; excludes statutory rules and unnumbered headings.",
+  "records": [
+    {
+      "title": "Abandoned Lands Act 1973",
+      "title_year": 1973,
+      "number": 42,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 1
+    },
+    {
+      "title": "Aboriginal Heritage Act 1975",
+      "title_year": 1975,
+      "number": 81,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 1
+    },
+    {
+      "title": "Aboriginal Land Council Elections Act 2004",
+      "title_year": 2004,
+      "number": 1,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 1
+    },
+    {
+      "title": "Aboriginal Lands Act 1995",
+      "title_year": 1995,
+      "number": 98,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 1
+    },
+    {
+      "title": "Aboriginal Lands Amendment Act 2005",
+      "title_year": 2005,
+      "number": 1,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 2
+    },
+    {
+      "title": "Abt Railway Development Act 1999",
+      "title_year": 1999,
+      "number": 41,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 2
+    },
+    {
+      "title": "Access to Neighbouring Land Act 1992",
+      "title_year": 1992,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 2
+    },
+    {
+      "title": "Acts Enumeration Act 1947",
+      "title_year": 1947,
+      "number": 44,
+      "regnal": "11 Geo. VI",
+      "citation_year": null,
+      "pdf_page": 2
+    },
+    {
+      "title": "Acts Interpretation Act 1931",
+      "title_year": 1931,
+      "number": 59,
+      "regnal": "22 Geo. V",
+      "citation_year": null,
+      "pdf_page": 2
+    },
+    {
+      "title": "Administration and Probate Act 1935",
+      "title_year": 1935,
+      "number": 38,
+      "regnal": "26 Geo. V",
+      "citation_year": null,
+      "pdf_page": 3
+    },
+    {
+      "title": "Administrative Arrangements Act 1990",
+      "title_year": 1990,
+      "number": 4,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 3
+    },
+    {
+      "title": "Administrative Arrangements (Miscellaneous Amendments) Act 1990",
+      "title_year": 1990,
+      "number": 5,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 4
+    },
+    {
+      "title": "Adoption Act 1988",
+      "title_year": 1988,
+      "number": 41,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 4
+    },
+    {
+      "title": "Adoption Amendment Act 1994",
+      "title_year": 1994,
+      "number": 24,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 4
+    },
+    {
+      "title": "Aerodrome Fees Act 2002",
+      "title_year": 2002,
+      "number": 12,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 4
+    },
+    {
+      "title": "Age of Majority Act 1973",
+      "title_year": 1973,
+      "number": 21,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 5
+    },
+    {
+      "title": "Agricultural and Veterinary Chemicals (Control of Use) Act 1995",
+      "title_year": 1995,
+      "number": 106,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 5
+    },
+    {
+      "title": "Agricultural and Veterinary Chemicals (Tasmania) Act 1994",
+      "title_year": 1994,
+      "number": 84,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 5
+    },
+    {
+      "title": "Air Navigation Act 1937",
+      "title_year": 1937,
+      "number": 14,
+      "regnal": "1 Geo. VI",
+      "citation_year": null,
+      "pdf_page": 6
+    },
+    {
+      "title": "Aliens Act 1913",
+      "title_year": 1913,
+      "number": 12,
+      "regnal": "4 Geo. V",
+      "citation_year": null,
+      "pdf_page": 6
+    },
+    {
+      "title": "Allport Library and Museum of Fine Arts Agreement Act 1966",
+      "title_year": 1966,
+      "number": 41,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 6
+    },
+    {
+      "title": "Alternative Dispute Resolution Act 2001",
+      "title_year": 2001,
+      "number": 57,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 7
+    },
+    {
+      "title": "Ambulance Service Act 1982",
+      "title_year": 1982,
+      "number": 105,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 7
+    },
+    {
+      "title": "Anatomical Examinations Act 2006",
+      "title_year": 2006,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 7
+    },
+    {
+      "title": "Anglican Church of Australia (All Saints Church) Act 1989",
+      "title_year": 1989,
+      "number": 47,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 7
+    },
+    {
+      "title": "Anglican Church of Australia Constitution Act 1973",
+      "title_year": 1973,
+      "number": 90,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 8
+    },
+    {
+      "title": "Anglican Church of Australia (Stanley Parsonage) Act 1984",
+      "title_year": 1984,
+      "number": 76,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 8
+    },
+    {
+      "title": "Animal Welfare Act 1993",
+      "title_year": 1993,
+      "number": 63,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 8
+    },
+    {
+      "title": "Annulled Convictions Act 2003",
+      "title_year": 2003,
+      "number": 46,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 9
+    },
+    {
+      "title": "Anti-Discrimination Act 1998",
+      "title_year": 1998,
+      "number": 46,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 9
+    },
+    {
+      "title": "Anzac Day Observance Act 1929",
+      "title_year": 1929,
+      "number": 70,
+      "regnal": "20 Geo. V",
+      "citation_year": null,
+      "pdf_page": 9
+    },
+    {
+      "title": "Anzac Day Trust Winding-up Act 2020",
+      "title_year": 2020,
+      "number": 36,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 9
+    },
+    {
+      "title": "Appeal Costs Fund Act 1968",
+      "title_year": 1968,
+      "number": 57,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 9
+    },
+    {
+      "title": "Appropriation Act (No. 1) 2025",
+      "title_year": 2025,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 10
+    },
+    {
+      "title": "Appropriation Act (No. 2) 2025",
+      "title_year": 2025,
+      "number": 29,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 10
+    },
+    {
+      "title": "Appropriation Act (No. 1) 2026",
+      "title_year": 2026,
+      "number": 7,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 10
+    },
+    {
+      "title": "Appropriation Act (No. 2) 2026",
+      "title_year": 2026,
+      "number": 8,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 10
+    },
+    {
+      "title": "Approvals (Deadlines) Act 1993",
+      "title_year": 1993,
+      "number": 41,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 10
+    },
+    {
+      "title": "Architects Act 1929",
+      "title_year": 1929,
+      "number": 42,
+      "regnal": "20 Geo. V",
+      "citation_year": null,
+      "pdf_page": 11
+    },
+    {
+      "title": "Archives Act 1983",
+      "title_year": 1983,
+      "number": 76,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 11
+    },
+    {
+      "title": "Asbestos-Related Diseases (Occupational Exposure) Compensation Act 2011",
+      "title_year": 2011,
+      "number": 29,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 11
+    },
+    {
+      "title": "Associations Incorporation Act 1964",
+      "title_year": 1964,
+      "number": 64,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 12
+    },
+    {
+      "title": "Audit Act 2008",
+      "title_year": 2008,
+      "number": 49,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 12
+    },
+    {
+      "title": "Australia Acts (Request) Act 1985",
+      "title_year": 1985,
+      "number": 99,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 12
+    },
+    {
+      "title": "Australia Acts (Request) Act 1999",
+      "title_year": 1999,
+      "number": 37,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 12
+    },
+    {
+      "title": "Australian Consumer Law (Tasmania) Act 2010",
+      "title_year": 2010,
+      "number": 40,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 12
+    },
+    {
+      "title": "Australian Crime Commission (Tasmania) Act 2004",
+      "title_year": 2004,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 13
+    },
+    {
+      "title": "Bail Act 1994",
+      "title_year": 1994,
+      "number": 9,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 14
+    },
+    {
+      "title": "Beauty Point Landslip Act 1970",
+      "title_year": 1970,
+      "number": 78,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 14
+    },
+    {
+      "title": "Ben Lomond Skifield Management Authority (Repeal) Act 2007",
+      "title_year": 2007,
+      "number": 63,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 15
+    },
+    {
+      "title": "Biological Control Act 1986",
+      "title_year": 1986,
+      "number": 33,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 15
+    },
+    {
+      "title": "Biosecurity Act 2019",
+      "title_year": 2019,
+      "number": 22,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 15
+    },
+    {
+      "title": "Biosecurity (Consequential and Transitional Provisions) Act 2020",
+      "title_year": 2020,
+      "number": 18,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 16
+    },
+    {
+      "title": "Births, Deaths and Marriages Registration Act 1999",
+      "title_year": 1999,
+      "number": 58,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 16
+    },
+    {
+      "title": "Blood Transfusion (Limitation of Liability) Act 1986",
+      "title_year": 1986,
+      "number": 79,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 16
+    },
+    {
+      "title": "Boy Scouts Association Act 1954",
+      "title_year": 1954,
+      "number": 57,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 17
+    },
+    {
+      "title": "Brand Tasmania Act 2018",
+      "title_year": 2018,
+      "number": 37,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 17
+    },
+    {
+      "title": "Brickmakers Point Landslip Act 2021",
+      "title_year": 2021,
+      "number": 3,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 17
+    },
+    {
+      "title": "Building Act 2016",
+      "title_year": 2016,
+      "number": 25,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 17
+    },
+    {
+      "title": "Building and Construction Industry Security of Payment Act 2009",
+      "title_year": 2009,
+      "number": 86,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 17
+    },
+    {
+      "title": "Building and Construction Industry Training Fund Act 1990",
+      "title_year": 1990,
+      "number": 38,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 18
+    },
+    {
+      "title": "Building (Consequential Amendments) Act 2016",
+      "title_year": 2016,
+      "number": 12,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 18
+    },
+    {
+      "title": "Burial and Cremation Act 2019",
+      "title_year": 2019,
+      "number": 50,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 18
+    },
+    {
+      "title": "Business Names (Commonwealth Powers) Act 2011",
+      "title_year": 2011,
+      "number": 30,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 19
+    },
+    {
+      "title": "Business Undertakings Assistance Act 1984",
+      "title_year": 1984,
+      "number": 98,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 19
+    },
+    {
+      "title": "Cable Car (kunanyi/Mount Wellington) Facilitation Act 2017",
+      "title_year": 2017,
+      "number": 43,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 19
+    },
+    {
+      "title": "Carer Recognition Act 2023",
+      "title_year": 2023,
+      "number": 1,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 19
+    },
+    {
+      "title": "Cat Management Act 2009",
+      "title_year": 2009,
+      "number": 89,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 19
+    },
+    {
+      "title": "Charter of Budget Responsibility Act 2007",
+      "title_year": 2007,
+      "number": 35,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 19
+    },
+    {
+      "title": "Child and Youth Safe Organisations Act 2023",
+      "title_year": 2023,
+      "number": 6,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 19
+    },
+    {
+      "title": "Child Care Act 2001",
+      "title_year": 2001,
+      "number": 62,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 20
+    },
+    {
+      "title": "Child Protection (International Measures) Act 2003",
+      "title_year": 2003,
+      "number": 23,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 20
+    },
+    {
+      "title": "Child Safety Reform Implementation Monitor Act 2024",
+      "title_year": 2024,
+      "number": 6,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 20
+    },
+    {
+      "title": "Children, Young Persons and Their Families Act 1997",
+      "title_year": 1997,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 20
+    },
+    {
+      "title": "Children, Young Persons and Their Families (Transitional and Savings Provisions) Act 1998",
+      "title_year": 1998,
+      "number": 3,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 21
+    },
+    {
+      "title": "Christ College Act 1926",
+      "title_year": 1926,
+      "number": 66,
+      "regnal": "17 Geo. V",
+      "citation_year": null,
+      "pdf_page": 21
+    },
+    {
+      "title": "Church of England (Rectory of St. James the Apostle) Act 1980",
+      "title_year": 1980,
+      "number": 101,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 21
+    },
+    {
+      "title": "Churches of Christ, Scientist, Incorporation Act 1980",
+      "title_year": 1980,
+      "number": 31,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 21
+    },
+    {
+      "title": "Churches of Christ Tasmania Act 1978",
+      "title_year": 1978,
+      "number": 40,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 21
+    },
+    {
+      "title": "Civil Aviation (Carriers’ Liability) Act 1963",
+      "title_year": 1963,
+      "number": 6,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 21
+    },
+    {
+      "title": "Civil Liability Act 2002",
+      "title_year": 2002,
+      "number": 54,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 22
+    },
+    {
+      "title": "Civil Process Act 1985",
+      "title_year": 1985,
+      "number": 73,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 22
+    },
+    {
+      "title": "Climate Change (State Action) Act 2008",
+      "title_year": 2008,
+      "number": 36,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 23
+    },
+    {
+      "title": "Closer Settlement Act 1957",
+      "title_year": 1957,
+      "number": 100,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 23
+    },
+    {
+      "title": "Coastal and Other Waters (Application of State Laws) Act 1982",
+      "title_year": 1982,
+      "number": 12,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 23
+    },
+    {
+      "title": "Collections for Charities Act 2001",
+      "title_year": 2001,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 23
+    },
+    {
+      "title": "Commercial Arbitration Act 2011",
+      "title_year": 2011,
+      "number": 13,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 24
+    },
+    {
+      "title": "Commission for Children and Young People Act 2025",
+      "title_year": 2025,
+      "number": 30,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 24
+    },
+    {
+      "title": "Commissioner for Children and Young People Act 2016",
+      "title_year": 2016,
+      "number": 2,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 24
+    },
+    {
+      "title": "Commissioner for Corporate Affairs Act 1980",
+      "title_year": 1980,
+      "number": 64,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 24
+    },
+    {
+      "title": "Commissions of Inquiry Act 1995",
+      "title_year": 1995,
+      "number": 70,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 24
+    },
+    {
+      "title": "Commonwealth and State Statistical Agreement Act 1924",
+      "title_year": 1924,
+      "number": 11,
+      "regnal": "15 Geo. V",
+      "citation_year": null,
+      "pdf_page": 25
+    },
+    {
+      "title": "Commonwealth Places (Mirror Taxes Administration) Act 1999",
+      "title_year": 1999,
+      "number": 20,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 25
+    },
+    {
+      "title": "Commonwealth Powers (Air Transport) Act 1952",
+      "title_year": 1952,
+      "number": 46,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 25
+    },
+    {
+      "title": "Commonwealth Powers (De Facto Relationships) Act 2006",
+      "title_year": 2006,
+      "number": 18,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 25
+    },
+    {
+      "title": "Commonwealth Powers (Family Law) Act 1987",
+      "title_year": 1987,
+      "number": 5,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 25
+    },
+    {
+      "title": "Community Housing Providers National Law (Tasmania) Act 2013",
+      "title_year": 2013,
+      "number": 21,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 25
+    },
+    {
+      "title": "Community Protection (Offender Reporting) Act 2005",
+      "title_year": 2005,
+      "number": 61,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 25
+    },
+    {
+      "title": "Companies (Acquisition of Shares) (Application of Laws) Act 1981",
+      "title_year": 1981,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 26
+    },
+    {
+      "title": "Companies and Securities (Interpretation and Miscellaneous Provisions) (Application of Laws) Act 1981",
+      "title_year": 1981,
+      "number": 27,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 26
+    },
+    {
+      "title": "Companies and Securities Legislation (Miscellaneous Amendments) Act 1982",
+      "title_year": 1982,
+      "number": 9,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 27
+    },
+    {
+      "title": "Companies (Application of Laws) Act 1982",
+      "title_year": 1982,
+      "number": 7,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 27
+    },
+    {
+      "title": "Companies Auditors and Liquidators Disciplinary Board Act 1982",
+      "title_year": 1982,
+      "number": 8,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 28
+    },
+    {
+      "title": "Competition Policy Reform (Tasmania) Act 1996",
+      "title_year": 1996,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 28
+    },
+    {
+      "title": "Constitution Act 1934",
+      "title_year": 1934,
+      "number": 94,
+      "regnal": "25 Geo. V",
+      "citation_year": null,
+      "pdf_page": 29
+    },
+    {
+      "title": "Constitutional Powers (Coastal Waters) Act 1979",
+      "title_year": 1979,
+      "number": 62,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 29
+    },
+    {
+      "title": "Constitution (Doubts Removal) Act 2009",
+      "title_year": 2009,
+      "number": 66,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 29
+    },
+    {
+      "title": "Constitution (Validation of Taxing Acts) Act 1991",
+      "title_year": 1991,
+      "number": 33,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 29
+    },
+    {
+      "title": "Construction Industry (Long Service) Act 1997",
+      "title_year": 1997,
+      "number": 83,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 29
+    },
+    {
+      "title": "Consumer Affairs Act 1988",
+      "title_year": 1988,
+      "number": 53,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 30
+    },
+    {
+      "title": "Container Refund Scheme Act 2022",
+      "title_year": 2022,
+      "number": 5,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 30
+    },
+    {
+      "title": "Conveyancing Act 2004",
+      "title_year": 2004,
+      "number": 22,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 30
+    },
+    {
+      "title": "Co-operative Schemes (Administrative Actions) Act 2001",
+      "title_year": 2001,
+      "number": 43,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 31
+    },
+    {
+      "title": "Co-operatives National Law (Tasmania) Act 2015",
+      "title_year": 2015,
+      "number": 6,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 31
+    },
+    {
+      "title": "Copper Mines of Tasmania Pty. Ltd. (Agreement) Act 1999",
+      "title_year": 1999,
+      "number": 39,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 32
+    },
+    {
+      "title": "Coroners Act 1995",
+      "title_year": 1995,
+      "number": 73,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 32
+    },
+    {
+      "title": "Corporations (Administrative Actions) Act 2001",
+      "title_year": 2001,
+      "number": 40,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 32
+    },
+    {
+      "title": "Corporations (Ancillary Provisions) Act 2001",
+      "title_year": 2001,
+      "number": 41,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 33
+    },
+    {
+      "title": "Corporations (Commonwealth Powers) Act 2001",
+      "title_year": 2001,
+      "number": 39,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 33
+    },
+    {
+      "title": "Corporations (Tasmania) Act 1990",
+      "title_year": 1990,
+      "number": 41,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 33
+    },
+    {
+      "title": "Corrections Act 1997",
+      "title_year": 1997,
+      "number": 51,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 34
+    },
+    {
+      "title": "Costs in Criminal Cases Act 1976",
+      "title_year": 1976,
+      "number": 107,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 34
+    },
+    {
+      "title": "Council of Law Reporting Act 1990",
+      "title_year": 1990,
+      "number": 23,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 34
+    },
+    {
+      "title": "Court Security Act 2017",
+      "title_year": 2017,
+      "number": 34,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 35
+    },
+    {
+      "title": "COVID-19 Disease Emergency (Commercial Leases) Act 2020",
+      "title_year": 2020,
+      "number": 13,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 35
+    },
+    {
+      "title": "COVID-19 Disease Emergency (Miscellaneous Provisions) Act 2020",
+      "title_year": 2020,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 35
+    },
+    {
+      "title": "COVID-19 Disease Emergency (Miscellaneous Provisions) Act (No. 2) 2020",
+      "title_year": 2020,
+      "number": 12,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 35
+    },
+    {
+      "title": "Credit (Commonwealth Powers) Act 2009",
+      "title_year": 2009,
+      "number": 51,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 36
+    },
+    {
+      "title": "Crime (Confiscation of Profits) Act 1993",
+      "title_year": 1993,
+      "number": 20,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 36
+    },
+    {
+      "title": "Crimes at Sea Act 1999",
+      "title_year": 1999,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 36
+    },
+    {
+      "title": "Criminal Code Act 1924",
+      "title_year": 1924,
+      "number": 69,
+      "regnal": "14 Geo. V",
+      "citation_year": null,
+      "pdf_page": 36
+    },
+    {
+      "title": "Criminal Code Amendment (Life Prisoners and Dangerous Criminals) Act 1994",
+      "title_year": 1994,
+      "number": 96,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 37
+    },
+    {
+      "title": "Criminal Investigation (Extra-Territorial Offences) Act 1987",
+      "title_year": 1987,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 37
+    },
+    {
+      "title": "Criminal Justice (Mental Impairment) Act 1999",
+      "title_year": 1999,
+      "number": 21,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 37
+    },
+    {
+      "title": "Criminal Law (Detention and Interrogation) Act 1995",
+      "title_year": 1995,
+      "number": 72,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 38
+    },
+    {
+      "title": "Criminal Law (Territorial Application) Act 1995",
+      "title_year": 1995,
+      "number": 43,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 38
+    },
+    {
+      "title": "Criminal Procedure (Attendance of Witnesses) Act 1996",
+      "title_year": 1996,
+      "number": 13,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 38
+    },
+    {
+      "title": "Crown Land (Parliamentary Precinct Redevelopment) Act 2009",
+      "title_year": 2009,
+      "number": 38,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 38
+    },
+    {
+      "title": "Crown Lands Act 1976",
+      "title_year": 1976,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 38
+    },
+    {
+      "title": "Crown Lands (Extinguishment of Public Rights) Act 2001",
+      "title_year": 2001,
+      "number": 109,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 39
+    },
+    {
+      "title": "Crown Lands (Extinguishment of Public Rights) Act 2003",
+      "title_year": 2003,
+      "number": 61,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 39
+    },
+    {
+      "title": "Crown Lands (Miscellaneous Provisions) Act 1997",
+      "title_year": 1997,
+      "number": 67,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 39
+    },
+    {
+      "title": "Crown Lands (Shack Sites) Act 1997",
+      "title_year": 1997,
+      "number": 87,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 39
+    },
+    {
+      "title": "Crown Lands (Validation of Fees) Act 2011",
+      "title_year": 2011,
+      "number": 43,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 40
+    },
+    {
+      "title": "Crown Proceedings Act 1993",
+      "title_year": 1993,
+      "number": 14,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 40
+    },
+    {
+      "title": "Crown Servants’ Reinstatement Act 1970",
+      "title_year": 1970,
+      "number": 44,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 40
+    },
+    {
+      "title": "Cultural and Creative Industries Act 2017",
+      "title_year": 2017,
+      "number": 53,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 40
+    },
+    {
+      "title": "Custodial Inspector Act 2016",
+      "title_year": 2016,
+      "number": 30,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 41
+    },
+    {
+      "title": "Dairy Industry Act 1994",
+      "title_year": 1994,
+      "number": 36,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 41
+    },
+    {
+      "title": "Damage by Aircraft Act 1963",
+      "title_year": 1963,
+      "number": 7,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 41
+    },
+    {
+      "title": "Dangerous Criminals and High Risk Offenders Act 2021",
+      "title_year": 2021,
+      "number": 2,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 41
+    },
+    {
+      "title": "Dangerous Goods (Road and Rail Transport) Act 2010",
+      "title_year": 2010,
+      "number": 16,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 41
+    },
+    {
+      "title": "Daylight Saving Act 2007",
+      "title_year": 2007,
+      "number": 77,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 42
+    },
+    {
+      "title": "Decimal Currency Act 1965",
+      "title_year": 1965,
+      "number": 55,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 42
+    },
+    {
+      "title": "Defamation Act 2005",
+      "title_year": 2005,
+      "number": 73,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 42
+    },
+    {
+      "title": "Director of Public Prosecutions Act 1973",
+      "title_year": 1973,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 43
+    },
+    {
+      "title": "Disability Rights, Inclusion and Safeguarding Act 2024",
+      "title_year": 2024,
+      "number": 21,
+      "regnal": null,
+      "citation_year": 2024,
+      "pdf_page": 43
+    },
+    {
+      "title": "Disability Rights, Inclusion and Safeguarding (Transitional and Consequential Provisions) Act 2025",
+      "title_year": 2025,
+      "number": 6,
+      "regnal": null,
+      "citation_year": 2025,
+      "pdf_page": 43
+    },
+    {
+      "title": "Disposal of Uncollected Goods Act 2020",
+      "title_year": 2020,
+      "number": 2,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 43
+    },
+    {
+      "title": "Dog Control Act 2000",
+      "title_year": 2000,
+      "number": 102,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 43
+    },
+    {
+      "title": "Domestic Violence Orders (National Recognition) Act 2016",
+      "title_year": 2016,
+      "number": 29,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 44
+    },
+    {
+      "title": "Domicile Act 1980",
+      "title_year": 1980,
+      "number": 38,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 44
+    },
+    {
+      "title": "Duties Act 2001",
+      "title_year": 2001,
+      "number": 15,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 44
+    },
+    {
+      "title": "Economic Regulator Act 2009",
+      "title_year": 2009,
+      "number": 58,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 45
+    },
+    {
+      "title": "Education Act 2016",
+      "title_year": 2016,
+      "number": 51,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 45
+    },
+    {
+      "title": "Education and Care Services National Law (Application) Act 2011",
+      "title_year": 2011,
+      "number": 48,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 45
+    },
+    {
+      "title": "Electoral Act 2004",
+      "title_year": 2004,
+      "number": 51,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 46
+    },
+    {
+      "title": "Electoral Disclosure and Funding Act 2023",
+      "title_year": 2023,
+      "number": 37,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 46
+    },
+    {
+      "title": "Electricity Companies Act 1997",
+      "title_year": 1997,
+      "number": 69,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 46
+    },
+    {
+      "title": "Electricity Industry Safety and Administration Act 1997",
+      "title_year": 1997,
+      "number": 72,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 46
+    },
+    {
+      "title": "Electricity Industry Safety and Administration (Consequential and Transitional Provisions) Act 1997",
+      "title_year": 1997,
+      "number": 73,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 47
+    },
+    {
+      "title": "Electricity – National Scheme (Tasmania) Act 1999",
+      "title_year": 1999,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 47
+    },
+    {
+      "title": "Electricity Reform Act 2012",
+      "title_year": 2012,
+      "number": 52,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 47
+    },
+    {
+      "title": "Electricity Safety Act 2022",
+      "title_year": 2022,
+      "number": 32,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 47
+    },
+    {
+      "title": "Electricity Supply Industry Act 1995",
+      "title_year": 1995,
+      "number": 58,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 47
+    },
+    {
+      "title": "Electricity Wayleaves and Easements Act 2000",
+      "title_year": 2000,
+      "number": 64,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 48
+    },
+    {
+      "title": "Electronic Conveyancing (Adoption of National Law) Act 2013",
+      "title_year": 2013,
+      "number": 57,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 48
+    },
+    {
+      "title": "Electronic Transactions Act 2000",
+      "title_year": 2000,
+      "number": 75,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 49
+    },
+    {
+      "title": "Emergency Management Act 2006",
+      "title_year": 2006,
+      "number": 12,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 49
+    },
+    {
+      "title": "Employment Incentive Assistance Act 1984",
+      "title_year": 1984,
+      "number": 106,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 49
+    },
+    {
+      "title": "Emu Bay Railway (Operation and Acquisition) Act 2009",
+      "title_year": 2009,
+      "number": 44,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 50
+    },
+    {
+      "title": "End-of-Life Choices (Voluntary Assisted Dying) Act 2021",
+      "title_year": 2021,
+      "number": 1,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 50
+    },
+    {
+      "title": "Energy Co-ordination and Planning Act 1995",
+      "title_year": 1995,
+      "number": 47,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 50
+    },
+    {
+      "title": "Energy Ombudsman Act 1998",
+      "title_year": 1998,
+      "number": 20,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 50
+    },
+    {
+      "title": "Environmental Management and Pollution Control Act 1994",
+      "title_year": 1994,
+      "number": 44,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 50
+    },
+    {
+      "title": "Evidence Act 2001",
+      "title_year": 2001,
+      "number": 76,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 52
+    },
+    {
+      "title": "Evidence (Audio and Audio Visual Links) Act 1999",
+      "title_year": 1999,
+      "number": 9,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 52
+    },
+    {
+      "title": "Evidence (Children and Special Witnesses) Act 2001",
+      "title_year": 2001,
+      "number": 79,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 52
+    },
+    {
+      "title": "Evidence on Commission Act 2001",
+      "title_year": 2001,
+      "number": 78,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 52
+    },
+    {
+      "title": "Explosives Act 2012",
+      "title_year": 2012,
+      "number": 4,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 52
+    },
+    {
+      "title": "Expungement of Historical Offences Act 2017",
+      "title_year": 2017,
+      "number": 45,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 52
+    },
+    {
+      "title": "Ex-Servicemen’s Badges Act 1967",
+      "title_year": 1967,
+      "number": 73,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 53
+    },
+    {
+      "title": "Family Violence Act 2004",
+      "title_year": 2004,
+      "number": 67,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 53
+    },
+    {
+      "title": "Farm Debt Mediation Act 2024",
+      "title_year": 2024,
+      "number": 20,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 53
+    },
+    {
+      "title": "Farm Water Development Act 1985",
+      "title_year": 1985,
+      "number": 42,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 53
+    },
+    {
+      "title": "Farm Water Development Amendment Act 1990",
+      "title_year": 1990,
+      "number": 17,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 54
+    },
+    {
+      "title": "Fatal Accidents Act 1934",
+      "title_year": 1934,
+      "number": 30,
+      "regnal": "25 Geo. V",
+      "citation_year": null,
+      "pdf_page": 54
+    },
+    {
+      "title": "Federal Courts (State Jurisdiction) Act 1999",
+      "title_year": 1999,
+      "number": 50,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 54
+    },
+    {
+      "title": "Fee Units Act 1997",
+      "title_year": 1997,
+      "number": 47,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 54
+    },
+    {
+      "title": "Fertilizers Act 1993",
+      "title_year": 1993,
+      "number": 61,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 54
+    },
+    {
+      "title": "Financial Agreement Act 1994",
+      "title_year": 1994,
+      "number": 66,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 54
+    },
+    {
+      "title": "Financial Management Act 2016",
+      "title_year": 2016,
+      "number": 42,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 54
+    },
+    {
+      "title": "Financial Sector Reform (Tasmania) Act 1999",
+      "title_year": 1999,
+      "number": 33,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 55
+    },
+    {
+      "title": "Financial Transaction Reports Act 1993",
+      "title_year": 1993,
+      "number": 16,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 55
+    },
+    {
+      "title": "Fire Damage Relief Act 1967",
+      "title_year": 1967,
+      "number": 1,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 56
+    },
+    {
+      "title": "Fire Service Act 1979",
+      "title_year": 1979,
+      "number": 35,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 56
+    },
+    {
+      "title": "Fire Service Amendment Act 2005",
+      "title_year": 2005,
+      "number": 36,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 57
+    },
+    {
+      "title": "Fire Service (Continuity of Regulatory Arrangements) Act 2006",
+      "title_year": 2006,
+      "number": 41,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 57
+    },
+    {
+      "title": "Fire Service (Extension of Regulations) Act 2017",
+      "title_year": 2017,
+      "number": 27,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 57
+    },
+    {
+      "title": "Firearms Act 1996",
+      "title_year": 1996,
+      "number": 23,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 57
+    },
+    {
+      "title": "First Home Owner Grant Act 2000",
+      "title_year": 2000,
+      "number": 19,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 57
+    },
+    {
+      "title": "First Home Owner Grant Amendment Act 2003",
+      "title_year": 2003,
+      "number": 79,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 58
+    },
+    {
+      "title": "Fisheries Rules (Validation) Act 1997",
+      "title_year": 1997,
+      "number": 25,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 58
+    },
+    {
+      "title": "Fishing (Licence Ownership and Interest) Registration Act 2001",
+      "title_year": 2001,
+      "number": 96,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 58
+    },
+    {
+      "title": "Flammable Clothing Act 1973",
+      "title_year": 1973,
+      "number": 111,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 58
+    },
+    {
+      "title": "Florentine Valley Paper Industry Act 1935",
+      "title_year": 1935,
+      "number": 27,
+      "regnal": "26 Geo. V",
+      "citation_year": null,
+      "pdf_page": 58
+    },
+    {
+      "title": "Fluoridation Act 1968",
+      "title_year": 1968,
+      "number": 87,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 58
+    },
+    {
+      "title": "Food Act 2003",
+      "title_year": 2003,
+      "number": 8,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 59
+    },
+    {
+      "title": "Forensic Procedures Act 2000",
+      "title_year": 2000,
+      "number": 101,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 59
+    },
+    {
+      "title": "Forest Management Act 2013",
+      "title_year": 2013,
+      "number": 49,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 59
+    },
+    {
+      "title": "Forest Practices Act 1985",
+      "title_year": 1985,
+      "number": 48,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 60
+    },
+    {
+      "title": "Forest Practices (Private Timber Reserves Validation) Act 1999",
+      "title_year": 1999,
+      "number": 35,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 60
+    },
+    {
+      "title": "Forestry (Fair Contract Codes) Act 2001",
+      "title_year": 2001,
+      "number": 117,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 60
+    },
+    {
+      "title": "Forestry (Rebuilding the Forest Industry) Act 2014",
+      "title_year": 2014,
+      "number": 12,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 60
+    },
+    {
+      "title": "Forestry Rights Registration Act 1990",
+      "title_year": 1990,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 61
+    },
+    {
+      "title": "Fruit and Nut Industry (Research, Development and Extension Trust Fund) Repeal Act 2019",
+      "title_year": 2019,
+      "number": 35,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 61
+    },
+    {
+      "title": "Futures Industry (Application of Laws) Act 1987",
+      "title_year": 1987,
+      "number": 9,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 61
+    },
+    {
+      "title": "Gaming Control Act 1993",
+      "title_year": 1993,
+      "number": 94,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 62
+    },
+    {
+      "title": "Gas Industry Act 2019",
+      "title_year": 2019,
+      "number": 1,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 62
+    },
+    {
+      "title": "Gas Safety Act 2019",
+      "title_year": 2019,
+      "number": 2,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 63
+    },
+    {
+      "title": "Gene Technology (Tasmania) Act 2012",
+      "title_year": 2012,
+      "number": 15,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 63
+    },
+    {
+      "title": "Genetically Modified Organisms Control Act 2004",
+      "title_year": 2004,
+      "number": 45,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 64
+    },
+    {
+      "title": "Girl Guides’ Association Act 1957",
+      "title_year": 1957,
+      "number": 99,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 64
+    },
+    {
+      "title": "Goldamere Pty Ltd (Agreement) Act 1996",
+      "title_year": 1996,
+      "number": 30,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 64
+    },
+    {
+      "title": "Government Business Enterprises Act 1995",
+      "title_year": 1995,
+      "number": 22,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 64
+    },
+    {
+      "title": "Government Business Enterprises (Sale) Act 2003",
+      "title_year": 2003,
+      "number": 39,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 65
+    },
+    {
+      "title": "Government House Land Act 1964",
+      "title_year": 1964,
+      "number": 8,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 65
+    },
+    {
+      "title": "Governor of Tasmania Act 1982",
+      "title_year": 1982,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 66
+    },
+    {
+      "title": "Grange Resources (Tasmania) Pty Ltd (Alternative Application) Act 2026",
+      "title_year": 2026,
+      "number": 3,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 66
+    },
+    {
+      "title": "Greater Hobart Act 2019",
+      "title_year": 2019,
+      "number": 21,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 66
+    },
+    {
+      "title": "Guardianship and Administration Act 1995",
+      "title_year": 1995,
+      "number": 44,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 66
+    },
+    {
+      "title": "Guardianship and Custody of Infants Act 1934",
+      "title_year": 1934,
+      "number": 29,
+      "regnal": "25 Geo. V",
+      "citation_year": null,
+      "pdf_page": 67
+    },
+    {
+      "title": "Guesdon Bequest (Administration) Act 1972",
+      "title_year": 1972,
+      "number": 65,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 67
+    },
+    {
+      "title": "Guide Dogs and Hearing Dogs Act 1967",
+      "title_year": 1967,
+      "number": 42,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 67
+    },
+    {
+      "title": "Health Act 1997",
+      "title_year": 1997,
+      "number": 13,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 67
+    },
+    {
+      "title": "Health Complaints Act 1995",
+      "title_year": 1995,
+      "number": 95,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 68
+    },
+    {
+      "title": "Health Practitioner Regulation National Law (Tasmania) Act 2010",
+      "title_year": 2010,
+      "number": 2,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 68
+    },
+    {
+      "title": "Health Practitioners Tribunal Act 2010",
+      "title_year": 2010,
+      "number": 12,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 68
+    },
+    {
+      "title": "Health Professionals (Special Events Exemption) Act 1998",
+      "title_year": 1998,
+      "number": 7,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 68
+    },
+    {
+      "title": "Health Service Establishments Act 2006",
+      "title_year": 2006,
+      "number": 17,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 69
+    },
+    {
+      "title": "Heavy Vehicle Accreditation Scheme Validation Act 2013",
+      "title_year": 2013,
+      "number": 56,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 69
+    },
+    {
+      "title": "Heavy Vehicle National Law (Tasmania) Act 2013",
+      "title_year": 2013,
+      "number": 30,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 69
+    },
+    {
+      "title": "Help to Buy (Commonwealth Powers) Act 2026",
+      "title_year": 2026,
+      "number": 4,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 69
+    },
+    {
+      "title": "Highways Act 1951",
+      "title_year": 1951,
+      "number": 83,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 69
+    },
+    {
+      "title": "Historic Cultural Heritage Act 1995",
+      "title_year": 1995,
+      "number": 117,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 70
+    },
+    {
+      "title": "Hobart Hebrew Congregation Act 1958",
+      "title_year": 1958,
+      "number": 77,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 70
+    },
+    {
+      "title": "HomeBuilder Grants Act 2020",
+      "title_year": 2020,
+      "number": 15,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 70
+    },
+    {
+      "title": "Homes (Sale of Mortgages) Act 1993",
+      "title_year": 1993,
+      "number": 104,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 70
+    },
+    {
+      "title": "Homes Tasmania Act 2022",
+      "title_year": 2022,
+      "number": 25,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 71
+    },
+    {
+      "title": "Housing Land Supply Act 2018",
+      "title_year": 2018,
+      "number": 8,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 71
+    },
+    {
+      "title": "Human Cloning for Reproduction and Other Prohibited Practices Act 2003",
+      "title_year": 2003,
+      "number": 51,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 71
+    },
+    {
+      "title": "Human Embryonic Research Regulation Act 2003",
+      "title_year": 2003,
+      "number": 52,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 71
+    },
+    {
+      "title": "Human Tissue Act 1985",
+      "title_year": 1985,
+      "number": 118,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 72
+    },
+    {
+      "title": "Hydro-Electric Corporation Act 1995",
+      "title_year": 1995,
+      "number": 57,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 72
+    },
+    {
+      "title": "Ida Bay Railway Repeal Act 2001",
+      "title_year": 2001,
+      "number": 13,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 72
+    },
+    {
+      "title": "Industrial Hemp Act 2015",
+      "title_year": 2015,
+      "number": 42,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 72
+    },
+    {
+      "title": "Industrial Relations Act 1984",
+      "title_year": 1984,
+      "number": 21,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 72
+    },
+    {
+      "title": "Industrial Relations (Commonwealth Powers) Act 2009",
+      "title_year": 2009,
+      "number": 88,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 73
+    },
+    {
+      "title": "Inland Fisheries Act 1995",
+      "title_year": 1995,
+      "number": 110,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 73
+    },
+    {
+      "title": "Inland Fisheries (Director of Inland Fisheries Validation) Act 2003",
+      "title_year": 2003,
+      "number": 37,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 74
+    },
+    {
+      "title": "Inland Fisheries (Savings and Transitional) Act 1995",
+      "title_year": 1995,
+      "number": 111,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 74
+    },
+    {
+      "title": "Integrity Commission Act 2009",
+      "title_year": 2009,
+      "number": 67,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 74
+    },
+    {
+      "title": "International Transfer of Prisoners (Tasmania) Act 1997",
+      "title_year": 1997,
+      "number": 33,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 74
+    },
+    {
+      "title": "Interstate Transfer (Community-based Sentences) Act 2009",
+      "title_year": 2009,
+      "number": 17,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 74
+    },
+    {
+      "title": "Intestacy Act 2010",
+      "title_year": 2010,
+      "number": 19,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 75
+    },
+    {
+      "title": "Iron Ore (Savage River) Arrangements Act 1996",
+      "title_year": 1996,
+      "number": 64,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 75
+    },
+    {
+      "title": "Irrigation Clauses Act 1973",
+      "title_year": 1973,
+      "number": 39,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 75
+    },
+    {
+      "title": "Irrigation Company Act 2011",
+      "title_year": 2011,
+      "number": 12,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 75
+    },
+    {
+      "title": "Jim Bacon Foundation (Winding-up) Act 2013",
+      "title_year": 2013,
+      "number": 32,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 75
+    },
+    {
+      "title": "Judges’ Contributory Pensions Act 1968",
+      "title_year": 1968,
+      "number": 73,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 75
+    },
+    {
+      "title": "Judicial Commissions Act 2024",
+      "title_year": 2024,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 76
+    },
+    {
+      "title": "Judicial Review Act 2000",
+      "title_year": 2000,
+      "number": 54,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 76
+    },
+    {
+      "title": "Juries Act 2003",
+      "title_year": 2003,
+      "number": 48,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 76
+    },
+    {
+      "title": "Jurisdiction of Courts (Cross-vesting) Act 1987",
+      "title_year": 1987,
+      "number": 78,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 76
+    },
+    {
+      "title": "Justices Act 1959",
+      "title_year": 1959,
+      "number": 77,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 77
+    },
+    {
+      "title": "Justices of the Peace Act 2018",
+      "title_year": 2018,
+      "number": 15,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 77
+    },
+    {
+      "title": "Justices (Validation) Act 2021",
+      "title_year": 2021,
+      "number": 25,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 78
+    },
+    {
+      "title": "Kennerley Trust Act 2015",
+      "title_year": 2015,
+      "number": 48,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 78
+    },
+    {
+      "title": "Land Acquisition Act 1993",
+      "title_year": 1993,
+      "number": 23,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 78
+    },
+    {
+      "title": "Land Tax Act 2000",
+      "title_year": 2000,
+      "number": 74,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 78
+    },
+    {
+      "title": "Land Tax Rating Act 2000",
+      "title_year": 2000,
+      "number": 73,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 79
+    },
+    {
+      "title": "Land Titles Act 1980",
+      "title_year": 1980,
+      "number": 19,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 79
+    },
+    {
+      "title": "Land Use Planning and Approvals Act 1993",
+      "title_year": 1993,
+      "number": 70,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 79
+    },
+    {
+      "title": "Land Use Planning and Approvals Amendment Act 1999",
+      "title_year": 1999,
+      "number": 88,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 80
+    },
+    {
+      "title": "Land Use Planning and Approvals Amendment Act 2001",
+      "title_year": 2001,
+      "number": 49,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 80
+    },
+    {
+      "title": "Land Use Planning and Approvals Amendment Act 2003",
+      "title_year": 2003,
+      "number": 80,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 80
+    },
+    {
+      "title": "Land Use Planning and Approvals (Stony Rise Development Approval) Act 2024",
+      "title_year": 2024,
+      "number": 32,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 80
+    },
+    {
+      "title": "Land Valuers Act 2001",
+      "title_year": 2001,
+      "number": 101,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 80
+    },
+    {
+      "title": "Landlord and Tenant Act 1935",
+      "title_year": 1935,
+      "number": 42,
+      "regnal": "26 Geo. V",
+      "citation_year": null,
+      "pdf_page": 80
+    },
+    {
+      "title": "Launceston Flood Risk Management Act 2015",
+      "title_year": 2015,
+      "number": 24,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 81
+    },
+    {
+      "title": "Law of Animals Act 1962",
+      "title_year": 1962,
+      "number": 70,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 81
+    },
+    {
+      "title": "Lawrence Vale Landslip Act 1961",
+      "title_year": 1961,
+      "number": 50,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 81
+    },
+    {
+      "title": "Legal Aid Commission Act 1990",
+      "title_year": 1990,
+      "number": 42,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 82
+    },
+    {
+      "title": "Legal Profession Act 2007",
+      "title_year": 2007,
+      "number": 24,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 82
+    },
+    {
+      "title": "Legislation Publication Act 1996",
+      "title_year": 1996,
+      "number": 17,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 83
+    },
+    {
+      "title": "Legislative Council Boundaries Expenses Act 1995",
+      "title_year": 1995,
+      "number": 3,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 83
+    },
+    {
+      "title": "Legislative Council Electoral Boundaries Act 1995",
+      "title_year": 1995,
+      "number": 2,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 83
+    },
+    {
+      "title": "Libraries Act 1984",
+      "title_year": 1984,
+      "number": 109,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 83
+    },
+    {
+      "title": "Limitation Act 1974",
+      "title_year": 1974,
+      "number": 98,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 84
+    },
+    {
+      "title": "Liquefied Petroleum Gas (Subsidy) Act 1980",
+      "title_year": 1980,
+      "number": 68,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 84
+    },
+    {
+      "title": "Liquor Licensing Act 1990",
+      "title_year": 1990,
+      "number": 44,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 84
+    },
+    {
+      "title": "Listening Devices Act 1991",
+      "title_year": 1991,
+      "number": 21,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 84
+    },
+    {
+      "title": "Litter Act 2007",
+      "title_year": 2007,
+      "number": 38,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 85
+    },
+    {
+      "title": "Litter Amendment Act 2009",
+      "title_year": 2009,
+      "number": 14,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 85
+    },
+    {
+      "title": "Living Marine Resources Management Act 1995",
+      "title_year": 1995,
+      "number": 25,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 85
+    },
+    {
+      "title": "Living Marine Resources Management Amendment Act 2000",
+      "title_year": 2000,
+      "number": 33,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 87
+    },
+    {
+      "title": "Living Marine Resources Management (Miscellaneous Amendments) Act 2007",
+      "title_year": 2007,
+      "number": 7,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 87
+    },
+    {
+      "title": "Living Marine Resources Management (Validation of Documents) Act 2002",
+      "title_year": 2002,
+      "number": 59,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 87
+    },
+    {
+      "title": "Local Government Act 1993",
+      "title_year": 1993,
+      "number": 95,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 87
+    },
+    {
+      "title": "Local Government Amendment (Separate Rates) Act 2002",
+      "title_year": 2002,
+      "number": 53,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 91
+    },
+    {
+      "title": "Local Government (Building and Miscellaneous Provisions) Act 1993",
+      "title_year": 1993,
+      "number": 96,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 91
+    },
+    {
+      "title": "Local Government (Highways) Act 1982",
+      "title_year": 1982,
+      "number": 57,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 92
+    },
+    {
+      "title": "Local Government (Rates and Charges Remissions) Act 1991",
+      "title_year": 1991,
+      "number": 8,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 93
+    },
+    {
+      "title": "Local Government (Rates and Charges Remissions) Amendment Act 2001",
+      "title_year": 2001,
+      "number": 35,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 93
+    },
+    {
+      "title": "Local Government (Savings and Transitional) Act 1993",
+      "title_year": 1993,
+      "number": 98,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 93
+    },
+    {
+      "title": "Local Government (Subdivision Approval Validation) Act 1995",
+      "title_year": 1995,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 93
+    },
+    {
+      "title": "Long Service Leave Act 1976",
+      "title_year": 1976,
+      "number": 95,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 93
+    },
+    {
+      "title": "Long Service Leave (State Employees) Act 1994",
+      "title_year": 1994,
+      "number": 13,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 94
+    },
+    {
+      "title": "Lyons Trusts Act 1993",
+      "title_year": 1993,
+      "number": 105,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 94
+    },
+    {
+      "title": "Macquarie Point Development Corporation Act 2012",
+      "title_year": 2012,
+      "number": 50,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 94
+    },
+    {
+      "title": "Magistrates Court Act 1987",
+      "title_year": 1987,
+      "number": 45,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 94
+    },
+    {
+      "title": "Magistrates Court (Administrative Appeals Division) Act 2001",
+      "title_year": 2001,
+      "number": 72,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 95
+    },
+    {
+      "title": "Magistrates Court (Children's Division) Act 1998",
+      "title_year": 1998,
+      "number": 1,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 95
+    },
+    {
+      "title": "Magistrates Court (Civil Division) Act 1992",
+      "title_year": 1992,
+      "number": 27,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 95
+    },
+    {
+      "title": "Magistrates Court (Criminal and General Division) Act 2019",
+      "title_year": 2019,
+      "number": 43,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 96
+    },
+    {
+      "title": "Major Infrastructure Development Approvals Act 1999",
+      "title_year": 1999,
+      "number": 108,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 96
+    },
+    {
+      "title": "Marine and Safety Authority Act 1997",
+      "title_year": 1997,
+      "number": 15,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 96
+    },
+    {
+      "title": "Marine Farming Planning Act 1995",
+      "title_year": 1995,
+      "number": 31,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 97
+    },
+    {
+      "title": "Marine-related Incidents (MARPOL Implementation) Act 2020",
+      "title_year": 2020,
+      "number": 22,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 97
+    },
+    {
+      "title": "Marine Resources (Savings and Transitional) Act 1995",
+      "title_year": 1995,
+      "number": 24,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 97
+    },
+    {
+      "title": "Marine Safety (Misuse of Alcohol) Act 2006",
+      "title_year": 2006,
+      "number": 25,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 98
+    },
+    {
+      "title": "Marine Search and Rescue Act 1971",
+      "title_year": 1971,
+      "number": 83,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 98
+    },
+    {
+      "title": "Married Women’s Property Act 1935",
+      "title_year": 1935,
+      "number": 90,
+      "regnal": "26 Geo. V",
+      "citation_year": null,
+      "pdf_page": 98
+    },
+    {
+      "title": "Meander Dam Project Act 2003",
+      "title_year": 2003,
+      "number": 18,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 98
+    },
+    {
+      "title": "Mental Health Act 2013",
+      "title_year": 2013,
+      "number": 2,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 98
+    },
+    {
+      "title": "Mercantile Law Act 1935",
+      "title_year": 1935,
+      "number": 92,
+      "regnal": "26 Geo. V",
+      "citation_year": null,
+      "pdf_page": 99
+    },
+    {
+      "title": "Meteorites Act 1973",
+      "title_year": 1973,
+      "number": 76,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 99
+    },
+    {
+      "title": "Metro Tasmania Act 1997",
+      "title_year": 1997,
+      "number": 78,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 99
+    },
+    {
+      "title": "Metro Tasmania (Transitional and Consequential Provisions) Act 1997",
+      "title_year": 1997,
+      "number": 79,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 99
+    },
+    {
+      "title": "Mineral Resources Development Act 1995",
+      "title_year": 1995,
+      "number": 116,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 99
+    },
+    {
+      "title": "Mines Work Health and Safety (Supplementary Requirements) Act 2012",
+      "title_year": 2012,
+      "number": 46,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 105
+    },
+    {
+      "title": "Mining (Strategic Prospectivity Zones) Act 1993",
+      "title_year": 1993,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 105
+    },
+    {
+      "title": "Minors Contracts Act 1988",
+      "title_year": 1988,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 105
+    },
+    {
+      "title": "Misuse of Drugs Act 2001",
+      "title_year": 2001,
+      "number": 94,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 105
+    },
+    {
+      "title": "Monetary Penalties Enforcement Act 2005",
+      "title_year": 2005,
+      "number": 57,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 106
+    },
+    {
+      "title": "Motor Accidents (Liabilities and Compensation) Act 1973",
+      "title_year": 1973,
+      "number": 71,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 106
+    },
+    {
+      "title": "Motor Vehicle Traders Act 2011",
+      "title_year": 2011,
+      "number": 23,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 107
+    },
+    {
+      "title": "Mt Lyell Acid Drainage Reduction Act 2003",
+      "title_year": 2003,
+      "number": 58,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 107
+    },
+    {
+      "title": "Museums (Aboriginal Remains) Act 1984",
+      "title_year": 1984,
+      "number": 75,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 107
+    },
+    {
+      "title": "Mutual Recognition (Tasmania) Act 1993",
+      "title_year": 1993,
+      "number": 33,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 107
+    },
+    {
+      "title": "Nation Building and Jobs Plan Facilitation (Tasmania) Act 2009",
+      "title_year": 2009,
+      "number": 5,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 108
+    },
+    {
+      "title": "National Broadband Network (Tasmania) Act 2010",
+      "title_year": 2010,
+      "number": 48,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 108
+    },
+    {
+      "title": "National Energy Retail Law (Tasmania) Act 2012",
+      "title_year": 2012,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 108
+    },
+    {
+      "title": "National Environment Protection Council (Tasmania) Act 1995",
+      "title_year": 1995,
+      "number": 54,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 108
+    },
+    {
+      "title": "National Gas (Tasmania) Act 2008",
+      "title_year": 2008,
+      "number": 19,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 108
+    },
+    {
+      "title": "National Health Funding Administration Act 2012",
+      "title_year": 2012,
+      "number": 16,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 109
+    },
+    {
+      "title": "National Parks and Reserves Management Act 2002",
+      "title_year": 2002,
+      "number": 62,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 109
+    },
+    {
+      "title": "National Redress Scheme for Institutional Child Sexual Abuse (Commonwealth Powers) Act 2018",
+      "title_year": 2018,
+      "number": 16,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 109
+    },
+    {
+      "title": "National Taxation Reform (Commonwealth-State Relations) Act 1999",
+      "title_year": 1999,
+      "number": 84,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 109
+    },
+    {
+      "title": "National Trust Act 2006",
+      "title_year": 2006,
+      "number": 30,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 109
+    },
+    {
+      "title": "National Trust Preservation Fund (Winding-up) Act 1999",
+      "title_year": 1999,
+      "number": 44,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 109
+    },
+    {
+      "title": "Native Title (Tasmania) Act 1994",
+      "title_year": 1994,
+      "number": 81,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 110
+    },
+    {
+      "title": "Natural Resource Management Act 2002",
+      "title_year": 2002,
+      "number": 37,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 110
+    },
+    {
+      "title": "Nature Conservation Act 2002",
+      "title_year": 2002,
+      "number": 63,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 110
+    },
+    {
+      "title": "Neighbourhood Disputes About Plants Act 2017",
+      "title_year": 2017,
+      "number": 32,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 140
+    },
+    {
+      "title": "New Tax System Price Exploitation Code (Tasmania) Act 1999",
+      "title_year": 1999,
+      "number": 81,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 140
+    },
+    {
+      "title": "North West Maternity (Employee Entitlements) Act 2023",
+      "title_year": 2023,
+      "number": 24,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 141
+    },
+    {
+      "title": "Notaries Public Act 1990",
+      "title_year": 1990,
+      "number": 16,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 141
+    },
+    {
+      "title": "Oaths Act 2001",
+      "title_year": 2001,
+      "number": 77,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 141
+    },
+    {
+      "title": "Obstetric and Paediatric Mortality and Morbidity Act 1994",
+      "title_year": 1994,
+      "number": 31,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 141
+    },
+    {
+      "title": "Occupational Licensing Act 2005",
+      "title_year": 2005,
+      "number": 47,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 141
+    },
+    {
+      "title": "Occupational Licensing National Law Repeal Act 2016",
+      "title_year": 2016,
+      "number": 19,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 142
+    },
+    {
+      "title": "Offshore Waters Jurisdiction Act 1976",
+      "title_year": 1976,
+      "number": 34,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 142
+    },
+    {
+      "title": "Ombudsman Act 1978",
+      "title_year": 1978,
+      "number": 82,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 142
+    },
+    {
+      "title": "OPCAT Implementation Act 2021",
+      "title_year": 2021,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 143
+    },
+    {
+      "title": "Parliament House Act 1962",
+      "title_year": 1962,
+      "number": 49,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 143
+    },
+    {
+      "title": "Parliament Square Planning Permit Act 2012",
+      "title_year": 2012,
+      "number": 48,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 143
+    },
+    {
+      "title": "Parliamentary (Disclosure of Interests) Act 1996",
+      "title_year": 1996,
+      "number": 22,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 143
+    },
+    {
+      "title": "Parliamentary Privilege Act 1957",
+      "title_year": 1957,
+      "number": 79,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 144
+    },
+    {
+      "title": "Parliamentary Salaries, Superannuation and Allowances Act 2012",
+      "title_year": 2012,
+      "number": 18,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 144
+    },
+    {
+      "title": "Parole Orders (Transfer) Act 1983",
+      "title_year": 1983,
+      "number": 67,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 144
+    },
+    {
+      "title": "Passenger Transport Amendment (Accreditation Status and Validation of Actions) Act 2011",
+      "title_year": 2011,
+      "number": 58,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 145
+    },
+    {
+      "title": "Passenger Transport Services Act 2011",
+      "title_year": 2011,
+      "number": 59,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 145
+    },
+    {
+      "title": "Payroll Tax Act 2008",
+      "title_year": 2008,
+      "number": 16,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 146
+    },
+    {
+      "title": "Payroll Tax Rebate (Apprentices, Trainees and Youth Employees) Act 2017",
+      "title_year": 2017,
+      "number": 23,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 146
+    },
+    {
+      "title": "Penalty Units and Other Penalties Act 1987",
+      "title_year": 1987,
+      "number": 13,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 146
+    },
+    {
+      "title": "Pensioners (Heating Allowances) Act 1971",
+      "title_year": 1971,
+      "number": 16,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 146
+    },
+    {
+      "title": "Perpetuities and Accumulations Act 1992",
+      "title_year": 1992,
+      "number": 23,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 147
+    },
+    {
+      "title": "Personal Information Protection Act 2004",
+      "title_year": 2004,
+      "number": 46,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 147
+    },
+    {
+      "title": "Personal Property Securities (Commonwealth Powers) Act 2010",
+      "title_year": 2010,
+      "number": 15,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 147
+    },
+    {
+      "title": "Petroleum Products Emergency Act 1994",
+      "title_year": 1994,
+      "number": 59,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 147
+    },
+    {
+      "title": "Petroleum (Submerged Lands) Act 1982",
+      "title_year": 1982,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 147
+    },
+    {
+      "title": "Pharmacy Control Act 2001",
+      "title_year": 2001,
+      "number": 90,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 148
+    },
+    {
+      "title": "Place Names Act 2020",
+      "title_year": 2020,
+      "number": 1,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 148
+    },
+    {
+      "title": "Plastic Shopping Bags Ban Act 2013",
+      "title_year": 2013,
+      "number": 14,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 148
+    },
+    {
+      "title": "Plomley Trusts Act 1984",
+      "title_year": 1984,
+      "number": 96,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 148
+    },
+    {
+      "title": "Poisons Act 1971",
+      "title_year": 1971,
+      "number": 81,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 148
+    },
+    {
+      "title": "Police Offences Act 1935",
+      "title_year": 1935,
+      "number": 44,
+      "regnal": "26 Geo. V",
+      "citation_year": null,
+      "pdf_page": 149
+    },
+    {
+      "title": "Police Powers (Assumed Identities) Act 2006",
+      "title_year": 2006,
+      "number": 23,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 150
+    },
+    {
+      "title": "Police Powers (Controlled Operations) Act 2006",
+      "title_year": 2006,
+      "number": 21,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 150
+    },
+    {
+      "title": "Police Powers (Public Safety) Act 2005",
+      "title_year": 2005,
+      "number": 70,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 150
+    },
+    {
+      "title": "Police Powers (Surveillance Devices) Act 2006",
+      "title_year": 2006,
+      "number": 22,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 150
+    },
+    {
+      "title": "Police Powers (Vehicle Interception) Act 2000",
+      "title_year": 2000,
+      "number": 46,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 151
+    },
+    {
+      "title": "Police Service Act 2003",
+      "title_year": 2003,
+      "number": 75,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 151
+    },
+    {
+      "title": "Port Arthur Historic Site Management Authority Act 1987",
+      "title_year": 1987,
+      "number": 61,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 151
+    },
+    {
+      "title": "Port Companies Act 1997",
+      "title_year": 1997,
+      "number": 14,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 151
+    },
+    {
+      "title": "Powers of Attorney Act 2000",
+      "title_year": 2000,
+      "number": 68,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 151
+    },
+    {
+      "title": "Prepaid Funerals Act 2004",
+      "title_year": 2004,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 152
+    },
+    {
+      "title": "Presbyterian Church of Australia Act 1971",
+      "title_year": 1971,
+      "number": 51,
+      "regnal": null,
+      "citation_year": 1971,
+      "pdf_page": 152
+    },
+    {
+      "title": "Presumption of Survivorship Act 1921",
+      "title_year": 1921,
+      "number": 12,
+      "regnal": "12 Geo. V",
+      "citation_year": null,
+      "pdf_page": 152
+    },
+    {
+      "title": "Primary Industry Activities Protection Act 1995",
+      "title_year": 1995,
+      "number": 102,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 153
+    },
+    {
+      "title": "Primary Produce Safety Act 2011",
+      "title_year": 2011,
+      "number": 36,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 153
+    },
+    {
+      "title": "Prisoners (Interstate Transfer) Act 1982",
+      "title_year": 1982,
+      "number": 55,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 153
+    },
+    {
+      "title": "Prisoners (Removal of Civil Disabilities) Act 1991",
+      "title_year": 1991,
+      "number": 3,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 154
+    },
+    {
+      "title": "Private Forests Act 1994",
+      "title_year": 1994,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 154
+    },
+    {
+      "title": "Professional Standards Act 2005",
+      "title_year": 2005,
+      "number": 24,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 154
+    },
+    {
+      "title": "Promissory Oaths Act 2015",
+      "title_year": 2015,
+      "number": 7,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 154
+    },
+    {
+      "title": "Property Agents and Land Transactions Act 2016",
+      "title_year": 2016,
+      "number": 58,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 154
+    },
+    {
+      "title": "Public Accounts Committee Act 1970",
+      "title_year": 1970,
+      "number": 54,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 155
+    },
+    {
+      "title": "Public Health Act 1997",
+      "title_year": 1997,
+      "number": 86,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 155
+    },
+    {
+      "title": "Public Interest Disclosures Act 2002",
+      "title_year": 2002,
+      "number": 16,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 156
+    },
+    {
+      "title": "Public Land (Administration and Forests) Act 1991",
+      "title_year": 1991,
+      "number": 42,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 156
+    },
+    {
+      "title": "Public Sector Superannuation Reform Act 2016",
+      "title_year": 2016,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 156
+    },
+    {
+      "title": "Public Trustee Act 1930",
+      "title_year": 1930,
+      "number": 61,
+      "regnal": "21 Geo. V",
+      "citation_year": null,
+      "pdf_page": 157
+    },
+    {
+      "title": "Public Works Committee Act 1914",
+      "title_year": 1914,
+      "number": 32,
+      "regnal": "5 Geo. V",
+      "citation_year": null,
+      "pdf_page": 157
+    },
+    {
+      "title": "Public Works Committee Amendment Act 2009",
+      "title_year": 2009,
+      "number": 21,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 158
+    },
+    {
+      "title": "Pulp Mill Assessment Act 2007",
+      "title_year": 2007,
+      "number": 4,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 158
+    },
+    {
+      "title": "Racing Regulation and Integrity Act 2024",
+      "title_year": 2024,
+      "number": 16,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 158
+    },
+    {
+      "title": "Racing (Tasracing Pty Ltd) Act 2009",
+      "title_year": 2009,
+      "number": 30,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 158
+    },
+    {
+      "title": "Radiation Protection Act 2005",
+      "title_year": 2005,
+      "number": 48,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 159
+    },
+    {
+      "title": "Rail Company Act 2009",
+      "title_year": 2009,
+      "number": 46,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 159
+    },
+    {
+      "title": "Rail Infrastructure Act 2007",
+      "title_year": 2007,
+      "number": 36,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 159
+    },
+    {
+      "title": "Rail Safety National Law (Tasmania) Act 2012",
+      "title_year": 2012,
+      "number": 38,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 160
+    },
+    {
+      "title": "Ralphs Bay Conservation Area (Clarification) Act 2006",
+      "title_year": 2006,
+      "number": 14,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 160
+    },
+    {
+      "title": "Records of Offences (Access) Act 1981",
+      "title_year": 1981,
+      "number": 61,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 160
+    },
+    {
+      "title": "Referendum Procedures Act 2004",
+      "title_year": 2004,
+      "number": 52,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 160
+    },
+    {
+      "title": "Regional Forest Agreement (Land Classification) Act 1998",
+      "title_year": 1998,
+      "number": 45,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 161
+    },
+    {
+      "title": "Registration of Deeds Act 1935",
+      "title_year": 1935,
+      "number": 24,
+      "regnal": "26 Geo. V",
+      "citation_year": null,
+      "pdf_page": 161
+    },
+    {
+      "title": "Registration to Work with Vulnerable People Act 2013",
+      "title_year": 2013,
+      "number": 65,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 161
+    },
+    {
+      "title": "Relationships Act 2003",
+      "title_year": 2003,
+      "number": 44,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 162
+    },
+    {
+      "title": "Removal of Fortifications Act 2017",
+      "title_year": 2017,
+      "number": 31,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 162
+    },
+    {
+      "title": "Reproductive Health (Access to Terminations) Act 2013",
+      "title_year": 2013,
+      "number": 72,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 162
+    },
+    {
+      "title": "Residential Building Work Contracts and Dispute Resolution Act 2016",
+      "title_year": 2016,
+      "number": 32,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 162
+    },
+    {
+      "title": "Residential Tenancy Act 1997",
+      "title_year": 1997,
+      "number": 82,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 163
+    },
+    {
+      "title": "Resource Planning and Development Commission Amendment Act 2000",
+      "title_year": 2000,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 164
+    },
+    {
+      "title": "Resource Planning and Development Commission Legislation (Miscellaneous Amendments) Act 2009",
+      "title_year": 2009,
+      "number": 28,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 164
+    },
+    {
+      "title": "Restraint Orders Act 2019",
+      "title_year": 2019,
+      "number": 47,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 164
+    },
+    {
+      "title": "Retail Leases Act 2022",
+      "title_year": 2022,
+      "number": 39,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 164
+    },
+    {
+      "title": "Retirement Villages Act 2004",
+      "title_year": 2004,
+      "number": 50,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 164
+    },
+    {
+      "title": "Right to Information Act 2009",
+      "title_year": 2009,
+      "number": 70,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 164
+    },
+    {
+      "title": "Right to Information (Consequential and Transitional) Act 2009",
+      "title_year": 2009,
+      "number": 54,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 165
+    },
+    {
+      "title": "Road Safety (Alcohol and Drugs) Act 1970",
+      "title_year": 1970,
+      "number": 77,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 165
+    },
+    {
+      "title": "Roads and Jetties Act 1935",
+      "title_year": 1935,
+      "number": 82,
+      "regnal": "26 Geo. V",
+      "citation_year": null,
+      "pdf_page": 165
+    },
+    {
+      "title": "Roman Catholic Church Property Act 1932",
+      "title_year": 1932,
+      "number": 51,
+      "regnal": "23 Geo. V",
+      "citation_year": null,
+      "pdf_page": 171
+    },
+    {
+      "title": "Rosetta Landslip Act 1992",
+      "title_year": 1992,
+      "number": 48,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 171
+    },
+    {
+      "title": "Royal Derwent Hospital (Sale of Land) Act 1995",
+      "title_year": 1995,
+      "number": 10,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 171
+    },
+    {
+      "title": "Royal Society Act 1911",
+      "title_year": 1911,
+      "number": 47,
+      "regnal": "2 Geo. V",
+      "citation_year": null,
+      "pdf_page": 172
+    },
+    {
+      "title": "Royal Tasmanian Botanical Gardens Act 2002",
+      "title_year": 2002,
+      "number": 58,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 172
+    },
+    {
+      "title": "Rules Publication Act 1953",
+      "title_year": 1953,
+      "number": 50,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 172
+    },
+    {
+      "title": "Rural Adjustment Act 1995",
+      "title_year": 1995,
+      "number": 36,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 172
+    },
+    {
+      "title": "Sale of Goods (Vienna Convention) Act 1987",
+      "title_year": 1987,
+      "number": 8,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 173
+    },
+    {
+      "title": "Salvation Army (Tasmania) Property Trust Act 1930",
+      "title_year": 1930,
+      "number": 48,
+      "regnal": "21 Geo. V",
+      "citation_year": null,
+      "pdf_page": 173
+    },
+    {
+      "title": "Sea-Carriage Documents Act 1997",
+      "title_year": 1997,
+      "number": 5,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 173
+    },
+    {
+      "title": "Search Warrants Act 1997",
+      "title_year": 1997,
+      "number": 34,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 173
+    },
+    {
+      "title": "Second-hand Dealers and Pawnbrokers Act 1994",
+      "title_year": 1994,
+      "number": 95,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 173
+    },
+    {
+      "title": "Securities Industry (Application of Laws) Act 1981",
+      "title_year": 1981,
+      "number": 29,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 174
+    },
+    {
+      "title": "Security and Investigations Agents Act 2002",
+      "title_year": 2002,
+      "number": 19,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 174
+    },
+    {
+      "title": "Security-sensitive Dangerous Substances Act 2005",
+      "title_year": 2005,
+      "number": 31,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 175
+    },
+    {
+      "title": "Self’s Point Land Act 1951",
+      "title_year": 1951,
+      "number": 32,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 175
+    },
+    {
+      "title": "Senate Elections Act 1935",
+      "title_year": 1935,
+      "number": 3,
+      "regnal": "26 Geo. V",
+      "citation_year": null,
+      "pdf_page": 175
+    },
+    {
+      "title": "Sentencing Act 1997",
+      "title_year": 1997,
+      "number": 59,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 175
+    },
+    {
+      "title": "Settled Land Act 1911",
+      "title_year": 1911,
+      "number": 33,
+      "regnal": "2 Geo. V",
+      "citation_year": null,
+      "pdf_page": 176
+    },
+    {
+      "title": "Sex Industry Offences Act 2005",
+      "title_year": 2005,
+      "number": 42,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 176
+    },
+    {
+      "title": "Shop Trading Hours Act 1984",
+      "title_year": 1984,
+      "number": 61,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 177
+    },
+    {
+      "title": "Short Stay Accommodation Act 2019",
+      "title_year": 2019,
+      "number": 12,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 177
+    },
+    {
+      "title": "Solicitor-General Act 1983",
+      "title_year": 1983,
+      "number": 13,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 177
+    },
+    {
+      "title": "Stadiums Tasmania Act 2022",
+      "title_year": 2022,
+      "number": 7,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 177
+    },
+    {
+      "title": "Standard Time Amendment (Co-ordinated Universal Time) Act 2005",
+      "title_year": 2005,
+      "number": 38,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 178
+    },
+    {
+      "title": "State Coastal Policy Validation Act 2003",
+      "title_year": 2003,
+      "number": 7,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 178
+    },
+    {
+      "title": "State Grants Commission Act 1976",
+      "title_year": 1976,
+      "number": 40,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 178
+    },
+    {
+      "title": "State Policies and Projects Act 1993",
+      "title_year": 1993,
+      "number": 65,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 178
+    },
+    {
+      "title": "State Policies and Projects (Validation of Actions) Act 2001",
+      "title_year": 2001,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 179
+    },
+    {
+      "title": "State Service Act 2000",
+      "title_year": 2000,
+      "number": 85,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 179
+    },
+    {
+      "title": "State Service (Savings and Transitional Provisions) Act 2000",
+      "title_year": 2000,
+      "number": 87,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 180
+    },
+    {
+      "title": "Status of Children Act 1974",
+      "title_year": 1974,
+      "number": 36,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 180
+    },
+    {
+      "title": "Statutory Appointments (Validation) Act 2016",
+      "title_year": 2016,
+      "number": 44,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 180
+    },
+    {
+      "title": "Statutory Authorities Act 1962",
+      "title_year": 1962,
+      "number": 69,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 180
+    },
+    {
+      "title": "Statutory Authorities (Protection from Liability of Members) Act 1993",
+      "title_year": 1993,
+      "number": 76,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 180
+    },
+    {
+      "title": "Statutory Holidays Act 2000",
+      "title_year": 2000,
+      "number": 96,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 180
+    },
+    {
+      "title": "Stolen Generations of Aboriginal Children Act 2006",
+      "title_year": 2006,
+      "number": 34,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 181
+    },
+    {
+      "title": "Strata Titles Act 1998",
+      "title_year": 1998,
+      "number": 17,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 181
+    },
+    {
+      "title": "Strategic Infrastructure Corridors (Strategic and Recreational Use) Act 2016",
+      "title_year": 2016,
+      "number": 50,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 181
+    },
+    {
+      "title": "Subordinate Legislation Act 1992",
+      "title_year": 1992,
+      "number": 30,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 182
+    },
+    {
+      "title": "Subordinate Legislation Committee Act 1969",
+      "title_year": 1969,
+      "number": 44,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 182
+    },
+    {
+      "title": "Succession to the Crown (Request) Act 2013",
+      "title_year": 2013,
+      "number": 33,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 183
+    },
+    {
+      "title": "Sullivans Cove Waterfront Authority (Repeal) Act 2011",
+      "title_year": 2011,
+      "number": 20,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 183
+    },
+    {
+      "title": "Supply Act (No. 1) 2024",
+      "title_year": 2024,
+      "number": 2,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 183
+    },
+    {
+      "title": "Supply Act (No. 2) 2024",
+      "title_year": 2024,
+      "number": 3,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 183
+    },
+    {
+      "title": "Supply Act (No. 1) 2025",
+      "title_year": 2025,
+      "number": 16,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 183
+    },
+    {
+      "title": "Supply Act (No. 2) 2025",
+      "title_year": 2025,
+      "number": 15,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 183
+    },
+    {
+      "title": "Supreme Court Act 1959",
+      "title_year": 1959,
+      "number": 41,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 184
+    },
+    {
+      "title": "Supreme Court Civil Procedure Act 1932",
+      "title_year": 1932,
+      "number": 58,
+      "regnal": "23 Geo. V",
+      "citation_year": null,
+      "pdf_page": 184
+    },
+    {
+      "title": "Surrogacy Act 2012",
+      "title_year": 2012,
+      "number": 34,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 185
+    },
+    {
+      "title": "Surveyors Act 2002",
+      "title_year": 2002,
+      "number": 36,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 186
+    },
+    {
+      "title": "Syme Trusts Act 1989",
+      "title_year": 1989,
+      "number": 48,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 186
+    },
+    {
+      "title": "Tamar Valley Power Station Act 2008",
+      "title_year": 2008,
+      "number": 29,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 186
+    },
+    {
+      "title": "Tasmanian Assessment, Standards and Certification Act 2003",
+      "title_year": 2003,
+      "number": 62,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 186
+    },
+    {
+      "title": "Tasmanian Beef Industry (Research and Development) Trust Act 1990",
+      "title_year": 1990,
+      "number": 14,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 187
+    },
+    {
+      "title": "Tasmanian Civil and Administrative Tribunal Act 2020",
+      "title_year": 2020,
+      "number": 24,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 187
+    },
+    {
+      "title": "Tasmanian Community Fund Act 2005",
+      "title_year": 2005,
+      "number": 80,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 187
+    },
+    {
+      "title": "Tasmanian Development Act 1983",
+      "title_year": 1983,
+      "number": 84,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 188
+    },
+    {
+      "title": "Tasmanian Early Years Foundation (Winding-up) Act 2016",
+      "title_year": 2016,
+      "number": 35,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 188
+    },
+    {
+      "title": "Tasmanian Government Officers’ Salaries Attachment Act 1927",
+      "title_year": 1927,
+      "number": 52,
+      "regnal": "18 Geo. V",
+      "citation_year": null,
+      "pdf_page": 188
+    },
+    {
+      "title": "Tasmanian Health Service Act 2018",
+      "title_year": 2018,
+      "number": 1,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 188
+    },
+    {
+      "title": "Tasmanian Museum and Art Gallery Act 2017",
+      "title_year": 2017,
+      "number": 40,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 189
+    },
+    {
+      "title": "Tasmanian Planning Commission Act 1997",
+      "title_year": 1997,
+      "number": 85,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 189
+    },
+    {
+      "title": "Tasmanian Ports Corporation Act 2005",
+      "title_year": 2005,
+      "number": 41,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 189
+    },
+    {
+      "title": "Tasmanian Public Finance Corporation Act 1985",
+      "title_year": 1985,
+      "number": 59,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 189
+    },
+    {
+      "title": "TasTAFE (Skills and Training Business) Act 2021",
+      "title_year": 2021,
+      "number": 32,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 189
+    },
+    {
+      "title": "Taxation Administration Act 1997",
+      "title_year": 1997,
+      "number": 74,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 189
+    },
+    {
+      "title": "Taxi and Hire Vehicle Industries Act 2008",
+      "title_year": 2008,
+      "number": 30,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 190
+    },
+    {
+      "title": "Teachers Registration Act 2000",
+      "title_year": 2000,
+      "number": 98,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 190
+    },
+    {
+      "title": "Telecommunications (Interception) Tasmania Act 1999",
+      "title_year": 1999,
+      "number": 36,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 191
+    },
+    {
+      "title": "Terrorism (Commonwealth Powers) Act 2002",
+      "title_year": 2002,
+      "number": 68,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 191
+    },
+    {
+      "title": "Terrorism (Preventative Detention) Act 2005",
+      "title_year": 2005,
+      "number": 71,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 191
+    },
+    {
+      "title": "Testator’s Family Maintenance Act 1912",
+      "title_year": 1912,
+      "number": 7,
+      "regnal": "3 Geo. V",
+      "citation_year": null,
+      "pdf_page": 191
+    },
+    {
+      "title": "Theatre Royal Management Act 1986",
+      "title_year": 1986,
+      "number": 17,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 191
+    },
+    {
+      "title": "Theatre Royal Precinct Redevelopment Act 2016",
+      "title_year": 2016,
+      "number": 10,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 191
+    },
+    {
+      "title": "Therapeutic Goods Act 2001",
+      "title_year": 2001,
+      "number": 97,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 192
+    },
+    {
+      "title": "Threatened Species Protection Act 1995",
+      "title_year": 1995,
+      "number": 83,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 192
+    },
+    {
+      "title": "Timber Promotion Act 1970",
+      "title_year": 1970,
+      "number": 58,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 192
+    },
+    {
+      "title": "TOTE Tasmania (Sale) Act 2009",
+      "title_year": 2009,
+      "number": 8,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 193
+    },
+    {
+      "title": "Tourism Tasmania Act 1996",
+      "title_year": 1996,
+      "number": 57,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 193
+    },
+    {
+      "title": "Traffic Act 1925",
+      "title_year": 1925,
+      "number": 38,
+      "regnal": "16 Geo. V",
+      "citation_year": null,
+      "pdf_page": 193
+    },
+    {
+      "title": "Training and Workforce Development Act 2013",
+      "title_year": 2013,
+      "number": 9,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 195
+    },
+    {
+      "title": "Training and Workforce Development (Transitional Provisions) Act 2013",
+      "title_year": 2013,
+      "number": 10,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 195
+    },
+    {
+      "title": "Transport Act 1981",
+      "title_year": 1981,
+      "number": 20,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 195
+    },
+    {
+      "title": "Trans-Tasman Mutual Recognition (Tasmania) Act 2003",
+      "title_year": 2003,
+      "number": 60,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 195
+    },
+    {
+      "title": "Treasury (Borrowing) Act 2016",
+      "title_year": 2016,
+      "number": 18,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 196
+    },
+    {
+      "title": "Trustee Companies Act 1953",
+      "title_year": 1953,
+      "number": 72,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 196
+    },
+    {
+      "title": "Tsuneichi Fujii Fellowship Trust (Winding-up) Act 2008",
+      "title_year": 2008,
+      "number": 4,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 197
+    },
+    {
+      "title": "TT-Line Arrangements Act 1993",
+      "title_year": 1993,
+      "number": 39,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 197
+    },
+    {
+      "title": "TT-Line Gaming Act 1993",
+      "title_year": 1993,
+      "number": 32,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 197
+    },
+    {
+      "title": "TT-Line Vessel Replacement Fund Act 2017",
+      "title_year": 2017,
+      "number": 11,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 197
+    },
+    {
+      "title": "Unauthorized Documents Act 1986",
+      "title_year": 1986,
+      "number": 90,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 197
+    },
+    {
+      "title": "Unclaimed Money Act 2015",
+      "title_year": 2015,
+      "number": 40,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 198
+    },
+    {
+      "title": "Uniting Church in Australia Act 1977",
+      "title_year": 1977,
+      "number": 38,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 198
+    },
+    {
+      "title": "University of Tasmania Act 1992",
+      "title_year": 1992,
+      "number": 51,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 198
+    },
+    {
+      "title": "Urban Drainage Act 2013",
+      "title_year": 2013,
+      "number": 71,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 198
+    },
+    {
+      "title": "Validation (State Coastal Policy) Act 2024",
+      "title_year": 2024,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 199
+    },
+    {
+      "title": "Valuation of Land Act 2001",
+      "title_year": 2001,
+      "number": 102,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 199
+    },
+    {
+      "title": "Variation of Trusts Act 1994",
+      "title_year": 1994,
+      "number": 52,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 199
+    },
+    {
+      "title": "Vehicle and Traffic Act 1999",
+      "title_year": 1999,
+      "number": 70,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 199
+    },
+    {
+      "title": "Vehicle and Traffic Amendment (Heavy Vehicle Charges) Act 2012",
+      "title_year": 2012,
+      "number": 35,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 201
+    },
+    {
+      "title": "Vehicle and Traffic (Transitional and Consequential) Act 1999",
+      "title_year": 1999,
+      "number": 90,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 201
+    },
+    {
+      "title": "Veterinary Surgeons Act 1987",
+      "title_year": 1987,
+      "number": 104,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 201
+    },
+    {
+      "title": "Vexatious Proceedings Act 2011",
+      "title_year": 2011,
+      "number": 31,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 202
+    },
+    {
+      "title": "Victims of Crime Assistance Act 1976",
+      "title_year": 1976,
+      "number": 32,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 202
+    },
+    {
+      "title": "Victims of Crime Compensation Act 1994",
+      "title_year": 1994,
+      "number": 89,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 202
+    },
+    {
+      "title": "Vocational Education and Training (Commonwealth Powers) Act 2011",
+      "title_year": 2011,
+      "number": 50,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 202
+    },
+    {
+      "title": "War Service Land Settlement Act 1950",
+      "title_year": 1950,
+      "number": 82,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 202
+    },
+    {
+      "title": "Waste and Resource Recovery Act 2022",
+      "title_year": 2022,
+      "number": 6,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 203
+    },
+    {
+      "title": "Water and Sewerage Corporation Act 2012",
+      "title_year": 2012,
+      "number": 51,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 203
+    },
+    {
+      "title": "Water and Sewerage Industry Act 2008",
+      "title_year": 2008,
+      "number": 13,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 203
+    },
+    {
+      "title": "Water and Sewerage Industry (Community Service Obligation) Act 2009",
+      "title_year": 2009,
+      "number": 41,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 204
+    },
+    {
+      "title": "Water and Sewerage Industry (Consequential and Transitional) Act 2008",
+      "title_year": 2008,
+      "number": 52,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 204
+    },
+    {
+      "title": "Water and Sewerage Legislation (Miscellaneous Amendments) Act 2009",
+      "title_year": 2009,
+      "number": 24,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 205
+    },
+    {
+      "title": "Water Efficiency Labelling and Standards Act 2013",
+      "title_year": 2013,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 205
+    },
+    {
+      "title": "Water Management Act 1999",
+      "title_year": 1999,
+      "number": 45,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 205
+    },
+    {
+      "title": "Waterworks Clauses Act 1952",
+      "title_year": 1952,
+      "number": 86,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 206
+    },
+    {
+      "title": "Wellington Park Act 1993",
+      "title_year": 1993,
+      "number": 59,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 206
+    },
+    {
+      "title": "Whales Protection Act 1988",
+      "title_year": 1988,
+      "number": 58,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 207
+    },
+    {
+      "title": "Wills Act 2008",
+      "title_year": 2008,
+      "number": 58,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 207
+    },
+    {
+      "title": "Witness (Identity Protection) Act 2006",
+      "title_year": 2006,
+      "number": 24,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 207
+    },
+    {
+      "title": "Witness Protection Act 2000",
+      "title_year": 2000,
+      "number": 26,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 207
+    },
+    {
+      "title": "Work Health and Safety Act 2012",
+      "title_year": 2012,
+      "number": 1,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 208
+    },
+    {
+      "title": "Workers’ (Occupational Diseases) Relief Fund Act 1954",
+      "title_year": 1954,
+      "number": 45,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 208
+    },
+    {
+      "title": "Workers Rehabilitation and Compensation Act 1988",
+      "title_year": 1988,
+      "number": 4,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 208
+    },
+    {
+      "title": "Wrongs Act 1954",
+      "title_year": 1954,
+      "number": 14,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 209
+    },
+    {
+      "title": "Youth Justice Act 1997",
+      "title_year": 1997,
+      "number": 81,
+      "regnal": null,
+      "citation_year": null,
+      "pdf_page": 209
+    }
+  ]
+}

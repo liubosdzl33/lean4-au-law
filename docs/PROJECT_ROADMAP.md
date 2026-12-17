@@ -114,9 +114,10 @@ rows; see [`QUEENSLAND_INVENTORY.md`](QUEENSLAND_INVENTORY.md). Western
 Australia has a partial metadata-only capture of 812 Act IDs and 767
 subsidiary-legislation IDs from two matching A–Z captures; 178 repeated-ID
 rows are preserved, including 160 IDs with multiple displayed titles. See
-[`WESTERN_AUSTRALIA_INVENTORY.md`](WESTERN_AUSTRALIA_INVENTORY.md). Four state
-and territory jurisdictions have no catalogue yet. All eight still need full
-inventory audits. See
+[`WESTERN_AUSTRALIA_INVENTORY.md`](WESTERN_AUSTRALIA_INVENTORY.md). Tasmania
+has 590 numbered Act headings extracted from its 1 September 2026 index; see
+[`TASMANIA_INVENTORY.md`](TASMANIA_INVENTORY.md). Three state and territory
+jurisdictions have no catalogue yet. All eight still need full inventory audits. See
 [`COMPLETION_ESTIMATE.md`](COMPLETION_ESTIMATE.md) for measured limits and
 conditional scale scenarios.
 
@@ -145,8 +146,8 @@ All eight Federal
 Register collections now have independently reconciled metadata snapshots,
 covering 51,697 distinct in-force title IDs from 51,705 raw API rows. All eight
 state and territory jurisdictions still need full inventory audits: Victoria,
-South Australia, Queensland, and Western Australia have partial metadata
-catalogues, and the other four are uncatalogued. A source-pinned South Australian Criminal Law Consolidation Act
+South Australia, Queensland, Western Australia and Tasmania have partial
+metadata catalogues, and the other three are uncatalogued. A source-pinned South Australian Criminal Law Consolidation Act
 1935 pilot for sections 15(1)-(5) and 15A(1)-(5), 15C's application to both
 complete-defence routes, and 15D(1)-(4) and 15E(1)-(4) builds in Lean. It
 leaves family-violence evidence rules and most of the Act outside the model.

@@ -30,7 +30,8 @@ The discrepancies concern candidate encodings under supplied bindings.
 
 The [campaign plan](../reports/asic_C2026C00504_segment_plan.json) identifies
 584 extracted segments across 573 provisions. The plan does not establish
-legal fidelity.
+legal fidelity. The [first local draft](../reports/asic_C2026C00504_first_draft.jsonl)
+passed its structural and Lean checks and remains unreviewed.
 
 ```sh
 lake build

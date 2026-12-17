@@ -6962,6 +6962,468 @@ theorem mig_status_ex_citizen_class_properties_depends_on_permitsReentry :
 theorem mig_status_ex_citizen_class_properties_rejecting_assignment :
     mig_status_ex_citizen_class_properties false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Regulations may restrict grants to specified circumstances; meeting this gate alone does not grant a visa.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 40 Circumstances for granting visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: f1135a9dc7670b35b3827ac61285cbfe931e7bc6a0b6a6e6fa268ba6bd2fb768. -/
+def mig_travel_grant_restriction (regulationRestricts visaWithinScope specifiedCircumstancesMet : Bool) : Bool :=
+  (regulationRestricts && visaWithinScope && specifiedCircumstancesMet)
+theorem mig_travel_grant_restriction_satisfying_assignment :
+    mig_travel_grant_restriction true true true = true := rfl
+theorem mig_travel_grant_restriction_depends_on_regulationRestricts :
+    (mig_travel_grant_restriction false true true = false) ∧
+      mig_travel_grant_restriction true true true = true := by constructor <;> rfl
+theorem mig_travel_grant_restriction_depends_on_visaWithinScope :
+    (mig_travel_grant_restriction true false true = false) ∧
+      mig_travel_grant_restriction true true true = true := by constructor <;> rfl
+theorem mig_travel_grant_restriction_depends_on_specifiedCircumstancesMet :
+    (mig_travel_grant_restriction true true false = false) ∧
+      mig_travel_grant_restriction true true true = true := by constructor <;> rfl
+theorem mig_travel_grant_restriction_rejecting_assignment :
+    mig_travel_grant_restriction false false false = false := rfl
+
+/- Reviewed on 2026-12-18. These are non-exhaustive examples of circumstances at the time of grant.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 40 Circumstances for granting visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: f1135a9dc7670b35b3827ac61285cbfe931e7bc6a0b6a6e6fa268ba6bd2fb768. -/
+def mig_travel_circumstance_examples (outsideAustralia inClearance refusedClearance subsequentlyCleared inMigrationZone clearedOnLastEntry bypassedOnLastEntry : Bool) : Bool :=
+  (outsideAustralia || inClearance || (refusedClearance && (!subsequentlyCleared)) || (inMigrationZone && (clearedOnLastEntry || (bypassedOnLastEntry && (!subsequentlyCleared)))))
+theorem mig_travel_circumstance_examples_satisfying_assignment :
+    mig_travel_circumstance_examples false false false false true false true = true := rfl
+theorem mig_travel_circumstance_examples_depends_on_outsideAustralia :
+    (mig_travel_circumstance_examples false false false false false false false = false) ∧
+      mig_travel_circumstance_examples true false false false false false false = true := by constructor <;> rfl
+theorem mig_travel_circumstance_examples_depends_on_inClearance :
+    (mig_travel_circumstance_examples false false false false false false false = false) ∧
+      mig_travel_circumstance_examples false true false false false false false = true := by constructor <;> rfl
+theorem mig_travel_circumstance_examples_depends_on_refusedClearance :
+    (mig_travel_circumstance_examples false false false false false false false = false) ∧
+      mig_travel_circumstance_examples false false true false false false false = true := by constructor <;> rfl
+theorem mig_travel_circumstance_examples_depends_on_subsequentlyCleared :
+    (mig_travel_circumstance_examples false false false false true false true = true) ∧
+      mig_travel_circumstance_examples false false false true true false true = false := by constructor <;> rfl
+theorem mig_travel_circumstance_examples_depends_on_inMigrationZone :
+    (mig_travel_circumstance_examples false false false false false false true = false) ∧
+      mig_travel_circumstance_examples false false false false true false true = true := by constructor <;> rfl
+theorem mig_travel_circumstance_examples_depends_on_clearedOnLastEntry :
+    (mig_travel_circumstance_examples false false false false true false false = false) ∧
+      mig_travel_circumstance_examples false false false false true true false = true := by constructor <;> rfl
+theorem mig_travel_circumstance_examples_depends_on_bypassedOnLastEntry :
+    (mig_travel_circumstance_examples false false false false true false false = false) ∧
+      mig_travel_circumstance_examples false false false false true false true = true := by constructor <;> rfl
+theorem mig_travel_circumstance_examples_rejecting_assignment :
+    mig_travel_circumstance_examples false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Compliance with a section 257A personal-identifier requirement may be a specified circumstance.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 40 Circumstances for granting visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: f1135a9dc7670b35b3827ac61285cbfe931e7bc6a0b6a6e6fa268ba6bd2fb768. -/
+def mig_travel_identifier_circumstance (requirementUnder257A compliedWithRequirement : Bool) : Bool :=
+  (requirementUnder257A && compliedWithRequirement)
+theorem mig_travel_identifier_circumstance_satisfying_assignment :
+    mig_travel_identifier_circumstance true true = true := rfl
+theorem mig_travel_identifier_circumstance_depends_on_requirementUnder257A :
+    (mig_travel_identifier_circumstance false true = false) ∧
+      mig_travel_identifier_circumstance true true = true := by constructor <;> rfl
+theorem mig_travel_identifier_circumstance_depends_on_compliedWithRequirement :
+    (mig_travel_identifier_circumstance true false = false) ∧
+      mig_travel_identifier_circumstance true true = true := by constructor <;> rfl
+theorem mig_travel_identifier_circumstance_rejecting_assignment :
+    mig_travel_identifier_circumstance false false = false := rfl
+
+/- Reviewed on 2026-12-18. Regulations may subject visas within their scope to specified conditions.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09. -/
+def mig_travel_regulatory_condition (regulationSpecifiesCondition visaWithinScope : Bool) : Bool :=
+  (regulationSpecifiesCondition && visaWithinScope)
+theorem mig_travel_regulatory_condition_satisfying_assignment :
+    mig_travel_regulatory_condition true true = true := rfl
+theorem mig_travel_regulatory_condition_depends_on_regulationSpecifiesCondition :
+    (mig_travel_regulatory_condition false true = false) ∧
+      mig_travel_regulatory_condition true true = true := by constructor <;> rfl
+theorem mig_travel_regulatory_condition_depends_on_visaWithinScope :
+    (mig_travel_regulatory_condition true false = false) ∧
+      mig_travel_regulatory_condition true true = true := by constructor <;> rfl
+theorem mig_travel_regulatory_condition_rejecting_assignment :
+    mig_travel_regulatory_condition false false = false := rfl
+
+/- Reviewed on 2026-12-18. The paragraph 2(a) condition blocks a further substantive visa while in Australia, except the stated categories, while the condition applies.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09. -/
+def mig_travel_further_visa_condition (conditionAttached enteredAustralia remainsInAustralia seekingSubstantiveVisa protectionVisa specifiedTemporaryVisa : Bool) : Bool :=
+  (conditionAttached && enteredAustralia && remainsInAustralia && seekingSubstantiveVisa && (!protectionVisa) && (!specifiedTemporaryVisa))
+theorem mig_travel_further_visa_condition_satisfying_assignment :
+    mig_travel_further_visa_condition true true true true false false = true := rfl
+theorem mig_travel_further_visa_condition_depends_on_conditionAttached :
+    (mig_travel_further_visa_condition false true true true false false = false) ∧
+      mig_travel_further_visa_condition true true true true false false = true := by constructor <;> rfl
+theorem mig_travel_further_visa_condition_depends_on_enteredAustralia :
+    (mig_travel_further_visa_condition true false true true false false = false) ∧
+      mig_travel_further_visa_condition true true true true false false = true := by constructor <;> rfl
+theorem mig_travel_further_visa_condition_depends_on_remainsInAustralia :
+    (mig_travel_further_visa_condition true true false true false false = false) ∧
+      mig_travel_further_visa_condition true true true true false false = true := by constructor <;> rfl
+theorem mig_travel_further_visa_condition_depends_on_seekingSubstantiveVisa :
+    (mig_travel_further_visa_condition true true true false false false = false) ∧
+      mig_travel_further_visa_condition true true true true false false = true := by constructor <;> rfl
+theorem mig_travel_further_visa_condition_depends_on_protectionVisa :
+    (mig_travel_further_visa_condition true true true true false false = true) ∧
+      mig_travel_further_visa_condition true true true true true false = false := by constructor <;> rfl
+theorem mig_travel_further_visa_condition_depends_on_specifiedTemporaryVisa :
+    (mig_travel_further_visa_condition true true true true false false = true) ∧
+      mig_travel_further_visa_condition true true true true false true = false := by constructor <;> rfl
+theorem mig_travel_further_visa_condition_rejecting_assignment :
+    mig_travel_further_visa_condition false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Work conditions may restrict any work, work other than specified work, or a specified kind; these examples are not exhaustive.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09. -/
+def mig_travel_work_restriction (workConditionAttached anyWorkRestricted otherThanSpecifiedRestricted workSpecified specifiedKindRestricted workOfSpecifiedKind otherWorkRestrictionApplies : Bool) : Bool :=
+  (workConditionAttached && (anyWorkRestricted || (otherThanSpecifiedRestricted && (!workSpecified)) || (specifiedKindRestricted && workOfSpecifiedKind) || otherWorkRestrictionApplies))
+theorem mig_travel_work_restriction_satisfying_assignment :
+    mig_travel_work_restriction true false false false false false true = true := rfl
+theorem mig_travel_work_restriction_depends_on_workConditionAttached :
+    (mig_travel_work_restriction false false false false false false true = false) ∧
+      mig_travel_work_restriction true false false false false false true = true := by constructor <;> rfl
+theorem mig_travel_work_restriction_depends_on_anyWorkRestricted :
+    (mig_travel_work_restriction true false false false false false false = false) ∧
+      mig_travel_work_restriction true true false false false false false = true := by constructor <;> rfl
+theorem mig_travel_work_restriction_depends_on_otherThanSpecifiedRestricted :
+    (mig_travel_work_restriction true false false false false false false = false) ∧
+      mig_travel_work_restriction true false true false false false false = true := by constructor <;> rfl
+theorem mig_travel_work_restriction_depends_on_workSpecified :
+    (mig_travel_work_restriction true false true false false false false = true) ∧
+      mig_travel_work_restriction true false true true false false false = false := by constructor <;> rfl
+theorem mig_travel_work_restriction_depends_on_specifiedKindRestricted :
+    (mig_travel_work_restriction true false false false false true false = false) ∧
+      mig_travel_work_restriction true false false false true true false = true := by constructor <;> rfl
+theorem mig_travel_work_restriction_depends_on_workOfSpecifiedKind :
+    (mig_travel_work_restriction true false false false true false false = false) ∧
+      mig_travel_work_restriction true false false false true true false = true := by constructor <;> rfl
+theorem mig_travel_work_restriction_depends_on_otherWorkRestrictionApplies :
+    (mig_travel_work_restriction true false false false false false false = false) ∧
+      mig_travel_work_restriction true false false false false false true = true := by constructor <;> rfl
+theorem mig_travel_work_restriction_rejecting_assignment :
+    mig_travel_work_restriction false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Minister may waive the paragraph 2(a) condition in prescribed circumstances by writing.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09. -/
+def mig_travel_waiver (prescribedCircumstances ministerWaivesInWriting paragraphACondition underRegulations underSubsection3 : Bool) : Bool :=
+  (prescribedCircumstances && ministerWaivesInWriting && paragraphACondition && (underRegulations || underSubsection3))
+theorem mig_travel_waiver_satisfying_assignment :
+    mig_travel_waiver true true true false true = true := rfl
+theorem mig_travel_waiver_depends_on_prescribedCircumstances :
+    (mig_travel_waiver false true true false true = false) ∧
+      mig_travel_waiver true true true false true = true := by constructor <;> rfl
+theorem mig_travel_waiver_depends_on_ministerWaivesInWriting :
+    (mig_travel_waiver true false true false true = false) ∧
+      mig_travel_waiver true true true false true = true := by constructor <;> rfl
+theorem mig_travel_waiver_depends_on_paragraphACondition :
+    (mig_travel_waiver true true false false true = false) ∧
+      mig_travel_waiver true true true false true = true := by constructor <;> rfl
+theorem mig_travel_waiver_depends_on_underRegulations :
+    (mig_travel_waiver true true true false false = false) ∧
+      mig_travel_waiver true true true true false = true := by constructor <;> rfl
+theorem mig_travel_waiver_depends_on_underSubsection3 :
+    (mig_travel_waiver true true true false false = false) ∧
+      mig_travel_waiver true true true false true = true := by constructor <;> rfl
+theorem mig_travel_waiver_rejecting_assignment :
+    mig_travel_waiver false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A work permission cannot extend to offshore resources activity unless the visa is permanent or prescribed; other restrictions remain.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09. -/
+def mig_travel_offshore_gate (workConditionAllows permanentVisa prescribedVisa : Bool) : Bool :=
+  (workConditionAllows && (permanentVisa || prescribedVisa))
+theorem mig_travel_offshore_gate_satisfying_assignment :
+    mig_travel_offshore_gate true false true = true := rfl
+theorem mig_travel_offshore_gate_depends_on_workConditionAllows :
+    (mig_travel_offshore_gate false false true = false) ∧
+      mig_travel_offshore_gate true false true = true := by constructor <;> rfl
+theorem mig_travel_offshore_gate_depends_on_permanentVisa :
+    (mig_travel_offshore_gate true false false = false) ∧
+      mig_travel_offshore_gate true true false = true := by constructor <;> rfl
+theorem mig_travel_offshore_gate_depends_on_prescribedVisa :
+    (mig_travel_offshore_gate true false false = false) ∧
+      mig_travel_offshore_gate true false true = true := by constructor <;> rfl
+theorem mig_travel_offshore_gate_rejecting_assignment :
+    mig_travel_offshore_gate false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Participation or support may occur on an Australian resources installation or otherwise in the area under section 9A.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (2C).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09. -/
+def mig_travel_offshore_location (onAustralianInstallationInArea otherwiseInAreaUnder9A : Bool) : Bool :=
+  (onAustralianInstallationInArea || otherwiseInAreaUnder9A)
+theorem mig_travel_offshore_location_satisfying_assignment :
+    mig_travel_offshore_location false true = true := rfl
+theorem mig_travel_offshore_location_depends_on_onAustralianInstallationInArea :
+    (mig_travel_offshore_location false false = false) ∧
+      mig_travel_offshore_location true false = true := by constructor <;> rfl
+theorem mig_travel_offshore_location_depends_on_otherwiseInAreaUnder9A :
+    (mig_travel_offshore_location false false = false) ∧
+      mig_travel_offshore_location false true = true := by constructor <;> rfl
+theorem mig_travel_offshore_location_rejecting_assignment :
+    mig_travel_offshore_location false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Minister may specify additional conditions permitted by regulations.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09. -/
+def mig_travel_minister_condition (conditionPermittedByRegulations ministerSpecifies : Bool) : Bool :=
+  (conditionPermittedByRegulations && ministerSpecifies)
+theorem mig_travel_minister_condition_satisfying_assignment :
+    mig_travel_minister_condition true true = true := rfl
+theorem mig_travel_minister_condition_depends_on_conditionPermittedByRegulations :
+    (mig_travel_minister_condition false true = false) ∧
+      mig_travel_minister_condition true true = true := by constructor <;> rfl
+theorem mig_travel_minister_condition_depends_on_ministerSpecifies :
+    (mig_travel_minister_condition true false = false) ∧
+      mig_travel_minister_condition true true = true := by constructor <;> rfl
+theorem mig_travel_minister_condition_rejecting_assignment :
+    mig_travel_minister_condition false false = false := rfl
+
+/- Reviewed on 2026-12-18. A non-citizen must not travel without a visa in effect unless a listed exception applies.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf. -/
+def mig_travel_visa_requirement (nonCitizen travelsToAustralia visaInEffect traditionalException subsection2AException regulationPermission : Bool) : Bool :=
+  (nonCitizen && travelsToAustralia && (!visaInEffect) && (!traditionalException) && (!subsection2AException) && (!regulationPermission))
+theorem mig_travel_visa_requirement_satisfying_assignment :
+    mig_travel_visa_requirement true true false false false false = true := rfl
+theorem mig_travel_visa_requirement_depends_on_nonCitizen :
+    (mig_travel_visa_requirement false true false false false false = false) ∧
+      mig_travel_visa_requirement true true false false false false = true := by constructor <;> rfl
+theorem mig_travel_visa_requirement_depends_on_travelsToAustralia :
+    (mig_travel_visa_requirement true false false false false false = false) ∧
+      mig_travel_visa_requirement true true false false false false = true := by constructor <;> rfl
+theorem mig_travel_visa_requirement_depends_on_visaInEffect :
+    (mig_travel_visa_requirement true true false false false false = true) ∧
+      mig_travel_visa_requirement true true true false false false = false := by constructor <;> rfl
+theorem mig_travel_visa_requirement_depends_on_traditionalException :
+    (mig_travel_visa_requirement true true false false false false = true) ∧
+      mig_travel_visa_requirement true true false true false false = false := by constructor <;> rfl
+theorem mig_travel_visa_requirement_depends_on_subsection2AException :
+    (mig_travel_visa_requirement true true false false false false = true) ∧
+      mig_travel_visa_requirement true true false false true false = false := by constructor <;> rfl
+theorem mig_travel_visa_requirement_depends_on_regulationPermission :
+    (mig_travel_visa_requirement true true false false false false = true) ∧
+      mig_travel_visa_requirement true true false false false true = false := by constructor <;> rfl
+theorem mig_travel_visa_requirement_rejecting_assignment :
+    mig_travel_visa_requirement false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The requirement does not apply to an allowed inhabitant travelling to a protected area in connection with traditional activities.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf. -/
+def mig_travel_traditional_exception (allowedInhabitant travellingToProtectedArea traditionalConnection : Bool) : Bool :=
+  (allowedInhabitant && travellingToProtectedArea && traditionalConnection)
+theorem mig_travel_traditional_exception_satisfying_assignment :
+    mig_travel_traditional_exception true true true = true := rfl
+theorem mig_travel_traditional_exception_depends_on_allowedInhabitant :
+    (mig_travel_traditional_exception false true true = false) ∧
+      mig_travel_traditional_exception true true true = true := by constructor <;> rfl
+theorem mig_travel_traditional_exception_depends_on_travellingToProtectedArea :
+    (mig_travel_traditional_exception true false true = false) ∧
+      mig_travel_traditional_exception true true true = true := by constructor <;> rfl
+theorem mig_travel_traditional_exception_depends_on_traditionalConnection :
+    (mig_travel_traditional_exception true true false = false) ∧
+      mig_travel_traditional_exception true true true = true := by constructor <;> rfl
+theorem mig_travel_traditional_exception_rejecting_assignment :
+    mig_travel_traditional_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A New Zealand citizen holding and producing an in-force New Zealand passport is excepted from subsection 1.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf. -/
+def mig_travel_nz_exception (newZealandCitizen holdsNZPassport producesNZPassport passportInForce : Bool) : Bool :=
+  (newZealandCitizen && holdsNZPassport && producesNZPassport && passportInForce)
+theorem mig_travel_nz_exception_satisfying_assignment :
+    mig_travel_nz_exception true true true true = true := rfl
+theorem mig_travel_nz_exception_depends_on_newZealandCitizen :
+    (mig_travel_nz_exception false true true true = false) ∧
+      mig_travel_nz_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_nz_exception_depends_on_holdsNZPassport :
+    (mig_travel_nz_exception true false true true = false) ∧
+      mig_travel_nz_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_nz_exception_depends_on_producesNZPassport :
+    (mig_travel_nz_exception true true false true = false) ∧
+      mig_travel_nz_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_nz_exception_depends_on_passportInForce :
+    (mig_travel_nz_exception true true true false = false) ∧
+      mig_travel_nz_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_nz_exception_rejecting_assignment :
+    mig_travel_nz_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 2A(c) covers the specified brought persons who would be unlawful in the migration zone.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf. -/
+def mig_travel_brought_exception (broughtUnder245F9 broughtUnderMPA7 broughtUnderMPA8 wouldBeUnlawfulInZone : Bool) : Bool :=
+  ((broughtUnder245F9 || broughtUnderMPA7 || broughtUnderMPA8) && wouldBeUnlawfulInZone)
+theorem mig_travel_brought_exception_satisfying_assignment :
+    mig_travel_brought_exception false false true true = true := rfl
+theorem mig_travel_brought_exception_depends_on_broughtUnder245F9 :
+    (mig_travel_brought_exception false false false true = false) ∧
+      mig_travel_brought_exception true false false true = true := by constructor <;> rfl
+theorem mig_travel_brought_exception_depends_on_broughtUnderMPA7 :
+    (mig_travel_brought_exception false false false true = false) ∧
+      mig_travel_brought_exception false true false true = true := by constructor <;> rfl
+theorem mig_travel_brought_exception_depends_on_broughtUnderMPA8 :
+    (mig_travel_brought_exception false false false true = false) ∧
+      mig_travel_brought_exception false false true true = true := by constructor <;> rfl
+theorem mig_travel_brought_exception_depends_on_wouldBeUnlawfulInZone :
+    (mig_travel_brought_exception false false true false = false) ∧
+      mig_travel_brought_exception false false true true = true := by constructor <;> rfl
+theorem mig_travel_brought_exception_rejecting_assignment :
+    mig_travel_brought_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 2A(ca) covers a person brought to Australia under section 198B.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf. -/
+def mig_travel_198b_exception (broughtUnder198B : Bool) : Bool :=
+  broughtUnder198B
+theorem mig_travel_198b_exception_satisfying_assignment :
+    mig_travel_198b_exception true = true := rfl
+theorem mig_travel_198b_exception_depends_on_broughtUnder198B :
+    (mig_travel_198b_exception false = false) ∧
+      mig_travel_198b_exception true = true := by constructor <;> rfl
+theorem mig_travel_198b_exception_rejecting_assignment :
+    mig_travel_198b_exception false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 2A(d) requires an uncompleted removal, direct resulting travel and hypothetical unlawful status.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf. -/
+def mig_travel_failed_removal_exception (attemptUnder198 removalNotCompleted travelDirectResult wouldBeUnlawfulInZone : Bool) : Bool :=
+  (attemptUnder198 && removalNotCompleted && travelDirectResult && wouldBeUnlawfulInZone)
+theorem mig_travel_failed_removal_exception_satisfying_assignment :
+    mig_travel_failed_removal_exception true true true true = true := rfl
+theorem mig_travel_failed_removal_exception_depends_on_attemptUnder198 :
+    (mig_travel_failed_removal_exception false true true true = false) ∧
+      mig_travel_failed_removal_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_failed_removal_exception_depends_on_removalNotCompleted :
+    (mig_travel_failed_removal_exception true false true true = false) ∧
+      mig_travel_failed_removal_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_failed_removal_exception_depends_on_travelDirectResult :
+    (mig_travel_failed_removal_exception true true false true = false) ∧
+      mig_travel_failed_removal_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_failed_removal_exception_depends_on_wouldBeUnlawfulInZone :
+    (mig_travel_failed_removal_exception true true true false = false) ∧
+      mig_travel_failed_removal_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_failed_removal_exception_rejecting_assignment :
+    mig_travel_failed_removal_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 2A(da) requires removal without entry to the other country, direct resulting travel and hypothetical unlawful status.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf. -/
+def mig_travel_nonentry_exception (removedUnder198 didNotEnterOtherCountry travelDirectResult wouldBeUnlawfulInZone : Bool) : Bool :=
+  (removedUnder198 && didNotEnterOtherCountry && travelDirectResult && wouldBeUnlawfulInZone)
+theorem mig_travel_nonentry_exception_satisfying_assignment :
+    mig_travel_nonentry_exception true true true true = true := rfl
+theorem mig_travel_nonentry_exception_depends_on_removedUnder198 :
+    (mig_travel_nonentry_exception false true true true = false) ∧
+      mig_travel_nonentry_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_nonentry_exception_depends_on_didNotEnterOtherCountry :
+    (mig_travel_nonentry_exception true false true true = false) ∧
+      mig_travel_nonentry_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_nonentry_exception_depends_on_travelDirectResult :
+    (mig_travel_nonentry_exception true true false true = false) ∧
+      mig_travel_nonentry_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_nonentry_exception_depends_on_wouldBeUnlawfulInZone :
+    (mig_travel_nonentry_exception true true true false = false) ∧
+      mig_travel_nonentry_exception true true true true = true := by constructor <;> rfl
+theorem mig_travel_nonentry_exception_rejecting_assignment :
+    mig_travel_nonentry_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 2A(e) requires removal, a prior order or undertaking to a specified court, necessary travel, ministerial declaration and hypothetical unlawful status.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf. -/
+def mig_travel_court_exception (removedUnder198 priorQualifyingOrderOrUndertaking travelRequiredToGiveEffect ministerDeclaresParagraphApplies wouldBeUnlawfulInZone : Bool) : Bool :=
+  (removedUnder198 && priorQualifyingOrderOrUndertaking && travelRequiredToGiveEffect && ministerDeclaresParagraphApplies && wouldBeUnlawfulInZone)
+theorem mig_travel_court_exception_satisfying_assignment :
+    mig_travel_court_exception true true true true true = true := rfl
+theorem mig_travel_court_exception_depends_on_removedUnder198 :
+    (mig_travel_court_exception false true true true true = false) ∧
+      mig_travel_court_exception true true true true true = true := by constructor <;> rfl
+theorem mig_travel_court_exception_depends_on_priorQualifyingOrderOrUndertaking :
+    (mig_travel_court_exception true false true true true = false) ∧
+      mig_travel_court_exception true true true true true = true := by constructor <;> rfl
+theorem mig_travel_court_exception_depends_on_travelRequiredToGiveEffect :
+    (mig_travel_court_exception true true false true true = false) ∧
+      mig_travel_court_exception true true true true true = true := by constructor <;> rfl
+theorem mig_travel_court_exception_depends_on_ministerDeclaresParagraphApplies :
+    (mig_travel_court_exception true true true false true = false) ∧
+      mig_travel_court_exception true true true true true = true := by constructor <;> rfl
+theorem mig_travel_court_exception_depends_on_wouldBeUnlawfulInZone :
+    (mig_travel_court_exception true true true true false = false) ∧
+      mig_travel_court_exception true true true true true = true := by constructor <;> rfl
+theorem mig_travel_court_exception_rejecting_assignment :
+    mig_travel_court_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Regulations may permit a specified non-citizen or class to travel without an effective visa.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf. -/
+def mig_travel_regulatory_exception (regulationsPermitTravel specifiedPersonOrClass : Bool) : Bool :=
+  (regulationsPermitTravel && specifiedPersonOrClass)
+theorem mig_travel_regulatory_exception_satisfying_assignment :
+    mig_travel_regulatory_exception true true = true := rfl
+theorem mig_travel_regulatory_exception_depends_on_regulationsPermitTravel :
+    (mig_travel_regulatory_exception false true = false) ∧
+      mig_travel_regulatory_exception true true = true := by constructor <;> rfl
+theorem mig_travel_regulatory_exception_depends_on_specifiedPersonOrClass :
+    (mig_travel_regulatory_exception true false = false) ∧
+      mig_travel_regulatory_exception true true = true := by constructor <;> rfl
+theorem mig_travel_regulatory_exception_rejecting_assignment :
+    mig_travel_regulatory_exception false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 2A and 3 do not change a person’s unlawful status in the migration zone.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf. -/
+def mig_travel_unlawful_status_preserved (subsection2AOr3Applies unlawfulInMigrationZone : Bool) : Bool :=
+  (subsection2AOr3Applies && unlawfulInMigrationZone)
+theorem mig_travel_unlawful_status_preserved_satisfying_assignment :
+    mig_travel_unlawful_status_preserved true true = true := rfl
+theorem mig_travel_unlawful_status_preserved_depends_on_subsection2AOr3Applies :
+    (mig_travel_unlawful_status_preserved false true = false) ∧
+      mig_travel_unlawful_status_preserved true true = true := by constructor <;> rfl
+theorem mig_travel_unlawful_status_preserved_depends_on_unlawfulInMigrationZone :
+    (mig_travel_unlawful_status_preserved true false = false) ∧
+      mig_travel_unlawful_status_preserved true true = true := by constructor <;> rfl
+theorem mig_travel_unlawful_status_preserved_rejecting_assignment :
+    mig_travel_unlawful_status_preserved false false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -11381,5 +11843,245 @@ theorem mig_status_ex_citizen_class_properties_input_assignments_are_distinct : 
 theorem mig_status_ex_citizen_class_properties_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem mig_status_ex_citizen_class_properties_truth_table_true_count : booleanTrueCount mig_status_ex_citizen_class_properties_truth_table = 1 := by decide
 theorem mig_status_ex_citizen_class_properties_truth_table_false_count : booleanFalseCount mig_status_ex_citizen_class_properties_truth_table = 7 := by decide
+
+def mig_travel_grant_restriction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [regulationRestricts, visaWithinScope, specifiedCircumstancesMet] =>
+        mig_travel_grant_restriction regulationRestricts visaWithinScope specifiedCircumstancesMet
+    | _ => false)
+theorem mig_travel_grant_restriction_truth_table_row_count : mig_travel_grant_restriction_truth_table.length = 8 := by simp [mig_travel_grant_restriction_truth_table, booleanAssignments_length]
+theorem mig_travel_grant_restriction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_travel_grant_restriction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_travel_grant_restriction_truth_table_true_count : booleanTrueCount mig_travel_grant_restriction_truth_table = 1 := by decide
+theorem mig_travel_grant_restriction_truth_table_false_count : booleanFalseCount mig_travel_grant_restriction_truth_table = 7 := by decide
+
+def mig_travel_circumstance_examples_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [outsideAustralia, inClearance, refusedClearance, subsequentlyCleared, inMigrationZone, clearedOnLastEntry, bypassedOnLastEntry] =>
+        mig_travel_circumstance_examples outsideAustralia inClearance refusedClearance subsequentlyCleared inMigrationZone clearedOnLastEntry bypassedOnLastEntry
+    | _ => false)
+theorem mig_travel_circumstance_examples_truth_table_row_count : mig_travel_circumstance_examples_truth_table.length = 128 := by simp [mig_travel_circumstance_examples_truth_table, booleanAssignments_length]
+theorem mig_travel_circumstance_examples_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem mig_travel_circumstance_examples_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem mig_travel_circumstance_examples_truth_table_true_count : booleanTrueCount mig_travel_circumstance_examples_truth_table = 111 := by decide
+theorem mig_travel_circumstance_examples_truth_table_false_count : booleanFalseCount mig_travel_circumstance_examples_truth_table = 17 := by decide
+
+def mig_travel_identifier_circumstance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [requirementUnder257A, compliedWithRequirement] =>
+        mig_travel_identifier_circumstance requirementUnder257A compliedWithRequirement
+    | _ => false)
+theorem mig_travel_identifier_circumstance_truth_table_row_count : mig_travel_identifier_circumstance_truth_table.length = 4 := by simp [mig_travel_identifier_circumstance_truth_table, booleanAssignments_length]
+theorem mig_travel_identifier_circumstance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_travel_identifier_circumstance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_travel_identifier_circumstance_truth_table_true_count : booleanTrueCount mig_travel_identifier_circumstance_truth_table = 1 := by decide
+theorem mig_travel_identifier_circumstance_truth_table_false_count : booleanFalseCount mig_travel_identifier_circumstance_truth_table = 3 := by decide
+
+def mig_travel_regulatory_condition_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [regulationSpecifiesCondition, visaWithinScope] =>
+        mig_travel_regulatory_condition regulationSpecifiesCondition visaWithinScope
+    | _ => false)
+theorem mig_travel_regulatory_condition_truth_table_row_count : mig_travel_regulatory_condition_truth_table.length = 4 := by simp [mig_travel_regulatory_condition_truth_table, booleanAssignments_length]
+theorem mig_travel_regulatory_condition_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_travel_regulatory_condition_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_travel_regulatory_condition_truth_table_true_count : booleanTrueCount mig_travel_regulatory_condition_truth_table = 1 := by decide
+theorem mig_travel_regulatory_condition_truth_table_false_count : booleanFalseCount mig_travel_regulatory_condition_truth_table = 3 := by decide
+
+def mig_travel_further_visa_condition_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [conditionAttached, enteredAustralia, remainsInAustralia, seekingSubstantiveVisa, protectionVisa, specifiedTemporaryVisa] =>
+        mig_travel_further_visa_condition conditionAttached enteredAustralia remainsInAustralia seekingSubstantiveVisa protectionVisa specifiedTemporaryVisa
+    | _ => false)
+theorem mig_travel_further_visa_condition_truth_table_row_count : mig_travel_further_visa_condition_truth_table.length = 64 := by simp [mig_travel_further_visa_condition_truth_table, booleanAssignments_length]
+theorem mig_travel_further_visa_condition_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem mig_travel_further_visa_condition_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem mig_travel_further_visa_condition_truth_table_true_count : booleanTrueCount mig_travel_further_visa_condition_truth_table = 1 := by decide
+theorem mig_travel_further_visa_condition_truth_table_false_count : booleanFalseCount mig_travel_further_visa_condition_truth_table = 63 := by decide
+
+def mig_travel_work_restriction_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [workConditionAttached, anyWorkRestricted, otherThanSpecifiedRestricted, workSpecified, specifiedKindRestricted, workOfSpecifiedKind, otherWorkRestrictionApplies] =>
+        mig_travel_work_restriction workConditionAttached anyWorkRestricted otherThanSpecifiedRestricted workSpecified specifiedKindRestricted workOfSpecifiedKind otherWorkRestrictionApplies
+    | _ => false)
+theorem mig_travel_work_restriction_truth_table_row_count : mig_travel_work_restriction_truth_table.length = 128 := by simp [mig_travel_work_restriction_truth_table, booleanAssignments_length]
+theorem mig_travel_work_restriction_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem mig_travel_work_restriction_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem mig_travel_work_restriction_truth_table_true_count : booleanTrueCount mig_travel_work_restriction_truth_table = 55 := by decide
+theorem mig_travel_work_restriction_truth_table_false_count : booleanFalseCount mig_travel_work_restriction_truth_table = 73 := by decide
+
+def mig_travel_waiver_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [prescribedCircumstances, ministerWaivesInWriting, paragraphACondition, underRegulations, underSubsection3] =>
+        mig_travel_waiver prescribedCircumstances ministerWaivesInWriting paragraphACondition underRegulations underSubsection3
+    | _ => false)
+theorem mig_travel_waiver_truth_table_row_count : mig_travel_waiver_truth_table.length = 32 := by simp [mig_travel_waiver_truth_table, booleanAssignments_length]
+theorem mig_travel_waiver_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem mig_travel_waiver_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem mig_travel_waiver_truth_table_true_count : booleanTrueCount mig_travel_waiver_truth_table = 3 := by decide
+theorem mig_travel_waiver_truth_table_false_count : booleanFalseCount mig_travel_waiver_truth_table = 29 := by decide
+
+def mig_travel_offshore_gate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [workConditionAllows, permanentVisa, prescribedVisa] =>
+        mig_travel_offshore_gate workConditionAllows permanentVisa prescribedVisa
+    | _ => false)
+theorem mig_travel_offshore_gate_truth_table_row_count : mig_travel_offshore_gate_truth_table.length = 8 := by simp [mig_travel_offshore_gate_truth_table, booleanAssignments_length]
+theorem mig_travel_offshore_gate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_travel_offshore_gate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_travel_offshore_gate_truth_table_true_count : booleanTrueCount mig_travel_offshore_gate_truth_table = 3 := by decide
+theorem mig_travel_offshore_gate_truth_table_false_count : booleanFalseCount mig_travel_offshore_gate_truth_table = 5 := by decide
+
+def mig_travel_offshore_location_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [onAustralianInstallationInArea, otherwiseInAreaUnder9A] =>
+        mig_travel_offshore_location onAustralianInstallationInArea otherwiseInAreaUnder9A
+    | _ => false)
+theorem mig_travel_offshore_location_truth_table_row_count : mig_travel_offshore_location_truth_table.length = 4 := by simp [mig_travel_offshore_location_truth_table, booleanAssignments_length]
+theorem mig_travel_offshore_location_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_travel_offshore_location_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_travel_offshore_location_truth_table_true_count : booleanTrueCount mig_travel_offshore_location_truth_table = 3 := by decide
+theorem mig_travel_offshore_location_truth_table_false_count : booleanFalseCount mig_travel_offshore_location_truth_table = 1 := by decide
+
+def mig_travel_minister_condition_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [conditionPermittedByRegulations, ministerSpecifies] =>
+        mig_travel_minister_condition conditionPermittedByRegulations ministerSpecifies
+    | _ => false)
+theorem mig_travel_minister_condition_truth_table_row_count : mig_travel_minister_condition_truth_table.length = 4 := by simp [mig_travel_minister_condition_truth_table, booleanAssignments_length]
+theorem mig_travel_minister_condition_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_travel_minister_condition_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_travel_minister_condition_truth_table_true_count : booleanTrueCount mig_travel_minister_condition_truth_table = 1 := by decide
+theorem mig_travel_minister_condition_truth_table_false_count : booleanFalseCount mig_travel_minister_condition_truth_table = 3 := by decide
+
+def mig_travel_visa_requirement_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [nonCitizen, travelsToAustralia, visaInEffect, traditionalException, subsection2AException, regulationPermission] =>
+        mig_travel_visa_requirement nonCitizen travelsToAustralia visaInEffect traditionalException subsection2AException regulationPermission
+    | _ => false)
+theorem mig_travel_visa_requirement_truth_table_row_count : mig_travel_visa_requirement_truth_table.length = 64 := by simp [mig_travel_visa_requirement_truth_table, booleanAssignments_length]
+theorem mig_travel_visa_requirement_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem mig_travel_visa_requirement_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem mig_travel_visa_requirement_truth_table_true_count : booleanTrueCount mig_travel_visa_requirement_truth_table = 1 := by decide
+theorem mig_travel_visa_requirement_truth_table_false_count : booleanFalseCount mig_travel_visa_requirement_truth_table = 63 := by decide
+
+def mig_travel_traditional_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [allowedInhabitant, travellingToProtectedArea, traditionalConnection] =>
+        mig_travel_traditional_exception allowedInhabitant travellingToProtectedArea traditionalConnection
+    | _ => false)
+theorem mig_travel_traditional_exception_truth_table_row_count : mig_travel_traditional_exception_truth_table.length = 8 := by simp [mig_travel_traditional_exception_truth_table, booleanAssignments_length]
+theorem mig_travel_traditional_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_travel_traditional_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_travel_traditional_exception_truth_table_true_count : booleanTrueCount mig_travel_traditional_exception_truth_table = 1 := by decide
+theorem mig_travel_traditional_exception_truth_table_false_count : booleanFalseCount mig_travel_traditional_exception_truth_table = 7 := by decide
+
+def mig_travel_nz_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [newZealandCitizen, holdsNZPassport, producesNZPassport, passportInForce] =>
+        mig_travel_nz_exception newZealandCitizen holdsNZPassport producesNZPassport passportInForce
+    | _ => false)
+theorem mig_travel_nz_exception_truth_table_row_count : mig_travel_nz_exception_truth_table.length = 16 := by simp [mig_travel_nz_exception_truth_table, booleanAssignments_length]
+theorem mig_travel_nz_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem mig_travel_nz_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem mig_travel_nz_exception_truth_table_true_count : booleanTrueCount mig_travel_nz_exception_truth_table = 1 := by decide
+theorem mig_travel_nz_exception_truth_table_false_count : booleanFalseCount mig_travel_nz_exception_truth_table = 15 := by decide
+
+def mig_travel_brought_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [broughtUnder245F9, broughtUnderMPA7, broughtUnderMPA8, wouldBeUnlawfulInZone] =>
+        mig_travel_brought_exception broughtUnder245F9 broughtUnderMPA7 broughtUnderMPA8 wouldBeUnlawfulInZone
+    | _ => false)
+theorem mig_travel_brought_exception_truth_table_row_count : mig_travel_brought_exception_truth_table.length = 16 := by simp [mig_travel_brought_exception_truth_table, booleanAssignments_length]
+theorem mig_travel_brought_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem mig_travel_brought_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem mig_travel_brought_exception_truth_table_true_count : booleanTrueCount mig_travel_brought_exception_truth_table = 7 := by decide
+theorem mig_travel_brought_exception_truth_table_false_count : booleanFalseCount mig_travel_brought_exception_truth_table = 9 := by decide
+
+def mig_travel_198b_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [broughtUnder198B] =>
+        mig_travel_198b_exception broughtUnder198B
+    | _ => false)
+theorem mig_travel_198b_exception_truth_table_row_count : mig_travel_198b_exception_truth_table.length = 2 := by simp [mig_travel_198b_exception_truth_table, booleanAssignments_length]
+theorem mig_travel_198b_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem mig_travel_198b_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem mig_travel_198b_exception_truth_table_true_count : booleanTrueCount mig_travel_198b_exception_truth_table = 1 := by decide
+theorem mig_travel_198b_exception_truth_table_false_count : booleanFalseCount mig_travel_198b_exception_truth_table = 1 := by decide
+
+def mig_travel_failed_removal_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [attemptUnder198, removalNotCompleted, travelDirectResult, wouldBeUnlawfulInZone] =>
+        mig_travel_failed_removal_exception attemptUnder198 removalNotCompleted travelDirectResult wouldBeUnlawfulInZone
+    | _ => false)
+theorem mig_travel_failed_removal_exception_truth_table_row_count : mig_travel_failed_removal_exception_truth_table.length = 16 := by simp [mig_travel_failed_removal_exception_truth_table, booleanAssignments_length]
+theorem mig_travel_failed_removal_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem mig_travel_failed_removal_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem mig_travel_failed_removal_exception_truth_table_true_count : booleanTrueCount mig_travel_failed_removal_exception_truth_table = 1 := by decide
+theorem mig_travel_failed_removal_exception_truth_table_false_count : booleanFalseCount mig_travel_failed_removal_exception_truth_table = 15 := by decide
+
+def mig_travel_nonentry_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [removedUnder198, didNotEnterOtherCountry, travelDirectResult, wouldBeUnlawfulInZone] =>
+        mig_travel_nonentry_exception removedUnder198 didNotEnterOtherCountry travelDirectResult wouldBeUnlawfulInZone
+    | _ => false)
+theorem mig_travel_nonentry_exception_truth_table_row_count : mig_travel_nonentry_exception_truth_table.length = 16 := by simp [mig_travel_nonentry_exception_truth_table, booleanAssignments_length]
+theorem mig_travel_nonentry_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem mig_travel_nonentry_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem mig_travel_nonentry_exception_truth_table_true_count : booleanTrueCount mig_travel_nonentry_exception_truth_table = 1 := by decide
+theorem mig_travel_nonentry_exception_truth_table_false_count : booleanFalseCount mig_travel_nonentry_exception_truth_table = 15 := by decide
+
+def mig_travel_court_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [removedUnder198, priorQualifyingOrderOrUndertaking, travelRequiredToGiveEffect, ministerDeclaresParagraphApplies, wouldBeUnlawfulInZone] =>
+        mig_travel_court_exception removedUnder198 priorQualifyingOrderOrUndertaking travelRequiredToGiveEffect ministerDeclaresParagraphApplies wouldBeUnlawfulInZone
+    | _ => false)
+theorem mig_travel_court_exception_truth_table_row_count : mig_travel_court_exception_truth_table.length = 32 := by simp [mig_travel_court_exception_truth_table, booleanAssignments_length]
+theorem mig_travel_court_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem mig_travel_court_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem mig_travel_court_exception_truth_table_true_count : booleanTrueCount mig_travel_court_exception_truth_table = 1 := by decide
+theorem mig_travel_court_exception_truth_table_false_count : booleanFalseCount mig_travel_court_exception_truth_table = 31 := by decide
+
+def mig_travel_regulatory_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [regulationsPermitTravel, specifiedPersonOrClass] =>
+        mig_travel_regulatory_exception regulationsPermitTravel specifiedPersonOrClass
+    | _ => false)
+theorem mig_travel_regulatory_exception_truth_table_row_count : mig_travel_regulatory_exception_truth_table.length = 4 := by simp [mig_travel_regulatory_exception_truth_table, booleanAssignments_length]
+theorem mig_travel_regulatory_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_travel_regulatory_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_travel_regulatory_exception_truth_table_true_count : booleanTrueCount mig_travel_regulatory_exception_truth_table = 1 := by decide
+theorem mig_travel_regulatory_exception_truth_table_false_count : booleanFalseCount mig_travel_regulatory_exception_truth_table = 3 := by decide
+
+def mig_travel_unlawful_status_preserved_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subsection2AOr3Applies, unlawfulInMigrationZone] =>
+        mig_travel_unlawful_status_preserved subsection2AOr3Applies unlawfulInMigrationZone
+    | _ => false)
+theorem mig_travel_unlawful_status_preserved_truth_table_row_count : mig_travel_unlawful_status_preserved_truth_table.length = 4 := by simp [mig_travel_unlawful_status_preserved_truth_table, booleanAssignments_length]
+theorem mig_travel_unlawful_status_preserved_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_travel_unlawful_status_preserved_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_travel_unlawful_status_preserved_truth_table_true_count : booleanTrueCount mig_travel_unlawful_status_preserved_truth_table = 1 := by decide
+theorem mig_travel_unlawful_status_preserved_truth_table_false_count : booleanFalseCount mig_travel_unlawful_status_preserved_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

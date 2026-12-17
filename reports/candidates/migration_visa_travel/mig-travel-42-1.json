@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:47:01.336465+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "42",
+  "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel",
+  "extractor_version": 5,
+  "provision_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+  "focus": "1",
+  "focus_span": {
+    "start": 29,
+    "end": 259,
+    "sha256": "ce0850dd7d8b99bfaec44a14d63d22c49ab0775444ff9a15817c0a286503da88"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the visa requirement for non-citizen travel.",
+  "usage": {
+    "elapsed_ms": 1332.94,
+    "prompt_sha256": "8d5832180184209e4d1d5d5a95067fd7b0b0845eb7bb18fd93d0390f92360b3a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 360,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 90,
+    "load_duration_ns": 133235765
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1332.94,
+        "prompt_sha256": "8d5832180184209e4d1d5d5a95067fd7b0b0845eb7bb18fd93d0390f92360b3a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 360,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 90,
+        "load_duration_ns": 133235765
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "visa_required_for_travel",
+    "meaning": "true means a non-citizen must have a visa in effect to travel to Australia",
+    "inputs": [
+      "visa_in_effect"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "visa_in_effect",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "visa_type_specific_to_travel_mode",
+      "exceptions_in_subsections_2_2a_3"
+    ]
+  },
+  "formula": {
+    "var": "visa_in_effect"
+  },
+  "evidence_span": {
+    "start": 29,
+    "end": 153,
+    "sha256": "fc984525c601c03313c415bef04485d2e4ede9d5c3c289292eb9e2561645720d"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

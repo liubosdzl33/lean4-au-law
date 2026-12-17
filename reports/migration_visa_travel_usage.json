@@ -1,0 +1,442 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/migration_visa_travel_checkpoint.json",
+      "sha256": "837cdbe75434f9737d1f5bc8637dabb069f33653cb6f8fa9e64b3a98e5368b2b",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "mig-travel-40-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1264.92,
+                "prompt_sha256": "1f3eda49b8df1c6b2dfbe775dcc22d3557955031f6d226755f29555950e957f1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 321,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 113,
+                "load_duration_ns": 128492662
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2023.47,
+                "prompt_sha256": "202fc2ae9ae517e6e59a2c75254b4734c2886fde0c935fb2ba8a973f976afc0c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 456,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 119,
+                "load_duration_ns": 130177609
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-40-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2897.33,
+                "prompt_sha256": "44864336196b58073eb6cdcf8aea303473b35f658b98258fcf05d2bf40c8129e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 423,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 259,
+                "load_duration_ns": 132084279
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-40-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1359.16,
+                "prompt_sha256": "cb96b756db85a028f883b760e0adf58cc1ecf6b75681c3537a7a9a7b1ea2b649",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 337,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 107,
+                "load_duration_ns": 127429373
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-41-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1042.75,
+                "prompt_sha256": "17dedc4763b3525b9d263df18839e3bf9408f83dadcadb479c241e784e2106e0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 326,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 83,
+                "load_duration_ns": 127989461
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-41-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1795.02,
+                "prompt_sha256": "37a26b499decd2e8868cce3a664bb0878e86cdfdec64d4057693f2a824a1adc5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 469,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 160,
+                "load_duration_ns": 131077922
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-41-2a",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1956.38,
+                "prompt_sha256": "01f0b21ea7c3aeb9e7be0d169b92ba84115501f1bcc103ac3b6beabae3236159",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 360,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 173,
+                "load_duration_ns": 137181921
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-41-2b",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3293.05,
+                "prompt_sha256": "e9178de7972bb08e4a8cc270a6fa5b0ca1ee258df3fd09ca157e919d4521e85a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 410,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 220,
+                "load_duration_ns": 127066695
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2069.6,
+                "prompt_sha256": "2ad548449fc88778769f396b07f37e063302faa994efc06ed424ed7cf68aa6be",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 616,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 186,
+                "load_duration_ns": 134649658
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2631.17,
+                "prompt_sha256": "abb6bfc00b8e34b242c99c3bf3d089c43d01bce3b6d4db2bf172115b9aa64f22",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 616,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 185,
+                "load_duration_ns": 126504716
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-41-2c",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1892.96,
+                "prompt_sha256": "52c89b95989857a061df84ecc8f15babcef8b77251573a8c1aa4e3dd70c67a02",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 385,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 180,
+                "load_duration_ns": 130777685
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2256.26,
+                "prompt_sha256": "69b6e12c0bb7f6405591290eccb4db8f31596ee279551a8cf85f519850da8709",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 584,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 178,
+                "load_duration_ns": 131048040
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2259.9,
+                "prompt_sha256": "69b6e12c0bb7f6405591290eccb4db8f31596ee279551a8cf85f519850da8709",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 584,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 178,
+                "load_duration_ns": 132022405
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-41-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2090.27,
+                "prompt_sha256": "48e315cdb09de437604a98c8d068fd835eee77fa726d0673432f6d0df203cf6b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 342,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 175,
+                "load_duration_ns": 130377318
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-42-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1332.94,
+                "prompt_sha256": "8d5832180184209e4d1d5d5a95067fd7b0b0845eb7bb18fd93d0390f92360b3a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 360,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 90,
+                "load_duration_ns": 133235765
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-42-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1907.58,
+                "prompt_sha256": "d42ea4d10b22670b2241fbdaaf97432eeb2ab0f179a5d0ef8b6f7a75bd5c292c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 327,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 178,
+                "load_duration_ns": 136154012
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-42-2a",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 13229.1,
+                "prompt_sha256": "0848852fd96b4ca7c6b9d996d8d395b6308bdbeedbe0c4887d6cf8eb57165f44",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 902,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 900,
+                "load_duration_ns": 155535175
+              },
+              "validation_error": "candidate fields do not match the schema"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 12652.41,
+                "prompt_sha256": "8ef27a0c40f735ae430992d1a4a4084ef189ed95c3e0872229b67bbf726c8af8",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 919,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 900,
+                "load_duration_ns": 137865049
+              },
+              "validation_error": "candidate fields do not match the schema"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 11909.49,
+                "prompt_sha256": "8ef27a0c40f735ae430992d1a4a4084ef189ed95c3e0872229b67bbf726c8af8",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 919,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 900,
+                "load_duration_ns": 139674537
+              },
+              "validation_error": "candidate fields do not match the schema"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-42-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1834.09,
+                "prompt_sha256": "4c1d96bb82504c56e2ef618ed765008e05d06e83d5ff03f3a0e718777b5f34d3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 333,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 145,
+                "load_duration_ns": 135386177
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-42-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1403.49,
+                "prompt_sha256": "085ba7711d7912a12cb0286a7d73daaa6bc0a3632ebba383099a1387f23f535d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 362,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 111,
+                "load_duration_ns": 134797137
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/migration_visa_travel_retry_checkpoint.json",
+      "sha256": "21d263d20a02097bd5aca3ec2089cca7347d178dd6bd5dcaf4ee99d054c3f3fa",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "mig-travel-41-2b",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2003.54,
+                "prompt_sha256": "0edad7e7e963abddcc1628b49e4002e643f9a63c323898c4435d7ff9a57c3392",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 415,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 181,
+                "load_duration_ns": 133459524
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-41-2c",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1423.12,
+                "prompt_sha256": "38c88effed3472fa9307950e9f2f97fddb13ba35a90dac9cf77f6a27f91f6d35",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 390,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 97,
+                "load_duration_ns": 128240558
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "mig-travel-42-2a",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2506.24,
+                "prompt_sha256": "86e96065df930b02381d7dd514a43dd40d4b0e97229b91d56e152cfd565557a6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 903,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 215,
+                "load_duration_ns": 140499486
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 24,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 12059,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 6033,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 79034.24,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

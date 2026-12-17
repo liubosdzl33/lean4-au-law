@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "c7b68cb077ed1ddedc689dcca1cf12faae30c250b14b762622de1c1e31e5630c",
+  "scenarios_sha256": "df4b860fc3321ca7112ed5102406406b55e85611be9230ab9d1690fc2e449c6e",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -15732,6 +15732,185 @@
           "source_key": "migration-act-1958",
           "provision": "35",
           "sha256": "6d49571ffff9256160f10191ccaedc5e7e75a70d0dfc7e05d308f0d1c0fe2db0"
+        }
+      ]
+    },
+    {
+      "id": "migration-travel-nz-exception",
+      "interpretation": "The New Zealand passport exception removes the section 42(1) visa requirement.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 15,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_travel_nz_exception",
+          "source_key": "migration-act-1958",
+          "provision": "42",
+          "sha256": "c15cca94bcdf43eab69c4563952d0031ba0da3ca240d32a8127c2c472f4ade14"
+        },
+        {
+          "id": "mig_travel_visa_requirement",
+          "source_key": "migration-act-1958",
+          "provision": "42",
+          "sha256": "3c60a376649533723b3bef2986caafd8f1dd1725ff6b81ac866c464ab39e25ad"
+        }
+      ]
+    },
+    {
+      "id": "migration-travel-brought-status",
+      "interpretation": "The specified brought-person exception requires hypothetical unlawful status.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_travel_brought_exception",
+          "source_key": "migration-act-1958",
+          "provision": "42",
+          "sha256": "b880c922eb8694ff8a44d255d500d83badbc0a96d72af04a14e8481b7e25d33d"
+        }
+      ]
+    },
+    {
+      "id": "migration-travel-court-declaration",
+      "interpretation": "A qualifying court order or undertaking alone does not establish the paragraph 2A(e) exception.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_travel_court_exception",
+          "source_key": "migration-act-1958",
+          "provision": "42",
+          "sha256": "9760c137f1a67e8d5232ba984d948b07ef483fe930981842c6f334d3dcdac1d6"
+        }
+      ]
+    },
+    {
+      "id": "migration-offshore-without-qualifying-visa",
+      "interpretation": "The offshore work gate requires a permanent or prescribed visa as well as work permission.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_travel_offshore_gate",
+          "source_key": "migration-act-1958",
+          "provision": "41",
+          "sha256": "db1b1e63ed46e8b4b8db5a051f14a92d33983b37e25ee1984caa9c99b5ca1c09"
+        }
+      ]
+    },
+    {
+      "id": "migration-waiver-condition",
+      "interpretation": "A paragraph 2(a) condition may be attached and waived. The model removes the block when the waiver is effective.",
+      "expect": "overlap",
+      "assignments": 2048,
+      "enabled": 32,
+      "barred": 192,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "attached": true,
+          "entered": true,
+          "remains": true,
+          "substantive": true,
+          "protection": false,
+          "temporary": false,
+          "prescribed": true,
+          "written": true,
+          "paragraph": true,
+          "reg": false,
+          "three": true
+        },
+        {
+          "attached": true,
+          "entered": true,
+          "remains": true,
+          "substantive": true,
+          "protection": false,
+          "temporary": false,
+          "prescribed": true,
+          "written": true,
+          "paragraph": true,
+          "reg": true,
+          "three": false
+        },
+        {
+          "attached": true,
+          "entered": true,
+          "remains": true,
+          "substantive": true,
+          "protection": false,
+          "temporary": false,
+          "prescribed": true,
+          "written": true,
+          "paragraph": true,
+          "reg": true,
+          "three": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_travel_further_visa_condition",
+          "source_key": "migration-act-1958",
+          "provision": "41",
+          "sha256": "d407ed51ce15d743250e309a73844989f02e4cd0d83e1be591ca745a89303b73"
+        },
+        {
+          "id": "mig_travel_waiver",
+          "source_key": "migration-act-1958",
+          "provision": "41",
+          "sha256": "c650c0110f925b3727de97b96637e986658a2a10e536c869c861467f56849d7e"
+        }
+      ]
+    },
+    {
+      "id": "migration-travel-exception-unlawful-status",
+      "interpretation": "The travel exception can coexist with unlawful status. It does not change status under section 42(4).",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "removed": true,
+          "notEntered": true,
+          "direct": true,
+          "unlawful": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_travel_nonentry_exception",
+          "source_key": "migration-act-1958",
+          "provision": "42",
+          "sha256": "49e481f7a1330df572f7e5fc58a05ff113a0a5543feb60230c2d62d39ca1c0dc"
+        },
+        {
+          "id": "mig_travel_unlawful_status_preserved",
+          "source_key": "migration-act-1958",
+          "provision": "42",
+          "sha256": "e27ce8c96bd0266cf64d60da2c2ad79f9a3cce9ae1b4e1985e441b8870ef49f6"
         }
       ]
     }

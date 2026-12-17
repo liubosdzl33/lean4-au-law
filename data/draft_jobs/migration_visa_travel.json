@@ -1,0 +1,102 @@
+{
+  "jobs": [
+    {
+      "name": "mig-travel-40-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+      "focus": "1",
+      "task": "Identify the effect of a regulatory grant restriction."
+    },
+    {
+      "name": "mig-travel-40-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+      "focus": "2",
+      "task": "Identify the alternative illustrative circumstances at grant."
+    },
+    {
+      "name": "mig-travel-40-3",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+      "focus": "3",
+      "task": "Identify the personal identifier circumstance."
+    },
+    {
+      "name": "mig-travel-41-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "focus": "1",
+      "task": "Identify the regulatory power to impose visa conditions."
+    },
+    {
+      "name": "mig-travel-41-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "focus": "2",
+      "task": "Identify the no-further-substantive-visa condition and work restrictions."
+    },
+    {
+      "name": "mig-travel-41-2a",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "focus": "2A",
+      "task": "Identify the written waiver of the paragraph 2(a) condition."
+    },
+    {
+      "name": "mig-travel-41-2b",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "focus": "2B",
+      "task": "Identify the offshore resources activity permission limitation."
+    },
+    {
+      "name": "mig-travel-41-2c",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "focus": "2C",
+      "task": "Identify the offshore activity location alternatives."
+    },
+    {
+      "name": "mig-travel-41-3",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "focus": "3",
+      "task": "Identify the Minister\u2019s power to specify permitted conditions."
+    },
+    {
+      "name": "mig-travel-42-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "focus": "1",
+      "task": "Identify the visa requirement for non-citizen travel."
+    },
+    {
+      "name": "mig-travel-42-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "focus": "2",
+      "task": "Identify the protected-zone traditional-activities exception."
+    },
+    {
+      "name": "mig-travel-42-2a",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "focus": "2A",
+      "task": "Identify each alternative travel exception in subsection 2A."
+    },
+    {
+      "name": "mig-travel-42-3",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "focus": "3",
+      "task": "Identify the regulatory permission to travel without an effective visa."
+    },
+    {
+      "name": "mig-travel-42-4",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "focus": "4",
+      "task": "Identify the effect of travel exceptions on unlawful status."
+    }
+  ]
+}

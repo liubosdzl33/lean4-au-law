@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:48:46.707240+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "41",
+  "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas",
+  "extractor_version": 5,
+  "provision_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+  "focus": "2B",
+  "focus_span": {
+    "start": 1128,
+    "end": 1609,
+    "sha256": "e87a216b6dd97afc7f2721b259f6b3773833e44ebc652a44a25d3134668413d6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the permanent or prescribed visa exception to the offshore work limitation.",
+  "usage": {
+    "elapsed_ms": 2003.54,
+    "prompt_sha256": "0edad7e7e963abddcc1628b49e4002e643f9a63c323898c4435d7ff9a57c3392",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 415,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 181,
+    "load_duration_ns": 133459524
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2003.54,
+        "prompt_sha256": "0edad7e7e963abddcc1628b49e4002e643f9a63c323898c4435d7ff9a57c3392",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 415,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 133459524
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "permanent_or_prescribed_visa_exception",
+    "meaning": "true means the visa is a permanent visa or a prescribed visa under subsection 41(2B)(b)",
+    "inputs": [
+      "visa_is_perma",
+      "visa_is_prescribed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "visa_is_perma",
+          "value": true
+        },
+        {
+          "input": "visa_is_prescribed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the definition of 'offshore resources activity' referenced in L4",
+      "does not model the regulatory prescription process in subsection 41(2B)(b)",
+      "does not model the conditions of the visa that allow the holder to work"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "visa_is_perma"
+      },
+      {
+        "var": "visa_is_prescribed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1469,
+    "end": 1546,
+    "sha256": "5daa9c9c70f6120d2a4f4e97041fceb0b8e46fca1e1f3adb90340e85de57fb9b"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

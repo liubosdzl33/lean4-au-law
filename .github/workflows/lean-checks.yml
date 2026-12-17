@@ -48,6 +48,13 @@ jobs:
           python3 tools/check_fair_work_protection_scope.py --check --verify-lean
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/fair_work_protection_scope.json --output reports/fair_work_protection_scope_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/fair_work_protection_scope_checkpoint.json,reports/candidates/fair_work_protection_scope --batch reports/fair_work_protection_scope_retry_checkpoint.json,reports/candidates/fair_work_protection_scope_retry --output reports/fair_work_protection_scope_usage.json --check
+      - name: Check Migration visa travel
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/migration_visa_travel_*.json
+          python3 tools/check_migration_visa_travel.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/migration_visa_travel.json --output reports/migration_visa_travel_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/migration_visa_travel_checkpoint.json,reports/candidates/migration_visa_travel --batch reports/migration_visa_travel_retry_checkpoint.json,reports/candidates/migration_visa_travel_retry --output reports/migration_visa_travel_usage.json --check
+          for candidate in reports/candidates/migration_visa_travel/*.lean reports/candidates/migration_visa_travel_retry/*.lean; do lake env lean "$candidate"; done
       - name: Check Migration visa status
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/migration_visa_status_*.json

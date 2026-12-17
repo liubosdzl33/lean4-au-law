@@ -1,0 +1,316 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-40-1.json",
+      "reviewed_rule": "mig_travel_grant_restriction",
+      "variables": [
+        "reg",
+        "defined",
+        "scope",
+        "met"
+      ],
+      "candidate_bindings": {
+        "regulations_provide_restrictions": {
+          "var": "reg"
+        },
+        "specified_circumstances_defined": {
+          "var": "defined"
+        }
+      },
+      "reviewed_bindings": {
+        "regulationRestricts": {
+          "var": "reg"
+        },
+        "visaWithinScope": {
+          "var": "scope"
+        },
+        "specifiedCircumstancesMet": {
+          "var": "met"
+        }
+      },
+      "assumptions": "A defined circumstance is distinct from its satisfaction at grant. The reviewed gate also requires the visa to be in scope."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-40-2.json",
+      "reviewed_rule": "mig_travel_circumstance_examples",
+      "variables": [
+        "outside",
+        "clearance",
+        "refused",
+        "later",
+        "zone",
+        "cleared",
+        "bypassed"
+      ],
+      "candidate_bindings": {
+        "outside_australia": {
+          "var": "outside"
+        },
+        "in_immigration_clearance": {
+          "var": "clearance"
+        },
+        "refused_immigration_clearance": {
+          "var": "refused"
+        },
+        "in_migration_zone": {
+          "var": "zone"
+        },
+        "was_immigration_cleared": {
+          "var": "cleared"
+        },
+        "bypassed_immigration_clearance": {
+          "var": "bypassed"
+        }
+      },
+      "reviewed_bindings": {
+        "outsideAustralia": {
+          "var": "outside"
+        },
+        "inClearance": {
+          "var": "clearance"
+        },
+        "refusedClearance": {
+          "var": "refused"
+        },
+        "subsequentlyCleared": {
+          "var": "later"
+        },
+        "inMigrationZone": {
+          "var": "zone"
+        },
+        "clearedOnLastEntry": {
+          "var": "cleared"
+        },
+        "bypassedOnLastEntry": {
+          "var": "bypassed"
+        }
+      },
+      "assumptions": "Clearance and bypass refer to last entry. The statute gives alternatives and includes a subsequent-clearance limit."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-41-1.json",
+      "reviewed_rule": "mig_travel_regulatory_condition",
+      "variables": [
+        "power",
+        "specified",
+        "scope"
+      ],
+      "candidate_bindings": {
+        "regulations_may_provide": {
+          "var": "power"
+        }
+      },
+      "reviewed_bindings": {
+        "regulationSpecifiesCondition": {
+          "var": "specified"
+        },
+        "visaWithinScope": {
+          "var": "scope"
+        }
+      },
+      "assumptions": "A regulatory power differs from an actual specified condition applying to the visa."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-41-2a.json",
+      "reviewed_rule": "mig_travel_waiver",
+      "variables": [
+        "prescribed",
+        "written",
+        "paragraph",
+        "reg",
+        "three"
+      ],
+      "candidate_bindings": {
+        "minister_waiver_written": {
+          "var": "written"
+        },
+        "prescribed_circumstances": {
+          "var": "prescribed"
+        }
+      },
+      "reviewed_bindings": {
+        "prescribedCircumstances": {
+          "var": "prescribed"
+        },
+        "ministerWaivesInWriting": {
+          "var": "written"
+        },
+        "paragraphACondition": {
+          "var": "paragraph"
+        },
+        "underRegulations": {
+          "var": "reg"
+        },
+        "underSubsection3": {
+          "var": "three"
+        }
+      },
+      "assumptions": "The waiver concerns only the paragraph 2(a) condition under the stated sources."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel_retry/mig-travel-41-2b.json",
+      "reviewed_rule": "mig_travel_offshore_gate",
+      "variables": [
+        "work",
+        "permanent",
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "visa_is_perma": {
+          "var": "permanent"
+        },
+        "visa_is_prescribed": {
+          "var": "prescribed"
+        }
+      },
+      "reviewed_bindings": {
+        "workConditionAllows": true,
+        "permanentVisa": {
+          "var": "permanent"
+        },
+        "prescribedVisa": {
+          "var": "prescribed"
+        }
+      },
+      "assumptions": "Restrict to a work-allowing condition. Permanent and prescribed are alternatives, not cumulative requirements."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel_retry/mig-travel-41-2c.json",
+      "reviewed_rule": "mig_travel_offshore_location",
+      "variables": [
+        "installation",
+        "otherwise"
+      ],
+      "candidate_bindings": {
+        "is_on_australian_resources_installation": {
+          "var": "installation"
+        }
+      },
+      "reviewed_bindings": {
+        "onAustralianInstallationInArea": {
+          "var": "installation"
+        },
+        "otherwiseInAreaUnder9A": {
+          "var": "otherwise"
+        }
+      },
+      "assumptions": "The alternative location under section 9A is also included."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-41-3.json",
+      "reviewed_rule": "mig_travel_minister_condition",
+      "variables": [
+        "authority",
+        "specified",
+        "permitted"
+      ],
+      "candidate_bindings": {
+        "minister_authority": {
+          "var": "authority"
+        },
+        "conditions_permitted_by_regulations": {
+          "var": "permitted"
+        }
+      },
+      "reviewed_bindings": {
+        "conditionPermittedByRegulations": {
+          "var": "permitted"
+        },
+        "ministerSpecifies": {
+          "var": "specified"
+        }
+      },
+      "assumptions": "Authority to specify is distinct from actual specification of a permitted condition."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-42-2.json",
+      "reviewed_rule": "mig_travel_traditional_exception",
+      "variables": [
+        "inhabitant",
+        "area",
+        "traditional"
+      ],
+      "candidate_bindings": {
+        "allowed_inhabitant_of_protected_zone": {
+          "var": "inhabitant"
+        },
+        "travelling_to_protected_area": {
+          "var": "area"
+        },
+        "connection_with_traditional_activities": {
+          "var": "traditional"
+        }
+      },
+      "reviewed_bindings": {
+        "allowedInhabitant": {
+          "var": "inhabitant"
+        },
+        "travellingToProtectedArea": {
+          "var": "area"
+        },
+        "traditionalConnection": {
+          "var": "traditional"
+        }
+      },
+      "assumptions": "All flags concern the same person and journey."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel_retry/mig-travel-42-2a.json",
+      "reviewed_rule": "mig_travel_nz_exception",
+      "variables": [
+        "citizen",
+        "holds",
+        "produces",
+        "force"
+      ],
+      "candidate_bindings": {
+        "travel_by_new_zealand_citizen": {
+          "var": "citizen"
+        },
+        "holds_new_zealand_passport": {
+          "var": "holds"
+        },
+        "passport_in_force": {
+          "var": "force"
+        }
+      },
+      "reviewed_bindings": {
+        "newZealandCitizen": {
+          "var": "citizen"
+        },
+        "holdsNZPassport": {
+          "var": "holds"
+        },
+        "producesNZPassport": {
+          "var": "produces"
+        },
+        "passportInForce": {
+          "var": "force"
+        }
+      },
+      "assumptions": "The draft omits production of the passport."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-42-3.json",
+      "reviewed_rule": "mig_travel_regulatory_exception",
+      "variables": [
+        "permit",
+        "specified"
+      ],
+      "candidate_bindings": {
+        "regulations_permit_travel_without_visa": {
+          "var": "permit"
+        }
+      },
+      "reviewed_bindings": {
+        "regulationsPermitTravel": {
+          "var": "permit"
+        },
+        "specifiedPersonOrClass": {
+          "var": "specified"
+        }
+      },
+      "assumptions": "The regulation must permit the specified person or class."
+    }
+  ]
+}

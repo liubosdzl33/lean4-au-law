@@ -26583,6 +26583,302 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 68 is excepted from the subdivision exclusions for both classes."
+    },
+    {
+      "id": "migration-travel-nz-exception",
+      "variables": [
+        "noncitizen",
+        "travel",
+        "visa",
+        "traditional",
+        "citizen",
+        "holds",
+        "produces",
+        "force",
+        "regulation"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "mig_travel_visa_requirement",
+          "inputs": {
+            "nonCitizen": {
+              "var": "noncitizen"
+            },
+            "travelsToAustralia": {
+              "var": "travel"
+            },
+            "visaInEffect": {
+              "var": "visa"
+            },
+            "traditionalException": {
+              "var": "traditional"
+            },
+            "subsection2AException": {
+              "rule": {
+                "id": "mig_travel_nz_exception",
+                "inputs": {
+                  "newZealandCitizen": {
+                    "var": "citizen"
+                  },
+                  "holdsNZPassport": {
+                    "var": "holds"
+                  },
+                  "producesNZPassport": {
+                    "var": "produces"
+                  },
+                  "passportInForce": {
+                    "var": "force"
+                  }
+                }
+              }
+            },
+            "regulationPermission": {
+              "var": "regulation"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "mig_travel_nz_exception",
+          "inputs": {
+            "newZealandCitizen": {
+              "var": "citizen"
+            },
+            "holdsNZPassport": {
+              "var": "holds"
+            },
+            "producesNZPassport": {
+              "var": "produces"
+            },
+            "passportInForce": {
+              "var": "force"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The New Zealand passport exception removes the section 42(1) visa requirement."
+    },
+    {
+      "id": "migration-travel-brought-status",
+      "variables": [
+        "s245",
+        "mpa7",
+        "mpa8",
+        "unlawful"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "mig_travel_brought_exception",
+          "inputs": {
+            "broughtUnder245F9": {
+              "var": "s245"
+            },
+            "broughtUnderMPA7": {
+              "var": "mpa7"
+            },
+            "broughtUnderMPA8": {
+              "var": "mpa8"
+            },
+            "wouldBeUnlawfulInZone": {
+              "var": "unlawful"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "unlawful"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified brought-person exception requires hypothetical unlawful status."
+    },
+    {
+      "id": "migration-travel-court-declaration",
+      "variables": [
+        "removed",
+        "order",
+        "required",
+        "declaration",
+        "unlawful"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "mig_travel_court_exception",
+          "inputs": {
+            "removedUnder198": {
+              "var": "removed"
+            },
+            "priorQualifyingOrderOrUndertaking": {
+              "var": "order"
+            },
+            "travelRequiredToGiveEffect": {
+              "var": "required"
+            },
+            "ministerDeclaresParagraphApplies": {
+              "var": "declaration"
+            },
+            "wouldBeUnlawfulInZone": {
+              "var": "unlawful"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "declaration"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying court order or undertaking alone does not establish the paragraph 2A(e) exception."
+    },
+    {
+      "id": "migration-offshore-without-qualifying-visa",
+      "variables": [
+        "work",
+        "permanent",
+        "prescribed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "mig_travel_offshore_gate",
+          "inputs": {
+            "workConditionAllows": {
+              "var": "work"
+            },
+            "permanentVisa": {
+              "var": "permanent"
+            },
+            "prescribedVisa": {
+              "var": "prescribed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "permanent"
+            }
+          },
+          {
+            "not": {
+              "var": "prescribed"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The offshore work gate requires a permanent or prescribed visa as well as work permission."
+    },
+    {
+      "id": "migration-waiver-condition",
+      "variables": [
+        "attached",
+        "entered",
+        "remains",
+        "substantive",
+        "protection",
+        "temporary",
+        "prescribed",
+        "written",
+        "paragraph",
+        "reg",
+        "three"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "mig_travel_further_visa_condition",
+          "inputs": {
+            "conditionAttached": {
+              "var": "attached"
+            },
+            "enteredAustralia": {
+              "var": "entered"
+            },
+            "remainsInAustralia": {
+              "var": "remains"
+            },
+            "seekingSubstantiveVisa": {
+              "var": "substantive"
+            },
+            "protectionVisa": {
+              "var": "protection"
+            },
+            "specifiedTemporaryVisa": {
+              "var": "temporary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "mig_travel_waiver",
+          "inputs": {
+            "prescribedCircumstances": {
+              "var": "prescribed"
+            },
+            "ministerWaivesInWriting": {
+              "var": "written"
+            },
+            "paragraphACondition": {
+              "var": "paragraph"
+            },
+            "underRegulations": {
+              "var": "reg"
+            },
+            "underSubsection3": {
+              "var": "three"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A paragraph 2(a) condition may be attached and waived. The model removes the block when the waiver is effective."
+    },
+    {
+      "id": "migration-travel-exception-unlawful-status",
+      "variables": [
+        "removed",
+        "notEntered",
+        "direct",
+        "unlawful"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "mig_travel_nonentry_exception",
+          "inputs": {
+            "removedUnder198": {
+              "var": "removed"
+            },
+            "didNotEnterOtherCountry": {
+              "var": "notEntered"
+            },
+            "travelDirectResult": {
+              "var": "direct"
+            },
+            "wouldBeUnlawfulInZone": {
+              "var": "unlawful"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "mig_travel_unlawful_status_preserved",
+          "inputs": {
+            "subsection2AOr3Applies": true,
+            "unlawfulInMigrationZone": {
+              "var": "unlawful"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The travel exception can coexist with unlawful status. It does not change status under section 42(4)."
     }
   ]
 }

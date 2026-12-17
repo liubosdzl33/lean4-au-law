@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:49:08.511972+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "42",
+  "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel",
+  "extractor_version": 5,
+  "provision_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+  "focus": "2A",
+  "focus_span": {
+    "start": 414,
+    "end": 2430,
+    "sha256": "4d72302df19bf2702d2770fe79e37c1987c176798a241f93a68af43c589b2d08"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify only the New Zealand passport exception in paragraph (a).",
+  "usage": {
+    "elapsed_ms": 2506.24,
+    "prompt_sha256": "86e96065df930b02381d7dd514a43dd40d4b0e97229b91d56e152cfd565557a6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 903,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 215,
+    "load_duration_ns": 140499486
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2506.24,
+        "prompt_sha256": "86e96065df930b02381d7dd514a43dd40d4b0e97229b91d56e152cfd565557a6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 903,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 215,
+        "load_duration_ns": 140499486
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "new_zealand_passport_exception",
+    "meaning": "true means the travel is by a New Zealand citizen who holds and produces a New Zealand passport that is in force",
+    "inputs": [
+      "travel_by_new_zealand_citizen",
+      "holds_new_zealand_passport",
+      "passport_in_force"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "travel_by_new_zealand_citizen",
+          "value": true
+        },
+        {
+          "input": "holds_new_zealand_passport",
+          "value": true
+        },
+        {
+          "input": "passport_in_force",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the exception applies only to travel to Australia",
+      "the non-citizen is not the one traveling but the person being traveled to Australia",
+      "the non-citizen must be a person who would, if in the migration zone, be an unlawful non-citizen"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "travel_by_new_zealand_citizen"
+      },
+      {
+        "var": "holds_new_zealand_passport"
+      },
+      {
+        "var": "passport_in_force"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 504,
+    "end": 616,
+    "sha256": "f33c8118d30da52008212e69fc7f90a8534f35b155497ed01082087fc14e1f56"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

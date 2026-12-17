@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:46:20.958368+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "41",
+  "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas",
+  "extractor_version": 5,
+  "provision_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+  "focus": "2A",
+  "focus_span": {
+    "start": 840,
+    "end": 1128,
+    "sha256": "c5a87806c62f1fda4f88d333b7b610d440fbd8bf8f17726471598135f90bb8ba"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the written waiver of the paragraph 2(a) condition.",
+  "usage": {
+    "elapsed_ms": 1956.38,
+    "prompt_sha256": "01f0b21ea7c3aeb9e7be0d169b92ba84115501f1bcc103ac3b6beabae3236159",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 360,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 173,
+    "load_duration_ns": 137181921
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1956.38,
+        "prompt_sha256": "01f0b21ea7c3aeb9e7be0d169b92ba84115501f1bcc103ac3b6beabae3236159",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 360,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 137181921
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "waive_2a_condition",
+    "meaning": "true means the Minister has waived the condition described in paragraph 2(a) through writing in prescribed circumstances",
+    "inputs": [
+      "minister_waiver_written",
+      "prescribed_circumstances"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_waiver_written",
+          "value": true
+        },
+        {
+          "input": "prescribed_circumstances",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "minister_waiver_written",
+          "value": true
+        },
+        {
+          "input": "prescribed_circumstances",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific condition described in paragraph 2(a) must be subject to the visa",
+      "the waiver must be under regulations made for the purposes of paragraph 2(a)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "minister_waiver_written"
+          },
+          {
+            "var": "prescribed_circumstances"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "minister_waiver_written"
+          },
+          {
+            "var": "prescribed_circumstances"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 840,
+    "end": 1082,
+    "sha256": "161edc63066af9ea87ea7c076f90c6a8f5b7d7323fad879f6c411d060ca1e0f9"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

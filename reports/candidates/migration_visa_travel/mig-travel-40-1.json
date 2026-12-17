@@ -1,0 +1,106 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:45:47.265324+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "40",
+  "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 40 Circumstances for granting visas",
+  "extractor_version": 5,
+  "provision_sha256": "f1135a9dc7670b35b3827ac61285cbfe931e7bc6a0b6a6e6fa268ba6bd2fb768",
+  "focus": "1",
+  "focus_span": {
+    "start": 36,
+    "end": 157,
+    "sha256": "7f36cff0af646efad97edaca4dd5f428be9e48181d15f57b79121baf14b0cf4f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the effect of a regulatory grant restriction.",
+  "usage": {
+    "elapsed_ms": 2023.47,
+    "prompt_sha256": "202fc2ae9ae517e6e59a2c75254b4734c2886fde0c935fb2ba8a973f976afc0c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 456,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 119,
+    "load_duration_ns": 130177609
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1264.92,
+        "prompt_sha256": "1f3eda49b8df1c6b2dfbe775dcc22d3557955031f6d226755f29555950e957f1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 321,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 113,
+        "load_duration_ns": 128492662
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2023.47,
+        "prompt_sha256": "202fc2ae9ae517e6e59a2c75254b4734c2886fde0c935fb2ba8a973f976afc0c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 456,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 119,
+        "load_duration_ns": 130177609
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "regulatory_grant_restriction_effect",
+    "meaning": "true means the visa grant is restricted by regulation to specified circumstances",
+    "inputs": [
+      "regulations_provide_restrictions",
+      "specified_circumstances_defined"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "regulations_provide_restrictions",
+          "value": true
+        },
+        {
+          "input": "specified_circumstances_defined",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific content of the regulations is not modeled",
+      "the definition of specified circumstances is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "regulations_provide_restrictions"
+      },
+      {
+        "var": "specified_circumstances_defined"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 36,
+    "end": 156,
+    "sha256": "b775f4e7e1537af16a46510822f58d07203b22df622883a68f5170d4631bb973"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

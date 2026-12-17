@@ -1,0 +1,288 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "41",
+  "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+  "provision_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "41": {
+      "start": 0,
+      "end": 2188,
+      "sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09"
+    },
+    "41(1)": {
+      "start": 23,
+      "end": 165,
+      "sha256": "9a14050de015bce6f6eace3a1299c03033ecbb6c377ca2c5635fc9884a2d5ebb"
+    },
+    "41(2)": {
+      "start": 166,
+      "end": 839,
+      "sha256": "7034f7429c60559040298ce578e17a2f322764ad196848acbc2b6cf24b115ab1"
+    },
+    "41(2A)": {
+      "start": 840,
+      "end": 1127,
+      "sha256": "5b2869d603a5969ff94c1e380415f3e241b941df5f3490f956409b64d4aed985"
+    },
+    "41(2B)": {
+      "start": 1128,
+      "end": 1608,
+      "sha256": "d55845fdcea2208943c4059f33ccd4014ae314695c3c6894df49fea3c6fa3a3a"
+    },
+    "41(2C)": {
+      "start": 1609,
+      "end": 1959,
+      "sha256": "35d374d063cee16473fa14980f02cec80cd83d405ea333c83abe1a4a30034d6c"
+    },
+    "41(3)": {
+      "start": 1960,
+      "end": 2188,
+      "sha256": "a106be19a1be4719649dbf3cdf6989c54bb2d9b13737afc74bfda12efc4e7ad2"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_travel_regulatory_condition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "regulationSpecifiesCondition",
+        "visaWithinScope"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulationSpecifiesCondition"
+          },
+          {
+            "var": "visaWithinScope"
+          }
+        ]
+      },
+      "review_note": "Regulations may subject visas within their scope to specified conditions.",
+      "passage_ids": [
+        "41(1)"
+      ]
+    },
+    {
+      "id": "mig_travel_further_visa_condition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "conditionAttached",
+        "enteredAustralia",
+        "remainsInAustralia",
+        "seekingSubstantiveVisa",
+        "protectionVisa",
+        "specifiedTemporaryVisa"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conditionAttached"
+          },
+          {
+            "var": "enteredAustralia"
+          },
+          {
+            "var": "remainsInAustralia"
+          },
+          {
+            "var": "seekingSubstantiveVisa"
+          },
+          {
+            "not": {
+              "var": "protectionVisa"
+            }
+          },
+          {
+            "not": {
+              "var": "specifiedTemporaryVisa"
+            }
+          }
+        ]
+      },
+      "review_note": "The paragraph 2(a) condition blocks a further substantive visa while in Australia, except the stated categories, while the condition applies.",
+      "passage_ids": [
+        "41(2)"
+      ]
+    },
+    {
+      "id": "mig_travel_work_restriction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "workConditionAttached",
+        "anyWorkRestricted",
+        "otherThanSpecifiedRestricted",
+        "workSpecified",
+        "specifiedKindRestricted",
+        "workOfSpecifiedKind",
+        "otherWorkRestrictionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workConditionAttached"
+          },
+          {
+            "or": [
+              {
+                "var": "anyWorkRestricted"
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherThanSpecifiedRestricted"
+                  },
+                  {
+                    "not": {
+                      "var": "workSpecified"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "specifiedKindRestricted"
+                  },
+                  {
+                    "var": "workOfSpecifiedKind"
+                  }
+                ]
+              },
+              {
+                "var": "otherWorkRestrictionApplies"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Work conditions may restrict any work, work other than specified work, or a specified kind; these examples are not exhaustive.",
+      "passage_ids": [
+        "41(2)"
+      ]
+    },
+    {
+      "id": "mig_travel_waiver",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "prescribedCircumstances",
+        "ministerWaivesInWriting",
+        "paragraphACondition",
+        "underRegulations",
+        "underSubsection3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedCircumstances"
+          },
+          {
+            "var": "ministerWaivesInWriting"
+          },
+          {
+            "var": "paragraphACondition"
+          },
+          {
+            "or": [
+              {
+                "var": "underRegulations"
+              },
+              {
+                "var": "underSubsection3"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Minister may waive the paragraph 2(a) condition in prescribed circumstances by writing.",
+      "passage_ids": [
+        "41(2A)"
+      ]
+    },
+    {
+      "id": "mig_travel_offshore_gate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "workConditionAllows",
+        "permanentVisa",
+        "prescribedVisa"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workConditionAllows"
+          },
+          {
+            "or": [
+              {
+                "var": "permanentVisa"
+              },
+              {
+                "var": "prescribedVisa"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A work permission cannot extend to offshore resources activity unless the visa is permanent or prescribed; other restrictions remain.",
+      "passage_ids": [
+        "41(2B)"
+      ]
+    },
+    {
+      "id": "mig_travel_offshore_location",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2C",
+      "boolean_inputs": [
+        "onAustralianInstallationInArea",
+        "otherwiseInAreaUnder9A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "onAustralianInstallationInArea"
+          },
+          {
+            "var": "otherwiseInAreaUnder9A"
+          }
+        ]
+      },
+      "review_note": "Participation or support may occur on an Australian resources installation or otherwise in the area under section 9A.",
+      "passage_ids": [
+        "41(2C)"
+      ]
+    },
+    {
+      "id": "mig_travel_minister_condition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "conditionPermittedByRegulations",
+        "ministerSpecifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conditionPermittedByRegulations"
+          },
+          {
+            "var": "ministerSpecifies"
+          }
+        ]
+      },
+      "review_note": "The Minister may specify additional conditions permitted by regulations.",
+      "passage_ids": [
+        "41(3)"
+      ]
+    }
+  ]
+}

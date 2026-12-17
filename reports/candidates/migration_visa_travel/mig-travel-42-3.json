@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:48:07.158184+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "42",
+  "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel",
+  "extractor_version": 5,
+  "provision_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+  "focus": "3",
+  "focus_span": {
+    "start": 2430,
+    "end": 2584,
+    "sha256": "0604a2620532cc181004939a71bccba4211fa6e471fa7af580011a332712973f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the regulatory permission to travel without an effective visa.",
+  "usage": {
+    "elapsed_ms": 1834.09,
+    "prompt_sha256": "4c1d96bb82504c56e2ef618ed765008e05d06e83d5ff03f3a0e718777b5f34d3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 333,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 135386177
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1834.09,
+        "prompt_sha256": "4c1d96bb82504c56e2ef618ed765008e05d06e83d5ff03f3a0e718777b5f34d3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 333,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 135386177
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "travel_without_visa_permission",
+    "meaning": "true means the regulations permit travel without an effective visa",
+    "inputs": [
+      "regulations_permit_travel_without_visa"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "regulations_permit_travel_without_visa",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'specified non-citizen' or 'specified class'",
+      "does not model the conditions under which the regulations may permit such travel",
+      "does not model the effect of a visa being 'in effect'"
+    ]
+  },
+  "formula": {
+    "var": "regulations_permit_travel_without_visa"
+  },
+  "evidence_span": {
+    "start": 2430,
+    "end": 2583,
+    "sha256": "da9c424c6da3bd800fd158da9475a7b53acdb68ce28d9c720152ed8157321f6a"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

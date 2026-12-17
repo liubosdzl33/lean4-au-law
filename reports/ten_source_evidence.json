@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-17T20:43:47.577643+00:00",
+  "created_at_utc": "2026-12-17T20:50:50.045956+00:00",
   "matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
-  "ledger_sha256": "638328a8e81946b9dcd7e91b2fec9bb12564c1f1b5dafdf3d1071b7758ca5ad9",
+  "ledger_sha256": "98a5e5efd5afe2604098829cb11a7fc2e85005bb0566bcfb3b528771722b9b33",
   "luna_report_sha256": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb",
   "shared_account_quota_observation": {
     "path": "reports/luna_usage_observation.json",
@@ -21,7 +21,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 428854,
-        "analysis_ms": 545.58,
+        "analysis_ms": 554.7,
         "heading_candidates": 68,
         "reference_candidates": 120,
         "sample_hash_matches": true
@@ -206,7 +206,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 537652,
-        "analysis_ms": 86.94,
+        "analysis_ms": 85.94,
         "heading_candidates": 150,
         "reference_candidates": 140,
         "sample_hash_matches": true
@@ -386,7 +386,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 317736,
-        "analysis_ms": 27.02,
+        "analysis_ms": 27.0,
         "heading_candidates": 59,
         "reference_candidates": 63,
         "sample_hash_matches": true
@@ -563,7 +563,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 228228,
-        "analysis_ms": 251.83,
+        "analysis_ms": 253.05,
         "heading_candidates": 374,
         "reference_candidates": 1022,
         "sample_hash_matches": true
@@ -741,7 +741,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 558401,
-        "analysis_ms": 738.73,
+        "analysis_ms": 741.98,
         "heading_candidates": 959,
         "reference_candidates": 2577,
         "sample_hash_matches": true
@@ -921,7 +921,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 919919,
-        "analysis_ms": 1701.15,
+        "analysis_ms": 1759.33,
         "heading_candidates": 2429,
         "reference_candidates": 4126,
         "sample_hash_matches": true
@@ -1105,7 +1105,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2352711,
-        "analysis_ms": 2590.49,
+        "analysis_ms": 2690.83,
         "heading_candidates": 4355,
         "reference_candidates": 12282,
         "sample_hash_matches": true
@@ -1287,7 +1287,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2257748,
-        "analysis_ms": 1000.46,
+        "analysis_ms": 1019.94,
         "heading_candidates": 1449,
         "reference_candidates": 5326,
         "sample_hash_matches": true
@@ -1466,7 +1466,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 808371,
-        "analysis_ms": 822.28,
+        "analysis_ms": 831.79,
         "heading_candidates": 1696,
         "reference_candidates": 3324,
         "sample_hash_matches": true
@@ -1647,7 +1647,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 4525077,
-        "analysis_ms": 4165.53,
+        "analysis_ms": 4216.54,
         "heading_candidates": 4653,
         "reference_candidates": 13224,
         "sample_hash_matches": true
@@ -1823,8 +1823,8 @@
         "build"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.413,
-      "output": "⚠ [340/616] Replayed LeanAuLaw.Commonwealth.YouthPaymentPeriods\nwarning: LeanAuLaw/Commonwealth/YouthPaymentPeriods.lean:54:61: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp [participation, ssa_youth_participation_nonpayment]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [426/616] Replayed LeanAuLaw.Commonwealth.MigrationDecisionTiming\nwarning: LeanAuLaw/Commonwealth/MigrationDecisionTiming.lean:76:5: Variable name `r` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _r\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nBuild completed successfully (616 jobs).\n"
+      "elapsed_seconds": 0.404,
+      "output": "⚠ [340/618] Replayed LeanAuLaw.Commonwealth.YouthPaymentPeriods\nwarning: LeanAuLaw/Commonwealth/YouthPaymentPeriods.lean:54:61: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp [participation, ssa_youth_participation_nonpayment]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [426/618] Replayed LeanAuLaw.Commonwealth.MigrationDecisionTiming\nwarning: LeanAuLaw/Commonwealth/MigrationDecisionTiming.lean:76:5: Variable name `r` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _r\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nBuild completed successfully (618 jobs).\n"
     },
     "axiom_audit": {
       "command": [
@@ -1832,8 +1832,8 @@
         "tools/audit_lean_axioms.py"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 7.773,
-      "output": "Audited 46149 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 4454 theorem(s)\n  Quot.sound: 8906 theorem(s)\n  propext: 22928 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
+      "elapsed_seconds": 7.792,
+      "output": "Audited 46369 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 4474 theorem(s)\n  Quot.sound: 8946 theorem(s)\n  propext: 23032 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
     }
   },
   "limits": [

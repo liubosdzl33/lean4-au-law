@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "migration-act-1958",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "extractor_version": 5,
+  "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+  "focus": "2A",
+  "focus_sha256": "4d72302df19bf2702d2770fe79e37c1987c176798a241f93a68af43c589b2d08",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 13229.1,
+        "prompt_sha256": "0848852fd96b4ca7c6b9d996d8d395b6308bdbeedbe0c4887d6cf8eb57165f44",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 902,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 155535175
+      },
+      "validation_error": "candidate fields do not match the schema"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 12652.41,
+        "prompt_sha256": "8ef27a0c40f735ae430992d1a4a4084ef189ed95c3e0872229b67bbf726c8af8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 919,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 137865049
+      },
+      "validation_error": "candidate fields do not match the schema"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 11909.49,
+        "prompt_sha256": "8ef27a0c40f735ae430992d1a4a4084ef189ed95c3e0872229b67bbf726c8af8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 919,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 139674537
+      },
+      "validation_error": "candidate fields do not match the schema"
+    }
+  ]
+}

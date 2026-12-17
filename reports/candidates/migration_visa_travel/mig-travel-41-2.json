@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:46:14.210586+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "41",
+  "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas",
+  "extractor_version": 5,
+  "provision_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+  "focus": "2",
+  "focus_span": {
+    "start": 166,
+    "end": 840,
+    "sha256": "97e77dea0c9e1630891240c7aef1c7ab8187ede85455435a8684e7b36ada8584"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the no-further-substantive-visa condition and work restrictions.",
+  "usage": {
+    "elapsed_ms": 1795.02,
+    "prompt_sha256": "37a26b499decd2e8868cce3a664bb0878e86cdfdec64d4057693f2a824a1adc5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 469,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 160,
+    "load_duration_ns": 131077922
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1795.02,
+        "prompt_sha256": "37a26b499decd2e8868cce3a664bb0878e86cdfdec64d4057693f2a824a1adc5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 469,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 160,
+        "load_duration_ns": 131077922
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "no_further_substantive_visa",
+    "meaning": "true means the visa holder is not entitled to be granted a substantive visa while remaining in Australia, except for protection visas or temporary visas of a specified kind",
+    "inputs": [
+      "visa_subject_to_condition"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "visa_subject_to_condition",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the condition applies only to visas subject to the regulation",
+      "the restriction does not apply to protection visas or temporary visas of a specified kind",
+      "the condition is subject to the regulations under subsection (1)"
+    ]
+  },
+  "formula": {
+    "var": "visa_subject_to_condition"
+  },
+  "evidence_span": {
+    "start": 291,
+    "end": 564,
+    "sha256": "54021e9ceee1e26217936627c2073ae2614fad634aa6550a57853b7c892f0911"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

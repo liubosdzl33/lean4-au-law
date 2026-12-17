@@ -152799,6 +152799,719 @@
       "excerpt_sha256": "6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas / subsection (1)"
+    },
+    {
+      "id": "mig_travel_grant_restriction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may restrict grants to specified circumstances; meeting this gate alone does not grant a visa.",
+      "boolean_inputs": [
+        "regulationRestricts",
+        "visaWithinScope",
+        "specifiedCircumstancesMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulationRestricts"
+          },
+          {
+            "var": "visaWithinScope"
+          },
+          {
+            "var": "specifiedCircumstancesMet"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "40",
+      "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1135a9dc7670b35b3827ac61285cbfe931e7bc6a0b6a6e6fa268ba6bd2fb768",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 40 Circumstances for granting visas / subsection (1)"
+    },
+    {
+      "id": "mig_travel_circumstance_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These are non-exhaustive examples of circumstances at the time of grant.",
+      "boolean_inputs": [
+        "outsideAustralia",
+        "inClearance",
+        "refusedClearance",
+        "subsequentlyCleared",
+        "inMigrationZone",
+        "clearedOnLastEntry",
+        "bypassedOnLastEntry"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "outsideAustralia"
+          },
+          {
+            "var": "inClearance"
+          },
+          {
+            "and": [
+              {
+                "var": "refusedClearance"
+              },
+              {
+                "not": {
+                  "var": "subsequentlyCleared"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "inMigrationZone"
+              },
+              {
+                "or": [
+                  {
+                    "var": "clearedOnLastEntry"
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "bypassedOnLastEntry"
+                      },
+                      {
+                        "not": {
+                          "var": "subsequentlyCleared"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "40",
+      "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1135a9dc7670b35b3827ac61285cbfe931e7bc6a0b6a6e6fa268ba6bd2fb768",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 40 Circumstances for granting visas / subsection (2)"
+    },
+    {
+      "id": "mig_travel_identifier_circumstance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Compliance with a section 257A personal-identifier requirement may be a specified circumstance.",
+      "boolean_inputs": [
+        "requirementUnder257A",
+        "compliedWithRequirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirementUnder257A"
+          },
+          {
+            "var": "compliedWithRequirement"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "40",
+      "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1135a9dc7670b35b3827ac61285cbfe931e7bc6a0b6a6e6fa268ba6bd2fb768",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 40 Circumstances for granting visas / subsection (3)"
+    },
+    {
+      "id": "mig_travel_regulatory_condition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may subject visas within their scope to specified conditions.",
+      "boolean_inputs": [
+        "regulationSpecifiesCondition",
+        "visaWithinScope"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulationSpecifiesCondition"
+          },
+          {
+            "var": "visaWithinScope"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "41",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (1)"
+    },
+    {
+      "id": "mig_travel_further_visa_condition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The paragraph 2(a) condition blocks a further substantive visa while in Australia, except the stated categories, while the condition applies.",
+      "boolean_inputs": [
+        "conditionAttached",
+        "enteredAustralia",
+        "remainsInAustralia",
+        "seekingSubstantiveVisa",
+        "protectionVisa",
+        "specifiedTemporaryVisa"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conditionAttached"
+          },
+          {
+            "var": "enteredAustralia"
+          },
+          {
+            "var": "remainsInAustralia"
+          },
+          {
+            "var": "seekingSubstantiveVisa"
+          },
+          {
+            "not": {
+              "var": "protectionVisa"
+            }
+          },
+          {
+            "not": {
+              "var": "specifiedTemporaryVisa"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "41",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (2)"
+    },
+    {
+      "id": "mig_travel_work_restriction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Work conditions may restrict any work, work other than specified work, or a specified kind; these examples are not exhaustive.",
+      "boolean_inputs": [
+        "workConditionAttached",
+        "anyWorkRestricted",
+        "otherThanSpecifiedRestricted",
+        "workSpecified",
+        "specifiedKindRestricted",
+        "workOfSpecifiedKind",
+        "otherWorkRestrictionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workConditionAttached"
+          },
+          {
+            "or": [
+              {
+                "var": "anyWorkRestricted"
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherThanSpecifiedRestricted"
+                  },
+                  {
+                    "not": {
+                      "var": "workSpecified"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "specifiedKindRestricted"
+                  },
+                  {
+                    "var": "workOfSpecifiedKind"
+                  }
+                ]
+              },
+              {
+                "var": "otherWorkRestrictionApplies"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "41",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (2)"
+    },
+    {
+      "id": "mig_travel_waiver",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may waive the paragraph 2(a) condition in prescribed circumstances by writing.",
+      "boolean_inputs": [
+        "prescribedCircumstances",
+        "ministerWaivesInWriting",
+        "paragraphACondition",
+        "underRegulations",
+        "underSubsection3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedCircumstances"
+          },
+          {
+            "var": "ministerWaivesInWriting"
+          },
+          {
+            "var": "paragraphACondition"
+          },
+          {
+            "or": [
+              {
+                "var": "underRegulations"
+              },
+              {
+                "var": "underSubsection3"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "41",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (2A)"
+    },
+    {
+      "id": "mig_travel_offshore_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A work permission cannot extend to offshore resources activity unless the visa is permanent or prescribed; other restrictions remain.",
+      "boolean_inputs": [
+        "workConditionAllows",
+        "permanentVisa",
+        "prescribedVisa"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workConditionAllows"
+          },
+          {
+            "or": [
+              {
+                "var": "permanentVisa"
+              },
+              {
+                "var": "prescribedVisa"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "41",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (2B)"
+    },
+    {
+      "id": "mig_travel_offshore_location",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Participation or support may occur on an Australian resources installation or otherwise in the area under section 9A.",
+      "boolean_inputs": [
+        "onAustralianInstallationInArea",
+        "otherwiseInAreaUnder9A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "onAustralianInstallationInArea"
+          },
+          {
+            "var": "otherwiseInAreaUnder9A"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "41",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (2C)"
+    },
+    {
+      "id": "mig_travel_minister_condition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may specify additional conditions permitted by regulations.",
+      "boolean_inputs": [
+        "conditionPermittedByRegulations",
+        "ministerSpecifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conditionPermittedByRegulations"
+          },
+          {
+            "var": "ministerSpecifies"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "41",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas / subsection (3)"
+    },
+    {
+      "id": "mig_travel_visa_requirement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-citizen must not travel without a visa in effect unless a listed exception applies.",
+      "boolean_inputs": [
+        "nonCitizen",
+        "travelsToAustralia",
+        "visaInEffect",
+        "traditionalException",
+        "subsection2AException",
+        "regulationPermission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "var": "travelsToAustralia"
+          },
+          {
+            "not": {
+              "var": "visaInEffect"
+            }
+          },
+          {
+            "not": {
+              "var": "traditionalException"
+            }
+          },
+          {
+            "not": {
+              "var": "subsection2AException"
+            }
+          },
+          {
+            "not": {
+              "var": "regulationPermission"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "42",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (1)"
+    },
+    {
+      "id": "mig_travel_traditional_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The requirement does not apply to an allowed inhabitant travelling to a protected area in connection with traditional activities.",
+      "boolean_inputs": [
+        "allowedInhabitant",
+        "travellingToProtectedArea",
+        "traditionalConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allowedInhabitant"
+          },
+          {
+            "var": "travellingToProtectedArea"
+          },
+          {
+            "var": "traditionalConnection"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "42",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2)"
+    },
+    {
+      "id": "mig_travel_nz_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A New Zealand citizen holding and producing an in-force New Zealand passport is excepted from subsection 1.",
+      "boolean_inputs": [
+        "newZealandCitizen",
+        "holdsNZPassport",
+        "producesNZPassport",
+        "passportInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "newZealandCitizen"
+          },
+          {
+            "var": "holdsNZPassport"
+          },
+          {
+            "var": "producesNZPassport"
+          },
+          {
+            "var": "passportInForce"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "42",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A)"
+    },
+    {
+      "id": "mig_travel_brought_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 2A(c) covers the specified brought persons who would be unlawful in the migration zone.",
+      "boolean_inputs": [
+        "broughtUnder245F9",
+        "broughtUnderMPA7",
+        "broughtUnderMPA8",
+        "wouldBeUnlawfulInZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "broughtUnder245F9"
+              },
+              {
+                "var": "broughtUnderMPA7"
+              },
+              {
+                "var": "broughtUnderMPA8"
+              }
+            ]
+          },
+          {
+            "var": "wouldBeUnlawfulInZone"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "42",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A)"
+    },
+    {
+      "id": "mig_travel_198b_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 2A(ca) covers a person brought to Australia under section 198B.",
+      "boolean_inputs": [
+        "broughtUnder198B"
+      ],
+      "formula": {
+        "var": "broughtUnder198B"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "42",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A)"
+    },
+    {
+      "id": "mig_travel_failed_removal_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 2A(d) requires an uncompleted removal, direct resulting travel and hypothetical unlawful status.",
+      "boolean_inputs": [
+        "attemptUnder198",
+        "removalNotCompleted",
+        "travelDirectResult",
+        "wouldBeUnlawfulInZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "attemptUnder198"
+          },
+          {
+            "var": "removalNotCompleted"
+          },
+          {
+            "var": "travelDirectResult"
+          },
+          {
+            "var": "wouldBeUnlawfulInZone"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "42",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A)"
+    },
+    {
+      "id": "mig_travel_nonentry_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 2A(da) requires removal without entry to the other country, direct resulting travel and hypothetical unlawful status.",
+      "boolean_inputs": [
+        "removedUnder198",
+        "didNotEnterOtherCountry",
+        "travelDirectResult",
+        "wouldBeUnlawfulInZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removedUnder198"
+          },
+          {
+            "var": "didNotEnterOtherCountry"
+          },
+          {
+            "var": "travelDirectResult"
+          },
+          {
+            "var": "wouldBeUnlawfulInZone"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "42",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A)"
+    },
+    {
+      "id": "mig_travel_court_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 2A(e) requires removal, a prior order or undertaking to a specified court, necessary travel, ministerial declaration and hypothetical unlawful status.",
+      "boolean_inputs": [
+        "removedUnder198",
+        "priorQualifyingOrderOrUndertaking",
+        "travelRequiredToGiveEffect",
+        "ministerDeclaresParagraphApplies",
+        "wouldBeUnlawfulInZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removedUnder198"
+          },
+          {
+            "var": "priorQualifyingOrderOrUndertaking"
+          },
+          {
+            "var": "travelRequiredToGiveEffect"
+          },
+          {
+            "var": "ministerDeclaresParagraphApplies"
+          },
+          {
+            "var": "wouldBeUnlawfulInZone"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "42",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (2A)"
+    },
+    {
+      "id": "mig_travel_regulatory_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may permit a specified non-citizen or class to travel without an effective visa.",
+      "boolean_inputs": [
+        "regulationsPermitTravel",
+        "specifiedPersonOrClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulationsPermitTravel"
+          },
+          {
+            "var": "specifiedPersonOrClass"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "42",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (3)"
+    },
+    {
+      "id": "mig_travel_unlawful_status_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 2A and 3 do not change a person’s unlawful status in the migration zone.",
+      "boolean_inputs": [
+        "subsection2AOr3Applies",
+        "unlawfulInMigrationZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection2AOr3Applies"
+          },
+          {
+            "var": "unlawfulInMigrationZone"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "42",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (4)"
     }
   ]
 }

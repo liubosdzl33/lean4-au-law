@@ -1,0 +1,150 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "40",
+  "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+  "provision_sha256": "f1135a9dc7670b35b3827ac61285cbfe931e7bc6a0b6a6e6fa268ba6bd2fb768",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "40": {
+      "start": 0,
+      "end": 829,
+      "sha256": "f1135a9dc7670b35b3827ac61285cbfe931e7bc6a0b6a6e6fa268ba6bd2fb768"
+    },
+    "40(1)": {
+      "start": 36,
+      "end": 156,
+      "sha256": "b775f4e7e1537af16a46510822f58d07203b22df622883a68f5170d4631bb973"
+    },
+    "40(2)": {
+      "start": 157,
+      "end": 633,
+      "sha256": "09df52e9d58672b46d9079f236956d57ac59408491f0b5ad07b2b1f3abba95f1"
+    },
+    "40(3)": {
+      "start": 634,
+      "end": 829,
+      "sha256": "77d786743949bfe69c52b53bd7cbaf1edf272ca576e67afcf0b746ccc6f00ba8"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_travel_grant_restriction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "regulationRestricts",
+        "visaWithinScope",
+        "specifiedCircumstancesMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulationRestricts"
+          },
+          {
+            "var": "visaWithinScope"
+          },
+          {
+            "var": "specifiedCircumstancesMet"
+          }
+        ]
+      },
+      "review_note": "Regulations may restrict grants to specified circumstances; meeting this gate alone does not grant a visa.",
+      "passage_ids": [
+        "40(1)"
+      ]
+    },
+    {
+      "id": "mig_travel_circumstance_examples",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "outsideAustralia",
+        "inClearance",
+        "refusedClearance",
+        "subsequentlyCleared",
+        "inMigrationZone",
+        "clearedOnLastEntry",
+        "bypassedOnLastEntry"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "outsideAustralia"
+          },
+          {
+            "var": "inClearance"
+          },
+          {
+            "and": [
+              {
+                "var": "refusedClearance"
+              },
+              {
+                "not": {
+                  "var": "subsequentlyCleared"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "inMigrationZone"
+              },
+              {
+                "or": [
+                  {
+                    "var": "clearedOnLastEntry"
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "bypassedOnLastEntry"
+                      },
+                      {
+                        "not": {
+                          "var": "subsequentlyCleared"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "These are non-exhaustive examples of circumstances at the time of grant.",
+      "passage_ids": [
+        "40(2)"
+      ]
+    },
+    {
+      "id": "mig_travel_identifier_circumstance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "requirementUnder257A",
+        "compliedWithRequirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirementUnder257A"
+          },
+          {
+            "var": "compliedWithRequirement"
+          }
+        ]
+      },
+      "review_note": "Compliance with a section 257A personal-identifier requirement may be a specified circumstance.",
+      "passage_ids": [
+        "40(3)"
+      ]
+    }
+  ]
+}

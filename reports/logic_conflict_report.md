@@ -4808,3 +4808,15 @@ conditional re-entry, passport presentation and the section 68 exception.
 The [local comparisons](migration_visa_status_bindings.json) show omissions
 and differences under the supplied mappings. Four drafts remain unbound.
 These checks do not establish a statutory contradiction.
+
+## Migration visa grant and travel
+
+The [travel model](../docs/MIGRATION_VISA_TRAVEL.md) connects selected
+sections 40–42. Six new configured checks distinguish the visa requirement
+from its exceptions, the offshore gate from unqualified work permission,
+and a waived condition from an operative restriction. A travel exception
+can coexist with unlawful status. These are intended interactions.
+
+The [local comparisons](migration_visa_travel_bindings.json) show differences
+in the supplied draft encodings. Four drafts remain unbound. The checks do
+not establish a statutory contradiction.

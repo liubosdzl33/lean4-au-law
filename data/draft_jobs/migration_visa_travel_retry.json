@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "name": "mig-travel-41-2b",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "focus": "2B",
+      "task": "Identify the permanent or prescribed visa exception to the offshore work limitation."
+    },
+    {
+      "name": "mig-travel-41-2c",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "focus": "2C",
+      "task": "Identify participation on an Australian resources installation as a location route."
+    },
+    {
+      "name": "mig-travel-42-2a",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "focus": "2A",
+      "task": "Identify only the New Zealand passport exception in paragraph (a)."
+    }
+  ]
+}

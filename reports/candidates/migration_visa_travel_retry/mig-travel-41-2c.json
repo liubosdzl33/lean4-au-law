@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:48:59.117728+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "41",
+  "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas",
+  "extractor_version": 5,
+  "provision_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+  "focus": "2C",
+  "focus_span": {
+    "start": 1609,
+    "end": 1960,
+    "sha256": "78dc67175c238c27c448e1b5c25e42fdc420db5ad25b256ba2fa77bdec543ab6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify participation on an Australian resources installation as a location route.",
+  "usage": {
+    "elapsed_ms": 1423.12,
+    "prompt_sha256": "38c88effed3472fa9307950e9f2f97fddb13ba35a90dac9cf77f6a27f91f6d35",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 390,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 97,
+    "load_duration_ns": 128240558
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1423.12,
+        "prompt_sha256": "38c88effed3472fa9307950e9f2f97fddb13ba35a90dac9cf77f6a27f91f6d35",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 390,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 97,
+        "load_duration_ns": 128240558
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_on_australian_resources_installation",
+    "meaning": "true means the person is physically located on an Australian resources installation in the area",
+    "inputs": [
+      "is_on_australian_resources_installation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_on_australian_resources_installation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "participation or support is not modeled",
+      "offshore resources activity is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "is_on_australian_resources_installation"
+  },
+  "evidence_span": {
+    "start": 1782,
+    "end": 1844,
+    "sha256": "245382bf5c1061e438bf40a4abe5b365269b7d5279accc5312bdbbd6e84d22b2"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

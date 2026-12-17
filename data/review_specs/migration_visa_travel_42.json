@@ -1,0 +1,342 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "42",
+  "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+  "provision_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "42": {
+      "start": 0,
+      "end": 2823,
+      "sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf"
+    },
+    "42(1)": {
+      "start": 29,
+      "end": 258,
+      "sha256": "b09819fc30150267a0bee7256ddb0e82d42d1afaa6a744ae31e045a4663ac849"
+    },
+    "42(2)": {
+      "start": 259,
+      "end": 413,
+      "sha256": "89815d3c2748bd037c94744fde355c1da3b6020e4ab6f024491a627ff9272a47"
+    },
+    "42(2A)": {
+      "start": 414,
+      "end": 2429,
+      "sha256": "187ca6455b9d58b363752fab68ca0beb9fb400017d7ec90f43b193c8a5553533"
+    },
+    "42(3)": {
+      "start": 2430,
+      "end": 2583,
+      "sha256": "da9c424c6da3bd800fd158da9475a7b53acdb68ce28d9c720152ed8157321f6a"
+    },
+    "42(4)": {
+      "start": 2584,
+      "end": 2823,
+      "sha256": "dd01ad85a802b1a52db9622fc6d7cd1f01f402d2a1a0d8c1faa3bed976297655"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_travel_visa_requirement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nonCitizen",
+        "travelsToAustralia",
+        "visaInEffect",
+        "traditionalException",
+        "subsection2AException",
+        "regulationPermission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "var": "travelsToAustralia"
+          },
+          {
+            "not": {
+              "var": "visaInEffect"
+            }
+          },
+          {
+            "not": {
+              "var": "traditionalException"
+            }
+          },
+          {
+            "not": {
+              "var": "subsection2AException"
+            }
+          },
+          {
+            "not": {
+              "var": "regulationPermission"
+            }
+          }
+        ]
+      },
+      "review_note": "A non-citizen must not travel without a visa in effect unless a listed exception applies.",
+      "passage_ids": [
+        "42(1)"
+      ]
+    },
+    {
+      "id": "mig_travel_traditional_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "allowedInhabitant",
+        "travellingToProtectedArea",
+        "traditionalConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allowedInhabitant"
+          },
+          {
+            "var": "travellingToProtectedArea"
+          },
+          {
+            "var": "traditionalConnection"
+          }
+        ]
+      },
+      "review_note": "The requirement does not apply to an allowed inhabitant travelling to a protected area in connection with traditional activities.",
+      "passage_ids": [
+        "42(2)"
+      ]
+    },
+    {
+      "id": "mig_travel_nz_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "newZealandCitizen",
+        "holdsNZPassport",
+        "producesNZPassport",
+        "passportInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "newZealandCitizen"
+          },
+          {
+            "var": "holdsNZPassport"
+          },
+          {
+            "var": "producesNZPassport"
+          },
+          {
+            "var": "passportInForce"
+          }
+        ]
+      },
+      "review_note": "A New Zealand citizen holding and producing an in-force New Zealand passport is excepted from subsection 1.",
+      "passage_ids": [
+        "42(2A)"
+      ]
+    },
+    {
+      "id": "mig_travel_brought_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "broughtUnder245F9",
+        "broughtUnderMPA7",
+        "broughtUnderMPA8",
+        "wouldBeUnlawfulInZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "broughtUnder245F9"
+              },
+              {
+                "var": "broughtUnderMPA7"
+              },
+              {
+                "var": "broughtUnderMPA8"
+              }
+            ]
+          },
+          {
+            "var": "wouldBeUnlawfulInZone"
+          }
+        ]
+      },
+      "review_note": "Paragraph 2A(c) covers the specified brought persons who would be unlawful in the migration zone.",
+      "passage_ids": [
+        "42(2A)"
+      ]
+    },
+    {
+      "id": "mig_travel_198b_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "broughtUnder198B"
+      ],
+      "formula": {
+        "var": "broughtUnder198B"
+      },
+      "review_note": "Paragraph 2A(ca) covers a person brought to Australia under section 198B.",
+      "passage_ids": [
+        "42(2A)"
+      ]
+    },
+    {
+      "id": "mig_travel_failed_removal_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "attemptUnder198",
+        "removalNotCompleted",
+        "travelDirectResult",
+        "wouldBeUnlawfulInZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "attemptUnder198"
+          },
+          {
+            "var": "removalNotCompleted"
+          },
+          {
+            "var": "travelDirectResult"
+          },
+          {
+            "var": "wouldBeUnlawfulInZone"
+          }
+        ]
+      },
+      "review_note": "Paragraph 2A(d) requires an uncompleted removal, direct resulting travel and hypothetical unlawful status.",
+      "passage_ids": [
+        "42(2A)"
+      ]
+    },
+    {
+      "id": "mig_travel_nonentry_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "removedUnder198",
+        "didNotEnterOtherCountry",
+        "travelDirectResult",
+        "wouldBeUnlawfulInZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removedUnder198"
+          },
+          {
+            "var": "didNotEnterOtherCountry"
+          },
+          {
+            "var": "travelDirectResult"
+          },
+          {
+            "var": "wouldBeUnlawfulInZone"
+          }
+        ]
+      },
+      "review_note": "Paragraph 2A(da) requires removal without entry to the other country, direct resulting travel and hypothetical unlawful status.",
+      "passage_ids": [
+        "42(2A)"
+      ]
+    },
+    {
+      "id": "mig_travel_court_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "removedUnder198",
+        "priorQualifyingOrderOrUndertaking",
+        "travelRequiredToGiveEffect",
+        "ministerDeclaresParagraphApplies",
+        "wouldBeUnlawfulInZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removedUnder198"
+          },
+          {
+            "var": "priorQualifyingOrderOrUndertaking"
+          },
+          {
+            "var": "travelRequiredToGiveEffect"
+          },
+          {
+            "var": "ministerDeclaresParagraphApplies"
+          },
+          {
+            "var": "wouldBeUnlawfulInZone"
+          }
+        ]
+      },
+      "review_note": "Paragraph 2A(e) requires removal, a prior order or undertaking to a specified court, necessary travel, ministerial declaration and hypothetical unlawful status.",
+      "passage_ids": [
+        "42(2A)"
+      ]
+    },
+    {
+      "id": "mig_travel_regulatory_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "regulationsPermitTravel",
+        "specifiedPersonOrClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulationsPermitTravel"
+          },
+          {
+            "var": "specifiedPersonOrClass"
+          }
+        ]
+      },
+      "review_note": "Regulations may permit a specified non-citizen or class to travel without an effective visa.",
+      "passage_ids": [
+        "42(3)"
+      ]
+    },
+    {
+      "id": "mig_travel_unlawful_status_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "subsection2AOr3Applies",
+        "unlawfulInMigrationZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection2AOr3Applies"
+          },
+          {
+            "var": "unlawfulInMigrationZone"
+          }
+        ]
+      },
+      "review_note": "Subsections 2A and 3 do not change a person\u2019s unlawful status in the migration zone.",
+      "passage_ids": [
+        "42(4)"
+      ]
+    }
+  ]
+}

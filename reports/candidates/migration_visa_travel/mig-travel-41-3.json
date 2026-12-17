@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:46:55.095454+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "41",
+  "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas",
+  "extractor_version": 5,
+  "provision_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+  "focus": "3",
+  "focus_span": {
+    "start": 1960,
+    "end": 2188,
+    "sha256": "a106be19a1be4719649dbf3cdf6989c54bb2d9b13737afc74bfda12efc4e7ad2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the Minister’s power to specify permitted conditions.",
+  "usage": {
+    "elapsed_ms": 2090.27,
+    "prompt_sha256": "48e315cdb09de437604a98c8d068fd835eee77fa726d0673432f6d0df203cf6b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 342,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 175,
+    "load_duration_ns": 130377318
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2090.27,
+        "prompt_sha256": "48e315cdb09de437604a98c8d068fd835eee77fa726d0673432f6d0df203cf6b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 342,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 130377318
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "minister_power_permit_conditions",
+    "meaning": "true means the Minister has the authority to specify permitted conditions on visas under subsection (3) of section 41.",
+    "inputs": [
+      "minister_authority",
+      "conditions_permitted_by_regulations"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_authority",
+          "value": true
+        },
+        {
+          "input": "conditions_permitted_by_regulations",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of the regulations",
+      "does not model the scope of 'permitted conditions'",
+      "does not model the relationship between subsections (1), (2B), and (3)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "minister_authority"
+      },
+      {
+        "var": "conditions_permitted_by_regulations"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1960,
+    "end": 2188,
+    "sha256": "a106be19a1be4719649dbf3cdf6989c54bb2d9b13737afc74bfda12efc4e7ad2"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,1173 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-40-1.json",
+      "candidate_sha256": "e7fa81edb85a51d9312bd9826353d6e7acd2816f404905147bf31fd6ce39ded8",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+      "reviewed_rule": "mig_travel_grant_restriction",
+      "reviewed_formula_sha256": "22149010e6593d3de6dcdceff686a4a380decf2f470005a030c55780b2dc2bef",
+      "assumptions": "A defined circumstance is distinct from its satisfaction at grant. The reviewed gate also requires the visa to be in scope.",
+      "assignments": 16,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "reg": true,
+            "defined": false,
+            "scope": true,
+            "met": true
+          },
+          "candidate_inputs": {
+            "regulations_provide_restrictions": true,
+            "specified_circumstances_defined": false
+          },
+          "reviewed_inputs": {
+            "regulationRestricts": true,
+            "visaWithinScope": true,
+            "specifiedCircumstancesMet": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "reg": true,
+            "defined": true,
+            "scope": false,
+            "met": false
+          },
+          "candidate_inputs": {
+            "regulations_provide_restrictions": true,
+            "specified_circumstances_defined": true
+          },
+          "reviewed_inputs": {
+            "regulationRestricts": true,
+            "visaWithinScope": false,
+            "specifiedCircumstancesMet": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "reg": true,
+            "defined": true,
+            "scope": false,
+            "met": true
+          },
+          "candidate_inputs": {
+            "regulations_provide_restrictions": true,
+            "specified_circumstances_defined": true
+          },
+          "reviewed_inputs": {
+            "regulationRestricts": true,
+            "visaWithinScope": false,
+            "specifiedCircumstancesMet": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "reg": true,
+            "defined": true,
+            "scope": true,
+            "met": false
+          },
+          "candidate_inputs": {
+            "regulations_provide_restrictions": true,
+            "specified_circumstances_defined": true
+          },
+          "reviewed_inputs": {
+            "regulationRestricts": true,
+            "visaWithinScope": true,
+            "specifiedCircumstancesMet": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-40-2.json",
+      "candidate_sha256": "444ccf72a2c0d5f2a2d088d72f5b7e76a05521190b427f58f3a9c0f7fac61caf",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+      "reviewed_rule": "mig_travel_circumstance_examples",
+      "reviewed_formula_sha256": "48b8b23cb260e7550d0e2c5ffa8ca05b387d8298607c6539c2957b5ce9f7cb25",
+      "assumptions": "Clearance and bypass refer to last entry. The statute gives alternatives and includes a subsequent-clearance limit.",
+      "assignments": 128,
+      "differences": 53,
+      "counterexamples": [
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": false,
+            "refused": false,
+            "later": false,
+            "zone": true,
+            "cleared": true,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": false,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": true,
+            "was_immigration_cleared": true,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": false,
+            "refusedClearance": false,
+            "subsequentlyCleared": false,
+            "inMigrationZone": true,
+            "clearedOnLastEntry": true,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": false,
+            "refused": false,
+            "later": true,
+            "zone": true,
+            "cleared": false,
+            "bypassed": true
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": false,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": true,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": true
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": false,
+            "refusedClearance": false,
+            "subsequentlyCleared": true,
+            "inMigrationZone": true,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": false,
+            "refused": false,
+            "later": true,
+            "zone": true,
+            "cleared": true,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": false,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": true,
+            "was_immigration_cleared": true,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": false,
+            "refusedClearance": false,
+            "subsequentlyCleared": true,
+            "inMigrationZone": true,
+            "clearedOnLastEntry": true,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": false,
+            "refused": true,
+            "later": false,
+            "zone": false,
+            "cleared": false,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": false,
+            "refused_immigration_clearance": true,
+            "in_migration_zone": false,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": false,
+            "refusedClearance": true,
+            "subsequentlyCleared": false,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": false,
+            "refused": true,
+            "later": false,
+            "zone": false,
+            "cleared": false,
+            "bypassed": true
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": false,
+            "refused_immigration_clearance": true,
+            "in_migration_zone": false,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": true
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": false,
+            "refusedClearance": true,
+            "subsequentlyCleared": false,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": false,
+            "refused": true,
+            "later": false,
+            "zone": false,
+            "cleared": true,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": false,
+            "refused_immigration_clearance": true,
+            "in_migration_zone": false,
+            "was_immigration_cleared": true,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": false,
+            "refusedClearance": true,
+            "subsequentlyCleared": false,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": true,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": false,
+            "refused": true,
+            "later": false,
+            "zone": false,
+            "cleared": true,
+            "bypassed": true
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": false,
+            "refused_immigration_clearance": true,
+            "in_migration_zone": false,
+            "was_immigration_cleared": true,
+            "bypassed_immigration_clearance": true
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": false,
+            "refusedClearance": true,
+            "subsequentlyCleared": false,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": true,
+            "bypassedOnLastEntry": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": false,
+            "refused": true,
+            "later": false,
+            "zone": true,
+            "cleared": false,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": false,
+            "refused_immigration_clearance": true,
+            "in_migration_zone": true,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": false,
+            "refusedClearance": true,
+            "subsequentlyCleared": false,
+            "inMigrationZone": true,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": false,
+            "refused": true,
+            "later": true,
+            "zone": true,
+            "cleared": false,
+            "bypassed": true
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": false,
+            "refused_immigration_clearance": true,
+            "in_migration_zone": true,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": true
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": false,
+            "refusedClearance": true,
+            "subsequentlyCleared": true,
+            "inMigrationZone": true,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": false,
+            "zone": false,
+            "cleared": false,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": false,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": false,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": false,
+            "zone": false,
+            "cleared": false,
+            "bypassed": true
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": false,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": true
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": false,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": false,
+            "zone": false,
+            "cleared": true,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": false,
+            "was_immigration_cleared": true,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": false,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": true,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": false,
+            "zone": false,
+            "cleared": true,
+            "bypassed": true
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": false,
+            "was_immigration_cleared": true,
+            "bypassed_immigration_clearance": true
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": false,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": true,
+            "bypassedOnLastEntry": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": false,
+            "zone": true,
+            "cleared": false,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": true,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": false,
+            "inMigrationZone": true,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": false,
+            "zone": true,
+            "cleared": true,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": true,
+            "was_immigration_cleared": true,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": false,
+            "inMigrationZone": true,
+            "clearedOnLastEntry": true,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": true,
+            "zone": false,
+            "cleared": false,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": false,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": true,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": true,
+            "zone": false,
+            "cleared": false,
+            "bypassed": true
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": false,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": true
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": true,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": true,
+            "zone": false,
+            "cleared": true,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": false,
+            "was_immigration_cleared": true,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": true,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": true,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": true,
+            "zone": false,
+            "cleared": true,
+            "bypassed": true
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": false,
+            "was_immigration_cleared": true,
+            "bypassed_immigration_clearance": true
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": true,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": true,
+            "bypassedOnLastEntry": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "outside": false,
+            "clearance": true,
+            "refused": false,
+            "later": true,
+            "zone": true,
+            "cleared": false,
+            "bypassed": false
+          },
+          "candidate_inputs": {
+            "outside_australia": false,
+            "in_immigration_clearance": true,
+            "refused_immigration_clearance": false,
+            "in_migration_zone": true,
+            "was_immigration_cleared": false,
+            "bypassed_immigration_clearance": false
+          },
+          "reviewed_inputs": {
+            "outsideAustralia": false,
+            "inClearance": true,
+            "refusedClearance": false,
+            "subsequentlyCleared": true,
+            "inMigrationZone": true,
+            "clearedOnLastEntry": false,
+            "bypassedOnLastEntry": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-41-1.json",
+      "candidate_sha256": "35f6297d516e11f744c02bb7867b58e0e0d8187b6db041cc6cfd7b46a970404d",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "reviewed_rule": "mig_travel_regulatory_condition",
+      "reviewed_formula_sha256": "37ae7b60e8f06651969ed0349b61d49d6f12e1da87cd19dd8ca944c2210e67d6",
+      "assumptions": "A regulatory power differs from an actual specified condition applying to the visa.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "power": false,
+            "specified": true,
+            "scope": true
+          },
+          "candidate_inputs": {
+            "regulations_may_provide": false
+          },
+          "reviewed_inputs": {
+            "regulationSpecifiesCondition": true,
+            "visaWithinScope": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "power": true,
+            "specified": false,
+            "scope": false
+          },
+          "candidate_inputs": {
+            "regulations_may_provide": true
+          },
+          "reviewed_inputs": {
+            "regulationSpecifiesCondition": false,
+            "visaWithinScope": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "power": true,
+            "specified": false,
+            "scope": true
+          },
+          "candidate_inputs": {
+            "regulations_may_provide": true
+          },
+          "reviewed_inputs": {
+            "regulationSpecifiesCondition": false,
+            "visaWithinScope": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "power": true,
+            "specified": true,
+            "scope": false
+          },
+          "candidate_inputs": {
+            "regulations_may_provide": true
+          },
+          "reviewed_inputs": {
+            "regulationSpecifiesCondition": true,
+            "visaWithinScope": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-41-2a.json",
+      "candidate_sha256": "5036981d927ec7e57e867af051217a9785846f7f82374b5a29d18d8278d5112a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "reviewed_rule": "mig_travel_waiver",
+      "reviewed_formula_sha256": "6eb4e94cff4fa37190cb79e5ad920a1eb5791185f7a85f6ff4d4b901d536d754",
+      "assumptions": "The waiver concerns only the paragraph 2(a) condition under the stated sources.",
+      "assignments": 32,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "assignment": {
+            "prescribed": true,
+            "written": true,
+            "paragraph": false,
+            "reg": false,
+            "three": false
+          },
+          "candidate_inputs": {
+            "minister_waiver_written": true,
+            "prescribed_circumstances": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "ministerWaivesInWriting": true,
+            "paragraphACondition": false,
+            "underRegulations": false,
+            "underSubsection3": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "prescribed": true,
+            "written": true,
+            "paragraph": false,
+            "reg": false,
+            "three": true
+          },
+          "candidate_inputs": {
+            "minister_waiver_written": true,
+            "prescribed_circumstances": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "ministerWaivesInWriting": true,
+            "paragraphACondition": false,
+            "underRegulations": false,
+            "underSubsection3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "prescribed": true,
+            "written": true,
+            "paragraph": false,
+            "reg": true,
+            "three": false
+          },
+          "candidate_inputs": {
+            "minister_waiver_written": true,
+            "prescribed_circumstances": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "ministerWaivesInWriting": true,
+            "paragraphACondition": false,
+            "underRegulations": true,
+            "underSubsection3": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "prescribed": true,
+            "written": true,
+            "paragraph": false,
+            "reg": true,
+            "three": true
+          },
+          "candidate_inputs": {
+            "minister_waiver_written": true,
+            "prescribed_circumstances": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "ministerWaivesInWriting": true,
+            "paragraphACondition": false,
+            "underRegulations": true,
+            "underSubsection3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "prescribed": true,
+            "written": true,
+            "paragraph": true,
+            "reg": false,
+            "three": false
+          },
+          "candidate_inputs": {
+            "minister_waiver_written": true,
+            "prescribed_circumstances": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "ministerWaivesInWriting": true,
+            "paragraphACondition": true,
+            "underRegulations": false,
+            "underSubsection3": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel_retry/mig-travel-41-2b.json",
+      "candidate_sha256": "05f53c31bc03c552a79c0bb717def6f3ac247e0bd311d7bc9c1afd81512f6f63",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "reviewed_rule": "mig_travel_offshore_gate",
+      "reviewed_formula_sha256": "7b8b5c7c5d2b08ee147c353ebd4bd92445217ffc5396bd675287e0cff2129d5c",
+      "assumptions": "Restrict to a work-allowing condition. Permanent and prescribed are alternatives, not cumulative requirements.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "work": false,
+            "permanent": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "visa_is_perma": false,
+            "visa_is_prescribed": true
+          },
+          "reviewed_inputs": {
+            "workConditionAllows": true,
+            "permanentVisa": false,
+            "prescribedVisa": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "work": false,
+            "permanent": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "visa_is_perma": true,
+            "visa_is_prescribed": false
+          },
+          "reviewed_inputs": {
+            "workConditionAllows": true,
+            "permanentVisa": true,
+            "prescribedVisa": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "work": true,
+            "permanent": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "visa_is_perma": false,
+            "visa_is_prescribed": true
+          },
+          "reviewed_inputs": {
+            "workConditionAllows": true,
+            "permanentVisa": false,
+            "prescribedVisa": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "work": true,
+            "permanent": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "visa_is_perma": true,
+            "visa_is_prescribed": false
+          },
+          "reviewed_inputs": {
+            "workConditionAllows": true,
+            "permanentVisa": true,
+            "prescribedVisa": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel_retry/mig-travel-41-2c.json",
+      "candidate_sha256": "865545273e0dd01245dc90de07b8a89e1f49a852207e0b6ba8ab13d52dbf4672",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "reviewed_rule": "mig_travel_offshore_location",
+      "reviewed_formula_sha256": "22065681c7508f1f8a70f49ce6b5325390e10450be16cdf95c751bcaa1cb67e1",
+      "assumptions": "The alternative location under section 9A is also included.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "installation": false,
+            "otherwise": true
+          },
+          "candidate_inputs": {
+            "is_on_australian_resources_installation": false
+          },
+          "reviewed_inputs": {
+            "onAustralianInstallationInArea": false,
+            "otherwiseInAreaUnder9A": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-41-3.json",
+      "candidate_sha256": "74ea31efa7fef954f28ebc3be938a25a240848f6e3377bc8cc186f2e38b7ddf7",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+      "reviewed_rule": "mig_travel_minister_condition",
+      "reviewed_formula_sha256": "c485cf64fc0a920c2c5ed48fc613597bebda166b78b448773272ee8e0d5b6be2",
+      "assumptions": "Authority to specify is distinct from actual specification of a permitted condition.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "authority": false,
+            "specified": true,
+            "permitted": true
+          },
+          "candidate_inputs": {
+            "minister_authority": false,
+            "conditions_permitted_by_regulations": true
+          },
+          "reviewed_inputs": {
+            "conditionPermittedByRegulations": true,
+            "ministerSpecifies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "authority": true,
+            "specified": false,
+            "permitted": true
+          },
+          "candidate_inputs": {
+            "minister_authority": true,
+            "conditions_permitted_by_regulations": true
+          },
+          "reviewed_inputs": {
+            "conditionPermittedByRegulations": true,
+            "ministerSpecifies": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-42-2.json",
+      "candidate_sha256": "c1e9b041c2fca912e4267e134e05f11c692c2277839ba5114f4ff39a50145117",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "reviewed_rule": "mig_travel_traditional_exception",
+      "reviewed_formula_sha256": "0fada83351f84c7bd720a675e7e3a32c92c33544feba3ab246fab0a285b13153",
+      "assumptions": "All flags concern the same person and journey.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel_retry/mig-travel-42-2a.json",
+      "candidate_sha256": "2007f5ff8f8ba74d68e1ae393573d8df10854bfe718ec2525b504bf323d5ace6",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "reviewed_rule": "mig_travel_nz_exception",
+      "reviewed_formula_sha256": "fad167e59fadb126f0901909dd8cf764fb2dbb8717e803607a4643018566ef17",
+      "assumptions": "The draft omits production of the passport.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "citizen": true,
+            "holds": true,
+            "produces": false,
+            "force": true
+          },
+          "candidate_inputs": {
+            "travel_by_new_zealand_citizen": true,
+            "holds_new_zealand_passport": true,
+            "passport_in_force": true
+          },
+          "reviewed_inputs": {
+            "newZealandCitizen": true,
+            "holdsNZPassport": true,
+            "producesNZPassport": false,
+            "passportInForce": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_travel/mig-travel-42-3.json",
+      "candidate_sha256": "be1b017ea4a390c9966ebf947e35ef0f3b441900b19e8be065aeb131310fd0b9",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+      "reviewed_rule": "mig_travel_regulatory_exception",
+      "reviewed_formula_sha256": "b211166aef8255356adee13c5fb17c41b66fda6d8212c77d4a8acaec8b38200c",
+      "assumptions": "The regulation must permit the specified person or class.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "permit": true,
+            "specified": false
+          },
+          "candidate_inputs": {
+            "regulations_permit_travel_without_visa": true
+          },
+          "reviewed_inputs": {
+            "regulationsPermitTravel": true,
+            "specifiedPersonOrClass": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "b92a03356948b32f2754ee1c0f977415d33a425f0169d2c9b8d14d1d0f36b31e"
+}

@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:48:12.994891+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "42",
+  "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel",
+  "extractor_version": 5,
+  "provision_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+  "focus": "4",
+  "focus_span": {
+    "start": 2584,
+    "end": 2823,
+    "sha256": "dd01ad85a802b1a52db9622fc6d7cd1f01f402d2a1a0d8c1faa3bed976297655"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the effect of travel exceptions on unlawful status.",
+  "usage": {
+    "elapsed_ms": 1403.49,
+    "prompt_sha256": "085ba7711d7912a12cb0286a7d73daaa6bc0a3632ebba383099a1387f23f535d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 111,
+    "load_duration_ns": 134797137
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1403.49,
+        "prompt_sha256": "085ba7711d7912a12cb0286a7d73daaa6bc0a3632ebba383099a1387f23f535d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 111,
+        "load_duration_ns": 134797137
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "unlawful_status_affected_by_travel_exception",
+    "meaning": "true means the travel exception does not affect the non-citizen's status as an unlawful non-citizen in the migration zone",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the effect of travel exceptions on detention under section 189 is not modeled",
+      "the conditions under which a travel exception applies are not modeled"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "notice_given"
+    }
+  },
+  "evidence_span": {
+    "start": 2584,
+    "end": 2725,
+    "sha256": "6b067f62ecd9b14fadbf5afd86af3f86ca73c46c3744b637e99df8f2a25589ac"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

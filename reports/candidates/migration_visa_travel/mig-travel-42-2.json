@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:47:08.792123+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "42",
+  "provision_key": "v3:65f69ed53f8ef0ff2592cc335cb4524d83d16639c479876d6de92217a1eb67a5",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel",
+  "extractor_version": 5,
+  "provision_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
+  "focus": "2",
+  "focus_span": {
+    "start": 259,
+    "end": 414,
+    "sha256": "3e024b5fd4ae2c8fc58efca5b4e6db70aee375a3a555ad18d51f744ffe0650e9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the protected-zone traditional-activities exception.",
+  "usage": {
+    "elapsed_ms": 1907.58,
+    "prompt_sha256": "d42ea4d10b22670b2241fbdaaf97432eeb2ab0f179a5d0ef8b6f7a75bd5c292c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 327,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 178,
+    "load_duration_ns": 136154012
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1907.58,
+        "prompt_sha256": "d42ea4d10b22670b2241fbdaaf97432eeb2ab0f179a5d0ef8b6f7a75bd5c292c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 327,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 136154012
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "protected_zone_traditional_activities_exception",
+    "meaning": "true means the individual is an allowed inhabitant of the Protected Zone and is travelling to a protected area in connection with traditional activities",
+    "inputs": [
+      "allowed_inhabitant_of_protected_zone",
+      "travelling_to_protected_area",
+      "connection_with_traditional_activities"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "allowed_inhabitant_of_protected_zone",
+          "value": true
+        },
+        {
+          "input": "travelling_to_protected_area",
+          "value": true
+        },
+        {
+          "input": "connection_with_traditional_activities",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The legal interpretation of 'allowed inhabitant' and 'traditional activities' is not modeled",
+      "The interaction with other subsections of section 42 is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "allowed_inhabitant_of_protected_zone"
+      },
+      {
+        "var": "travelling_to_protected_area"
+      },
+      {
+        "var": "connection_with_traditional_activities"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 259,
+    "end": 413,
+    "sha256": "89815d3c2748bd037c94744fde355c1da3b6020e4ab6f024491a627ff9272a47"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

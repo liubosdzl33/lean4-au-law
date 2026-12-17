@@ -1,0 +1,149 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:45:55.241929+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "40",
+  "provision_key": "v3:3622f7bcaf53da03089f5ec2688174d530873edd98a6fe815dd05de40cf0c480",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 40 Circumstances for granting visas",
+  "extractor_version": 5,
+  "provision_sha256": "f1135a9dc7670b35b3827ac61285cbfe931e7bc6a0b6a6e6fa268ba6bd2fb768",
+  "focus": "2",
+  "focus_span": {
+    "start": 157,
+    "end": 634,
+    "sha256": "de17546045d04b28a5e4762a1b32ba9611bdd22c6b9c16443cdc3ba7390ae720"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the alternative illustrative circumstances at grant.",
+  "usage": {
+    "elapsed_ms": 2897.33,
+    "prompt_sha256": "44864336196b58073eb6cdcf8aea303473b35f658b98258fcf05d2bf40c8129e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 423,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 259,
+    "load_duration_ns": 132084279
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2897.33,
+        "prompt_sha256": "44864336196b58073eb6cdcf8aea303473b35f658b98258fcf05d2bf40c8129e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 423,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 259,
+        "load_duration_ns": 132084279
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "any_of",
+    "meaning": "true means at least one of the listed conditions is met",
+    "inputs": [
+      "outside_australia",
+      "in_immigration_clearance",
+      "refused_immigration_clearance",
+      "in_migration_zone",
+      "was_immigration_cleared",
+      "bypassed_immigration_clearance"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "outside_australia",
+          "value": true
+        },
+        {
+          "input": "in_immigration_clearance",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "refused_immigration_clearance",
+          "value": true
+        },
+        {
+          "input": "in_migration_zone",
+          "value": true
+        },
+        {
+          "input": "was_immigration_cleared",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "in_migration_zone",
+          "value": true
+        },
+        {
+          "input": "bypassed_immigration_clearance",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "The text does not model the relationship between 'in migration zone' and 'last entering Australia' as a condition for visa grant.",
+      "The text does not model the temporal aspect of 'subsequently been immigration cleared' as a condition for visa grant."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "outside_australia"
+          },
+          {
+            "var": "in_immigration_clearance"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "refused_immigration_clearance"
+          },
+          {
+            "var": "in_migration_zone"
+          },
+          {
+            "var": "was_immigration_cleared"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "in_migration_zone"
+          },
+          {
+            "var": "bypassed_immigration_clearance"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 157,
+    "end": 633,
+    "sha256": "09df52e9d58672b46d9079f236956d57ac59408491f0b5ad07b2b1f3abba95f1"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 31,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

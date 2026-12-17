@@ -1,0 +1,83 @@
+{
+  "updated_at_utc": "2026-12-17T20:48:13.008384+00:00",
+  "jobs_sha256": "cdc0a122a0fbcc210514c32ddbb0c281c162632b0373028fafbbb5b8fd07f0f4",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "mig-travel-40-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e7fa81edb85a51d9312bd9826353d6e7acd2816f404905147bf31fd6ce39ded8"
+    },
+    {
+      "name": "mig-travel-40-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "444ccf72a2c0d5f2a2d088d72f5b7e76a05521190b427f58f3a9c0f7fac61caf"
+    },
+    {
+      "name": "mig-travel-40-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "586ee844da16de76fdcf5b5b1382e6a8bc7e72ba659a289d592ce52a6a11f446"
+    },
+    {
+      "name": "mig-travel-41-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "35f6297d516e11f744c02bb7867b58e0e0d8187b6db041cc6cfd7b46a970404d"
+    },
+    {
+      "name": "mig-travel-41-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "20298e2fc153a5984e7a2dd1e756a1176e89c9e46f8ce713be9e25be90ddbef1"
+    },
+    {
+      "name": "mig-travel-41-2a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5036981d927ec7e57e867af051217a9785846f7f82374b5a29d18d8278d5112a"
+    },
+    {
+      "name": "mig-travel-41-2b",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/migration_visa_travel/mig-travel-41-2b.migration_visa_travel_checkpoint.cdc0a122a0fb.failure.json",
+      "failure_report_sha256": "c19382a52a958b2236dd28be33210d67a51b70e7cd2d00b3e8ef199fba818d8c"
+    },
+    {
+      "name": "mig-travel-41-2c",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/migration_visa_travel/mig-travel-41-2c.migration_visa_travel_checkpoint.cdc0a122a0fb.failure.json",
+      "failure_report_sha256": "90ccb94e72a924fa8e7db54652764a5c7ff5c4c9ed3689f6a134c2d7543f80df"
+    },
+    {
+      "name": "mig-travel-41-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "74ea31efa7fef954f28ebc3be938a25a240848f6e3377bc8cc186f2e38b7ddf7"
+    },
+    {
+      "name": "mig-travel-42-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6f15e5b840985ac27f9a9eab8f3cc72054836102de0cfc9a6cc01aefd2e0fbcb"
+    },
+    {
+      "name": "mig-travel-42-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c1e9b041c2fca912e4267e134e05f11c692c2277839ba5114f4ff39a50145117"
+    },
+    {
+      "name": "mig-travel-42-2a",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: candidate fields do not match the schema\n",
+      "failure_report": "reports/candidates/migration_visa_travel/mig-travel-42-2a.migration_visa_travel_checkpoint.cdc0a122a0fb.failure.json",
+      "failure_report_sha256": "386c2cce1b9e6288f18333dd069c8322b253d24baa9c3446b1bfbcf1dbe3aa0d"
+    },
+    {
+      "name": "mig-travel-42-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "be1b017ea4a390c9966ebf947e35ef0f3b441900b19e8be065aeb131310fd0b9"
+    },
+    {
+      "name": "mig-travel-42-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "23ada525eb74d2dac3e0172d1c0845a6764b76828613d1813d70215b691ad9b0"
+    }
+  ]
+}

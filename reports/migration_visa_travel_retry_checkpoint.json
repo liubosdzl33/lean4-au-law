@@ -1,0 +1,22 @@
+{
+  "updated_at_utc": "2026-12-17T20:49:08.527069+00:00",
+  "jobs_sha256": "f24b0b033e3a5078667a3d795b6d9ebb71c3dba627dc66f7f2335b4a596403bb",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "mig-travel-41-2b",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "05f53c31bc03c552a79c0bb717def6f3ac247e0bd311d7bc9c1afd81512f6f63"
+    },
+    {
+      "name": "mig-travel-41-2c",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "865545273e0dd01245dc90de07b8a89e1f49a852207e0b6ba8ab13d52dbf4672"
+    },
+    {
+      "name": "mig-travel-42-2a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2007f5ff8f8ba74d68e1ae393573d8df10854bfe718ec2525b504bf323d5ace6"
+    }
+  ]
+}

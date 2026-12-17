@@ -1,0 +1,63 @@
+{
+  "model_sha256": "97b931a4db4212a5cb28227e5990e9ed73c152028fc13d9ca456c89c16ada1cf",
+  "spec_sha256": {
+    "40": "e299552fc1d0065cfe77d6059faf0bf4671c1eb314f9896059d146bb0d7c004b",
+    "41": "1594b7d6673a6bf719809ac6377378d6240c68b1c1ec8d34dae3d20b01af3085",
+    "42": "f12b2486819a6ea0d1dd41e2b019923b1b8a095449edd4cc918ff8fd790e8810"
+  },
+  "scope": "Selected sections 40–42. Regulations, conditions and legal classifications are supplied.",
+  "checks": [
+    {
+      "scenario": "grant-gate",
+      "assignments": 8
+    },
+    {
+      "scenario": "circumstances",
+      "assignments": 128
+    },
+    {
+      "scenario": "further-visa",
+      "assignments": 128
+    },
+    {
+      "scenario": "waiver",
+      "assignments": 32
+    },
+    {
+      "scenario": "offshore",
+      "assignments": 8
+    },
+    {
+      "scenario": "exception-nzPassport",
+      "assignments": 16
+    },
+    {
+      "scenario": "exception-brought",
+      "assignments": 16
+    },
+    {
+      "scenario": "exception-brought198B",
+      "assignments": 2
+    },
+    {
+      "scenario": "exception-failedRemoval",
+      "assignments": 16
+    },
+    {
+      "scenario": "exception-nonEntry",
+      "assignments": 16
+    },
+    {
+      "scenario": "court-undertaking",
+      "assignments": 64
+    },
+    {
+      "scenario": "court-order",
+      "assignments": 16
+    },
+    {
+      "scenario": "travel-prohibition",
+      "assignments": 256
+    }
+  ]
+}

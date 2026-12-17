@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:46:06.120949+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "41",
+  "provision_key": "v3:7fd9755d21b693d04200c1fd150b49b3b69126c39d86820382d455a50308e322",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 41 Conditions on visas",
+  "extractor_version": 5,
+  "provision_sha256": "0e46ee117194d94941c12ccc8cf1a08bcc99e9bb167a5c66d9cc3029b3322f09",
+  "focus": "1",
+  "focus_span": {
+    "start": 23,
+    "end": 166,
+    "sha256": "d08b58504f45e5d813d53aa94925be73d0316b735914e571becda629ebbafdcc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the regulatory power to impose visa conditions.",
+  "usage": {
+    "elapsed_ms": 1042.75,
+    "prompt_sha256": "17dedc4763b3525b9d263df18839e3bf9408f83dadcadb479c241e784e2106e0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 326,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 83,
+    "load_duration_ns": 127989461
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1042.75,
+        "prompt_sha256": "17dedc4763b3525b9d263df18839e3bf9408f83dadcadb479c241e784e2106e0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 326,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 83,
+        "load_duration_ns": 127989461
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_impose_visa_condition",
+    "meaning": "true means the regulations may provide that visas are subject to specified conditions",
+    "inputs": [
+      "regulations_may_provide"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "regulations_may_provide",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "general_rules_about_conditions_not_specified"
+    ]
+  },
+  "formula": {
+    "var": "regulations_may_provide"
+  },
+  "evidence_span": {
+    "start": 23,
+    "end": 134,
+    "sha256": "087d52b51954565aa5443722c2e8033f8a19fc17176e53a0dc8b59b3a5d68c0b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,76 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "373",
+  "provision_key": "v3:9f81ec52fef8a80825cdacdbf26766881322ba0cf1d89d5cb022a7c539090cbb",
+  "provision_sha256": "5e566a02c9e6c2d0fc0d3c404679c81f94192d579aacc98e9d96c949bec2e8db",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "373(1)": {
+      "start": 21,
+      "end": 102,
+      "sha256": "b1b3dd3c947c1efd35a8c1113da656e2203320f8394cc54e4827298be4a390c1"
+    },
+    "373(2)": {
+      "start": 103,
+      "end": 327,
+      "sha256": "3d05430284ff7ae145de12f210e22670109fe91ac5d8a26b966fa38be1883ca7"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_cost_fee_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fee_prescribed",
+        "fee_satisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "fee_prescribed"
+            }
+          },
+          {
+            "var": "fee_satisfied"
+          }
+        ]
+      },
+      "review_note": "The application must be accompanied by any prescribed fee. Satisfaction includes an applicable valid waiver.",
+      "passage_ids": [
+        "373(1)"
+      ]
+    },
+    {
+      "id": "fw_cost_fee_regulations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fee_for_372",
+        "indexing",
+        "waiver_or_refund"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fee_for_372"
+          },
+          {
+            "var": "indexing"
+          },
+          {
+            "var": "waiver_or_refund"
+          }
+        ]
+      },
+      "review_note": "Regulations may prescribe the fee, indexing method and circumstances of full or partial waiver or refund.",
+      "passage_ids": [
+        "373(2)"
+      ]
+    }
+  ]
+}

@@ -18077,6 +18077,306 @@
       },
       "expect": "disjoint",
       "interpretation": "An application including an interim injunction is excepted from section 370\u2019s restriction."
+    },
+    {
+      "id": "costs-non-dismissal-excludes-365",
+      "variables": [
+        "alleges_contravention",
+        "entitled_365"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_cost_non_dismissal_application",
+          "inputs": {
+            "alleges_contravention": {
+              "var": "alleges_contravention"
+            },
+            "entitled_365": {
+              "var": "entitled_365"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "entitled_365"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 372 excludes a person entitled to apply under section 365."
+    },
+    {
+      "id": "costs-conference-needs-agreement",
+      "variables": [
+        "application_372",
+        "parties_agree"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_cost_conference_required",
+          "inputs": {
+            "application_372": {
+              "var": "application_372"
+            },
+            "parties_agree": {
+              "var": "parties_agree"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "parties_agree"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 374 requires agreement to trigger the mandatory conference."
+    },
+    {
+      "id": "costs-advice-needs-materials",
+      "variables": [
+        "considers_all_materials",
+        "court_no_prospect"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_cost_court_advice",
+          "inputs": {
+            "considers_all_materials": {
+              "var": "considers_all_materials"
+            },
+            "court_no_prospect": {
+              "var": "court_no_prospect"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "considers_all_materials"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 375 requires the FWC to take all materials into account."
+    },
+    {
+      "id": "costs-permission-needs-public-interest",
+      "variables": [
+        "decision_369_2",
+        "public_interest"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_cost_permission_bar",
+          "inputs": {
+            "decision_369_2": {
+              "var": "decision_369_2"
+            },
+            "public_interest": {
+              "var": "public_interest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "public_interest"
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 375A(1) bar does not apply when the FWC considers permission in the public interest."
+    },
+    {
+      "id": "costs-fact-appeal-needs-error",
+      "variables": [
+        "decision_related_369_2",
+        "question_of_fact",
+        "significant_error"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_cost_fact_appeal_bar",
+          "inputs": {
+            "decision_related_369_2": {
+              "var": "decision_related_369_2"
+            },
+            "question_of_fact": {
+              "var": "question_of_fact"
+            },
+            "significant_error": {
+              "var": "significant_error"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "significant_error"
+      },
+      "expect": "disjoint",
+      "interpretation": "A significant error of fact removes the specific factual-ground restriction."
+    },
+    {
+      "id": "costs-party-needs-dismissal",
+      "variables": [
+        "application_365",
+        "other_party_costs",
+        "fwc_satisfied_causation",
+        "unreasonable_act_or_omission"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_cost_party_costs_power",
+          "inputs": {
+            "application_365": {
+              "var": "application_365"
+            },
+            "other_party_costs": {
+              "var": "other_party_costs"
+            },
+            "fwc_satisfied_causation": {
+              "var": "fwc_satisfied_causation"
+            },
+            "unreasonable_act_or_omission": {
+              "var": "unreasonable_act_or_omission"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "application_365"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 375B concerns an application under section 365."
+    },
+    {
+      "id": "costs-representative-needs-permission",
+      "variables": [
+        "application_365_or_372",
+        "party_engaged_representative",
+        "permission_required_596"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_cost_representative_scope",
+          "inputs": {
+            "application_365_or_372": {
+              "var": "application_365_or_372"
+            },
+            "party_engaged_representative": {
+              "var": "party_engaged_representative"
+            },
+            "permission_required_596": {
+              "var": "permission_required_596"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "permission_required_596"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 376 requires that permission to represent be required under section 596."
+    },
+    {
+      "id": "costs-representative-alternative-ground",
+      "variables": [
+        "fwc_satisfied_caused_other_costs",
+        "encouraged_start_continue_respond",
+        "no_prospect_reasonably_apparent",
+        "unreasonable_act_or_omission"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_cost_representative_ground",
+          "inputs": {
+            "fwc_satisfied_caused_other_costs": {
+              "var": "fwc_satisfied_caused_other_costs"
+            },
+            "encouraged_start_continue_respond": {
+              "var": "encouraged_start_continue_respond"
+            },
+            "no_prospect_reasonably_apparent": {
+              "var": "no_prospect_reasonably_apparent"
+            },
+            "unreasonable_act_or_omission": {
+              "var": "unreasonable_act_or_omission"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "no_prospect_reasonably_apparent"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An unreasonable connected act or omission can support the section 376 ground without the encouragement ground."
+    },
+    {
+      "id": "costs-representative-needs-causation",
+      "variables": [
+        "fwc_satisfied_caused_other_costs",
+        "encouraged_start_continue_respond",
+        "no_prospect_reasonably_apparent",
+        "unreasonable_act_or_omission"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_cost_representative_ground",
+          "inputs": {
+            "fwc_satisfied_caused_other_costs": {
+              "var": "fwc_satisfied_caused_other_costs"
+            },
+            "encouraged_start_continue_respond": {
+              "var": "encouraged_start_continue_respond"
+            },
+            "no_prospect_reasonably_apparent": {
+              "var": "no_prospect_reasonably_apparent"
+            },
+            "unreasonable_act_or_omission": {
+              "var": "unreasonable_act_or_omission"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "fwc_satisfied_caused_other_costs"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The FWC must be satisfied that the representative caused the other party\u2019s costs."
+    },
+    {
+      "id": "costs-order-needs-covered-order",
+      "variables": [
+        "order_375b_or_376",
+        "person_bound",
+        "contravenes_term"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_cost_order_breach",
+          "inputs": {
+            "order_375b_or_376": {
+              "var": "order_375b_or_376"
+            },
+            "person_bound": {
+              "var": "person_bound"
+            },
+            "contravenes_term": {
+              "var": "contravenes_term"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "order_375b_or_376"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 378 concerns costs orders under section 375B or 376."
     }
   ]
 }

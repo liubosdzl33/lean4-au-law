@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:56:55.551922+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "375B",
+  "provision_key": "v3:7aa68bd055e2f5b7661368658a870e9c2c911aa5f1348ef563e4d2703ee917f2",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375B Costs orders against parties",
+  "extractor_version": 5,
+  "provision_sha256": "c90a0d5abc32218fd17a46f07e3df4a41ea1ad4ba71f467cff9e40663d171165",
+  "focus": "1",
+  "focus_span": {
+    "start": 34,
+    "end": 477,
+    "sha256": "923171caed31944c8d777bcd5acb2819690cfc600f7814650135aa72e234c65f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for costs against a party.",
+  "usage": {
+    "elapsed_ms": 2484.32,
+    "prompt_sha256": "383e6986adb4e915ef2d0d8a7cc2a3f840891b6472460f8d0816c1993b86aea4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 417,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 150,
+    "load_duration_ns": 136154793
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2484.32,
+        "prompt_sha256": "383e6986adb4e915ef2d0d8a7cc2a3f840891b6472460f8d0816c1993b86aea4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 417,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 136154793
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "costs_order_against_party",
+    "meaning": "true means the FWC may make an order for costs against a party",
+    "inputs": [
+      "application_made_under_365",
+      "fwc_satisfied_unreasonable_act_omission"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_made_under_365",
+          "value": true
+        },
+        {
+          "input": "fwc_satisfied_unreasonable_act_omission",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the nature and extent of costs incurred",
+      "the reasonableness of the first party's conduct",
+      "the relevance of the costs to the dispute"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_made_under_365"
+      },
+      {
+        "var": "fwc_satisfied_unreasonable_act_omission"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 476,
+    "sha256": "9809804aea0c796b8bab7566d1aba0c906d99b70457fc638257881f26633413f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

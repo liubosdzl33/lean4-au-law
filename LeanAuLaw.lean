@@ -219,3 +219,5 @@ import LeanAuLaw.Commonwealth.FairWorkInstrumentCoverage
 import LeanAuLaw.Commonwealth.FairWorkShamContracting
 
 import LeanAuLaw.Commonwealth.FairWorkDisputeProcedure
+
+import LeanAuLaw.Commonwealth.FairWorkCostsAndAppeals

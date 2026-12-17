@@ -1,0 +1,115 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "376",
+  "provision_key": "v3:ba590cdef3930204844168b910e3ffeb4205c53df6d2478839040b26b22091b6",
+  "provision_sha256": "be397be490ed86f3332293afae39eb674b0109e29d2041a27a9c5b7c589f78f8",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "376(1)": {
+      "start": 49,
+      "end": 435,
+      "sha256": "fc1fde0462aaa39ecb4f083fb730c43a2ef6c1f8684a114ca1f25aba78abff1c"
+    },
+    "376(2)": {
+      "start": 436,
+      "end": 977,
+      "sha256": "746ed585f1b0dc1cdb1c0d528c245bf42a8f46d57d0427312ccb4461fae41f95"
+    },
+    "376(3)": {
+      "start": 978,
+      "end": 1116,
+      "sha256": "9e9165b275279d14b199b49587937ba84c1d74649e444e16280538a4df9e7f6d"
+    },
+    "376(4)": {
+      "start": 1117,
+      "end": 1198,
+      "sha256": "e67a516c880c349318a8100461357c8fe2d1d840cbde3477938b0acc5915ee26"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_cost_representative_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "application_365_or_372",
+        "party_engaged_representative",
+        "permission_required_596"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_365_or_372"
+          },
+          {
+            "var": "party_engaged_representative"
+          },
+          {
+            "var": "permission_required_596"
+          }
+        ]
+      },
+      "review_note": "The party must have engaged a lawyer or paid agent and be required under section 596 to seek permission for representation.",
+      "passage_ids": [
+        "376(1)"
+      ]
+    },
+    {
+      "id": "fw_cost_representative_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fwc_satisfied_caused_other_costs",
+        "encouraged_start_continue_respond",
+        "no_prospect_reasonably_apparent",
+        "unreasonable_act_or_omission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fwc_satisfied_caused_other_costs"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "encouraged_start_continue_respond"
+                  },
+                  {
+                    "var": "no_prospect_reasonably_apparent"
+                  }
+                ]
+              },
+              {
+                "var": "unreasonable_act_or_omission"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The FWC may order costs caused by encouragement where no reasonable prospect should reasonably have been apparent, or by an unreasonable act or omission connected with conduct or continuation.",
+      "passage_ids": [
+        "376(2)"
+      ]
+    },
+    {
+      "id": "fw_cost_representative_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "other_party_applied_377"
+      ],
+      "formula": {
+        "var": "other_party_applied_377"
+      },
+      "review_note": "The other party must have applied in accordance with section 377. Section 611 powers remain.",
+      "passage_ids": [
+        "376(3)"
+      ]
+    }
+  ]
+}

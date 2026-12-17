@@ -1,0 +1,142 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:56:29.021158+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "372",
+  "provision_key": "v3:bf6c980d305de4a3dd05b7e322d60ee75eec9c5fb4a64ec6495ab5a1dcf8a977",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 372 Application for the FWC to deal with a non ‑ dismissal dispute",
+  "extractor_version": 5,
+  "provision_sha256": "669b17890126b3648d0ca96088bd381ef45f38cf0c40b93b6033b01c064c559a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 321,
+    "sha256": "669b17890126b3648d0ca96088bd381ef45f38cf0c40b93b6033b01c064c559a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify standing for a non-dismissal dispute application.",
+  "usage": {
+    "elapsed_ms": 3123.93,
+    "prompt_sha256": "dcb00747dc02e5f89bf1a48876ba68784c3881ee03b95998c1d6602fd1e07072",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 623,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 190,
+    "load_duration_ns": 133308097
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2331.45,
+        "prompt_sha256": "db26826bc23369e7bda0ffcceab003ecb58bcd6778b48cee49a9f812c5f6a707",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 417,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 207,
+        "load_duration_ns": 131096788
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2367.91,
+        "prompt_sha256": "5f75958dd42664d691e1431722fa47cc0945161d2b1b4bb6904e73d8b3e4d993",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 645,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 130415746
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3123.93,
+        "prompt_sha256": "dcb00747dc02e5f89bf1a48876ba68784c3881ee03b95998c1d6602fd1e07072",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 623,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 190,
+        "load_duration_ns": 133308097
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "has_standing_for_non_dismissal_dispute",
+    "meaning": "true means the person has standing to apply to the FWC under section 372",
+    "inputs": [
+      "alleges_contradiction_of_part",
+      "not_entitled_to_apply_under_365"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "alleges_contradiction_of_part",
+          "value": true
+        },
+        {
+          "input": "not_entitled_to_apply_under_365",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "alleges_contradiction_of_part",
+          "value": true
+        },
+        {
+          "input": "not_entitled_to_apply_under_365",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4, L5",
+    "limitations": [
+      "the conditions in section 365 are not fully modeled",
+      "the definition of 'contravention' is not specified"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "alleges_contradiction_of_part"
+          },
+          {
+            "var": "not_entitled_to_apply_under_365"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "alleges_contradiction_of_part"
+          },
+          {
+            "var": "not_entitled_to_apply_under_365"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 71,
+    "end": 321,
+    "sha256": "60c085affb16c2387f4c0ebb05940132eda88587078903564332c04efe52cf3c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

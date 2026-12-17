@@ -3515,3 +3515,12 @@ Lean also checks the 21-day and 14-day boundaries. The
 [local draft comparisons](fair_work_procedure_bindings.json) record
 differences under supplied bindings. These checks do not establish
 the absence of conflicts with other legislation.
+
+## Fair Work costs and appeals
+
+The [sections 372–378 model](../docs/FAIR_WORK_COSTS_AND_APPEALS.md) adds
+ten checks for non-dismissal standing, conferences, advice, appeal gates
+and costs. Lean checks the 14-day costs boundary. The
+[local comparisons](fair_work_costs_bindings.json) identify differences
+in advice, representative costs and order breaches under the supplied
+bindings. These checks do not establish nationwide legal consistency.

@@ -1,0 +1,130 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:57:25.435742+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "377",
+  "provision_key": "v3:8682d2c241754d381b3beadf0d0315af1d6cbf294fb45144aead6d6ceffbfbe3",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 377 Applications for costs orders",
+  "extractor_version": 5,
+  "provision_sha256": "9975f654320af5dee0d96515a18e8e4bbe138731d880644239b91d1366b51b03",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 203,
+    "sha256": "9975f654320af5dee0d96515a18e8e4bbe138731d880644239b91d1366b51b03"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the time limit for costs applications.",
+  "usage": {
+    "elapsed_ms": 1895.2,
+    "prompt_sha256": "78d041981009d53f0fd81e4c4dbce75722f296d9ed053e1027e39082f00f86f2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 499,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 133304735
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1342.05,
+        "prompt_sha256": "0b91ae5183326f90ae401d36bcf5d9711e5398c15e9a541b94c4c36b8bafaa7f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 360,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 115,
+        "load_duration_ns": 137922749
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1895.2,
+        "prompt_sha256": "78d041981009d53f0fd81e4c4dbce75722f296d9ed053e1027e39082f00f86f2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 499,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 133304735
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "time_limit_met",
+    "meaning": "true means the application was made within 14 days after the FWC finishes dealing with the dispute",
+    "inputs": [
+      "application_submitted",
+      "fwc_dispute_closed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_submitted",
+          "value": true
+        },
+        {
+          "input": "fwc_dispute_closed",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "application_submitted",
+          "value": true
+        },
+        {
+          "input": "fwc_dispute_closed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the exact date the FWC finished dealing with the dispute is not modeled",
+      "whether the application was made within the 14-day period is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "application_submitted"
+          },
+          {
+            "var": "fwc_dispute_closed"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "application_submitted"
+          },
+          {
+            "var": "fwc_dispute_closed"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 203,
+    "sha256": "55e9af0ff85a20a6e8ec54106cf196861f16e7c2f1e6aa2bd59bc80cb2d1abce"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

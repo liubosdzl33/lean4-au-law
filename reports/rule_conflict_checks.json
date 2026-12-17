@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ce2dc856654895ffa9a74d82b02c0976789acc6bd7417dd6c17a04107a9046ca",
+  "scenarios_sha256": "31cb19e06c5f7eacb49122f2f300cf371eb0a1149182416d690b98736d30b629",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -10875,6 +10875,209 @@
           "source_key": "fair-work-act-2009",
           "provision": "370",
           "sha256": "5c6cac1c67130a277870f5cbf70ae3de095db15d2666b3348a982c3e473ae6e7"
+        }
+      ]
+    },
+    {
+      "id": "costs-non-dismissal-excludes-365",
+      "interpretation": "Section 372 excludes a person entitled to apply under section 365.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_cost_non_dismissal_application",
+          "source_key": "fair-work-act-2009",
+          "provision": "372",
+          "sha256": "b03006f506fb9a0064794089abceae7e2a1d42afd88256f23f10ca9bb9f0e946"
+        }
+      ]
+    },
+    {
+      "id": "costs-conference-needs-agreement",
+      "interpretation": "Section 374 requires agreement to trigger the mandatory conference.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_cost_conference_required",
+          "source_key": "fair-work-act-2009",
+          "provision": "374",
+          "sha256": "39013187d76b261e28829fdbb321761a63d058d76ffa020642373ddf67bef085"
+        }
+      ]
+    },
+    {
+      "id": "costs-advice-needs-materials",
+      "interpretation": "Section 375 requires the FWC to take all materials into account.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_cost_court_advice",
+          "source_key": "fair-work-act-2009",
+          "provision": "375",
+          "sha256": "b988697332968b1b9267e3f4cc40ed6eb274d8f14b17f387da55f08751f5ea08"
+        }
+      ]
+    },
+    {
+      "id": "costs-permission-needs-public-interest",
+      "interpretation": "The section 375A(1) bar does not apply when the FWC considers permission in the public interest.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_cost_permission_bar",
+          "source_key": "fair-work-act-2009",
+          "provision": "375A",
+          "sha256": "29fad3d61828bfee0276eccc6eebf30e78bcb9da96a93b0fbfed10c6de2fe345"
+        }
+      ]
+    },
+    {
+      "id": "costs-fact-appeal-needs-error",
+      "interpretation": "A significant error of fact removes the specific factual-ground restriction.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_cost_fact_appeal_bar",
+          "source_key": "fair-work-act-2009",
+          "provision": "375A",
+          "sha256": "246ff783aedc82aa38baa8633363e73284a2005e965ed33a80e6eb1100c5431b"
+        }
+      ]
+    },
+    {
+      "id": "costs-party-needs-dismissal",
+      "interpretation": "Section 375B concerns an application under section 365.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_cost_party_costs_power",
+          "source_key": "fair-work-act-2009",
+          "provision": "375B",
+          "sha256": "fdb943c764a7d5a9d6eab28ce9583968ef95e5939370980cd6e2f16bf355141e"
+        }
+      ]
+    },
+    {
+      "id": "costs-representative-needs-permission",
+      "interpretation": "Section 376 requires that permission to represent be required under section 596.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_cost_representative_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "376",
+          "sha256": "e35f42376a748fd9bb5d250f715dc6cc2523afa026da88f0e39ef28e6eb078bb"
+        }
+      ]
+    },
+    {
+      "id": "costs-representative-alternative-ground",
+      "interpretation": "An unreasonable connected act or omission can support the section 376 ground without the encouragement ground.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 8,
+      "overlap": 2,
+      "witnesses": [
+        {
+          "fwc_satisfied_caused_other_costs": true,
+          "encouraged_start_continue_respond": false,
+          "no_prospect_reasonably_apparent": false,
+          "unreasonable_act_or_omission": true
+        },
+        {
+          "fwc_satisfied_caused_other_costs": true,
+          "encouraged_start_continue_respond": true,
+          "no_prospect_reasonably_apparent": false,
+          "unreasonable_act_or_omission": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_cost_representative_ground",
+          "source_key": "fair-work-act-2009",
+          "provision": "376",
+          "sha256": "0b0e3d16bdf02fbae982ad4877d2b7ea04108fd8669f479e9f61eaeb41855602"
+        }
+      ]
+    },
+    {
+      "id": "costs-representative-needs-causation",
+      "interpretation": "The FWC must be satisfied that the representative caused the other party’s costs.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_cost_representative_ground",
+          "source_key": "fair-work-act-2009",
+          "provision": "376",
+          "sha256": "0b0e3d16bdf02fbae982ad4877d2b7ea04108fd8669f479e9f61eaeb41855602"
+        }
+      ]
+    },
+    {
+      "id": "costs-order-needs-covered-order",
+      "interpretation": "Section 378 concerns costs orders under section 375B or 376.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_cost_order_breach",
+          "source_key": "fair-work-act-2009",
+          "provision": "378",
+          "sha256": "2dbca4557ae40b138975e35bbfae3ae3ebd368ba132cab8985ae2fe214b8d25e"
         }
       ]
     }

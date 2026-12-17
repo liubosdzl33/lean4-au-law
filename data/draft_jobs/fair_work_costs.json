@@ -1,0 +1,97 @@
+{
+  "jobs": [
+    {
+      "name": "costs-372",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bf6c980d305de4a3dd05b7e322d60ee75eec9c5fb4a64ec6495ab5a1dcf8a977",
+      "focus": "",
+      "task": "Identify standing for a non-dismissal dispute application."
+    },
+    {
+      "name": "costs-373-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:9f81ec52fef8a80825cdacdbf26766881322ba0cf1d89d5cb022a7c539090cbb",
+      "focus": "1",
+      "task": "Identify the prescribed fee requirement."
+    },
+    {
+      "name": "costs-374-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:884d428531fe1219ee81b3e9f05295a4a0a8fd98835f8bb5eed58766c81aeb49",
+      "focus": "1",
+      "task": "Identify when the FWC must conduct a conference."
+    },
+    {
+      "name": "costs-375",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:365e1404b21afe5e309aee531f52d754ff78c9a62b1a3895e0f8fa55655d4265",
+      "focus": "",
+      "task": "Identify when the FWC must advise parties about a court application."
+    },
+    {
+      "name": "costs-375a-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:14b93adabe33c77ce4ab64296bd9b5485602ea052ffeb1a9c29dee48869a2514",
+      "focus": "1",
+      "task": "Identify the public interest requirement for permission to appeal."
+    },
+    {
+      "name": "costs-375a-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:14b93adabe33c77ce4ab64296bd9b5485602ea052ffeb1a9c29dee48869a2514",
+      "focus": "2",
+      "task": "Identify the significant error of fact ground for appeal."
+    },
+    {
+      "name": "costs-375b-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7aa68bd055e2f5b7661368658a870e9c2c911aa5f1348ef563e4d2703ee917f2",
+      "focus": "1",
+      "task": "Identify the conditions for costs against a party."
+    },
+    {
+      "name": "costs-375b-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7aa68bd055e2f5b7661368658a870e9c2c911aa5f1348ef563e4d2703ee917f2",
+      "focus": "2",
+      "task": "Identify the requirement for an application by the other party."
+    },
+    {
+      "name": "costs-376-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ba590cdef3930204844168b910e3ffeb4205c53df6d2478839040b26b22091b6",
+      "focus": "1",
+      "task": "Identify when the lawyer or paid agent costs section applies."
+    },
+    {
+      "name": "costs-376-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ba590cdef3930204844168b910e3ffeb4205c53df6d2478839040b26b22091b6",
+      "focus": "2",
+      "task": "Identify the grounds for costs against a representative."
+    },
+    {
+      "name": "costs-376-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ba590cdef3930204844168b910e3ffeb4205c53df6d2478839040b26b22091b6",
+      "focus": "3",
+      "task": "Identify the requirement for a costs application."
+    },
+    {
+      "name": "costs-377",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8682d2c241754d381b3beadf0d0315af1d6cbf294fb45144aead6d6ceffbfbe3",
+      "focus": "",
+      "task": "Identify the time limit for costs applications."
+    },
+    {
+      "name": "costs-378",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:87f4bc510bc39814fecaa5b38f3652bc581108861d94066554b4278b7a947444",
+      "focus": "",
+      "task": "Identify the obligation to comply with costs orders."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

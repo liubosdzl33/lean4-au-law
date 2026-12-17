@@ -1,0 +1,375 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-372.json",
+      "candidate_sha256": "6603bebf40d100e8e2dd0e3f8795ae072346749569a0777ab64ffdbd7894db65",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:bf6c980d305de4a3dd05b7e322d60ee75eec9c5fb4a64ec6495ab5a1dcf8a977",
+      "reviewed_rule": "fw_cost_non_dismissal_application",
+      "reviewed_formula_sha256": "d8f533d454c2a3cfa1daa26a8ce7dfebea4d6195641739c8c8d137df4910d72c",
+      "assumptions": "The allegation is of a Part 3-1 contravention. The section 365 entitlement concerns the same dispute.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-374-1.json",
+      "candidate_sha256": "86666c112e082d20d2310e1aa4cb97898a9ecee7a9513a0172d34cfdc0646790",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:884d428531fe1219ee81b3e9f05295a4a0a8fd98835f8bb5eed58766c81aeb49",
+      "reviewed_rule": "fw_cost_conference_required",
+      "reviewed_formula_sha256": "0f173ab91ea2420d2aa647b01d84af363c7d6dc62e98c9a317a0facb8fb4b2f3",
+      "assumptions": "Both flags refer to the same non-dismissal dispute.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-375.json",
+      "candidate_sha256": "67f82eacd3a20b4659587be8f2b837debb2e4530ab319c12022cb7c95ac21e5a",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:365e1404b21afe5e309aee531f52d754ff78c9a62b1a3895e0f8fa55655d4265",
+      "reviewed_rule": "fw_cost_court_advice",
+      "reviewed_formula_sha256": "687e04f0af9a1e19be56b417b8ba0359e2958d824ba533494a0071b19e15b121",
+      "assumptions": "The prospect finding concerns a general protections court application. The candidate omits consideration of all materials.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "allMaterials": false,
+            "noProspect": true
+          },
+          "candidate_inputs": {
+            "reasonable_prospect_of_success": false
+          },
+          "reviewed_inputs": {
+            "considers_all_materials": false,
+            "court_no_prospect": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-375b-1.json",
+      "candidate_sha256": "c27367033fa3722807e43d11a32b4f7f5a91a2389a2cd3b344e7571728be45b5",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7aa68bd055e2f5b7661368658a870e9c2c911aa5f1348ef563e4d2703ee917f2",
+      "reviewed_rule": "fw_cost_party_costs_power",
+      "reviewed_formula_sha256": "6ccd6030a611a9714140647eb2ef0f50fe24661256642aa41d9f630b103b5121",
+      "assumptions": "Assumes costs of the other party and FWC satisfaction of causation. The act or omission is connected with the dispute.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-375b-2.json",
+      "candidate_sha256": "fbc5fb0879c139c7e4b8da3db340c5826699ce26006a928ee1c8d92b6f7ef767",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7aa68bd055e2f5b7661368658a870e9c2c911aa5f1348ef563e4d2703ee917f2",
+      "reviewed_rule": "fw_cost_party_costs_application",
+      "reviewed_formula_sha256": "384a41d7640cb0e015c979780f25f7b651c2e4b097b9b99d20b0a5495d13a036",
+      "assumptions": "The application is assumed to meet section 377.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-376-1.json",
+      "candidate_sha256": "8f32562fa442a90e047d23bf0f48e327c61043b99f397838c206194dd5188226",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:ba590cdef3930204844168b910e3ffeb4205c53df6d2478839040b26b22091b6",
+      "reviewed_rule": "fw_cost_representative_scope",
+      "reviewed_formula_sha256": "36a9f3e05c513216dd39ded3c6ac64e4c34698a79643d956efe86aeb2855d1ac",
+      "assumptions": "Application is under 365 or 372, the representative is a lawyer or paid agent, and permission is required under 596.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-376-2.json",
+      "candidate_sha256": "811ccccbe8620b37b88ef78d06a29978429ebe4bfd40fdc3feb9e2429d5e6c30",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:ba590cdef3930204844168b910e3ffeb4205c53df6d2478839040b26b22091b6",
+      "reviewed_rule": "fw_cost_representative_ground",
+      "reviewed_formula_sha256": "28bc52b59f5ddba7b766b6e8316fc0bd35c8373ea340d1c0d0c434bf29536f02",
+      "assumptions": "Assumes encouragement and FWC satisfaction of causation. The candidate adds notice and continuation conditions. Unreasonable conduct is connected with the dispute.",
+      "assignments": 16,
+      "differences": 9,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "noProspect": false,
+            "unreasonable": true,
+            "continuation": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "dispute_continuation": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_caused_other_costs": true,
+            "encouraged_start_continue_respond": true,
+            "no_prospect_reasonably_apparent": false,
+            "unreasonable_act_or_omission": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "noProspect": false,
+            "unreasonable": true,
+            "continuation": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "dispute_continuation": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_caused_other_costs": true,
+            "encouraged_start_continue_respond": true,
+            "no_prospect_reasonably_apparent": false,
+            "unreasonable_act_or_omission": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "noProspect": true,
+            "unreasonable": false,
+            "continuation": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": false,
+            "dispute_continuation": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_caused_other_costs": true,
+            "encouraged_start_continue_respond": true,
+            "no_prospect_reasonably_apparent": true,
+            "unreasonable_act_or_omission": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "noProspect": true,
+            "unreasonable": false,
+            "continuation": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": false,
+            "dispute_continuation": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_caused_other_costs": true,
+            "encouraged_start_continue_respond": true,
+            "no_prospect_reasonably_apparent": true,
+            "unreasonable_act_or_omission": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "noProspect": true,
+            "unreasonable": true,
+            "continuation": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": true,
+            "dispute_continuation": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_caused_other_costs": true,
+            "encouraged_start_continue_respond": true,
+            "no_prospect_reasonably_apparent": true,
+            "unreasonable_act_or_omission": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "noProspect": true,
+            "unreasonable": true,
+            "continuation": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": true,
+            "dispute_continuation": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_caused_other_costs": true,
+            "encouraged_start_continue_respond": true,
+            "no_prospect_reasonably_apparent": true,
+            "unreasonable_act_or_omission": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "noProspect": false,
+            "unreasonable": true,
+            "continuation": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "dispute_continuation": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_caused_other_costs": true,
+            "encouraged_start_continue_respond": true,
+            "no_prospect_reasonably_apparent": false,
+            "unreasonable_act_or_omission": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "noProspect": true,
+            "unreasonable": false,
+            "continuation": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": false,
+            "dispute_continuation": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_caused_other_costs": true,
+            "encouraged_start_continue_respond": true,
+            "no_prospect_reasonably_apparent": true,
+            "unreasonable_act_or_omission": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "noProspect": true,
+            "unreasonable": true,
+            "continuation": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": true,
+            "dispute_continuation": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_caused_other_costs": true,
+            "encouraged_start_continue_respond": true,
+            "no_prospect_reasonably_apparent": true,
+            "unreasonable_act_or_omission": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-376-3.json",
+      "candidate_sha256": "864f7812e07e6e017cc516e490d02164d80036aaba087dd31d8351f17c8adb5c",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:ba590cdef3930204844168b910e3ffeb4205c53df6d2478839040b26b22091b6",
+      "reviewed_rule": "fw_cost_representative_application",
+      "reviewed_formula_sha256": "384a41d7640cb0e015c979780f25f7b651c2e4b097b9b99d20b0a5495d13a036",
+      "assumptions": "Assumes the application is made by the other party in accordance with section 377.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-378.json",
+      "candidate_sha256": "fabdbf176b3259bb57bc8773e52e784ae17e221d4a0585526597bbcbeca92597",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:87f4bc510bc39814fecaa5b38f3652bc581108861d94066554b4278b7a947444",
+      "reviewed_rule": "fw_cost_order_breach",
+      "reviewed_formula_sha256": "9aeebda69b453bc008c942417410533d1cc145b1d188785960a1f5de9d62879a",
+      "assumptions": "Interprets the costs order as one under 375B or 376. The candidate omits contravention of a term.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "order": true,
+            "bound": true,
+            "breach": false
+          },
+          "candidate_inputs": {
+            "order_for_costs_applies": true
+          },
+          "reviewed_inputs": {
+            "order_375b_or_376": true,
+            "person_bound": true,
+            "contravenes_term": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "64dc3c8370fbd8747df13480005eef160e8aa11b81c72b8690f2355b74974472"
+}

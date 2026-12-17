@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:56:50.593420+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "375A",
+  "provision_key": "v3:14b93adabe33c77ce4ab64296bd9b5485602ea052ffeb1a9c29dee48869a2514",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375A Appeal rights",
+  "extractor_version": 5,
+  "provision_sha256": "3b27d70cee16bd1dea20483a417e8428a936655b4ce9b53e705e5f4ef0444d7c",
+  "focus": "2",
+  "focus_span": {
+    "start": 271,
+    "end": 545,
+    "sha256": "69603b31b03925b718563a5a6623f0d8bad7d7e001892e04157eb8e8f6a82140"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the significant error of fact ground for appeal.",
+  "usage": {
+    "elapsed_ms": 1465.05,
+    "prompt_sha256": "9bcc1e5065334a9a93f7b4990d7b37ffa97aa952fefd31d8208d3dd150559d27",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 378,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 129,
+    "load_duration_ns": 131950938
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1465.05,
+        "prompt_sha256": "9bcc1e5065334a9a93f7b4990d7b37ffa97aa952fefd31d8208d3dd150559d27",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 378,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 129,
+        "load_duration_ns": 131950938
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "significant_error_of_fact_ground_for_appeal",
+    "meaning": "the decision involved a significant error of fact",
+    "inputs": [
+      "appeal_on_question_of_fact",
+      "matter_arising_under_369_2"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "appeal_on_question_of_fact",
+          "value": true
+        },
+        {
+          "input": "matter_arising_under_369_2",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific nature of the error is not modeled",
+      "the threshold for 'significant' is not quantified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "appeal_on_question_of_fact"
+      },
+      {
+        "var": "matter_arising_under_369_2"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 271,
+    "end": 545,
+    "sha256": "69603b31b03925b718563a5a6623f0d8bad7d7e001892e04157eb8e8f6a82140"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

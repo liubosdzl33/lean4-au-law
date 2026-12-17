@@ -1,0 +1,44 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "372",
+  "provision_key": "v3:bf6c980d305de4a3dd05b7e322d60ee75eec9c5fb4a64ec6495ab5a1dcf8a977",
+  "provision_sha256": "669b17890126b3648d0ca96088bd381ef45f38cf0c40b93b6033b01c064c559a",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "372": {
+      "start": 0,
+      "end": 321,
+      "sha256": "669b17890126b3648d0ca96088bd381ef45f38cf0c40b93b6033b01c064c559a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_cost_non_dismissal_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "alleges_contravention",
+        "entitled_365"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "alleges_contravention"
+          },
+          {
+            "not": {
+              "var": "entitled_365"
+            }
+          }
+        ]
+      },
+      "review_note": "A person alleging a Part 3-1 contravention may apply if not entitled to apply under section 365 for the dispute.",
+      "passage_ids": [
+        "372"
+      ]
+    }
+  ]
+}

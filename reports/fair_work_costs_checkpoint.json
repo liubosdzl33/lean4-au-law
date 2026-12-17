@@ -1,0 +1,72 @@
+{
+  "updated_at_utc": "2026-12-17T00:57:30.009574+00:00",
+  "jobs_sha256": "ca6decce62ddffb2e3b1a129d5f9affd48fe1f9bef85d63b90b3c35f83431a53",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "costs-372",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6603bebf40d100e8e2dd0e3f8795ae072346749569a0777ab64ffdbd7894db65"
+    },
+    {
+      "name": "costs-373-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0d54cfec3fae3a2a2e7128d429b59d0ae59850cbb91e075be7d53c5ff424af25"
+    },
+    {
+      "name": "costs-374-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "86666c112e082d20d2310e1aa4cb97898a9ecee7a9513a0172d34cfdc0646790"
+    },
+    {
+      "name": "costs-375",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "67f82eacd3a20b4659587be8f2b837debb2e4530ab319c12022cb7c95ac21e5a"
+    },
+    {
+      "name": "costs-375a-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2c52eb3ff487a396d2b074baf43c47bfdd4f7b8b621c0325836741619c9dcc27"
+    },
+    {
+      "name": "costs-375a-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a655eb3939843d6280a2f125823793d87332191f76f99eefb5c6ea0d59f26837"
+    },
+    {
+      "name": "costs-375b-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c27367033fa3722807e43d11a32b4f7f5a91a2389a2cd3b344e7571728be45b5"
+    },
+    {
+      "name": "costs-375b-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fbc5fb0879c139c7e4b8da3db340c5826699ce26006a928ee1c8d92b6f7ef767"
+    },
+    {
+      "name": "costs-376-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8f32562fa442a90e047d23bf0f48e327c61043b99f397838c206194dd5188226"
+    },
+    {
+      "name": "costs-376-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "811ccccbe8620b37b88ef78d06a29978429ebe4bfd40fdc3feb9e2429d5e6c30"
+    },
+    {
+      "name": "costs-376-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "864f7812e07e6e017cc516e490d02164d80036aaba087dd31d8351f17c8adb5c"
+    },
+    {
+      "name": "costs-377",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0dbb9bf70eefb331b95c570848f78dd8cb81faa3cc1e09e81fe48fc0ddec7c68"
+    },
+    {
+      "name": "costs-378",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fabdbf176b3259bb57bc8773e52e784ae17e221d4a0585526597bbcbeca92597"
+    }
+  ]
+}

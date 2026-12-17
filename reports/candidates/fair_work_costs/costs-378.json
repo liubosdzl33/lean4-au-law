@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:57:29.994860+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "378",
+  "provision_key": "v3:87f4bc510bc39814fecaa5b38f3652bc581108861d94066554b4278b7a947444",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 378 Contravening costs orders",
+  "extractor_version": 5,
+  "provision_sha256": "7e8f3455320f9288c40f5b668ade970d60dfa5bbdfca647ba2ed2d9c5782168a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 210,
+    "sha256": "7e8f3455320f9288c40f5b668ade970d60dfa5bbdfca647ba2ed2d9c5782168a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the obligation to comply with costs orders.",
+  "usage": {
+    "elapsed_ms": 1502.58,
+    "prompt_sha256": "70ebb9ecdd46dcbc26079f708faa667125c9d2369f5e89365fb3d72e56628ae6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 377,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 135,
+    "load_duration_ns": 135479003
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1502.58,
+        "prompt_sha256": "70ebb9ecdd46dcbc26079f708faa667125c9d2369f5e89365fb3d72e56628ae6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 377,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 135,
+        "load_duration_ns": 135479003
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "obligation_to_comply_with_costs_orders",
+    "meaning": "true means the person must not contravene a term of the costs order",
+    "inputs": [
+      "order_for_costs_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_for_costs_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the nature of the costs order",
+      "does not model the consequences of contravention",
+      "does not model the civil remedy provision reference"
+    ]
+  },
+  "formula": {
+    "var": "order_for_costs_applies"
+  },
+  "evidence_span": {
+    "start": 30,
+    "end": 145,
+    "sha256": "795c1e14ad2799a857a2fc0d4de7cd47b13fecbe131817224a57364dc54d4201"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -10205,6 +10205,300 @@ theorem fw_proc_listed_order_depends_on_continuous_service :
 theorem fw_proc_listed_order_rejecting_assignment :
     fw_proc_listed_order false false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. A person alleging a Part 3-1 contravention may apply if not entitled to apply under section 365 for the dispute.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 372 Application for the FWC to deal with a non ‑ dismissal dispute.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 669b17890126b3648d0ca96088bd381ef45f38cf0c40b93b6033b01c064c559a. -/
+def fw_cost_non_dismissal_application (alleges_contravention entitled_365 : Bool) : Bool :=
+  (alleges_contravention && (!entitled_365))
+theorem fw_cost_non_dismissal_application_satisfying_assignment :
+    fw_cost_non_dismissal_application true false = true := rfl
+theorem fw_cost_non_dismissal_application_depends_on_alleges_contravention :
+    (fw_cost_non_dismissal_application false false = false) ∧
+      fw_cost_non_dismissal_application true false = true := by constructor <;> rfl
+theorem fw_cost_non_dismissal_application_depends_on_entitled_365 :
+    (fw_cost_non_dismissal_application true false = true) ∧
+      fw_cost_non_dismissal_application true true = false := by constructor <;> rfl
+theorem fw_cost_non_dismissal_application_rejecting_assignment :
+    fw_cost_non_dismissal_application false false = false := rfl
+
+/- Reviewed on 2026-12-17. The application must be accompanied by any prescribed fee. Satisfaction includes an applicable valid waiver.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 373 Application fees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5e566a02c9e6c2d0fc0d3c404679c81f94192d579aacc98e9d96c949bec2e8db. -/
+def fw_cost_fee_compliance (fee_prescribed fee_satisfied : Bool) : Bool :=
+  ((!fee_prescribed) || fee_satisfied)
+theorem fw_cost_fee_compliance_satisfying_assignment :
+    fw_cost_fee_compliance false false = true := rfl
+theorem fw_cost_fee_compliance_depends_on_fee_prescribed :
+    (fw_cost_fee_compliance false false = true) ∧
+      fw_cost_fee_compliance true false = false := by constructor <;> rfl
+theorem fw_cost_fee_compliance_depends_on_fee_satisfied :
+    (fw_cost_fee_compliance true false = false) ∧
+      fw_cost_fee_compliance true true = true := by constructor <;> rfl
+theorem fw_cost_fee_compliance_rejecting_assignment :
+    fw_cost_fee_compliance true false = false := rfl
+
+/- Reviewed on 2026-12-17. Regulations may prescribe the fee, indexing method and circumstances of full or partial waiver or refund.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 373 Application fees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5e566a02c9e6c2d0fc0d3c404679c81f94192d579aacc98e9d96c949bec2e8db. -/
+def fw_cost_fee_regulations (fee_for_372 indexing waiver_or_refund : Bool) : Bool :=
+  (fee_for_372 || indexing || waiver_or_refund)
+theorem fw_cost_fee_regulations_satisfying_assignment :
+    fw_cost_fee_regulations false false true = true := rfl
+theorem fw_cost_fee_regulations_depends_on_fee_for_372 :
+    (fw_cost_fee_regulations false false false = false) ∧
+      fw_cost_fee_regulations true false false = true := by constructor <;> rfl
+theorem fw_cost_fee_regulations_depends_on_indexing :
+    (fw_cost_fee_regulations false false false = false) ∧
+      fw_cost_fee_regulations false true false = true := by constructor <;> rfl
+theorem fw_cost_fee_regulations_depends_on_waiver_or_refund :
+    (fw_cost_fee_regulations false false false = false) ∧
+      fw_cost_fee_regulations false false true = true := by constructor <;> rfl
+theorem fw_cost_fee_regulations_rejecting_assignment :
+    fw_cost_fee_regulations false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC must conduct a conference if an application under 372 is made and the parties agree to participate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 374 Conferences / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 91cc80874d6adb6fd92dde4e15aa229d3c014d2b5ccb2db020caabe4c92c3783. -/
+def fw_cost_conference_required (application_372 parties_agree : Bool) : Bool :=
+  (application_372 && parties_agree)
+theorem fw_cost_conference_required_satisfying_assignment :
+    fw_cost_conference_required true true = true := rfl
+theorem fw_cost_conference_required_depends_on_application_372 :
+    (fw_cost_conference_required false true = false) ∧
+      fw_cost_conference_required true true = true := by constructor <;> rfl
+theorem fw_cost_conference_required_depends_on_parties_agree :
+    (fw_cost_conference_required true false = false) ∧
+      fw_cost_conference_required true true = true := by constructor <;> rfl
+theorem fw_cost_conference_required_rejecting_assignment :
+    fw_cost_conference_required false false = false := rfl
+
+/- Reviewed on 2026-12-17. The conference must be private despite subsection 592(3).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 374 Conferences / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 91cc80874d6adb6fd92dde4e15aa229d3c014d2b5ccb2db020caabe4c92c3783. -/
+def fw_cost_private_conference (conference_under_374 : Bool) : Bool :=
+  conference_under_374
+theorem fw_cost_private_conference_satisfying_assignment :
+    fw_cost_private_conference true = true := rfl
+theorem fw_cost_private_conference_depends_on_conference_under_374 :
+    (fw_cost_private_conference false = false) ∧
+      fw_cost_private_conference true = true := by constructor <;> rfl
+theorem fw_cost_private_conference_rejecting_assignment :
+    fw_cost_private_conference false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC must advise the parties if, taking all materials before it into account, it considers the general protections court application would lack reasonable prospects.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 375 Advice on general protections court application.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e628d9d27a41dfd1822ef14ea57858777ca27796eebba65b7c566cf8bd6c842a. -/
+def fw_cost_court_advice (considers_all_materials court_no_prospect : Bool) : Bool :=
+  (considers_all_materials && court_no_prospect)
+theorem fw_cost_court_advice_satisfying_assignment :
+    fw_cost_court_advice true true = true := rfl
+theorem fw_cost_court_advice_depends_on_considers_all_materials :
+    (fw_cost_court_advice false true = false) ∧
+      fw_cost_court_advice true true = true := by constructor <;> rfl
+theorem fw_cost_court_advice_depends_on_court_no_prospect :
+    (fw_cost_court_advice true false = false) ∧
+      fw_cost_court_advice true true = true := by constructor <;> rfl
+theorem fw_cost_court_advice_rejecting_assignment :
+    fw_cost_court_advice false false = false := rfl
+
+/- Reviewed on 2026-12-17. Permission to appeal a subsection 369(2) decision must not be granted unless the FWC considers it in the public interest.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375A Appeal rights / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3b27d70cee16bd1dea20483a417e8428a936655b4ce9b53e705e5f4ef0444d7c. -/
+def fw_cost_permission_bar (decision_369_2 public_interest : Bool) : Bool :=
+  (decision_369_2 && (!public_interest))
+theorem fw_cost_permission_bar_satisfying_assignment :
+    fw_cost_permission_bar true false = true := rfl
+theorem fw_cost_permission_bar_depends_on_decision_369_2 :
+    (fw_cost_permission_bar false false = false) ∧
+      fw_cost_permission_bar true false = true := by constructor <;> rfl
+theorem fw_cost_permission_bar_depends_on_public_interest :
+    (fw_cost_permission_bar true false = true) ∧
+      fw_cost_permission_bar true true = false := by constructor <;> rfl
+theorem fw_cost_permission_bar_rejecting_assignment :
+    fw_cost_permission_bar false false = false := rfl
+
+/- Reviewed on 2026-12-17. An appeal on a question of fact concerning a matter arising under 369(2) requires a significant error of fact. Other appeal conditions remain separate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375A Appeal rights / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3b27d70cee16bd1dea20483a417e8428a936655b4ce9b53e705e5f4ef0444d7c. -/
+def fw_cost_fact_appeal_bar (decision_related_369_2 question_of_fact significant_error : Bool) : Bool :=
+  (decision_related_369_2 && question_of_fact && (!significant_error))
+theorem fw_cost_fact_appeal_bar_satisfying_assignment :
+    fw_cost_fact_appeal_bar true true false = true := rfl
+theorem fw_cost_fact_appeal_bar_depends_on_decision_related_369_2 :
+    (fw_cost_fact_appeal_bar false true false = false) ∧
+      fw_cost_fact_appeal_bar true true false = true := by constructor <;> rfl
+theorem fw_cost_fact_appeal_bar_depends_on_question_of_fact :
+    (fw_cost_fact_appeal_bar true false false = false) ∧
+      fw_cost_fact_appeal_bar true true false = true := by constructor <;> rfl
+theorem fw_cost_fact_appeal_bar_depends_on_significant_error :
+    (fw_cost_fact_appeal_bar true true false = true) ∧
+      fw_cost_fact_appeal_bar true true true = false := by constructor <;> rfl
+theorem fw_cost_fact_appeal_bar_rejecting_assignment :
+    fw_cost_fact_appeal_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC may order costs against a party for costs of the other party caused by the first party’s unreasonable act or omission connected with conduct or continuation of the dispute.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375B Costs orders against parties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c90a0d5abc32218fd17a46f07e3df4a41ea1ad4ba71f467cff9e40663d171165. -/
+def fw_cost_party_costs_power (application_365 other_party_costs fwc_satisfied_causation unreasonable_act_or_omission : Bool) : Bool :=
+  (application_365 && other_party_costs && fwc_satisfied_causation && unreasonable_act_or_omission)
+theorem fw_cost_party_costs_power_satisfying_assignment :
+    fw_cost_party_costs_power true true true true = true := rfl
+theorem fw_cost_party_costs_power_depends_on_application_365 :
+    (fw_cost_party_costs_power false true true true = false) ∧
+      fw_cost_party_costs_power true true true true = true := by constructor <;> rfl
+theorem fw_cost_party_costs_power_depends_on_other_party_costs :
+    (fw_cost_party_costs_power true false true true = false) ∧
+      fw_cost_party_costs_power true true true true = true := by constructor <;> rfl
+theorem fw_cost_party_costs_power_depends_on_fwc_satisfied_causation :
+    (fw_cost_party_costs_power true true false true = false) ∧
+      fw_cost_party_costs_power true true true true = true := by constructor <;> rfl
+theorem fw_cost_party_costs_power_depends_on_unreasonable_act_or_omission :
+    (fw_cost_party_costs_power true true true false = false) ∧
+      fw_cost_party_costs_power true true true true = true := by constructor <;> rfl
+theorem fw_cost_party_costs_power_rejecting_assignment :
+    fw_cost_party_costs_power false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An order under subsection (1) requires an application by the other party in accordance with section 377.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375B Costs orders against parties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c90a0d5abc32218fd17a46f07e3df4a41ea1ad4ba71f467cff9e40663d171165. -/
+def fw_cost_party_costs_application (other_party_applied_377 : Bool) : Bool :=
+  other_party_applied_377
+theorem fw_cost_party_costs_application_satisfying_assignment :
+    fw_cost_party_costs_application true = true := rfl
+theorem fw_cost_party_costs_application_depends_on_other_party_applied_377 :
+    (fw_cost_party_costs_application false = false) ∧
+      fw_cost_party_costs_application true = true := by constructor <;> rfl
+theorem fw_cost_party_costs_application_rejecting_assignment :
+    fw_cost_party_costs_application false = false := rfl
+
+/- Reviewed on 2026-12-17. The party must have engaged a lawyer or paid agent and be required under section 596 to seek permission for representation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 376 Costs orders against lawyers and paid agents / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: be397be490ed86f3332293afae39eb674b0109e29d2041a27a9c5b7c589f78f8. -/
+def fw_cost_representative_scope (application_365_or_372 party_engaged_representative permission_required_596 : Bool) : Bool :=
+  (application_365_or_372 && party_engaged_representative && permission_required_596)
+theorem fw_cost_representative_scope_satisfying_assignment :
+    fw_cost_representative_scope true true true = true := rfl
+theorem fw_cost_representative_scope_depends_on_application_365_or_372 :
+    (fw_cost_representative_scope false true true = false) ∧
+      fw_cost_representative_scope true true true = true := by constructor <;> rfl
+theorem fw_cost_representative_scope_depends_on_party_engaged_representative :
+    (fw_cost_representative_scope true false true = false) ∧
+      fw_cost_representative_scope true true true = true := by constructor <;> rfl
+theorem fw_cost_representative_scope_depends_on_permission_required_596 :
+    (fw_cost_representative_scope true true false = false) ∧
+      fw_cost_representative_scope true true true = true := by constructor <;> rfl
+theorem fw_cost_representative_scope_rejecting_assignment :
+    fw_cost_representative_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC may order costs caused by encouragement where no reasonable prospect should reasonably have been apparent, or by an unreasonable act or omission connected with conduct or continuation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 376 Costs orders against lawyers and paid agents / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: be397be490ed86f3332293afae39eb674b0109e29d2041a27a9c5b7c589f78f8. -/
+def fw_cost_representative_ground (fwc_satisfied_caused_other_costs encouraged_start_continue_respond no_prospect_reasonably_apparent unreasonable_act_or_omission : Bool) : Bool :=
+  (fwc_satisfied_caused_other_costs && ((encouraged_start_continue_respond && no_prospect_reasonably_apparent) || unreasonable_act_or_omission))
+theorem fw_cost_representative_ground_satisfying_assignment :
+    fw_cost_representative_ground true false false true = true := rfl
+theorem fw_cost_representative_ground_depends_on_fwc_satisfied_caused_other_costs :
+    (fw_cost_representative_ground false false false true = false) ∧
+      fw_cost_representative_ground true false false true = true := by constructor <;> rfl
+theorem fw_cost_representative_ground_depends_on_encouraged_start_continue_respond :
+    (fw_cost_representative_ground true false true false = false) ∧
+      fw_cost_representative_ground true true true false = true := by constructor <;> rfl
+theorem fw_cost_representative_ground_depends_on_no_prospect_reasonably_apparent :
+    (fw_cost_representative_ground true true false false = false) ∧
+      fw_cost_representative_ground true true true false = true := by constructor <;> rfl
+theorem fw_cost_representative_ground_depends_on_unreasonable_act_or_omission :
+    (fw_cost_representative_ground true false false false = false) ∧
+      fw_cost_representative_ground true false false true = true := by constructor <;> rfl
+theorem fw_cost_representative_ground_rejecting_assignment :
+    fw_cost_representative_ground false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The other party must have applied in accordance with section 377. Section 611 powers remain.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 376 Costs orders against lawyers and paid agents / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: be397be490ed86f3332293afae39eb674b0109e29d2041a27a9c5b7c589f78f8. -/
+def fw_cost_representative_application (other_party_applied_377 : Bool) : Bool :=
+  other_party_applied_377
+theorem fw_cost_representative_application_satisfying_assignment :
+    fw_cost_representative_application true = true := rfl
+theorem fw_cost_representative_application_depends_on_other_party_applied_377 :
+    (fw_cost_representative_application false = false) ∧
+      fw_cost_representative_application true = true := by constructor <;> rfl
+theorem fw_cost_representative_application_rejecting_assignment :
+    fw_cost_representative_application false = false := rfl
+
+/- Reviewed on 2026-12-17. A costs application relating to a section 365 or 372 application must be made within 14 days after the FWC finishes dealing with the dispute.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 377 Applications for costs orders.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9975f654320af5dee0d96515a18e8e4bbe138731d880644239b91d1366b51b03. -/
+/-- The source amount is expressed in days. -/
+def fw_cost_application_days : Nat := 14
+theorem fw_cost_application_days_equals_14 : fw_cost_application_days = 14 := rfl
+
+/- Reviewed on 2026-12-17. The time limit applies to costs applications in relation to an application under section 365 or 372.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 377 Applications for costs orders.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9975f654320af5dee0d96515a18e8e4bbe138731d880644239b91d1366b51b03. -/
+def fw_cost_application_scope (application_365 application_372 : Bool) : Bool :=
+  (application_365 || application_372)
+theorem fw_cost_application_scope_satisfying_assignment :
+    fw_cost_application_scope false true = true := rfl
+theorem fw_cost_application_scope_depends_on_application_365 :
+    (fw_cost_application_scope false false = false) ∧
+      fw_cost_application_scope true false = true := by constructor <;> rfl
+theorem fw_cost_application_scope_depends_on_application_372 :
+    (fw_cost_application_scope false false = false) ∧
+      fw_cost_application_scope false true = true := by constructor <;> rfl
+theorem fw_cost_application_scope_rejecting_assignment :
+    fw_cost_application_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. A person bound by a costs order under section 375B or 376 must not contravene a term.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 378 Contravening costs orders.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7e8f3455320f9288c40f5b668ade970d60dfa5bbdfca647ba2ed2d9c5782168a. -/
+def fw_cost_order_breach (order_375b_or_376 person_bound contravenes_term : Bool) : Bool :=
+  (order_375b_or_376 && person_bound && contravenes_term)
+theorem fw_cost_order_breach_satisfying_assignment :
+    fw_cost_order_breach true true true = true := rfl
+theorem fw_cost_order_breach_depends_on_order_375b_or_376 :
+    (fw_cost_order_breach false true true = false) ∧
+      fw_cost_order_breach true true true = true := by constructor <;> rfl
+theorem fw_cost_order_breach_depends_on_person_bound :
+    (fw_cost_order_breach true false true = false) ∧
+      fw_cost_order_breach true true true = true := by constructor <;> rfl
+theorem fw_cost_order_breach_depends_on_contravenes_term :
+    (fw_cost_order_breach true true false = false) ∧
+      fw_cost_order_breach true true true = true := by constructor <;> rfl
+theorem fw_cost_order_breach_rejecting_assignment :
+    fw_cost_order_breach false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -15964,5 +16258,185 @@ theorem fw_proc_listed_order_input_assignments_are_distinct : (booleanAssignment
 theorem fw_proc_listed_order_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem fw_proc_listed_order_truth_table_true_count : booleanTrueCount fw_proc_listed_order_truth_table = 31 := by decide
 theorem fw_proc_listed_order_truth_table_false_count : booleanFalseCount fw_proc_listed_order_truth_table = 1 := by decide
+
+def fw_cost_non_dismissal_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [alleges_contravention, entitled_365] =>
+        fw_cost_non_dismissal_application alleges_contravention entitled_365
+    | _ => false)
+theorem fw_cost_non_dismissal_application_truth_table_row_count : fw_cost_non_dismissal_application_truth_table.length = 4 := by simp [fw_cost_non_dismissal_application_truth_table, booleanAssignments_length]
+theorem fw_cost_non_dismissal_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_cost_non_dismissal_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_cost_non_dismissal_application_truth_table_true_count : booleanTrueCount fw_cost_non_dismissal_application_truth_table = 1 := by decide
+theorem fw_cost_non_dismissal_application_truth_table_false_count : booleanFalseCount fw_cost_non_dismissal_application_truth_table = 3 := by decide
+
+def fw_cost_fee_compliance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fee_prescribed, fee_satisfied] =>
+        fw_cost_fee_compliance fee_prescribed fee_satisfied
+    | _ => false)
+theorem fw_cost_fee_compliance_truth_table_row_count : fw_cost_fee_compliance_truth_table.length = 4 := by simp [fw_cost_fee_compliance_truth_table, booleanAssignments_length]
+theorem fw_cost_fee_compliance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_cost_fee_compliance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_cost_fee_compliance_truth_table_true_count : booleanTrueCount fw_cost_fee_compliance_truth_table = 3 := by decide
+theorem fw_cost_fee_compliance_truth_table_false_count : booleanFalseCount fw_cost_fee_compliance_truth_table = 1 := by decide
+
+def fw_cost_fee_regulations_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [fee_for_372, indexing, waiver_or_refund] =>
+        fw_cost_fee_regulations fee_for_372 indexing waiver_or_refund
+    | _ => false)
+theorem fw_cost_fee_regulations_truth_table_row_count : fw_cost_fee_regulations_truth_table.length = 8 := by simp [fw_cost_fee_regulations_truth_table, booleanAssignments_length]
+theorem fw_cost_fee_regulations_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_cost_fee_regulations_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_cost_fee_regulations_truth_table_true_count : booleanTrueCount fw_cost_fee_regulations_truth_table = 7 := by decide
+theorem fw_cost_fee_regulations_truth_table_false_count : booleanFalseCount fw_cost_fee_regulations_truth_table = 1 := by decide
+
+def fw_cost_conference_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [application_372, parties_agree] =>
+        fw_cost_conference_required application_372 parties_agree
+    | _ => false)
+theorem fw_cost_conference_required_truth_table_row_count : fw_cost_conference_required_truth_table.length = 4 := by simp [fw_cost_conference_required_truth_table, booleanAssignments_length]
+theorem fw_cost_conference_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_cost_conference_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_cost_conference_required_truth_table_true_count : booleanTrueCount fw_cost_conference_required_truth_table = 1 := by decide
+theorem fw_cost_conference_required_truth_table_false_count : booleanFalseCount fw_cost_conference_required_truth_table = 3 := by decide
+
+def fw_cost_private_conference_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [conference_under_374] =>
+        fw_cost_private_conference conference_under_374
+    | _ => false)
+theorem fw_cost_private_conference_truth_table_row_count : fw_cost_private_conference_truth_table.length = 2 := by simp [fw_cost_private_conference_truth_table, booleanAssignments_length]
+theorem fw_cost_private_conference_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_cost_private_conference_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_cost_private_conference_truth_table_true_count : booleanTrueCount fw_cost_private_conference_truth_table = 1 := by decide
+theorem fw_cost_private_conference_truth_table_false_count : booleanFalseCount fw_cost_private_conference_truth_table = 1 := by decide
+
+def fw_cost_court_advice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [considers_all_materials, court_no_prospect] =>
+        fw_cost_court_advice considers_all_materials court_no_prospect
+    | _ => false)
+theorem fw_cost_court_advice_truth_table_row_count : fw_cost_court_advice_truth_table.length = 4 := by simp [fw_cost_court_advice_truth_table, booleanAssignments_length]
+theorem fw_cost_court_advice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_cost_court_advice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_cost_court_advice_truth_table_true_count : booleanTrueCount fw_cost_court_advice_truth_table = 1 := by decide
+theorem fw_cost_court_advice_truth_table_false_count : booleanFalseCount fw_cost_court_advice_truth_table = 3 := by decide
+
+def fw_cost_permission_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [decision_369_2, public_interest] =>
+        fw_cost_permission_bar decision_369_2 public_interest
+    | _ => false)
+theorem fw_cost_permission_bar_truth_table_row_count : fw_cost_permission_bar_truth_table.length = 4 := by simp [fw_cost_permission_bar_truth_table, booleanAssignments_length]
+theorem fw_cost_permission_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_cost_permission_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_cost_permission_bar_truth_table_true_count : booleanTrueCount fw_cost_permission_bar_truth_table = 1 := by decide
+theorem fw_cost_permission_bar_truth_table_false_count : booleanFalseCount fw_cost_permission_bar_truth_table = 3 := by decide
+
+def fw_cost_fact_appeal_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [decision_related_369_2, question_of_fact, significant_error] =>
+        fw_cost_fact_appeal_bar decision_related_369_2 question_of_fact significant_error
+    | _ => false)
+theorem fw_cost_fact_appeal_bar_truth_table_row_count : fw_cost_fact_appeal_bar_truth_table.length = 8 := by simp [fw_cost_fact_appeal_bar_truth_table, booleanAssignments_length]
+theorem fw_cost_fact_appeal_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_cost_fact_appeal_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_cost_fact_appeal_bar_truth_table_true_count : booleanTrueCount fw_cost_fact_appeal_bar_truth_table = 1 := by decide
+theorem fw_cost_fact_appeal_bar_truth_table_false_count : booleanFalseCount fw_cost_fact_appeal_bar_truth_table = 7 := by decide
+
+def fw_cost_party_costs_power_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [application_365, other_party_costs, fwc_satisfied_causation, unreasonable_act_or_omission] =>
+        fw_cost_party_costs_power application_365 other_party_costs fwc_satisfied_causation unreasonable_act_or_omission
+    | _ => false)
+theorem fw_cost_party_costs_power_truth_table_row_count : fw_cost_party_costs_power_truth_table.length = 16 := by simp [fw_cost_party_costs_power_truth_table, booleanAssignments_length]
+theorem fw_cost_party_costs_power_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_cost_party_costs_power_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_cost_party_costs_power_truth_table_true_count : booleanTrueCount fw_cost_party_costs_power_truth_table = 1 := by decide
+theorem fw_cost_party_costs_power_truth_table_false_count : booleanFalseCount fw_cost_party_costs_power_truth_table = 15 := by decide
+
+def fw_cost_party_costs_application_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [other_party_applied_377] =>
+        fw_cost_party_costs_application other_party_applied_377
+    | _ => false)
+theorem fw_cost_party_costs_application_truth_table_row_count : fw_cost_party_costs_application_truth_table.length = 2 := by simp [fw_cost_party_costs_application_truth_table, booleanAssignments_length]
+theorem fw_cost_party_costs_application_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_cost_party_costs_application_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_cost_party_costs_application_truth_table_true_count : booleanTrueCount fw_cost_party_costs_application_truth_table = 1 := by decide
+theorem fw_cost_party_costs_application_truth_table_false_count : booleanFalseCount fw_cost_party_costs_application_truth_table = 1 := by decide
+
+def fw_cost_representative_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [application_365_or_372, party_engaged_representative, permission_required_596] =>
+        fw_cost_representative_scope application_365_or_372 party_engaged_representative permission_required_596
+    | _ => false)
+theorem fw_cost_representative_scope_truth_table_row_count : fw_cost_representative_scope_truth_table.length = 8 := by simp [fw_cost_representative_scope_truth_table, booleanAssignments_length]
+theorem fw_cost_representative_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_cost_representative_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_cost_representative_scope_truth_table_true_count : booleanTrueCount fw_cost_representative_scope_truth_table = 1 := by decide
+theorem fw_cost_representative_scope_truth_table_false_count : booleanFalseCount fw_cost_representative_scope_truth_table = 7 := by decide
+
+def fw_cost_representative_ground_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [fwc_satisfied_caused_other_costs, encouraged_start_continue_respond, no_prospect_reasonably_apparent, unreasonable_act_or_omission] =>
+        fw_cost_representative_ground fwc_satisfied_caused_other_costs encouraged_start_continue_respond no_prospect_reasonably_apparent unreasonable_act_or_omission
+    | _ => false)
+theorem fw_cost_representative_ground_truth_table_row_count : fw_cost_representative_ground_truth_table.length = 16 := by simp [fw_cost_representative_ground_truth_table, booleanAssignments_length]
+theorem fw_cost_representative_ground_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_cost_representative_ground_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_cost_representative_ground_truth_table_true_count : booleanTrueCount fw_cost_representative_ground_truth_table = 5 := by decide
+theorem fw_cost_representative_ground_truth_table_false_count : booleanFalseCount fw_cost_representative_ground_truth_table = 11 := by decide
+
+def fw_cost_representative_application_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [other_party_applied_377] =>
+        fw_cost_representative_application other_party_applied_377
+    | _ => false)
+theorem fw_cost_representative_application_truth_table_row_count : fw_cost_representative_application_truth_table.length = 2 := by simp [fw_cost_representative_application_truth_table, booleanAssignments_length]
+theorem fw_cost_representative_application_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_cost_representative_application_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_cost_representative_application_truth_table_true_count : booleanTrueCount fw_cost_representative_application_truth_table = 1 := by decide
+theorem fw_cost_representative_application_truth_table_false_count : booleanFalseCount fw_cost_representative_application_truth_table = 1 := by decide
+
+def fw_cost_application_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [application_365, application_372] =>
+        fw_cost_application_scope application_365 application_372
+    | _ => false)
+theorem fw_cost_application_scope_truth_table_row_count : fw_cost_application_scope_truth_table.length = 4 := by simp [fw_cost_application_scope_truth_table, booleanAssignments_length]
+theorem fw_cost_application_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_cost_application_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_cost_application_scope_truth_table_true_count : booleanTrueCount fw_cost_application_scope_truth_table = 3 := by decide
+theorem fw_cost_application_scope_truth_table_false_count : booleanFalseCount fw_cost_application_scope_truth_table = 1 := by decide
+
+def fw_cost_order_breach_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [order_375b_or_376, person_bound, contravenes_term] =>
+        fw_cost_order_breach order_375b_or_376 person_bound contravenes_term
+    | _ => false)
+theorem fw_cost_order_breach_truth_table_row_count : fw_cost_order_breach_truth_table.length = 8 := by simp [fw_cost_order_breach_truth_table, booleanAssignments_length]
+theorem fw_cost_order_breach_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_cost_order_breach_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_cost_order_breach_truth_table_true_count : booleanTrueCount fw_cost_order_breach_truth_table = 1 := by decide
+theorem fw_cost_order_breach_truth_table_false_count : booleanFalseCount fw_cost_order_breach_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

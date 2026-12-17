@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:56:32.098323+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "373",
+  "provision_key": "v3:9f81ec52fef8a80825cdacdbf26766881322ba0cf1d89d5cb022a7c539090cbb",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 373 Application fees",
+  "extractor_version": 5,
+  "provision_sha256": "5e566a02c9e6c2d0fc0d3c404679c81f94192d579aacc98e9d96c949bec2e8db",
+  "focus": "1",
+  "focus_span": {
+    "start": 21,
+    "end": 103,
+    "sha256": "119875834259023df755592ef6b3bbe80969c2ed8199dea28cfe4d8a56f2749e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the prescribed fee requirement.",
+  "usage": {
+    "elapsed_ms": 1057.63,
+    "prompt_sha256": "2d9f7dfaa23680b6ff94f0c3781cdcfab81eb48594163ce35e32b5872d682317",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 317,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 78,
+    "load_duration_ns": 130362313
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1057.63,
+        "prompt_sha256": "2d9f7dfaa23680b6ff94f0c3781cdcfab81eb48594163ce35e32b5872d682317",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 317,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 78,
+        "load_duration_ns": 130362313
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fee_prescribed",
+    "meaning": "true means the regulations prescribe a fee for the application",
+    "inputs": [
+      "regulations_prescribe_fee"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "regulations_prescribe_fee",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific amount or type of fee is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "regulations_prescribe_fee"
+  },
+  "evidence_span": {
+    "start": 21,
+    "end": 102,
+    "sha256": "b1b3dd3c947c1efd35a8c1113da656e2203320f8394cc54e4827298be4a390c1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

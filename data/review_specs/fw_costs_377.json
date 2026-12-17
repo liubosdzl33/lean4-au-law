@@ -1,0 +1,53 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "377",
+  "provision_key": "v3:8682d2c241754d381b3beadf0d0315af1d6cbf294fb45144aead6d6ceffbfbe3",
+  "provision_sha256": "9975f654320af5dee0d96515a18e8e4bbe138731d880644239b91d1366b51b03",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "377": {
+      "start": 0,
+      "end": 203,
+      "sha256": "9975f654320af5dee0d96515a18e8e4bbe138731d880644239b91d1366b51b03"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_cost_application_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 14,
+      "unit": "days",
+      "review_note": "A costs application relating to a section 365 or 372 application must be made within 14 days after the FWC finishes dealing with the dispute.",
+      "passage_ids": [
+        "377"
+      ]
+    },
+    {
+      "id": "fw_cost_application_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "application_365",
+        "application_372"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "application_365"
+          },
+          {
+            "var": "application_372"
+          }
+        ]
+      },
+      "review_note": "The time limit applies to costs applications in relation to an application under section 365 or 372.",
+      "passage_ids": [
+        "377"
+      ]
+    }
+  ]
+}

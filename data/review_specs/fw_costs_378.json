@@ -1,0 +1,46 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "378",
+  "provision_key": "v3:87f4bc510bc39814fecaa5b38f3652bc581108861d94066554b4278b7a947444",
+  "provision_sha256": "7e8f3455320f9288c40f5b668ade970d60dfa5bbdfca647ba2ed2d9c5782168a",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "378": {
+      "start": 0,
+      "end": 210,
+      "sha256": "7e8f3455320f9288c40f5b668ade970d60dfa5bbdfca647ba2ed2d9c5782168a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_cost_order_breach",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "order_375b_or_376",
+        "person_bound",
+        "contravenes_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_375b_or_376"
+          },
+          {
+            "var": "person_bound"
+          },
+          {
+            "var": "contravenes_term"
+          }
+        ]
+      },
+      "review_note": "A person bound by a costs order under section 375B or 376 must not contravene a term.",
+      "passage_ids": [
+        "378"
+      ]
+    }
+  ]
+}

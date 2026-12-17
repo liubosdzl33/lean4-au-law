@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "375",
+  "provision_key": "v3:365e1404b21afe5e309aee531f52d754ff78c9a62b1a3895e0f8fa55655d4265",
+  "provision_sha256": "e628d9d27a41dfd1822ef14ea57858777ca27796eebba65b7c566cf8bd6c842a",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "375": {
+      "start": 0,
+      "end": 283,
+      "sha256": "e628d9d27a41dfd1822ef14ea57858777ca27796eebba65b7c566cf8bd6c842a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_cost_court_advice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "considers_all_materials",
+        "court_no_prospect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "considers_all_materials"
+          },
+          {
+            "var": "court_no_prospect"
+          }
+        ]
+      },
+      "review_note": "The FWC must advise the parties if, taking all materials before it into account, it considers the general protections court application would lack reasonable prospects.",
+      "passage_ids": [
+        "375"
+      ]
+    }
+  ]
+}

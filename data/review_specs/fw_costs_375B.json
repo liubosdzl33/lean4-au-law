@@ -1,0 +1,75 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "375B",
+  "provision_key": "v3:7aa68bd055e2f5b7661368658a870e9c2c911aa5f1348ef563e4d2703ee917f2",
+  "provision_sha256": "c90a0d5abc32218fd17a46f07e3df4a41ea1ad4ba71f467cff9e40663d171165",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "375B(1)": {
+      "start": 34,
+      "end": 476,
+      "sha256": "9809804aea0c796b8bab7566d1aba0c906d99b70457fc638257881f26633413f"
+    },
+    "375B(2)": {
+      "start": 477,
+      "end": 617,
+      "sha256": "23d2f1c61c3f7ba7cd01af69d6cbe30323e4c2ef6ae140a211778d0f25015345"
+    },
+    "375B(3)": {
+      "start": 618,
+      "end": 699,
+      "sha256": "2ca90768452ad03b217ec29678c25dbc938e64025ec80ffbe160fbc2611d3b54"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_cost_party_costs_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "application_365",
+        "other_party_costs",
+        "fwc_satisfied_causation",
+        "unreasonable_act_or_omission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_365"
+          },
+          {
+            "var": "other_party_costs"
+          },
+          {
+            "var": "fwc_satisfied_causation"
+          },
+          {
+            "var": "unreasonable_act_or_omission"
+          }
+        ]
+      },
+      "review_note": "The FWC may order costs against a party for costs of the other party caused by the first party\u2019s unreasonable act or omission connected with conduct or continuation of the dispute.",
+      "passage_ids": [
+        "375B(1)"
+      ]
+    },
+    {
+      "id": "fw_cost_party_costs_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "other_party_applied_377"
+      ],
+      "formula": {
+        "var": "other_party_applied_377"
+      },
+      "review_note": "An order under subsection (1) requires an application by the other party in accordance with section 377.",
+      "passage_ids": [
+        "375B(2)"
+      ]
+    }
+  ]
+}

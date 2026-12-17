@@ -1,0 +1,78 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "375A",
+  "provision_key": "v3:14b93adabe33c77ce4ab64296bd9b5485602ea052ffeb1a9c29dee48869a2514",
+  "provision_sha256": "3b27d70cee16bd1dea20483a417e8428a936655b4ce9b53e705e5f4ef0444d7c",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "375A(1)": {
+      "start": 19,
+      "end": 270,
+      "sha256": "a801eb57315bc68cf8efd65530f55b499567d6c5bdf3bfea9df685be455dd279"
+    },
+    "375A(2)": {
+      "start": 271,
+      "end": 545,
+      "sha256": "69603b31b03925b718563a5a6623f0d8bad7d7e001892e04157eb8e8f6a82140"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_cost_permission_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "decision_369_2",
+        "public_interest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decision_369_2"
+          },
+          {
+            "not": {
+              "var": "public_interest"
+            }
+          }
+        ]
+      },
+      "review_note": "Permission to appeal a subsection 369(2) decision must not be granted unless the FWC considers it in the public interest.",
+      "passage_ids": [
+        "375A(1)"
+      ]
+    },
+    {
+      "id": "fw_cost_fact_appeal_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "decision_related_369_2",
+        "question_of_fact",
+        "significant_error"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decision_related_369_2"
+          },
+          {
+            "var": "question_of_fact"
+          },
+          {
+            "not": {
+              "var": "significant_error"
+            }
+          }
+        ]
+      },
+      "review_note": "An appeal on a question of fact concerning a matter arising under 369(2) requires a significant error of fact. Other appeal conditions remain separate.",
+      "passage_ids": [
+        "375A(2)"
+      ]
+    }
+  ]
+}

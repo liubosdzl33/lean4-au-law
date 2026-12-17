@@ -123686,6 +123686,434 @@
       "excerpt_sha256": "e7e0a4f7e7252ad3900fce7f8ebda0ff82dc9f0f946a70c6ec1f6384acff1bf4",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision A —Disputes about dismissal / section 369 Dealing with a dismissal dispute by arbitration / subsection (2)"
+    },
+    {
+      "id": "fw_cost_non_dismissal_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person alleging a Part 3-1 contravention may apply if not entitled to apply under section 365 for the dispute.",
+      "boolean_inputs": [
+        "alleges_contravention",
+        "entitled_365"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "alleges_contravention"
+          },
+          {
+            "not": {
+              "var": "entitled_365"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "372",
+      "provision_key": "v3:bf6c980d305de4a3dd05b7e322d60ee75eec9c5fb4a64ec6495ab5a1dcf8a977",
+      "extractor_version": 5,
+      "excerpt_sha256": "669b17890126b3648d0ca96088bd381ef45f38cf0c40b93b6033b01c064c559a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 372 Application for the FWC to deal with a non ‑ dismissal dispute"
+    },
+    {
+      "id": "fw_cost_fee_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The application must be accompanied by any prescribed fee. Satisfaction includes an applicable valid waiver.",
+      "boolean_inputs": [
+        "fee_prescribed",
+        "fee_satisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "fee_prescribed"
+            }
+          },
+          {
+            "var": "fee_satisfied"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "373",
+      "provision_key": "v3:9f81ec52fef8a80825cdacdbf26766881322ba0cf1d89d5cb022a7c539090cbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e566a02c9e6c2d0fc0d3c404679c81f94192d579aacc98e9d96c949bec2e8db",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 373 Application fees / subsection (1)"
+    },
+    {
+      "id": "fw_cost_fee_regulations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may prescribe the fee, indexing method and circumstances of full or partial waiver or refund.",
+      "boolean_inputs": [
+        "fee_for_372",
+        "indexing",
+        "waiver_or_refund"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fee_for_372"
+          },
+          {
+            "var": "indexing"
+          },
+          {
+            "var": "waiver_or_refund"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "373",
+      "provision_key": "v3:9f81ec52fef8a80825cdacdbf26766881322ba0cf1d89d5cb022a7c539090cbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e566a02c9e6c2d0fc0d3c404679c81f94192d579aacc98e9d96c949bec2e8db",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 373 Application fees / subsection (2)"
+    },
+    {
+      "id": "fw_cost_conference_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC must conduct a conference if an application under 372 is made and the parties agree to participate.",
+      "boolean_inputs": [
+        "application_372",
+        "parties_agree"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_372"
+          },
+          {
+            "var": "parties_agree"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "374",
+      "provision_key": "v3:884d428531fe1219ee81b3e9f05295a4a0a8fd98835f8bb5eed58766c81aeb49",
+      "extractor_version": 5,
+      "excerpt_sha256": "91cc80874d6adb6fd92dde4e15aa229d3c014d2b5ccb2db020caabe4c92c3783",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 374 Conferences / subsection (1)"
+    },
+    {
+      "id": "fw_cost_private_conference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The conference must be private despite subsection 592(3).",
+      "boolean_inputs": [
+        "conference_under_374"
+      ],
+      "formula": {
+        "var": "conference_under_374"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "374",
+      "provision_key": "v3:884d428531fe1219ee81b3e9f05295a4a0a8fd98835f8bb5eed58766c81aeb49",
+      "extractor_version": 5,
+      "excerpt_sha256": "91cc80874d6adb6fd92dde4e15aa229d3c014d2b5ccb2db020caabe4c92c3783",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 374 Conferences / subsection (2)"
+    },
+    {
+      "id": "fw_cost_court_advice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC must advise the parties if, taking all materials before it into account, it considers the general protections court application would lack reasonable prospects.",
+      "boolean_inputs": [
+        "considers_all_materials",
+        "court_no_prospect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "considers_all_materials"
+          },
+          {
+            "var": "court_no_prospect"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "375",
+      "provision_key": "v3:365e1404b21afe5e309aee531f52d754ff78c9a62b1a3895e0f8fa55655d4265",
+      "extractor_version": 5,
+      "excerpt_sha256": "e628d9d27a41dfd1822ef14ea57858777ca27796eebba65b7c566cf8bd6c842a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 375 Advice on general protections court application"
+    },
+    {
+      "id": "fw_cost_permission_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Permission to appeal a subsection 369(2) decision must not be granted unless the FWC considers it in the public interest.",
+      "boolean_inputs": [
+        "decision_369_2",
+        "public_interest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decision_369_2"
+          },
+          {
+            "not": {
+              "var": "public_interest"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "375A",
+      "provision_key": "v3:14b93adabe33c77ce4ab64296bd9b5485602ea052ffeb1a9c29dee48869a2514",
+      "extractor_version": 5,
+      "excerpt_sha256": "3b27d70cee16bd1dea20483a417e8428a936655b4ce9b53e705e5f4ef0444d7c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375A Appeal rights / subsection (1)"
+    },
+    {
+      "id": "fw_cost_fact_appeal_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An appeal on a question of fact concerning a matter arising under 369(2) requires a significant error of fact. Other appeal conditions remain separate.",
+      "boolean_inputs": [
+        "decision_related_369_2",
+        "question_of_fact",
+        "significant_error"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decision_related_369_2"
+          },
+          {
+            "var": "question_of_fact"
+          },
+          {
+            "not": {
+              "var": "significant_error"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "375A",
+      "provision_key": "v3:14b93adabe33c77ce4ab64296bd9b5485602ea052ffeb1a9c29dee48869a2514",
+      "extractor_version": 5,
+      "excerpt_sha256": "3b27d70cee16bd1dea20483a417e8428a936655b4ce9b53e705e5f4ef0444d7c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375A Appeal rights / subsection (2)"
+    },
+    {
+      "id": "fw_cost_party_costs_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC may order costs against a party for costs of the other party caused by the first party’s unreasonable act or omission connected with conduct or continuation of the dispute.",
+      "boolean_inputs": [
+        "application_365",
+        "other_party_costs",
+        "fwc_satisfied_causation",
+        "unreasonable_act_or_omission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_365"
+          },
+          {
+            "var": "other_party_costs"
+          },
+          {
+            "var": "fwc_satisfied_causation"
+          },
+          {
+            "var": "unreasonable_act_or_omission"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "375B",
+      "provision_key": "v3:7aa68bd055e2f5b7661368658a870e9c2c911aa5f1348ef563e4d2703ee917f2",
+      "extractor_version": 5,
+      "excerpt_sha256": "c90a0d5abc32218fd17a46f07e3df4a41ea1ad4ba71f467cff9e40663d171165",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375B Costs orders against parties / subsection (1)"
+    },
+    {
+      "id": "fw_cost_party_costs_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under subsection (1) requires an application by the other party in accordance with section 377.",
+      "boolean_inputs": [
+        "other_party_applied_377"
+      ],
+      "formula": {
+        "var": "other_party_applied_377"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "375B",
+      "provision_key": "v3:7aa68bd055e2f5b7661368658a870e9c2c911aa5f1348ef563e4d2703ee917f2",
+      "extractor_version": 5,
+      "excerpt_sha256": "c90a0d5abc32218fd17a46f07e3df4a41ea1ad4ba71f467cff9e40663d171165",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375B Costs orders against parties / subsection (2)"
+    },
+    {
+      "id": "fw_cost_representative_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The party must have engaged a lawyer or paid agent and be required under section 596 to seek permission for representation.",
+      "boolean_inputs": [
+        "application_365_or_372",
+        "party_engaged_representative",
+        "permission_required_596"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_365_or_372"
+          },
+          {
+            "var": "party_engaged_representative"
+          },
+          {
+            "var": "permission_required_596"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "376",
+      "provision_key": "v3:ba590cdef3930204844168b910e3ffeb4205c53df6d2478839040b26b22091b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "be397be490ed86f3332293afae39eb674b0109e29d2041a27a9c5b7c589f78f8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 376 Costs orders against lawyers and paid agents / subsection (1)"
+    },
+    {
+      "id": "fw_cost_representative_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC may order costs caused by encouragement where no reasonable prospect should reasonably have been apparent, or by an unreasonable act or omission connected with conduct or continuation.",
+      "boolean_inputs": [
+        "fwc_satisfied_caused_other_costs",
+        "encouraged_start_continue_respond",
+        "no_prospect_reasonably_apparent",
+        "unreasonable_act_or_omission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fwc_satisfied_caused_other_costs"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "encouraged_start_continue_respond"
+                  },
+                  {
+                    "var": "no_prospect_reasonably_apparent"
+                  }
+                ]
+              },
+              {
+                "var": "unreasonable_act_or_omission"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "376",
+      "provision_key": "v3:ba590cdef3930204844168b910e3ffeb4205c53df6d2478839040b26b22091b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "be397be490ed86f3332293afae39eb674b0109e29d2041a27a9c5b7c589f78f8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 376 Costs orders against lawyers and paid agents / subsection (2)"
+    },
+    {
+      "id": "fw_cost_representative_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The other party must have applied in accordance with section 377. Section 611 powers remain.",
+      "boolean_inputs": [
+        "other_party_applied_377"
+      ],
+      "formula": {
+        "var": "other_party_applied_377"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "376",
+      "provision_key": "v3:ba590cdef3930204844168b910e3ffeb4205c53df6d2478839040b26b22091b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "be397be490ed86f3332293afae39eb674b0109e29d2041a27a9c5b7c589f78f8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 376 Costs orders against lawyers and paid agents / subsection (3)"
+    },
+    {
+      "id": "fw_cost_application_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A costs application relating to a section 365 or 372 application must be made within 14 days after the FWC finishes dealing with the dispute.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "fair-work-act-2009",
+      "provision": "377",
+      "provision_key": "v3:8682d2c241754d381b3beadf0d0315af1d6cbf294fb45144aead6d6ceffbfbe3",
+      "extractor_version": 5,
+      "excerpt_sha256": "9975f654320af5dee0d96515a18e8e4bbe138731d880644239b91d1366b51b03",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 377 Applications for costs orders"
+    },
+    {
+      "id": "fw_cost_application_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The time limit applies to costs applications in relation to an application under section 365 or 372.",
+      "boolean_inputs": [
+        "application_365",
+        "application_372"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "application_365"
+          },
+          {
+            "var": "application_372"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "377",
+      "provision_key": "v3:8682d2c241754d381b3beadf0d0315af1d6cbf294fb45144aead6d6ceffbfbe3",
+      "extractor_version": 5,
+      "excerpt_sha256": "9975f654320af5dee0d96515a18e8e4bbe138731d880644239b91d1366b51b03",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 377 Applications for costs orders"
+    },
+    {
+      "id": "fw_cost_order_breach",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person bound by a costs order under section 375B or 376 must not contravene a term.",
+      "boolean_inputs": [
+        "order_375b_or_376",
+        "person_bound",
+        "contravenes_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_375b_or_376"
+          },
+          {
+            "var": "person_bound"
+          },
+          {
+            "var": "contravenes_term"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "378",
+      "provision_key": "v3:87f4bc510bc39814fecaa5b38f3652bc581108861d94066554b4278b7a947444",
+      "extractor_version": 5,
+      "excerpt_sha256": "7e8f3455320f9288c40f5b668ade970d60dfa5bbdfca647ba2ed2d9c5782168a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 378 Contravening costs orders"
     }
   ]
 }

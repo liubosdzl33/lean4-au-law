@@ -3,14 +3,14 @@
 ## Current answer
 
 At the observed local drafting pace, the first pass of the pinned 26-source
-queue has approximately **23.2 hours** left, assuming uninterrupted operation.
+queue has approximately **23.1 hours** left, assuming uninterrupted operation.
 This is an estimate for processing pending segments, including unsuccessful
 attempts. It excludes retries, semantic review, Lean modelling and legal
 validation. There is no defensible completion date for all Australian law.
 
 The [checkpoint estimate](segment_campaign_estimate.json), observed at
-11:51 AEDT, counted 28,054 expected segments, 9,430 unreviewed drafts,
-1,426 failures and 17,198 pending. Across 14.43 hours since the baseline,
+12:00 AEDT, counted 28,054 expected segments, 9,526 unreviewed drafts,
+1,437 failures and 17,091 pending. Across 14.57 hours since the baseline,
 the net rate was approximately 741 segments per hour. The projection is
 sensitive to model availability, retries and segment complexity.
 
@@ -36,9 +36,9 @@ the drafting and review stages can overlap.
 
 ## Formalisation coverage
 
-The [coverage audit](formalization_gap.json) matches 3,586 source-bound rules
-to 998 of 23,111 extracted headings across 18 pinned sources, about 4%.
-The remaining 22,113 headings have no matching rule in this audit. A matching
+The [coverage audit](formalization_gap.json) matches 3,602 source-bound rules
+to 1,007 of 23,111 extracted headings across 18 pinned sources, about 4%.
+The remaining 22,104 headings have no matching rule in this audit. A matching
 rule may cover only part of a heading. The heading audit and the segment queue
 use different units and source sets.
 

@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:57:03.080014+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "375B",
+  "provision_key": "v3:7aa68bd055e2f5b7661368658a870e9c2c911aa5f1348ef563e4d2703ee917f2",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision C — Appeals and costs orders / section 375B Costs orders against parties",
+  "extractor_version": 5,
+  "provision_sha256": "c90a0d5abc32218fd17a46f07e3df4a41ea1ad4ba71f467cff9e40663d171165",
+  "focus": "2",
+  "focus_span": {
+    "start": 477,
+    "end": 618,
+    "sha256": "e5902fdd16bb8b5a647ee534c6999aacbd24840cd2fd488e0efd829e66671404"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the requirement for an application by the other party.",
+  "usage": {
+    "elapsed_ms": 1282.23,
+    "prompt_sha256": "7eeb19c0fda897ad2b68798a24ade5374af797e0ba14562e0e60846e7eeb3c21",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 348,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 112,
+    "load_duration_ns": 136982695
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1282.23,
+        "prompt_sha256": "7eeb19c0fda897ad2b68798a24ade5374af797e0ba14562e0e60846e7eeb3c21",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 348,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 112,
+        "load_duration_ns": 136982695
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "other_party_applied_for_order",
+    "meaning": "true means the other party to the dispute has applied for the order in accordance with section 377",
+    "inputs": [
+      "other_party_applied_for_order"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "other_party_applied_for_order",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the application must be in accordance with section 377",
+      "the FWC's discretion to make the order is conditional on this application"
+    ]
+  },
+  "formula": {
+    "var": "other_party_applied_for_order"
+  },
+  "evidence_span": {
+    "start": 477,
+    "end": 617,
+    "sha256": "23d2f1c61c3f7ba7cd01af69d6cbe30323e4c2ef6ae140a211778d0f25015345"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

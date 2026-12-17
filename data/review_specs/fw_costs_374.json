@@ -1,0 +1,62 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "374",
+  "provision_key": "v3:884d428531fe1219ee81b3e9f05295a4a0a8fd98835f8bb5eed58766c81aeb49",
+  "provision_sha256": "91cc80874d6adb6fd92dde4e15aa229d3c014d2b5ccb2db020caabe4c92c3783",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "374(1)": {
+      "start": 16,
+      "end": 378,
+      "sha256": "a4438123863cf19898bc3c66f6a76088b2015c306bffed5aacc77975f139902b"
+    },
+    "374(2)": {
+      "start": 379,
+      "end": 457,
+      "sha256": "d7a6725defaf16b34606ac061ab1a2430f7ababaab56677875ddb78adb5baad1"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_cost_conference_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "application_372",
+        "parties_agree"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_372"
+          },
+          {
+            "var": "parties_agree"
+          }
+        ]
+      },
+      "review_note": "The FWC must conduct a conference if an application under 372 is made and the parties agree to participate.",
+      "passage_ids": [
+        "374(1)"
+      ]
+    },
+    {
+      "id": "fw_cost_private_conference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "conference_under_374"
+      ],
+      "formula": {
+        "var": "conference_under_374"
+      },
+      "review_note": "The conference must be private despite subsection 592(3).",
+      "passage_ids": [
+        "374(2)"
+      ]
+    }
+  ]
+}

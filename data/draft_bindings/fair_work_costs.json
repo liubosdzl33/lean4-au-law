@@ -1,0 +1,243 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-372.json",
+      "reviewed_rule": "fw_cost_non_dismissal_application",
+      "variables": [
+        "alleges",
+        "entitled"
+      ],
+      "candidate_bindings": {
+        "alleges_contradiction_of_part": {
+          "var": "alleges"
+        },
+        "not_entitled_to_apply_under_365": {
+          "not": {
+            "var": "entitled"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "alleges_contravention": {
+          "var": "alleges"
+        },
+        "entitled_365": {
+          "var": "entitled"
+        }
+      },
+      "assumptions": "The allegation is of a Part 3-1 contravention. The section 365 entitlement concerns the same dispute."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-374-1.json",
+      "reviewed_rule": "fw_cost_conference_required",
+      "variables": [
+        "application",
+        "agree"
+      ],
+      "candidate_bindings": {
+        "application_made_under_372": {
+          "var": "application"
+        },
+        "parties_agree_to_participate": {
+          "var": "agree"
+        }
+      },
+      "reviewed_bindings": {
+        "application_372": {
+          "var": "application"
+        },
+        "parties_agree": {
+          "var": "agree"
+        }
+      },
+      "assumptions": "Both flags refer to the same non-dismissal dispute."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-375.json",
+      "reviewed_rule": "fw_cost_court_advice",
+      "variables": [
+        "allMaterials",
+        "noProspect"
+      ],
+      "candidate_bindings": {
+        "reasonable_prospect_of_success": {
+          "not": {
+            "var": "noProspect"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "considers_all_materials": {
+          "var": "allMaterials"
+        },
+        "court_no_prospect": {
+          "var": "noProspect"
+        }
+      },
+      "assumptions": "The prospect finding concerns a general protections court application. The candidate omits consideration of all materials."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-375b-1.json",
+      "reviewed_rule": "fw_cost_party_costs_power",
+      "variables": [
+        "application",
+        "unreasonable"
+      ],
+      "candidate_bindings": {
+        "application_made_under_365": {
+          "var": "application"
+        },
+        "fwc_satisfied_unreasonable_act_omission": {
+          "var": "unreasonable"
+        }
+      },
+      "reviewed_bindings": {
+        "application_365": {
+          "var": "application"
+        },
+        "other_party_costs": true,
+        "fwc_satisfied_causation": true,
+        "unreasonable_act_or_omission": {
+          "var": "unreasonable"
+        }
+      },
+      "assumptions": "Assumes costs of the other party and FWC satisfaction of causation. The act or omission is connected with the dispute."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-375b-2.json",
+      "reviewed_rule": "fw_cost_party_costs_application",
+      "variables": [
+        "applied"
+      ],
+      "candidate_bindings": {
+        "other_party_applied_for_order": {
+          "var": "applied"
+        }
+      },
+      "reviewed_bindings": {
+        "other_party_applied_377": {
+          "var": "applied"
+        }
+      },
+      "assumptions": "The application is assumed to meet section 377."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-376-1.json",
+      "reviewed_rule": "fw_cost_representative_scope",
+      "variables": [
+        "application",
+        "engaged",
+        "permission"
+      ],
+      "candidate_bindings": {
+        "application_made": {
+          "var": "application"
+        },
+        "representative_engaged": {
+          "var": "engaged"
+        },
+        "permission_required": {
+          "var": "permission"
+        }
+      },
+      "reviewed_bindings": {
+        "application_365_or_372": {
+          "var": "application"
+        },
+        "party_engaged_representative": {
+          "var": "engaged"
+        },
+        "permission_required_596": {
+          "var": "permission"
+        }
+      },
+      "assumptions": "Application is under 365 or 372, the representative is a lawyer or paid agent, and permission is required under 596."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-376-2.json",
+      "reviewed_rule": "fw_cost_representative_ground",
+      "variables": [
+        "notice",
+        "noProspect",
+        "unreasonable",
+        "continuation"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "no_reasonable_prospect": {
+          "var": "noProspect"
+        },
+        "unreasonable_act": {
+          "var": "unreasonable"
+        },
+        "dispute_continuation": {
+          "var": "continuation"
+        }
+      },
+      "reviewed_bindings": {
+        "fwc_satisfied_caused_other_costs": true,
+        "encouraged_start_continue_respond": true,
+        "no_prospect_reasonably_apparent": {
+          "var": "noProspect"
+        },
+        "unreasonable_act_or_omission": {
+          "var": "unreasonable"
+        }
+      },
+      "assumptions": "Assumes encouragement and FWC satisfaction of causation. The candidate adds notice and continuation conditions. Unreasonable conduct is connected with the dispute."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-376-3.json",
+      "reviewed_rule": "fw_cost_representative_application",
+      "variables": [
+        "applied"
+      ],
+      "candidate_bindings": {
+        "application_made": {
+          "var": "applied"
+        }
+      },
+      "reviewed_bindings": {
+        "other_party_applied_377": {
+          "var": "applied"
+        }
+      },
+      "assumptions": "Assumes the application is made by the other party in accordance with section 377."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_costs/costs-378.json",
+      "reviewed_rule": "fw_cost_order_breach",
+      "variables": [
+        "order",
+        "bound",
+        "breach"
+      ],
+      "candidate_bindings": {
+        "order_for_costs_applies": {
+          "and": [
+            {
+              "var": "order"
+            },
+            {
+              "var": "bound"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "order_375b_or_376": {
+          "var": "order"
+        },
+        "person_bound": {
+          "var": "bound"
+        },
+        "contravenes_term": {
+          "var": "breach"
+        }
+      },
+      "assumptions": "Interprets the costs order as one under 375B or 376. The candidate omits contravention of a term."
+    }
+  ]
+}

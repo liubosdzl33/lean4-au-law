@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:56:40.373512+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "375",
+  "provision_key": "v3:365e1404b21afe5e309aee531f52d754ff78c9a62b1a3895e0f8fa55655d4265",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 8 — Compliance / Subdivision B — Other disputes / section 375 Advice on general protections court application",
+  "extractor_version": 5,
+  "provision_sha256": "e628d9d27a41dfd1822ef14ea57858777ca27796eebba65b7c566cf8bd6c842a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 283,
+    "sha256": "e628d9d27a41dfd1822ef14ea57858777ca27796eebba65b7c566cf8bd6c842a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when the FWC must advise parties about a court application.",
+  "usage": {
+    "elapsed_ms": 1328.12,
+    "prompt_sha256": "c3d02bf3b5f328a6cca0b71661eea6ffdabb5ff24e6d8314139422fbd4d517d8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 368,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 98,
+    "load_duration_ns": 132728004
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1328.12,
+        "prompt_sha256": "c3d02bf3b5f328a6cca0b71661eea6ffdabb5ff24e6d8314139422fbd4d517d8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 368,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 98,
+        "load_duration_ns": 132728004
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_advise_parties",
+    "meaning": "true means the FWC must advise parties about a court application",
+    "inputs": [
+      "reasonable_prospect_of_success"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonable_prospect_of_success",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the FWC's assessment of reasonable prospect of success is not modeled",
+      "the 'all materials before it' factor is not modeled"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "reasonable_prospect_of_success"
+    }
+  },
+  "evidence_span": {
+    "start": 52,
+    "end": 283,
+    "sha256": "e4980bac96bb160269295a70d43106aee910d4b52f4d6e4827b73a813e2c0d9d"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

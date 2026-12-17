@@ -1,0 +1,275 @@
+{
+  "config": {
+    "model": "qwen3:8b",
+    "source_sha256": "248094a04d1891bbddfffdb292a18710bbb416aca4e7cb0b3ddd3a4151fed3b5",
+    "tasks": {
+      "3": "Return true exactly for the forward adjustment in 29(3)(a). Supply applicability, whether the endpoint is excluded, direction, and whether the candidate is the next non-excluded day as facts.",
+      "4": "Return true exactly when 29(4) permits filing or registration on the next open day. Supply whether the deadline concerns filing or registration and whether the relevant office is closed on the last day. Assume the candidate is the next open day.",
+      "5": "Return true exactly when 29(5) supplies the fixed-day adjustment. Supply whether the act is directed or allowed, subsection 3 is applicable, and the fixed day is excluded. Assume the candidate is the next non-excluded day.",
+      "6": "Return true exactly when 29(6) applies. Supply whether the act is directed or allowed and whether the period exceeds six days. Do not use the result of counting days as an input."
+    }
+  },
+  "drafts": {
+    "3": {
+      "binding": {
+        "provision": "29(3)",
+        "sha256": "ec9a4dba0dd30386450dc844635ab5b0ab1ce1062df15fcc3be52167dfb6e9f1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2007.96,
+            "prompt_sha256": "518f41169b9c00a98a186d077d4291f08aff2d0c219c30ab6bc4b62cf022b281",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 490,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 134079474
+          }
+        }
+      ],
+      "candidate": {
+        "name": "forward_adjustment",
+        "meaning": "true means the act or thing is done on the next day after an excluded day when time is reckoned forwards",
+        "inputs": [
+          "excluded_day",
+          "time_reckoned_forwards"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "excluded_day",
+              "value": true
+            },
+            {
+              "input": "time_reckoned_forwards",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the act or thing must be done on the next day not being an excluded day",
+          "the excluded day must be a Sunday or statutory holiday as defined",
+          "the adjustment applies only when time is reckoned forwards"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "excluded_day"
+          },
+          {
+            "var": "time_reckoned_forwards"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 821,
+        "sha256": "ec9a4dba0dd30386450dc844635ab5b0ab1ce1062df15fcc3be52167dfb6e9f1",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_forward_adjustment (arg_excluded_day arg_time_reckoned_forwards : Bool) : Bool :=\n  (arg_excluded_day && arg_time_reckoned_forwards)\ntheorem candidate_forward_adjustment_has_true_case : candidate_forward_adjustment true true = true := by decide\ntheorem candidate_forward_adjustment_has_false_case : candidate_forward_adjustment false false = false := by decide\nend LeanAuLawCandidate\n"
+    },
+    "4": {
+      "binding": {
+        "provision": "29(4)",
+        "sha256": "cf9e3dc4700f28b854192478517c78a9cf03e11e0fa5d02834fff0f087b38543"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2192.12,
+            "prompt_sha256": "9e3921f300ef5a5f86f084333a56c1807f08b5b1a11ddda56011142bab398626",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 370,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 123,
+            "load_duration_ns": 130603885
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_file_or_register_next_open_day",
+        "meaning": "true means the deadline for filing or registration falls on a closed day, and the next open day is available for filing or registration",
+        "inputs": [
+          "last_day_closed",
+          "next_open_day_available"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "last_day_closed",
+              "value": true
+            },
+            {
+              "input": "next_open_day_available",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific office or document type",
+          "does not model the exact period prescribed or allowed"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "last_day_closed"
+          },
+          {
+            "var": "next_open_day_available"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 326,
+        "sha256": "cf9e3dc4700f28b854192478517c78a9cf03e11e0fa5d02834fff0f087b38543",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_file_or_register_next_open_day (arg_last_day_closed arg_next_open_day_available : Bool) : Bool :=\n  (arg_last_day_closed && arg_next_open_day_available)\ntheorem candidate_may_file_or_register_next_open_day_has_true_case : candidate_may_file_or_register_next_open_day true true = true := by decide\ntheorem candidate_may_file_or_register_next_open_day_has_false_case : candidate_may_file_or_register_next_open_day false false = false := by decide\nend LeanAuLawCandidate\n"
+    },
+    "5": {
+      "binding": {
+        "provision": "29(5)",
+        "sha256": "4f6200b9131b8beaef6afb24291254ee745d70d4457e0fc2231d171838818e7b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2067.49,
+            "prompt_sha256": "d266ce4929455eb223f291be9dbc9e627fbfbaac34b874c5b20ce37a5d20c5fe",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 379,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 145,
+            "load_duration_ns": 132501117
+          }
+        }
+      ],
+      "candidate": {
+        "name": "fixed_day_adjustment",
+        "meaning": "true means the act is directed or allowed, subsection 3 is applicable, and the fixed day is excluded",
+        "inputs": [
+          "act_directed_or_allowed",
+          "subsection_3_applicable",
+          "fixed_day_excluded"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "act_directed_or_allowed",
+              "value": true
+            },
+            {
+              "input": "subsection_3_applicable",
+              "value": true
+            },
+            {
+              "input": "fixed_day_excluded",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the next non-excluded day is not modeled",
+          "the condition of being 'done or taken' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "act_directed_or_allowed"
+          },
+          {
+            "var": "subsection_3_applicable"
+          },
+          {
+            "var": "fixed_day_excluded"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 344,
+        "sha256": "4f6200b9131b8beaef6afb24291254ee745d70d4457e0fc2231d171838818e7b",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_fixed_day_adjustment (arg_act_directed_or_allowed arg_subsection_3_applicable arg_fixed_day_excluded : Bool) : Bool :=\n  (arg_act_directed_or_allowed && arg_subsection_3_applicable && arg_fixed_day_excluded)\ntheorem candidate_fixed_day_adjustment_has_true_case : candidate_fixed_day_adjustment true true true = true := by decide\ntheorem candidate_fixed_day_adjustment_has_false_case : candidate_fixed_day_adjustment false false false = false := by decide\nend LeanAuLawCandidate\n"
+    },
+    "6": {
+      "binding": {
+        "provision": "29(6)",
+        "sha256": "48e67f1c0fcf757c2b7f3810464a02bd5ad9d9983afe43aca37e8165325350e7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1223.56,
+            "prompt_sha256": "6f83b5a808d28fa0147f9ab48a27492efc4d2e3bd34236be20ef4f54533a6bc9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 334,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 108,
+            "load_duration_ns": 134627081
+          }
+        }
+      ],
+      "candidate": {
+        "name": "applies",
+        "meaning": "true means 29(6) applies",
+        "inputs": [
+          "directed_or_allowed",
+          "period_exceeds_six_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "directed_or_allowed",
+              "value": true
+            },
+            {
+              "input": "period_exceeds_six_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model reckoning of excluded days",
+          "does not model counting of days"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "directed_or_allowed"
+          },
+          {
+            "var": "period_exceeds_six_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 174,
+        "sha256": "48e67f1c0fcf757c2b7f3810464a02bd5ad9d9983afe43aca37e8165325350e7",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_applies (arg_directed_or_allowed arg_period_exceeds_six_days : Bool) : Bool :=\n  (arg_directed_or_allowed && arg_period_exceeds_six_days)\ntheorem candidate_applies_has_true_case : candidate_applies true true = true := by decide\ntheorem candidate_applies_has_false_case : candidate_applies false false = false := by decide\nend LeanAuLawCandidate\n"
+    }
+  }
+}

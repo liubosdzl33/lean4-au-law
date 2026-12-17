@@ -1,0 +1,133 @@
+{
+  "source_key": "tas-acts-interpretation-act-1931",
+  "source_sha256": "248094a04d1891bbddfffdb292a18710bbb416aca4e7cb0b3ddd3a4151fed3b5",
+  "rules": [
+    {
+      "name": "forwardAdjustment",
+      "subsection": "29(3)",
+      "subsection_sha256": "ec9a4dba0dd30386450dc844635ab5b0ab1ce1062df15fcc3be52167dfb6e9f1",
+      "inputs": [
+        "applies",
+        "forward",
+        "excluded",
+        "nextDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applies"
+          },
+          {
+            "var": "forward"
+          },
+          {
+            "var": "excluded"
+          },
+          {
+            "var": "nextDay"
+          }
+        ]
+      }
+    },
+    {
+      "name": "backwardCondition",
+      "subsection": "29(3)",
+      "subsection_sha256": "ec9a4dba0dd30386450dc844635ab5b0ab1ce1062df15fcc3be52167dfb6e9f1",
+      "inputs": [
+        "applies",
+        "backward",
+        "excluded",
+        "previousDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applies"
+          },
+          {
+            "var": "backward"
+          },
+          {
+            "var": "excluded"
+          },
+          {
+            "var": "previousDay"
+          }
+        ]
+      }
+    },
+    {
+      "name": "officePermission",
+      "subsection": "29(4)",
+      "subsection_sha256": "cf9e3dc4700f28b854192478517c78a9cf03e11e0fa5d02834fff0f087b38543",
+      "inputs": [
+        "filingOrRegistration",
+        "officeClosed",
+        "nextOpenDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "filingOrRegistration"
+          },
+          {
+            "var": "officeClosed"
+          },
+          {
+            "var": "nextOpenDay"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixedDayAdjustment",
+      "subsection": "29(5)",
+      "subsection_sha256": "4f6200b9131b8beaef6afb24291254ee745d70d4457e0fc2231d171838818e7b",
+      "inputs": [
+        "directedOrAllowed",
+        "section3Applicable",
+        "excluded",
+        "nextDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directedOrAllowed"
+          },
+          {
+            "not": {
+              "var": "section3Applicable"
+            }
+          },
+          {
+            "var": "excluded"
+          },
+          {
+            "var": "nextDay"
+          }
+        ]
+      }
+    },
+    {
+      "name": "shortPeriodApplies",
+      "subsection": "29(6)",
+      "subsection_sha256": "48e67f1c0fcf757c2b7f3810464a02bd5ad9d9983afe43aca37e8165325350e7",
+      "inputs": [
+        "directedOrAllowed",
+        "exceedsSixDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directedOrAllowed"
+          },
+          {
+            "not": {
+              "var": "exceedsSixDays"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

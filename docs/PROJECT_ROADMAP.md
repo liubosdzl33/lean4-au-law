@@ -116,7 +116,9 @@ subsidiary-legislation IDs from two matching A–Z captures; 178 repeated-ID
 rows are preserved, including 160 IDs with multiple displayed titles. See
 [`WESTERN_AUSTRALIA_INVENTORY.md`](WESTERN_AUSTRALIA_INVENTORY.md). Tasmania
 has 590 numbered Act headings extracted from its 1 September 2026 index; see
-[`TASMANIA_INVENTORY.md`](TASMANIA_INVENTORY.md). Three state and territory
+[`TASMANIA_INVENTORY.md`](TASMANIA_INVENTORY.md). A source-pinned
+[section 29 pilot](TASMANIA_INTERPRETATION.md) checks Tasmanian day-counting
+and deadline routes. Three state and territory
 jurisdictions have no catalogue yet. All eight still need full inventory audits. See
 [`COMPLETION_ESTIMATE.md`](COMPLETION_ESTIMATE.md) for measured limits and
 conditional scale scenarios.

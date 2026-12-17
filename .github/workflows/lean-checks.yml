@@ -29,6 +29,11 @@ jobs:
         run: python3 -m tools.reconcile_formalization_inventory --check
       - name: Validate Tasmanian dated Act index metadata
         run: python3 tools/inventory_tasmania_index.py --validate
+      - name: Check Tasmanian interpretation rules and calendar scenarios
+        run: |
+          python3 -m tools.generate_tas_interpretation --check
+          python3 -m tools.compare_tas_interpretation_drafts --check
+          python3 -m tools.check_tas_interpretation --check --verify-lean
       - name: Check South Australian freedom of information rules
         run: |
           python3 -m tools.check_sa_foi --check --verify-lean
@@ -238,6 +243,13 @@ jobs:
           python3 -m tools.verify_sa_foi_schedule --download
           python3 tools/draft_sa_foi_schedule.py --check
           python3 tools/draft_sa_foi_schedule.py --check
+      - name: Verify pinned Tasmanian interpretation source on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          python3 tools/verify_tas_interpretation.py --download --check-current
+          python3 -m tools.generate_tas_interpretation --check --verify-source
+          python3 -m tools.draft_tas_interpretation --check --guided
       - name: Verify pinned South Australian interpretation source on manual runs
         if: github.event_name == 'workflow_dispatch'
         run: |

@@ -464,11 +464,26 @@
           "independent_publisher_reconciliation": false
         }
       ],
+      "pinned_sources": [
+        {
+          "source_key": "tas-acts-interpretation-act-1931",
+          "manifest_file": "data/manifest_tasmania.json",
+          "official_item_id": "act-1931-059",
+          "version_id": "authorised-2022-10-24",
+          "version_date": "2022-10-24",
+          "current_section_checked_on": "2026-12-18",
+          "sha256": "248094a04d1891bbddfffdb292a18710bbb416aca4e7cb0b3ddd3a4151fed3b5",
+          "formalized_provisions": ["29(1)-(6)"],
+          "lean_module": "LeanAuLaw/Tasmania/ActsInterpretation1931.lean",
+          "source_text_in_repository": false
+        }
+      ],
       "reuse_terms_url": "https://www.legislation.tas.gov.au/copyrightanddisclaimer",
       "reuse_license": "CC BY 4.0 unless otherwise noted, subject to exclusions; attribution in snapshot.",
       "gaps": [
         "The dated index is not a current inventory as at 18 December 2026; only numbered Act headings were extracted",
         "Statutory rules, unnumbered headings and other subordinate instruments remain uncatalogued",
+        "The Acts Interpretation Act section 29 pilot models supplied calendar and applicability facts only",
         "Local laws and gazette instruments not yet audited",
         "Historical/version ranges vary by document class"
       ]

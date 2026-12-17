@@ -1,0 +1,88 @@
+{
+  "draft_sha256": "78a2e74653597708e154e924a10583319e6c7cd4044f0c68870cd2a65810ad22",
+  "input_mappings": {
+    "3": {
+      "excluded_day": "endpoint_excluded",
+      "time_reckoned_forwards": "forward"
+    },
+    "4": {
+      "last_day_closed": "office_closed",
+      "next_open_day_available": "candidate_next_open"
+    },
+    "5": {
+      "act_directed_or_allowed": "directed",
+      "subsection_3_applicable": "section3",
+      "fixed_day_excluded": "excluded"
+    },
+    "6": {
+      "directed_or_allowed": "directed",
+      "period_exceeds_six_days": "exceeds"
+    }
+  },
+  "assumptions": "For 29(3), applicability and next eligible candidate are supplied true. For 29(4), next_open_day_available is interpreted as the candidate being the next open day. Mappings are human interpretations of model labels, not proof of legal meaning.",
+  "results": {
+    "3": {
+      "assignments": 4,
+      "differences": []
+    },
+    "4": {
+      "assignments": 8,
+      "differences": [
+        {
+          "facts": {
+            "filing_or_registration": false,
+            "office_closed": true,
+            "candidate_next_open": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    "5": {
+      "assignments": 8,
+      "differences": [
+        {
+          "facts": {
+            "directed": true,
+            "section3": false,
+            "excluded": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "facts": {
+            "directed": true,
+            "section3": true,
+            "excluded": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    "6": {
+      "assignments": 4,
+      "differences": [
+        {
+          "facts": {
+            "directed": true,
+            "exceeds": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "facts": {
+            "directed": true,
+            "exceeds": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    }
+  },
+  "limits": "Comparisons test guided drafts against the reviewed gates only. Differences concern drafts and do not establish conflicts in legislation."
+}

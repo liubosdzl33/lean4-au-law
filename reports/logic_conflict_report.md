@@ -1,9 +1,19 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the Commissioner declaration increment
+**Prepared:** 18 December 2026, with the Tasmanian time-computation pilot
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
-Australian and Western Australian pilots represented in Lean; this is not a
+Australian, Western Australian, Victorian, Queensland and Tasmanian pilots
+represented in Lean; this is not a
 review of all Australian legislation.
+
+## Tasmanian time computation
+
+The [section 29 model](../docs/TASMANIA_INTERPRETATION.md) checks supplied
+excluded-day and office-opening calendars. A synthetic case can produce
+different candidate days for the subsection (3) forward route and subsection
+(4) office route. The model records that divergence without establishing a
+legal contradiction. The [guided draft comparison](tas_interpretation_comparison.json)
+also records missing or reversed conditions in local AI drafts.
 
 ## Victorian utility charges
 

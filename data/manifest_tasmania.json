@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "jurisdiction": "Tasmania",
+  "publisher": "Tasmanian Office of Parliamentary Counsel",
+  "copyright": "© The State of Tasmania (Department of Premier and Cabinet)",
+  "copyright_notice_url": "https://www.legislation.tas.gov.au/copyrightanddisclaimer",
+  "license": "CC BY 4.0 unless otherwise noted, subject to exclusions",
+  "attribution": "Based on material from the Tasmanian Legislation website at 18 December 2026. For the latest information on Tasmanian Government legislation please go to www.legislation.tas.gov.au.",
+  "sources": [
+    {
+      "key": "tas-acts-interpretation-act-1931",
+      "title": "Acts Interpretation Act 1931",
+      "series_id": "act-1931-059",
+      "version_id": "authorised-2022-10-24",
+      "version_date": "2022-10-24",
+      "certified_date": "2022-10-26",
+      "url": "https://www.legislation.tas.gov.au/view/whole/pdf/authorised/2022-10-24%202022-10-26/act-1931-059",
+      "current_view_url": "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1931-059",
+      "current_section_checked_on": "2026-12-18",
+      "sha256": "248094a04d1891bbddfffdb292a18710bbb416aca4e7cb0b3ddd3a4151fed3b5",
+      "source_bytes": 507219,
+      "local_cache_path": "~/.cache/lean-au-law/sources/tasmania/acts-interpretation-1931/2022-10-24.pdf",
+      "source_provisions": ["29(1)", "29(2)", "29(3)", "29(4)", "29(5)", "29(6)"],
+      "lean_module": "LeanAuLaw/Tasmania/ActsInterpretation1931.lean"
+    }
+  ]
+}

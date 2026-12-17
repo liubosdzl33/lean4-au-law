@@ -1,0 +1,256 @@
+{
+  "config": {
+    "model": "qwen3:8b",
+    "source_sha256": "248094a04d1891bbddfffdb292a18710bbb416aca4e7cb0b3ddd3a4151fed3b5",
+    "tasks": {
+      "3": "Identify the condition for the forward excluded-day adjustment, treating next non-excluded day as a supplied fact. Do not decide general timeliness.",
+      "4": "Identify when the next-open-office-day filing or registration permission applies, treating the next open day as a supplied fact.",
+      "5": "Identify the conditions for the fixed-day next non-excluded day route, with subsection 3 applicability supplied.",
+      "6": "Identify when excluded days are omitted from a directed or allowed period, with duration in days supplied."
+    }
+  },
+  "drafts": {
+    "3": {
+      "binding": {
+        "provision": "29(3)",
+        "sha256": "ec9a4dba0dd30386450dc844635ab5b0ab1ce1062df15fcc3be52167dfb6e9f1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2159.04,
+            "prompt_sha256": "714f4f59a4608634d293b469a2154585fc6c9c8a6d73185aa7423540bdc4d5de",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 476,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 126980422
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2221.68,
+            "prompt_sha256": "eee2ff8d139db1af30b9b1750582895fb991c71b36be057cadf7faaa7479e369",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 643,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 128375867
+          }
+        }
+      ],
+      "candidate": {
+        "name": "forward_excluded_day_adjustment",
+        "meaning": "true means the act or thing is done on the next day after an excluded day, when time is reckoned forwards",
+        "inputs": [
+          "next_day_after_excluded_day",
+          "excluded_day",
+          "time_reckoned_forwards"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "next_day_after_excluded_day",
+              "value": true
+            },
+            {
+              "input": "excluded_day",
+              "value": true
+            },
+            {
+              "input": "time_reckoned_forwards",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the definition of excluded days",
+          "does not model the statutory holiday or public holiday definitions",
+          "does not model the act or thing being done",
+          "does not model the period of time or time reckoning"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "next_day_after_excluded_day"
+          },
+          {
+            "var": "excluded_day"
+          },
+          {
+            "var": "time_reckoned_forwards"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 821,
+        "sha256": "ec9a4dba0dd30386450dc844635ab5b0ab1ce1062df15fcc3be52167dfb6e9f1",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_forward_excluded_day_adjustment (arg_next_day_after_excluded_day arg_excluded_day arg_time_reckoned_forwards : Bool) : Bool :=\n  (arg_next_day_after_excluded_day && arg_excluded_day && arg_time_reckoned_forwards)\ntheorem candidate_forward_excluded_day_adjustment_has_true_case : candidate_forward_excluded_day_adjustment true true true = true := by decide\ntheorem candidate_forward_excluded_day_adjustment_has_false_case : candidate_forward_excluded_day_adjustment false false false = false := by decide\nend LeanAuLawCandidate\n"
+    },
+    "4": {
+      "binding": {
+        "provision": "29(4)",
+        "sha256": "cf9e3dc4700f28b854192478517c78a9cf03e11e0fa5d02834fff0f087b38543"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1461.9,
+            "prompt_sha256": "dd939c864e7406a55d5ca86cf399721d0f8bbc2ec90c0170dc20d449a99564de",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 344,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 111,
+            "load_duration_ns": 134619090
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1413.86,
+            "prompt_sha256": "bb8786848aa8679b784c47ef76edcfb05ff61bb0651fe9fe6cb271222550e9a3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 477,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 130,
+            "load_duration_ns": 129042594
+          },
+          "error": "input does not affect the predicate: next_open_day_supplied"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1812.95,
+            "prompt_sha256": "d1fe3d9112e6b7318c77b3a95bd6a45b0adf7110f27d88d107500d53c40ae795",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 500,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 131,
+            "load_duration_ns": 126539592
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      ]
+    },
+    "5": {
+      "binding": {
+        "provision": "29(5)",
+        "sha256": "4f6200b9131b8beaef6afb24291254ee745d70d4457e0fc2231d171838818e7b"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2457.85,
+            "prompt_sha256": "046411096f4f51dba5069ec5082850278e5540aa4ed005d84c212bbd5a6d72bb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 352,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 128754867
+          },
+          "error": "input does not affect the predicate: excluded_day"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2505.68,
+            "prompt_sha256": "b052e6bea1cbd9fa93fa8d01fb32c578a2c908a87ccec703747127b88ce0898f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 534,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 128708870
+          },
+          "error": "input does not affect the predicate: day_fixed_prescribed"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3429.44,
+            "prompt_sha256": "e9e3013b75247e18d2437a762894a46ff0ff14330fd2ae79b46dfe818d440692",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 583,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 134302325
+          },
+          "error": "input does not affect the predicate: day_fixed_prescribed"
+        }
+      ]
+    },
+    "6": {
+      "binding": {
+        "provision": "29(6)",
+        "sha256": "48e67f1c0fcf757c2b7f3810464a02bd5ad9d9983afe43aca37e8165325350e7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1411.31,
+            "prompt_sha256": "c4cae523b9091b60aa7723ce92957898909fc4eae27620693fad7551cad54a24",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 313,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 125,
+            "load_duration_ns": 131348746
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excluded_days_omitted",
+        "meaning": "true means excluded days are not counted when computing the time for an act or proceeding directed or allowed within 6 days",
+        "inputs": [
+          "time_limit_exceeded",
+          "excluded_days_counted"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "time_limit_exceeded",
+              "value": false
+            },
+            {
+              "input": "excluded_days_counted",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific duration in days provided",
+          "does not model the nature of the act or proceeding"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "time_limit_exceeded"
+            }
+          },
+          {
+            "not": {
+              "var": "excluded_days_counted"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 174,
+        "sha256": "48e67f1c0fcf757c2b7f3810464a02bd5ad9d9983afe43aca37e8165325350e7",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excluded_days_omitted (arg_time_limit_exceeded arg_excluded_days_counted : Bool) : Bool :=\n  ((!arg_time_limit_exceeded) && (!arg_excluded_days_counted))\ntheorem candidate_excluded_days_omitted_has_true_case : candidate_excluded_days_omitted false false = true := by decide\ntheorem candidate_excluded_days_omitted_has_false_case : candidate_excluded_days_omitted false true = false := by decide\nend LeanAuLawCandidate\n"
+    }
+  }
+}

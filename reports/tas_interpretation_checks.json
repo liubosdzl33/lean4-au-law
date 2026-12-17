@@ -1,0 +1,10 @@
+{
+  "scope": "Five-day synthetic calendars; supplied applicability and holiday facts.",
+  "module": "LeanAuLaw.Tasmania.ActsInterpretation1931",
+  "calendar_masks": 32,
+  "route_boolean_comparisons": 6400,
+  "day_list_comparisons": 3200,
+  "section6_threshold_comparisons": 18,
+  "generated_lean_sha256": "b12b1b8d38163847130977d212d3a83c2bc607c997dfb8f5be95c2d1fe4c410c",
+  "limits": "Finite checks of the encoded routes. Holiday status and legal applicability are supplied. No real dispute or whole-Act conflict is decided."
+}

@@ -1,0 +1,13 @@
+{
+  "module": "LeanAuLaw.Commonwealth.MemberVoting",
+  "finite_comparisons": {
+    "memberVotes": 128,
+    "casting": 4,
+    "joint": 16,
+    "challenges": 8,
+    "split": 10,
+    "allocation": 510
+  },
+  "generated_lean_sha256": "df0ed8f600e67f57a2ffabeab7c60567d9402c4e4efcb5d67763ef733b966c91",
+  "limits": "Supplied legal findings and default entitlements only. Allocations also require applicable proxy directions."
+}

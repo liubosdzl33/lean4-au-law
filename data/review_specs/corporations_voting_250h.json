@@ -1,0 +1,42 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250H",
+  "provision_key": "v3:eea84a6c35628e043f74be177dc1ea798336044fc2cac40e0c87120f58dc20fe",
+  "provision_sha256": "0dfc1952e8df185b0e6b49cc26fdbba4ee041b325a4f9d7d1d81f4ff3201c0bb",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250H": {
+      "start": 0,
+      "end": 316,
+      "sha256": "0dfc1952e8df185b0e6b49cc26fdbba4ee041b325a4f9d7d1d81f4ff3201c0bb"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_vote_split",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "onPoll",
+        "entitledToAtLeastTwo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onPoll"
+          },
+          {
+            "var": "entitledToAtLeastTwo"
+          }
+        ]
+      },
+      "review_note": "A voter entitled to at least two votes on a poll need not cast all votes and may split them, subject to applicable directions.",
+      "passage_ids": [
+        "250H"
+      ]
+    }
+  ]
+}

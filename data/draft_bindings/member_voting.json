@@ -1,0 +1,179 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/member_voting/250E.json",
+      "reviewed_rule": "corp_vote_show_hands",
+      "variables": [
+        "applies",
+        "rights",
+        "eligible"
+      ],
+      "candidate_bindings": {
+        "rule_applies": {
+          "var": "applies"
+        },
+        "class_rights_permit": {
+          "var": "rights"
+        },
+        "member_eligible": {
+          "var": "eligible"
+        }
+      },
+      "reviewed_bindings": {
+        "ruleApplies": {
+          "var": "applies"
+        },
+        "classRightsPermit": {
+          "var": "rights"
+        },
+        "memberEligible": {
+          "var": "eligible"
+        }
+      },
+      "assumptions": "Share-capital company, show of hands. Rights and eligibility are supplied findings."
+    },
+    {
+      "candidate": "reports/candidates/member_voting/250F.json",
+      "reviewed_rule": "corp_vote_joint",
+      "variables": [
+        "applies",
+        "joint",
+        "multiple",
+        "first"
+      ],
+      "candidate_bindings": {
+        "rule_applies": {
+          "var": "applies"
+        },
+        "jointly_held": {
+          "var": "joint"
+        },
+        "multiple_members_vote": {
+          "var": "multiple"
+        },
+        "first_in_register": {
+          "var": "first"
+        }
+      },
+      "reviewed_bindings": {
+        "ruleApplies": {
+          "var": "applies"
+        },
+        "jointlyHeld": {
+          "var": "joint"
+        },
+        "multipleMembersVote": {
+          "var": "multiple"
+        },
+        "firstInRegister": {
+          "var": "first"
+        }
+      },
+      "assumptions": "The rule checks exclusion only. The initial draft incorrectly requires all conditions for a non-excluded vote."
+    },
+    {
+      "candidate": "reports/candidates/member_voting/retry/250F.json",
+      "reviewed_rule": "corp_vote_joint",
+      "variables": [
+        "contested",
+        "first"
+      ],
+      "candidate_bindings": {
+        "contested_joint_vote": {
+          "var": "contested"
+        },
+        "first_in_register": {
+          "var": "first"
+        }
+      },
+      "reviewed_bindings": {
+        "ruleApplies": {
+          "var": "contested"
+        },
+        "jointlyHeld": true,
+        "multipleMembersVote": true,
+        "firstInRegister": {
+          "var": "first"
+        }
+      },
+      "assumptions": "The draft describes non-exclusion but its formula expresses exclusion. Contested means all three triggering conditions hold."
+    },
+    {
+      "candidate": "reports/candidates/member_voting/exclusion/250F.json",
+      "reviewed_rule": "corp_vote_joint_excluded",
+      "variables": [
+        "contested",
+        "first"
+      ],
+      "candidate_bindings": {
+        "contested_joint_vote": {
+          "var": "contested"
+        },
+        "first_in_register": {
+          "var": "first"
+        }
+      },
+      "reviewed_bindings": {
+        "ruleApplies": {
+          "var": "contested"
+        },
+        "jointlyHeld": true,
+        "multipleMembersVote": true,
+        "firstInRegister": {
+          "var": "first"
+        }
+      },
+      "assumptions": "The requested output is exclusion. Contested means all three triggering conditions hold."
+    },
+    {
+      "candidate": "reports/candidates/member_voting/250G.json",
+      "reviewed_rule": "corp_vote_challenge_timing",
+      "variables": [
+        "applies",
+        "meeting"
+      ],
+      "candidate_bindings": {
+        "rule_applies": {
+          "var": "applies"
+        },
+        "at_meeting": {
+          "var": "meeting"
+        }
+      },
+      "reviewed_bindings": {
+        "ruleApplies": {
+          "var": "applies"
+        },
+        "atMeeting": {
+          "var": "meeting"
+        }
+      },
+      "assumptions": "Timing permission only, assuming the replaceable rule applies."
+    },
+    {
+      "candidate": "reports/candidates/member_voting/250H.json",
+      "reviewed_rule": "corp_vote_split",
+      "variables": [
+        "poll",
+        "two"
+      ],
+      "candidate_bindings": {
+        "on_poll": {
+          "var": "poll"
+        },
+        "entitled_at_least_two": {
+          "var": "two"
+        }
+      },
+      "reviewed_bindings": {
+        "onPoll": {
+          "var": "poll"
+        },
+        "entitledToAtLeastTwo": {
+          "var": "two"
+        }
+      },
+      "assumptions": "Permission under section 250H alone. Proxy directions may independently constrain voting."
+    }
+  ]
+}

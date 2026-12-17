@@ -1,0 +1,65 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250G",
+  "provision_key": "v3:bf6be1667c2e77a2222feb9ebddc5d876b9b1ef98735bf01abefc04c959a8113",
+  "provision_sha256": "237d652ed98eda68d6d6c97b73ff951ae687daa5bcb779bbcb94bfe24c765004",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250G": {
+      "start": 0,
+      "end": 238,
+      "sha256": "237d652ed98eda68d6d6c97b73ff951ae687daa5bcb779bbcb94bfe24c765004"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_vote_challenge_timing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ruleApplies",
+        "atMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "atMeeting"
+          }
+        ]
+      },
+      "review_note": "A challenge to voting rights may be made at the meeting under this rule.",
+      "passage_ids": [
+        "250G"
+      ]
+    },
+    {
+      "id": "corp_vote_challenge_decision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ruleApplies",
+        "chairDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "chairDetermined"
+          }
+        ]
+      },
+      "review_note": "The chair determines the challenge and the decision is final under this rule.",
+      "passage_ids": [
+        "250G"
+      ]
+    }
+  ]
+}

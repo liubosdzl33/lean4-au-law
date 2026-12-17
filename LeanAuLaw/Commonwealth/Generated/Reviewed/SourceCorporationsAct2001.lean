@@ -8709,6 +8709,186 @@ theorem corp_rep_default_powers_depends_on_powerBodyCouldExercise :
 theorem corp_rep_default_powers_rejecting_assignment :
     corp_rep_default_powers false false = false := rfl
 
+/- Reviewed on 2026-12-18. One vote per member on a show of hands in a share-capital company, subject to class rights and eligibility.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250E How many votes a member has (replaceable rule—see section 135) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 85e239623516ad11d39d1d957f4c8773abdf0861b5abf7ecd1e04a2699af1b38. -/
+def corp_vote_show_hands (ruleApplies classRightsPermit memberEligible : Bool) : Bool :=
+  (ruleApplies && classRightsPermit && memberEligible)
+theorem corp_vote_show_hands_satisfying_assignment :
+    corp_vote_show_hands true true true = true := rfl
+theorem corp_vote_show_hands_depends_on_ruleApplies :
+    (corp_vote_show_hands false true true = false) ∧
+      corp_vote_show_hands true true true = true := by constructor <;> rfl
+theorem corp_vote_show_hands_depends_on_classRightsPermit :
+    (corp_vote_show_hands true false true = false) ∧
+      corp_vote_show_hands true true true = true := by constructor <;> rfl
+theorem corp_vote_show_hands_depends_on_memberEligible :
+    (corp_vote_show_hands true true false = false) ∧
+      corp_vote_show_hands true true true = true := by constructor <;> rfl
+theorem corp_vote_show_hands_rejecting_assignment :
+    corp_vote_show_hands false false false = false := rfl
+
+/- Reviewed on 2026-12-18. One vote per share on a poll in a share-capital company, subject to class rights and eligibility.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250E How many votes a member has (replaceable rule—see section 135) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 85e239623516ad11d39d1d957f4c8773abdf0861b5abf7ecd1e04a2699af1b38. -/
+def corp_vote_poll_share (ruleApplies classRightsPermit memberEligible : Bool) : Bool :=
+  (ruleApplies && classRightsPermit && memberEligible)
+theorem corp_vote_poll_share_satisfying_assignment :
+    corp_vote_poll_share true true true = true := rfl
+theorem corp_vote_poll_share_depends_on_ruleApplies :
+    (corp_vote_poll_share false true true = false) ∧
+      corp_vote_poll_share true true true = true := by constructor <;> rfl
+theorem corp_vote_poll_share_depends_on_classRightsPermit :
+    (corp_vote_poll_share true false true = false) ∧
+      corp_vote_poll_share true true true = true := by constructor <;> rfl
+theorem corp_vote_poll_share_depends_on_memberEligible :
+    (corp_vote_poll_share true true false = false) ∧
+      corp_vote_poll_share true true true = true := by constructor <;> rfl
+theorem corp_vote_poll_share_rejecting_assignment :
+    corp_vote_poll_share false false false = false := rfl
+
+/- Reviewed on 2026-12-18. One vote per member on a show of hands or poll for a company without share capital.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250E How many votes a member has (replaceable rule—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 85e239623516ad11d39d1d957f4c8773abdf0861b5abf7ecd1e04a2699af1b38. -/
+def corp_vote_no_capital (ruleApplies memberEligible : Bool) : Bool :=
+  (ruleApplies && memberEligible)
+theorem corp_vote_no_capital_satisfying_assignment :
+    corp_vote_no_capital true true = true := rfl
+theorem corp_vote_no_capital_depends_on_ruleApplies :
+    (corp_vote_no_capital false true = false) ∧
+      corp_vote_no_capital true true = true := by constructor <;> rfl
+theorem corp_vote_no_capital_depends_on_memberEligible :
+    (corp_vote_no_capital true false = false) ∧
+      corp_vote_no_capital true true = true := by constructor <;> rfl
+theorem corp_vote_no_capital_rejecting_assignment :
+    corp_vote_no_capital false false = false := rfl
+
+/- Reviewed on 2026-12-18. The chair has a casting vote where applicable and eligible, in addition to any member vote.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250E How many votes a member has (replaceable rule—see section 135) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 85e239623516ad11d39d1d957f4c8773abdf0861b5abf7ecd1e04a2699af1b38. -/
+def corp_vote_casting (ruleApplies chairEligible : Bool) : Bool :=
+  (ruleApplies && chairEligible)
+theorem corp_vote_casting_satisfying_assignment :
+    corp_vote_casting true true = true := rfl
+theorem corp_vote_casting_depends_on_ruleApplies :
+    (corp_vote_casting false true = false) ∧
+      corp_vote_casting true true = true := by constructor <;> rfl
+theorem corp_vote_casting_depends_on_chairEligible :
+    (corp_vote_casting true false = false) ∧
+      corp_vote_casting true true = true := by constructor <;> rfl
+theorem corp_vote_casting_rejecting_assignment :
+    corp_vote_casting false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where the joint voting rule applies, only the first registered member’s vote counts if multiple members vote.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250F Jointly held shares (replaceable rule—see section 135).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 349524aad3e6ce859843e3a0b778ab2c75f90ffae53ab36083aca053305358c9. -/
+def corp_vote_joint (ruleApplies jointlyHeld multipleMembersVote firstInRegister : Bool) : Bool :=
+  ((!(ruleApplies && jointlyHeld && multipleMembersVote)) || firstInRegister)
+theorem corp_vote_joint_satisfying_assignment :
+    corp_vote_joint false false false false = true := rfl
+theorem corp_vote_joint_depends_on_ruleApplies :
+    (corp_vote_joint false true true false = true) ∧
+      corp_vote_joint true true true false = false := by constructor <;> rfl
+theorem corp_vote_joint_depends_on_jointlyHeld :
+    (corp_vote_joint true false true false = true) ∧
+      corp_vote_joint true true true false = false := by constructor <;> rfl
+theorem corp_vote_joint_depends_on_multipleMembersVote :
+    (corp_vote_joint true true false false = true) ∧
+      corp_vote_joint true true true false = false := by constructor <;> rfl
+theorem corp_vote_joint_depends_on_firstInRegister :
+    (corp_vote_joint true true true false = false) ∧
+      corp_vote_joint true true true true = true := by constructor <;> rfl
+theorem corp_vote_joint_rejecting_assignment :
+    corp_vote_joint true true true false = false := rfl
+
+/- Reviewed on 2026-12-18. A challenge to voting rights may be made at the meeting under this rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250G Objections to right to vote (replaceable rule—see section 135).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 237d652ed98eda68d6d6c97b73ff951ae687daa5bcb779bbcb94bfe24c765004. -/
+def corp_vote_challenge_timing (ruleApplies atMeeting : Bool) : Bool :=
+  (ruleApplies && atMeeting)
+theorem corp_vote_challenge_timing_satisfying_assignment :
+    corp_vote_challenge_timing true true = true := rfl
+theorem corp_vote_challenge_timing_depends_on_ruleApplies :
+    (corp_vote_challenge_timing false true = false) ∧
+      corp_vote_challenge_timing true true = true := by constructor <;> rfl
+theorem corp_vote_challenge_timing_depends_on_atMeeting :
+    (corp_vote_challenge_timing true false = false) ∧
+      corp_vote_challenge_timing true true = true := by constructor <;> rfl
+theorem corp_vote_challenge_timing_rejecting_assignment :
+    corp_vote_challenge_timing false false = false := rfl
+
+/- Reviewed on 2026-12-18. The chair determines the challenge and the decision is final under this rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250G Objections to right to vote (replaceable rule—see section 135).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 237d652ed98eda68d6d6c97b73ff951ae687daa5bcb779bbcb94bfe24c765004. -/
+def corp_vote_challenge_decision (ruleApplies chairDetermined : Bool) : Bool :=
+  (ruleApplies && chairDetermined)
+theorem corp_vote_challenge_decision_satisfying_assignment :
+    corp_vote_challenge_decision true true = true := rfl
+theorem corp_vote_challenge_decision_depends_on_ruleApplies :
+    (corp_vote_challenge_decision false true = false) ∧
+      corp_vote_challenge_decision true true = true := by constructor <;> rfl
+theorem corp_vote_challenge_decision_depends_on_chairDetermined :
+    (corp_vote_challenge_decision true false = false) ∧
+      corp_vote_challenge_decision true true = true := by constructor <;> rfl
+theorem corp_vote_challenge_decision_rejecting_assignment :
+    corp_vote_challenge_decision false false = false := rfl
+
+/- Reviewed on 2026-12-18. A voter entitled to at least two votes on a poll need not cast all votes and may split them, subject to applicable directions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250H Votes need not all be cast in the same way.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0dfc1952e8df185b0e6b49cc26fdbba4ee041b325a4f9d7d1d81f4ff3201c0bb. -/
+def corp_vote_split (onPoll entitledToAtLeastTwo : Bool) : Bool :=
+  (onPoll && entitledToAtLeastTwo)
+theorem corp_vote_split_satisfying_assignment :
+    corp_vote_split true true = true := rfl
+theorem corp_vote_split_depends_on_onPoll :
+    (corp_vote_split false true = false) ∧
+      corp_vote_split true true = true := by constructor <;> rfl
+theorem corp_vote_split_depends_on_entitledToAtLeastTwo :
+    (corp_vote_split true false = false) ∧
+      corp_vote_split true true = true := by constructor <;> rfl
+theorem corp_vote_split_rejecting_assignment :
+    corp_vote_split false false = false := rfl
+
+/- Reviewed on 2026-12-18. The vote is excluded by section 250F when the rule applies, the share is jointly held, multiple members vote, and the voter is not first in the register.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250F Jointly held shares (replaceable rule—see section 135).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 349524aad3e6ce859843e3a0b778ab2c75f90ffae53ab36083aca053305358c9. -/
+def corp_vote_joint_excluded (ruleApplies jointlyHeld multipleMembersVote firstInRegister : Bool) : Bool :=
+  (ruleApplies && jointlyHeld && multipleMembersVote && (!firstInRegister))
+theorem corp_vote_joint_excluded_satisfying_assignment :
+    corp_vote_joint_excluded true true true false = true := rfl
+theorem corp_vote_joint_excluded_depends_on_ruleApplies :
+    (corp_vote_joint_excluded false true true false = false) ∧
+      corp_vote_joint_excluded true true true false = true := by constructor <;> rfl
+theorem corp_vote_joint_excluded_depends_on_jointlyHeld :
+    (corp_vote_joint_excluded true false true false = false) ∧
+      corp_vote_joint_excluded true true true false = true := by constructor <;> rfl
+theorem corp_vote_joint_excluded_depends_on_multipleMembersVote :
+    (corp_vote_joint_excluded true true false false = false) ∧
+      corp_vote_joint_excluded true true true false = true := by constructor <;> rfl
+theorem corp_vote_joint_excluded_depends_on_firstInRegister :
+    (corp_vote_joint_excluded true true true false = true) ∧
+      corp_vote_joint_excluded true true true true = false := by constructor <;> rfl
+theorem corp_vote_joint_excluded_rejecting_assignment :
+    corp_vote_joint_excluded false false false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -14240,5 +14420,113 @@ theorem corp_rep_default_powers_input_assignments_are_distinct : (booleanAssignm
 theorem corp_rep_default_powers_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corp_rep_default_powers_truth_table_true_count : booleanTrueCount corp_rep_default_powers_truth_table = 1 := by decide
 theorem corp_rep_default_powers_truth_table_false_count : booleanFalseCount corp_rep_default_powers_truth_table = 3 := by decide
+
+def corp_vote_show_hands_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, classRightsPermit, memberEligible] =>
+        corp_vote_show_hands ruleApplies classRightsPermit memberEligible
+    | _ => false)
+theorem corp_vote_show_hands_truth_table_row_count : corp_vote_show_hands_truth_table.length = 8 := by simp [corp_vote_show_hands_truth_table, booleanAssignments_length]
+theorem corp_vote_show_hands_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_vote_show_hands_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_vote_show_hands_truth_table_true_count : booleanTrueCount corp_vote_show_hands_truth_table = 1 := by decide
+theorem corp_vote_show_hands_truth_table_false_count : booleanFalseCount corp_vote_show_hands_truth_table = 7 := by decide
+
+def corp_vote_poll_share_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, classRightsPermit, memberEligible] =>
+        corp_vote_poll_share ruleApplies classRightsPermit memberEligible
+    | _ => false)
+theorem corp_vote_poll_share_truth_table_row_count : corp_vote_poll_share_truth_table.length = 8 := by simp [corp_vote_poll_share_truth_table, booleanAssignments_length]
+theorem corp_vote_poll_share_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_vote_poll_share_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_vote_poll_share_truth_table_true_count : booleanTrueCount corp_vote_poll_share_truth_table = 1 := by decide
+theorem corp_vote_poll_share_truth_table_false_count : booleanFalseCount corp_vote_poll_share_truth_table = 7 := by decide
+
+def corp_vote_no_capital_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, memberEligible] =>
+        corp_vote_no_capital ruleApplies memberEligible
+    | _ => false)
+theorem corp_vote_no_capital_truth_table_row_count : corp_vote_no_capital_truth_table.length = 4 := by simp [corp_vote_no_capital_truth_table, booleanAssignments_length]
+theorem corp_vote_no_capital_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_vote_no_capital_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_vote_no_capital_truth_table_true_count : booleanTrueCount corp_vote_no_capital_truth_table = 1 := by decide
+theorem corp_vote_no_capital_truth_table_false_count : booleanFalseCount corp_vote_no_capital_truth_table = 3 := by decide
+
+def corp_vote_casting_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, chairEligible] =>
+        corp_vote_casting ruleApplies chairEligible
+    | _ => false)
+theorem corp_vote_casting_truth_table_row_count : corp_vote_casting_truth_table.length = 4 := by simp [corp_vote_casting_truth_table, booleanAssignments_length]
+theorem corp_vote_casting_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_vote_casting_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_vote_casting_truth_table_true_count : booleanTrueCount corp_vote_casting_truth_table = 1 := by decide
+theorem corp_vote_casting_truth_table_false_count : booleanFalseCount corp_vote_casting_truth_table = 3 := by decide
+
+def corp_vote_joint_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, jointlyHeld, multipleMembersVote, firstInRegister] =>
+        corp_vote_joint ruleApplies jointlyHeld multipleMembersVote firstInRegister
+    | _ => false)
+theorem corp_vote_joint_truth_table_row_count : corp_vote_joint_truth_table.length = 16 := by simp [corp_vote_joint_truth_table, booleanAssignments_length]
+theorem corp_vote_joint_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_vote_joint_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_vote_joint_truth_table_true_count : booleanTrueCount corp_vote_joint_truth_table = 15 := by decide
+theorem corp_vote_joint_truth_table_false_count : booleanFalseCount corp_vote_joint_truth_table = 1 := by decide
+
+def corp_vote_challenge_timing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, atMeeting] =>
+        corp_vote_challenge_timing ruleApplies atMeeting
+    | _ => false)
+theorem corp_vote_challenge_timing_truth_table_row_count : corp_vote_challenge_timing_truth_table.length = 4 := by simp [corp_vote_challenge_timing_truth_table, booleanAssignments_length]
+theorem corp_vote_challenge_timing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_vote_challenge_timing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_vote_challenge_timing_truth_table_true_count : booleanTrueCount corp_vote_challenge_timing_truth_table = 1 := by decide
+theorem corp_vote_challenge_timing_truth_table_false_count : booleanFalseCount corp_vote_challenge_timing_truth_table = 3 := by decide
+
+def corp_vote_challenge_decision_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, chairDetermined] =>
+        corp_vote_challenge_decision ruleApplies chairDetermined
+    | _ => false)
+theorem corp_vote_challenge_decision_truth_table_row_count : corp_vote_challenge_decision_truth_table.length = 4 := by simp [corp_vote_challenge_decision_truth_table, booleanAssignments_length]
+theorem corp_vote_challenge_decision_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_vote_challenge_decision_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_vote_challenge_decision_truth_table_true_count : booleanTrueCount corp_vote_challenge_decision_truth_table = 1 := by decide
+theorem corp_vote_challenge_decision_truth_table_false_count : booleanFalseCount corp_vote_challenge_decision_truth_table = 3 := by decide
+
+def corp_vote_split_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [onPoll, entitledToAtLeastTwo] =>
+        corp_vote_split onPoll entitledToAtLeastTwo
+    | _ => false)
+theorem corp_vote_split_truth_table_row_count : corp_vote_split_truth_table.length = 4 := by simp [corp_vote_split_truth_table, booleanAssignments_length]
+theorem corp_vote_split_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_vote_split_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_vote_split_truth_table_true_count : booleanTrueCount corp_vote_split_truth_table = 1 := by decide
+theorem corp_vote_split_truth_table_false_count : booleanFalseCount corp_vote_split_truth_table = 3 := by decide
+
+def corp_vote_joint_excluded_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, jointlyHeld, multipleMembersVote, firstInRegister] =>
+        corp_vote_joint_excluded ruleApplies jointlyHeld multipleMembersVote firstInRegister
+    | _ => false)
+theorem corp_vote_joint_excluded_truth_table_row_count : corp_vote_joint_excluded_truth_table.length = 16 := by simp [corp_vote_joint_excluded_truth_table, booleanAssignments_length]
+theorem corp_vote_joint_excluded_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_vote_joint_excluded_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_vote_joint_excluded_truth_table_true_count : booleanTrueCount corp_vote_joint_excluded_truth_table = 1 := by decide
+theorem corp_vote_joint_excluded_truth_table_false_count : booleanFalseCount corp_vote_joint_excluded_truth_table = 15 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

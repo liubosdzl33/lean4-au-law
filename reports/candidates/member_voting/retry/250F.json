@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:15:08.949700+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250F",
+  "provision_key": "v3:bec2c153b3092622999ee2b609d21f5615f9e989c28506f1a413579ee5ec831a",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250F Jointly held shares (replaceable rule—see section 135)",
+  "extractor_version": 5,
+  "provision_sha256": "349524aad3e6ce859843e3a0b778ab2c75f90ffae53ab36083aca053305358c9",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 229,
+    "sha256": "349524aad3e6ce859843e3a0b778ab2c75f90ffae53ab36083aca053305358c9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name joint. Use inputs contested_joint_vote (the rule applies, the share is jointly held, and multiple members vote) and first_in_register. Section 250F does not exclude a vote unless contested_joint_vote is true and first_in_register is false. Return the negation of that excluded case.",
+  "usage": {
+    "elapsed_ms": 2009.63,
+    "prompt_sha256": "8ef69e6c408d720c04ed6956556a8665eabd0cdc38f6c82b4bcd404c8c49239e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 422,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 160,
+    "load_duration_ns": 140670807
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2009.63,
+        "prompt_sha256": "8ef69e6c408d720c04ed6956556a8665eabd0cdc38f6c82b4bcd404c8c49239e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 422,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 160,
+        "load_duration_ns": 140670807
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "joint",
+    "meaning": "true means the share is not excluded from being counted under the contested_joint_vote condition",
+    "inputs": [
+      "contested_joint_vote",
+      "first_in_register"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contested_joint_vote",
+          "value": true
+        },
+        {
+          "input": "first_in_register",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the exact voting mechanism beyond the exclusion criteria",
+      "does not model the replaceable rule nature of section 250F",
+      "does not model the interaction with section 135"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "contested_joint_vote"
+      },
+      {
+        "not": {
+          "var": "first_in_register"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 229,
+    "sha256": "349524aad3e6ce859843e3a0b778ab2c75f90ffae53ab36083aca053305358c9"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

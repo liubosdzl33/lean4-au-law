@@ -4205,3 +4205,13 @@ cardholder status, mandatory relief and the parliamentary threshold. The
 Four differ under the stated bindings, including the alternative waiver
 grounds and the threshold. The run recorded 2,877 prompt tokens and 1,218
 generated tokens. These differences do not establish conflicts in the law.
+
+## Member voting
+
+The [member voting model](../docs/MEMBER_VOTING.md) checks 676 synthetic cases
+for default counts, joint holders, challenges and split voting. Section 250F
+initial and retry drafts differ from the non-exclusion gate in 14 of 16 and
+4 of 4 assignments respectively. The retry's formula expresses exclusion
+despite its non-exclusion description. The [exclusion-focused comparison](member_voting_bindings.json)
+agrees on four assignments. These discrepancies concern the drafts, and do
+not establish a conflict in the legislation.

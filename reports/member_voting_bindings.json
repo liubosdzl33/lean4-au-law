@@ -1,0 +1,479 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/member_voting/250E.json",
+      "candidate_sha256": "5b32ca6a302fe53ed3d7f3d2f1cf1a05382a1a84334e054533b31bca474a7a0d",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:2a1d7db34bdc6a7aba5a393cdc5de4956a23eb7050d1813306dcdec993925571",
+      "reviewed_rule": "corp_vote_show_hands",
+      "reviewed_formula_sha256": "f697f7c3f52747ff26f23ff7d4ab43fda6d7f282b3e37ee5adfb618ce49a56c6",
+      "assumptions": "Share-capital company, show of hands. Rights and eligibility are supplied findings.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/member_voting/250F.json",
+      "candidate_sha256": "42eed14a80097e532b79545ecc0321e9488d647aa743ea1821c2022db632ccd8",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:bec2c153b3092622999ee2b609d21f5615f9e989c28506f1a413579ee5ec831a",
+      "reviewed_rule": "corp_vote_joint",
+      "reviewed_formula_sha256": "99e21c5faccda916b41135641ef5bbe1f384c3657bde4757057387b207ce04ba",
+      "assumptions": "The rule checks exclusion only. The initial draft incorrectly requires all conditions for a non-excluded vote.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "assignment": {
+            "applies": false,
+            "joint": false,
+            "multiple": false,
+            "first": false
+          },
+          "candidate_inputs": {
+            "rule_applies": false,
+            "jointly_held": false,
+            "multiple_members_vote": false,
+            "first_in_register": false
+          },
+          "reviewed_inputs": {
+            "ruleApplies": false,
+            "jointlyHeld": false,
+            "multipleMembersVote": false,
+            "firstInRegister": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": false,
+            "joint": false,
+            "multiple": false,
+            "first": true
+          },
+          "candidate_inputs": {
+            "rule_applies": false,
+            "jointly_held": false,
+            "multiple_members_vote": false,
+            "first_in_register": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": false,
+            "jointlyHeld": false,
+            "multipleMembersVote": false,
+            "firstInRegister": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": false,
+            "joint": false,
+            "multiple": true,
+            "first": false
+          },
+          "candidate_inputs": {
+            "rule_applies": false,
+            "jointly_held": false,
+            "multiple_members_vote": true,
+            "first_in_register": false
+          },
+          "reviewed_inputs": {
+            "ruleApplies": false,
+            "jointlyHeld": false,
+            "multipleMembersVote": true,
+            "firstInRegister": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": false,
+            "joint": false,
+            "multiple": true,
+            "first": true
+          },
+          "candidate_inputs": {
+            "rule_applies": false,
+            "jointly_held": false,
+            "multiple_members_vote": true,
+            "first_in_register": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": false,
+            "jointlyHeld": false,
+            "multipleMembersVote": true,
+            "firstInRegister": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": false,
+            "joint": true,
+            "multiple": false,
+            "first": false
+          },
+          "candidate_inputs": {
+            "rule_applies": false,
+            "jointly_held": true,
+            "multiple_members_vote": false,
+            "first_in_register": false
+          },
+          "reviewed_inputs": {
+            "ruleApplies": false,
+            "jointlyHeld": true,
+            "multipleMembersVote": false,
+            "firstInRegister": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": false,
+            "joint": true,
+            "multiple": false,
+            "first": true
+          },
+          "candidate_inputs": {
+            "rule_applies": false,
+            "jointly_held": true,
+            "multiple_members_vote": false,
+            "first_in_register": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": false,
+            "jointlyHeld": true,
+            "multipleMembersVote": false,
+            "firstInRegister": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": false,
+            "joint": true,
+            "multiple": true,
+            "first": false
+          },
+          "candidate_inputs": {
+            "rule_applies": false,
+            "jointly_held": true,
+            "multiple_members_vote": true,
+            "first_in_register": false
+          },
+          "reviewed_inputs": {
+            "ruleApplies": false,
+            "jointlyHeld": true,
+            "multipleMembersVote": true,
+            "firstInRegister": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": false,
+            "joint": true,
+            "multiple": true,
+            "first": true
+          },
+          "candidate_inputs": {
+            "rule_applies": false,
+            "jointly_held": true,
+            "multiple_members_vote": true,
+            "first_in_register": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": false,
+            "jointlyHeld": true,
+            "multipleMembersVote": true,
+            "firstInRegister": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": true,
+            "joint": false,
+            "multiple": false,
+            "first": false
+          },
+          "candidate_inputs": {
+            "rule_applies": true,
+            "jointly_held": false,
+            "multiple_members_vote": false,
+            "first_in_register": false
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "jointlyHeld": false,
+            "multipleMembersVote": false,
+            "firstInRegister": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": true,
+            "joint": false,
+            "multiple": false,
+            "first": true
+          },
+          "candidate_inputs": {
+            "rule_applies": true,
+            "jointly_held": false,
+            "multiple_members_vote": false,
+            "first_in_register": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "jointlyHeld": false,
+            "multipleMembersVote": false,
+            "firstInRegister": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": true,
+            "joint": false,
+            "multiple": true,
+            "first": false
+          },
+          "candidate_inputs": {
+            "rule_applies": true,
+            "jointly_held": false,
+            "multiple_members_vote": true,
+            "first_in_register": false
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "jointlyHeld": false,
+            "multipleMembersVote": true,
+            "firstInRegister": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": true,
+            "joint": false,
+            "multiple": true,
+            "first": true
+          },
+          "candidate_inputs": {
+            "rule_applies": true,
+            "jointly_held": false,
+            "multiple_members_vote": true,
+            "first_in_register": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "jointlyHeld": false,
+            "multipleMembersVote": true,
+            "firstInRegister": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": true,
+            "joint": true,
+            "multiple": false,
+            "first": false
+          },
+          "candidate_inputs": {
+            "rule_applies": true,
+            "jointly_held": true,
+            "multiple_members_vote": false,
+            "first_in_register": false
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "jointlyHeld": true,
+            "multipleMembersVote": false,
+            "firstInRegister": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": true,
+            "joint": true,
+            "multiple": false,
+            "first": true
+          },
+          "candidate_inputs": {
+            "rule_applies": true,
+            "jointly_held": true,
+            "multiple_members_vote": false,
+            "first_in_register": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "jointlyHeld": true,
+            "multipleMembersVote": false,
+            "firstInRegister": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/member_voting/retry/250F.json",
+      "candidate_sha256": "fdc22d7ce83f0e1a08616c59939e8d8c5960fe9c172be631a8e565128f8ac8e5",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:bec2c153b3092622999ee2b609d21f5615f9e989c28506f1a413579ee5ec831a",
+      "reviewed_rule": "corp_vote_joint",
+      "reviewed_formula_sha256": "99e21c5faccda916b41135641ef5bbe1f384c3657bde4757057387b207ce04ba",
+      "assumptions": "The draft describes non-exclusion but its formula expresses exclusion. Contested means all three triggering conditions hold.",
+      "assignments": 4,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "contested": false,
+            "first": false
+          },
+          "candidate_inputs": {
+            "contested_joint_vote": false,
+            "first_in_register": false
+          },
+          "reviewed_inputs": {
+            "ruleApplies": false,
+            "jointlyHeld": true,
+            "multipleMembersVote": true,
+            "firstInRegister": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "contested": false,
+            "first": true
+          },
+          "candidate_inputs": {
+            "contested_joint_vote": false,
+            "first_in_register": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": false,
+            "jointlyHeld": true,
+            "multipleMembersVote": true,
+            "firstInRegister": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "contested": true,
+            "first": false
+          },
+          "candidate_inputs": {
+            "contested_joint_vote": true,
+            "first_in_register": false
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "jointlyHeld": true,
+            "multipleMembersVote": true,
+            "firstInRegister": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "contested": true,
+            "first": true
+          },
+          "candidate_inputs": {
+            "contested_joint_vote": true,
+            "first_in_register": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "jointlyHeld": true,
+            "multipleMembersVote": true,
+            "firstInRegister": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/member_voting/exclusion/250F.json",
+      "candidate_sha256": "3bc0ad14a34467a503dd7bab85b6c8a41f8bd0a0a409c52e50237c216e354dce",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:bec2c153b3092622999ee2b609d21f5615f9e989c28506f1a413579ee5ec831a",
+      "reviewed_rule": "corp_vote_joint_excluded",
+      "reviewed_formula_sha256": "ffa3bc0183d89a1b51f258c21cfb704efee1a95ebb665e914fac7d80ce1f1853",
+      "assumptions": "The requested output is exclusion. Contested means all three triggering conditions hold.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/member_voting/250G.json",
+      "candidate_sha256": "0413b2823231ea55ab2b346afecd406a5fef34dbe305ff45c020d849c7701288",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:bf6be1667c2e77a2222feb9ebddc5d876b9b1ef98735bf01abefc04c959a8113",
+      "reviewed_rule": "corp_vote_challenge_timing",
+      "reviewed_formula_sha256": "8264a949094221740bb3c89bc4312a1cc2e95d441e685f36653a9686b506696f",
+      "assumptions": "Timing permission only, assuming the replaceable rule applies.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/member_voting/250H.json",
+      "candidate_sha256": "fb000987ab0824e3c84ea2cc9b97c9366cf0661876506718e1482ca522eee2b0",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:eea84a6c35628e043f74be177dc1ea798336044fc2cac40e0c87120f58dc20fe",
+      "reviewed_rule": "corp_vote_split",
+      "reviewed_formula_sha256": "b27943e51f164b6512d22e17f894220d499cab5805e8d69f9459e9cc2d99021b",
+      "assumptions": "Permission under section 250H alone. Proxy directions may independently constrain voting.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "693d69e3eb5553868f73ce9c21e24811f2ddd7932cf8d1a871d71ddfd32ad6a6"
+}

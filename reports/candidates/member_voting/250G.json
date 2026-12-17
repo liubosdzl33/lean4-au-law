@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:14:19.924388+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250G",
+  "provision_key": "v3:bf6be1667c2e77a2222feb9ebddc5d876b9b1ef98735bf01abefc04c959a8113",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250G Objections to right to vote (replaceable rule—see section 135)",
+  "extractor_version": 5,
+  "provision_sha256": "237d652ed98eda68d6d6c97b73ff951ae687daa5bcb779bbcb94bfe24c765004",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 238,
+    "sha256": "237d652ed98eda68d6d6c97b73ff951ae687daa5bcb779bbcb94bfe24c765004"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name challenge. Model whether a challenge may be made under this replaceable rule. Inputs rule_applies and at_meeting. Both required.",
+  "usage": {
+    "elapsed_ms": 1855.58,
+    "prompt_sha256": "6c2949271f54597c78f7cfb7bec7964df65cac985c5fa4c30b6f25306edb0ebc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 406,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 163,
+    "load_duration_ns": 130620517
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1855.58,
+        "prompt_sha256": "6c2949271f54597c78f7cfb7bec7964df65cac985c5fa4c30b6f25306edb0ebc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 406,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 163,
+        "load_duration_ns": 130620517
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "challenge",
+    "meaning": "true means a challenge may be made under this replaceable rule",
+    "inputs": [
+      "rule_applies",
+      "at_meeting"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "rule_applies",
+          "value": true
+        },
+        {
+          "input": "at_meeting",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3",
+    "limitations": [
+      "the rule_applies must be determined by the relevant authority",
+      "the at_meeting condition is dependent on the procedural rules of the meeting",
+      "the final determination rests with the chair as per L4"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "rule_applies"
+      },
+      {
+        "var": "at_meeting"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 176,
+    "sha256": "c4e384514757e37af0a53eb30b7db3b9a1c1c38f7e486c36afe1b313132a73db"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -4792,6 +4792,60 @@
               "sha256": "0d41a8707cad047f750f4ed34a9760be33a6941eeba0df8ea67fbb4038a45a56"
             }
           }
+        },
+        "250E": {
+          "provision_key": "v3:2a1d7db34bdc6a7aba5a393cdc5de4956a23eb7050d1813306dcdec993925571",
+          "text_sha256": "85e239623516ad11d39d1d957f4c8773abdf0861b5abf7ecd1e04a2699af1b38",
+          "passages": {
+            "250E(1)": {
+              "start": 95,
+              "end": 344,
+              "sha256": "5140083630840f9721cfb7b1afbff3970ee5bca2580525c33f6682f7485546cb"
+            },
+            "250E(2)": {
+              "start": 567,
+              "end": 678,
+              "sha256": "08f2e923265a38c2853d80aa4c631d9258b328197fd6873f1a5ebc852a74723a"
+            },
+            "250E(3)": {
+              "start": 700,
+              "end": 815,
+              "sha256": "bf866e6d93ac078dd0c436da8fd0e69b2ce7c96a82e9fbecae369fcce85c6d36"
+            }
+          }
+        },
+        "250F": {
+          "provision_key": "v3:bec2c153b3092622999ee2b609d21f5615f9e989c28506f1a413579ee5ec831a",
+          "text_sha256": "349524aad3e6ce859843e3a0b778ab2c75f90ffae53ab36083aca053305358c9",
+          "passages": {
+            "250F": {
+              "start": 0,
+              "end": 229,
+              "sha256": "349524aad3e6ce859843e3a0b778ab2c75f90ffae53ab36083aca053305358c9"
+            }
+          }
+        },
+        "250G": {
+          "provision_key": "v3:bf6be1667c2e77a2222feb9ebddc5d876b9b1ef98735bf01abefc04c959a8113",
+          "text_sha256": "237d652ed98eda68d6d6c97b73ff951ae687daa5bcb779bbcb94bfe24c765004",
+          "passages": {
+            "250G": {
+              "start": 0,
+              "end": 238,
+              "sha256": "237d652ed98eda68d6d6c97b73ff951ae687daa5bcb779bbcb94bfe24c765004"
+            }
+          }
+        },
+        "250H": {
+          "provision_key": "v3:eea84a6c35628e043f74be177dc1ea798336044fc2cac40e0c87120f58dc20fe",
+          "text_sha256": "0dfc1952e8df185b0e6b49cc26fdbba4ee041b325a4f9d7d1d81f4ff3201c0bb",
+          "passages": {
+            "250H": {
+              "start": 0,
+              "end": 316,
+              "sha256": "0dfc1952e8df185b0e6b49cc26fdbba4ee041b325a4f9d7d1d81f4ff3201c0bb"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -6151,6 +6205,33 @@
         ],
         "corp_rep_default_powers": [
           "250D(4)"
+        ],
+        "corp_vote_show_hands": [
+          "250E(1)"
+        ],
+        "corp_vote_poll_share": [
+          "250E(1)"
+        ],
+        "corp_vote_no_capital": [
+          "250E(2)"
+        ],
+        "corp_vote_casting": [
+          "250E(3)"
+        ],
+        "corp_vote_joint": [
+          "250F"
+        ],
+        "corp_vote_challenge_timing": [
+          "250G"
+        ],
+        "corp_vote_challenge_decision": [
+          "250G"
+        ],
+        "corp_vote_split": [
+          "250H"
+        ],
+        "corp_vote_joint_excluded": [
+          "250F"
         ]
       }
     },

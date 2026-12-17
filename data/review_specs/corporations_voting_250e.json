@@ -1,0 +1,129 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250E",
+  "provision_key": "v3:2a1d7db34bdc6a7aba5a393cdc5de4956a23eb7050d1813306dcdec993925571",
+  "provision_sha256": "85e239623516ad11d39d1d957f4c8773abdf0861b5abf7ecd1e04a2699af1b38",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250E(1)": {
+      "start": 95,
+      "end": 344,
+      "sha256": "5140083630840f9721cfb7b1afbff3970ee5bca2580525c33f6682f7485546cb"
+    },
+    "250E(2)": {
+      "start": 567,
+      "end": 678,
+      "sha256": "08f2e923265a38c2853d80aa4c631d9258b328197fd6873f1a5ebc852a74723a"
+    },
+    "250E(3)": {
+      "start": 700,
+      "end": 815,
+      "sha256": "bf866e6d93ac078dd0c436da8fd0e69b2ce7c96a82e9fbecae369fcce85c6d36"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_vote_show_hands",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ruleApplies",
+        "classRightsPermit",
+        "memberEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "classRightsPermit"
+          },
+          {
+            "var": "memberEligible"
+          }
+        ]
+      },
+      "review_note": "One vote per member on a show of hands in a share-capital company, subject to class rights and eligibility.",
+      "passage_ids": [
+        "250E(1)"
+      ]
+    },
+    {
+      "id": "corp_vote_poll_share",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ruleApplies",
+        "classRightsPermit",
+        "memberEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "classRightsPermit"
+          },
+          {
+            "var": "memberEligible"
+          }
+        ]
+      },
+      "review_note": "One vote per share on a poll in a share-capital company, subject to class rights and eligibility.",
+      "passage_ids": [
+        "250E(1)"
+      ]
+    },
+    {
+      "id": "corp_vote_no_capital",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ruleApplies",
+        "memberEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "memberEligible"
+          }
+        ]
+      },
+      "review_note": "One vote per member on a show of hands or poll for a company without share capital.",
+      "passage_ids": [
+        "250E(2)"
+      ]
+    },
+    {
+      "id": "corp_vote_casting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "ruleApplies",
+        "chairEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "chairEligible"
+          }
+        ]
+      },
+      "review_note": "The chair has a casting vote where applicable and eligible, in addition to any member vote.",
+      "passage_ids": [
+        "250E(3)"
+      ]
+    }
+  ]
+}

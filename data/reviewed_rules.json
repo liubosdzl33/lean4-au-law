@@ -137709,6 +137709,272 @@
       "excerpt_sha256": "904e6a40638d7198424048bc1b7d2e3a9be3e2eb868837963db4222b016efeb4",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250D Body corporate representative / subsection (4)"
+    },
+    {
+      "id": "corp_vote_show_hands",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "One vote per member on a show of hands in a share-capital company, subject to class rights and eligibility.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "classRightsPermit",
+        "memberEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "classRightsPermit"
+          },
+          {
+            "var": "memberEligible"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250E",
+      "provision_key": "v3:2a1d7db34bdc6a7aba5a393cdc5de4956a23eb7050d1813306dcdec993925571",
+      "extractor_version": 5,
+      "excerpt_sha256": "85e239623516ad11d39d1d957f4c8773abdf0861b5abf7ecd1e04a2699af1b38",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250E How many votes a member has (replaceable rule—see section 135) / subsection (1)"
+    },
+    {
+      "id": "corp_vote_poll_share",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "One vote per share on a poll in a share-capital company, subject to class rights and eligibility.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "classRightsPermit",
+        "memberEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "classRightsPermit"
+          },
+          {
+            "var": "memberEligible"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250E",
+      "provision_key": "v3:2a1d7db34bdc6a7aba5a393cdc5de4956a23eb7050d1813306dcdec993925571",
+      "extractor_version": 5,
+      "excerpt_sha256": "85e239623516ad11d39d1d957f4c8773abdf0861b5abf7ecd1e04a2699af1b38",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250E How many votes a member has (replaceable rule—see section 135) / subsection (1)"
+    },
+    {
+      "id": "corp_vote_no_capital",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "One vote per member on a show of hands or poll for a company without share capital.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "memberEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "memberEligible"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250E",
+      "provision_key": "v3:2a1d7db34bdc6a7aba5a393cdc5de4956a23eb7050d1813306dcdec993925571",
+      "extractor_version": 5,
+      "excerpt_sha256": "85e239623516ad11d39d1d957f4c8773abdf0861b5abf7ecd1e04a2699af1b38",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250E How many votes a member has (replaceable rule—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_vote_casting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The chair has a casting vote where applicable and eligible, in addition to any member vote.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "chairEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "chairEligible"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250E",
+      "provision_key": "v3:2a1d7db34bdc6a7aba5a393cdc5de4956a23eb7050d1813306dcdec993925571",
+      "extractor_version": 5,
+      "excerpt_sha256": "85e239623516ad11d39d1d957f4c8773abdf0861b5abf7ecd1e04a2699af1b38",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250E How many votes a member has (replaceable rule—see section 135) / subsection (3)"
+    },
+    {
+      "id": "corp_vote_joint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the joint voting rule applies, only the first registered member’s vote counts if multiple members vote.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "jointlyHeld",
+        "multipleMembersVote",
+        "firstInRegister"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "ruleApplies"
+                },
+                {
+                  "var": "jointlyHeld"
+                },
+                {
+                  "var": "multipleMembersVote"
+                }
+              ]
+            }
+          },
+          {
+            "var": "firstInRegister"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250F",
+      "provision_key": "v3:bec2c153b3092622999ee2b609d21f5615f9e989c28506f1a413579ee5ec831a",
+      "extractor_version": 5,
+      "excerpt_sha256": "349524aad3e6ce859843e3a0b778ab2c75f90ffae53ab36083aca053305358c9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250F Jointly held shares (replaceable rule—see section 135)"
+    },
+    {
+      "id": "corp_vote_challenge_timing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A challenge to voting rights may be made at the meeting under this rule.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "atMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "atMeeting"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250G",
+      "provision_key": "v3:bf6be1667c2e77a2222feb9ebddc5d876b9b1ef98735bf01abefc04c959a8113",
+      "extractor_version": 5,
+      "excerpt_sha256": "237d652ed98eda68d6d6c97b73ff951ae687daa5bcb779bbcb94bfe24c765004",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250G Objections to right to vote (replaceable rule—see section 135)"
+    },
+    {
+      "id": "corp_vote_challenge_decision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The chair determines the challenge and the decision is final under this rule.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "chairDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "chairDetermined"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250G",
+      "provision_key": "v3:bf6be1667c2e77a2222feb9ebddc5d876b9b1ef98735bf01abefc04c959a8113",
+      "extractor_version": 5,
+      "excerpt_sha256": "237d652ed98eda68d6d6c97b73ff951ae687daa5bcb779bbcb94bfe24c765004",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250G Objections to right to vote (replaceable rule—see section 135)"
+    },
+    {
+      "id": "corp_vote_split",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A voter entitled to at least two votes on a poll need not cast all votes and may split them, subject to applicable directions.",
+      "boolean_inputs": [
+        "onPoll",
+        "entitledToAtLeastTwo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onPoll"
+          },
+          {
+            "var": "entitledToAtLeastTwo"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250H",
+      "provision_key": "v3:eea84a6c35628e043f74be177dc1ea798336044fc2cac40e0c87120f58dc20fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "0dfc1952e8df185b0e6b49cc26fdbba4ee041b325a4f9d7d1d81f4ff3201c0bb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250H Votes need not all be cast in the same way"
+    },
+    {
+      "id": "corp_vote_joint_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The vote is excluded by section 250F when the rule applies, the share is jointly held, multiple members vote, and the voter is not first in the register.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "jointlyHeld",
+        "multipleMembersVote",
+        "firstInRegister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "jointlyHeld"
+          },
+          {
+            "var": "multipleMembersVote"
+          },
+          {
+            "not": {
+              "var": "firstInRegister"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250F",
+      "provision_key": "v3:bec2c153b3092622999ee2b609d21f5615f9e989c28506f1a413579ee5ec831a",
+      "extractor_version": 5,
+      "excerpt_sha256": "349524aad3e6ce859843e3a0b778ab2c75f90ffae53ab36083aca053305358c9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250F Jointly held shares (replaceable rule—see section 135)"
     }
   ]
 }

@@ -38,6 +38,13 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check member voting
+        run: |
+          python3 tools/check_member_voting.py --check --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/member_voting --sections 250E 250F 250G 250H --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/member_voting/retry --sections 250F --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/member_voting/exclusion --sections 250F --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/member_voting.json --output reports/member_voting_bindings.json --check
       - name: Check proxy appointments and corporate representatives
         run: |
           python3 -m tools.check_proxy_appointments --check --verify-lean

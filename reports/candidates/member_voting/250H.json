@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:14:27.619000+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250H",
+  "provision_key": "v3:eea84a6c35628e043f74be177dc1ea798336044fc2cac40e0c87120f58dc20fe",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250H Votes need not all be cast in the same way",
+  "extractor_version": 5,
+  "provision_sha256": "0dfc1952e8df185b0e6b49cc26fdbba4ee041b325a4f9d7d1d81f4ff3201c0bb",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 316,
+    "sha256": "0dfc1952e8df185b0e6b49cc26fdbba4ee041b325a4f9d7d1d81f4ff3201c0bb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name split. Model whether section 250H permits partial or different-way voting on a poll. Inputs on_poll and entitled_at_least_two. Both required. Proxy directions may independently constrain voting.",
+  "usage": {
+    "elapsed_ms": 1660.18,
+    "prompt_sha256": "820718f2e9b6030646f41727353a698c5ec479f20e303a5411ca1991d54809a9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 431,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 128,
+    "load_duration_ns": 132712454
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1660.18,
+        "prompt_sha256": "820718f2e9b6030646f41727353a698c5ec479f20e303a5411ca1991d54809a9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 431,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 128,
+        "load_duration_ns": 132712454
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "name_split",
+    "meaning": "true means the section permits partial or different-way voting on a poll",
+    "inputs": [
+      "on_poll",
+      "entitled_at_least_two"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "on_poll",
+          "value": true
+        },
+        {
+          "input": "entitled_at_least_two",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "proxy_directions_constrain_voting"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "on_poll"
+      },
+      {
+        "var": "entitled_at_least_two"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 192,
+    "sha256": "c23cd615c353b46c5a60415665a325537911be7865d877d9cc530b09a3b6a2c4"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

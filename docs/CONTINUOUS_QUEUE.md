@@ -435,3 +435,18 @@ it without reloading the weights. Queue orchestration holds its own checkpoint
 lock while a source runs. Long sources can still delay discovery of new
 manifests in that queue. Explicit benchmark runs may reserve the GPU for the
 whole benchmark.
+
+## Updated first-pass estimate
+
+The [17 December 20:51 AEDT snapshot](../reports/segment_campaign_estimate_20261217_0951.json)
+observed 27 source versions and 28,415 segments. Of these, 14,178 had
+unreviewed drafts, 1,878 had failed and 12,359 were pending. The Privacy Act
+version was added after the baseline. The observed net rate across the 26
+baseline versions was about 678 segments per hour, giving roughly 18.2 hours
+for the expanded queue's pending first pass at that rate.
+
+The estimate includes new sources in remaining work and excludes their
+completed work from the rate calculation. Failed drafts, source review and
+formalisation require additional time. This is not a national completion date.
+Run `python3 tools/estimate_segment_campaign.py` for a fresh observation.
+Removed versions or changed segment plans require a compatible baseline.

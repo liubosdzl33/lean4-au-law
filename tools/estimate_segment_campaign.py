@@ -19,7 +19,11 @@ from tools.run_segment_campaign import (  # noqa: E402
 
 
 def estimate(baseline: dict, current: dict) -> dict:
-    """Compare cumulative checkpoint counts for the same source versions."""
+    """Measure the common cohort and include newly added sources in remaining work.
+
+    Removed versions or changed segment plans invalidate the comparison. New
+    sources have no baseline, so their completed work cannot enter the rate.
+    """
     def indexed(snapshot):
         rows = {(r["source"], r["version"]): r for r in snapshot["sources"]}
         if len(rows) != len(snapshot["sources"]):
@@ -27,8 +31,12 @@ def estimate(baseline: dict, current: dict) -> dict:
         return rows
 
     before, after = indexed(baseline), indexed(current)
-    if before.keys() != after.keys():
-        raise ValueError("queue changed; choose a baseline with the same source versions")
+    removed = before.keys() - after.keys()
+    if removed:
+        raise ValueError("source versions removed; choose a compatible baseline")
+    added = after.keys() - before.keys()
+    if not before:
+        raise ValueError("baseline has no source versions")
     start = datetime.fromisoformat(baseline["observed_at_utc"])
     end = datetime.fromisoformat(current["observed_at_utc"])
     hours = (end - start).total_seconds() / 3600
@@ -36,7 +44,20 @@ def estimate(baseline: dict, current: dict) -> dict:
         raise ValueError("baseline must precede current observation")
     success = failure = total = 0
     for key, row in after.items():
+        counts = (row["unreviewed"], row["failed"], row["segments"])
+        if any(type(n) is not int or n < 0 for n in counts) or sum(counts[:2]) > counts[2]:
+            raise ValueError("invalid current checkpoint counts")
+        total += row["segments"]
+        if key in added:
+            continue
         prior = before[key]
+        previous_segments = prior.get("segments", prior.get("segments_expected"))
+        if previous_segments is not None and previous_segments != row["segments"]:
+            raise ValueError("segment plan changed for a baseline source")
+        if (any(type(prior[k]) is not int or prior[k] < 0 for k in ("unreviewed", "failed"))
+                or (previous_segments is not None
+                    and prior["unreviewed"] + prior["failed"] > previous_segments)):
+            raise ValueError("invalid baseline checkpoint counts")
         ds = row["unreviewed"] - prior["unreviewed"]
         df = row["failed"] - prior["failed"]
         if ds + df < 0:
@@ -45,14 +66,15 @@ def estimate(baseline: dict, current: dict) -> dict:
             raise ValueError("checkpoint exceeds expected segment count")
         success += ds
         failure += df
-        total += row["segments"]
     completed = sum(r["unreviewed"] + r["failed"] for r in after.values())
     pending = total - completed
     rate = (success + failure) / hours
     remaining_hours = pending / rate if rate > 0 else None
     return {
         "baseline_utc": start.isoformat(), "observed_at_utc": end.isoformat(),
-        "sources": len(after), "expected_segments": total,
+        "sources": len(after), "baseline_cohort_sources": len(before),
+        "added_sources": [{"source": key, "version": version} for key, version in sorted(added)],
+        "expected_segments": total,
         "unreviewed": sum(r["unreviewed"] for r in after.values()),
         "failed": sum(r["failed"] for r in after.values()), "pending": pending,
         "observation_hours": hours, "net_new_successes": success,
@@ -65,6 +87,7 @@ def estimate(baseline: dict, current: dict) -> dict:
             "Projection assumes the observed net rate continues with uninterrupted service.",
             "Failed segments, retries, legal review and formalization are not included in the finish estimate.",
             "The queue is not an inventory of all Australian law. Counts are source segments, not verified rules.",
+            "Rates use only source versions present in the baseline. Added sources contribute to remaining work.",
             "Retries can change net success and failure counts; rates are approximate.",
         ],
     }

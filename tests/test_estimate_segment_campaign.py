@@ -30,6 +30,27 @@ class EstimateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             estimate(snapshot(0, 10, 1), snapshot(2, 2, 1))
 
+    def test_added_sources_do_not_inflate_rate(self):
+        current = snapshot(2, 28, 3)
+        current["sources"].append({"source": "new", "version": "v1", "unreviewed": 40,
+                                   "failed": 2, "segments": 80})
+        result = estimate(snapshot(0, 10, 1), current)
+        self.assertEqual(result["first_pass_segments_per_hour"], 10)
+        self.assertEqual(result["expected_segments"], 180)
+        self.assertEqual(result["pending"], 107)
+        self.assertEqual(result["added_sources"], [{"source": "new", "version": "v1"}])
+
+    def test_rejects_changed_segment_plan(self):
+        with self.assertRaises(ValueError):
+            estimate(snapshot(0, 10, 1), snapshot(2, 20, 1, segments=101))
+
+    def test_rejects_invalid_added_source(self):
+        current = snapshot(2, 20, 1)
+        current["sources"].append({"source": "new", "version": "v1", "unreviewed": 5,
+                                   "failed": 2, "segments": 6})
+        with self.assertRaises(ValueError):
+            estimate(snapshot(0, 10, 1), current)
+
     def test_rejects_impossible_counts(self):
         with self.assertRaises(ValueError):
             estimate(snapshot(0, 10, 1), snapshot(2, 99, 2))

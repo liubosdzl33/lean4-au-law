@@ -1,0 +1,166 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "448A",
+  "provision_key": "v3:2a7eeae2ce4f0147ce82d575f93eca5dca5db2f06a4e47d9c2d1e0c254cc444c",
+  "provision_sha256": "4349ba7428160e78a7d0e36be87709c39b0b7aa62f262d895ce3f96997aa7b45",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "448A(1)": {
+      "start": 34,
+      "end": 436,
+      "sha256": "243a29b145668fe2e29413fe25202427b665d658d570cd2d93cb3534f97cb066"
+    },
+    "448A(2)": {
+      "start": 437,
+      "end": 631,
+      "sha256": "0d01d788cd19a443b155e994f661080d0b028e88c23edbd9e0cbbd5284b6132e"
+    },
+    "448A(3)": {
+      "start": 632,
+      "end": 758,
+      "sha256": "8ec75c7a42d5b19e072cf7026706c5f003075859311badca2ce2e4087e336c93"
+    },
+    "448A(4)": {
+      "start": 759,
+      "end": 807,
+      "sha256": "9a57caf88f3bfdd46e47c01157d9ae0ba00be3b9fc6c39f505379c701f2ccbfd"
+    },
+    "448A(5)": {
+      "start": 808,
+      "end": 920,
+      "sha256": "87a65c4bc2320a45a8837b570d215d2b983f22acb8767e5ed35c9e126ca870ad"
+    },
+    "448A(6)": {
+      "start": 921,
+      "end": 1056,
+      "sha256": "43d6d559c24c15b43fbe70ecc357f4ebe02ed65192015b992dc0d1757d6d6c0a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ballot_conference_order",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "protectedBallotOrderMade"
+      ],
+      "formula": {
+        "var": "protectedBallotOrderMade"
+      },
+      "review_note": "After making a ballot order, the FWC must order bargaining representatives to attend a mediation or conciliation conference.",
+      "passage_ids": [
+        "448A(1)"
+      ]
+    },
+    {
+      "id": "fw_ballot_conference_contents",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "representativesDirected",
+        "timeInPeriod",
+        "placeOrMeans",
+        "mediationOrConciliation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representativesDirected"
+          },
+          {
+            "var": "timeInPeriod"
+          },
+          {
+            "var": "placeOrMeans"
+          },
+          {
+            "var": "mediationOrConciliation"
+          }
+        ]
+      },
+      "review_note": "The conference order specifies the representatives, time within period, place or means and mediation or conciliation purpose.",
+      "passage_ids": [
+        "448A(1)"
+      ]
+    },
+    {
+      "id": "fw_ballot_conference_period",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "endsByBallotClosingDate"
+      ],
+      "formula": {
+        "var": "endsByBallotClosingDate"
+      },
+      "review_note": "The specified period ends on or before the closing date in the ballot order.",
+      "passage_ids": [
+        "448A(2)"
+      ]
+    },
+    {
+      "id": "fw_ballot_conference_conductor",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "nonExpertMember",
+        "fwcDelegate"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nonExpertMember"
+          },
+          {
+            "var": "fwcDelegate"
+          }
+        ]
+      },
+      "review_note": "A non-Expert Panel FWC Member or FWC delegate conducts the conference.",
+      "passage_ids": [
+        "448A(3)"
+      ]
+    },
+    {
+      "id": "fw_ballot_conference_private",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "conductedInPrivate"
+      ],
+      "formula": {
+        "var": "conductedInPrivate"
+      },
+      "review_note": "The conference must be conducted in private.",
+      "passage_ids": [
+        "448A(4)"
+      ]
+    },
+    {
+      "id": "fw_ballot_conference_activities",
+      "subsection": "5",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "mediateOrConciliate",
+        "recommendationOrOpinion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "mediateOrConciliate"
+          },
+          {
+            "var": "recommendationOrOpinion"
+          }
+        ]
+      },
+      "review_note": "Mediation, conciliation, recommendation and opinion are listed permissible activities; other powers remain under subsection 6.",
+      "passage_ids": [
+        "448A(5)"
+      ]
+    }
+  ]
+}

@@ -396,3 +396,5 @@ import LeanAuLaw.Commonwealth.CorporateDutyInteraction
 import LeanAuLaw.Commonwealth.FairWorkIndustrialAction
 
 import LeanAuLaw.Commonwealth.FairWorkActionCategories
+
+import LeanAuLaw.Commonwealth.FairWorkBallotOrders

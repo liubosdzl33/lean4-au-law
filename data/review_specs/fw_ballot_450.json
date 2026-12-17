@@ -1,0 +1,167 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "450",
+  "provision_key": "v3:00c518208f8f3e80532b043e69d762951f1ea340fd44bd8890134afb593cc039",
+  "provision_sha256": "5c230f6a8ad5539a68f92cee61aadadf2814746a892f044e116970ba2617c955",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "450(1)": {
+      "start": 54,
+      "end": 159,
+      "sha256": "f91d66268b3b4b8a9dfc095aff4a7aca5586184ab385b51b544b2fbc24c94215"
+    },
+    "450(2)": {
+      "start": 160,
+      "end": 963,
+      "sha256": "f59f97acd519a9ec619a872fc3ededf3a9825b0948e36dc0348bf243ed664af7"
+    },
+    "450(3)": {
+      "start": 964,
+      "end": 1289,
+      "sha256": "21a089bb34345fedd5d75c112b887cfebb798cc4cb6af6d0769ecdcc9ccd1d54"
+    },
+    "450(4)": {
+      "start": 1290,
+      "end": 1854,
+      "sha256": "1cc9959b97d057c6057ae3132a8fa7b67c6528b861fa4c30c6dba044597ea73c"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ballot_directions_scope",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "agentIsAEC"
+      ],
+      "formula": {
+        "not": {
+          "var": "agentIsAEC"
+        }
+      },
+      "review_note": "This section applies where the agent is not the Australian Electoral Commission.",
+      "passage_ids": [
+        "450(1)"
+      ]
+    },
+    {
+      "id": "fw_ballot_directions_required",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "nonAEC",
+        "written",
+        "timetable",
+        "method",
+        "roll",
+        "rollChanges",
+        "otherAppropriateMattersCovered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonAEC"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "timetable"
+          },
+          {
+            "var": "method"
+          },
+          {
+            "var": "roll"
+          },
+          {
+            "var": "rollChanges"
+          },
+          {
+            "var": "otherAppropriateMattersCovered"
+          }
+        ]
+      },
+      "review_note": "For a non-AEC agent the FWC gives written directions on the specified matters and any other appropriate matter.",
+      "passage_ids": [
+        "450(2)"
+      ]
+    },
+    {
+      "id": "fw_ballot_voting_method",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "methodInvolvesShowOfHands"
+      ],
+      "formula": {
+        "not": {
+          "var": "methodInvolvesShowOfHands"
+        }
+      },
+      "review_note": "A voting method cannot involve a show of hands.",
+      "passage_ids": [
+        "450(2)"
+      ]
+    },
+    {
+      "id": "fw_ballot_direction_scope",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "provisionInSubdivision",
+        "subsection454_5"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provisionInSubdivision"
+          },
+          {
+            "not": {
+              "var": "subsection454_5"
+            }
+          }
+        ]
+      },
+      "review_note": "A direction may require compliance with a provision of this subdivision other than subsection 454(5).",
+      "passage_ids": [
+        "450(3)"
+      ]
+    },
+    {
+      "id": "fw_ballot_roll_direction",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "written",
+        "employerOrApplicant",
+        "namesOfBalloted",
+        "otherReasonablyRequired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "employerOrApplicant"
+          },
+          {
+            "var": "namesOfBalloted"
+          },
+          {
+            "var": "otherReasonablyRequired"
+          }
+        ]
+      },
+      "review_note": "The FWC may direct the employer, applicant or both in writing to provide names and other reasonably required roll information.",
+      "passage_ids": [
+        "450(4)"
+      ]
+    }
+  ]
+}

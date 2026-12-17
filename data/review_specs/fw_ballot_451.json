@@ -1,0 +1,86 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "451",
+  "provision_key": "v3:8437d4543d556e5dd9d7439e2f41629dabd308678f15892834dbc931b2134c09",
+  "provision_sha256": "5490128e5b17a35e0c972b667c36d7a35033244871086ea33c748d4d71b1fce3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "451(1)": {
+      "start": 42,
+      "end": 429,
+      "sha256": "5ea32efda4517e0b0e078a646bdf97a332cd70cf557183aaa1669de11aabf9bb"
+    },
+    "451(2)": {
+      "start": 430,
+      "end": 997,
+      "sha256": "51bdeabecc8c267f8c8f9a49c68d0866348874cb2ae0c3c6a249e7b41951174f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ballot_timetable_scope",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "directedToComply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "agentIsAEC"
+          },
+          {
+            "var": "directedToComply"
+          }
+        ]
+      },
+      "review_note": "The timetable section applies to an AEC agent or an agent directed to comply.",
+      "passage_ids": [
+        "451(1)"
+      ]
+    },
+    {
+      "id": "fw_ballot_timetable_duty",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "asSoonAsPracticable",
+        "consultedEachApplicant",
+        "consultedEmployer",
+        "timetableDeveloped",
+        "votingMethodDetermined",
+        "noShowOfHands"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asSoonAsPracticable"
+          },
+          {
+            "var": "consultedEachApplicant"
+          },
+          {
+            "var": "consultedEmployer"
+          },
+          {
+            "var": "timetableDeveloped"
+          },
+          {
+            "var": "votingMethodDetermined"
+          },
+          {
+            "var": "noShowOfHands"
+          }
+        ]
+      },
+      "review_note": "As soon as practicable after receiving the order, the agent consults applicants and employer, develops a timetable and determines a method without a show of hands.",
+      "passage_ids": [
+        "451(2)"
+      ]
+    }
+  ]
+}

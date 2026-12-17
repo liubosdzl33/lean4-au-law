@@ -1,0 +1,166 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "443",
+  "provision_key": "v3:2ea6d19d7fbcfaa1ef7c699832cc2696422649e4ae8e47c12fe80358877bf0c2",
+  "provision_sha256": "f84ed571968b6374caaf0230c6e825947402794fa78fab21676ebbd3c6915464",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "443(1)": {
+      "start": 59,
+      "end": 380,
+      "sha256": "a0c28e71fe7fd513418e76765de73c6f7af61cc74d90c2b94901832548ce6327"
+    },
+    "443(2)": {
+      "start": 381,
+      "end": 544,
+      "sha256": "c26dbcb82a547e61cc59d05b3f597e42988c7561ed5616402db4a3cb28cb32bc"
+    },
+    "443(3)": {
+      "start": 545,
+      "end": 1189,
+      "sha256": "71aa5c52e0b040f12b299d3294c0d4871be1ff15ea303c3358a71428cef1ef62"
+    },
+    "443(3A)": {
+      "start": 1190,
+      "end": 1354,
+      "sha256": "24d5eec006ff97899439af41006514901a27ab140517550f552b5be50b4e49b8"
+    },
+    "443(5)": {
+      "start": 1355,
+      "end": 2026,
+      "sha256": "097e80981ad9030c0e9f461ca8433c8d69e91009585f0526eb9c98a8352ee81d"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ballot_order_required",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "application437",
+        "eachApplicantGenuinelyTriedAndTrying"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application437"
+          },
+          {
+            "var": "eachApplicantGenuinelyTriedAndTrying"
+          }
+        ]
+      },
+      "review_note": "The FWC must make an order on a section 437 application if satisfied each applicant has been and is genuinely trying to reach agreement with the employer.",
+      "passage_ids": [
+        "443(1)"
+      ]
+    },
+    {
+      "id": "fw_ballot_order_permitted",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "application437",
+        "eachApplicantGenuinelyTriedAndTrying"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application437"
+          },
+          {
+            "var": "eachApplicantGenuinelyTriedAndTrying"
+          }
+        ]
+      },
+      "review_note": "The FWC must not make the order outside the circumstances in subsection 1.",
+      "passage_ids": [
+        "443(2)"
+      ]
+    },
+    {
+      "id": "fw_ballot_order_contents",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "applicantNames",
+        "employeeGroups",
+        "closingDate",
+        "questionsIncludingNature",
+        "agentSpecified",
+        "advisorIfAnySpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicantNames"
+          },
+          {
+            "var": "employeeGroups"
+          },
+          {
+            "var": "closingDate"
+          },
+          {
+            "var": "questionsIncludingNature"
+          },
+          {
+            "var": "agentSpecified"
+          },
+          {
+            "var": "advisorIfAnySpecified"
+          }
+        ]
+      },
+      "review_note": "The order specifies applicants, employee groups, closing date, questions including nature, agent and any advisor.",
+      "passage_ids": [
+        "443(3)"
+      ]
+    },
+    {
+      "id": "fw_ballot_closing_date",
+      "subsection": "3A",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "expeditiousAsPracticable"
+      ],
+      "formula": {
+        "var": "expeditiousAsPracticable"
+      },
+      "review_note": "The closing date must enable the ballot to be conducted as expeditiously as practicable.",
+      "passage_ids": [
+        "443(3A)"
+      ]
+    },
+    {
+      "id": "fw_ballot_longer_notice",
+      "subsection": "5",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "exceptionalCircumstancesJustify",
+        "longerThanApplicableMinimum",
+        "withinSevenWorkingDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exceptionalCircumstancesJustify"
+          },
+          {
+            "var": "longerThanApplicableMinimum"
+          },
+          {
+            "var": "withinSevenWorkingDays"
+          }
+        ]
+      },
+      "review_note": "Exceptional circumstances may justify specifying a longer notice period up to seven working days.",
+      "passage_ids": [
+        "443(5)"
+      ]
+    }
+  ]
+}

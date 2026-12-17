@@ -1,0 +1,78 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "449",
+  "provision_key": "v3:21a922bb3631359999578074044f83b1db51b0a8a164520e6db029ff71e3302b",
+  "provision_sha256": "a3b75a08503471c075b561cb3e09ea474a56addda70f9739653f27a1ca7f30d9",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "449(1)": {
+      "start": 39,
+      "end": 210,
+      "sha256": "16347ec23cd0fc4bf749462c1c3f92d72d53990bd4e9997a67a5aca3754dcbc6"
+    },
+    "449(2)": {
+      "start": 211,
+      "end": 523,
+      "sha256": "fcdf68ed687d8f97a5f6e2d3bd716576c818bf8b5995b3d28db9474e7cb87703"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ballot_ballot_conductor",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "specifiedAgent"
+      ],
+      "formula": {
+        "var": "specifiedAgent"
+      },
+      "review_note": "The person or entity specified as agent in the order conducts the ballot.",
+      "passage_ids": [
+        "449(1)"
+      ]
+    },
+    {
+      "id": "fw_ballot_ballot_conduct",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "expeditious",
+        "orderMet",
+        "timetableMet",
+        "subdivisionMet",
+        "directionsMet",
+        "regulationsMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "expeditious"
+          },
+          {
+            "var": "orderMet"
+          },
+          {
+            "var": "timetableMet"
+          },
+          {
+            "var": "subdivisionMet"
+          },
+          {
+            "var": "directionsMet"
+          },
+          {
+            "var": "regulationsMet"
+          }
+        ]
+      },
+      "review_note": "The agent conducts the ballot expeditiously and in accordance with the order, timetable, subdivision, directions and prescribed procedures.",
+      "passage_ids": [
+        "449(2)"
+      ]
+    }
+  ]
+}

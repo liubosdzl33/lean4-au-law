@@ -1,0 +1,122 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "447",
+  "provision_key": "v3:86b2be189ac88186995586b6c0e05401f4ca486832bda3618f684c96aa740aaf",
+  "provision_sha256": "aa12faa7982dd1c61c90f8e177f9b92ad410656b148809f39385d8b5fb72a394",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "447(1)": {
+      "start": 47,
+      "end": 139,
+      "sha256": "67b04a9a7c65517f6659f7899f7c9513f782ab2870ec72b4b3c6afcd83756d94"
+    },
+    "447(2)": {
+      "start": 140,
+      "end": 327,
+      "sha256": "4c43bfc3ce31c44d0db9c9e51c44050d7dc51a2fc20becb64678cdf27c9175d7"
+    },
+    "447(3)": {
+      "start": 328,
+      "end": 568,
+      "sha256": "9a10848cbeecf12def00ac0ea02bb075bd3d88cba9a120baecf1292109a5104e"
+    },
+    "447(4)": {
+      "start": 569,
+      "end": 679,
+      "sha256": "30fdb492cfd63d57c098103a75f785a80c23a771ffe81542e6ea9711c9193434"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ballot_variation_actor",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "applicant"
+      ],
+      "formula": {
+        "var": "applicant"
+      },
+      "review_note": "An applicant may apply to vary the order.",
+      "passage_ids": [
+        "447(1)"
+      ]
+    },
+    {
+      "id": "fw_ballot_variation_agent",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "agent",
+        "dateChange"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agent"
+          },
+          {
+            "var": "dateChange"
+          }
+        ]
+      },
+      "review_note": "The agent may apply to change the ballot closing date.",
+      "passage_ids": [
+        "447(2)"
+      ]
+    },
+    {
+      "id": "fw_ballot_variation_time",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "beforeClosingDate",
+        "afterOrdinaryDeadline",
+        "ballotNotHeld",
+        "fwcConsents"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "beforeClosingDate"
+          },
+          {
+            "and": [
+              {
+                "var": "afterOrdinaryDeadline"
+              },
+              {
+                "var": "ballotNotHeld"
+              },
+              {
+                "var": "fwcConsents"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Application is before the closing date or, if the ballot has not been held, after that time with FWC consent.",
+      "passage_ids": [
+        "447(3)"
+      ]
+    },
+    {
+      "id": "fw_ballot_variation_power",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "validApplication"
+      ],
+      "formula": {
+        "var": "validApplication"
+      },
+      "review_note": "The FWC may vary the order on an application under subsection 1 or 2.",
+      "passage_ids": [
+        "447(4)"
+      ]
+    }
+  ]
+}

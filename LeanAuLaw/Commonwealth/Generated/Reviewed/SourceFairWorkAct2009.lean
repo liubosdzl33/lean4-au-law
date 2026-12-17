@@ -12845,6 +12845,681 @@ theorem fw_action_post_content_depends_on_startDaySpecified :
 theorem fw_action_post_content_rejecting_assignment :
     fw_action_post_content false false = false := rfl
 
+/- Reviewed on 2026-12-18. The FWC must make an order on a section 437 application if satisfied each applicant has been and is genuinely trying to reach agreement with the employer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 443 When the FWC must make a protected action ballot order / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f84ed571968b6374caaf0230c6e825947402794fa78fab21676ebbd3c6915464. -/
+def fw_ballot_order_required (application437 eachApplicantGenuinelyTriedAndTrying : Bool) : Bool :=
+  (application437 && eachApplicantGenuinelyTriedAndTrying)
+theorem fw_ballot_order_required_satisfying_assignment :
+    fw_ballot_order_required true true = true := rfl
+theorem fw_ballot_order_required_depends_on_application437 :
+    (fw_ballot_order_required false true = false) ∧
+      fw_ballot_order_required true true = true := by constructor <;> rfl
+theorem fw_ballot_order_required_depends_on_eachApplicantGenuinelyTriedAndTrying :
+    (fw_ballot_order_required true false = false) ∧
+      fw_ballot_order_required true true = true := by constructor <;> rfl
+theorem fw_ballot_order_required_rejecting_assignment :
+    fw_ballot_order_required false false = false := rfl
+
+/- Reviewed on 2026-12-18. The FWC must not make the order outside the circumstances in subsection 1.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 443 When the FWC must make a protected action ballot order / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f84ed571968b6374caaf0230c6e825947402794fa78fab21676ebbd3c6915464. -/
+def fw_ballot_order_permitted (application437 eachApplicantGenuinelyTriedAndTrying : Bool) : Bool :=
+  (application437 && eachApplicantGenuinelyTriedAndTrying)
+theorem fw_ballot_order_permitted_satisfying_assignment :
+    fw_ballot_order_permitted true true = true := rfl
+theorem fw_ballot_order_permitted_depends_on_application437 :
+    (fw_ballot_order_permitted false true = false) ∧
+      fw_ballot_order_permitted true true = true := by constructor <;> rfl
+theorem fw_ballot_order_permitted_depends_on_eachApplicantGenuinelyTriedAndTrying :
+    (fw_ballot_order_permitted true false = false) ∧
+      fw_ballot_order_permitted true true = true := by constructor <;> rfl
+theorem fw_ballot_order_permitted_rejecting_assignment :
+    fw_ballot_order_permitted false false = false := rfl
+
+/- Reviewed on 2026-12-18. The order specifies applicants, employee groups, closing date, questions including nature, agent and any advisor.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 443 When the FWC must make a protected action ballot order / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f84ed571968b6374caaf0230c6e825947402794fa78fab21676ebbd3c6915464. -/
+def fw_ballot_order_contents (applicantNames employeeGroups closingDate questionsIncludingNature agentSpecified advisorIfAnySpecified : Bool) : Bool :=
+  (applicantNames && employeeGroups && closingDate && questionsIncludingNature && agentSpecified && advisorIfAnySpecified)
+theorem fw_ballot_order_contents_satisfying_assignment :
+    fw_ballot_order_contents true true true true true true = true := rfl
+theorem fw_ballot_order_contents_depends_on_applicantNames :
+    (fw_ballot_order_contents false true true true true true = false) ∧
+      fw_ballot_order_contents true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_order_contents_depends_on_employeeGroups :
+    (fw_ballot_order_contents true false true true true true = false) ∧
+      fw_ballot_order_contents true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_order_contents_depends_on_closingDate :
+    (fw_ballot_order_contents true true false true true true = false) ∧
+      fw_ballot_order_contents true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_order_contents_depends_on_questionsIncludingNature :
+    (fw_ballot_order_contents true true true false true true = false) ∧
+      fw_ballot_order_contents true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_order_contents_depends_on_agentSpecified :
+    (fw_ballot_order_contents true true true true false true = false) ∧
+      fw_ballot_order_contents true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_order_contents_depends_on_advisorIfAnySpecified :
+    (fw_ballot_order_contents true true true true true false = false) ∧
+      fw_ballot_order_contents true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_order_contents_rejecting_assignment :
+    fw_ballot_order_contents false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The closing date must enable the ballot to be conducted as expeditiously as practicable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 443 When the FWC must make a protected action ballot order / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f84ed571968b6374caaf0230c6e825947402794fa78fab21676ebbd3c6915464. -/
+def fw_ballot_closing_date (expeditiousAsPracticable : Bool) : Bool :=
+  expeditiousAsPracticable
+theorem fw_ballot_closing_date_satisfying_assignment :
+    fw_ballot_closing_date true = true := rfl
+theorem fw_ballot_closing_date_depends_on_expeditiousAsPracticable :
+    (fw_ballot_closing_date false = false) ∧
+      fw_ballot_closing_date true = true := by constructor <;> rfl
+theorem fw_ballot_closing_date_rejecting_assignment :
+    fw_ballot_closing_date false = false := rfl
+
+/- Reviewed on 2026-12-18. Exceptional circumstances may justify specifying a longer notice period up to seven working days.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 443 When the FWC must make a protected action ballot order / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f84ed571968b6374caaf0230c6e825947402794fa78fab21676ebbd3c6915464. -/
+def fw_ballot_longer_notice (exceptionalCircumstancesJustify longerThanApplicableMinimum withinSevenWorkingDays : Bool) : Bool :=
+  (exceptionalCircumstancesJustify && longerThanApplicableMinimum && withinSevenWorkingDays)
+theorem fw_ballot_longer_notice_satisfying_assignment :
+    fw_ballot_longer_notice true true true = true := rfl
+theorem fw_ballot_longer_notice_depends_on_exceptionalCircumstancesJustify :
+    (fw_ballot_longer_notice false true true = false) ∧
+      fw_ballot_longer_notice true true true = true := by constructor <;> rfl
+theorem fw_ballot_longer_notice_depends_on_longerThanApplicableMinimum :
+    (fw_ballot_longer_notice true false true = false) ∧
+      fw_ballot_longer_notice true true true = true := by constructor <;> rfl
+theorem fw_ballot_longer_notice_depends_on_withinSevenWorkingDays :
+    (fw_ballot_longer_notice true true false = false) ∧
+      fw_ballot_longer_notice true true true = true := by constructor <;> rfl
+theorem fw_ballot_longer_notice_rejecting_assignment :
+    fw_ballot_longer_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where an order must be made, the FWC decides the ballot agent under subsections 1B–1D.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 444 Ballot agent and independent advisor / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 419684ceb36645cf8d52bedfb128aa5d89e4040e4770c882aa6fb6c2e9c54a87. -/
+def fw_ballot_agent_required (orderRequired : Bool) : Bool :=
+  orderRequired
+theorem fw_ballot_agent_required_satisfying_assignment :
+    fw_ballot_agent_required true = true := rfl
+theorem fw_ballot_agent_required_depends_on_orderRequired :
+    (fw_ballot_agent_required false = false) ∧
+      fw_ballot_agent_required true = true := by constructor <;> rfl
+theorem fw_ballot_agent_required_rejecting_assignment :
+    fw_ballot_agent_required false = false := rfl
+
+/- Reviewed on 2026-12-18. A person may be excepted from eligibility if the FWC is satisfied of all specified matters.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 444 Ballot agent and independent advisor / subsection (1D).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 419684ceb36645cf8d52bedfb128aa5d89e4040e4770c882aa6fb6c2e9c54a87. -/
+def fw_ballot_agent_exception (person exceptionalCircumstancesJustify fitProper prescribedRequirementsMet : Bool) : Bool :=
+  (person && exceptionalCircumstancesJustify && fitProper && prescribedRequirementsMet)
+theorem fw_ballot_agent_exception_satisfying_assignment :
+    fw_ballot_agent_exception true true true true = true := rfl
+theorem fw_ballot_agent_exception_depends_on_person :
+    (fw_ballot_agent_exception false true true true = false) ∧
+      fw_ballot_agent_exception true true true true = true := by constructor <;> rfl
+theorem fw_ballot_agent_exception_depends_on_exceptionalCircumstancesJustify :
+    (fw_ballot_agent_exception true false true true = false) ∧
+      fw_ballot_agent_exception true true true true = true := by constructor <;> rfl
+theorem fw_ballot_agent_exception_depends_on_fitProper :
+    (fw_ballot_agent_exception true true false true = false) ∧
+      fw_ballot_agent_exception true true true true = true := by constructor <;> rfl
+theorem fw_ballot_agent_exception_depends_on_prescribedRequirementsMet :
+    (fw_ballot_agent_exception true true true false = false) ∧
+      fw_ballot_agent_exception true true true true = true := by constructor <;> rfl
+theorem fw_ballot_agent_exception_rejecting_assignment :
+    fw_ballot_agent_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The agent must be eligible unless the subsection 1D exception applies.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 444 Ballot agent and independent advisor / subsection (1C).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 419684ceb36645cf8d52bedfb128aa5d89e4040e4770c882aa6fb6c2e9c54a87. -/
+def fw_ballot_agent_eligible (eligible exception1D : Bool) : Bool :=
+  (eligible || exception1D)
+theorem fw_ballot_agent_eligible_satisfying_assignment :
+    fw_ballot_agent_eligible false true = true := rfl
+theorem fw_ballot_agent_eligible_depends_on_eligible :
+    (fw_ballot_agent_eligible false false = false) ∧
+      fw_ballot_agent_eligible true false = true := by constructor <;> rfl
+theorem fw_ballot_agent_eligible_depends_on_exception1D :
+    (fw_ballot_agent_eligible false false = false) ∧
+      fw_ballot_agent_eligible false true = true := by constructor <;> rfl
+theorem fw_ballot_agent_eligible_rejecting_assignment :
+    fw_ballot_agent_eligible false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified preferred agent is required unless ineligible without exception or exceptional circumstances justify another.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 444 Ballot agent and independent advisor / subsection (1B).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 419684ceb36645cf8d52bedfb128aa5d89e4040e4770c882aa6fb6c2e9c54a87. -/
+def fw_ballot_preferred (preferredEligibleOrExcepted exceptionalDifferentJustified : Bool) : Bool :=
+  (preferredEligibleOrExcepted && (!exceptionalDifferentJustified))
+theorem fw_ballot_preferred_satisfying_assignment :
+    fw_ballot_preferred true false = true := rfl
+theorem fw_ballot_preferred_depends_on_preferredEligibleOrExcepted :
+    (fw_ballot_preferred false false = false) ∧
+      fw_ballot_preferred true false = true := by constructor <;> rfl
+theorem fw_ballot_preferred_depends_on_exceptionalDifferentJustified :
+    (fw_ballot_preferred true false = true) ∧
+      fw_ballot_preferred true true = false := by constructor <;> rfl
+theorem fw_ballot_preferred_rejecting_assignment :
+    fw_ballot_preferred false false = false := rfl
+
+/- Reviewed on 2026-12-18. The FWC may appoint an independent advisor only when all conditions are met.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 444 Ballot agent and independent advisor / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 419684ceb36645cf8d52bedfb128aa5d89e4040e4770c882aa6fb6c2e9c54a87. -/
+def fw_ballot_advisor (agentNotAEC appropriate sufficientlyIndependent prescribedRequirementsMet : Bool) : Bool :=
+  (agentNotAEC && appropriate && sufficientlyIndependent && prescribedRequirementsMet)
+theorem fw_ballot_advisor_satisfying_assignment :
+    fw_ballot_advisor true true true true = true := rfl
+theorem fw_ballot_advisor_depends_on_agentNotAEC :
+    (fw_ballot_advisor false true true true = false) ∧
+      fw_ballot_advisor true true true true = true := by constructor <;> rfl
+theorem fw_ballot_advisor_depends_on_appropriate :
+    (fw_ballot_advisor true false true true = false) ∧
+      fw_ballot_advisor true true true true = true := by constructor <;> rfl
+theorem fw_ballot_advisor_depends_on_sufficientlyIndependent :
+    (fw_ballot_advisor true true false true = false) ∧
+      fw_ballot_advisor true true true true = true := by constructor <;> rfl
+theorem fw_ballot_advisor_depends_on_prescribedRequirementsMet :
+    (fw_ballot_advisor true true true false = false) ∧
+      fw_ballot_advisor true true true true = true := by constructor <;> rfl
+theorem fw_ballot_advisor_rejecting_assignment :
+    fw_ballot_advisor false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The FWC gives a copy to each applicant, the employer and the agent as soon as practicable after making the order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 445 Notice of protected action ballot order.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 32908844f6ba5a3ad7779e50a9df411fb95811e1a33975166c9612f292331925. -/
+def fw_ballot_order_notice (asSoonAsPracticable eachApplicant employer agent : Bool) : Bool :=
+  (asSoonAsPracticable && eachApplicant && employer && agent)
+theorem fw_ballot_order_notice_satisfying_assignment :
+    fw_ballot_order_notice true true true true = true := rfl
+theorem fw_ballot_order_notice_depends_on_asSoonAsPracticable :
+    (fw_ballot_order_notice false true true true = false) ∧
+      fw_ballot_order_notice true true true true = true := by constructor <;> rfl
+theorem fw_ballot_order_notice_depends_on_eachApplicant :
+    (fw_ballot_order_notice true false true true = false) ∧
+      fw_ballot_order_notice true true true true = true := by constructor <;> rfl
+theorem fw_ballot_order_notice_depends_on_employer :
+    (fw_ballot_order_notice true true false true = false) ∧
+      fw_ballot_order_notice true true true true = true := by constructor <;> rfl
+theorem fw_ballot_order_notice_depends_on_agent :
+    (fw_ballot_order_notice true true true false = false) ∧
+      fw_ballot_order_notice true true true true = true := by constructor <;> rfl
+theorem fw_ballot_order_notice_rejecting_assignment :
+    fw_ballot_order_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section applies to existing and proposed orders for employees of the same employer or workplace.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 446 Protected action ballot order may require 2 or more protected action ballots to be held at the same time / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f65595480581ee8c9628611bec1264a215d15f8f66f66e8708330634e910fe94. -/
+def fw_ballot_simultaneous_scope (existingOrder proposedOtherOrders sameEmployerOrWorkplace : Bool) : Bool :=
+  (existingOrder && proposedOtherOrders && sameEmployerOrWorkplace)
+theorem fw_ballot_simultaneous_scope_satisfying_assignment :
+    fw_ballot_simultaneous_scope true true true = true := rfl
+theorem fw_ballot_simultaneous_scope_depends_on_existingOrder :
+    (fw_ballot_simultaneous_scope false true true = false) ∧
+      fw_ballot_simultaneous_scope true true true = true := by constructor <;> rfl
+theorem fw_ballot_simultaneous_scope_depends_on_proposedOtherOrders :
+    (fw_ballot_simultaneous_scope true false true = false) ∧
+      fw_ballot_simultaneous_scope true true true = true := by constructor <;> rfl
+theorem fw_ballot_simultaneous_scope_depends_on_sameEmployerOrWorkplace :
+    (fw_ballot_simultaneous_scope true true false = false) ∧
+      fw_ballot_simultaneous_scope true true true = true := by constructor <;> rfl
+theorem fw_ballot_simultaneous_scope_rejecting_assignment :
+    fw_ballot_simultaneous_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The FWC may make or vary orders to hold ballots together if disruption could be reduced without unreasonable delay to either.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 446 Protected action ballot order may require 2 or more protected action ballots to be held at the same time / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f65595480581ee8c9628611bec1264a215d15f8f66f66e8708330634e910fe94. -/
+def fw_ballot_simultaneous_power (scope reducedDisruption noUnreasonableDelay : Bool) : Bool :=
+  (scope && reducedDisruption && noUnreasonableDelay)
+theorem fw_ballot_simultaneous_power_satisfying_assignment :
+    fw_ballot_simultaneous_power true true true = true := rfl
+theorem fw_ballot_simultaneous_power_depends_on_scope :
+    (fw_ballot_simultaneous_power false true true = false) ∧
+      fw_ballot_simultaneous_power true true true = true := by constructor <;> rfl
+theorem fw_ballot_simultaneous_power_depends_on_reducedDisruption :
+    (fw_ballot_simultaneous_power true false true = false) ∧
+      fw_ballot_simultaneous_power true true true = true := by constructor <;> rfl
+theorem fw_ballot_simultaneous_power_depends_on_noUnreasonableDelay :
+    (fw_ballot_simultaneous_power true true false = false) ∧
+      fw_ballot_simultaneous_power true true true = true := by constructor <;> rfl
+theorem fw_ballot_simultaneous_power_rejecting_assignment :
+    fw_ballot_simultaneous_power false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An applicant may apply to vary the order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 447 Variation of protected action ballot order / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: aa12faa7982dd1c61c90f8e177f9b92ad410656b148809f39385d8b5fb72a394. -/
+def fw_ballot_variation_actor (applicant : Bool) : Bool :=
+  applicant
+theorem fw_ballot_variation_actor_satisfying_assignment :
+    fw_ballot_variation_actor true = true := rfl
+theorem fw_ballot_variation_actor_depends_on_applicant :
+    (fw_ballot_variation_actor false = false) ∧
+      fw_ballot_variation_actor true = true := by constructor <;> rfl
+theorem fw_ballot_variation_actor_rejecting_assignment :
+    fw_ballot_variation_actor false = false := rfl
+
+/- Reviewed on 2026-12-18. The agent may apply to change the ballot closing date.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 447 Variation of protected action ballot order / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: aa12faa7982dd1c61c90f8e177f9b92ad410656b148809f39385d8b5fb72a394. -/
+def fw_ballot_variation_agent (agent dateChange : Bool) : Bool :=
+  (agent && dateChange)
+theorem fw_ballot_variation_agent_satisfying_assignment :
+    fw_ballot_variation_agent true true = true := rfl
+theorem fw_ballot_variation_agent_depends_on_agent :
+    (fw_ballot_variation_agent false true = false) ∧
+      fw_ballot_variation_agent true true = true := by constructor <;> rfl
+theorem fw_ballot_variation_agent_depends_on_dateChange :
+    (fw_ballot_variation_agent true false = false) ∧
+      fw_ballot_variation_agent true true = true := by constructor <;> rfl
+theorem fw_ballot_variation_agent_rejecting_assignment :
+    fw_ballot_variation_agent false false = false := rfl
+
+/- Reviewed on 2026-12-18. Application is before the closing date or, if the ballot has not been held, after that time with FWC consent.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 447 Variation of protected action ballot order / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: aa12faa7982dd1c61c90f8e177f9b92ad410656b148809f39385d8b5fb72a394. -/
+def fw_ballot_variation_time (beforeClosingDate afterOrdinaryDeadline ballotNotHeld fwcConsents : Bool) : Bool :=
+  (beforeClosingDate || (afterOrdinaryDeadline && ballotNotHeld && fwcConsents))
+theorem fw_ballot_variation_time_satisfying_assignment :
+    fw_ballot_variation_time false true true true = true := rfl
+theorem fw_ballot_variation_time_depends_on_beforeClosingDate :
+    (fw_ballot_variation_time false false false false = false) ∧
+      fw_ballot_variation_time true false false false = true := by constructor <;> rfl
+theorem fw_ballot_variation_time_depends_on_afterOrdinaryDeadline :
+    (fw_ballot_variation_time false false true true = false) ∧
+      fw_ballot_variation_time false true true true = true := by constructor <;> rfl
+theorem fw_ballot_variation_time_depends_on_ballotNotHeld :
+    (fw_ballot_variation_time false true false true = false) ∧
+      fw_ballot_variation_time false true true true = true := by constructor <;> rfl
+theorem fw_ballot_variation_time_depends_on_fwcConsents :
+    (fw_ballot_variation_time false true true false = false) ∧
+      fw_ballot_variation_time false true true true = true := by constructor <;> rfl
+theorem fw_ballot_variation_time_rejecting_assignment :
+    fw_ballot_variation_time false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The FWC may vary the order on an application under subsection 1 or 2.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 447 Variation of protected action ballot order / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: aa12faa7982dd1c61c90f8e177f9b92ad410656b148809f39385d8b5fb72a394. -/
+def fw_ballot_variation_power (validApplication : Bool) : Bool :=
+  validApplication
+theorem fw_ballot_variation_power_satisfying_assignment :
+    fw_ballot_variation_power true = true := rfl
+theorem fw_ballot_variation_power_depends_on_validApplication :
+    (fw_ballot_variation_power false = false) ∧
+      fw_ballot_variation_power true = true := by constructor <;> rfl
+theorem fw_ballot_variation_power_rejecting_assignment :
+    fw_ballot_variation_power false = false := rfl
+
+/- Reviewed on 2026-12-18. An applicant may apply to revoke before voting closes.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 448 Revocation of protected action ballot order / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 32316a2d0da99619551e660729821871598a50bb5efea41366f3c168bb5d245a. -/
+def fw_ballot_revocation_application (applicant beforeVotingCloses : Bool) : Bool :=
+  (applicant && beforeVotingCloses)
+theorem fw_ballot_revocation_application_satisfying_assignment :
+    fw_ballot_revocation_application true true = true := rfl
+theorem fw_ballot_revocation_application_depends_on_applicant :
+    (fw_ballot_revocation_application false true = false) ∧
+      fw_ballot_revocation_application true true = true := by constructor <;> rfl
+theorem fw_ballot_revocation_application_depends_on_beforeVotingCloses :
+    (fw_ballot_revocation_application true false = false) ∧
+      fw_ballot_revocation_application true true = true := by constructor <;> rfl
+theorem fw_ballot_revocation_application_rejecting_assignment :
+    fw_ballot_revocation_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. The FWC must revoke on an application to revoke the order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision B — Protected action ballot orders / section 448 Revocation of protected action ballot order / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 32316a2d0da99619551e660729821871598a50bb5efea41366f3c168bb5d245a. -/
+def fw_ballot_revocation_required (validRevocationApplication : Bool) : Bool :=
+  validRevocationApplication
+theorem fw_ballot_revocation_required_satisfying_assignment :
+    fw_ballot_revocation_required true = true := rfl
+theorem fw_ballot_revocation_required_depends_on_validRevocationApplication :
+    (fw_ballot_revocation_required false = false) ∧
+      fw_ballot_revocation_required true = true := by constructor <;> rfl
+theorem fw_ballot_revocation_required_rejecting_assignment :
+    fw_ballot_revocation_required false = false := rfl
+
+/- Reviewed on 2026-12-18. After making a ballot order, the FWC must order bargaining representatives to attend a mediation or conciliation conference.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision BA — FWC must conduct conferences / section 448A FWC must conduct conferences / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4349ba7428160e78a7d0e36be87709c39b0b7aa62f262d895ce3f96997aa7b45. -/
+def fw_ballot_conference_order (protectedBallotOrderMade : Bool) : Bool :=
+  protectedBallotOrderMade
+theorem fw_ballot_conference_order_satisfying_assignment :
+    fw_ballot_conference_order true = true := rfl
+theorem fw_ballot_conference_order_depends_on_protectedBallotOrderMade :
+    (fw_ballot_conference_order false = false) ∧
+      fw_ballot_conference_order true = true := by constructor <;> rfl
+theorem fw_ballot_conference_order_rejecting_assignment :
+    fw_ballot_conference_order false = false := rfl
+
+/- Reviewed on 2026-12-18. The conference order specifies the representatives, time within period, place or means and mediation or conciliation purpose.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision BA — FWC must conduct conferences / section 448A FWC must conduct conferences / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4349ba7428160e78a7d0e36be87709c39b0b7aa62f262d895ce3f96997aa7b45. -/
+def fw_ballot_conference_contents (representativesDirected timeInPeriod placeOrMeans mediationOrConciliation : Bool) : Bool :=
+  (representativesDirected && timeInPeriod && placeOrMeans && mediationOrConciliation)
+theorem fw_ballot_conference_contents_satisfying_assignment :
+    fw_ballot_conference_contents true true true true = true := rfl
+theorem fw_ballot_conference_contents_depends_on_representativesDirected :
+    (fw_ballot_conference_contents false true true true = false) ∧
+      fw_ballot_conference_contents true true true true = true := by constructor <;> rfl
+theorem fw_ballot_conference_contents_depends_on_timeInPeriod :
+    (fw_ballot_conference_contents true false true true = false) ∧
+      fw_ballot_conference_contents true true true true = true := by constructor <;> rfl
+theorem fw_ballot_conference_contents_depends_on_placeOrMeans :
+    (fw_ballot_conference_contents true true false true = false) ∧
+      fw_ballot_conference_contents true true true true = true := by constructor <;> rfl
+theorem fw_ballot_conference_contents_depends_on_mediationOrConciliation :
+    (fw_ballot_conference_contents true true true false = false) ∧
+      fw_ballot_conference_contents true true true true = true := by constructor <;> rfl
+theorem fw_ballot_conference_contents_rejecting_assignment :
+    fw_ballot_conference_contents false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified period ends on or before the closing date in the ballot order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision BA — FWC must conduct conferences / section 448A FWC must conduct conferences / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4349ba7428160e78a7d0e36be87709c39b0b7aa62f262d895ce3f96997aa7b45. -/
+def fw_ballot_conference_period (endsByBallotClosingDate : Bool) : Bool :=
+  endsByBallotClosingDate
+theorem fw_ballot_conference_period_satisfying_assignment :
+    fw_ballot_conference_period true = true := rfl
+theorem fw_ballot_conference_period_depends_on_endsByBallotClosingDate :
+    (fw_ballot_conference_period false = false) ∧
+      fw_ballot_conference_period true = true := by constructor <;> rfl
+theorem fw_ballot_conference_period_rejecting_assignment :
+    fw_ballot_conference_period false = false := rfl
+
+/- Reviewed on 2026-12-18. A non-Expert Panel FWC Member or FWC delegate conducts the conference.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision BA — FWC must conduct conferences / section 448A FWC must conduct conferences / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4349ba7428160e78a7d0e36be87709c39b0b7aa62f262d895ce3f96997aa7b45. -/
+def fw_ballot_conference_conductor (nonExpertMember fwcDelegate : Bool) : Bool :=
+  (nonExpertMember || fwcDelegate)
+theorem fw_ballot_conference_conductor_satisfying_assignment :
+    fw_ballot_conference_conductor false true = true := rfl
+theorem fw_ballot_conference_conductor_depends_on_nonExpertMember :
+    (fw_ballot_conference_conductor false false = false) ∧
+      fw_ballot_conference_conductor true false = true := by constructor <;> rfl
+theorem fw_ballot_conference_conductor_depends_on_fwcDelegate :
+    (fw_ballot_conference_conductor false false = false) ∧
+      fw_ballot_conference_conductor false true = true := by constructor <;> rfl
+theorem fw_ballot_conference_conductor_rejecting_assignment :
+    fw_ballot_conference_conductor false false = false := rfl
+
+/- Reviewed on 2026-12-18. The conference must be conducted in private.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision BA — FWC must conduct conferences / section 448A FWC must conduct conferences / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4349ba7428160e78a7d0e36be87709c39b0b7aa62f262d895ce3f96997aa7b45. -/
+def fw_ballot_conference_private (conductedInPrivate : Bool) : Bool :=
+  conductedInPrivate
+theorem fw_ballot_conference_private_satisfying_assignment :
+    fw_ballot_conference_private true = true := rfl
+theorem fw_ballot_conference_private_depends_on_conductedInPrivate :
+    (fw_ballot_conference_private false = false) ∧
+      fw_ballot_conference_private true = true := by constructor <;> rfl
+theorem fw_ballot_conference_private_rejecting_assignment :
+    fw_ballot_conference_private false = false := rfl
+
+/- Reviewed on 2026-12-18. Mediation, conciliation, recommendation and opinion are listed permissible activities; other powers remain under subsection 6.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision BA — FWC must conduct conferences / section 448A FWC must conduct conferences / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4349ba7428160e78a7d0e36be87709c39b0b7aa62f262d895ce3f96997aa7b45. -/
+def fw_ballot_conference_activities (mediateOrConciliate recommendationOrOpinion : Bool) : Bool :=
+  (mediateOrConciliate || recommendationOrOpinion)
+theorem fw_ballot_conference_activities_satisfying_assignment :
+    fw_ballot_conference_activities false true = true := rfl
+theorem fw_ballot_conference_activities_depends_on_mediateOrConciliate :
+    (fw_ballot_conference_activities false false = false) ∧
+      fw_ballot_conference_activities true false = true := by constructor <;> rfl
+theorem fw_ballot_conference_activities_depends_on_recommendationOrOpinion :
+    (fw_ballot_conference_activities false false = false) ∧
+      fw_ballot_conference_activities false true = true := by constructor <;> rfl
+theorem fw_ballot_conference_activities_rejecting_assignment :
+    fw_ballot_conference_activities false false = false := rfl
+
+/- Reviewed on 2026-12-18. The person or entity specified as agent in the order conducts the ballot.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 449 Conduct of protected action ballot / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a3b75a08503471c075b561cb3e09ea474a56addda70f9739653f27a1ca7f30d9. -/
+def fw_ballot_ballot_conductor (specifiedAgent : Bool) : Bool :=
+  specifiedAgent
+theorem fw_ballot_ballot_conductor_satisfying_assignment :
+    fw_ballot_ballot_conductor true = true := rfl
+theorem fw_ballot_ballot_conductor_depends_on_specifiedAgent :
+    (fw_ballot_ballot_conductor false = false) ∧
+      fw_ballot_ballot_conductor true = true := by constructor <;> rfl
+theorem fw_ballot_ballot_conductor_rejecting_assignment :
+    fw_ballot_ballot_conductor false = false := rfl
+
+/- Reviewed on 2026-12-18. The agent conducts the ballot expeditiously and in accordance with the order, timetable, subdivision, directions and prescribed procedures.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 449 Conduct of protected action ballot / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a3b75a08503471c075b561cb3e09ea474a56addda70f9739653f27a1ca7f30d9. -/
+def fw_ballot_ballot_conduct (expeditious orderMet timetableMet subdivisionMet directionsMet regulationsMet : Bool) : Bool :=
+  (expeditious && orderMet && timetableMet && subdivisionMet && directionsMet && regulationsMet)
+theorem fw_ballot_ballot_conduct_satisfying_assignment :
+    fw_ballot_ballot_conduct true true true true true true = true := rfl
+theorem fw_ballot_ballot_conduct_depends_on_expeditious :
+    (fw_ballot_ballot_conduct false true true true true true = false) ∧
+      fw_ballot_ballot_conduct true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_ballot_conduct_depends_on_orderMet :
+    (fw_ballot_ballot_conduct true false true true true true = false) ∧
+      fw_ballot_ballot_conduct true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_ballot_conduct_depends_on_timetableMet :
+    (fw_ballot_ballot_conduct true true false true true true = false) ∧
+      fw_ballot_ballot_conduct true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_ballot_conduct_depends_on_subdivisionMet :
+    (fw_ballot_ballot_conduct true true true false true true = false) ∧
+      fw_ballot_ballot_conduct true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_ballot_conduct_depends_on_directionsMet :
+    (fw_ballot_ballot_conduct true true true true false true = false) ∧
+      fw_ballot_ballot_conduct true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_ballot_conduct_depends_on_regulationsMet :
+    (fw_ballot_ballot_conduct true true true true true false = false) ∧
+      fw_ballot_ballot_conduct true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_ballot_conduct_rejecting_assignment :
+    fw_ballot_ballot_conduct false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. This section applies where the agent is not the Australian Electoral Commission.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 450 Directions for conduct of protected action ballot / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5c230f6a8ad5539a68f92cee61aadadf2814746a892f044e116970ba2617c955. -/
+def fw_ballot_directions_scope (agentIsAEC : Bool) : Bool :=
+  (!agentIsAEC)
+theorem fw_ballot_directions_scope_satisfying_assignment :
+    fw_ballot_directions_scope false = true := rfl
+theorem fw_ballot_directions_scope_depends_on_agentIsAEC :
+    (fw_ballot_directions_scope false = true) ∧
+      fw_ballot_directions_scope true = false := by constructor <;> rfl
+theorem fw_ballot_directions_scope_rejecting_assignment :
+    fw_ballot_directions_scope true = false := rfl
+
+/- Reviewed on 2026-12-18. For a non-AEC agent the FWC gives written directions on the specified matters and any other appropriate matter.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 450 Directions for conduct of protected action ballot / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5c230f6a8ad5539a68f92cee61aadadf2814746a892f044e116970ba2617c955. -/
+def fw_ballot_directions_required (nonAEC written timetable method roll rollChanges otherAppropriateMattersCovered : Bool) : Bool :=
+  (nonAEC && written && timetable && method && roll && rollChanges && otherAppropriateMattersCovered)
+theorem fw_ballot_directions_required_satisfying_assignment :
+    fw_ballot_directions_required true true true true true true true = true := rfl
+theorem fw_ballot_directions_required_depends_on_nonAEC :
+    (fw_ballot_directions_required false true true true true true true = false) ∧
+      fw_ballot_directions_required true true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_directions_required_depends_on_written :
+    (fw_ballot_directions_required true false true true true true true = false) ∧
+      fw_ballot_directions_required true true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_directions_required_depends_on_timetable :
+    (fw_ballot_directions_required true true false true true true true = false) ∧
+      fw_ballot_directions_required true true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_directions_required_depends_on_method :
+    (fw_ballot_directions_required true true true false true true true = false) ∧
+      fw_ballot_directions_required true true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_directions_required_depends_on_roll :
+    (fw_ballot_directions_required true true true true false true true = false) ∧
+      fw_ballot_directions_required true true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_directions_required_depends_on_rollChanges :
+    (fw_ballot_directions_required true true true true true false true = false) ∧
+      fw_ballot_directions_required true true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_directions_required_depends_on_otherAppropriateMattersCovered :
+    (fw_ballot_directions_required true true true true true true false = false) ∧
+      fw_ballot_directions_required true true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_directions_required_rejecting_assignment :
+    fw_ballot_directions_required false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A voting method cannot involve a show of hands.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 450 Directions for conduct of protected action ballot / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5c230f6a8ad5539a68f92cee61aadadf2814746a892f044e116970ba2617c955. -/
+def fw_ballot_voting_method (methodInvolvesShowOfHands : Bool) : Bool :=
+  (!methodInvolvesShowOfHands)
+theorem fw_ballot_voting_method_satisfying_assignment :
+    fw_ballot_voting_method false = true := rfl
+theorem fw_ballot_voting_method_depends_on_methodInvolvesShowOfHands :
+    (fw_ballot_voting_method false = true) ∧
+      fw_ballot_voting_method true = false := by constructor <;> rfl
+theorem fw_ballot_voting_method_rejecting_assignment :
+    fw_ballot_voting_method true = false := rfl
+
+/- Reviewed on 2026-12-18. A direction may require compliance with a provision of this subdivision other than subsection 454(5).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 450 Directions for conduct of protected action ballot / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5c230f6a8ad5539a68f92cee61aadadf2814746a892f044e116970ba2617c955. -/
+def fw_ballot_direction_scope (provisionInSubdivision subsection454_5 : Bool) : Bool :=
+  (provisionInSubdivision && (!subsection454_5))
+theorem fw_ballot_direction_scope_satisfying_assignment :
+    fw_ballot_direction_scope true false = true := rfl
+theorem fw_ballot_direction_scope_depends_on_provisionInSubdivision :
+    (fw_ballot_direction_scope false false = false) ∧
+      fw_ballot_direction_scope true false = true := by constructor <;> rfl
+theorem fw_ballot_direction_scope_depends_on_subsection454_5 :
+    (fw_ballot_direction_scope true false = true) ∧
+      fw_ballot_direction_scope true true = false := by constructor <;> rfl
+theorem fw_ballot_direction_scope_rejecting_assignment :
+    fw_ballot_direction_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. The FWC may direct the employer, applicant or both in writing to provide names and other reasonably required roll information.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 450 Directions for conduct of protected action ballot / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5c230f6a8ad5539a68f92cee61aadadf2814746a892f044e116970ba2617c955. -/
+def fw_ballot_roll_direction (written employerOrApplicant namesOfBalloted otherReasonablyRequired : Bool) : Bool :=
+  (written && employerOrApplicant && namesOfBalloted && otherReasonablyRequired)
+theorem fw_ballot_roll_direction_satisfying_assignment :
+    fw_ballot_roll_direction true true true true = true := rfl
+theorem fw_ballot_roll_direction_depends_on_written :
+    (fw_ballot_roll_direction false true true true = false) ∧
+      fw_ballot_roll_direction true true true true = true := by constructor <;> rfl
+theorem fw_ballot_roll_direction_depends_on_employerOrApplicant :
+    (fw_ballot_roll_direction true false true true = false) ∧
+      fw_ballot_roll_direction true true true true = true := by constructor <;> rfl
+theorem fw_ballot_roll_direction_depends_on_namesOfBalloted :
+    (fw_ballot_roll_direction true true false true = false) ∧
+      fw_ballot_roll_direction true true true true = true := by constructor <;> rfl
+theorem fw_ballot_roll_direction_depends_on_otherReasonablyRequired :
+    (fw_ballot_roll_direction true true true false = false) ∧
+      fw_ballot_roll_direction true true true true = true := by constructor <;> rfl
+theorem fw_ballot_roll_direction_rejecting_assignment :
+    fw_ballot_roll_direction false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The timetable section applies to an AEC agent or an agent directed to comply.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 451 Timetable for protected action ballot / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5490128e5b17a35e0c972b667c36d7a35033244871086ea33c748d4d71b1fce3. -/
+def fw_ballot_timetable_scope (agentIsAEC directedToComply : Bool) : Bool :=
+  (agentIsAEC || directedToComply)
+theorem fw_ballot_timetable_scope_satisfying_assignment :
+    fw_ballot_timetable_scope false true = true := rfl
+theorem fw_ballot_timetable_scope_depends_on_agentIsAEC :
+    (fw_ballot_timetable_scope false false = false) ∧
+      fw_ballot_timetable_scope true false = true := by constructor <;> rfl
+theorem fw_ballot_timetable_scope_depends_on_directedToComply :
+    (fw_ballot_timetable_scope false false = false) ∧
+      fw_ballot_timetable_scope false true = true := by constructor <;> rfl
+theorem fw_ballot_timetable_scope_rejecting_assignment :
+    fw_ballot_timetable_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. As soon as practicable after receiving the order, the agent consults applicants and employer, develops a timetable and determines a method without a show of hands.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 451 Timetable for protected action ballot / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5490128e5b17a35e0c972b667c36d7a35033244871086ea33c748d4d71b1fce3. -/
+def fw_ballot_timetable_duty (asSoonAsPracticable consultedEachApplicant consultedEmployer timetableDeveloped votingMethodDetermined noShowOfHands : Bool) : Bool :=
+  (asSoonAsPracticable && consultedEachApplicant && consultedEmployer && timetableDeveloped && votingMethodDetermined && noShowOfHands)
+theorem fw_ballot_timetable_duty_satisfying_assignment :
+    fw_ballot_timetable_duty true true true true true true = true := rfl
+theorem fw_ballot_timetable_duty_depends_on_asSoonAsPracticable :
+    (fw_ballot_timetable_duty false true true true true true = false) ∧
+      fw_ballot_timetable_duty true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_timetable_duty_depends_on_consultedEachApplicant :
+    (fw_ballot_timetable_duty true false true true true true = false) ∧
+      fw_ballot_timetable_duty true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_timetable_duty_depends_on_consultedEmployer :
+    (fw_ballot_timetable_duty true true false true true true = false) ∧
+      fw_ballot_timetable_duty true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_timetable_duty_depends_on_timetableDeveloped :
+    (fw_ballot_timetable_duty true true true false true true = false) ∧
+      fw_ballot_timetable_duty true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_timetable_duty_depends_on_votingMethodDetermined :
+    (fw_ballot_timetable_duty true true true true false true = false) ∧
+      fw_ballot_timetable_duty true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_timetable_duty_depends_on_noShowOfHands :
+    (fw_ballot_timetable_duty true true true true true false = false) ∧
+      fw_ballot_timetable_duty true true true true true true = true := by constructor <;> rfl
+theorem fw_ballot_timetable_duty_rejecting_assignment :
+    fw_ballot_timetable_duty false false false false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -20188,5 +20863,413 @@ theorem fw_action_post_content_input_assignments_are_distinct : (booleanAssignme
 theorem fw_action_post_content_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fw_action_post_content_truth_table_true_count : booleanTrueCount fw_action_post_content_truth_table = 1 := by decide
 theorem fw_action_post_content_truth_table_false_count : booleanFalseCount fw_action_post_content_truth_table = 3 := by decide
+
+def fw_ballot_order_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [application437, eachApplicantGenuinelyTriedAndTrying] =>
+        fw_ballot_order_required application437 eachApplicantGenuinelyTriedAndTrying
+    | _ => false)
+theorem fw_ballot_order_required_truth_table_row_count : fw_ballot_order_required_truth_table.length = 4 := by simp [fw_ballot_order_required_truth_table, booleanAssignments_length]
+theorem fw_ballot_order_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ballot_order_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ballot_order_required_truth_table_true_count : booleanTrueCount fw_ballot_order_required_truth_table = 1 := by decide
+theorem fw_ballot_order_required_truth_table_false_count : booleanFalseCount fw_ballot_order_required_truth_table = 3 := by decide
+
+def fw_ballot_order_permitted_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [application437, eachApplicantGenuinelyTriedAndTrying] =>
+        fw_ballot_order_permitted application437 eachApplicantGenuinelyTriedAndTrying
+    | _ => false)
+theorem fw_ballot_order_permitted_truth_table_row_count : fw_ballot_order_permitted_truth_table.length = 4 := by simp [fw_ballot_order_permitted_truth_table, booleanAssignments_length]
+theorem fw_ballot_order_permitted_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ballot_order_permitted_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ballot_order_permitted_truth_table_true_count : booleanTrueCount fw_ballot_order_permitted_truth_table = 1 := by decide
+theorem fw_ballot_order_permitted_truth_table_false_count : booleanFalseCount fw_ballot_order_permitted_truth_table = 3 := by decide
+
+def fw_ballot_order_contents_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [applicantNames, employeeGroups, closingDate, questionsIncludingNature, agentSpecified, advisorIfAnySpecified] =>
+        fw_ballot_order_contents applicantNames employeeGroups closingDate questionsIncludingNature agentSpecified advisorIfAnySpecified
+    | _ => false)
+theorem fw_ballot_order_contents_truth_table_row_count : fw_ballot_order_contents_truth_table.length = 64 := by simp [fw_ballot_order_contents_truth_table, booleanAssignments_length]
+theorem fw_ballot_order_contents_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_ballot_order_contents_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_ballot_order_contents_truth_table_true_count : booleanTrueCount fw_ballot_order_contents_truth_table = 1 := by decide
+theorem fw_ballot_order_contents_truth_table_false_count : booleanFalseCount fw_ballot_order_contents_truth_table = 63 := by decide
+
+def fw_ballot_closing_date_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [expeditiousAsPracticable] =>
+        fw_ballot_closing_date expeditiousAsPracticable
+    | _ => false)
+theorem fw_ballot_closing_date_truth_table_row_count : fw_ballot_closing_date_truth_table.length = 2 := by simp [fw_ballot_closing_date_truth_table, booleanAssignments_length]
+theorem fw_ballot_closing_date_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_closing_date_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_closing_date_truth_table_true_count : booleanTrueCount fw_ballot_closing_date_truth_table = 1 := by decide
+theorem fw_ballot_closing_date_truth_table_false_count : booleanFalseCount fw_ballot_closing_date_truth_table = 1 := by decide
+
+def fw_ballot_longer_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [exceptionalCircumstancesJustify, longerThanApplicableMinimum, withinSevenWorkingDays] =>
+        fw_ballot_longer_notice exceptionalCircumstancesJustify longerThanApplicableMinimum withinSevenWorkingDays
+    | _ => false)
+theorem fw_ballot_longer_notice_truth_table_row_count : fw_ballot_longer_notice_truth_table.length = 8 := by simp [fw_ballot_longer_notice_truth_table, booleanAssignments_length]
+theorem fw_ballot_longer_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_ballot_longer_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_ballot_longer_notice_truth_table_true_count : booleanTrueCount fw_ballot_longer_notice_truth_table = 1 := by decide
+theorem fw_ballot_longer_notice_truth_table_false_count : booleanFalseCount fw_ballot_longer_notice_truth_table = 7 := by decide
+
+def fw_ballot_agent_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [orderRequired] =>
+        fw_ballot_agent_required orderRequired
+    | _ => false)
+theorem fw_ballot_agent_required_truth_table_row_count : fw_ballot_agent_required_truth_table.length = 2 := by simp [fw_ballot_agent_required_truth_table, booleanAssignments_length]
+theorem fw_ballot_agent_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_agent_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_agent_required_truth_table_true_count : booleanTrueCount fw_ballot_agent_required_truth_table = 1 := by decide
+theorem fw_ballot_agent_required_truth_table_false_count : booleanFalseCount fw_ballot_agent_required_truth_table = 1 := by decide
+
+def fw_ballot_agent_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [person, exceptionalCircumstancesJustify, fitProper, prescribedRequirementsMet] =>
+        fw_ballot_agent_exception person exceptionalCircumstancesJustify fitProper prescribedRequirementsMet
+    | _ => false)
+theorem fw_ballot_agent_exception_truth_table_row_count : fw_ballot_agent_exception_truth_table.length = 16 := by simp [fw_ballot_agent_exception_truth_table, booleanAssignments_length]
+theorem fw_ballot_agent_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_ballot_agent_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_ballot_agent_exception_truth_table_true_count : booleanTrueCount fw_ballot_agent_exception_truth_table = 1 := by decide
+theorem fw_ballot_agent_exception_truth_table_false_count : booleanFalseCount fw_ballot_agent_exception_truth_table = 15 := by decide
+
+def fw_ballot_agent_eligible_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [eligible, exception1D] =>
+        fw_ballot_agent_eligible eligible exception1D
+    | _ => false)
+theorem fw_ballot_agent_eligible_truth_table_row_count : fw_ballot_agent_eligible_truth_table.length = 4 := by simp [fw_ballot_agent_eligible_truth_table, booleanAssignments_length]
+theorem fw_ballot_agent_eligible_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ballot_agent_eligible_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ballot_agent_eligible_truth_table_true_count : booleanTrueCount fw_ballot_agent_eligible_truth_table = 3 := by decide
+theorem fw_ballot_agent_eligible_truth_table_false_count : booleanFalseCount fw_ballot_agent_eligible_truth_table = 1 := by decide
+
+def fw_ballot_preferred_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [preferredEligibleOrExcepted, exceptionalDifferentJustified] =>
+        fw_ballot_preferred preferredEligibleOrExcepted exceptionalDifferentJustified
+    | _ => false)
+theorem fw_ballot_preferred_truth_table_row_count : fw_ballot_preferred_truth_table.length = 4 := by simp [fw_ballot_preferred_truth_table, booleanAssignments_length]
+theorem fw_ballot_preferred_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ballot_preferred_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ballot_preferred_truth_table_true_count : booleanTrueCount fw_ballot_preferred_truth_table = 1 := by decide
+theorem fw_ballot_preferred_truth_table_false_count : booleanFalseCount fw_ballot_preferred_truth_table = 3 := by decide
+
+def fw_ballot_advisor_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [agentNotAEC, appropriate, sufficientlyIndependent, prescribedRequirementsMet] =>
+        fw_ballot_advisor agentNotAEC appropriate sufficientlyIndependent prescribedRequirementsMet
+    | _ => false)
+theorem fw_ballot_advisor_truth_table_row_count : fw_ballot_advisor_truth_table.length = 16 := by simp [fw_ballot_advisor_truth_table, booleanAssignments_length]
+theorem fw_ballot_advisor_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_ballot_advisor_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_ballot_advisor_truth_table_true_count : booleanTrueCount fw_ballot_advisor_truth_table = 1 := by decide
+theorem fw_ballot_advisor_truth_table_false_count : booleanFalseCount fw_ballot_advisor_truth_table = 15 := by decide
+
+def fw_ballot_order_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [asSoonAsPracticable, eachApplicant, employer, agent] =>
+        fw_ballot_order_notice asSoonAsPracticable eachApplicant employer agent
+    | _ => false)
+theorem fw_ballot_order_notice_truth_table_row_count : fw_ballot_order_notice_truth_table.length = 16 := by simp [fw_ballot_order_notice_truth_table, booleanAssignments_length]
+theorem fw_ballot_order_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_ballot_order_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_ballot_order_notice_truth_table_true_count : booleanTrueCount fw_ballot_order_notice_truth_table = 1 := by decide
+theorem fw_ballot_order_notice_truth_table_false_count : booleanFalseCount fw_ballot_order_notice_truth_table = 15 := by decide
+
+def fw_ballot_simultaneous_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [existingOrder, proposedOtherOrders, sameEmployerOrWorkplace] =>
+        fw_ballot_simultaneous_scope existingOrder proposedOtherOrders sameEmployerOrWorkplace
+    | _ => false)
+theorem fw_ballot_simultaneous_scope_truth_table_row_count : fw_ballot_simultaneous_scope_truth_table.length = 8 := by simp [fw_ballot_simultaneous_scope_truth_table, booleanAssignments_length]
+theorem fw_ballot_simultaneous_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_ballot_simultaneous_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_ballot_simultaneous_scope_truth_table_true_count : booleanTrueCount fw_ballot_simultaneous_scope_truth_table = 1 := by decide
+theorem fw_ballot_simultaneous_scope_truth_table_false_count : booleanFalseCount fw_ballot_simultaneous_scope_truth_table = 7 := by decide
+
+def fw_ballot_simultaneous_power_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [scope, reducedDisruption, noUnreasonableDelay] =>
+        fw_ballot_simultaneous_power scope reducedDisruption noUnreasonableDelay
+    | _ => false)
+theorem fw_ballot_simultaneous_power_truth_table_row_count : fw_ballot_simultaneous_power_truth_table.length = 8 := by simp [fw_ballot_simultaneous_power_truth_table, booleanAssignments_length]
+theorem fw_ballot_simultaneous_power_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_ballot_simultaneous_power_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_ballot_simultaneous_power_truth_table_true_count : booleanTrueCount fw_ballot_simultaneous_power_truth_table = 1 := by decide
+theorem fw_ballot_simultaneous_power_truth_table_false_count : booleanFalseCount fw_ballot_simultaneous_power_truth_table = 7 := by decide
+
+def fw_ballot_variation_actor_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [applicant] =>
+        fw_ballot_variation_actor applicant
+    | _ => false)
+theorem fw_ballot_variation_actor_truth_table_row_count : fw_ballot_variation_actor_truth_table.length = 2 := by simp [fw_ballot_variation_actor_truth_table, booleanAssignments_length]
+theorem fw_ballot_variation_actor_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_variation_actor_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_variation_actor_truth_table_true_count : booleanTrueCount fw_ballot_variation_actor_truth_table = 1 := by decide
+theorem fw_ballot_variation_actor_truth_table_false_count : booleanFalseCount fw_ballot_variation_actor_truth_table = 1 := by decide
+
+def fw_ballot_variation_agent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agent, dateChange] =>
+        fw_ballot_variation_agent agent dateChange
+    | _ => false)
+theorem fw_ballot_variation_agent_truth_table_row_count : fw_ballot_variation_agent_truth_table.length = 4 := by simp [fw_ballot_variation_agent_truth_table, booleanAssignments_length]
+theorem fw_ballot_variation_agent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ballot_variation_agent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ballot_variation_agent_truth_table_true_count : booleanTrueCount fw_ballot_variation_agent_truth_table = 1 := by decide
+theorem fw_ballot_variation_agent_truth_table_false_count : booleanFalseCount fw_ballot_variation_agent_truth_table = 3 := by decide
+
+def fw_ballot_variation_time_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [beforeClosingDate, afterOrdinaryDeadline, ballotNotHeld, fwcConsents] =>
+        fw_ballot_variation_time beforeClosingDate afterOrdinaryDeadline ballotNotHeld fwcConsents
+    | _ => false)
+theorem fw_ballot_variation_time_truth_table_row_count : fw_ballot_variation_time_truth_table.length = 16 := by simp [fw_ballot_variation_time_truth_table, booleanAssignments_length]
+theorem fw_ballot_variation_time_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_ballot_variation_time_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_ballot_variation_time_truth_table_true_count : booleanTrueCount fw_ballot_variation_time_truth_table = 9 := by decide
+theorem fw_ballot_variation_time_truth_table_false_count : booleanFalseCount fw_ballot_variation_time_truth_table = 7 := by decide
+
+def fw_ballot_variation_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [validApplication] =>
+        fw_ballot_variation_power validApplication
+    | _ => false)
+theorem fw_ballot_variation_power_truth_table_row_count : fw_ballot_variation_power_truth_table.length = 2 := by simp [fw_ballot_variation_power_truth_table, booleanAssignments_length]
+theorem fw_ballot_variation_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_variation_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_variation_power_truth_table_true_count : booleanTrueCount fw_ballot_variation_power_truth_table = 1 := by decide
+theorem fw_ballot_variation_power_truth_table_false_count : booleanFalseCount fw_ballot_variation_power_truth_table = 1 := by decide
+
+def fw_ballot_revocation_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [applicant, beforeVotingCloses] =>
+        fw_ballot_revocation_application applicant beforeVotingCloses
+    | _ => false)
+theorem fw_ballot_revocation_application_truth_table_row_count : fw_ballot_revocation_application_truth_table.length = 4 := by simp [fw_ballot_revocation_application_truth_table, booleanAssignments_length]
+theorem fw_ballot_revocation_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ballot_revocation_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ballot_revocation_application_truth_table_true_count : booleanTrueCount fw_ballot_revocation_application_truth_table = 1 := by decide
+theorem fw_ballot_revocation_application_truth_table_false_count : booleanFalseCount fw_ballot_revocation_application_truth_table = 3 := by decide
+
+def fw_ballot_revocation_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [validRevocationApplication] =>
+        fw_ballot_revocation_required validRevocationApplication
+    | _ => false)
+theorem fw_ballot_revocation_required_truth_table_row_count : fw_ballot_revocation_required_truth_table.length = 2 := by simp [fw_ballot_revocation_required_truth_table, booleanAssignments_length]
+theorem fw_ballot_revocation_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_revocation_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_revocation_required_truth_table_true_count : booleanTrueCount fw_ballot_revocation_required_truth_table = 1 := by decide
+theorem fw_ballot_revocation_required_truth_table_false_count : booleanFalseCount fw_ballot_revocation_required_truth_table = 1 := by decide
+
+def fw_ballot_conference_order_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [protectedBallotOrderMade] =>
+        fw_ballot_conference_order protectedBallotOrderMade
+    | _ => false)
+theorem fw_ballot_conference_order_truth_table_row_count : fw_ballot_conference_order_truth_table.length = 2 := by simp [fw_ballot_conference_order_truth_table, booleanAssignments_length]
+theorem fw_ballot_conference_order_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_conference_order_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_conference_order_truth_table_true_count : booleanTrueCount fw_ballot_conference_order_truth_table = 1 := by decide
+theorem fw_ballot_conference_order_truth_table_false_count : booleanFalseCount fw_ballot_conference_order_truth_table = 1 := by decide
+
+def fw_ballot_conference_contents_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [representativesDirected, timeInPeriod, placeOrMeans, mediationOrConciliation] =>
+        fw_ballot_conference_contents representativesDirected timeInPeriod placeOrMeans mediationOrConciliation
+    | _ => false)
+theorem fw_ballot_conference_contents_truth_table_row_count : fw_ballot_conference_contents_truth_table.length = 16 := by simp [fw_ballot_conference_contents_truth_table, booleanAssignments_length]
+theorem fw_ballot_conference_contents_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_ballot_conference_contents_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_ballot_conference_contents_truth_table_true_count : booleanTrueCount fw_ballot_conference_contents_truth_table = 1 := by decide
+theorem fw_ballot_conference_contents_truth_table_false_count : booleanFalseCount fw_ballot_conference_contents_truth_table = 15 := by decide
+
+def fw_ballot_conference_period_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [endsByBallotClosingDate] =>
+        fw_ballot_conference_period endsByBallotClosingDate
+    | _ => false)
+theorem fw_ballot_conference_period_truth_table_row_count : fw_ballot_conference_period_truth_table.length = 2 := by simp [fw_ballot_conference_period_truth_table, booleanAssignments_length]
+theorem fw_ballot_conference_period_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_conference_period_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_conference_period_truth_table_true_count : booleanTrueCount fw_ballot_conference_period_truth_table = 1 := by decide
+theorem fw_ballot_conference_period_truth_table_false_count : booleanFalseCount fw_ballot_conference_period_truth_table = 1 := by decide
+
+def fw_ballot_conference_conductor_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [nonExpertMember, fwcDelegate] =>
+        fw_ballot_conference_conductor nonExpertMember fwcDelegate
+    | _ => false)
+theorem fw_ballot_conference_conductor_truth_table_row_count : fw_ballot_conference_conductor_truth_table.length = 4 := by simp [fw_ballot_conference_conductor_truth_table, booleanAssignments_length]
+theorem fw_ballot_conference_conductor_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ballot_conference_conductor_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ballot_conference_conductor_truth_table_true_count : booleanTrueCount fw_ballot_conference_conductor_truth_table = 3 := by decide
+theorem fw_ballot_conference_conductor_truth_table_false_count : booleanFalseCount fw_ballot_conference_conductor_truth_table = 1 := by decide
+
+def fw_ballot_conference_private_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [conductedInPrivate] =>
+        fw_ballot_conference_private conductedInPrivate
+    | _ => false)
+theorem fw_ballot_conference_private_truth_table_row_count : fw_ballot_conference_private_truth_table.length = 2 := by simp [fw_ballot_conference_private_truth_table, booleanAssignments_length]
+theorem fw_ballot_conference_private_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_conference_private_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_conference_private_truth_table_true_count : booleanTrueCount fw_ballot_conference_private_truth_table = 1 := by decide
+theorem fw_ballot_conference_private_truth_table_false_count : booleanFalseCount fw_ballot_conference_private_truth_table = 1 := by decide
+
+def fw_ballot_conference_activities_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [mediateOrConciliate, recommendationOrOpinion] =>
+        fw_ballot_conference_activities mediateOrConciliate recommendationOrOpinion
+    | _ => false)
+theorem fw_ballot_conference_activities_truth_table_row_count : fw_ballot_conference_activities_truth_table.length = 4 := by simp [fw_ballot_conference_activities_truth_table, booleanAssignments_length]
+theorem fw_ballot_conference_activities_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ballot_conference_activities_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ballot_conference_activities_truth_table_true_count : booleanTrueCount fw_ballot_conference_activities_truth_table = 3 := by decide
+theorem fw_ballot_conference_activities_truth_table_false_count : booleanFalseCount fw_ballot_conference_activities_truth_table = 1 := by decide
+
+def fw_ballot_ballot_conductor_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [specifiedAgent] =>
+        fw_ballot_ballot_conductor specifiedAgent
+    | _ => false)
+theorem fw_ballot_ballot_conductor_truth_table_row_count : fw_ballot_ballot_conductor_truth_table.length = 2 := by simp [fw_ballot_ballot_conductor_truth_table, booleanAssignments_length]
+theorem fw_ballot_ballot_conductor_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_ballot_conductor_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_ballot_conductor_truth_table_true_count : booleanTrueCount fw_ballot_ballot_conductor_truth_table = 1 := by decide
+theorem fw_ballot_ballot_conductor_truth_table_false_count : booleanFalseCount fw_ballot_ballot_conductor_truth_table = 1 := by decide
+
+def fw_ballot_ballot_conduct_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [expeditious, orderMet, timetableMet, subdivisionMet, directionsMet, regulationsMet] =>
+        fw_ballot_ballot_conduct expeditious orderMet timetableMet subdivisionMet directionsMet regulationsMet
+    | _ => false)
+theorem fw_ballot_ballot_conduct_truth_table_row_count : fw_ballot_ballot_conduct_truth_table.length = 64 := by simp [fw_ballot_ballot_conduct_truth_table, booleanAssignments_length]
+theorem fw_ballot_ballot_conduct_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_ballot_ballot_conduct_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_ballot_ballot_conduct_truth_table_true_count : booleanTrueCount fw_ballot_ballot_conduct_truth_table = 1 := by decide
+theorem fw_ballot_ballot_conduct_truth_table_false_count : booleanFalseCount fw_ballot_ballot_conduct_truth_table = 63 := by decide
+
+def fw_ballot_directions_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [agentIsAEC] =>
+        fw_ballot_directions_scope agentIsAEC
+    | _ => false)
+theorem fw_ballot_directions_scope_truth_table_row_count : fw_ballot_directions_scope_truth_table.length = 2 := by simp [fw_ballot_directions_scope_truth_table, booleanAssignments_length]
+theorem fw_ballot_directions_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_directions_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_directions_scope_truth_table_true_count : booleanTrueCount fw_ballot_directions_scope_truth_table = 1 := by decide
+theorem fw_ballot_directions_scope_truth_table_false_count : booleanFalseCount fw_ballot_directions_scope_truth_table = 1 := by decide
+
+def fw_ballot_directions_required_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [nonAEC, written, timetable, method, roll, rollChanges, otherAppropriateMattersCovered] =>
+        fw_ballot_directions_required nonAEC written timetable method roll rollChanges otherAppropriateMattersCovered
+    | _ => false)
+theorem fw_ballot_directions_required_truth_table_row_count : fw_ballot_directions_required_truth_table.length = 128 := by simp [fw_ballot_directions_required_truth_table, booleanAssignments_length]
+theorem fw_ballot_directions_required_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem fw_ballot_directions_required_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem fw_ballot_directions_required_truth_table_true_count : booleanTrueCount fw_ballot_directions_required_truth_table = 1 := by decide
+theorem fw_ballot_directions_required_truth_table_false_count : booleanFalseCount fw_ballot_directions_required_truth_table = 127 := by decide
+
+def fw_ballot_voting_method_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [methodInvolvesShowOfHands] =>
+        fw_ballot_voting_method methodInvolvesShowOfHands
+    | _ => false)
+theorem fw_ballot_voting_method_truth_table_row_count : fw_ballot_voting_method_truth_table.length = 2 := by simp [fw_ballot_voting_method_truth_table, booleanAssignments_length]
+theorem fw_ballot_voting_method_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_ballot_voting_method_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_ballot_voting_method_truth_table_true_count : booleanTrueCount fw_ballot_voting_method_truth_table = 1 := by decide
+theorem fw_ballot_voting_method_truth_table_false_count : booleanFalseCount fw_ballot_voting_method_truth_table = 1 := by decide
+
+def fw_ballot_direction_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [provisionInSubdivision, subsection454_5] =>
+        fw_ballot_direction_scope provisionInSubdivision subsection454_5
+    | _ => false)
+theorem fw_ballot_direction_scope_truth_table_row_count : fw_ballot_direction_scope_truth_table.length = 4 := by simp [fw_ballot_direction_scope_truth_table, booleanAssignments_length]
+theorem fw_ballot_direction_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ballot_direction_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ballot_direction_scope_truth_table_true_count : booleanTrueCount fw_ballot_direction_scope_truth_table = 1 := by decide
+theorem fw_ballot_direction_scope_truth_table_false_count : booleanFalseCount fw_ballot_direction_scope_truth_table = 3 := by decide
+
+def fw_ballot_roll_direction_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [written, employerOrApplicant, namesOfBalloted, otherReasonablyRequired] =>
+        fw_ballot_roll_direction written employerOrApplicant namesOfBalloted otherReasonablyRequired
+    | _ => false)
+theorem fw_ballot_roll_direction_truth_table_row_count : fw_ballot_roll_direction_truth_table.length = 16 := by simp [fw_ballot_roll_direction_truth_table, booleanAssignments_length]
+theorem fw_ballot_roll_direction_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_ballot_roll_direction_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_ballot_roll_direction_truth_table_true_count : booleanTrueCount fw_ballot_roll_direction_truth_table = 1 := by decide
+theorem fw_ballot_roll_direction_truth_table_false_count : booleanFalseCount fw_ballot_roll_direction_truth_table = 15 := by decide
+
+def fw_ballot_timetable_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agentIsAEC, directedToComply] =>
+        fw_ballot_timetable_scope agentIsAEC directedToComply
+    | _ => false)
+theorem fw_ballot_timetable_scope_truth_table_row_count : fw_ballot_timetable_scope_truth_table.length = 4 := by simp [fw_ballot_timetable_scope_truth_table, booleanAssignments_length]
+theorem fw_ballot_timetable_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_ballot_timetable_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_ballot_timetable_scope_truth_table_true_count : booleanTrueCount fw_ballot_timetable_scope_truth_table = 3 := by decide
+theorem fw_ballot_timetable_scope_truth_table_false_count : booleanFalseCount fw_ballot_timetable_scope_truth_table = 1 := by decide
+
+def fw_ballot_timetable_duty_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [asSoonAsPracticable, consultedEachApplicant, consultedEmployer, timetableDeveloped, votingMethodDetermined, noShowOfHands] =>
+        fw_ballot_timetable_duty asSoonAsPracticable consultedEachApplicant consultedEmployer timetableDeveloped votingMethodDetermined noShowOfHands
+    | _ => false)
+theorem fw_ballot_timetable_duty_truth_table_row_count : fw_ballot_timetable_duty_truth_table.length = 64 := by simp [fw_ballot_timetable_duty_truth_table, booleanAssignments_length]
+theorem fw_ballot_timetable_duty_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_ballot_timetable_duty_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_ballot_timetable_duty_truth_table_true_count : booleanTrueCount fw_ballot_timetable_duty_truth_table = 1 := by decide
+theorem fw_ballot_timetable_duty_truth_table_false_count : booleanFalseCount fw_ballot_timetable_duty_truth_table = 63 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -72,3 +72,6 @@ the representative and significance qualifications for demarcation. The section
 ```sh
 python3 tools/check_review_spec_links.py data/review_specs/fw_action_*.json
 ```
+
+The [ballot-order model](FAIR_WORK_BALLOT_ORDERS.md) covers the referenced
+conference and notice-order conditions in sections 443–451.

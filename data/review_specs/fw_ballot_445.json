@@ -1,0 +1,50 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "445",
+  "provision_key": "v3:5fdbfdb13068654825de7f07424c1c253a2fbed67886eb67ffca381e523a1024",
+  "provision_sha256": "32908844f6ba5a3ad7779e50a9df411fb95811e1a33975166c9612f292331925",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "445": {
+      "start": 0,
+      "end": 325,
+      "sha256": "32908844f6ba5a3ad7779e50a9df411fb95811e1a33975166c9612f292331925"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ballot_order_notice",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "asSoonAsPracticable",
+        "eachApplicant",
+        "employer",
+        "agent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asSoonAsPracticable"
+          },
+          {
+            "var": "eachApplicant"
+          },
+          {
+            "var": "employer"
+          },
+          {
+            "var": "agent"
+          }
+        ]
+      },
+      "review_note": "The FWC gives a copy to each applicant, the employer and the agent as soon as practicable after making the order.",
+      "passage_ids": [
+        "445"
+      ]
+    }
+  ]
+}

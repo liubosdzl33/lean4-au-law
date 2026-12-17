@@ -1,0 +1,177 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "444",
+  "provision_key": "v3:2524775cd073dbc803fba3ac2464889562b1b4189e5f2b8263b71de83ebb6b41",
+  "provision_sha256": "419684ceb36645cf8d52bedfb128aa5d89e4040e4770c882aa6fb6c2e9c54a87",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "444(1)": {
+      "start": 41,
+      "end": 173,
+      "sha256": "056b7dba13b8c0edef48615e9a7b24eefd07da8a56b18f7d56426e8e771d06b5"
+    },
+    "444(1A)": {
+      "start": 174,
+      "end": 362,
+      "sha256": "71802d3e60ab50d94c16e1820d7e7a275312d9e00bf3afc001c0756306fa67bf"
+    },
+    "444(1B)": {
+      "start": 363,
+      "end": 864,
+      "sha256": "c71fe27beb9b41f78ce7a2d9ceae87f3910bc3586ee3259ecfee220ad47e19c0"
+    },
+    "444(1C)": {
+      "start": 865,
+      "end": 941,
+      "sha256": "5bae05c4335e1e2724aca225d98b15977374a86486e6a41a01e24b3568592484"
+    },
+    "444(1D)": {
+      "start": 942,
+      "end": 1460,
+      "sha256": "ac4c41c6b7003e3f6d93bd1d2d27ba4f67cec0b9b8ee571aa1b0d4aca841f48a"
+    },
+    "444(2)": {
+      "start": 1461,
+      "end": 1892,
+      "sha256": "37235f04f3923b37571ff85335ad781a0d0f11bd65a9415778dd2ec79eff50f1"
+    },
+    "444(3)": {
+      "start": 1893,
+      "end": 2466,
+      "sha256": "1e13cd6abf1a50070c3ffdc271f929f5b936d167f129d6f6f076ac3650b5c92f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ballot_agent_required",
+      "subsection": "1A",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "orderRequired"
+      ],
+      "formula": {
+        "var": "orderRequired"
+      },
+      "review_note": "Where an order must be made, the FWC decides the ballot agent under subsections 1B–1D.",
+      "passage_ids": [
+        "444(1A)"
+      ]
+    },
+    {
+      "id": "fw_ballot_agent_exception",
+      "subsection": "1D",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "person",
+        "exceptionalCircumstancesJustify",
+        "fitProper",
+        "prescribedRequirementsMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person"
+          },
+          {
+            "var": "exceptionalCircumstancesJustify"
+          },
+          {
+            "var": "fitProper"
+          },
+          {
+            "var": "prescribedRequirementsMet"
+          }
+        ]
+      },
+      "review_note": "A person may be excepted from eligibility if the FWC is satisfied of all specified matters.",
+      "passage_ids": [
+        "444(1D)"
+      ]
+    },
+    {
+      "id": "fw_ballot_agent_eligible",
+      "subsection": "1C",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "eligible",
+        "exception1D"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "eligible"
+          },
+          {
+            "var": "exception1D"
+          }
+        ]
+      },
+      "review_note": "The agent must be eligible unless the subsection 1D exception applies.",
+      "passage_ids": [
+        "444(1C)",
+        "444(1D)"
+      ]
+    },
+    {
+      "id": "fw_ballot_preferred",
+      "subsection": "1B",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "preferredEligibleOrExcepted",
+        "exceptionalDifferentJustified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preferredEligibleOrExcepted"
+          },
+          {
+            "not": {
+              "var": "exceptionalDifferentJustified"
+            }
+          }
+        ]
+      },
+      "review_note": "The specified preferred agent is required unless ineligible without exception or exceptional circumstances justify another.",
+      "passage_ids": [
+        "444(1B)",
+        "444(1C)",
+        "444(1D)"
+      ]
+    },
+    {
+      "id": "fw_ballot_advisor",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "agentNotAEC",
+        "appropriate",
+        "sufficientlyIndependent",
+        "prescribedRequirementsMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agentNotAEC"
+          },
+          {
+            "var": "appropriate"
+          },
+          {
+            "var": "sufficientlyIndependent"
+          },
+          {
+            "var": "prescribedRequirementsMet"
+          }
+        ]
+      },
+      "review_note": "The FWC may appoint an independent advisor only when all conditions are met.",
+      "passage_ids": [
+        "444(3)"
+      ]
+    }
+  ]
+}

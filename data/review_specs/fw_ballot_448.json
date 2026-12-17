@@ -1,0 +1,62 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "448",
+  "provision_key": "v3:17ddbb05cf17bc0f37e3d1b2926eddf348a5ed93128b90c5eb3683823087db0b",
+  "provision_sha256": "32316a2d0da99619551e660729821871598a50bb5efea41366f3c168bb5d245a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "448(1)": {
+      "start": 48,
+      "end": 208,
+      "sha256": "62c6ed8fab4f72d11f6a831ed3f9815a4ef102e61a6f938bb50a07194364715a"
+    },
+    "448(2)": {
+      "start": 209,
+      "end": 312,
+      "sha256": "f5f52ade49021b567a4d30febaef06896bc9c5c486a777c62d7fbf7cebbe1a11"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ballot_revocation_application",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "applicant",
+        "beforeVotingCloses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicant"
+          },
+          {
+            "var": "beforeVotingCloses"
+          }
+        ]
+      },
+      "review_note": "An applicant may apply to revoke before voting closes.",
+      "passage_ids": [
+        "448(1)"
+      ]
+    },
+    {
+      "id": "fw_ballot_revocation_required",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "validRevocationApplication"
+      ],
+      "formula": {
+        "var": "validRevocationApplication"
+      },
+      "review_note": "The FWC must revoke on an application to revoke the order.",
+      "passage_ids": [
+        "448(2)"
+      ]
+    }
+  ]
+}

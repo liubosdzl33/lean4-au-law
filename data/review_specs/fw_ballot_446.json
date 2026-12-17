@@ -1,0 +1,78 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "446",
+  "provision_key": "v3:ba8dd1a2089520df87c15fdb07a50bd50c69e91500a9446e02fd2f2c8525dad0",
+  "provision_sha256": "f65595480581ee8c9628611bec1264a215d15f8f66f66e8708330634e910fe94",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "446(1)": {
+      "start": 109,
+      "end": 446,
+      "sha256": "6a6144b5d61a208ba7fb8cd19c0fbcd0c3eba6d6189e604ad5b5bd65fe042fde"
+    },
+    "446(2)": {
+      "start": 447,
+      "end": 861,
+      "sha256": "1564da6de5d676f1b87efd054602a9bd521c2874992ae10e6fdae11e750409e8"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ballot_simultaneous_scope",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "existingOrder",
+        "proposedOtherOrders",
+        "sameEmployerOrWorkplace"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "existingOrder"
+          },
+          {
+            "var": "proposedOtherOrders"
+          },
+          {
+            "var": "sameEmployerOrWorkplace"
+          }
+        ]
+      },
+      "review_note": "The section applies to existing and proposed orders for employees of the same employer or workplace.",
+      "passage_ids": [
+        "446(1)"
+      ]
+    },
+    {
+      "id": "fw_ballot_simultaneous_power",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "scope",
+        "reducedDisruption",
+        "noUnreasonableDelay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "reducedDisruption"
+          },
+          {
+            "var": "noUnreasonableDelay"
+          }
+        ]
+      },
+      "review_note": "The FWC may make or vary orders to hold ballots together if disruption could be reduced without unreasonable delay to either.",
+      "passage_ids": [
+        "446(2)"
+      ]
+    }
+  ]
+}

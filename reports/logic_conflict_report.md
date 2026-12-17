@@ -4298,3 +4298,11 @@ connects sections 409–411 to the section 408 screen. Its proofs show that
 missing required post-suspension notice defeats the claim screen, and that
 the ballot-response conference condition applies to the employer route.
 These are conditional properties of the encoding.
+
+## Fair Work ballot orders
+
+The [ballot-order model](../docs/FAIR_WORK_BALLOT_ORDERS.md) checks the
+seven-working-day cap, conference closing-date boundary and variation routes.
+The local section 443 draft confused a notice period with the ballot period.
+The section 448A draft omitted the inclusive closing date. These are draft
+interpretation differences and do not establish a statutory conflict.

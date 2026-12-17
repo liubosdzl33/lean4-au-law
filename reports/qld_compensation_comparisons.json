@@ -1,0 +1,71 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "a5bf53ebe4899681f09fe34f81ab066415623a37a2a81b15fb8c3b2be22b6d6a",
+  "lean_sha256": "fde1057ddc81563325d480cce883de759dabf68a4a0a0249d3224a215c1366da",
+  "usage": {
+    "attempts": 11,
+    "missing_usage": 0,
+    "prompt_tokens": 11401,
+    "generated_tokens": 2038,
+    "model_elapsed_ms": 25306.74
+  },
+  "comparisons": [
+    {
+      "section": "357A",
+      "status": "unreviewed",
+      "assumptions": "The compliance finding covers all of subsection (1); this comparison concerns voidness under (2)(a) only.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "358",
+      "status": "unreviewed",
+      "assumptions": "The tenant fails to hand over after any termination order. A separate notice is not a condition.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": false,
+            "termination_order_made": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "359",
+      "status": "unreviewed",
+      "assumptions": "The applicant is the lessor.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "360",
+      "status": "unreviewed",
+      "assumptions": "The declaration is an order about abandonment under the agreement.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "361",
+      "status": "unreviewed",
+      "assumptions": "The decision declares abandonment under the agreement; time is measured from the decision.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "362",
+      "status": "unreviewed",
+      "assumptions": "The tenant incurs loss because of any such order, which declares abandonment on a stated day.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

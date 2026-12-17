@@ -330,6 +330,15 @@ TERMINATION_APPLICATION_JOBS = {
     "299": "When may a lessor apply for repeated breaches?",
 }
 
+COMPENSATION_JOBS = {
+    "357A": "When is a reletting-cost term void under subsection 357A(2)(a)?",
+    "358": "When is the lessor entitled to compensation for a tenant remaining in possession?",
+    "359": "When may a lessor apply for compensation after an abandonment notice?",
+    "360": "When may the tribunal order compensation after an abandonment declaration?",
+    "361": "When may a former tenant apply for review of an abandonment order?",
+    "362": "When does the mitigation duty apply to the tenant?",
+}
+
 POSSESSION_JOBS = {
     "350": "When may an owner apply for a warrant of possession?",
     "351": "When does a warrant of possession end under subsection 351(4)?",
@@ -415,13 +424,20 @@ def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict
             raise ValueError("invalid section identifier")
         metadata.update(original_name=candidate["name"], name_normalized=True)
         candidate = {**candidate, "name": f"qld_section_{section.lower()}"}
-    # Shorten otherwise valid identifiers without changing their literals.
+    # Normalize case and shorten identifiers without changing their literals.
     # Preserve the mapping so the original model output remains auditable.
     if isinstance(candidate, dict) and isinstance(candidate.get("inputs"), list):
         inputs = candidate["inputs"]
         if all(isinstance(x, str) for x in inputs) and len(set(inputs)) == len(inputs):
-            renames = {x: x[:39] + "_" + sha256(x.encode()).hexdigest()[:8]
-                       for x in inputs if len(x) > 48 and re.fullmatch(r"[a-z][a-z0-9_]*", x)}
+            renames = {}
+            for x in inputs:
+                if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", x):
+                    continue
+                normalized = x.lower()
+                if len(normalized) > 48:
+                    normalized = normalized[:39] + "_" + sha256(x.encode()).hexdigest()[:8]
+                if normalized != x:
+                    renames[x] = normalized
             if renames and len(set(renames.get(x, x) for x in inputs)) == len(inputs):
                 clauses = candidate.get("any_of")
                 if isinstance(clauses, list) and all(isinstance(c, list) for c in clauses):
@@ -455,6 +471,7 @@ def main() -> None:
     batch.add_argument("--relocation", action="store_true", help="use the moveable dwelling relocation batch")
     batch.add_argument("--park-rules", action="store_true", help="use the park-rule proposal batch")
     batch.add_argument("--transfers", action="store_true", help="use the transfer and subletting batch")
+    batch.add_argument("--compensation", action="store_true", help="use tenancy compensation rules")
     batch.add_argument("--possession", action="store_true", help="use possession and abandonment rules")
     batch.add_argument("--tribunal-considerations", action="store_true", help="use tribunal consideration rules")
     batch.add_argument("--termination-orders", action="store_true", help="use termination order procedure")
@@ -484,9 +501,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.possession or args.tribunal_considerations or args.termination_orders or args.notice_procedure or args.mortgagees or args.tenant_applications or args.tenant_remedies or args.termination_applications or args.notice_grounds or args.tenancy_ending or args.house_rules or args.room_entry or args.rooming_pets or args.rooming_obligations or args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers or args.replacement) and args.source != "tenancies":
+    if (args.compensation or args.possession or args.tribunal_considerations or args.termination_orders or args.notice_procedure or args.mortgagees or args.tenant_applications or args.tenant_remedies or args.termination_applications or args.notice_grounds or args.tenancy_ending or args.house_rules or args.room_entry or args.rooming_pets or args.rooming_obligations or args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers or args.replacement) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.possession, POSSESSION_JOBS, "_possession"), (args.tribunal_considerations, TRIBUNAL_JOBS, "_tribunal_considerations"), (args.termination_orders, ORDER_JOBS, "_termination_orders"), (args.notice_procedure, PROCEDURE_JOBS, "_notice_procedure"), (args.mortgagees, MORTGAGEE_JOBS, "_mortgagees"), (args.tenant_applications, TENANT_APPLICATION_JOBS, "_tenant_applications"), (args.tenant_remedies, TENANT_REMEDY_JOBS, "_tenant_remedies"), (args.termination_applications, TERMINATION_APPLICATION_JOBS, "_termination_applications"), (args.notice_grounds, NOTICE_GROUNDS_JOBS, "_notice_grounds"), (args.tenancy_ending, TENANCY_ENDING_JOBS, "_tenancy_ending"), (args.house_rules, ROOMING_HOUSE_RULE_JOBS, "_house_rules"), (args.room_entry, ROOM_ENTRY_JOBS, "_room_entry"), (args.rooming_pets, ROOMING_PET_JOBS, "_rooming_pets"), (args.rooming_obligations, ROOMING_OBLIGATIONS_JOBS, "_rooming_obligations"), (args.replacement, REPLACEMENT_JOBS, "_replacement"), (args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.compensation, COMPENSATION_JOBS, "_compensation"), (args.possession, POSSESSION_JOBS, "_possession"), (args.tribunal_considerations, TRIBUNAL_JOBS, "_tribunal_considerations"), (args.termination_orders, ORDER_JOBS, "_termination_orders"), (args.notice_procedure, PROCEDURE_JOBS, "_notice_procedure"), (args.mortgagees, MORTGAGEE_JOBS, "_mortgagees"), (args.tenant_applications, TENANT_APPLICATION_JOBS, "_tenant_applications"), (args.tenant_remedies, TENANT_REMEDY_JOBS, "_tenant_remedies"), (args.termination_applications, TERMINATION_APPLICATION_JOBS, "_termination_applications"), (args.notice_grounds, NOTICE_GROUNDS_JOBS, "_notice_grounds"), (args.tenancy_ending, TENANCY_ENDING_JOBS, "_tenancy_ending"), (args.house_rules, ROOMING_HOUSE_RULE_JOBS, "_house_rules"), (args.room_entry, ROOM_ENTRY_JOBS, "_room_entry"), (args.rooming_pets, ROOMING_PET_JOBS, "_rooming_pets"), (args.rooming_obligations, ROOMING_OBLIGATIONS_JOBS, "_rooming_obligations"), (args.replacement, REPLACEMENT_JOBS, "_replacement"), (args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],

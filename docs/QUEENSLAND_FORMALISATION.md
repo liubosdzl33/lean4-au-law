@@ -576,3 +576,23 @@ and 31.33 seconds of model-call time. Section 353 lacks the facts needed for
 comparison. Sections 355, 356 and 357 differ on some assignments. The section
 355 indicators can support reasonable belief without themselves deeming
 abandonment. Dates and valid-notice findings are supplied.
+
+
+## Tenancy compensation
+
+[TenancyCompensation.lean](../LeanAuLaw/Queensland/TenancyCompensation.lean)
+covers selected rules in sections 357A–362. It checks reletting cost bands,
+rent-gap caps, review deadlines and mitigation. Monetary inputs use the same
+integer unit. Calendar classifications, the rent for each period and statutory
+exceptions are supplied. A cap does not establish an award.
+
+Run `python3 tools/draft_queensland.py --source tenancies --compensation`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_compensation --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_compensation_comparisons.json).
+
+Qwen3 8B recorded 11 attempts, 11,401 prompt tokens, 2,038 generated tokens
+and 25.31 seconds of model-call time. Section 357A was recovered from a saved
+candidate by normalizing an uppercase identifier. Section 358 differed on
+one assignment under the stated handover assumption. The remaining comparisons
+agreed on their restricted domains.

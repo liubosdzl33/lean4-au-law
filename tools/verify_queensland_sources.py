@@ -459,6 +459,19 @@ _rooming["pairs"].extend(zip(
     ["351", "352", "354", "356", "357", "357A"],
 ))
 
+_rooming["headings"].update({
+    "358": "Tenant remaining in possession",
+    "359": "Compensation on abandonment termination notice",
+    "360": "Compensation on termination by tribunal",
+    "361": "Review of abandonment order",
+    "362": "Duty to mitigate loss or expense",
+    "363": "Goods left on premises",
+})
+_rooming["pairs"].extend(zip(
+    ["357A", "358", "359", "360", "361", "362"],
+    ["358", "359", "360", "361", "362", "363"],
+))
+
 
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)

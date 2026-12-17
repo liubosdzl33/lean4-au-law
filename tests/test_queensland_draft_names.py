@@ -23,6 +23,19 @@ class QueenslandDraftNameTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             normalize_candidate_name({"name": "Invalid Name"}, "../118")
 
+    def test_input_case_repair_preserves_literals(self):
+        original = {"name": "void_term", "inputs": ["term_meets_357A"],
+                    "any_of": [[{"input": "term_meets_357A", "value": False}]]}
+        repaired, audit = normalize_candidate_name(original, "357A")
+        self.assertEqual(audit["input_renames"], {"term_meets_357A": "term_meets_357a"})
+        self.assertEqual(repaired["any_of"][0][0]["input"], "term_meets_357a")
+        self.assertEqual(original["inputs"], ["term_meets_357A"])
+
+    def test_case_collision_is_not_normalized(self):
+        original = {"name": "test_gate", "inputs": ["notice_Given", "notice_given"],
+                    "any_of": [[{"input": "notice_Given", "value": True}]]}
+        self.assertEqual(normalize_candidate_name(original, "357A"), (original, {}))
+
     def test_long_input_repair_preserves_literals_and_original(self):
         name = "lessor_response_does_not_comply_with_subsection_3"
         original = {"name": "approval_gate", "meaning": "True when the response is noncompliant",

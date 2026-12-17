@@ -3721,3 +3721,13 @@ in drafts for sections 355, 356 and 357. Section 353 lacks the relevant
 recovery findings. The model shows that deemed abandonment and a later
 dispute route can coexist. These draft differences do not establish a
 statutory conflict.
+
+
+## Queensland tenancy compensation
+
+The [compensation model](../LeanAuLaw/Queensland/TenancyCompensation.lean)
+checks selected rules in sections 357A–362. Lean checks the reletting bands,
+rent-gap caps, review deadline and mitigation bound. The
+[restricted comparisons](qld_compensation_comparisons.json) find one differing
+assignment for section 358 under the stated handover assumption. The draft
+difference does not establish a conflict between statutory provisions.

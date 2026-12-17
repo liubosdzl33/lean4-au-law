@@ -1,0 +1,702 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "357A": "When is a reletting-cost term void under subsection 357A(2)(a)?",
+      "358": "When is the lessor entitled to compensation for a tenant remaining in possession?",
+      "359": "When may a lessor apply for compensation after an abandonment notice?",
+      "360": "When may the tribunal order compensation after an abandonment declaration?",
+      "361": "When may a former tenant apply for review of an abandonment order?",
+      "362": "When does the mitigation duty apply to the tenant?"
+    }
+  },
+  "drafts": {
+    "357A": {
+      "binding": {
+        "section": "357A",
+        "text_sha256": "aec4c1f53c80bc39da3683923abb2f4ae1bcbc78612269b334468a4c367fee5a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2639.83,
+            "prompt_sha256": "6a14179c36ae43a80c39711e85badf1d9724c7ecc6011be5c163aca07988cffa",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1284,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 141092739
+          },
+          "candidate": {
+            "name": "reletting_cost_term_void",
+            "meaning": "true means the term is void under subsection 357A(2)(a) when it does not comply with subsection (1)",
+            "inputs": [
+              "term_complies_with_357A_1",
+              "term_void_if_non_compliant"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "term_complies_with_357A_1",
+                  "value": false
+                },
+                {
+                  "input": "term_void_if_non_compliant",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L13, L14",
+            "limitations": [
+              "the exact calculation of reletting costs is not modeled",
+              "the conditions for compliance with subsection (1) are not fully detailed",
+              "the application of subsection (2)(b) is not modeled"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2213.15,
+            "prompt_sha256": "6b35d2d4b801d5cf1ad41cef51cc79e42391f81247876da4ed6fb6230c041c4a",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1499,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 132891134
+          },
+          "candidate": {
+            "name": "reletting_cost_term_void",
+            "meaning": "true means the term is void under subsection 357A(2)(a) when it does not comply with subsection (1)",
+            "inputs": [
+              "term_complies_with_357A_1"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "term_complies_with_357A_1",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L13",
+            "limitations": [
+              "the exact calculation of reletting costs is not modeled",
+              "the conditions for compliance with subsection (1) are not fully detailed",
+              "the application of subsection (2)(b) is not modeled"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2947.3,
+            "prompt_sha256": "5bf20f2a8e4ec9844a8cd512142979531c8318d423641564d86eb51c98855b96",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1471,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 239,
+            "load_duration_ns": 130170276
+          },
+          "candidate": {
+            "name": "reletting_cost_term_void",
+            "meaning": "true means the term is void under subsection 357A(2)(a) when it does not comply with subsection (1)",
+            "inputs": [
+              "term_complies_with_357A_1",
+              "term_applies_to_fixed_term",
+              "term_liability_only_if_terminated_improperly",
+              "term_liability_limited_to_costs"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "term_complies_with_357A_1",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "term_applies_to_fixed_term",
+                  "value": true
+                },
+                {
+                  "input": "term_liability_only_if_terminated_improperly",
+                  "value": true
+                },
+                {
+                  "input": "term_liability_limited_to_costs",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L13, L14, L15, L16, L17",
+            "limitations": [
+              "the exact calculation of reletting costs is not modeled",
+              "the conditions for compliance with subsection (1) are not fully detailed",
+              "the application of subsection (2)(b) is not modeled"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1622.18,
+            "prompt_sha256": "939b2d2eb52ad9af8ae1c9e13bf71dd246c526e00f627204f3e1d29ebd28f3df",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1593,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 141,
+            "load_duration_ns": 136039944
+          },
+          "candidate": {
+            "name": "reletting_cost_term_void",
+            "meaning": "true means the term is void under subsection 357A(2)(a) when it does not comply with subsection (1)",
+            "inputs": [
+              "term_complies_with_357A_1"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "term_complies_with_357A_1",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L13",
+            "limitations": [
+              "the exact conditions for compliance with subsection (1) are not fully detailed",
+              "the application of subsection (2)(b) is not modeled",
+              "the calculation of reletting costs is not modeled"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2863.48,
+            "prompt_sha256": "747f6f9733b9e3ddbc424e6bd66510826cb70e8eb340a06692202e06c2f99734",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1471,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 138682781
+          },
+          "candidate": {
+            "name": "reletting_cost_term_void",
+            "meaning": "true means the term is void under subsection 357A(2)(a) when it does not comply with subsection (1)",
+            "inputs": [
+              "term_complies_with_357A_1",
+              "term_meets_all_conditions_in_357A_1"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "term_complies_with_357A_1",
+                  "value": false
+                },
+                {
+                  "input": "term_meets_all_conditions_in_357A_1",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L13",
+            "limitations": [
+              "the exact conditions for compliance with subsection (1) are not fully detailed",
+              "the application of subsection (2)(b) is not modeled",
+              "the calculation of reletting costs is not modeled"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1627.63,
+            "prompt_sha256": "c1bdd49619960e969eb8e533917442a667007252313e0c96515e6ebcf2cbb53a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1509,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 142372423
+          },
+          "candidate": {
+            "name": "reletting_cost_term_void",
+            "meaning": "true means the term is void under subsection 357A(2)(a) when it does not comply with subsection (1)",
+            "inputs": [
+              "term_complies_with_357A_1"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "term_complies_with_357A_1",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L13",
+            "limitations": [
+              "the exact conditions for compliance with subsection (1) are not fully detailed",
+              "the application of subsection (2)(b) is not modeled",
+              "the calculation of reletting costs is not modeled"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers",
+          "input_renames": {
+            "term_complies_with_357A_1": "term_complies_with_357a_1"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reletting_cost_term_void",
+        "meaning": "true means the term is void under subsection 357A(2)(a) when it does not comply with subsection (1)",
+        "inputs": [
+          "term_complies_with_357a_1"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_complies_with_357a_1",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L13",
+        "limitations": [
+          "the exact conditions for compliance with subsection (1) are not fully detailed",
+          "the application of subsection (2)(b) is not modeled",
+          "the calculation of reletting costs is not modeled"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "term_complies_with_357a_1"
+        }
+      },
+      "evidence": {
+        "start": 748,
+        "end": 827,
+        "sha256": "8e898edb238750a97701c05ebb36b37c5a381643c582d3bc84a5f1069e11462f",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reletting_cost_term_void (arg_term_complies_with_357a_1 : Bool) : Bool :=\n  (!arg_term_complies_with_357a_1)\ntheorem candidate_reletting_cost_term_void_has_true_case : candidate_reletting_cost_term_void false = true := by decide\ntheorem candidate_reletting_cost_term_void_has_false_case : candidate_reletting_cost_term_void true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "recovered_from_attempt": 5
+    },
+    "358": {
+      "binding": {
+        "section": "358",
+        "text_sha256": "e4269ab7c3aca27fd25a534d460567aab9d231d0741f4abaeff96ba39e546350"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1844.41,
+            "prompt_sha256": "7da22b313320f208cd52a995e3064d70e9d6ec72f4153b3c9fb716721584488b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 528,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 129783261
+          }
+        }
+      ],
+      "candidate": {
+        "name": "compensation_entitled",
+        "meaning": "true means the lessor is entitled to compensation for any loss or expense incurred by the failure of the tenant to hand over vacant possession",
+        "inputs": [
+          "notice_given",
+          "termination_order_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "termination_order_made",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "termination_order_made",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L5, L6",
+        "limitations": [
+          "the tenant must remain in possession after termination",
+          "the compensation is only for loss or expense incurred by the failure"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "termination_order_made"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "termination_order_made"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 40,
+        "end": 358,
+        "sha256": "c3d90b081a6e13a07116ce29164d62bdd615dfbbb7841720286733c85f75855d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_compensation_entitled (arg_notice_given arg_termination_order_made : Bool) : Bool :=\n  ((arg_notice_given && arg_termination_order_made) || (arg_notice_given && arg_termination_order_made))\ntheorem candidate_compensation_entitled_has_true_case : candidate_compensation_entitled true true = true := by decide\ntheorem candidate_compensation_entitled_has_false_case : candidate_compensation_entitled false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "359": {
+      "binding": {
+        "section": "359",
+        "text_sha256": "1f4e43b36971d29a23d1a9a5e36fc65f8d149ec730c41996ebf17169d69576bf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1799.09,
+            "prompt_sha256": "1f3c2c356e11b882427bee9eaf5bf60538c443aa2c70407cf921ecbf001b7efc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 131366734
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_lessor_apply_for_compensation",
+        "meaning": "true means the lessor may apply to a tribunal for an order for compensation",
+        "inputs": [
+          "agreement_terminated_by_abandonment_notice"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_terminated_by_abandonment_notice",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4",
+        "limitations": [
+          "does not model the conditions under which the tribunal may make an order",
+          "does not model the definition of 'abandonment termination notice'",
+          "does not model the tribunal's discretion in determining compensation"
+        ]
+      },
+      "formula": {
+        "var": "agreement_terminated_by_abandonment_notice"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 253,
+        "sha256": "d4a465b1162f4d4c81d4d058b46aa5ae793a6505e2634ae78330dce4c66d2edc",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_lessor_apply_for_compensation (arg_agreement_terminated_by_abandonment_notice : Bool) : Bool :=\n  arg_agreement_terminated_by_abandonment_notice\ntheorem candidate_can_lessor_apply_for_compensation_has_true_case : candidate_can_lessor_apply_for_compensation true = true := by decide\ntheorem candidate_can_lessor_apply_for_compensation_has_false_case : candidate_can_lessor_apply_for_compensation false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "360": {
+      "binding": {
+        "section": "360",
+        "text_sha256": "f20c0aa852c8933e578f96d5247509145e39a6a0d3f5fff8d95b70199868f7b7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1727.12,
+            "prompt_sha256": "1c5d9203d2c1c7e5b63738717d4981e3cdc7f973bc86c105f64486deaa8ff14e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 435,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 147,
+            "load_duration_ns": 129255195
+          }
+        }
+      ],
+      "candidate": {
+        "name": "compensation_order_possible",
+        "meaning": "true means the tribunal may make a compensation order after an abandonment declaration",
+        "inputs": [
+          "abandonment_declaration_made",
+          "tribunal_or_registrar_makes_order"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "abandonment_declaration_made",
+              "value": true
+            },
+            {
+              "input": "tribunal_or_registrar_makes_order",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L5, L11",
+        "limitations": [
+          "the amount must be considered appropriate by the tribunal",
+          "the compensation applies to loss or expense incurred by the lessor"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "abandonment_declaration_made"
+          },
+          {
+            "var": "tribunal_or_registrar_makes_order"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 49,
+        "end": 675,
+        "sha256": "03bfdd86b82abd4a3bda163b4bebe02070c1162976623144f6698a88e05f2fd3",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_compensation_order_possible (arg_abandonment_declaration_made arg_tribunal_or_registrar_makes_order : Bool) : Bool :=\n  (arg_abandonment_declaration_made && arg_tribunal_or_registrar_makes_order)\ntheorem candidate_compensation_order_possible_has_true_case : candidate_compensation_order_possible true true = true := by decide\ntheorem candidate_compensation_order_possible_has_false_case : candidate_compensation_order_possible false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "361": {
+      "binding": {
+        "section": "361",
+        "text_sha256": "075f244dd9e830fb6a7aa4c8dd1039e6e2719c0fc1b28b231b35b96b4df49a2b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3622.34,
+            "prompt_sha256": "097fc452f005bc369a1d61539521464946af6da240bd04d08e51a2c7b6b55bc5",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 543,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 276,
+            "load_duration_ns": 130602744
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_review",
+        "meaning": "true means the former tenant is eligible to apply for a review of the abandonment order",
+        "inputs": [
+          "is_former_tenant",
+          "is_dissatisfied_with_decision",
+          "decision_was_by_tribunal_or_registrar",
+          "abandonment_day_was_stated",
+          "application_made_within_28_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_former_tenant",
+              "value": true
+            },
+            {
+              "input": "is_dissatisfied_with_decision",
+              "value": true
+            },
+            {
+              "input": "decision_was_by_tribunal_or_registrar",
+              "value": true
+            },
+            {
+              "input": "abandonment_day_was_stated",
+              "value": true
+            },
+            {
+              "input": "application_made_within_28_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L5, L6",
+        "limitations": [
+          "the tribunal's satisfaction under L11 is not modeled",
+          "the compensation order under L14 is not modeled",
+          "the rehearing process under L8 is not modeled",
+          "the original jurisdiction under L10 is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_former_tenant"
+          },
+          {
+            "var": "is_dissatisfied_with_decision"
+          },
+          {
+            "var": "decision_was_by_tribunal_or_registrar"
+          },
+          {
+            "var": "abandonment_day_was_stated"
+          },
+          {
+            "var": "application_made_within_28_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 39,
+        "end": 381,
+        "sha256": "9f92c8484c70b0d6da45864a1bc6307669611c82a08910e64fd036725d559d16",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_review (arg_is_former_tenant arg_is_dissatisfied_with_decision arg_decision_was_by_tribunal_or_registrar arg_abandonment_day_was_stated arg_application_made_within_28_days : Bool) : Bool :=\n  (arg_is_former_tenant && arg_is_dissatisfied_with_decision && arg_decision_was_by_tribunal_or_registrar && arg_abandonment_day_was_stated && arg_application_made_within_28_days)\ntheorem candidate_may_apply_for_review_has_true_case : candidate_may_apply_for_review true true true true true = true := by decide\ntheorem candidate_may_apply_for_review_has_false_case : candidate_may_apply_for_review false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "362": {
+      "binding": {
+        "section": "362",
+        "text_sha256": "9bfdb5e5f0cb01234e52d0b0cf27c2229944f7caa635bd9e62fd840e81d494b7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2400.21,
+            "prompt_sha256": "8dc1afbde6e57bfa78510a89d88bef99173e0b9a8466d378e1173aa3d9665698",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 668,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 132391030
+          },
+          "input_renames": {
+            "contention_of_non_abandonment_or_later_abandonment": "contention_of_non_abandonment_or_later__d25c0edf"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "mitigation_duty_applies_to_tenant",
+        "meaning": "true means the tenant incurs loss or expense because of an order declaring abandonment and contends the premises were not abandoned or were only abandoned later",
+        "inputs": [
+          "order_made_by_tribunal_or_registrar",
+          "contention_of_non_abandonment_or_later__d25c0edf"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "order_made_by_tribunal_or_registrar",
+              "value": true
+            },
+            {
+              "input": "contention_of_non_abandonment_or_later__d25c0edf",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15, L18",
+        "limitations": [
+          "does not model the nature of the loss or expense",
+          "does not model the tribunal's determination process",
+          "does not model the reasonableness of mitigation steps"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "order_made_by_tribunal_or_registrar"
+          },
+          {
+            "var": "contention_of_non_abandonment_or_later__d25c0edf"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 949,
+        "end": 1231,
+        "sha256": "819d8862a4e1711abb4b84970bdef3331d64dfba41be32e3e47a26d19f2129c9",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L15",
+          "L18"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_mitigation_duty_applies_to_tenant (arg_order_made_by_tribunal_or_registrar arg_contention_of_non_abandonment_or_later__d25c0edf : Bool) : Bool :=\n  (arg_order_made_by_tribunal_or_registrar && arg_contention_of_non_abandonment_or_later__d25c0edf)\ntheorem candidate_mitigation_duty_applies_to_tenant_has_true_case : candidate_mitigation_duty_applies_to_tenant true true = true := by decide\ntheorem candidate_mitigation_duty_applies_to_tenant_has_false_case : candidate_mitigation_duty_applies_to_tenant false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

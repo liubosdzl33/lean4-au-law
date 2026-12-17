@@ -1,0 +1,54 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "358",
+  "provision_key": "v3:456d2b02fade98d2cf74b097ba1e38e698069a77fbf801a9277316fbca81394b",
+  "provision_sha256": "cdd87177801c7f9368f9e037e2e9df2a9414a76d5296e632541a55113d46980e",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "358": {
+      "start": 0,
+      "end": 422,
+      "sha256": "cdd87177801c7f9368f9e037e2e9df2a9414a76d5296e632541a55113d46980e"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_sham_dismissal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "employee",
+        "particular_work",
+        "dismiss_or_threat",
+        "purpose_engage_contractor",
+        "same_work_services_contract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employee"
+          },
+          {
+            "var": "particular_work"
+          },
+          {
+            "var": "dismiss_or_threat"
+          },
+          {
+            "var": "purpose_engage_contractor"
+          },
+          {
+            "var": "same_work_services_contract"
+          }
+        ]
+      },
+      "review_note": "The employee performs particular work for the employer. Dismissal or threat must be in order to engage the individual as an independent contractor for the same or substantially the same work under a contract for services.",
+      "passage_ids": [
+        "358"
+      ]
+    }
+  ]
+}

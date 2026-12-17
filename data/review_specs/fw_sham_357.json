@@ -1,0 +1,114 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "357",
+  "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+  "provision_sha256": "fc5b1b9315228d49db178b23027ab60feafb96c4bb3d9f17044282582e03c76c",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "357(1)": {
+      "start": 70,
+      "end": 472,
+      "sha256": "04e81344e8311e1fe893ce7a1435d598864655b810065a655fc3ad233222640c"
+    },
+    "357(2)": {
+      "start": 473,
+      "end": 649,
+      "sha256": "ef234fad943038d180671a90b114be84b8b40eb9ed3106fdb74af1108787b86b"
+    },
+    "357(3)": {
+      "start": 650,
+      "end": 883,
+      "sha256": "a44944ffa5a263231ed2d042d4c7e19b5391d04696122950e61cc279ae1ea825"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_sham_representation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employs_or_proposes",
+        "individual_employment_contract",
+        "represents_to_individual",
+        "services_independent_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employs_or_proposes"
+          },
+          {
+            "var": "individual_employment_contract"
+          },
+          {
+            "var": "represents_to_individual"
+          },
+          {
+            "var": "services_independent_work"
+          }
+        ]
+      },
+      "review_note": "The employer represents to the individual that the actual or proposed employment contract is a contract for services for independent contractor work.",
+      "passage_ids": [
+        "357(1)"
+      ]
+    },
+    {
+      "id": "fw_sham_belief_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employer_proves",
+        "belief_at_representation",
+        "belief_services",
+        "reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_proves"
+          },
+          {
+            "var": "belief_at_representation"
+          },
+          {
+            "var": "belief_services"
+          },
+          {
+            "var": "reasonable"
+          }
+        ]
+      },
+      "review_note": "The employer must prove a reasonable belief at the time of representation that the contract was for services.",
+      "passage_ids": [
+        "357(2)"
+      ]
+    },
+    {
+      "id": "fw_sham_mandatory_considerations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "size_considered",
+        "nature_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "size_considered"
+          },
+          {
+            "var": "nature_considered"
+          }
+        ]
+      },
+      "review_note": "Size and nature must be considered when assessing reasonableness. Other relevant matters may be considered.",
+      "passage_ids": [
+        "357(3)"
+      ]
+    }
+  ]
+}

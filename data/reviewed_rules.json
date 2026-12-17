@@ -417,9 +417,9 @@
         "otherHasExercisedOrNotExercisedRight",
         "otherProposesOrHasProposedForOrAgainstExerciseRight",
         "actionToPreventExercise",
-        "thirdPartyHasOrHasNotExercisedForOtherOrClassBenefit"
+        "thirdPartyExercisedOrProposedForOtherOrClassBenefit"
       ],
-      "review_note": "Models both subsections as adverse action plus any enumerated workplace-right ground; the meaning of adverse action and workplace right remains outside the rule."
+      "review_note": "Models adverse action and the enumerated workplace-right grounds in 340(1) and (2). The third party must have exercised, proposed or previously proposed exercise for the relevant benefit. Legal classifications and causation remain supplied."
     },
     {
       "id": "fair_work_act_section_345_misrepresentation",
@@ -122500,6 +122500,380 @@
       "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (4)"
+    },
+    {
+      "id": "fw_sham_no_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term of a workplace instrument, agreement or arrangement has no effect to the extent it is objectionable, whether the agreement or arrangement is written or unwritten.",
+      "boolean_inputs": [
+        "in_scope",
+        "objectionable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_scope"
+          },
+          {
+            "var": "objectionable"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "356",
+      "provision_key": "v3:e00a92428d25f3a8b6ea2e54fc9839ce1924636475cc311958b0deccb366c2ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "be303fa63602aaafa45870513499856c33d6358fc4d31c148466e7a4cbe4a84b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 356 Objectionable terms"
+    },
+    {
+      "id": "fw_sham_representation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer represents to the individual that the actual or proposed employment contract is a contract for services for independent contractor work.",
+      "boolean_inputs": [
+        "employs_or_proposes",
+        "individual_employment_contract",
+        "represents_to_individual",
+        "services_independent_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employs_or_proposes"
+          },
+          {
+            "var": "individual_employment_contract"
+          },
+          {
+            "var": "represents_to_individual"
+          },
+          {
+            "var": "services_independent_work"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "357",
+      "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc5b1b9315228d49db178b23027ab60feafb96c4bb3d9f17044282582e03c76c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 357 Misrepresenting employment as independent contracting arrangement / subsection (1)"
+    },
+    {
+      "id": "fw_sham_belief_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer must prove a reasonable belief at the time of representation that the contract was for services.",
+      "boolean_inputs": [
+        "employer_proves",
+        "belief_at_representation",
+        "belief_services",
+        "reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_proves"
+          },
+          {
+            "var": "belief_at_representation"
+          },
+          {
+            "var": "belief_services"
+          },
+          {
+            "var": "reasonable"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "357",
+      "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc5b1b9315228d49db178b23027ab60feafb96c4bb3d9f17044282582e03c76c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 357 Misrepresenting employment as independent contracting arrangement / subsection (2)"
+    },
+    {
+      "id": "fw_sham_mandatory_considerations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Size and nature must be considered when assessing reasonableness. Other relevant matters may be considered.",
+      "boolean_inputs": [
+        "size_considered",
+        "nature_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "size_considered"
+          },
+          {
+            "var": "nature_considered"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "357",
+      "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc5b1b9315228d49db178b23027ab60feafb96c4bb3d9f17044282582e03c76c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 357 Misrepresenting employment as independent contracting arrangement / subsection (3)"
+    },
+    {
+      "id": "fw_sham_dismissal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employee performs particular work for the employer. Dismissal or threat must be in order to engage the individual as an independent contractor for the same or substantially the same work under a contract for services.",
+      "boolean_inputs": [
+        "employee",
+        "particular_work",
+        "dismiss_or_threat",
+        "purpose_engage_contractor",
+        "same_work_services_contract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employee"
+          },
+          {
+            "var": "particular_work"
+          },
+          {
+            "var": "dismiss_or_threat"
+          },
+          {
+            "var": "purpose_engage_contractor"
+          },
+          {
+            "var": "same_work_services_contract"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "358",
+      "provision_key": "v3:456d2b02fade98d2cf74b097ba1e38e698069a77fbf801a9277316fbca81394b",
+      "extractor_version": 5,
+      "excerpt_sha256": "cdd87177801c7f9368f9e037e2e9df2a9414a76d5296e632541a55113d46980e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 358 Dismissing to engage as independent contractor"
+    },
+    {
+      "id": "fw_sham_false_statement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer currently or previously employed the individual for particular work and knowingly makes a false statement to persuade or influence entry into a services contract for the same or substantially the same work as an independent contractor.",
+      "boolean_inputs": [
+        "employs_or_employed",
+        "particular_work",
+        "knowingly_false",
+        "purpose_persuade_or_influence",
+        "same_work_services_contract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employs_or_employed"
+          },
+          {
+            "var": "particular_work"
+          },
+          {
+            "var": "knowingly_false"
+          },
+          {
+            "var": "purpose_persuade_or_influence"
+          },
+          {
+            "var": "same_work_services_contract"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "359",
+      "provision_key": "v3:dd5e29191b774786a9845b3eaa77ea6f796a38eecaa89e1a91346b1917968944",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1e650ce942e353ef5087775b69fc911319e5ef2ff420cc59ac9384dfef983ae",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 359 Misrepresentation to engage as independent contractor"
+    },
+    {
+      "id": "fw_sham_reason_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For Part 3-1, the particular reason need only be included among the reasons for the action.",
+      "boolean_inputs": [
+        "reason_included"
+      ],
+      "formula": {
+        "var": "reason_included"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "360",
+      "provision_key": "v3:8d39a595155c91da6384db59d76131fb4cae840d53816ad14e5d6a645363c49c",
+      "extractor_version": 5,
+      "excerpt_sha256": "6556bea6301c7f203f2f03c604f04441e3141f64acdddaba2661e686c60f97dd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 360 Multiple reasons for action"
+    },
+    {
+      "id": "fw_sham_presumption_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An application alleging action for a particular reason or intent triggers the presumption where action for that reason or intent would contravene Part 3-1, subject to proof otherwise and subsection (2).",
+      "boolean_inputs": [
+        "application_allegation",
+        "contravenes_if_reason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_allegation"
+          },
+          {
+            "var": "contravenes_if_reason"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "361",
+      "provision_key": "v3:eff0378a5c8e401430da306a6924ddf24f5a17af59bffeb36a6848de1596afc5",
+      "extractor_version": 5,
+      "excerpt_sha256": "0bf847112daea7fc3785a4f893ee571af35cd5ec32ecc6b36e29ad73f21b7a09",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 361 Reason for action to be presumed unless proved otherwise / subsection (1)"
+    },
+    {
+      "id": "fw_sham_presumption_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not apply in relation to orders for an interim injunction.",
+      "boolean_inputs": [
+        "interim_injunction_order"
+      ],
+      "formula": {
+        "var": "interim_injunction_order"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "361",
+      "provision_key": "v3:eff0378a5c8e401430da306a6924ddf24f5a17af59bffeb36a6848de1596afc5",
+      "extractor_version": 5,
+      "excerpt_sha256": "0bf847112daea7fc3785a4f893ee571af35cd5ec32ecc6b36e29ad73f21b7a09",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 361 Reason for action to be presumed unless proved otherwise / subsection (2)"
+    },
+    {
+      "id": "fw_sham_objectionable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The objectionable term definition includes actual or purported requirements or permissions and their effects, concerning contravention of Part 3-1 or payment of a bargaining services fee. The passage is in the section 12 dictionary.",
+      "boolean_inputs": [
+        "requirement_effect",
+        "permission_effect",
+        "part_contravention",
+        "bargaining_fee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "requirement_effect"
+              },
+              {
+                "var": "permission_effect"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "part_contravention"
+              },
+              {
+                "var": "bargaining_fee"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "12",
+      "provision_key": "v3:274cc60b580fef2f74709fbd671f9cdba1a8715149ce06da4f1f6d4e4b315326",
+      "extractor_version": 5,
+      "excerpt_sha256": "d14f35d2f84bcd7c252f6fb17e5d1dd6eb49a5f9a301f390307604183a0de644",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 2 — The Dictionary / section 12 The Dictionary"
+    },
+    {
+      "id": "fw_reason_other_right",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 340(1)(a) covers the other person having a right, exercising or not exercising it, or proposing or having proposed to exercise or not exercise it. Causation is separate.",
+      "boolean_inputs": [
+        "has_right",
+        "exercised_or_not",
+        "proposed_exercise_or_nonexercise"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "has_right"
+          },
+          {
+            "var": "exercised_or_not"
+          },
+          {
+            "var": "proposed_exercise_or_nonexercise"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "340",
+      "provision_key": "v3:a18134929835fea7424bea63ad5fef78922611b4507959be6af94baf1682f8d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "73c65270de26371d94b86266a133e1e3b8ccb1f688cbd8ca56826536bfef6e16",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 340 Protection / subsection (1)"
+    },
+    {
+      "id": "fw_reason_prevent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 340(1)(b) concerns action to prevent exercise of the other person’s workplace right.",
+      "boolean_inputs": [
+        "prevent_exercise"
+      ],
+      "formula": {
+        "var": "prevent_exercise"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "340",
+      "provision_key": "v3:a18134929835fea7424bea63ad5fef78922611b4507959be6af94baf1682f8d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "73c65270de26371d94b86266a133e1e3b8ccb1f688cbd8ca56826536bfef6e16",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 340 Protection / subsection (1)"
+    },
+    {
+      "id": "fw_reason_third_party",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The third person has exercised, proposes or has proposed to exercise a workplace right for the second person’s benefit or a class to which they belong. Nonexercise is not listed in subsection (2).",
+      "boolean_inputs": [
+        "third_exercised_or_proposed",
+        "for_benefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "third_exercised_or_proposed"
+          },
+          {
+            "var": "for_benefit"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "340",
+      "provision_key": "v3:a18134929835fea7424bea63ad5fef78922611b4507959be6af94baf1682f8d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "73c65270de26371d94b86266a133e1e3b8ccb1f688cbd8ca56826536bfef6e16",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 340 Protection / subsection (2)"
     }
   ]
 }

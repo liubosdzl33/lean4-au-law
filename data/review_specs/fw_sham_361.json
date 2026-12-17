@@ -1,0 +1,62 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "361",
+  "provision_key": "v3:eff0378a5c8e401430da306a6924ddf24f5a17af59bffeb36a6848de1596afc5",
+  "provision_sha256": "0bf847112daea7fc3785a4f893ee571af35cd5ec32ecc6b36e29ad73f21b7a09",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "361(1)": {
+      "start": 61,
+      "end": 481,
+      "sha256": "b71a33a37d13b09fca3dce8ddb710683d077fb587bdfa1f58ad66ae0f93797b9"
+    },
+    "361(2)": {
+      "start": 482,
+      "end": 564,
+      "sha256": "52b57b1309aa4bf7202ec2341d846075e3f2088767c6a52ebb37fa24e4565cc0"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_sham_presumption_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "application_allegation",
+        "contravenes_if_reason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_allegation"
+          },
+          {
+            "var": "contravenes_if_reason"
+          }
+        ]
+      },
+      "review_note": "An application alleging action for a particular reason or intent triggers the presumption where action for that reason or intent would contravene Part 3-1, subject to proof otherwise and subsection (2).",
+      "passage_ids": [
+        "361(1)"
+      ]
+    },
+    {
+      "id": "fw_sham_presumption_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "interim_injunction_order"
+      ],
+      "formula": {
+        "var": "interim_injunction_order"
+      },
+      "review_note": "Subsection (1) does not apply in relation to orders for an interim injunction.",
+      "passage_ids": [
+        "361(2)"
+      ]
+    }
+  ]
+}

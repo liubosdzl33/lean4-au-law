@@ -36,9 +36,9 @@ the drafting and review stages can overlap.
 
 ## Formalisation coverage
 
-The [coverage audit](formalization_gap.json) matches 3,545 source-bound rules
-to 982 of 23,111 extracted headings across 18 pinned sources, about 4%.
-The remaining 22,129 headings have no matching rule in this audit. A matching
+The [coverage audit](formalization_gap.json) matches 3,558 source-bound rules
+to 989 of 23,111 extracted headings across 18 pinned sources, about 4%.
+The remaining 22,122 headings have no matching rule in this audit. A matching
 rule may cover only part of a heading. The heading audit and the segment queue
 use different units and source sets.
 

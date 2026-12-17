@@ -66,7 +66,8 @@ class DefinitionParagraphs(HTMLParser):
             self.active = False
 
 
-def index_definitions(text: str, paragraphs: list[tuple[str, str]]) -> list[dict]:
+def index_definitions(text: str, paragraphs: list[tuple[str, str]], *,
+                      only_term: str | None = None) -> list[dict]:
     """Bind publisher-marked paragraphs to exact lines in extracted provision text."""
     by_text = {}
     for term, paragraph in paragraphs:
@@ -86,7 +87,8 @@ def index_definitions(text: str, paragraphs: list[tuple[str, str]]) -> list[dict
         offset += len(line)
     if not starts:
         raise ValueError("no publisher-marked definitions matched")
-    if len({term for _, term in starts}) != len(starts):
+    selected = [term for _, term in starts if only_term is None or term == only_term]
+    if len(set(selected)) != len(selected):
         raise ValueError("duplicate definition terms in provision")
     result = []
     for i, (start, term) in enumerate(starts):
@@ -98,7 +100,7 @@ def index_definitions(text: str, paragraphs: list[tuple[str, str]]) -> list[dict
         while end > start and text[end - 1].isspace():
             end -= 1
         result.append({"term": term, "start": start, "end": end, "sha256": digest(text[start:end])})
-    return result
+    return [row for row in result if only_term is None or row["term"] == only_term]
 
 
 def build(manifest: dict, source_key: str, provision_key: str) -> dict:

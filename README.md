@@ -127,8 +127,8 @@ building and testing. To run drafting, see the
 
 ## Current scope
 
-The pinned-source audit currently matches **982 of 23,111 extracted
-heading candidates**, with **3,545** source-linked rule records. These
+The pinned-source audit currently matches **989 of 23,111 extracted
+heading candidates**, with **3,558** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
 conditions. National coverage is incomplete. The [WA statutory powers pilot](docs/WESTERN_AUSTRALIA_STATUTORY_POWERS.md) is tracked separately. The [Victorian models](docs/VICTORIA_FORMALISATION.md) and [Queensland models](docs/QUEENSLAND_FORMALISATION.md) are tracked separately. See the
@@ -142,6 +142,7 @@ conditions. National coverage is incomplete. The [WA statutory powers pilot](doc
 [Fair Work general protections](docs/FAIR_WORK_PROTECTIONS.md),
 [Fair Work adverse action](docs/FAIR_WORK_ADVERSE_ACTION.md),
 [Fair Work instrument coverage](docs/FAIR_WORK_INSTRUMENT_COVERAGE.md),
+[Fair Work sham contracting and reasons](docs/FAIR_WORK_SHAM_CONTRACTING.md),
 [completion estimate](reports/completion_estimate_20261217.md) and
 [logic report](reports/logic_conflict_report.md) for limits.
 

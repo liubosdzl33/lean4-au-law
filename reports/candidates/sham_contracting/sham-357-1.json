@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:30:10.408648+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "357",
+  "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 357 Misrepresenting employment as independent contracting arrangement",
+  "extractor_version": 5,
+  "provision_sha256": "fc5b1b9315228d49db178b23027ab60feafb96c4bb3d9f17044282582e03c76c",
+  "focus": "1",
+  "focus_span": {
+    "start": 70,
+    "end": 473,
+    "sha256": "0784c9e7be306a45f224cbf89096998f49d149ae0c43c30fd1070fc756bf7cdf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the employer representation prohibited by subsection 357(1).",
+  "usage": {
+    "elapsed_ms": 1864.81,
+    "prompt_sha256": "65cbd93ab21aa54753b3697a134c21571c89ce0acc2ccc25b10bbe7c89bcf334",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 403,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 172,
+    "load_duration_ns": 136094501
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1864.81,
+        "prompt_sha256": "65cbd93ab21aa54753b3697a134c21571c89ce0acc2ccc25b10bbe7c89bcf334",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 403,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 136094501
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "prohibited_employer_representation",
+    "meaning": "true means the employer represents the employment contract as an independent contracting arrangement",
+    "inputs": [
+      "contract_of_employment_exists",
+      "representation_as_independent_contractor",
+      "individual_is_employed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contract_of_employment_exists",
+          "value": true
+        },
+        {
+          "input": "representation_as_independent_contractor",
+          "value": true
+        },
+        {
+          "input": "individual_is_employed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does_not_model_intent_of_representation",
+      "does_not_model_consequences_of_prohibition",
+      "does_not_model_civil_remedy_provision"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "contract_of_employment_exists"
+      },
+      {
+        "var": "representation_as_independent_contractor"
+      },
+      {
+        "var": "individual_is_employed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 70,
+    "end": 404,
+    "sha256": "18ad8c7cc0a6ad13cae6bb6cfbfe30bcc205bccb74927f2dff600c6cc250a1b1"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

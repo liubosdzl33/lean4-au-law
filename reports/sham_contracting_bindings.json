@@ -1,0 +1,805 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/sham_definition/sham-definition.json",
+      "candidate_sha256": "e6f9da8da0f23f8287ce7cc3044a78f46c30babf032e00d3251f82e6e9a4d06c",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:274cc60b580fef2f74709fbd671f9cdba1a8715149ce06da4f1f6d4e4b315326",
+      "reviewed_rule": "fw_sham_objectionable",
+      "reviewed_formula_sha256": "75d1603419861b10219ca4abee89c8bc338d3ec98acb9bca9691dc28cad31466",
+      "assumptions": "Each flag denotes the corresponding requirement, permission or purported requirement for that object. The source also includes effects of requiring or permitting. This comparison covers the represented combinations.",
+      "assignments": 64,
+      "differences": 48,
+      "counterexamples": [
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": false,
+            "rf": false,
+            "pf": false,
+            "xf": true
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": true
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": false,
+            "part_contravention": false,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": false,
+            "rf": false,
+            "pf": true,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": true,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": false,
+            "permission_effect": true,
+            "part_contravention": false,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": false,
+            "rf": false,
+            "pf": true,
+            "xf": true
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": true,
+            "purport_bargaining_fee": true
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": true,
+            "part_contravention": false,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": false,
+            "rf": true,
+            "pf": false,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": true,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": false,
+            "part_contravention": false,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": false,
+            "rf": true,
+            "pf": false,
+            "xf": true
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": true,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": true
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": false,
+            "part_contravention": false,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": false,
+            "rf": true,
+            "pf": true,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": true,
+            "permit_bargaining_fee": true,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": true,
+            "part_contravention": false,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": true,
+            "rf": false,
+            "pf": false,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": true,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": false,
+            "part_contravention": true,
+            "bargaining_fee": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": true,
+            "rf": false,
+            "pf": false,
+            "xf": true
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": true,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": true
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": false,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": true,
+            "rf": false,
+            "pf": true,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": true,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": true,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": true,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": true,
+            "rf": false,
+            "pf": true,
+            "xf": true
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": true,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": true,
+            "purport_bargaining_fee": true
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": true,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": true,
+            "rf": true,
+            "pf": false,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": true,
+            "require_bargaining_fee": true,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": false,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": true,
+            "rf": true,
+            "pf": false,
+            "xf": true
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": true,
+            "require_bargaining_fee": true,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": true
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": false,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": false,
+            "xc": true,
+            "rf": true,
+            "pf": true,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": false,
+            "purport_contra_part3_1": true,
+            "require_bargaining_fee": true,
+            "permit_bargaining_fee": true,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": true,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": true,
+            "xc": false,
+            "rf": false,
+            "pf": false,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": true,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": false,
+            "permission_effect": true,
+            "part_contravention": true,
+            "bargaining_fee": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": true,
+            "xc": false,
+            "rf": false,
+            "pf": false,
+            "xf": true
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": true,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": true
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": true,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": true,
+            "xc": false,
+            "rf": false,
+            "pf": true,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": true,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": true,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": false,
+            "permission_effect": true,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": true,
+            "xc": false,
+            "rf": false,
+            "pf": true,
+            "xf": true
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": true,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": false,
+            "permit_bargaining_fee": true,
+            "purport_bargaining_fee": true
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": true,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": true,
+            "xc": false,
+            "rf": true,
+            "pf": false,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": true,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": true,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": true,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": true,
+            "xc": false,
+            "rf": true,
+            "pf": false,
+            "xf": true
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": true,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": true,
+            "permit_bargaining_fee": false,
+            "purport_bargaining_fee": true
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": true,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "rc": false,
+            "pc": true,
+            "xc": false,
+            "rf": true,
+            "pf": true,
+            "xf": false
+          },
+          "candidate_inputs": {
+            "require_contra_part3_1": false,
+            "permit_contra_part3_1": true,
+            "purport_contra_part3_1": false,
+            "require_bargaining_fee": true,
+            "permit_bargaining_fee": true,
+            "purport_bargaining_fee": false
+          },
+          "reviewed_inputs": {
+            "requirement_effect": true,
+            "permission_effect": true,
+            "part_contravention": true,
+            "bargaining_fee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-356.json",
+      "candidate_sha256": "46d5047b04b9bada1aae690b2307ebfca8d36671fda0252acd6035b87aebaeff",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:e00a92428d25f3a8b6ea2e54fc9839ce1924636475cc311958b0deccb366c2ba",
+      "reviewed_rule": "fw_sham_no_effect",
+      "reviewed_formula_sha256": "cc21f66265dda26800dbdcebbcb1474e5242259eac3c3e6ed0952ae80d7ffc22",
+      "assumptions": "Assumes a term of a covered instrument, agreement or arrangement and evaluates its objectionable extent.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-357-1.json",
+      "candidate_sha256": "fb9a0b8011a22f4e8f3b52aa638aceb17bbe5e5b9a27f089f3ef0be2dd5ba739",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+      "reviewed_rule": "fw_sham_representation",
+      "reviewed_formula_sha256": "ec1f6ddad90a6269ccc3fafe3232028cbe4a6c5ecb0b0826957ceb9b3145eeda",
+      "assumptions": "Restricts to an existing employment contract and a representation to the individual about a services contract. The candidate does not cover proposed employment.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-357-2.json",
+      "candidate_sha256": "68a5d8328996f3323905d3525cec73b934b9ae82307563144f82718cac77cafe",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+      "reviewed_rule": "fw_sham_belief_exception",
+      "reviewed_formula_sha256": "9adb2bc204da57e2079e834683109071e872a46701c5cbce7fec2f05c20acbe1",
+      "assumptions": "Compares the exception where a representation was made. Treats services as the content of the belief. The candidate has no explicit timing condition.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "representation": false,
+            "proof": true,
+            "reasonable": true,
+            "services": true,
+            "atTime": true
+          },
+          "candidate_inputs": {
+            "representation_made": false,
+            "employer_proves": true,
+            "reasonable_belief": true,
+            "contract_for_services": true
+          },
+          "reviewed_inputs": {
+            "employer_proves": true,
+            "belief_at_representation": true,
+            "belief_services": true,
+            "reasonable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "representation": true,
+            "proof": true,
+            "reasonable": true,
+            "services": true,
+            "atTime": false
+          },
+          "candidate_inputs": {
+            "representation_made": true,
+            "employer_proves": true,
+            "reasonable_belief": true,
+            "contract_for_services": true
+          },
+          "reviewed_inputs": {
+            "employer_proves": true,
+            "belief_at_representation": false,
+            "belief_services": true,
+            "reasonable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-357-3.json",
+      "candidate_sha256": "8808bbb4a4bdb783a58c1ed3d1f9a0e5b9ae6606c8f7e998ccb5390e37b6b474",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+      "reviewed_rule": "fw_sham_mandatory_considerations",
+      "reviewed_formula_sha256": "c3a302cffee4339575d0dee42de9760fdfae2ac63a4f27d916d0b4a9379d400a",
+      "assumptions": "Interprets candidate flags as matters considered in the assessment. Other relevant matters are discretionary and cannot replace size and nature.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "size": false,
+            "nature": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "size_of_enterprise": false,
+            "nature_of_enterprise": false,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "size_considered": false,
+            "nature_considered": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "size": false,
+            "nature": true,
+            "other": true
+          },
+          "candidate_inputs": {
+            "size_of_enterprise": false,
+            "nature_of_enterprise": true,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "size_considered": false,
+            "nature_considered": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "size": true,
+            "nature": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "size_of_enterprise": true,
+            "nature_of_enterprise": false,
+            "other_relevant_matters": true
+          },
+          "reviewed_inputs": {
+            "size_considered": true,
+            "nature_considered": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-358.json",
+      "candidate_sha256": "69552b0f8d7581099e36316d64f277458a4739794648915131add2622a59b875",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:456d2b02fade98d2cf74b097ba1e38e698069a77fbf801a9277316fbca81394b",
+      "reviewed_rule": "fw_sham_dismissal",
+      "reviewed_formula_sha256": "38e32c8e9e2522005a25db9241261514287675ba5c6dfcc106230903436a2eca",
+      "assumptions": "Assumes the draft engagement label means the purpose of engagement under a services contract, and the draft is restricted to a dismissal or threat. The candidate omits an explicit dismissal or threat.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "employee": true,
+            "work": true,
+            "dismiss": false,
+            "purpose": true,
+            "same": true
+          },
+          "candidate_inputs": {
+            "is_employee_of_employer": true,
+            "performs_particular_work_for_employer": true,
+            "engages_as_independent_contractor_for_same_work": true
+          },
+          "reviewed_inputs": {
+            "employee": true,
+            "particular_work": true,
+            "dismiss_or_threat": false,
+            "purpose_engage_contractor": true,
+            "same_work_services_contract": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-359.json",
+      "candidate_sha256": "2df05870505a150900e1eb08777ba2d629c19eadee820a07e21aaa8cd06da879",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:dd5e29191b774786a9845b3eaa77ea6f796a38eecaa89e1a91346b1917968944",
+      "reviewed_rule": "fw_sham_false_statement",
+      "reviewed_formula_sha256": "9086b501942e99d828aca6d0156fb8d46c748426042375221335a3611514097c",
+      "assumptions": "Assumes a statement by the current or former employer about the particular work. The work finding includes substantially the same work.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-360.json",
+      "candidate_sha256": "d40344793bba80f4c6aab2b478ae5cd1f48d3af2f3450d697846be93e189e415",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:8d39a595155c91da6384db59d76131fb4cae840d53816ad14e5d6a645363c49c",
+      "reviewed_rule": "fw_sham_reason_included",
+      "reviewed_formula_sha256": "fa05a768f9ba74e25efc0f7a2c0bea03e4da0a3f7f8cb9a2a2a47d94b34ef485",
+      "assumptions": "Compares inclusion of a particular reason among the reasons for action. Section 360 does not require a separate statement of that reason.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "stated": false,
+            "included": true
+          },
+          "candidate_inputs": {
+            "reason_stated": false,
+            "action_includes_reason": true
+          },
+          "reviewed_inputs": {
+            "reason_included": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-361-2.json",
+      "candidate_sha256": "3bd5a7f3db72ffad4d9e832ca83c4a5b44bf19f75d0ca3c3a4aaf5527f9ec8c4",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:eff0378a5c8e401430da306a6924ddf24f5a17af59bffeb36a6848de1596afc5",
+      "reviewed_rule": "fw_sham_presumption_excluded",
+      "reviewed_formula_sha256": "0fa3a8b49b33e5fe0cb16aad5f5ad170be3ec5e506e5cf1b2706ad6649ca9172",
+      "assumptions": "Both predicates identify an order for an interim injunction.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "67154712c93ef1be64c87f3fd74cc9cfaeab635d0d0f936c38e281672ac68ea7"
+}

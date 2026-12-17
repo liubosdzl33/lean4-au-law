@@ -1,0 +1,137 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:31:44.376894+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "12",
+  "provision_key": "v3:274cc60b580fef2f74709fbd671f9cdba1a8715149ce06da4f1f6d4e4b315326",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 2 — The Dictionary / section 12 The Dictionary",
+  "extractor_version": 5,
+  "provision_sha256": "d14f35d2f84bcd7c252f6fb17e5d1dd6eb49a5f9a301f390307604183a0de644",
+  "focus": "def:objectionable term",
+  "focus_span": {
+    "start": 35884,
+    "end": 36267,
+    "sha256": "5f23c5ccfa34cb8872a0e3c638cf753b6102055c2377c080ca058a32818d9d90"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the definition of objectionable term, including its alternatives.",
+  "usage": {
+    "elapsed_ms": 4004.81,
+    "prompt_sha256": "0dac4c1d711af094b582a736f54d3ae91a7b6b482035c11fa6707b2f374e6583",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 398,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 323,
+    "load_duration_ns": 133640940
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4004.81,
+        "prompt_sha256": "0dac4c1d711af094b582a736f54d3ae91a7b6b482035c11fa6707b2f374e6583",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 398,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 323,
+        "load_duration_ns": 133640940
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "objectionable_term",
+    "meaning": "a term that requires, permits, or purports to require or permit a contravention of Part 3 ‑ 1 or the payment of a bargaining services fee",
+    "inputs": [
+      "require_contra_part3_1",
+      "permit_contra_part3_1",
+      "purport_contra_part3_1",
+      "require_bargaining_fee",
+      "permit_bargaining_fee",
+      "purport_bargaining_fee"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "require_contra_part3_1",
+          "value": true
+        },
+        {
+          "input": "permit_contra_part3_1",
+          "value": true
+        },
+        {
+          "input": "purport_contra_part3_1",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "require_bargaining_fee",
+          "value": true
+        },
+        {
+          "input": "permit_bargaining_fee",
+          "value": true
+        },
+        {
+          "input": "purport_bargaining_fee",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "does not model the legal intent behind the term",
+      "does not model the context of 'contravention' or 'bargaining services fee'",
+      "does not model the distinction between 'require', 'permit', and 'purport to require/permit'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "require_contra_part3_1"
+          },
+          {
+            "var": "permit_contra_part3_1"
+          },
+          {
+            "var": "purport_contra_part3_1"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "require_bargaining_fee"
+          },
+          {
+            "var": "permit_bargaining_fee"
+          },
+          {
+            "var": "purport_bargaining_fee"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 35884,
+    "end": 36267,
+    "sha256": "5f23c5ccfa34cb8872a0e3c638cf753b6102055c2377c080ca058a32818d9d90"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 15,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

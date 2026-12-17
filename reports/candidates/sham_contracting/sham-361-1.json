@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:31:04.468759+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "361",
+  "provision_key": "v3:eff0378a5c8e401430da306a6924ddf24f5a17af59bffeb36a6848de1596afc5",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 361 Reason for action to be presumed unless proved otherwise",
+  "extractor_version": 5,
+  "provision_sha256": "0bf847112daea7fc3785a4f893ee571af35cd5ec32ecc6b36e29ad73f21b7a09",
+  "focus": "1",
+  "focus_span": {
+    "start": 61,
+    "end": 482,
+    "sha256": "a7695c6f9278c540180f2542c3d1cead54e88f850bffa7f68635923c6c5f5396"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the presumption and burden under section 361(1).",
+  "usage": {
+    "elapsed_ms": 2298.55,
+    "prompt_sha256": "e2ff075e644e71e64325d33ce9178548639e0e891013a4f09bd8ae934aa65ccb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 417,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 177,
+    "load_duration_ns": 131222003
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2298.55,
+        "prompt_sha256": "e2ff075e644e71e64325d33ce9178548639e0e891013a4f09bd8ae934aa65ccb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 417,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 177,
+        "load_duration_ns": 131222003
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "presumption_of_intent",
+    "meaning": "true means the action was taken for the alleged reason or with the alleged intent",
+    "inputs": [
+      "alleged_reason_stated",
+      "action_would_be_controversial"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "alleged_reason_stated",
+          "value": true
+        },
+        {
+          "input": "action_would_be_controversial",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the specific contravention being alleged",
+      "does not model the legal standard of proof required to rebut the presumption",
+      "does not model the type of action or intent being alleged"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "alleged_reason_stated"
+      },
+      {
+        "var": "action_would_be_controversial"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 61,
+    "end": 481,
+    "sha256": "b71a33a37d13b09fca3dce8ddb710683d077fb587bdfa1f58ad66ae0f93797b9"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

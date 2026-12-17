@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_dismissal_or_threat_for_independent_contracting (arg_is_employee_of_employer arg_performs_particular_work_for_employer arg_engages_as_independent_contractor_for_same_work : Bool) : Bool :=
+  (arg_is_employee_of_employer && arg_performs_particular_work_for_employer && arg_engages_as_independent_contractor_for_same_work)
+theorem candidate_dismissal_or_threat_for_independent_contracting_has_true_case : candidate_dismissal_or_threat_for_independent_contracting true true true = true := by decide
+theorem candidate_dismissal_or_threat_for_independent_contracting_has_false_case : candidate_dismissal_or_threat_for_independent_contracting false false false = false := by decide
+end LeanAuLawCandidate

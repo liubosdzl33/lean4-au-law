@@ -1,0 +1,127 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:30:53.202413+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "359",
+  "provision_key": "v3:dd5e29191b774786a9845b3eaa77ea6f796a38eecaa89e1a91346b1917968944",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 359 Misrepresentation to engage as independent contractor",
+  "extractor_version": 5,
+  "provision_sha256": "d1e650ce942e353ef5087775b69fc911319e5ef2ff420cc59ac9384dfef983ae",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 508,
+    "sha256": "d1e650ce942e353ef5087775b69fc911319e5ef2ff420cc59ac9384dfef983ae"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the knowing false statement and purpose under section 359.",
+  "usage": {
+    "elapsed_ms": 3759.18,
+    "prompt_sha256": "f151258f7cdb712d087bf8054bd930a11a594d3deb219839dc805659545ad1f9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 425,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 289,
+    "load_duration_ns": 128411023
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3759.18,
+        "prompt_sha256": "f151258f7cdb712d087bf8054bd930a11a594d3deb219839dc805659545ad1f9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 425,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 289,
+        "load_duration_ns": 128411023
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "knowing_false_statement_for_purpose",
+    "meaning": "true means the employer makes a statement that the employer knows is false in order to persuade or influence the individual to enter into a contract for services under which the individual will perform, as an independent contractor, the same, or substantially the same, work for the employer",
+    "inputs": [
+      "statement_made",
+      "employer_knows_false",
+      "purpose_persuade_influence",
+      "contract_services",
+      "independent_contractor",
+      "same_work"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "statement_made",
+          "value": true
+        },
+        {
+          "input": "employer_knows_false",
+          "value": true
+        },
+        {
+          "input": "purpose_persuade_influence",
+          "value": true
+        },
+        {
+          "input": "contract_services",
+          "value": true
+        },
+        {
+          "input": "independent_contractor",
+          "value": true
+        },
+        {
+          "input": "same_work",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal consequences of the knowing false statement",
+      "does not model the civil remedy provision referenced in L3",
+      "does not model the definition of 'employer' or 'individual' in the context of the provision"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "statement_made"
+      },
+      {
+        "var": "employer_knows_false"
+      },
+      {
+        "var": "purpose_persuade_influence"
+      },
+      {
+        "var": "contract_services"
+      },
+      {
+        "var": "independent_contractor"
+      },
+      {
+        "var": "same_work"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 58,
+    "end": 443,
+    "sha256": "ab91c5288359d6190a469835cc51b27d406fbc08b8e7291d5ae39e93d1ad162e"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

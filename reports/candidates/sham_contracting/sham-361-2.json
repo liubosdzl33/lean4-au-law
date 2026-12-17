@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:31:09.260817+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "361",
+  "provision_key": "v3:eff0378a5c8e401430da306a6924ddf24f5a17af59bffeb36a6848de1596afc5",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 361 Reason for action to be presumed unless proved otherwise",
+  "extractor_version": 5,
+  "provision_sha256": "0bf847112daea7fc3785a4f893ee571af35cd5ec32ecc6b36e29ad73f21b7a09",
+  "focus": "2",
+  "focus_span": {
+    "start": 482,
+    "end": 564,
+    "sha256": "52b57b1309aa4bf7202ec2341d846075e3f2088767c6a52ebb37fa24e4565cc0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the exception to the presumption under section 361(2).",
+  "usage": {
+    "elapsed_ms": 985.79,
+    "prompt_sha256": "0ee33a990f329d06e207f11aef8ed00fd5055421366b1ffa08c42bb534233f21",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 332,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 83,
+    "load_duration_ns": 129317497
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 985.79,
+        "prompt_sha256": "0ee33a990f329d06e207f11aef8ed00fd5055421366b1ffa08c42bb534233f21",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 332,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 83,
+        "load_duration_ns": 129317497
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exception_to_presumption",
+    "meaning": "true means the presumption does not apply to orders for an interim injunction",
+    "inputs": [
+      "orders_for_interim_injunction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "orders_for_interim_injunction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not specify other exceptions"
+    ]
+  },
+  "formula": {
+    "var": "orders_for_interim_injunction"
+  },
+  "evidence_span": {
+    "start": 482,
+    "end": 564,
+    "sha256": "52b57b1309aa4bf7202ec2341d846075e3f2088767c6a52ebb37fa24e4565cc0"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

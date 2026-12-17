@@ -28,6 +28,14 @@ class DefinitionIndexTests(unittest.TestCase):
             index_definitions('alpha means one\nalpha means two',
                               [('alpha', 'alpha means one'), ('alpha', 'alpha means two')])
 
+    def test_named_lookup_ignores_unrelated_duplicate_terms(self):
+        text = 'alpha means one\nbeta means two\nbeta means three'
+        paragraphs = [('alpha', 'alpha means one'), ('beta', 'beta means two'), ('beta', 'beta means three')]
+        rows = index_definitions(text, paragraphs, only_term='alpha')
+        self.assertEqual([r['term'] for r in rows], ['alpha'])
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            index_definitions(text, paragraphs, only_term='beta')
+
     def test_no_exact_match_rejected(self):
         with self.assertRaisesRegex(ValueError, 'no publisher'):
             index_definitions('alpha means one', [('alpha', 'alpha means two')])

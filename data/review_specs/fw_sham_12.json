@@ -1,0 +1,58 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "12",
+  "provision_key": "v3:274cc60b580fef2f74709fbd671f9cdba1a8715149ce06da4f1f6d4e4b315326",
+  "provision_sha256": "d14f35d2f84bcd7c252f6fb17e5d1dd6eb49a5f9a301f390307604183a0de644",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "12": {
+      "start": 0,
+      "end": 63027,
+      "sha256": "d14f35d2f84bcd7c252f6fb17e5d1dd6eb49a5f9a301f390307604183a0de644"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_sham_objectionable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requirement_effect",
+        "permission_effect",
+        "part_contravention",
+        "bargaining_fee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "requirement_effect"
+              },
+              {
+                "var": "permission_effect"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "part_contravention"
+              },
+              {
+                "var": "bargaining_fee"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The objectionable term definition includes actual or purported requirements or permissions and their effects, concerning contravention of Part 3-1 or payment of a bargaining services fee. The passage is in the section 12 dictionary.",
+      "passage_ids": [
+        "12"
+      ]
+    }
+  ]
+}

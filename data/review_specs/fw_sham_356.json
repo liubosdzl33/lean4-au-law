@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "356",
+  "provision_key": "v3:e00a92428d25f3a8b6ea2e54fc9839ce1924636475cc311958b0deccb366c2ba",
+  "provision_sha256": "be303fa63602aaafa45870513499856c33d6358fc4d31c148466e7a4cbe4a84b",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "356": {
+      "start": 0,
+      "end": 182,
+      "sha256": "be303fa63602aaafa45870513499856c33d6358fc4d31c148466e7a4cbe4a84b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_sham_no_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "in_scope",
+        "objectionable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_scope"
+          },
+          {
+            "var": "objectionable"
+          }
+        ]
+      },
+      "review_note": "A term of a workplace instrument, agreement or arrangement has no effect to the extent it is objectionable, whether the agreement or arrangement is written or unwritten.",
+      "passage_ids": [
+        "356"
+      ]
+    }
+  ]
+}

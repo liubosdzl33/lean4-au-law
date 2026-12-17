@@ -1,0 +1,76 @@
+{
+  "jobs": [
+    {
+      "name": "sham-12",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:e89f3d688a8dbcfdfbf20eb41e6f2815e86a01d8d930cf5934384a6d5efce428",
+      "focus": "def:objectionable term",
+      "task": "Identify the definition of objectionable term, including its alternatives."
+    },
+    {
+      "name": "sham-356",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:e00a92428d25f3a8b6ea2e54fc9839ce1924636475cc311958b0deccb366c2ba",
+      "focus": "",
+      "task": "Identify when an objectionable term has no effect."
+    },
+    {
+      "name": "sham-357-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+      "focus": "1",
+      "task": "Identify the employer representation prohibited by subsection 357(1)."
+    },
+    {
+      "name": "sham-357-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+      "focus": "2",
+      "task": "Identify the employer burden and reasonable belief exception under 357(2)."
+    },
+    {
+      "name": "sham-357-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+      "focus": "3",
+      "task": "Identify mandatory and discretionary considerations under 357(3)."
+    },
+    {
+      "name": "sham-358",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:456d2b02fade98d2cf74b097ba1e38e698069a77fbf801a9277316fbca81394b",
+      "focus": "",
+      "task": "Identify the dismissal or threat to engage an employee as an independent contractor."
+    },
+    {
+      "name": "sham-359",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:dd5e29191b774786a9845b3eaa77ea6f796a38eecaa89e1a91346b1917968944",
+      "focus": "",
+      "task": "Identify the knowing false statement and purpose under section 359."
+    },
+    {
+      "name": "sham-360",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8d39a595155c91da6384db59d76131fb4cae840d53816ad14e5d6a645363c49c",
+      "focus": "",
+      "task": "Identify the multiple reasons rule under section 360."
+    },
+    {
+      "name": "sham-361-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:eff0378a5c8e401430da306a6924ddf24f5a17af59bffeb36a6848de1596afc5",
+      "focus": "1",
+      "task": "Identify the presumption and burden under section 361(1)."
+    },
+    {
+      "name": "sham-361-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:eff0378a5c8e401430da306a6924ddf24f5a17af59bffeb36a6848de1596afc5",
+      "focus": "2",
+      "task": "Identify the exception to the presumption under section 361(2)."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

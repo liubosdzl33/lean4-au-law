@@ -4,13 +4,13 @@ set_option maxRecDepth 10000
 
 namespace LeanAuLaw.Commonwealth.Generated.ReviewedRules
 
-/- Reviewed on 2026-12-16. Models both subsections as adverse action plus any enumerated workplace-right ground; the meaning of adverse action and workplace right remains outside the rule.
+/- Reviewed on 2026-12-16. Models adverse action and the enumerated workplace-right grounds in 340(1) and (2). The third party must have exercised, proposed or previously proposed exercise for the relevant benefit. Legal classifications and causation remain supplied.
    Source: Fair Work Act 2009, C2026C00355, section 340(1)-(2).
    Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
    Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
    Extracted provision SHA-256: 73c65270de26371d94b86266a133e1e3b8ccb1f688cbd8ca56826536bfef6e16. -/
-def fair_work_act_section_340_protection (adverseAction otherHasWorkplaceRight otherHasExercisedOrNotExercisedRight otherProposesOrHasProposedForOrAgainstExerciseRight actionToPreventExercise thirdPartyHasOrHasNotExercisedForOtherOrClassBenefit : Bool) : Bool :=
-  adverseAction && (otherHasWorkplaceRight || otherHasExercisedOrNotExercisedRight || otherProposesOrHasProposedForOrAgainstExerciseRight || actionToPreventExercise || thirdPartyHasOrHasNotExercisedForOtherOrClassBenefit)
+def fair_work_act_section_340_protection (adverseAction otherHasWorkplaceRight otherHasExercisedOrNotExercisedRight otherProposesOrHasProposedForOrAgainstExerciseRight actionToPreventExercise thirdPartyExercisedOrProposedForOtherOrClassBenefit : Bool) : Bool :=
+  adverseAction && (otherHasWorkplaceRight || otherHasExercisedOrNotExercisedRight || otherProposesOrHasProposedForOrAgainstExerciseRight || actionToPreventExercise || thirdPartyExercisedOrProposedForOtherOrClassBenefit)
 theorem fair_work_act_section_340_protection_third_party_ground_is_retained :
     fair_work_act_section_340_protection true false false false false true = true := rfl
 theorem fair_work_act_section_340_protection_requires_adverse_action :
@@ -9386,11 +9386,275 @@ theorem fw_coverage_arrangement_depends_on_other_binding :
 theorem fw_coverage_arrangement_rejecting_assignment :
     fw_coverage_arrangement false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. A term of a workplace instrument, agreement or arrangement has no effect to the extent it is objectionable, whether the agreement or arrangement is written or unwritten.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 356 Objectionable terms.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: be303fa63602aaafa45870513499856c33d6358fc4d31c148466e7a4cbe4a84b. -/
+def fw_sham_no_effect (in_scope objectionable : Bool) : Bool :=
+  (in_scope && objectionable)
+theorem fw_sham_no_effect_satisfying_assignment :
+    fw_sham_no_effect true true = true := rfl
+theorem fw_sham_no_effect_depends_on_in_scope :
+    (fw_sham_no_effect false true = false) ∧
+      fw_sham_no_effect true true = true := by constructor <;> rfl
+theorem fw_sham_no_effect_depends_on_objectionable :
+    (fw_sham_no_effect true false = false) ∧
+      fw_sham_no_effect true true = true := by constructor <;> rfl
+theorem fw_sham_no_effect_rejecting_assignment :
+    fw_sham_no_effect false false = false := rfl
+
+/- Reviewed on 2026-12-17. The employer represents to the individual that the actual or proposed employment contract is a contract for services for independent contractor work.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 357 Misrepresenting employment as independent contracting arrangement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc5b1b9315228d49db178b23027ab60feafb96c4bb3d9f17044282582e03c76c. -/
+def fw_sham_representation (employs_or_proposes individual_employment_contract represents_to_individual services_independent_work : Bool) : Bool :=
+  (employs_or_proposes && individual_employment_contract && represents_to_individual && services_independent_work)
+theorem fw_sham_representation_satisfying_assignment :
+    fw_sham_representation true true true true = true := rfl
+theorem fw_sham_representation_depends_on_employs_or_proposes :
+    (fw_sham_representation false true true true = false) ∧
+      fw_sham_representation true true true true = true := by constructor <;> rfl
+theorem fw_sham_representation_depends_on_individual_employment_contract :
+    (fw_sham_representation true false true true = false) ∧
+      fw_sham_representation true true true true = true := by constructor <;> rfl
+theorem fw_sham_representation_depends_on_represents_to_individual :
+    (fw_sham_representation true true false true = false) ∧
+      fw_sham_representation true true true true = true := by constructor <;> rfl
+theorem fw_sham_representation_depends_on_services_independent_work :
+    (fw_sham_representation true true true false = false) ∧
+      fw_sham_representation true true true true = true := by constructor <;> rfl
+theorem fw_sham_representation_rejecting_assignment :
+    fw_sham_representation false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The employer must prove a reasonable belief at the time of representation that the contract was for services.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 357 Misrepresenting employment as independent contracting arrangement / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc5b1b9315228d49db178b23027ab60feafb96c4bb3d9f17044282582e03c76c. -/
+def fw_sham_belief_exception (employer_proves belief_at_representation belief_services reasonable : Bool) : Bool :=
+  (employer_proves && belief_at_representation && belief_services && reasonable)
+theorem fw_sham_belief_exception_satisfying_assignment :
+    fw_sham_belief_exception true true true true = true := rfl
+theorem fw_sham_belief_exception_depends_on_employer_proves :
+    (fw_sham_belief_exception false true true true = false) ∧
+      fw_sham_belief_exception true true true true = true := by constructor <;> rfl
+theorem fw_sham_belief_exception_depends_on_belief_at_representation :
+    (fw_sham_belief_exception true false true true = false) ∧
+      fw_sham_belief_exception true true true true = true := by constructor <;> rfl
+theorem fw_sham_belief_exception_depends_on_belief_services :
+    (fw_sham_belief_exception true true false true = false) ∧
+      fw_sham_belief_exception true true true true = true := by constructor <;> rfl
+theorem fw_sham_belief_exception_depends_on_reasonable :
+    (fw_sham_belief_exception true true true false = false) ∧
+      fw_sham_belief_exception true true true true = true := by constructor <;> rfl
+theorem fw_sham_belief_exception_rejecting_assignment :
+    fw_sham_belief_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Size and nature must be considered when assessing reasonableness. Other relevant matters may be considered.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 357 Misrepresenting employment as independent contracting arrangement / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc5b1b9315228d49db178b23027ab60feafb96c4bb3d9f17044282582e03c76c. -/
+def fw_sham_mandatory_considerations (size_considered nature_considered : Bool) : Bool :=
+  (size_considered && nature_considered)
+theorem fw_sham_mandatory_considerations_satisfying_assignment :
+    fw_sham_mandatory_considerations true true = true := rfl
+theorem fw_sham_mandatory_considerations_depends_on_size_considered :
+    (fw_sham_mandatory_considerations false true = false) ∧
+      fw_sham_mandatory_considerations true true = true := by constructor <;> rfl
+theorem fw_sham_mandatory_considerations_depends_on_nature_considered :
+    (fw_sham_mandatory_considerations true false = false) ∧
+      fw_sham_mandatory_considerations true true = true := by constructor <;> rfl
+theorem fw_sham_mandatory_considerations_rejecting_assignment :
+    fw_sham_mandatory_considerations false false = false := rfl
+
+/- Reviewed on 2026-12-17. The employee performs particular work for the employer. Dismissal or threat must be in order to engage the individual as an independent contractor for the same or substantially the same work under a contract for services.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 358 Dismissing to engage as independent contractor.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cdd87177801c7f9368f9e037e2e9df2a9414a76d5296e632541a55113d46980e. -/
+def fw_sham_dismissal (employee particular_work dismiss_or_threat purpose_engage_contractor same_work_services_contract : Bool) : Bool :=
+  (employee && particular_work && dismiss_or_threat && purpose_engage_contractor && same_work_services_contract)
+theorem fw_sham_dismissal_satisfying_assignment :
+    fw_sham_dismissal true true true true true = true := rfl
+theorem fw_sham_dismissal_depends_on_employee :
+    (fw_sham_dismissal false true true true true = false) ∧
+      fw_sham_dismissal true true true true true = true := by constructor <;> rfl
+theorem fw_sham_dismissal_depends_on_particular_work :
+    (fw_sham_dismissal true false true true true = false) ∧
+      fw_sham_dismissal true true true true true = true := by constructor <;> rfl
+theorem fw_sham_dismissal_depends_on_dismiss_or_threat :
+    (fw_sham_dismissal true true false true true = false) ∧
+      fw_sham_dismissal true true true true true = true := by constructor <;> rfl
+theorem fw_sham_dismissal_depends_on_purpose_engage_contractor :
+    (fw_sham_dismissal true true true false true = false) ∧
+      fw_sham_dismissal true true true true true = true := by constructor <;> rfl
+theorem fw_sham_dismissal_depends_on_same_work_services_contract :
+    (fw_sham_dismissal true true true true false = false) ∧
+      fw_sham_dismissal true true true true true = true := by constructor <;> rfl
+theorem fw_sham_dismissal_rejecting_assignment :
+    fw_sham_dismissal false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The employer currently or previously employed the individual for particular work and knowingly makes a false statement to persuade or influence entry into a services contract for the same or substantially the same work as an independent contractor.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 359 Misrepresentation to engage as independent contractor.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d1e650ce942e353ef5087775b69fc911319e5ef2ff420cc59ac9384dfef983ae. -/
+def fw_sham_false_statement (employs_or_employed particular_work knowingly_false purpose_persuade_or_influence same_work_services_contract : Bool) : Bool :=
+  (employs_or_employed && particular_work && knowingly_false && purpose_persuade_or_influence && same_work_services_contract)
+theorem fw_sham_false_statement_satisfying_assignment :
+    fw_sham_false_statement true true true true true = true := rfl
+theorem fw_sham_false_statement_depends_on_employs_or_employed :
+    (fw_sham_false_statement false true true true true = false) ∧
+      fw_sham_false_statement true true true true true = true := by constructor <;> rfl
+theorem fw_sham_false_statement_depends_on_particular_work :
+    (fw_sham_false_statement true false true true true = false) ∧
+      fw_sham_false_statement true true true true true = true := by constructor <;> rfl
+theorem fw_sham_false_statement_depends_on_knowingly_false :
+    (fw_sham_false_statement true true false true true = false) ∧
+      fw_sham_false_statement true true true true true = true := by constructor <;> rfl
+theorem fw_sham_false_statement_depends_on_purpose_persuade_or_influence :
+    (fw_sham_false_statement true true true false true = false) ∧
+      fw_sham_false_statement true true true true true = true := by constructor <;> rfl
+theorem fw_sham_false_statement_depends_on_same_work_services_contract :
+    (fw_sham_false_statement true true true true false = false) ∧
+      fw_sham_false_statement true true true true true = true := by constructor <;> rfl
+theorem fw_sham_false_statement_rejecting_assignment :
+    fw_sham_false_statement false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For Part 3-1, the particular reason need only be included among the reasons for the action.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 360 Multiple reasons for action.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6556bea6301c7f203f2f03c604f04441e3141f64acdddaba2661e686c60f97dd. -/
+def fw_sham_reason_included (reason_included : Bool) : Bool :=
+  reason_included
+theorem fw_sham_reason_included_satisfying_assignment :
+    fw_sham_reason_included true = true := rfl
+theorem fw_sham_reason_included_depends_on_reason_included :
+    (fw_sham_reason_included false = false) ∧
+      fw_sham_reason_included true = true := by constructor <;> rfl
+theorem fw_sham_reason_included_rejecting_assignment :
+    fw_sham_reason_included false = false := rfl
+
+/- Reviewed on 2026-12-17. An application alleging action for a particular reason or intent triggers the presumption where action for that reason or intent would contravene Part 3-1, subject to proof otherwise and subsection (2).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 361 Reason for action to be presumed unless proved otherwise / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0bf847112daea7fc3785a4f893ee571af35cd5ec32ecc6b36e29ad73f21b7a09. -/
+def fw_sham_presumption_trigger (application_allegation contravenes_if_reason : Bool) : Bool :=
+  (application_allegation && contravenes_if_reason)
+theorem fw_sham_presumption_trigger_satisfying_assignment :
+    fw_sham_presumption_trigger true true = true := rfl
+theorem fw_sham_presumption_trigger_depends_on_application_allegation :
+    (fw_sham_presumption_trigger false true = false) ∧
+      fw_sham_presumption_trigger true true = true := by constructor <;> rfl
+theorem fw_sham_presumption_trigger_depends_on_contravenes_if_reason :
+    (fw_sham_presumption_trigger true false = false) ∧
+      fw_sham_presumption_trigger true true = true := by constructor <;> rfl
+theorem fw_sham_presumption_trigger_rejecting_assignment :
+    fw_sham_presumption_trigger false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) does not apply in relation to orders for an interim injunction.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 361 Reason for action to be presumed unless proved otherwise / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0bf847112daea7fc3785a4f893ee571af35cd5ec32ecc6b36e29ad73f21b7a09. -/
+def fw_sham_presumption_excluded (interim_injunction_order : Bool) : Bool :=
+  interim_injunction_order
+theorem fw_sham_presumption_excluded_satisfying_assignment :
+    fw_sham_presumption_excluded true = true := rfl
+theorem fw_sham_presumption_excluded_depends_on_interim_injunction_order :
+    (fw_sham_presumption_excluded false = false) ∧
+      fw_sham_presumption_excluded true = true := by constructor <;> rfl
+theorem fw_sham_presumption_excluded_rejecting_assignment :
+    fw_sham_presumption_excluded false = false := rfl
+
+/- Reviewed on 2026-12-17. The objectionable term definition includes actual or purported requirements or permissions and their effects, concerning contravention of Part 3-1 or payment of a bargaining services fee. The passage is in the section 12 dictionary.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 2 — The Dictionary / section 12 The Dictionary.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d14f35d2f84bcd7c252f6fb17e5d1dd6eb49a5f9a301f390307604183a0de644. -/
+def fw_sham_objectionable (requirement_effect permission_effect part_contravention bargaining_fee : Bool) : Bool :=
+  ((requirement_effect || permission_effect) && (part_contravention || bargaining_fee))
+theorem fw_sham_objectionable_satisfying_assignment :
+    fw_sham_objectionable false true false true = true := rfl
+theorem fw_sham_objectionable_depends_on_requirement_effect :
+    (fw_sham_objectionable false false false true = false) ∧
+      fw_sham_objectionable true false false true = true := by constructor <;> rfl
+theorem fw_sham_objectionable_depends_on_permission_effect :
+    (fw_sham_objectionable false false false true = false) ∧
+      fw_sham_objectionable false true false true = true := by constructor <;> rfl
+theorem fw_sham_objectionable_depends_on_part_contravention :
+    (fw_sham_objectionable false true false false = false) ∧
+      fw_sham_objectionable false true true false = true := by constructor <;> rfl
+theorem fw_sham_objectionable_depends_on_bargaining_fee :
+    (fw_sham_objectionable false true false false = false) ∧
+      fw_sham_objectionable false true false true = true := by constructor <;> rfl
+theorem fw_sham_objectionable_rejecting_assignment :
+    fw_sham_objectionable false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph 340(1)(a) covers the other person having a right, exercising or not exercising it, or proposing or having proposed to exercise or not exercise it. Causation is separate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 340 Protection / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 73c65270de26371d94b86266a133e1e3b8ccb1f688cbd8ca56826536bfef6e16. -/
+def fw_reason_other_right (has_right exercised_or_not proposed_exercise_or_nonexercise : Bool) : Bool :=
+  (has_right || exercised_or_not || proposed_exercise_or_nonexercise)
+theorem fw_reason_other_right_satisfying_assignment :
+    fw_reason_other_right false false true = true := rfl
+theorem fw_reason_other_right_depends_on_has_right :
+    (fw_reason_other_right false false false = false) ∧
+      fw_reason_other_right true false false = true := by constructor <;> rfl
+theorem fw_reason_other_right_depends_on_exercised_or_not :
+    (fw_reason_other_right false false false = false) ∧
+      fw_reason_other_right false true false = true := by constructor <;> rfl
+theorem fw_reason_other_right_depends_on_proposed_exercise_or_nonexercise :
+    (fw_reason_other_right false false false = false) ∧
+      fw_reason_other_right false false true = true := by constructor <;> rfl
+theorem fw_reason_other_right_rejecting_assignment :
+    fw_reason_other_right false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph 340(1)(b) concerns action to prevent exercise of the other person’s workplace right.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 340 Protection / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 73c65270de26371d94b86266a133e1e3b8ccb1f688cbd8ca56826536bfef6e16. -/
+def fw_reason_prevent (prevent_exercise : Bool) : Bool :=
+  prevent_exercise
+theorem fw_reason_prevent_satisfying_assignment :
+    fw_reason_prevent true = true := rfl
+theorem fw_reason_prevent_depends_on_prevent_exercise :
+    (fw_reason_prevent false = false) ∧
+      fw_reason_prevent true = true := by constructor <;> rfl
+theorem fw_reason_prevent_rejecting_assignment :
+    fw_reason_prevent false = false := rfl
+
+/- Reviewed on 2026-12-17. The third person has exercised, proposes or has proposed to exercise a workplace right for the second person’s benefit or a class to which they belong. Nonexercise is not listed in subsection (2).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 340 Protection / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 73c65270de26371d94b86266a133e1e3b8ccb1f688cbd8ca56826536bfef6e16. -/
+def fw_reason_third_party (third_exercised_or_proposed for_benefit : Bool) : Bool :=
+  (third_exercised_or_proposed && for_benefit)
+theorem fw_reason_third_party_satisfying_assignment :
+    fw_reason_third_party true true = true := rfl
+theorem fw_reason_third_party_depends_on_third_exercised_or_proposed :
+    (fw_reason_third_party false true = false) ∧
+      fw_reason_third_party true true = true := by constructor <;> rfl
+theorem fw_reason_third_party_depends_on_for_benefit :
+    (fw_reason_third_party true false = false) ∧
+      fw_reason_third_party true true = true := by constructor <;> rfl
+theorem fw_reason_third_party_rejecting_assignment :
+    fw_reason_third_party false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
-    | [adverseAction, otherHasWorkplaceRight, otherHasExercisedOrNotExercisedRight, otherProposesOrHasProposedForOrAgainstExerciseRight, actionToPreventExercise, thirdPartyHasOrHasNotExercisedForOtherOrClassBenefit] =>
-        fair_work_act_section_340_protection adverseAction otherHasWorkplaceRight otherHasExercisedOrNotExercisedRight otherProposesOrHasProposedForOrAgainstExerciseRight actionToPreventExercise thirdPartyHasOrHasNotExercisedForOtherOrClassBenefit
+    | [adverseAction, otherHasWorkplaceRight, otherHasExercisedOrNotExercisedRight, otherProposesOrHasProposedForOrAgainstExerciseRight, actionToPreventExercise, thirdPartyExercisedOrProposedForOtherOrClassBenefit] =>
+        fair_work_act_section_340_protection adverseAction otherHasWorkplaceRight otherHasExercisedOrNotExercisedRight otherProposesOrHasProposedForOrAgainstExerciseRight actionToPreventExercise thirdPartyExercisedOrProposedForOtherOrClassBenefit
     | _ => false)
 theorem fair_work_act_section_340_protection_truth_table_row_count : fair_work_act_section_340_protection_truth_table.length = 64 := by simp [fair_work_act_section_340_protection_truth_table, booleanAssignments_length]
 theorem fair_work_act_section_340_protection_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
@@ -14689,5 +14953,161 @@ theorem fw_coverage_arrangement_input_assignments_are_distinct : (booleanAssignm
 theorem fw_coverage_arrangement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem fw_coverage_arrangement_truth_table_true_count : booleanTrueCount fw_coverage_arrangement_truth_table = 15 := by decide
 theorem fw_coverage_arrangement_truth_table_false_count : booleanFalseCount fw_coverage_arrangement_truth_table = 1 := by decide
+
+def fw_sham_no_effect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [in_scope, objectionable] =>
+        fw_sham_no_effect in_scope objectionable
+    | _ => false)
+theorem fw_sham_no_effect_truth_table_row_count : fw_sham_no_effect_truth_table.length = 4 := by simp [fw_sham_no_effect_truth_table, booleanAssignments_length]
+theorem fw_sham_no_effect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_sham_no_effect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_sham_no_effect_truth_table_true_count : booleanTrueCount fw_sham_no_effect_truth_table = 1 := by decide
+theorem fw_sham_no_effect_truth_table_false_count : booleanFalseCount fw_sham_no_effect_truth_table = 3 := by decide
+
+def fw_sham_representation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [employs_or_proposes, individual_employment_contract, represents_to_individual, services_independent_work] =>
+        fw_sham_representation employs_or_proposes individual_employment_contract represents_to_individual services_independent_work
+    | _ => false)
+theorem fw_sham_representation_truth_table_row_count : fw_sham_representation_truth_table.length = 16 := by simp [fw_sham_representation_truth_table, booleanAssignments_length]
+theorem fw_sham_representation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_sham_representation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_sham_representation_truth_table_true_count : booleanTrueCount fw_sham_representation_truth_table = 1 := by decide
+theorem fw_sham_representation_truth_table_false_count : booleanFalseCount fw_sham_representation_truth_table = 15 := by decide
+
+def fw_sham_belief_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [employer_proves, belief_at_representation, belief_services, reasonable] =>
+        fw_sham_belief_exception employer_proves belief_at_representation belief_services reasonable
+    | _ => false)
+theorem fw_sham_belief_exception_truth_table_row_count : fw_sham_belief_exception_truth_table.length = 16 := by simp [fw_sham_belief_exception_truth_table, booleanAssignments_length]
+theorem fw_sham_belief_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_sham_belief_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_sham_belief_exception_truth_table_true_count : booleanTrueCount fw_sham_belief_exception_truth_table = 1 := by decide
+theorem fw_sham_belief_exception_truth_table_false_count : booleanFalseCount fw_sham_belief_exception_truth_table = 15 := by decide
+
+def fw_sham_mandatory_considerations_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [size_considered, nature_considered] =>
+        fw_sham_mandatory_considerations size_considered nature_considered
+    | _ => false)
+theorem fw_sham_mandatory_considerations_truth_table_row_count : fw_sham_mandatory_considerations_truth_table.length = 4 := by simp [fw_sham_mandatory_considerations_truth_table, booleanAssignments_length]
+theorem fw_sham_mandatory_considerations_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_sham_mandatory_considerations_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_sham_mandatory_considerations_truth_table_true_count : booleanTrueCount fw_sham_mandatory_considerations_truth_table = 1 := by decide
+theorem fw_sham_mandatory_considerations_truth_table_false_count : booleanFalseCount fw_sham_mandatory_considerations_truth_table = 3 := by decide
+
+def fw_sham_dismissal_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [employee, particular_work, dismiss_or_threat, purpose_engage_contractor, same_work_services_contract] =>
+        fw_sham_dismissal employee particular_work dismiss_or_threat purpose_engage_contractor same_work_services_contract
+    | _ => false)
+theorem fw_sham_dismissal_truth_table_row_count : fw_sham_dismissal_truth_table.length = 32 := by simp [fw_sham_dismissal_truth_table, booleanAssignments_length]
+theorem fw_sham_dismissal_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_sham_dismissal_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_sham_dismissal_truth_table_true_count : booleanTrueCount fw_sham_dismissal_truth_table = 1 := by decide
+theorem fw_sham_dismissal_truth_table_false_count : booleanFalseCount fw_sham_dismissal_truth_table = 31 := by decide
+
+def fw_sham_false_statement_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [employs_or_employed, particular_work, knowingly_false, purpose_persuade_or_influence, same_work_services_contract] =>
+        fw_sham_false_statement employs_or_employed particular_work knowingly_false purpose_persuade_or_influence same_work_services_contract
+    | _ => false)
+theorem fw_sham_false_statement_truth_table_row_count : fw_sham_false_statement_truth_table.length = 32 := by simp [fw_sham_false_statement_truth_table, booleanAssignments_length]
+theorem fw_sham_false_statement_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_sham_false_statement_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_sham_false_statement_truth_table_true_count : booleanTrueCount fw_sham_false_statement_truth_table = 1 := by decide
+theorem fw_sham_false_statement_truth_table_false_count : booleanFalseCount fw_sham_false_statement_truth_table = 31 := by decide
+
+def fw_sham_reason_included_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reason_included] =>
+        fw_sham_reason_included reason_included
+    | _ => false)
+theorem fw_sham_reason_included_truth_table_row_count : fw_sham_reason_included_truth_table.length = 2 := by simp [fw_sham_reason_included_truth_table, booleanAssignments_length]
+theorem fw_sham_reason_included_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_sham_reason_included_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_sham_reason_included_truth_table_true_count : booleanTrueCount fw_sham_reason_included_truth_table = 1 := by decide
+theorem fw_sham_reason_included_truth_table_false_count : booleanFalseCount fw_sham_reason_included_truth_table = 1 := by decide
+
+def fw_sham_presumption_trigger_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [application_allegation, contravenes_if_reason] =>
+        fw_sham_presumption_trigger application_allegation contravenes_if_reason
+    | _ => false)
+theorem fw_sham_presumption_trigger_truth_table_row_count : fw_sham_presumption_trigger_truth_table.length = 4 := by simp [fw_sham_presumption_trigger_truth_table, booleanAssignments_length]
+theorem fw_sham_presumption_trigger_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_sham_presumption_trigger_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_sham_presumption_trigger_truth_table_true_count : booleanTrueCount fw_sham_presumption_trigger_truth_table = 1 := by decide
+theorem fw_sham_presumption_trigger_truth_table_false_count : booleanFalseCount fw_sham_presumption_trigger_truth_table = 3 := by decide
+
+def fw_sham_presumption_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [interim_injunction_order] =>
+        fw_sham_presumption_excluded interim_injunction_order
+    | _ => false)
+theorem fw_sham_presumption_excluded_truth_table_row_count : fw_sham_presumption_excluded_truth_table.length = 2 := by simp [fw_sham_presumption_excluded_truth_table, booleanAssignments_length]
+theorem fw_sham_presumption_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_sham_presumption_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_sham_presumption_excluded_truth_table_true_count : booleanTrueCount fw_sham_presumption_excluded_truth_table = 1 := by decide
+theorem fw_sham_presumption_excluded_truth_table_false_count : booleanFalseCount fw_sham_presumption_excluded_truth_table = 1 := by decide
+
+def fw_sham_objectionable_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [requirement_effect, permission_effect, part_contravention, bargaining_fee] =>
+        fw_sham_objectionable requirement_effect permission_effect part_contravention bargaining_fee
+    | _ => false)
+theorem fw_sham_objectionable_truth_table_row_count : fw_sham_objectionable_truth_table.length = 16 := by simp [fw_sham_objectionable_truth_table, booleanAssignments_length]
+theorem fw_sham_objectionable_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_sham_objectionable_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_sham_objectionable_truth_table_true_count : booleanTrueCount fw_sham_objectionable_truth_table = 9 := by decide
+theorem fw_sham_objectionable_truth_table_false_count : booleanFalseCount fw_sham_objectionable_truth_table = 7 := by decide
+
+def fw_reason_other_right_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [has_right, exercised_or_not, proposed_exercise_or_nonexercise] =>
+        fw_reason_other_right has_right exercised_or_not proposed_exercise_or_nonexercise
+    | _ => false)
+theorem fw_reason_other_right_truth_table_row_count : fw_reason_other_right_truth_table.length = 8 := by simp [fw_reason_other_right_truth_table, booleanAssignments_length]
+theorem fw_reason_other_right_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_reason_other_right_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_reason_other_right_truth_table_true_count : booleanTrueCount fw_reason_other_right_truth_table = 7 := by decide
+theorem fw_reason_other_right_truth_table_false_count : booleanFalseCount fw_reason_other_right_truth_table = 1 := by decide
+
+def fw_reason_prevent_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prevent_exercise] =>
+        fw_reason_prevent prevent_exercise
+    | _ => false)
+theorem fw_reason_prevent_truth_table_row_count : fw_reason_prevent_truth_table.length = 2 := by simp [fw_reason_prevent_truth_table, booleanAssignments_length]
+theorem fw_reason_prevent_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_reason_prevent_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_reason_prevent_truth_table_true_count : booleanTrueCount fw_reason_prevent_truth_table = 1 := by decide
+theorem fw_reason_prevent_truth_table_false_count : booleanFalseCount fw_reason_prevent_truth_table = 1 := by decide
+
+def fw_reason_third_party_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [third_exercised_or_proposed, for_benefit] =>
+        fw_reason_third_party third_exercised_or_proposed for_benefit
+    | _ => false)
+theorem fw_reason_third_party_truth_table_row_count : fw_reason_third_party_truth_table.length = 4 := by simp [fw_reason_third_party_truth_table, booleanAssignments_length]
+theorem fw_reason_third_party_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_reason_third_party_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_reason_third_party_truth_table_true_count : booleanTrueCount fw_reason_third_party_truth_table = 1 := by decide
+theorem fw_reason_third_party_truth_table_false_count : booleanFalseCount fw_reason_third_party_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

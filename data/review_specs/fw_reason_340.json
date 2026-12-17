@@ -1,0 +1,89 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "340",
+  "provision_key": "v3:a18134929835fea7424bea63ad5fef78922611b4507959be6af94baf1682f8d2",
+  "provision_sha256": "73c65270de26371d94b86266a133e1e3b8ccb1f688cbd8ca56826536bfef6e16",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "340(1)": {
+      "start": 15,
+      "end": 446,
+      "sha256": "914525b9730e9a8f751a1bb292c18f2aadfa5c7697bbbe125e62c1292116a0b6"
+    },
+    "340(2)": {
+      "start": 447,
+      "end": 819,
+      "sha256": "aa6b47ec5770625bc0df5246f23b876469ddfb4538d3b70e5fd03f18a72ef2ee"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_reason_other_right",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "has_right",
+        "exercised_or_not",
+        "proposed_exercise_or_nonexercise"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "has_right"
+          },
+          {
+            "var": "exercised_or_not"
+          },
+          {
+            "var": "proposed_exercise_or_nonexercise"
+          }
+        ]
+      },
+      "review_note": "Paragraph 340(1)(a) covers the other person having a right, exercising or not exercising it, or proposing or having proposed to exercise or not exercise it. Causation is separate.",
+      "passage_ids": [
+        "340(1)"
+      ]
+    },
+    {
+      "id": "fw_reason_prevent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "prevent_exercise"
+      ],
+      "formula": {
+        "var": "prevent_exercise"
+      },
+      "review_note": "Paragraph 340(1)(b) concerns action to prevent exercise of the other person\u2019s workplace right.",
+      "passage_ids": [
+        "340(1)"
+      ]
+    },
+    {
+      "id": "fw_reason_third_party",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "third_exercised_or_proposed",
+        "for_benefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "third_exercised_or_proposed"
+          },
+          {
+            "var": "for_benefit"
+          }
+        ]
+      },
+      "review_note": "The third person has exercised, proposes or has proposed to exercise a workplace right for the second person\u2019s benefit or a class to which they belong. Nonexercise is not listed in subsection (2).",
+      "passage_ids": [
+        "340(2)"
+      ]
+    }
+  ]
+}

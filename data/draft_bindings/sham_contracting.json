@@ -1,0 +1,352 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/sham_definition/sham-definition.json",
+      "reviewed_rule": "fw_sham_objectionable",
+      "variables": [
+        "rc",
+        "pc",
+        "xc",
+        "rf",
+        "pf",
+        "xf"
+      ],
+      "candidate_bindings": {
+        "require_contra_part3_1": {
+          "var": "rc"
+        },
+        "permit_contra_part3_1": {
+          "var": "pc"
+        },
+        "purport_contra_part3_1": {
+          "var": "xc"
+        },
+        "require_bargaining_fee": {
+          "var": "rf"
+        },
+        "permit_bargaining_fee": {
+          "var": "pf"
+        },
+        "purport_bargaining_fee": {
+          "var": "xf"
+        }
+      },
+      "reviewed_bindings": {
+        "requirement_effect": {
+          "or": [
+            {
+              "var": "rc"
+            },
+            {
+              "var": "xc"
+            },
+            {
+              "var": "rf"
+            },
+            {
+              "var": "xf"
+            }
+          ]
+        },
+        "permission_effect": {
+          "or": [
+            {
+              "var": "pc"
+            },
+            {
+              "var": "pf"
+            }
+          ]
+        },
+        "part_contravention": {
+          "or": [
+            {
+              "var": "rc"
+            },
+            {
+              "var": "pc"
+            },
+            {
+              "var": "xc"
+            }
+          ]
+        },
+        "bargaining_fee": {
+          "or": [
+            {
+              "var": "rf"
+            },
+            {
+              "var": "pf"
+            },
+            {
+              "var": "xf"
+            }
+          ]
+        }
+      },
+      "assumptions": "Each flag denotes the corresponding requirement, permission or purported requirement for that object. The source also includes effects of requiring or permitting. This comparison covers the represented combinations."
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-356.json",
+      "reviewed_rule": "fw_sham_no_effect",
+      "variables": [
+        "objectionable"
+      ],
+      "candidate_bindings": {
+        "term_is_objectionable": {
+          "var": "objectionable"
+        }
+      },
+      "reviewed_bindings": {
+        "in_scope": true,
+        "objectionable": {
+          "var": "objectionable"
+        }
+      },
+      "assumptions": "Assumes a term of a covered instrument, agreement or arrangement and evaluates its objectionable extent."
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-357-1.json",
+      "reviewed_rule": "fw_sham_representation",
+      "variables": [
+        "contract",
+        "representation",
+        "employed"
+      ],
+      "candidate_bindings": {
+        "contract_of_employment_exists": {
+          "var": "contract"
+        },
+        "representation_as_independent_contractor": {
+          "var": "representation"
+        },
+        "individual_is_employed": {
+          "var": "employed"
+        }
+      },
+      "reviewed_bindings": {
+        "employs_or_proposes": {
+          "var": "employed"
+        },
+        "individual_employment_contract": {
+          "var": "contract"
+        },
+        "represents_to_individual": {
+          "var": "representation"
+        },
+        "services_independent_work": true
+      },
+      "assumptions": "Restricts to an existing employment contract and a representation to the individual about a services contract. The candidate does not cover proposed employment."
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-357-2.json",
+      "reviewed_rule": "fw_sham_belief_exception",
+      "variables": [
+        "representation",
+        "proof",
+        "reasonable",
+        "services",
+        "atTime"
+      ],
+      "candidate_bindings": {
+        "representation_made": {
+          "var": "representation"
+        },
+        "employer_proves": {
+          "var": "proof"
+        },
+        "reasonable_belief": {
+          "var": "reasonable"
+        },
+        "contract_for_services": {
+          "var": "services"
+        }
+      },
+      "reviewed_bindings": {
+        "employer_proves": {
+          "var": "proof"
+        },
+        "belief_at_representation": {
+          "var": "atTime"
+        },
+        "belief_services": {
+          "var": "services"
+        },
+        "reasonable": {
+          "var": "reasonable"
+        }
+      },
+      "assumptions": "Compares the exception where a representation was made. Treats services as the content of the belief. The candidate has no explicit timing condition."
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-357-3.json",
+      "reviewed_rule": "fw_sham_mandatory_considerations",
+      "variables": [
+        "size",
+        "nature",
+        "other"
+      ],
+      "candidate_bindings": {
+        "size_of_enterprise": {
+          "var": "size"
+        },
+        "nature_of_enterprise": {
+          "var": "nature"
+        },
+        "other_relevant_matters": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "size_considered": {
+          "var": "size"
+        },
+        "nature_considered": {
+          "var": "nature"
+        }
+      },
+      "assumptions": "Interprets candidate flags as matters considered in the assessment. Other relevant matters are discretionary and cannot replace size and nature."
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-358.json",
+      "reviewed_rule": "fw_sham_dismissal",
+      "variables": [
+        "employee",
+        "work",
+        "dismiss",
+        "purpose",
+        "same"
+      ],
+      "candidate_bindings": {
+        "is_employee_of_employer": {
+          "var": "employee"
+        },
+        "performs_particular_work_for_employer": {
+          "var": "work"
+        },
+        "engages_as_independent_contractor_for_same_work": {
+          "and": [
+            {
+              "var": "purpose"
+            },
+            {
+              "var": "same"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "employee": {
+          "var": "employee"
+        },
+        "particular_work": {
+          "var": "work"
+        },
+        "dismiss_or_threat": {
+          "var": "dismiss"
+        },
+        "purpose_engage_contractor": {
+          "var": "purpose"
+        },
+        "same_work_services_contract": {
+          "var": "same"
+        }
+      },
+      "assumptions": "Assumes the draft engagement label means the purpose of engagement under a services contract, and the draft is restricted to a dismissal or threat. The candidate omits an explicit dismissal or threat."
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-359.json",
+      "reviewed_rule": "fw_sham_false_statement",
+      "variables": [
+        "falseKnown",
+        "purpose",
+        "services",
+        "independent",
+        "same"
+      ],
+      "candidate_bindings": {
+        "statement_made": true,
+        "employer_knows_false": {
+          "var": "falseKnown"
+        },
+        "purpose_persuade_influence": {
+          "var": "purpose"
+        },
+        "contract_services": {
+          "var": "services"
+        },
+        "independent_contractor": {
+          "var": "independent"
+        },
+        "same_work": {
+          "var": "same"
+        }
+      },
+      "reviewed_bindings": {
+        "employs_or_employed": true,
+        "particular_work": true,
+        "knowingly_false": {
+          "var": "falseKnown"
+        },
+        "purpose_persuade_or_influence": {
+          "var": "purpose"
+        },
+        "same_work_services_contract": {
+          "and": [
+            {
+              "var": "services"
+            },
+            {
+              "var": "independent"
+            },
+            {
+              "var": "same"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assumes a statement by the current or former employer about the particular work. The work finding includes substantially the same work."
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-360.json",
+      "reviewed_rule": "fw_sham_reason_included",
+      "variables": [
+        "stated",
+        "included"
+      ],
+      "candidate_bindings": {
+        "reason_stated": {
+          "var": "stated"
+        },
+        "action_includes_reason": {
+          "var": "included"
+        }
+      },
+      "reviewed_bindings": {
+        "reason_included": {
+          "var": "included"
+        }
+      },
+      "assumptions": "Compares inclusion of a particular reason among the reasons for action. Section 360 does not require a separate statement of that reason."
+    },
+    {
+      "candidate": "reports/candidates/sham_contracting/sham-361-2.json",
+      "reviewed_rule": "fw_sham_presumption_excluded",
+      "variables": [
+        "interim"
+      ],
+      "candidate_bindings": {
+        "orders_for_interim_injunction": {
+          "var": "interim"
+        }
+      },
+      "reviewed_bindings": {
+        "interim_injunction_order": {
+          "var": "interim"
+        }
+      },
+      "assumptions": "Both predicates identify an order for an interim injunction."
+    }
+  ]
+}

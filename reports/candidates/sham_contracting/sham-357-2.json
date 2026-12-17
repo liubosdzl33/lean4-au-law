@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:30:19.896210+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "357",
+  "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 357 Misrepresenting employment as independent contracting arrangement",
+  "extractor_version": 5,
+  "provision_sha256": "fc5b1b9315228d49db178b23027ab60feafb96c4bb3d9f17044282582e03c76c",
+  "focus": "2",
+  "focus_span": {
+    "start": 473,
+    "end": 650,
+    "sha256": "378dcc40c31bd5d88f4c2d11ad9bd46772135342b4b046d55d995ff011a11773"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the employer burden and reasonable belief exception under 357(2).",
+  "usage": {
+    "elapsed_ms": 1608.16,
+    "prompt_sha256": "363fc67975cd9c6d138662aa6caa8287586f2557c571923918106f4014ffdcb9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 354,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 132378378
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1608.16,
+        "prompt_sha256": "363fc67975cd9c6d138662aa6caa8287586f2557c571923918106f4014ffdcb9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 354,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 132378378
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "reasonable_belief_exception",
+    "meaning": "true means the employer proved they reasonably believed the contract was for services",
+    "inputs": [
+      "representation_made",
+      "employer_proves",
+      "reasonable_belief",
+      "contract_for_services"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "representation_made",
+          "value": true
+        },
+        {
+          "input": "employer_proves",
+          "value": true
+        },
+        {
+          "input": "reasonable_belief",
+          "value": true
+        },
+        {
+          "input": "contract_for_services",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the reasonableness of the belief is not explicitly modeled",
+      "the context of the representation is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "representation_made"
+      },
+      {
+        "var": "employer_proves"
+      },
+      {
+        "var": "reasonable_belief"
+      },
+      {
+        "var": "contract_for_services"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 473,
+    "end": 649,
+    "sha256": "ef234fad943038d180671a90b114be84b8b40eb9ed3106fdb74af1108787b86b"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

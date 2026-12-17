@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:30:57.353161+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "360",
+  "provision_key": "v3:8d39a595155c91da6384db59d76131fb4cae840d53816ad14e5d6a645363c49c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 7 — Ancillary rules / section 360 Multiple reasons for action",
+  "extractor_version": 5,
+  "provision_sha256": "6556bea6301c7f203f2f03c604f04441e3141f64acdddaba2661e686c60f97dd",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 159,
+    "sha256": "6556bea6301c7f203f2f03c604f04441e3141f64acdddaba2661e686c60f97dd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the multiple reasons rule under section 360.",
+  "usage": {
+    "elapsed_ms": 1858.08,
+    "prompt_sha256": "ca88fb81c3cd3b85a397b471689aded9435daa206ed29715c66820b41bce8ca7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 341,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 151,
+    "load_duration_ns": 130924199
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1858.08,
+        "prompt_sha256": "ca88fb81c3cd3b85a397b471689aded9435daa206ed29715c66820b41bce8ca7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 341,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 151,
+        "load_duration_ns": 130924199
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "multiple_reasons_rule",
+    "meaning": "true means the action includes the stated reason",
+    "inputs": [
+      "reason_stated",
+      "action_includes_reason"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reason_stated",
+          "value": true
+        },
+        {
+          "input": "action_includes_reason",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the legal threshold for what constitutes a 'reason'",
+      "does not model the context or intent behind the action",
+      "does not model the interaction with other provisions of the Act"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reason_stated"
+      },
+      {
+        "var": "action_includes_reason"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 159,
+    "sha256": "6556bea6301c7f203f2f03c604f04441e3141f64acdddaba2661e686c60f97dd"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

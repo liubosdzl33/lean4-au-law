@@ -3495,3 +3495,13 @@ The [draft comparison](instrument_coverage_bindings.json) finds six
 differences in eight current-ground assignments. Two other comparisons agree
 under their stated assumptions. These checks use supplied findings and
 do not establish a conflict in the legislation.
+
+## Fair Work sham contracting and reasons
+
+The [sections 356–361 and 340 model](../docs/FAIR_WORK_SHAM_CONTRACTING.md) adds
+eight checks for objectionable terms, the reasonable-belief exception,
+mandatory considerations, purpose, knowledge and the interim-injunction
+limit. The [draft comparisons](sham_contracting_bindings.json) identify
+differences under explicit Boolean bindings. A further check distinguishes third-party exercise or proposed exercise
+under 340(2) from nonexercise under 340(1). No nationwide conflict
+conclusion follows from these checks.

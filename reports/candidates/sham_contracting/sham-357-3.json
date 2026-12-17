@@ -1,0 +1,109 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:30:36.897246+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "357",
+  "provision_key": "v3:72cdce0e8afdb68d9fe78724d0e1bc552218ba0b87d38b420339c74dafb49c70",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 357 Misrepresenting employment as independent contracting arrangement",
+  "extractor_version": 5,
+  "provision_sha256": "fc5b1b9315228d49db178b23027ab60feafb96c4bb3d9f17044282582e03c76c",
+  "focus": "3",
+  "focus_span": {
+    "start": 650,
+    "end": 883,
+    "sha256": "a44944ffa5a263231ed2d042d4c7e19b5391d04696122950e61cc279ae1ea825"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify mandatory and discretionary considerations under 357(3).",
+  "usage": {
+    "elapsed_ms": 1999.59,
+    "prompt_sha256": "90bcff5f6466304e863702ba4a6f29ed121bd20cf36a2953f3fc12093cb3bb6f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 376,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 188,
+    "load_duration_ns": 130600144
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1999.59,
+        "prompt_sha256": "90bcff5f6466304e863702ba4a6f29ed121bd20cf36a2953f3fc12093cb3bb6f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 376,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 188,
+        "load_duration_ns": 130600144
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_reasonable_belief",
+    "meaning": "the employer's belief that the arrangement was not an employment relationship is reasonable",
+    "inputs": [
+      "size_of_enterprise",
+      "nature_of_enterprise",
+      "other_relevant_matters"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "size_of_enterprise",
+          "value": true
+        },
+        {
+          "input": "nature_of_enterprise",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "other_relevant_matters",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the specific content of 'other relevant matters'",
+      "does not model the legal standard of reasonableness",
+      "does not model the context of subsection (2)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "size_of_enterprise"
+          },
+          {
+            "var": "nature_of_enterprise"
+          }
+        ]
+      },
+      {
+        "var": "other_relevant_matters"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 650,
+    "end": 883,
+    "sha256": "a44944ffa5a263231ed2d042d4c7e19b5391d04696122950e61cc279ae1ea825"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

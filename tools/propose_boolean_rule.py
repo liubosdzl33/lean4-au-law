@@ -112,7 +112,7 @@ def source_focused_span(text: str, focus: str, source: dict, provision: dict,
     with ZipFile(BytesIO(payload)) as archive:
         parser = DefinitionParagraphs()
         parser.feed(archive.read(provision["file"]).decode("utf-8", "replace"))
-    rows = [r for r in index_definitions(text, parser.rows) if r["term"] == focus[4:]]
+    rows = [r for r in index_definitions(text, parser.rows, only_term=focus[4:]) if r["term"] == focus[4:]]
     if len(rows) != 1:
         raise ValueError("definition focus must match exactly one publisher-marked term")
     return rows[0]["start"], rows[0]["end"]

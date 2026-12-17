@@ -1,0 +1,126 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:30:46.573657+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "358",
+  "provision_key": "v3:456d2b02fade98d2cf74b097ba1e38e698069a77fbf801a9277316fbca81394b",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 6 — Sham arrangements / Subdivision A — Independent contracting / section 358 Dismissing to engage as independent contractor",
+  "extractor_version": 5,
+  "provision_sha256": "cdd87177801c7f9368f9e037e2e9df2a9414a76d5296e632541a55113d46980e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 422,
+    "sha256": "cdd87177801c7f9368f9e037e2e9df2a9414a76d5296e632541a55113d46980e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the dismissal or threat to engage an employee as an independent contractor.",
+  "usage": {
+    "elapsed_ms": 2417.26,
+    "prompt_sha256": "097a3bbcf76e45d177ae7e25fb225b070a3d368d4853ef8d024768b0d8923377",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 630,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 202,
+    "load_duration_ns": 132290407
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2967.48,
+        "prompt_sha256": "baa09446482e59d36724d9ce630448693ed2bf17f2c5a46cebf7171aa8511a47",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 425,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 242,
+        "load_duration_ns": 130496242
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2131.73,
+        "prompt_sha256": "d472b885bf434396e508c3751bac27688f2db9e1cc4296a57dd1978a4a39a2ff",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 688,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 127302117
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2417.26,
+        "prompt_sha256": "097a3bbcf76e45d177ae7e25fb225b070a3d368d4853ef8d024768b0d8923377",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 630,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 132290407
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "dismissal_or_threat_for_independent_contracting",
+    "meaning": "true means the employer has dismissed or threatened to dismiss an employee to engage them as an independent contractor",
+    "inputs": [
+      "is_employee_of_employer",
+      "performs_particular_work_for_employer",
+      "engages_as_independent_contractor_for_same_work"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_employee_of_employer",
+          "value": true
+        },
+        {
+          "input": "performs_particular_work_for_employer",
+          "value": true
+        },
+        {
+          "input": "engages_as_independent_contractor_for_same_work",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "the intent to engage as an independent contractor is not explicitly stated",
+      "the nature of the work is not defined in the subsection"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_employee_of_employer"
+      },
+      {
+        "var": "performs_particular_work_for_employer"
+      },
+      {
+        "var": "engages_as_independent_contractor_for_same_work"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 357,
+    "sha256": "bc5f2adaed951b6bd6ac0873c8c5325559b3452c198a2593898bf702484fe2aa"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

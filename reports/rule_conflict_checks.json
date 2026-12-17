@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "1c175ad50e14a53efd19c138231c918c03f95e3d6a6eabe3a75085cff8b24c36",
+  "scenarios_sha256": "516718a8194fd28a0442bfe82b9ae706a5000ff491ba893cb5d5b93e243fadf3",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -10484,6 +10484,193 @@
           "source_key": "fair-work-act-2009",
           "provision": "354",
           "sha256": "9ceaef05cbad98d69ac60f8cd9f30c90f306cc458734f2655d2a6f6d0e67d124"
+        }
+      ]
+    },
+    {
+      "id": "sham-objectionable-no-effect",
+      "interpretation": "Section 356 has no effect outside a covered term, even when the section 12 definition is satisfied.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 9,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_sham_no_effect",
+          "source_key": "fair-work-act-2009",
+          "provision": "356",
+          "sha256": "cf7ca7cdca373adc1202eacf22428cac1ec1832365c301bb33c0552416702bbb"
+        },
+        {
+          "id": "fw_sham_objectionable",
+          "source_key": "fair-work-act-2009",
+          "provision": "12",
+          "sha256": "1831df17eb2c60ba7e9c3bdcc307b3dea8bb398226245ed6729fa5f958cfe387"
+        }
+      ]
+    },
+    {
+      "id": "sham-belief-needs-timing",
+      "interpretation": "A belief formed after the representation cannot establish the section 357(2) exception.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_sham_belief_exception",
+          "source_key": "fair-work-act-2009",
+          "provision": "357",
+          "sha256": "664d8417d2610304617d3d3f186f753a29414bbd58ea9e8ca082b4a1e2948e12"
+        }
+      ]
+    },
+    {
+      "id": "sham-belief-needs-proof",
+      "interpretation": "The employer bears the burden of proving the reasonable belief.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_sham_belief_exception",
+          "source_key": "fair-work-act-2009",
+          "provision": "357",
+          "sha256": "664d8417d2610304617d3d3f186f753a29414bbd58ea9e8ca082b4a1e2948e12"
+        }
+      ]
+    },
+    {
+      "id": "sham-assessment-needs-size",
+      "interpretation": "A reasonableness assessment must consider both enterprise size and nature.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_sham_mandatory_considerations",
+          "source_key": "fair-work-act-2009",
+          "provision": "357",
+          "sha256": "84665d6dcd44883ff3fa9531c56fbd731ad187c051ab61eddbc9c9b03b3e989b"
+        }
+      ]
+    },
+    {
+      "id": "sham-dismissal-without-purpose",
+      "interpretation": "Section 358 requires the purpose of engaging the individual as an independent contractor.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_sham_dismissal",
+          "source_key": "fair-work-act-2009",
+          "provision": "358",
+          "sha256": "423b3df4ede4c9c2daa2822f4e2189081188e647f79fabbb4490c27390b162fd"
+        }
+      ]
+    },
+    {
+      "id": "sham-statement-needs-knowledge",
+      "interpretation": "Section 359 requires knowledge of falsity.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_sham_false_statement",
+          "source_key": "fair-work-act-2009",
+          "provision": "359",
+          "sha256": "c5a80e7361d2da3d136c348066e68f8b537a24a58f3c110d78c677c537f52730"
+        }
+      ]
+    },
+    {
+      "id": "sham-multiple-reasons",
+      "interpretation": "A particular reason can be included among multiple reasons under section 360.",
+      "expect": "overlap",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "reason_included": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_sham_reason_included",
+          "source_key": "fair-work-act-2009",
+          "provision": "360",
+          "sha256": "92220e3d9e545de86759435c0776d10b59b478b34fd58d19730d452e900be648"
+        }
+      ]
+    },
+    {
+      "id": "sham-presumption-interim",
+      "interpretation": "The presumption does not apply to an interim injunction order.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_sham_presumption_excluded",
+          "source_key": "fair-work-act-2009",
+          "provision": "361",
+          "sha256": "8a8045cbd0825ff13644e5a1de33d7a8489381aa6cd7558228901f9499840364"
+        },
+        {
+          "id": "fw_sham_presumption_trigger",
+          "source_key": "fair-work-act-2009",
+          "provision": "361",
+          "sha256": "a98ced2fb6ff48c40b9c93bd8ede2e665a9ac899fe33e1921a528b1b6e2c9e63"
+        }
+      ]
+    },
+    {
+      "id": "workplace-third-party-needs-exercise",
+      "interpretation": "Third-party nonexercise alone does not satisfy section 340(2).",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_reason_third_party",
+          "source_key": "fair-work-act-2009",
+          "provision": "340",
+          "sha256": "324f08708d090c91084db3883e8f127efeadac8f2647e3f374df47174d2b4dbd"
         }
       ]
     }

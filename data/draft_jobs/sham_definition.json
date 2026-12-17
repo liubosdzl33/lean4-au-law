@@ -1,0 +1,13 @@
+{
+  "jobs": [
+    {
+      "name": "sham-definition",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:274cc60b580fef2f74709fbd671f9cdba1a8715149ce06da4f1f6d4e4b315326",
+      "focus": "def:objectionable term",
+      "task": "Identify the definition of objectionable term, including its alternatives."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

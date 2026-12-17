@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:30:05.730642+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "356",
+  "provision_key": "v3:e00a92428d25f3a8b6ea2e54fc9839ce1924636475cc311958b0deccb366c2ba",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 356 Objectionable terms",
+  "extractor_version": 5,
+  "provision_sha256": "be303fa63602aaafa45870513499856c33d6358fc4d31c148466e7a4cbe4a84b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 182,
+    "sha256": "be303fa63602aaafa45870513499856c33d6358fc4d31c148466e7a4cbe4a84b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when an objectionable term has no effect.",
+  "usage": {
+    "elapsed_ms": 1451.98,
+    "prompt_sha256": "96cf2c17f656de371fbd5e287da3438da47692fe91466a05704f85f1b49c239b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 346,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 138419943
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1451.98,
+        "prompt_sha256": "96cf2c17f656de371fbd5e287da3438da47692fe91466a05704f85f1b49c239b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 346,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 138419943
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "objectionable_term_no_effect",
+    "meaning": "true means the term has no legal effect due to being objectionable",
+    "inputs": [
+      "term_is_objectionable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "term_is_objectionable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the definition of objectionable term",
+      "does not model the types of workplace instruments or agreements",
+      "does not model the legal consequences beyond the term having no effect"
+    ]
+  },
+  "formula": {
+    "var": "term_is_objectionable"
+  },
+  "evidence_span": {
+    "start": 24,
+    "end": 182,
+    "sha256": "8b2754391787378b8daff03ab88d39c2e8d31f81a6e7a4a36070985b9592c6ed"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

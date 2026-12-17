@@ -1,0 +1,54 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "359",
+  "provision_key": "v3:dd5e29191b774786a9845b3eaa77ea6f796a38eecaa89e1a91346b1917968944",
+  "provision_sha256": "d1e650ce942e353ef5087775b69fc911319e5ef2ff420cc59ac9384dfef983ae",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "359": {
+      "start": 0,
+      "end": 508,
+      "sha256": "d1e650ce942e353ef5087775b69fc911319e5ef2ff420cc59ac9384dfef983ae"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_sham_false_statement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "employs_or_employed",
+        "particular_work",
+        "knowingly_false",
+        "purpose_persuade_or_influence",
+        "same_work_services_contract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employs_or_employed"
+          },
+          {
+            "var": "particular_work"
+          },
+          {
+            "var": "knowingly_false"
+          },
+          {
+            "var": "purpose_persuade_or_influence"
+          },
+          {
+            "var": "same_work_services_contract"
+          }
+        ]
+      },
+      "review_note": "The employer currently or previously employed the individual for particular work and knowingly makes a false statement to persuade or influence entry into a services contract for the same or substantially the same work as an independent contractor.",
+      "passage_ids": [
+        "359"
+      ]
+    }
+  ]
+}

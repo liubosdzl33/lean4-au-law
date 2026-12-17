@@ -17445,6 +17445,323 @@
       },
       "expect": "disjoint",
       "interpretation": "The subsection (2C) determination is made by legislative instrument."
+    },
+    {
+      "id": "sham-objectionable-no-effect",
+      "variables": [
+        "requirement_effect",
+        "permission_effect",
+        "part_contravention",
+        "bargaining_fee",
+        "in_scope"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_sham_no_effect",
+          "inputs": {
+            "in_scope": {
+              "var": "in_scope"
+            },
+            "objectionable": {
+              "rule": {
+                "id": "fw_sham_objectionable",
+                "inputs": {
+                  "requirement_effect": {
+                    "var": "requirement_effect"
+                  },
+                  "permission_effect": {
+                    "var": "permission_effect"
+                  },
+                  "part_contravention": {
+                    "var": "part_contravention"
+                  },
+                  "bargaining_fee": {
+                    "var": "bargaining_fee"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "in_scope"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 356 has no effect outside a covered term, even when the section 12 definition is satisfied."
+    },
+    {
+      "id": "sham-belief-needs-timing",
+      "variables": [
+        "employer_proves",
+        "belief_at_representation",
+        "belief_services",
+        "reasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_sham_belief_exception",
+          "inputs": {
+            "employer_proves": {
+              "var": "employer_proves"
+            },
+            "belief_at_representation": {
+              "var": "belief_at_representation"
+            },
+            "belief_services": {
+              "var": "belief_services"
+            },
+            "reasonable": {
+              "var": "reasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "belief_at_representation"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A belief formed after the representation cannot establish the section 357(2) exception."
+    },
+    {
+      "id": "sham-belief-needs-proof",
+      "variables": [
+        "employer_proves",
+        "belief_at_representation",
+        "belief_services",
+        "reasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_sham_belief_exception",
+          "inputs": {
+            "employer_proves": {
+              "var": "employer_proves"
+            },
+            "belief_at_representation": {
+              "var": "belief_at_representation"
+            },
+            "belief_services": {
+              "var": "belief_services"
+            },
+            "reasonable": {
+              "var": "reasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "employer_proves"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The employer bears the burden of proving the reasonable belief."
+    },
+    {
+      "id": "sham-assessment-needs-size",
+      "variables": [
+        "size_considered",
+        "nature_considered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_sham_mandatory_considerations",
+          "inputs": {
+            "size_considered": {
+              "var": "size_considered"
+            },
+            "nature_considered": {
+              "var": "nature_considered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "size_considered"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A reasonableness assessment must consider both enterprise size and nature."
+    },
+    {
+      "id": "sham-dismissal-without-purpose",
+      "variables": [
+        "employee",
+        "particular_work",
+        "dismiss_or_threat",
+        "purpose_engage_contractor",
+        "same_work_services_contract"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_sham_dismissal",
+          "inputs": {
+            "employee": {
+              "var": "employee"
+            },
+            "particular_work": {
+              "var": "particular_work"
+            },
+            "dismiss_or_threat": {
+              "var": "dismiss_or_threat"
+            },
+            "purpose_engage_contractor": {
+              "var": "purpose_engage_contractor"
+            },
+            "same_work_services_contract": {
+              "var": "same_work_services_contract"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "purpose_engage_contractor"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 358 requires the purpose of engaging the individual as an independent contractor."
+    },
+    {
+      "id": "sham-statement-needs-knowledge",
+      "variables": [
+        "employs_or_employed",
+        "particular_work",
+        "knowingly_false",
+        "purpose_persuade_or_influence",
+        "same_work_services_contract"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_sham_false_statement",
+          "inputs": {
+            "employs_or_employed": {
+              "var": "employs_or_employed"
+            },
+            "particular_work": {
+              "var": "particular_work"
+            },
+            "knowingly_false": {
+              "var": "knowingly_false"
+            },
+            "purpose_persuade_or_influence": {
+              "var": "purpose_persuade_or_influence"
+            },
+            "same_work_services_contract": {
+              "var": "same_work_services_contract"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "knowingly_false"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 359 requires knowledge of falsity."
+    },
+    {
+      "id": "sham-multiple-reasons",
+      "variables": [
+        "reason_included"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_sham_reason_included",
+          "inputs": {
+            "reason_included": {
+              "var": "reason_included"
+            }
+          }
+        }
+      },
+      "barred": true,
+      "expect": "overlap",
+      "interpretation": "A particular reason can be included among multiple reasons under section 360."
+    },
+    {
+      "id": "sham-presumption-interim",
+      "variables": [
+        "application_allegation",
+        "contravenes_if_reason",
+        "interim"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_sham_presumption_trigger",
+              "inputs": {
+                "application_allegation": {
+                  "var": "application_allegation"
+                },
+                "contravenes_if_reason": {
+                  "var": "contravenes_if_reason"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "fw_sham_presumption_excluded",
+                "inputs": {
+                  "interim_injunction_order": {
+                    "var": "interim"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "interim"
+      },
+      "expect": "disjoint",
+      "interpretation": "The presumption does not apply to an interim injunction order."
+    },
+    {
+      "id": "workplace-third-party-needs-exercise",
+      "variables": [
+        "third_exercised_or_proposed",
+        "for_benefit",
+        "nonexercise"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_reason_third_party",
+          "inputs": {
+            "third_exercised_or_proposed": {
+              "var": "third_exercised_or_proposed"
+            },
+            "for_benefit": {
+              "var": "for_benefit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "nonexercise"
+          },
+          {
+            "not": {
+              "var": "third_exercised_or_proposed"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Third-party nonexercise alone does not satisfy section 340(2)."
     }
   ]
 }

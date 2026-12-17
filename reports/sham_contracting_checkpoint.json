@@ -1,0 +1,57 @@
+{
+  "updated_at_utc": "2026-12-17T00:31:09.274264+00:00",
+  "jobs_sha256": "9752a7e90113685cae3b0e663510f24de2e4cdbc15b2ed6e432afd9f4175fc62",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "sham-12",
+      "status": "failed",
+      "error": "draft generation failed: /pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 334, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 115, in source_focused_span\n    rows = [r for r in index_definitions(text, parser.rows) if r[\"term\"] == focus[4:]]\n                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/index_epub_definitions.py\", line 88, in index_definitions\n    raise ValueError(\"no publisher-marked definitions matched\")\nValueError: no publisher-marked definitions matched\n"
+    },
+    {
+      "name": "sham-356",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "46d5047b04b9bada1aae690b2307ebfca8d36671fda0252acd6035b87aebaeff"
+    },
+    {
+      "name": "sham-357-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fb9a0b8011a22f4e8f3b52aa638aceb17bbe5e5b9a27f089f3ef0be2dd5ba739"
+    },
+    {
+      "name": "sham-357-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "68a5d8328996f3323905d3525cec73b934b9ae82307563144f82718cac77cafe"
+    },
+    {
+      "name": "sham-357-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8808bbb4a4bdb783a58c1ed3d1f9a0e5b9ae6606c8f7e998ccb5390e37b6b474"
+    },
+    {
+      "name": "sham-358",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "69552b0f8d7581099e36316d64f277458a4739794648915131add2622a59b875"
+    },
+    {
+      "name": "sham-359",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2df05870505a150900e1eb08777ba2d629c19eadee820a07e21aaa8cd06da879"
+    },
+    {
+      "name": "sham-360",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d40344793bba80f4c6aab2b478ae5cd1f48d3af2f3450d697846be93e189e415"
+    },
+    {
+      "name": "sham-361-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "841e146d1fcdfa260a57aac9f61b9f4ad3d95b9f73b2fb401f5cd52393f3f36e"
+    },
+    {
+      "name": "sham-361-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3bd5a7f3db72ffad4d9e832ca83c4a5b44bf19f75d0ca3c3a4aaf5527f9ec8c4"
+    }
+  ]
+}

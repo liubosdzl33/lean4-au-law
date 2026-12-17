@@ -1,0 +1,188 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "263",
+  "provision_key": "v3:1e8faba7624641bb92af2990a9fec03f4861b647a96c14460c920c52a005cf13",
+  "provision_sha256": "4cafd2c5bc06530cab50ee143af2a8ddf491df953dca66c2a7e202bd736271d7",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "263(1)": {
+      "start": 36,
+      "end": 160,
+      "sha256": "e8f8531882b1418a1d4278aaedc1f3c52baa9c7e8f5a970c835641a04d3176bc"
+    },
+    "263(2)": {
+      "start": 161,
+      "end": 570,
+      "sha256": "f8af65d05cb02b8e5cb50bf69bc563fc4004bded245fab07748672e88d29c77c"
+    },
+    "263(3)": {
+      "start": 571,
+      "end": 694,
+      "sha256": "8c1cb5647510627f5eec0600b2482487c1d2d3df84f087ba0a26d36676a076ca"
+    },
+    "263(4)": {
+      "start": 695,
+      "end": 1086,
+      "sha256": "4f1f667c0a1b0f0e712b75c6fe4525923065b642680d2a8f675608956678ff96"
+    },
+    "263(5)": {
+      "start": 1087,
+      "end": 1199,
+      "sha256": "140412ab2a00b124378f84a2dcdf6f56893ad46f669be1602ec191419794b2b7"
+    },
+    "263(6)": {
+      "start": 1200,
+      "end": 1393,
+      "sha256": "6815f23b0e0e56366d851c9020e398461874ca413dd5d4a3476dffeea3f597ae"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_return_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "valid_rejection",
+        "already_returned_or_retrieved",
+        "significant_cost_due_to_nature_or_size"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_rejection"
+          },
+          {
+            "not": {
+              "var": "already_returned_or_retrieved"
+            }
+          },
+          {
+            "not": {
+              "var": "significant_cost_due_to_nature_or_size"
+            }
+          }
+        ]
+      },
+      "review_note": "A consumer must return rejected goods unless already returned or retrieved, or significant cost arises for the specified reasons.",
+      "passage_ids": [
+        "263(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_collect_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "valid_rejection",
+        "significant_cost_due_to_nature_or_size"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_rejection"
+          },
+          {
+            "var": "significant_cost_due_to_nature_or_size"
+          }
+        ]
+      },
+      "review_note": "Where subsection (2)(b) applies, the supplier must collect within a reasonable time at its expense.",
+      "passage_ids": [
+        "263(3)"
+      ]
+    },
+    {
+      "id": "acl_rem_replace_elected",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "valid_rejection",
+        "consumer_elects_replacement",
+        "similar_type_value_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_rejection"
+          },
+          {
+            "var": "consumer_elects_replacement"
+          },
+          {
+            "var": "similar_type_value_available"
+          }
+        ]
+      },
+      "review_note": "The supplier replaces as elected if goods of the same type and similar value are reasonably available.",
+      "passage_ids": [
+        "263(4)"
+      ]
+    },
+    {
+      "id": "acl_rem_refund_elected",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "valid_rejection",
+        "consumer_elects_refund"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_rejection"
+          },
+          {
+            "var": "consumer_elects_refund"
+          }
+        ]
+      },
+      "review_note": "On a refund election the supplier refunds money and the value of other consideration.",
+      "passage_ids": [
+        "263(4)"
+      ]
+    },
+    {
+      "id": "acl_rem_no_store_credit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "refund_satisfied_by_acquisition"
+      ],
+      "formula": {
+        "not": {
+          "var": "refund_satisfied_by_acquisition"
+        }
+      },
+      "review_note": "The refund cannot be satisfied by allowing acquisition of goods from the supplier.",
+      "passage_ids": [
+        "263(5)"
+      ]
+    },
+    {
+      "id": "acl_rem_revest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "property_passed",
+        "rejection_notified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "property_passed"
+          },
+          {
+            "var": "rejection_notified"
+          }
+        ]
+      },
+      "review_note": "Property already passed to the consumer revests in the supplier upon notification of rejection.",
+      "passage_ids": [
+        "263(6)"
+      ]
+    }
+  ]
+}

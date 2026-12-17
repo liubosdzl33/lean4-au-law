@@ -4,11 +4,11 @@
     "source_keys": [
       "acts-interpretation-act-1901",
       "banking-act-1959",
+      "biosecurity-act-2015",
       "commonwealth-electoral-act-1918",
       "commonwealth-of-australia-constitution-act",
       "competition-and-consumer-regulations-2010",
       "competition-consumer-act-2010",
-      "corporations-regulations-2001",
       "criminal-code-act-1995",
       "defence-act-1903",
       "evidence-act-1995",
@@ -18,23 +18,23 @@
       "national-disability-insurance-scheme-act-2013",
       "national-health-act-1953",
       "ndis-supports-for-participants-rules-2013",
+      "social-security-act-1991",
       "taxation-administration-act-1953"
     ],
-    "pending_segments": 8300
+    "pending_segments": 8248
   },
   "secondary": {
     "source_keys": [
-      "biosecurity-act-2015",
       "corporations-act-2001",
+      "corporations-regulations-2001",
       "crimes-act-1914",
       "fair-work-act-2009",
       "family-law-act-1975",
       "migration-act-1958",
-      "migration-regulations-1994",
-      "social-security-act-1991"
+      "migration-regulations-1994"
     ],
-    "pending_segments": 8280
+    "pending_segments": 8165
   },
   "limits": "First-pass pending segments only. Failures, retries and differing source complexity are excluded. Stop workers and transfer checkpoints before changing ownership.",
-  "estimate_sha256": "66c02467e7832899cd9ca08fa23a36381d5d52d88124963468e5241d3c381de9"
+  "estimate_sha256": "b3b9caf6056cebde710a152c113afc76feda29735537d04c6391f44efe377de8"
 }

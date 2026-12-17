@@ -1,0 +1,19 @@
+{
+  "jobs": [
+    {
+      "name": "acl-rem-retry-259-2-a",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "focus": "2(a)",
+      "task": "Identify the consumer right to require a remedy within reasonable time."
+    },
+    {
+      "name": "acl-rem-retry-259-2-b",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "focus": "2(b)",
+      "task": "Identify the conditions for escalation after a supplier remedy requirement."
+    }
+  ],
+  "limits": "Unreviewed source-bound drafts."
+}

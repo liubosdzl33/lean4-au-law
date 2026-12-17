@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:59:14.639902+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "259",
+  "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 259 Action against suppliers of goods",
+  "extractor_version": 5,
+  "provision_sha256": "6aa850e6ff6dda5c0829c82083d6a25e5a8cacabf356525341b0458868d5605b",
+  "focus": "2(a)",
+  "focus_span": {
+    "start": 420,
+    "end": 513,
+    "sha256": "41c515df176ebcda9c7776dc9433ba9e024a0da741f5fd58020ddceb9c37d4f5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the consumer right to require a remedy within reasonable time.",
+  "usage": {
+    "elapsed_ms": 1264.89,
+    "prompt_sha256": "33e8f6fb36748da93a26da28a1d0b6e165d411a8702e26db637b42a3cbb62b95",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 333,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 89,
+    "load_duration_ns": 133462036
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1264.89,
+        "prompt_sha256": "33e8f6fb36748da93a26da28a1d0b6e165d411a8702e26db637b42a3cbb62b95",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 333,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 89,
+        "load_duration_ns": 133462036
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "require_remedy_within_reasonable_time",
+    "meaning": "true means the consumer may require the supplier to remedy the failure within a reasonable time",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness is not modeled",
+      "definition of 'failure' is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 420,
+    "end": 512,
+    "sha256": "c2c7f0d44014a4a550de76d7f1fc48c78ee956c5f26f94319ea733bd6a1aba28"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,82 @@
+{
+  "jobs": [
+    {
+      "name": "acl-rem-259-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "focus": "2",
+      "task": "Identify the remedy requirement and escalation for a remediable non-major goods failure."
+    },
+    {
+      "name": "acl-rem-259-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "focus": "3",
+      "task": "Identify rejection and reduction-in-value remedies for serious goods failures."
+    },
+    {
+      "name": "acl-rem-259-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "focus": "4",
+      "task": "Identify the causation and foreseeability conditions for damages."
+    },
+    {
+      "name": "acl-rem-260-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:f217d86d5adc000d479ac85683f6f2fd3ef00cc4b630688d532409c5d3e11268",
+      "focus": "2",
+      "task": "Identify when multiple goods guarantee failures together constitute a major failure."
+    },
+    {
+      "name": "acl-rem-261",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:3de6007c210f11d07619e3cc7f63f3e939395294aada4388a4bf4dfecd37848c",
+      "focus": "",
+      "task": "Identify the ways a supplier may remedy a goods guarantee failure."
+    },
+    {
+      "name": "acl-rem-262-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:c7aba179dc3be64f6dec1bba0a91a1bd65a998ba6bbea32132c826861d17a0ec",
+      "focus": "2",
+      "task": "Identify factors determining the goods rejection period."
+    },
+    {
+      "name": "acl-rem-263-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:1e8faba7624641bb92af2990a9fec03f4861b647a96c14460c920c52a005cf13",
+      "focus": "4",
+      "task": "Identify the consumer election and conditions for replacement or refund."
+    },
+    {
+      "name": "acl-rem-264",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:8187333d663d7c65ca5c3013dcb86cbed37bc1fd1923c0b0396029946f4e8411",
+      "focus": "",
+      "task": "Identify the treatment of replacement goods."
+    },
+    {
+      "name": "acl-rem-267-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:cd7b7e2e2a2ca785dd0c049e0440ba743dc18f3cd79a9a6541320583bafa650d",
+      "focus": "1",
+      "task": "Identify the scope and exceptions for supplier service guarantee actions."
+    },
+    {
+      "name": "acl-rem-268-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+      "focus": "2",
+      "task": "Identify the multiple-failure test for a major service failure."
+    },
+    {
+      "name": "acl-rem-269-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:2f4ebbddce9087adfadde62444f67c5d63191e5d114e8788f2efe05049e3d2d4",
+      "focus": "3",
+      "task": "Identify the extent of the refund after termination of services."
+    }
+  ],
+  "limits": "Unreviewed source-bound drafts."
+}

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:58:41.481438+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "268",
+  "provision_key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 268 When a failure to comply with a guarantee is a major failure",
+  "extractor_version": 5,
+  "provision_sha256": "77b2bde83bc618c482e46063563e7e2242a6a520e14781acc252fe95ff86c742",
+  "focus": "2",
+  "focus_span": {
+    "start": 1398,
+    "end": 1897,
+    "sha256": "8875bf3e5907427481dcd17be8c270e3a674e2ea2319eb215f2bf9dcd22fbb85"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the multiple-failure test for a major service failure.",
+  "usage": {
+    "elapsed_ms": 2318.8,
+    "prompt_sha256": "e9bd459ef6dd21bd8c462ea2b96302f16b4026c57ab6f5e4115d94f19b3c6b18",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 449,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 140535765
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2318.8,
+        "prompt_sha256": "e9bd459ef6dd21bd8c462ea2b96302f16b4026c57ab6f5e4115d94f19b3c6b18",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 449,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 140535765
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "multiple_failure_test",
+    "meaning": "true means the failure meets the criteria for a major service failure under the multiple-failure test",
+    "inputs": [
+      "multiple_failures",
+      "reasonable_consumer_unaware"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "multiple_failures",
+          "value": true
+        },
+        {
+          "input": "reasonable_consumer_unaware",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the nature and extent of failures",
+      "does not model the specific guarantees involved",
+      "does not model the definition of a reasonable consumer"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "multiple_failures"
+      },
+      {
+        "var": "reasonable_consumer_unaware"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1398,
+    "end": 1823,
+    "sha256": "5057fea68d9f59e76dd96272c3458713347f71f92aeac6ff0c008686e8dbd0d6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

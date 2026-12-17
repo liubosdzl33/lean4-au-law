@@ -1,0 +1,64 @@
+{
+  "updated_at_utc": "2026-12-17T01:58:56.501703+00:00",
+  "jobs_sha256": "8fe6399de421a816bd289a29c6e98cff8f118f18dbd58fb7f4c37de13bd81fb1",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-rem-259-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: unknown or repeated input, or non-Boolean literal\n",
+      "failure_report": "reports/candidates/acl_supplier_remedies/acl-rem-259-2.acl_supplier_remedies_checkpoint.8fe6399de421.failure.json",
+      "failure_report_sha256": "216c967dc894167ea0d71510e5a1e428b8781da896ae4d283522bb10bd32ad4c"
+    },
+    {
+      "name": "acl-rem-259-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ecdef3f85c145441f6e9c6e5423600bb27ef90b785aa649df2d88cb47ec38dda"
+    },
+    {
+      "name": "acl-rem-259-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3f9671791fe52bb43bd29840ab689c9006ff5af4747e72f8ba5bb7d3a894bb3f"
+    },
+    {
+      "name": "acl-rem-260-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "45149b3ff74917ebb7a885f9948a3d072ce62f2caf66d77046034423f714faf9"
+    },
+    {
+      "name": "acl-rem-261",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "625d89f6094303f754a2d37e53230a6adbdcdd299ce92553b3dbbd64f9735b69"
+    },
+    {
+      "name": "acl-rem-262-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "11278cde171693a626ccebe20f82e3953878b18ec66e8709e725bed40e562594"
+    },
+    {
+      "name": "acl-rem-263-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4640c656797075acdd6898f694155914cb8920ef81d93be8ba1d00c1d9ae7f20"
+    },
+    {
+      "name": "acl-rem-264",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9d37eeb9b3fb0e951f1bcce7a8446a4b286c9e221b124aaf578db910a44165e0"
+    },
+    {
+      "name": "acl-rem-267-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9ce06a34d63700346d9bed5855f8fbfd5921acabc523484336f4fa2bb925111f"
+    },
+    {
+      "name": "acl-rem-268-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "48f8c41fc6c01d31ad23f831854fe0407b4c5ef396feff58d7b6d662cd14039a"
+    },
+    {
+      "name": "acl-rem-269-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9196d9981823db7ac16fb07105def7aadce6c14ca6ee4b47e975e322978cd5a3"
+    }
+  ]
+}

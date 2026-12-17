@@ -3540,3 +3540,13 @@ The [constitutional model](../docs/COMMONWEALTH_CONSTITUTION.md) adds 12 checks 
 ## Fair Work and State law interaction
 
 The [new model](../docs/FAIR_WORK_STATE_INTERACTION.md) adds 13 checks for sections 26–27 and the separate section 109 inquiry. It records intended exclusions, qualified exceptions and possible overlaps under supplied findings. It does not establish an actual constitutional inconsistency.
+
+## Australian Consumer Law supplier remedies
+
+The [supplier remedies model](../docs/CONSUMER_SUPPLIER_REMEDIES.md) adds
+17 checks for sections 259–264 and 267–269. The checks distinguish minor and
+serious failures, rejection bars, service exclusions, cumulative failures,
+return and collection duties, and termination refunds. Section 60's exception
+to the service exclusion is an intended overlap. The
+[draft comparisons](acl_supplier_remedies_bindings.json) show discrepancies
+under supplied bindings. These findings concern the encoded scenarios.

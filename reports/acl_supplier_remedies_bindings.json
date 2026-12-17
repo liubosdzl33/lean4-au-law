@@ -1,0 +1,439 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-259-4.json",
+      "candidate_sha256": "3f9671791fe52bb43bd29840ab689c9006ff5af4747e72f8ba5bb7d3a894bb3f",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "reviewed_rule": "acl_rem_consequential",
+      "reviewed_formula_sha256": "34a0a61c4e83bdfefff6c1c5c890ff18378123e930450f39c90eb4067ada96d9",
+      "assumptions": "Assume any suffered loss in this scenario is caused by the failure. Section 259(5) is a separate exclusion.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-260-2.json",
+      "candidate_sha256": "45149b3ff74917ebb7a885f9948a3d072ce62f2caf66d77046034423f714faf9",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:f217d86d5adc000d479ac85683f6f2fd3ef00cc4b630688d532409c5d3e11268",
+      "reviewed_rule": "acl_rem_goods_multiple",
+      "reviewed_formula_sha256": "d85cf48999f29043f3e98a63dc888b3c4a440d180e8c8e790a990e2ce1cf7bdb",
+      "assumptions": "The draft uses an unaware consumer. The statutory test concerns a fully acquainted consumer who would decline. These are independent supplied findings.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "declines": false,
+            "multiple": true,
+            "unaware": true
+          },
+          "candidate_inputs": {
+            "multiple_failures": true,
+            "reasonable_consumer_unaware": true
+          },
+          "reviewed_inputs": {
+            "multiple_applicable": true,
+            "reasonable_consumer_declines_all": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "declines": true,
+            "multiple": true,
+            "unaware": false
+          },
+          "candidate_inputs": {
+            "multiple_failures": true,
+            "reasonable_consumer_unaware": false
+          },
+          "reviewed_inputs": {
+            "multiple_applicable": true,
+            "reasonable_consumer_declines_all": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-261.json",
+      "candidate_sha256": "625d89f6094303f754a2d37e53230a6adbdcdd299ce92553b3dbbd64f9735b69",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:3de6007c210f11d07619e3cc7f63f3e939395294aada4388a4bf4dfecd37848c",
+      "reviewed_rule": "acl_rem_refund_full",
+      "reviewed_formula_sha256": "cf04ea2167ad5c3fc92d89456fb866d07bd996ee4ce69f5154f560738c31c758",
+      "assumptions": "Restrict the draft to the refund method and disable other remedy methods.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-262-2.json",
+      "candidate_sha256": "11278cde171693a626ccebe20f82e3953878b18ec66e8709e725bed40e562594",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:c7aba179dc3be64f6dec1bba0a91a1bd65a998ba6bbea32132c826861d17a0ec",
+      "reviewed_rule": "acl_rem_period_factors",
+      "reviewed_formula_sha256": "e5319a35be116e9513869d3b8f0fac8a09f54ef6b4f001e65d1622d268ea2c55",
+      "assumptions": "Interpret the draft flags as consideration of each statutory factor, without deciding the reasonable period.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-263-4.json",
+      "candidate_sha256": "4640c656797075acdd6898f694155914cb8920ef81d93be8ba1d00c1d9ae7f20",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:1e8faba7624641bb92af2990a9fec03f4861b647a96c14460c920c52a005cf13",
+      "reviewed_rule": "acl_rem_refund_elected",
+      "reviewed_formula_sha256": "6b86e614e643ecf1db0032eca2fff2eb8b35775c81878f86692edc9c3620de3a",
+      "assumptions": "Assume a valid rejection and a complete refund if elected. Restrict to the refund branch.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-264.json",
+      "candidate_sha256": "9d37eeb9b3fb0e951f1bcce7a8446a4b286c9e221b124aaf578db910a44165e0",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:8187333d663d7c65ca5c3013dcb86cbed37bc1fd1923c0b0396029946f4e8411",
+      "reviewed_rule": "acl_rem_replacement",
+      "reviewed_formula_sha256": "8524de79664123b0cdd22cb3e52f7a1e188f21ac737ae18a63d891a948201479",
+      "assumptions": "Compare the trigger for section 264, with section 261 replacement limited to paragraph (c).",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-267-1.json",
+      "candidate_sha256": "9ce06a34d63700346d9bed5855f8fbfd5921acabc523484336f4fa2bb925111f",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:cd7b7e2e2a2ca785dd0c049e0440ba743dc18f3cd79a9a6541320583bafa650d",
+      "reviewed_rule": "acl_rem_services_scope",
+      "reviewed_formula_sha256": "9581d30602ac4216e8ec0b5df63d483e9cc20b21df687bf66cba901d9396c9f8",
+      "assumptions": "Assume a consumer and trade supply. Cause flags mean the specified sole excluded causes. The draft additionally requires notice and lacks the section 60 exception.",
+      "assignments": 64,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "careSkill": false,
+            "failure": true,
+            "independent": false,
+            "notice": false,
+            "supply": true,
+            "third": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "supplier_supplies_services": true,
+            "guarantee_not_complied": true,
+            "not_due_to_third_party": true,
+            "not_due_to_independent_cause": true
+          },
+          "reviewed_inputs": {
+            "consumer": true,
+            "services_in_trade": true,
+            "applicable_guarantee_failed": true,
+            "section_60": false,
+            "only_third_party_or_independent_cause": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "careSkill": true,
+            "failure": true,
+            "independent": false,
+            "notice": false,
+            "supply": true,
+            "third": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "supplier_supplies_services": true,
+            "guarantee_not_complied": true,
+            "not_due_to_third_party": true,
+            "not_due_to_independent_cause": true
+          },
+          "reviewed_inputs": {
+            "consumer": true,
+            "services_in_trade": true,
+            "applicable_guarantee_failed": true,
+            "section_60": true,
+            "only_third_party_or_independent_cause": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "careSkill": true,
+            "failure": true,
+            "independent": false,
+            "notice": false,
+            "supply": true,
+            "third": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "supplier_supplies_services": true,
+            "guarantee_not_complied": true,
+            "not_due_to_third_party": false,
+            "not_due_to_independent_cause": true
+          },
+          "reviewed_inputs": {
+            "consumer": true,
+            "services_in_trade": true,
+            "applicable_guarantee_failed": true,
+            "section_60": true,
+            "only_third_party_or_independent_cause": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "careSkill": true,
+            "failure": true,
+            "independent": false,
+            "notice": true,
+            "supply": true,
+            "third": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "supplier_supplies_services": true,
+            "guarantee_not_complied": true,
+            "not_due_to_third_party": false,
+            "not_due_to_independent_cause": true
+          },
+          "reviewed_inputs": {
+            "consumer": true,
+            "services_in_trade": true,
+            "applicable_guarantee_failed": true,
+            "section_60": true,
+            "only_third_party_or_independent_cause": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "careSkill": true,
+            "failure": true,
+            "independent": true,
+            "notice": false,
+            "supply": true,
+            "third": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "supplier_supplies_services": true,
+            "guarantee_not_complied": true,
+            "not_due_to_third_party": true,
+            "not_due_to_independent_cause": false
+          },
+          "reviewed_inputs": {
+            "consumer": true,
+            "services_in_trade": true,
+            "applicable_guarantee_failed": true,
+            "section_60": true,
+            "only_third_party_or_independent_cause": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "careSkill": true,
+            "failure": true,
+            "independent": true,
+            "notice": false,
+            "supply": true,
+            "third": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "supplier_supplies_services": true,
+            "guarantee_not_complied": true,
+            "not_due_to_third_party": false,
+            "not_due_to_independent_cause": false
+          },
+          "reviewed_inputs": {
+            "consumer": true,
+            "services_in_trade": true,
+            "applicable_guarantee_failed": true,
+            "section_60": true,
+            "only_third_party_or_independent_cause": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "careSkill": true,
+            "failure": true,
+            "independent": true,
+            "notice": true,
+            "supply": true,
+            "third": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "supplier_supplies_services": true,
+            "guarantee_not_complied": true,
+            "not_due_to_third_party": true,
+            "not_due_to_independent_cause": false
+          },
+          "reviewed_inputs": {
+            "consumer": true,
+            "services_in_trade": true,
+            "applicable_guarantee_failed": true,
+            "section_60": true,
+            "only_third_party_or_independent_cause": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "careSkill": true,
+            "failure": true,
+            "independent": true,
+            "notice": true,
+            "supply": true,
+            "third": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "supplier_supplies_services": true,
+            "guarantee_not_complied": true,
+            "not_due_to_third_party": false,
+            "not_due_to_independent_cause": false
+          },
+          "reviewed_inputs": {
+            "consumer": true,
+            "services_in_trade": true,
+            "applicable_guarantee_failed": true,
+            "section_60": true,
+            "only_third_party_or_independent_cause": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-268-2.json",
+      "candidate_sha256": "48f8c41fc6c01d31ad23f831854fe0407b4c5ef396feff58d7b6d662cd14039a",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+      "reviewed_rule": "acl_rem_services_multiple",
+      "reviewed_formula_sha256": "d85cf48999f29043f3e98a63dc888b3c4a440d180e8c8e790a990e2ce1cf7bdb",
+      "assumptions": "The draft uses an unaware consumer. The statutory test concerns a fully acquainted consumer who would decline.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "declines": false,
+            "multiple": true,
+            "unaware": true
+          },
+          "candidate_inputs": {
+            "multiple_failures": true,
+            "reasonable_consumer_unaware": true
+          },
+          "reviewed_inputs": {
+            "multiple_applicable": true,
+            "reasonable_consumer_declines_all": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "declines": true,
+            "multiple": true,
+            "unaware": false
+          },
+          "candidate_inputs": {
+            "multiple_failures": true,
+            "reasonable_consumer_unaware": false
+          },
+          "reviewed_inputs": {
+            "multiple_applicable": true,
+            "reasonable_consumer_declines_all": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-269-3.json",
+      "candidate_sha256": "9196d9981823db7ac16fb07105def7aadce6c14ca6ee4b47e975e322978cd5a3",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:2f4ebbddce9087adfadde62444f67c5d63191e5d114e8788f2efe05049e3d2d4",
+      "reviewed_rule": "acl_rem_unconsumed_refund",
+      "reviewed_formula_sha256": "87f1b40fc792f0617d7a2a7c0de6705fdd1ae16b8c0714b60d3428a60b77a4c8",
+      "assumptions": "Assume consideration was provided. The draft omits effective termination; the unconsumed flag abstracts the extent of recovery.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "terminated": false,
+            "unconsumed": true
+          },
+          "candidate_inputs": {
+            "money_paid": true,
+            "other_consideration_value": true,
+            "services_not_consumed": true
+          },
+          "reviewed_inputs": {
+            "termination_effective": false,
+            "unconsumed": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "85817db8d0dc212cadb0754eccfdf62c60b7f0f8d0f30c37803f2e1252e14646"
+}

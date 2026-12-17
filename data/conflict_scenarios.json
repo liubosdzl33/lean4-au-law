@@ -6600,7 +6600,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "Failure to table on time does not itself affect the determination\u2019s validity."
+      "interpretation": "Failure to table on time does not itself affect the determination’s validity."
     },
     {
       "id": "arrival-repeal-endpoints",
@@ -8277,7 +8277,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "A substantial-compliance declaration requires an interested person\u2019s application."
+      "interpretation": "A substantial-compliance declaration requires an interested person’s application."
     },
     {
       "id": "limits-cancellation-carrier-ordered-consent",
@@ -10679,7 +10679,7 @@
         "var": "specialCircumstancesAppropriate"
       },
       "expect": "disjoint",
-      "interpretation": "Special circumstances may permit consideration of another person\u2019s resources."
+      "interpretation": "Special circumstances may permit consideration of another person’s resources."
     },
     {
       "id": "opinion-resignation-child-needs-factors",
@@ -11897,7 +11897,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The deputy title pathways depend on the appointee\u2019s choice."
+      "interpretation": "The deputy title pathways depend on the appointee’s choice."
     },
     {
       "id": "notices-streams-secretary-effect",
@@ -12558,7 +12558,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The substitution power requires the Minister\u2019s public-interest view."
+      "interpretation": "The substitution power requires the Minister’s public-interest view."
     },
     {
       "id": "positions-homes-protection-redaction",
@@ -14701,7 +14701,7 @@
         ]
       },
       "expect": "disjoint",
-      "interpretation": "Sections 11A\u201311C cannot qualify by the division route; the other listed routes are held false.",
+      "interpretation": "Sections 11A–11C cannot qualify by the division route; the other listed routes are held false.",
       "domain": true
     },
     {
@@ -15633,7 +15633,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary\u2019s start-of-period payability expectation is a separate finding."
+      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary’s start-of-period payability expectation is a separate finding."
     },
     {
       "id": "youth-repeated-start-branches",
@@ -17796,7 +17796,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 362 requires hypothetical contravention by the second person for the first person\u2019s reason."
+      "interpretation": "Section 362 requires hypothetical contravention by the second person for the first person’s reason."
     },
     {
       "id": "procedure-steps-exclude-member",
@@ -18076,7 +18076,7 @@
         "var": "interim_injunction"
       },
       "expect": "disjoint",
-      "interpretation": "An application including an interim injunction is excepted from section 370\u2019s restriction."
+      "interpretation": "An application including an interim injunction is excepted from section 370’s restriction."
     },
     {
       "id": "costs-non-dismissal-excludes-365",
@@ -18345,7 +18345,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The FWC must be satisfied that the representative caused the other party\u2019s costs."
+      "interpretation": "The FWC must be satisfied that the representative caused the other party’s costs."
     },
     {
       "id": "costs-order-needs-covered-order",
@@ -18930,7 +18930,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 397(2) requires the FWC to consider determination in the parties\u2019 absence adequate."
+      "interpretation": "Section 397(2) requires the FWC to consider determination in the parties’ absence adequate."
     },
     {
       "id": "dismissal-procedure-contested-paper",
@@ -18998,7 +18998,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 399(1) requires consideration of the parties\u2019 views."
+      "interpretation": "Section 399(1) requires consideration of the parties’ views."
     },
     {
       "id": "dismissal-procedure-hearing-efficiency",
@@ -19182,7 +19182,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 401(1A) requires causation of the other party\u2019s costs."
+      "interpretation": "Section 401(1A) requires causation of the other party’s costs."
     },
     {
       "id": "dismissal-procedure-representative-permission",
@@ -20302,6 +20302,672 @@
       },
       "expect": "overlap",
       "interpretation": "Section 109 may apply even outside section 26. Inconsistency is a supplied legal finding."
+    },
+    {
+      "id": "acl-rem-goods-minor-serious",
+      "variables": [
+        "major",
+        "remediable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_minor",
+          "inputs": {
+            "remediable": {
+              "var": "remediable"
+            },
+            "major": {
+              "var": "major"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_serious",
+          "inputs": {
+            "irremediable": {
+              "not": {
+                "var": "remediable"
+              }
+            },
+            "major": {
+              "var": "major"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A remediable non-major failure cannot also be irremediable or major."
+    },
+    {
+      "id": "acl-rem-services-minor-serious",
+      "variables": [
+        "major",
+        "remediable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_services_minor",
+          "inputs": {
+            "remediable": {
+              "var": "remediable"
+            },
+            "major": {
+              "var": "major"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_services_serious",
+          "inputs": {
+            "irremediable": {
+              "not": {
+                "var": "remediable"
+              }
+            },
+            "major": {
+              "var": "major"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A remediable non-major service failure excludes the serious pathway."
+    },
+    {
+      "id": "acl-rem-goods-escalation",
+      "variables": [
+        "major",
+        "not_within_reasonable_time",
+        "refused_or_failed",
+        "remediable",
+        "requirement_made"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_minor",
+          "inputs": {
+            "remediable": {
+              "var": "remediable"
+            },
+            "major": {
+              "var": "major"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_escalation",
+          "inputs": {
+            "requirement_made": {
+              "var": "requirement_made"
+            },
+            "refused_or_failed": {
+              "var": "refused_or_failed"
+            },
+            "not_within_reasonable_time": {
+              "var": "not_within_reasonable_time"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The remedy requirement may lead to escalation after refusal or failure."
+    },
+    {
+      "id": "acl-rem-services-escalation",
+      "variables": [
+        "major",
+        "not_within_reasonable_time",
+        "refused_or_failed",
+        "remediable",
+        "requirement_made"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_services_minor",
+          "inputs": {
+            "remediable": {
+              "var": "remediable"
+            },
+            "major": {
+              "var": "major"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_services_escalation",
+          "inputs": {
+            "requirement_made": {
+              "var": "requirement_made"
+            },
+            "refused_or_failed": {
+              "var": "refused_or_failed"
+            },
+            "not_within_reasonable_time": {
+              "var": "not_within_reasonable_time"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A required service remedy can lead to escalation."
+    },
+    {
+      "id": "acl-rem-rejection-bar",
+      "variables": [
+        "attached_cannot_detach_without_damage",
+        "irremediable",
+        "later_unrelated_damage",
+        "lost_destroyed_disposed",
+        "major",
+        "not_within_reasonable_time",
+        "period_ended",
+        "refused_or_failed",
+        "remediable",
+        "requirement_made"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "or": [
+              {
+                "rule": {
+                  "id": "acl_rem_serious",
+                  "inputs": {
+                    "irremediable": {
+                      "var": "irremediable"
+                    },
+                    "major": {
+                      "var": "major"
+                    }
+                  }
+                }
+              },
+              {
+                "and": [
+                  {
+                    "rule": {
+                      "id": "acl_rem_minor",
+                      "inputs": {
+                        "remediable": {
+                          "var": "remediable"
+                        },
+                        "major": {
+                          "var": "major"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "rule": {
+                      "id": "acl_rem_escalation",
+                      "inputs": {
+                        "requirement_made": {
+                          "var": "requirement_made"
+                        },
+                        "refused_or_failed": {
+                          "var": "refused_or_failed"
+                        },
+                        "not_within_reasonable_time": {
+                          "var": "not_within_reasonable_time"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "acl_rem_reject_bar",
+                "inputs": {
+                  "period_ended": {
+                    "var": "period_ended"
+                  },
+                  "lost_destroyed_disposed": {
+                    "var": "lost_destroyed_disposed"
+                  },
+                  "later_unrelated_damage": {
+                    "var": "later_unrelated_damage"
+                  },
+                  "attached_cannot_detach_without_damage": {
+                    "var": "attached_cannot_detach_without_damage"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_reject_bar",
+          "inputs": {
+            "period_ended": {
+              "var": "period_ended"
+            },
+            "lost_destroyed_disposed": {
+              "var": "lost_destroyed_disposed"
+            },
+            "later_unrelated_damage": {
+              "var": "later_unrelated_damage"
+            },
+            "attached_cannot_detach_without_damage": {
+              "var": "attached_cannot_detach_without_damage"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 262 bars rejection even where a section 259 pathway is otherwise available."
+    },
+    {
+      "id": "acl-rem-goods-loss-exclusion",
+      "variables": [
+        "after_supplier_control",
+        "loss_due_to_failure",
+        "only_independent_cause",
+        "reasonably_foreseeable"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_rem_consequential",
+              "inputs": {
+                "loss_due_to_failure": {
+                  "var": "loss_due_to_failure"
+                },
+                "reasonably_foreseeable": {
+                  "var": "reasonably_foreseeable"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "acl_rem_goods_loss_exception",
+                "inputs": {
+                  "only_independent_cause": {
+                    "var": "only_independent_cause"
+                  },
+                  "after_supplier_control": {
+                    "var": "after_supplier_control"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_goods_loss_exception",
+          "inputs": {
+            "only_independent_cause": {
+              "var": "only_independent_cause"
+            },
+            "after_supplier_control": {
+              "var": "after_supplier_control"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 259(5) exclusion applies to damages under subsection (4)."
+    },
+    {
+      "id": "acl-rem-services-excluded-cause",
+      "variables": [
+        "applicable_guarantee_failed",
+        "consumer",
+        "only_third_party_or_independent_cause",
+        "services_in_trade"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_services_scope",
+          "inputs": {
+            "consumer": {
+              "var": "consumer"
+            },
+            "services_in_trade": {
+              "var": "services_in_trade"
+            },
+            "applicable_guarantee_failed": {
+              "var": "applicable_guarantee_failed"
+            },
+            "section_60": false,
+            "only_third_party_or_independent_cause": {
+              "var": "only_third_party_or_independent_cause"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "only_third_party_or_independent_cause"
+      },
+      "expect": "disjoint",
+      "interpretation": "Outside section 60, the specified sole cause excludes the section 267 pathway."
+    },
+    {
+      "id": "acl-rem-services-section60",
+      "variables": [
+        "applicable_guarantee_failed",
+        "consumer",
+        "only_third_party_or_independent_cause",
+        "services_in_trade"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_services_scope",
+          "inputs": {
+            "consumer": {
+              "var": "consumer"
+            },
+            "services_in_trade": {
+              "var": "services_in_trade"
+            },
+            "applicable_guarantee_failed": {
+              "var": "applicable_guarantee_failed"
+            },
+            "section_60": true,
+            "only_third_party_or_independent_cause": {
+              "var": "only_third_party_or_independent_cause"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "only_third_party_or_independent_cause"
+      },
+      "expect": "overlap",
+      "interpretation": "Section 60 is excepted from the specified sole-cause restriction."
+    },
+    {
+      "id": "acl-rem-goods-easily-remedied",
+      "variables": [
+        "easy",
+        "unfit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_goods_major",
+          "inputs": {
+            "reasonable_consumer_declines": false,
+            "significant_description_or_sample": false,
+            "common_unfit": {
+              "var": "unfit"
+            },
+            "common_easily_timely": {
+              "var": "easy"
+            },
+            "disclosed_unfit": false,
+            "disclosed_known": false,
+            "disclosed_easily_timely": false,
+            "unsafe_goods": false
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "unfit"
+          },
+          {
+            "var": "easy"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An easily and timely remediable common-purpose unfitness alone does not meet this major-failure ground."
+    },
+    {
+      "id": "acl-rem-services-easily-remedied",
+      "variables": [
+        "easy",
+        "unfit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_services_major",
+          "inputs": {
+            "reasonable_consumer_declines": false,
+            "common_unfit": {
+              "var": "unfit"
+            },
+            "common_easily_timely": {
+              "var": "easy"
+            },
+            "particular_unfit_known": false,
+            "particular_easily_timely": false,
+            "result_unachievable_known": false,
+            "result_easily_timely": false,
+            "unsafe_situation": false
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "unfit"
+          },
+          {
+            "var": "easy"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An easily and timely remediable common-purpose unfitness alone does not meet this major-failure ground."
+    },
+    {
+      "id": "acl-rem-goods-multiple",
+      "variables": [
+        "multiple_applicable",
+        "reasonable_consumer_declines_all"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_goods_multiple",
+          "inputs": {
+            "multiple_applicable": {
+              "var": "multiple_applicable"
+            },
+            "reasonable_consumer_declines_all": {
+              "var": "reasonable_consumer_declines_all"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "multiple_applicable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The cumulative route requires at least two applicable failures."
+    },
+    {
+      "id": "acl-rem-services-multiple",
+      "variables": [
+        "multiple_applicable",
+        "reasonable_consumer_declines_all"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_services_multiple",
+          "inputs": {
+            "multiple_applicable": {
+              "var": "multiple_applicable"
+            },
+            "reasonable_consumer_declines_all": {
+              "var": "reasonable_consumer_declines_all"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "multiple_applicable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The cumulative service route requires at least two applicable failures."
+    },
+    {
+      "id": "acl-rem-return-collect",
+      "variables": [
+        "already_returned_or_retrieved",
+        "significant_cost_due_to_nature_or_size",
+        "valid_rejection"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_return_required",
+          "inputs": {
+            "valid_rejection": {
+              "var": "valid_rejection"
+            },
+            "already_returned_or_retrieved": {
+              "var": "already_returned_or_retrieved"
+            },
+            "significant_cost_due_to_nature_or_size": {
+              "var": "significant_cost_due_to_nature_or_size"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_collect_required",
+          "inputs": {
+            "valid_rejection": {
+              "var": "valid_rejection"
+            },
+            "significant_cost_due_to_nature_or_size": {
+              "var": "significant_cost_due_to_nature_or_size"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A significant specified return cost moves collection to the supplier."
+    },
+    {
+      "id": "acl-rem-replacement-availability",
+      "variables": [
+        "consumer_elects_replacement",
+        "similar_type_value_available",
+        "valid_rejection"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_replace_elected",
+          "inputs": {
+            "valid_rejection": {
+              "var": "valid_rejection"
+            },
+            "consumer_elects_replacement": {
+              "var": "consumer_elects_replacement"
+            },
+            "similar_type_value_available": {
+              "var": "similar_type_value_available"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "similar_type_value_available"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Replacement on election requires reasonably available goods of the same type and similar value."
+    },
+    {
+      "id": "acl-rem-refund-credit",
+      "variables": [
+        "refund_satisfied_by_acquisition"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_no_store_credit",
+          "inputs": {
+            "refund_satisfied_by_acquisition": {
+              "var": "refund_satisfied_by_acquisition"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "refund_satisfied_by_acquisition"
+      },
+      "expect": "disjoint",
+      "interpretation": "A refund cannot be satisfied by allowing acquisition of supplier goods."
+    },
+    {
+      "id": "acl-rem-termination-alternative",
+      "variables": [
+        "communication_not_practicable",
+        "reasonable_indication"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_termination_alternative",
+          "inputs": {
+            "communication_not_practicable": {
+              "var": "communication_not_practicable"
+            },
+            "reasonable_indication": {
+              "var": "reasonable_indication"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "communication_not_practicable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Reasonable indication is the alternative timing route when communication is not reasonably practicable."
+    },
+    {
+      "id": "acl-rem-unconsumed-refund",
+      "variables": [
+        "termination_effective",
+        "unconsumed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_unconsumed_refund",
+          "inputs": {
+            "termination_effective": {
+              "var": "termination_effective"
+            },
+            "unconsumed": {
+              "var": "unconsumed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "unconsumed"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The termination refund covers the unconsumed extent of services."
     }
   ]
 }

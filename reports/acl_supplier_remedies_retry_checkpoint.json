@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-17T01:59:16.112880+00:00",
+  "jobs_sha256": "c1e90095fc04c3b1862b533416fa21ce1a10200c50235c98ddb10316a85a3327",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-rem-retry-259-2-a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f644d25c0d1c7c3b1cbb617e42ff43a150c8b7c7fa97b257a5ade7c87220bfe3"
+    },
+    {
+      "name": "acl-rem-retry-259-2-b",
+      "status": "failed",
+      "error": "draft generation failed: lean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 334, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 107, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 99, in focused_span\n    raise ValueError(f\"paragraph boundary after {focus} is ambiguous\")\nValueError: paragraph boundary after 2(b) is ambiguous\n"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:58:23.629326+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "263",
+  "provision_key": "v3:1e8faba7624641bb92af2990a9fec03f4861b647a96c14460c920c52a005cf13",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 263 Consequences of rejecting goods",
+  "extractor_version": 5,
+  "provision_sha256": "4cafd2c5bc06530cab50ee143af2a8ddf491df953dca66c2a7e202bd736271d7",
+  "focus": "4",
+  "focus_span": {
+    "start": 695,
+    "end": 1087,
+    "sha256": "f8444a45f9b440402a1502a0a3ed3b49f6e5ea1a5a4e1464e14fd5d305412276"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the consumer election and conditions for replacement or refund.",
+  "usage": {
+    "elapsed_ms": 3757.02,
+    "prompt_sha256": "ec3f9d84627f474f1c6bb008bef95a53f5e100063ee30deec392c0660505a2f9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 414,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 228,
+    "load_duration_ns": 134421597
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3757.02,
+        "prompt_sha256": "ec3f9d84627f474f1c6bb008bef95a53f5e100063ee30deec392c0660505a2f9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 414,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 228,
+        "load_duration_ns": 134421597
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "consumer_election_refund_or_replace",
+    "meaning": "true means the consumer has elected for a refund or replacement as per the Act",
+    "inputs": [
+      "election_made",
+      "refund_money_paid",
+      "refund_other_consideration",
+      "replace_goods_type",
+      "replace_goods_value",
+      "goods_reasonably_available"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "election_made",
+          "value": true
+        },
+        {
+          "input": "refund_money_paid",
+          "value": true
+        },
+        {
+          "input": "refund_other_consideration",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "election_made",
+          "value": true
+        },
+        {
+          "input": "replace_goods_type",
+          "value": true
+        },
+        {
+          "input": "replace_goods_value",
+          "value": true
+        },
+        {
+          "input": "goods_reasonably_available",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "the availability of goods is assessed on a reasonable basis",
+      "the election must be made by the consumer",
+      "the refund must cover all money and other consideration paid"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "election_made"
+          },
+          {
+            "var": "refund_money_paid"
+          },
+          {
+            "var": "refund_other_consideration"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "election_made"
+          },
+          {
+            "var": "replace_goods_type"
+          },
+          {
+            "var": "replace_goods_value"
+          },
+          {
+            "var": "goods_reasonably_available"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 695,
+    "end": 1086,
+    "sha256": "4f1f667c0a1b0f0e712b75c6fe4525923065b642680d2a8f675608956678ff96"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

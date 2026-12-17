@@ -1,0 +1,143 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "268",
+  "provision_key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+  "provision_sha256": "77b2bde83bc618c482e46063563e7e2242a6a520e14781acc252fe95ff86c742",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "268(1)": {
+      "start": 65,
+      "end": 1397,
+      "sha256": "217f9de58dc9eca19f179bc71081deb780a5020964f951ebdaeb4c9caa7ed3fa"
+    },
+    "268(2)": {
+      "start": 1398,
+      "end": 1896,
+      "sha256": "17020c1217032458ae9084a25d13566de84542fa62ed3706c53c7c90bfee34f2"
+    },
+    "268(3)": {
+      "start": 1897,
+      "end": 2029,
+      "sha256": "0f9a3541546f3ac0e54aafcc9d1998d6638b4e641b7a8785b8feff1f1aede2af"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_services_major",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonable_consumer_declines",
+        "common_unfit",
+        "common_easily_timely",
+        "particular_unfit_known",
+        "particular_easily_timely",
+        "result_unachievable_known",
+        "result_easily_timely",
+        "unsafe_situation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reasonable_consumer_declines"
+          },
+          {
+            "and": [
+              {
+                "var": "common_unfit"
+              },
+              {
+                "not": {
+                  "var": "common_easily_timely"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "particular_unfit_known"
+              },
+              {
+                "not": {
+                  "var": "particular_easily_timely"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "result_unachievable_known"
+              },
+              {
+                "not": {
+                  "var": "result_easily_timely"
+                }
+              }
+            ]
+          },
+          {
+            "var": "unsafe_situation"
+          }
+        ]
+      },
+      "review_note": "Section 268(1) lists alternative major service failures, including qualified unfitness, failure to achieve a known result and unsafe situations.",
+      "passage_ids": [
+        "268(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_services_multiple_min",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 2,
+      "unit": "failures",
+      "review_note": "Two or more applicable failures may together constitute a major failure.",
+      "passage_ids": [
+        "268(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_services_multiple",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "multiple_applicable",
+        "reasonable_consumer_declines_all"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multiple_applicable"
+          },
+          {
+            "var": "reasonable_consumer_declines_all"
+          }
+        ]
+      },
+      "review_note": "The failures taken as a whole must make the services unacceptable to a fully acquainted reasonable consumer.",
+      "passage_ids": [
+        "268(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_services_multiple_independent_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "multiple_test_met"
+      ],
+      "formula": {
+        "var": "multiple_test_met"
+      },
+      "review_note": "The multiple-failure rule applies regardless of earlier action under section 267.",
+      "passage_ids": [
+        "268(3)"
+      ]
+    }
+  ]
+}

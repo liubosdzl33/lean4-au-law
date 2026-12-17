@@ -1,0 +1,153 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:58:11.725873+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "261",
+  "provision_key": "v3:3de6007c210f11d07619e3cc7f63f3e939395294aada4388a4bf4dfecd37848c",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 261 How suppliers may remedy a failure to comply with a guarantee",
+  "extractor_version": 5,
+  "provision_sha256": "55972d905faa9fe7ca34390994be2dce817ce59ba20d2edb6f2e02474ec0d64a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 646,
+    "sha256": "55972d905faa9fe7ca34390994be2dce817ce59ba20d2edb6f2e02474ec0d64a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the ways a supplier may remedy a goods guarantee failure.",
+  "usage": {
+    "elapsed_ms": 4948.8,
+    "prompt_sha256": "77060f5a75e032cd5a52ca541e9d7e4aa43d73a0d3ca220795fc9e3765398b53",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 504,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 341,
+    "load_duration_ns": 132656488
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4948.8,
+        "prompt_sha256": "77060f5a75e032cd5a52ca541e9d7e4aa43d73a0d3ca220795fc9e3765398b53",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 504,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 341,
+        "load_duration_ns": 132656488
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "remedy_guarantee_failure",
+    "meaning": "true means the supplier has fulfilled the obligation to remedy the failure under section 261",
+    "inputs": [
+      "failure_relates_to_title",
+      "failure_does_not_relate_to_title",
+      "defect_in_title_cured",
+      "goods_repaired",
+      "goods_replaced_identical_type",
+      "money_refunded",
+      "value_of_other_consideration_refunded"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "failure_relates_to_title",
+          "value": true
+        },
+        {
+          "input": "defect_in_title_cured",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "failure_does_not_relate_to_title",
+          "value": true
+        },
+        {
+          "input": "goods_repaired",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "goods_replaced_identical_type",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "money_refunded",
+          "value": true
+        },
+        {
+          "input": "value_of_other_consideration_refunded",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "does not model the consumer's requirement under section 259(2)(a)",
+      "does not model the specific type of guarantee referred to in section 259(1)(b)",
+      "does not model the legal obligation of the supplier under section 261"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "failure_relates_to_title"
+          },
+          {
+            "var": "defect_in_title_cured"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "failure_does_not_relate_to_title"
+          },
+          {
+            "var": "goods_repaired"
+          }
+        ]
+      },
+      {
+        "var": "goods_replaced_identical_type"
+      },
+      {
+        "and": [
+          {
+            "var": "money_refunded"
+          },
+          {
+            "var": "value_of_other_consideration_refunded"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 66,
+    "end": 646,
+    "sha256": "02ce0a45aef7265444a355cd16242e3bfc814e6345b99841fe10b91babb79328"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 101,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

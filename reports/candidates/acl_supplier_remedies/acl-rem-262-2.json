@@ -1,0 +1,148 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:58:17.220930+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "262",
+  "provision_key": "v3:c7aba179dc3be64f6dec1bba0a91a1bd65a998ba6bbea32132c826861d17a0ec",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 262 When consumers are not entitled to reject goods",
+  "extractor_version": 5,
+  "provision_sha256": "3947c624b6e0206c9f4de792782478535d32eeb488bf4b7fd3e120e218f1041f",
+  "focus": "2",
+  "focus_span": {
+    "start": 594,
+    "end": 1131,
+    "sha256": "0f5b208039df9109d4df7f338f20316dcbcd02acea3e047047a7ec1fe4f3c51b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify factors determining the goods rejection period.",
+  "usage": {
+    "elapsed_ms": 2313.52,
+    "prompt_sha256": "d5d2ae8027a7079d9349f7bf97bb5cce485685b98a2a7378a988cbc16f3bd1ab",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 453,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 140751160
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2313.52,
+        "prompt_sha256": "d5d2ae8027a7079d9349f7bf97bb5cce485685b98a2a7378a988cbc16f3bd1ab",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 453,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 140751160
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "rejection_period_determined",
+    "meaning": "the rejection period is determined by factors listed in the subsection",
+    "inputs": [
+      "type_of_goods",
+      "use_of_goods",
+      "length_of_use",
+      "amount_of_use"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "type_of_goods",
+          "value": true
+        },
+        {
+          "input": "use_of_goods",
+          "value": true
+        },
+        {
+          "input": "length_of_use",
+          "value": true
+        },
+        {
+          "input": "amount_of_use",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "type_of_goods",
+          "value": true
+        },
+        {
+          "input": "use_of_goods",
+          "value": true
+        },
+        {
+          "input": "length_of_use",
+          "value": true
+        },
+        {
+          "input": "amount_of_use",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "reasonableness is not quantified",
+      "contextual factors not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "type_of_goods"
+          },
+          {
+            "var": "use_of_goods"
+          },
+          {
+            "var": "length_of_use"
+          },
+          {
+            "var": "amount_of_use"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "type_of_goods"
+          },
+          {
+            "var": "use_of_goods"
+          },
+          {
+            "var": "length_of_use"
+          },
+          {
+            "var": "amount_of_use"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 594,
+    "end": 1131,
+    "sha256": "0f5b208039df9109d4df7f338f20316dcbcd02acea3e047047a7ec1fe4f3c51b"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

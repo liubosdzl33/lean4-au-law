@@ -1,0 +1,87 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "261",
+  "provision_key": "v3:3de6007c210f11d07619e3cc7f63f3e939395294aada4388a4bf4dfecd37848c",
+  "provision_sha256": "55972d905faa9fe7ca34390994be2dce817ce59ba20d2edb6f2e02474ec0d64a",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "261": {
+      "start": 0,
+      "end": 646,
+      "sha256": "55972d905faa9fe7ca34390994be2dce817ce59ba20d2edb6f2e02474ec0d64a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_repair",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "not_title_failure"
+      ],
+      "formula": {
+        "var": "not_title_failure"
+      },
+      "review_note": "For a failure unrelated to title, repair is an available supplier remedy.",
+      "passage_ids": [
+        "261"
+      ]
+    },
+    {
+      "id": "acl_rem_cure_title",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "title_failure"
+      ],
+      "formula": {
+        "var": "title_failure"
+      },
+      "review_note": "A title failure can be remedied by curing the title defect.",
+      "passage_ids": [
+        "261"
+      ]
+    },
+    {
+      "id": "acl_rem_replace_identical",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "identical_type"
+      ],
+      "formula": {
+        "var": "identical_type"
+      },
+      "review_note": "Replacement with goods of identical type is a supplier remedy.",
+      "passage_ids": [
+        "261"
+      ]
+    },
+    {
+      "id": "acl_rem_refund_full",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "money_refunded",
+        "other_value_refunded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "money_refunded"
+          },
+          {
+            "var": "other_value_refunded"
+          }
+        ]
+      },
+      "review_note": "A refund includes money paid and the value of other consideration.",
+      "passage_ids": [
+        "261"
+      ]
+    }
+  ]
+}

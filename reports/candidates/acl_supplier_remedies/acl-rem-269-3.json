@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:58:56.487992+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "269",
+  "provision_key": "v3:2f4ebbddce9087adfadde62444f67c5d63191e5d114e8788f2efe05049e3d2d4",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 269 Termination of contracts for the supply of services",
+  "extractor_version": 5,
+  "provision_sha256": "e43f72b353769c58d9842fb0c0f5ca4ecba3df1fda5bf74b902da5090ff4b022",
+  "focus": "3",
+  "focus_span": {
+    "start": 601,
+    "end": 982,
+    "sha256": "54d9c621628ed8f3d7f2691b0e8d17c13cc00d2045cc013e6fd8d530a52e5f5c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the extent of the refund after termination of services.",
+  "usage": {
+    "elapsed_ms": 2067.32,
+    "prompt_sha256": "5ec78abffd1f3423b87faf51453c0cc64fc3b51ce4f4623f3fc51810f5a52c56",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 405,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 193,
+    "load_duration_ns": 131286602
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2067.32,
+        "prompt_sha256": "5ec78abffd1f3423b87faf51453c0cc64fc3b51ce4f4623f3fc51810f5a52c56",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 405,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 193,
+        "load_duration_ns": 131286602
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "refund_extent",
+    "meaning": "true means the consumer is entitled to a refund of the full amount paid and the value of other consideration, to the extent not already consumed.",
+    "inputs": [
+      "money_paid",
+      "other_consideration_value",
+      "services_not_consumed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "money_paid",
+          "value": true
+        },
+        {
+          "input": "other_consideration_value",
+          "value": true
+        },
+        {
+          "input": "services_not_consumed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the specific terms of the contract",
+      "does not model the method of calculating the value of other consideration",
+      "does not model the exact timing of service consumption"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "money_paid"
+      },
+      {
+        "var": "other_consideration_value"
+      },
+      {
+        "var": "services_not_consumed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 601,
+    "end": 982,
+    "sha256": "54d9c621628ed8f3d7f2691b0e8d17c13cc00d2045cc013e6fd8d530a52e5f5c"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

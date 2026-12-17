@@ -1,0 +1,197 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "267",
+  "provision_key": "v3:cd7b7e2e2a2ca785dd0c049e0440ba743dc18f3cd79a9a6541320583bafa650d",
+  "provision_sha256": "a85f23f2532e94cb51cb5359be96af9149f8dfbab78bdc21fbbb97b5e0a3bfea",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "267(1)": {
+      "start": 41,
+      "end": 668,
+      "sha256": "f272460c542d716dbeabeb3ecff3e9c46e1b69986d40f66cc2391cbc2de3e628"
+    },
+    "267(2)": {
+      "start": 669,
+      "end": 1281,
+      "sha256": "aaab8d43d0c34f1d1110b6155f288a67eb6404bf391f08acbaa002014fac4cb5"
+    },
+    "267(3)": {
+      "start": 1282,
+      "end": 1621,
+      "sha256": "fe69057066359133a5f737593372739d13cba282ee3d9af720429298909059d6"
+    },
+    "267(4)": {
+      "start": 1622,
+      "end": 1906,
+      "sha256": "dc51f8bd22069d8a30a3df7b8d41cde1a5eae47cfb83104071fcc491ba9fd7b7"
+    },
+    "267(5)": {
+      "start": 1907,
+      "end": 1989,
+      "sha256": "71bcc7d510146f31fac9a62a18322e5a237b7f8a12b065af74f1a9a6bdc13866"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_services_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "consumer",
+        "services_in_trade",
+        "applicable_guarantee_failed",
+        "section_60",
+        "only_third_party_or_independent_cause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "services_in_trade"
+          },
+          {
+            "var": "applicable_guarantee_failed"
+          },
+          {
+            "or": [
+              {
+                "var": "section_60"
+              },
+              {
+                "not": {
+                  "var": "only_third_party_or_independent_cause"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Section 267 applies to a failed service guarantee. Except for section 60, failure solely due to the specified third-party or independent cause is excluded.",
+      "passage_ids": [
+        "267(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_services_minor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "remediable",
+        "major"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remediable"
+          },
+          {
+            "not": {
+              "var": "major"
+            }
+          }
+        ]
+      },
+      "review_note": "A remediable non-major failure permits a requirement to remedy within a reasonable time.",
+      "passage_ids": [
+        "267(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_services_escalation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "requirement_made",
+        "refused_or_failed",
+        "not_within_reasonable_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirement_made"
+          },
+          {
+            "or": [
+              {
+                "var": "refused_or_failed"
+              },
+              {
+                "var": "not_within_reasonable_time"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "After refusal or failure to comply with the requirement, the consumer may recover reasonable remedy costs or terminate.",
+      "passage_ids": [
+        "267(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_services_serious",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "irremediable",
+        "major"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "irremediable"
+          },
+          {
+            "var": "major"
+          }
+        ]
+      },
+      "review_note": "An irremediable or major failure permits termination or compensation for reduction in value.",
+      "passage_ids": [
+        "267(3)"
+      ]
+    },
+    {
+      "id": "acl_rem_services_loss",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "loss_due_to_failure",
+        "reasonably_foreseeable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "loss_due_to_failure"
+          },
+          {
+            "var": "reasonably_foreseeable"
+          }
+        ]
+      },
+      "review_note": "Damages may be recovered for foreseeable loss caused by the failure.",
+      "passage_ids": [
+        "267(4)"
+      ]
+    },
+    {
+      "id": "acl_rem_services_loss_additional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "loss_rule_satisfied"
+      ],
+      "formula": {
+        "var": "loss_rule_satisfied"
+      },
+      "review_note": "Subsection (4) applies in addition to subsections (2) and (3).",
+      "passage_ids": [
+        "267(5)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:58:36.350162+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "267",
+  "provision_key": "v3:cd7b7e2e2a2ca785dd0c049e0440ba743dc18f3cd79a9a6541320583bafa650d",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 267 Action against suppliers of services",
+  "extractor_version": 5,
+  "provision_sha256": "a85f23f2532e94cb51cb5359be96af9149f8dfbab78bdc21fbbb97b5e0a3bfea",
+  "focus": "1",
+  "focus_span": {
+    "start": 41,
+    "end": 669,
+    "sha256": "84f1b72d7f752766568a2a292ef55fc308bf3c7f825ebc81a8d5c9d01eb11a72"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the scope and exceptions for supplier service guarantee actions.",
+  "usage": {
+    "elapsed_ms": 3685.14,
+    "prompt_sha256": "761387365021b67f97219301e9c9b804db7b57c73fa99a443a907a631639be2b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 475,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 235,
+    "load_duration_ns": 142667820
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3685.14,
+        "prompt_sha256": "761387365021b67f97219301e9c9b804db7b57c73fa99a443a907a631639be2b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 475,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 235,
+        "load_duration_ns": 142667820
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_consumer_take_action",
+    "meaning": "true means the consumer is entitled to take action under section 267(1) of the Competition and Consumer Act 2010",
+    "inputs": [
+      "notice_given",
+      "supplier_supplies_services",
+      "guarantee_not_complied",
+      "not_due_to_third_party",
+      "not_due_to_independent_cause"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "supplier_supplies_services",
+          "value": true
+        },
+        {
+          "input": "guarantee_not_complied",
+          "value": true
+        },
+        {
+          "input": "not_due_to_third_party",
+          "value": true
+        },
+        {
+          "input": "not_due_to_independent_cause",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the guarantee must be under Subdivision B of Division 1 of Part 3-2",
+      "the failure to comply must not be due to section 60 guarantee",
+      "the supplier must be the party liable under the guarantee"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "supplier_supplies_services"
+      },
+      {
+        "var": "guarantee_not_complied"
+      },
+      {
+        "var": "not_due_to_third_party"
+      },
+      {
+        "var": "not_due_to_independent_cause"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 41,
+    "end": 668,
+    "sha256": "f272460c542d716dbeabeb3ecff3e9c46e1b69986d40f66cc2391cbc2de3e628"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,86 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "262",
+  "provision_key": "v3:c7aba179dc3be64f6dec1bba0a91a1bd65a998ba6bbea32132c826861d17a0ec",
+  "provision_sha256": "3947c624b6e0206c9f4de792782478535d32eeb488bf4b7fd3e120e218f1041f",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "262(1)": {
+      "start": 52,
+      "end": 593,
+      "sha256": "0b7c5a27b637fd60adf829fb18239c016a8d1e6fa289eff72eda36adcf255ae0"
+    },
+    "262(2)": {
+      "start": 594,
+      "end": 1131,
+      "sha256": "0f5b208039df9109d4df7f338f20316dcbcd02acea3e047047a7ec1fe4f3c51b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_reject_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "period_ended",
+        "lost_destroyed_disposed",
+        "later_unrelated_damage",
+        "attached_cannot_detach_without_damage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "period_ended"
+          },
+          {
+            "var": "lost_destroyed_disposed"
+          },
+          {
+            "var": "later_unrelated_damage"
+          },
+          {
+            "var": "attached_cannot_detach_without_damage"
+          }
+        ]
+      },
+      "review_note": "Section 262 bars rejection in any listed circumstance. The damage must be after delivery for unrelated reasons.",
+      "passage_ids": [
+        "262(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_period_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "type_considered",
+        "use_considered",
+        "duration_considered",
+        "amount_use_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "type_considered"
+          },
+          {
+            "var": "use_considered"
+          },
+          {
+            "var": "duration_considered"
+          },
+          {
+            "var": "amount_use_considered"
+          }
+        ]
+      },
+      "review_note": "The rejection period is a reasonable period for the failure to become apparent, having regard to the four listed matters.",
+      "passage_ids": [
+        "262(2)"
+      ]
+    }
+  ]
+}

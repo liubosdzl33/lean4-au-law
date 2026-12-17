@@ -1,0 +1,283 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-259-4.json",
+      "reviewed_rule": "acl_rem_consequential",
+      "variables": [
+        "failure",
+        "foreseeable",
+        "loss"
+      ],
+      "candidate_bindings": {
+        "guarantee_compliance_failure": {
+          "var": "failure"
+        },
+        "loss_or_damage_suffered": {
+          "var": "loss"
+        },
+        "reasonably_foreseeable": {
+          "var": "foreseeable"
+        }
+      },
+      "reviewed_bindings": {
+        "loss_due_to_failure": {
+          "and": [
+            {
+              "var": "failure"
+            },
+            {
+              "var": "loss"
+            }
+          ]
+        },
+        "reasonably_foreseeable": {
+          "var": "foreseeable"
+        }
+      },
+      "assumptions": "Assume any suffered loss in this scenario is caused by the failure. Section 259(5) is a separate exclusion."
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-260-2.json",
+      "reviewed_rule": "acl_rem_goods_multiple",
+      "variables": [
+        "declines",
+        "multiple",
+        "unaware"
+      ],
+      "candidate_bindings": {
+        "multiple_failures": {
+          "var": "multiple"
+        },
+        "reasonable_consumer_unaware": {
+          "var": "unaware"
+        }
+      },
+      "reviewed_bindings": {
+        "multiple_applicable": {
+          "var": "multiple"
+        },
+        "reasonable_consumer_declines_all": {
+          "var": "declines"
+        }
+      },
+      "assumptions": "The draft uses an unaware consumer. The statutory test concerns a fully acquainted consumer who would decline. These are independent supplied findings."
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-261.json",
+      "reviewed_rule": "acl_rem_refund_full",
+      "variables": [
+        "money",
+        "other"
+      ],
+      "candidate_bindings": {
+        "failure_relates_to_title": false,
+        "failure_does_not_relate_to_title": false,
+        "defect_in_title_cured": false,
+        "goods_repaired": false,
+        "goods_replaced_identical_type": false,
+        "money_refunded": {
+          "var": "money"
+        },
+        "value_of_other_consideration_refunded": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "money_refunded": {
+          "var": "money"
+        },
+        "other_value_refunded": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Restrict the draft to the refund method and disable other remedy methods."
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-262-2.json",
+      "reviewed_rule": "acl_rem_period_factors",
+      "variables": [
+        "amount",
+        "duration",
+        "type",
+        "use"
+      ],
+      "candidate_bindings": {
+        "type_of_goods": {
+          "var": "type"
+        },
+        "use_of_goods": {
+          "var": "use"
+        },
+        "length_of_use": {
+          "var": "duration"
+        },
+        "amount_of_use": {
+          "var": "amount"
+        }
+      },
+      "reviewed_bindings": {
+        "type_considered": {
+          "var": "type"
+        },
+        "use_considered": {
+          "var": "use"
+        },
+        "duration_considered": {
+          "var": "duration"
+        },
+        "amount_use_considered": {
+          "var": "amount"
+        }
+      },
+      "assumptions": "Interpret the draft flags as consideration of each statutory factor, without deciding the reasonable period."
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-263-4.json",
+      "reviewed_rule": "acl_rem_refund_elected",
+      "variables": [
+        "electedRefund"
+      ],
+      "candidate_bindings": {
+        "election_made": {
+          "var": "electedRefund"
+        },
+        "refund_money_paid": true,
+        "refund_other_consideration": true,
+        "replace_goods_type": false,
+        "replace_goods_value": false,
+        "goods_reasonably_available": false
+      },
+      "reviewed_bindings": {
+        "valid_rejection": true,
+        "consumer_elects_refund": {
+          "var": "electedRefund"
+        }
+      },
+      "assumptions": "Assume a valid rejection and a complete refund if elected. Restrict to the refund branch."
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-264.json",
+      "reviewed_rule": "acl_rem_replacement",
+      "variables": [
+        "replacement"
+      ],
+      "candidate_bindings": {
+        "replacement_under_261c_or_2634b": {
+          "var": "replacement"
+        }
+      },
+      "reviewed_bindings": {
+        "replaced_under_261_or_263": {
+          "var": "replacement"
+        }
+      },
+      "assumptions": "Compare the trigger for section 264, with section 261 replacement limited to paragraph (c)."
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-267-1.json",
+      "reviewed_rule": "acl_rem_services_scope",
+      "variables": [
+        "careSkill",
+        "failure",
+        "independent",
+        "notice",
+        "supply",
+        "third"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "supplier_supplies_services": {
+          "var": "supply"
+        },
+        "guarantee_not_complied": {
+          "var": "failure"
+        },
+        "not_due_to_third_party": {
+          "not": {
+            "var": "third"
+          }
+        },
+        "not_due_to_independent_cause": {
+          "not": {
+            "var": "independent"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "consumer": true,
+        "services_in_trade": {
+          "var": "supply"
+        },
+        "applicable_guarantee_failed": {
+          "var": "failure"
+        },
+        "section_60": {
+          "var": "careSkill"
+        },
+        "only_third_party_or_independent_cause": {
+          "or": [
+            {
+              "var": "third"
+            },
+            {
+              "var": "independent"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume a consumer and trade supply. Cause flags mean the specified sole excluded causes. The draft additionally requires notice and lacks the section 60 exception."
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-268-2.json",
+      "reviewed_rule": "acl_rem_services_multiple",
+      "variables": [
+        "declines",
+        "multiple",
+        "unaware"
+      ],
+      "candidate_bindings": {
+        "multiple_failures": {
+          "var": "multiple"
+        },
+        "reasonable_consumer_unaware": {
+          "var": "unaware"
+        }
+      },
+      "reviewed_bindings": {
+        "multiple_applicable": {
+          "var": "multiple"
+        },
+        "reasonable_consumer_declines_all": {
+          "var": "declines"
+        }
+      },
+      "assumptions": "The draft uses an unaware consumer. The statutory test concerns a fully acquainted consumer who would decline."
+    },
+    {
+      "candidate": "reports/candidates/acl_supplier_remedies/acl-rem-269-3.json",
+      "reviewed_rule": "acl_rem_unconsumed_refund",
+      "variables": [
+        "terminated",
+        "unconsumed"
+      ],
+      "candidate_bindings": {
+        "money_paid": true,
+        "other_consideration_value": true,
+        "services_not_consumed": {
+          "var": "unconsumed"
+        }
+      },
+      "reviewed_bindings": {
+        "termination_effective": {
+          "var": "terminated"
+        },
+        "unconsumed": {
+          "var": "unconsumed"
+        }
+      },
+      "assumptions": "Assume consideration was provided. The draft omits effective termination; the unconsumed flag abstracts the extent of recovery."
+    }
+  ]
+}

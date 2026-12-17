@@ -1,0 +1,34 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "264",
+  "provision_key": "v3:8187333d663d7c65ca5c3013dcb86cbed37bc1fd1923c0b0396029946f4e8411",
+  "provision_sha256": "e108a11d8c959dd4d7bfb8afa12e06800a7b978eb85d48784c76291f27e7a1f1",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "264": {
+      "start": 0,
+      "end": 317,
+      "sha256": "e108a11d8c959dd4d7bfb8afa12e06800a7b978eb85d48784c76291f27e7a1f1"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_replacement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "replaced_under_261_or_263"
+      ],
+      "formula": {
+        "var": "replaced_under_261_or_263"
+      },
+      "review_note": "Replacement goods under section 261(c) or 263(4)(b) are taken to be supplied by the supplier and the guarantee and remedy provisions apply.",
+      "passage_ids": [
+        "264"
+      ]
+    }
+  ]
+}

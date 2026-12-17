@@ -1,0 +1,90 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "269",
+  "provision_key": "v3:2f4ebbddce9087adfadde62444f67c5d63191e5d114e8788f2efe05049e3d2d4",
+  "provision_sha256": "e43f72b353769c58d9842fb0c0f5ca4ecba3df1fda5bf74b902da5090ff4b022",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "269(1)": {
+      "start": 56,
+      "end": 164,
+      "sha256": "9b84da30ede7cf94f554e368a85d187a4e3abe9b4ce0e484c2fe7144e1add6da"
+    },
+    "269(2)": {
+      "start": 165,
+      "end": 600,
+      "sha256": "7970a6befb4aae5a062ae458a0244afbc13bf9a0b5ba5b77df0be6b80bcb4636"
+    },
+    "269(3)": {
+      "start": 601,
+      "end": 982,
+      "sha256": "54d9c621628ed8f3d7f2691b0e8d17c13cc00d2045cc013e6fd8d530a52e5f5c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_termination_known",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "known_to_supplier"
+      ],
+      "formula": {
+        "var": "known_to_supplier"
+      },
+      "review_note": "Termination takes effect when made known to the supplier by words or conduct.",
+      "passage_ids": [
+        "269(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_termination_alternative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "communication_not_practicable",
+        "reasonable_indication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "communication_not_practicable"
+          },
+          {
+            "var": "reasonable_indication"
+          }
+        ]
+      },
+      "review_note": "If communication is not reasonably practicable, termination takes effect when reasonably indicated.",
+      "passage_ids": [
+        "269(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_unconsumed_refund",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "termination_effective",
+        "unconsumed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "termination_effective"
+          },
+          {
+            "var": "unconsumed"
+          }
+        ]
+      },
+      "review_note": "The consumer may recover money and other consideration to the extent services have not already been consumed at termination.",
+      "passage_ids": [
+        "269(3)"
+      ]
+    }
+  ]
+}

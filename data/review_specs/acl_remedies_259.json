@@ -1,0 +1,201 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "259",
+  "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+  "provision_sha256": "6aa850e6ff6dda5c0829c82083d6a25e5a8cacabf356525341b0458868d5605b",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "259(1)": {
+      "start": 38,
+      "end": 327,
+      "sha256": "63c4a434a6a831df2b4894fbc15824913125548673d650935645ba77de95519c"
+    },
+    "259(2)": {
+      "start": 328,
+      "end": 1013,
+      "sha256": "9e3b29586b37a9aee5956ffe1540d243ac9747ce45b9dac2d8f5984c8893b2f7"
+    },
+    "259(3)": {
+      "start": 1014,
+      "end": 1420,
+      "sha256": "f46511c7778025fbbbe618d7db42ac0672d91d326ef1780990a70393142e7851"
+    },
+    "259(4)": {
+      "start": 1421,
+      "end": 1705,
+      "sha256": "dc51f8bd22069d8a30a3df7b8d41cde1a5eae47cfb83104071fcc491ba9fd7b7"
+    },
+    "259(5)": {
+      "start": 1706,
+      "end": 1909,
+      "sha256": "dfadd82bfedcec38dac2b4464d04e376117c33846eb2e06ad63f6fcb2d19288b"
+    },
+    "259(6)": {
+      "start": 1910,
+      "end": 1992,
+      "sha256": "9209802b2cc7cacbfde7b45857283401fe9326b42f151f01c323772ce7d23912"
+    },
+    "259(7)": {
+      "start": 1993,
+      "end": 2102,
+      "sha256": "9d6716cb96aca81cfd685900a6878eabf05b944c0b8835041dadbc245a09ff29"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_goods_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "consumer",
+        "goods_in_trade",
+        "applicable_guarantee_failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "goods_in_trade"
+          },
+          {
+            "var": "applicable_guarantee_failed"
+          }
+        ]
+      },
+      "review_note": "Section 259 requires a consumer supply of goods in trade or commerce and failure of an applicable guarantee other than sections 58 and 59(1).",
+      "passage_ids": [
+        "259(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_minor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "remediable",
+        "major"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remediable"
+          },
+          {
+            "not": {
+              "var": "major"
+            }
+          }
+        ]
+      },
+      "review_note": "A remediable, non-major failure permits a requirement to remedy within a reasonable time.",
+      "passage_ids": [
+        "259(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_escalation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "requirement_made",
+        "refused_or_failed",
+        "not_within_reasonable_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirement_made"
+          },
+          {
+            "or": [
+              {
+                "var": "refused_or_failed"
+              },
+              {
+                "var": "not_within_reasonable_time"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "After a remedy requirement, refusal or failure, including failure within reasonable time, permits the specified escalation.",
+      "passage_ids": [
+        "259(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_serious",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "irremediable",
+        "major"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "irremediable"
+          },
+          {
+            "var": "major"
+          }
+        ]
+      },
+      "review_note": "An irremediable or major failure permits rejection subject to section 262 or compensation for reduction in value.",
+      "passage_ids": [
+        "259(3)"
+      ]
+    },
+    {
+      "id": "acl_rem_consequential",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "loss_due_to_failure",
+        "reasonably_foreseeable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "loss_due_to_failure"
+          },
+          {
+            "var": "reasonably_foreseeable"
+          }
+        ]
+      },
+      "review_note": "Damages may be recovered for loss caused by the failure if reasonably foreseeable, subject to subsection (5).",
+      "passage_ids": [
+        "259(4)"
+      ]
+    },
+    {
+      "id": "acl_rem_goods_loss_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "only_independent_cause",
+        "after_supplier_control"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "only_independent_cause"
+          },
+          {
+            "var": "after_supplier_control"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) does not apply if the failure occurred only because of an independent-of-human-control cause after the goods left supplier control.",
+      "passage_ids": [
+        "259(5)"
+      ]
+    }
+  ]
+}

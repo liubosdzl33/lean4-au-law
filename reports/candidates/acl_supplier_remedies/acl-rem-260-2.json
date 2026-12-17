@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:58:00.946265+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "260",
+  "provision_key": "v3:f217d86d5adc000d479ac85683f6f2fd3ef00cc4b630688d532409c5d3e11268",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 260 When a failure to comply with a guarantee is a major failure",
+  "extractor_version": 5,
+  "provision_sha256": "a4af51bdc02cb837ee9bca172c8147f1708f43368d1fd650da33045eb587893b",
+  "focus": "2",
+  "focus_span": {
+    "start": 1194,
+    "end": 1687,
+    "sha256": "c3a60620c71162c6727f5f4965bb90e12926575c2fc3e516943d55a68c862cd0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when multiple goods guarantee failures together constitute a major failure.",
+  "usage": {
+    "elapsed_ms": 1644.99,
+    "prompt_sha256": "f16de91b7bcef48e67888f8019b2e943d2781bae8d22e7694ad1a76a128512a2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 449,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 133048176
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1644.99,
+        "prompt_sha256": "f16de91b7bcef48e67888f8019b2e943d2781bae8d22e7694ad1a76a128512a2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 449,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 133048176
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "major_failure_from_multiple_failures",
+    "meaning": "true means multiple failures to comply with guarantees constitute a major failure",
+    "inputs": [
+      "multiple_failures",
+      "reasonable_consumer_unaware"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "multiple_failures",
+          "value": true
+        },
+        {
+          "input": "reasonable_consumer_unaware",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "multiple_failures",
+          "value": true
+        },
+        {
+          "input": "reasonable_consumer_unaware",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the nature and extent of failures are not modeled",
+      "the definition of 'reasonable consumer' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "multiple_failures"
+          },
+          {
+            "var": "reasonable_consumer_unaware"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "multiple_failures"
+          },
+          {
+            "var": "reasonable_consumer_unaware"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1194,
+    "end": 1613,
+    "sha256": "00dfdb0f8f8e20a2cec3537dc3c9a47c4dc8c3bda9909e35fe2f51ab08008830"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

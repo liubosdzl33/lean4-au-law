@@ -1,0 +1,137 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "260",
+  "provision_key": "v3:f217d86d5adc000d479ac85683f6f2fd3ef00cc4b630688d532409c5d3e11268",
+  "provision_sha256": "a4af51bdc02cb837ee9bca172c8147f1708f43368d1fd650da33045eb587893b",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "260(1)": {
+      "start": 65,
+      "end": 1193,
+      "sha256": "20096f7ac90eecc9da34733c4119618f35f2fd99e7a0ac4c48bed16991e73f9c"
+    },
+    "260(2)": {
+      "start": 1194,
+      "end": 1686,
+      "sha256": "1b9196ecf3850bcf0489ab4922db10e5294d2a78027b75b30d92b45b42d81cf7"
+    },
+    "260(3)": {
+      "start": 1687,
+      "end": 1819,
+      "sha256": "ada97614b3eec3346be78e27877125c70b808cfb32f51b516b58a8e5d21d4eb7"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_goods_major",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonable_consumer_declines",
+        "significant_description_or_sample",
+        "common_unfit",
+        "common_easily_timely",
+        "disclosed_unfit",
+        "disclosed_known",
+        "disclosed_easily_timely",
+        "unsafe_goods"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reasonable_consumer_declines"
+          },
+          {
+            "var": "significant_description_or_sample"
+          },
+          {
+            "and": [
+              {
+                "var": "common_unfit"
+              },
+              {
+                "not": {
+                  "var": "common_easily_timely"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "disclosed_unfit"
+              },
+              {
+                "var": "disclosed_known"
+              },
+              {
+                "not": {
+                  "var": "disclosed_easily_timely"
+                }
+              }
+            ]
+          },
+          {
+            "var": "unsafe_goods"
+          }
+        ]
+      },
+      "review_note": "Section 260(1) lists alternative major failures, including qualified unfitness and unsafe goods. Supplied flags include applicability and disclosure conditions.",
+      "passage_ids": [
+        "260(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_goods_multiple_min",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 2,
+      "unit": "failures",
+      "review_note": "Two or more applicable failures may together constitute a major failure.",
+      "passage_ids": [
+        "260(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_goods_multiple",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "multiple_applicable",
+        "reasonable_consumer_declines_all"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multiple_applicable"
+          },
+          {
+            "var": "reasonable_consumer_declines_all"
+          }
+        ]
+      },
+      "review_note": "The failures taken as a whole must make the goods unacceptable to a fully acquainted reasonable consumer.",
+      "passage_ids": [
+        "260(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_goods_multiple_independent_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "multiple_test_met"
+      ],
+      "formula": {
+        "var": "multiple_test_met"
+      },
+      "review_note": "The multiple-failure rule applies regardless of earlier action under section 259.",
+      "passage_ids": [
+        "260(3)"
+      ]
+    }
+  ]
+}

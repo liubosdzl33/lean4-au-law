@@ -127083,6 +127083,996 @@
       "excerpt_sha256": "1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (2)"
+    },
+    {
+      "id": "acl_rem_goods_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 259 requires a consumer supply of goods in trade or commerce and failure of an applicable guarantee other than sections 58 and 59(1).",
+      "boolean_inputs": [
+        "consumer",
+        "goods_in_trade",
+        "applicable_guarantee_failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "goods_in_trade"
+          },
+          {
+            "var": "applicable_guarantee_failed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "259",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "extractor_version": 5,
+      "excerpt_sha256": "6aa850e6ff6dda5c0829c82083d6a25e5a8cacabf356525341b0458868d5605b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 259 Action against suppliers of goods / subsection (1)"
+    },
+    {
+      "id": "acl_rem_minor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A remediable, non-major failure permits a requirement to remedy within a reasonable time.",
+      "boolean_inputs": [
+        "remediable",
+        "major"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remediable"
+          },
+          {
+            "not": {
+              "var": "major"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "259",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "extractor_version": 5,
+      "excerpt_sha256": "6aa850e6ff6dda5c0829c82083d6a25e5a8cacabf356525341b0458868d5605b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 259 Action against suppliers of goods / subsection (2)"
+    },
+    {
+      "id": "acl_rem_escalation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After a remedy requirement, refusal or failure, including failure within reasonable time, permits the specified escalation.",
+      "boolean_inputs": [
+        "requirement_made",
+        "refused_or_failed",
+        "not_within_reasonable_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirement_made"
+          },
+          {
+            "or": [
+              {
+                "var": "refused_or_failed"
+              },
+              {
+                "var": "not_within_reasonable_time"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "259",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "extractor_version": 5,
+      "excerpt_sha256": "6aa850e6ff6dda5c0829c82083d6a25e5a8cacabf356525341b0458868d5605b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 259 Action against suppliers of goods / subsection (2)"
+    },
+    {
+      "id": "acl_rem_serious",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An irremediable or major failure permits rejection subject to section 262 or compensation for reduction in value.",
+      "boolean_inputs": [
+        "irremediable",
+        "major"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "irremediable"
+          },
+          {
+            "var": "major"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "259",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "extractor_version": 5,
+      "excerpt_sha256": "6aa850e6ff6dda5c0829c82083d6a25e5a8cacabf356525341b0458868d5605b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 259 Action against suppliers of goods / subsection (3)"
+    },
+    {
+      "id": "acl_rem_consequential",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Damages may be recovered for loss caused by the failure if reasonably foreseeable, subject to subsection (5).",
+      "boolean_inputs": [
+        "loss_due_to_failure",
+        "reasonably_foreseeable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "loss_due_to_failure"
+          },
+          {
+            "var": "reasonably_foreseeable"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "259",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "extractor_version": 5,
+      "excerpt_sha256": "6aa850e6ff6dda5c0829c82083d6a25e5a8cacabf356525341b0458868d5605b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 259 Action against suppliers of goods / subsection (4)"
+    },
+    {
+      "id": "acl_rem_goods_loss_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) does not apply if the failure occurred only because of an independent-of-human-control cause after the goods left supplier control.",
+      "boolean_inputs": [
+        "only_independent_cause",
+        "after_supplier_control"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "only_independent_cause"
+          },
+          {
+            "var": "after_supplier_control"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "259",
+      "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+      "extractor_version": 5,
+      "excerpt_sha256": "6aa850e6ff6dda5c0829c82083d6a25e5a8cacabf356525341b0458868d5605b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 259 Action against suppliers of goods / subsection (5)"
+    },
+    {
+      "id": "acl_rem_goods_major",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 260(1) lists alternative major failures, including qualified unfitness and unsafe goods. Supplied flags include applicability and disclosure conditions.",
+      "boolean_inputs": [
+        "reasonable_consumer_declines",
+        "significant_description_or_sample",
+        "common_unfit",
+        "common_easily_timely",
+        "disclosed_unfit",
+        "disclosed_known",
+        "disclosed_easily_timely",
+        "unsafe_goods"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reasonable_consumer_declines"
+          },
+          {
+            "var": "significant_description_or_sample"
+          },
+          {
+            "and": [
+              {
+                "var": "common_unfit"
+              },
+              {
+                "not": {
+                  "var": "common_easily_timely"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "disclosed_unfit"
+              },
+              {
+                "var": "disclosed_known"
+              },
+              {
+                "not": {
+                  "var": "disclosed_easily_timely"
+                }
+              }
+            ]
+          },
+          {
+            "var": "unsafe_goods"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "260",
+      "provision_key": "v3:f217d86d5adc000d479ac85683f6f2fd3ef00cc4b630688d532409c5d3e11268",
+      "extractor_version": 5,
+      "excerpt_sha256": "a4af51bdc02cb837ee9bca172c8147f1708f43368d1fd650da33045eb587893b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 260 When a failure to comply with a guarantee is a major failure / subsection (1)"
+    },
+    {
+      "id": "acl_rem_goods_multiple_min",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Two or more applicable failures may together constitute a major failure.",
+      "unit": "failures",
+      "value": 2,
+      "source_key": "competition-consumer-act-2010",
+      "provision": "260",
+      "provision_key": "v3:f217d86d5adc000d479ac85683f6f2fd3ef00cc4b630688d532409c5d3e11268",
+      "extractor_version": 5,
+      "excerpt_sha256": "a4af51bdc02cb837ee9bca172c8147f1708f43368d1fd650da33045eb587893b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 260 When a failure to comply with a guarantee is a major failure / subsection (2)"
+    },
+    {
+      "id": "acl_rem_goods_multiple",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The failures taken as a whole must make the goods unacceptable to a fully acquainted reasonable consumer.",
+      "boolean_inputs": [
+        "multiple_applicable",
+        "reasonable_consumer_declines_all"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multiple_applicable"
+          },
+          {
+            "var": "reasonable_consumer_declines_all"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "260",
+      "provision_key": "v3:f217d86d5adc000d479ac85683f6f2fd3ef00cc4b630688d532409c5d3e11268",
+      "extractor_version": 5,
+      "excerpt_sha256": "a4af51bdc02cb837ee9bca172c8147f1708f43368d1fd650da33045eb587893b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 260 When a failure to comply with a guarantee is a major failure / subsection (2)"
+    },
+    {
+      "id": "acl_rem_goods_multiple_independent_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The multiple-failure rule applies regardless of earlier action under section 259.",
+      "boolean_inputs": [
+        "multiple_test_met"
+      ],
+      "formula": {
+        "var": "multiple_test_met"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "260",
+      "provision_key": "v3:f217d86d5adc000d479ac85683f6f2fd3ef00cc4b630688d532409c5d3e11268",
+      "extractor_version": 5,
+      "excerpt_sha256": "a4af51bdc02cb837ee9bca172c8147f1708f43368d1fd650da33045eb587893b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 260 When a failure to comply with a guarantee is a major failure / subsection (3)"
+    },
+    {
+      "id": "acl_rem_repair",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a failure unrelated to title, repair is an available supplier remedy.",
+      "boolean_inputs": [
+        "not_title_failure"
+      ],
+      "formula": {
+        "var": "not_title_failure"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "261",
+      "provision_key": "v3:3de6007c210f11d07619e3cc7f63f3e939395294aada4388a4bf4dfecd37848c",
+      "extractor_version": 5,
+      "excerpt_sha256": "55972d905faa9fe7ca34390994be2dce817ce59ba20d2edb6f2e02474ec0d64a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 261 How suppliers may remedy a failure to comply with a guarantee"
+    },
+    {
+      "id": "acl_rem_cure_title",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A title failure can be remedied by curing the title defect.",
+      "boolean_inputs": [
+        "title_failure"
+      ],
+      "formula": {
+        "var": "title_failure"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "261",
+      "provision_key": "v3:3de6007c210f11d07619e3cc7f63f3e939395294aada4388a4bf4dfecd37848c",
+      "extractor_version": 5,
+      "excerpt_sha256": "55972d905faa9fe7ca34390994be2dce817ce59ba20d2edb6f2e02474ec0d64a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 261 How suppliers may remedy a failure to comply with a guarantee"
+    },
+    {
+      "id": "acl_rem_replace_identical",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Replacement with goods of identical type is a supplier remedy.",
+      "boolean_inputs": [
+        "identical_type"
+      ],
+      "formula": {
+        "var": "identical_type"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "261",
+      "provision_key": "v3:3de6007c210f11d07619e3cc7f63f3e939395294aada4388a4bf4dfecd37848c",
+      "extractor_version": 5,
+      "excerpt_sha256": "55972d905faa9fe7ca34390994be2dce817ce59ba20d2edb6f2e02474ec0d64a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 261 How suppliers may remedy a failure to comply with a guarantee"
+    },
+    {
+      "id": "acl_rem_refund_full",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A refund includes money paid and the value of other consideration.",
+      "boolean_inputs": [
+        "money_refunded",
+        "other_value_refunded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "money_refunded"
+          },
+          {
+            "var": "other_value_refunded"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "261",
+      "provision_key": "v3:3de6007c210f11d07619e3cc7f63f3e939395294aada4388a4bf4dfecd37848c",
+      "extractor_version": 5,
+      "excerpt_sha256": "55972d905faa9fe7ca34390994be2dce817ce59ba20d2edb6f2e02474ec0d64a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 261 How suppliers may remedy a failure to comply with a guarantee"
+    },
+    {
+      "id": "acl_rem_reject_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 262 bars rejection in any listed circumstance. The damage must be after delivery for unrelated reasons.",
+      "boolean_inputs": [
+        "period_ended",
+        "lost_destroyed_disposed",
+        "later_unrelated_damage",
+        "attached_cannot_detach_without_damage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "period_ended"
+          },
+          {
+            "var": "lost_destroyed_disposed"
+          },
+          {
+            "var": "later_unrelated_damage"
+          },
+          {
+            "var": "attached_cannot_detach_without_damage"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "262",
+      "provision_key": "v3:c7aba179dc3be64f6dec1bba0a91a1bd65a998ba6bbea32132c826861d17a0ec",
+      "extractor_version": 5,
+      "excerpt_sha256": "3947c624b6e0206c9f4de792782478535d32eeb488bf4b7fd3e120e218f1041f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 262 When consumers are not entitled to reject goods / subsection (1)"
+    },
+    {
+      "id": "acl_rem_period_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The rejection period is a reasonable period for the failure to become apparent, having regard to the four listed matters.",
+      "boolean_inputs": [
+        "type_considered",
+        "use_considered",
+        "duration_considered",
+        "amount_use_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "type_considered"
+          },
+          {
+            "var": "use_considered"
+          },
+          {
+            "var": "duration_considered"
+          },
+          {
+            "var": "amount_use_considered"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "262",
+      "provision_key": "v3:c7aba179dc3be64f6dec1bba0a91a1bd65a998ba6bbea32132c826861d17a0ec",
+      "extractor_version": 5,
+      "excerpt_sha256": "3947c624b6e0206c9f4de792782478535d32eeb488bf4b7fd3e120e218f1041f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 262 When consumers are not entitled to reject goods / subsection (2)"
+    },
+    {
+      "id": "acl_rem_return_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A consumer must return rejected goods unless already returned or retrieved, or significant cost arises for the specified reasons.",
+      "boolean_inputs": [
+        "valid_rejection",
+        "already_returned_or_retrieved",
+        "significant_cost_due_to_nature_or_size"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_rejection"
+          },
+          {
+            "not": {
+              "var": "already_returned_or_retrieved"
+            }
+          },
+          {
+            "not": {
+              "var": "significant_cost_due_to_nature_or_size"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "263",
+      "provision_key": "v3:1e8faba7624641bb92af2990a9fec03f4861b647a96c14460c920c52a005cf13",
+      "extractor_version": 5,
+      "excerpt_sha256": "4cafd2c5bc06530cab50ee143af2a8ddf491df953dca66c2a7e202bd736271d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 263 Consequences of rejecting goods / subsection (2)"
+    },
+    {
+      "id": "acl_rem_collect_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where subsection (2)(b) applies, the supplier must collect within a reasonable time at its expense.",
+      "boolean_inputs": [
+        "valid_rejection",
+        "significant_cost_due_to_nature_or_size"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_rejection"
+          },
+          {
+            "var": "significant_cost_due_to_nature_or_size"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "263",
+      "provision_key": "v3:1e8faba7624641bb92af2990a9fec03f4861b647a96c14460c920c52a005cf13",
+      "extractor_version": 5,
+      "excerpt_sha256": "4cafd2c5bc06530cab50ee143af2a8ddf491df953dca66c2a7e202bd736271d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 263 Consequences of rejecting goods / subsection (3)"
+    },
+    {
+      "id": "acl_rem_replace_elected",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier replaces as elected if goods of the same type and similar value are reasonably available.",
+      "boolean_inputs": [
+        "valid_rejection",
+        "consumer_elects_replacement",
+        "similar_type_value_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_rejection"
+          },
+          {
+            "var": "consumer_elects_replacement"
+          },
+          {
+            "var": "similar_type_value_available"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "263",
+      "provision_key": "v3:1e8faba7624641bb92af2990a9fec03f4861b647a96c14460c920c52a005cf13",
+      "extractor_version": 5,
+      "excerpt_sha256": "4cafd2c5bc06530cab50ee143af2a8ddf491df953dca66c2a7e202bd736271d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 263 Consequences of rejecting goods / subsection (4)"
+    },
+    {
+      "id": "acl_rem_refund_elected",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On a refund election the supplier refunds money and the value of other consideration.",
+      "boolean_inputs": [
+        "valid_rejection",
+        "consumer_elects_refund"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_rejection"
+          },
+          {
+            "var": "consumer_elects_refund"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "263",
+      "provision_key": "v3:1e8faba7624641bb92af2990a9fec03f4861b647a96c14460c920c52a005cf13",
+      "extractor_version": 5,
+      "excerpt_sha256": "4cafd2c5bc06530cab50ee143af2a8ddf491df953dca66c2a7e202bd736271d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 263 Consequences of rejecting goods / subsection (4)"
+    },
+    {
+      "id": "acl_rem_no_store_credit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The refund cannot be satisfied by allowing acquisition of goods from the supplier.",
+      "boolean_inputs": [
+        "refund_satisfied_by_acquisition"
+      ],
+      "formula": {
+        "not": {
+          "var": "refund_satisfied_by_acquisition"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "263",
+      "provision_key": "v3:1e8faba7624641bb92af2990a9fec03f4861b647a96c14460c920c52a005cf13",
+      "extractor_version": 5,
+      "excerpt_sha256": "4cafd2c5bc06530cab50ee143af2a8ddf491df953dca66c2a7e202bd736271d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 263 Consequences of rejecting goods / subsection (5)"
+    },
+    {
+      "id": "acl_rem_revest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Property already passed to the consumer revests in the supplier upon notification of rejection.",
+      "boolean_inputs": [
+        "property_passed",
+        "rejection_notified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "property_passed"
+          },
+          {
+            "var": "rejection_notified"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "263",
+      "provision_key": "v3:1e8faba7624641bb92af2990a9fec03f4861b647a96c14460c920c52a005cf13",
+      "extractor_version": 5,
+      "excerpt_sha256": "4cafd2c5bc06530cab50ee143af2a8ddf491df953dca66c2a7e202bd736271d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 263 Consequences of rejecting goods / subsection (6)"
+    },
+    {
+      "id": "acl_rem_replacement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Replacement goods under section 261(c) or 263(4)(b) are taken to be supplied by the supplier and the guarantee and remedy provisions apply.",
+      "boolean_inputs": [
+        "replaced_under_261_or_263"
+      ],
+      "formula": {
+        "var": "replaced_under_261_or_263"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "264",
+      "provision_key": "v3:8187333d663d7c65ca5c3013dcb86cbed37bc1fd1923c0b0396029946f4e8411",
+      "extractor_version": 5,
+      "excerpt_sha256": "e108a11d8c959dd4d7bfb8afa12e06800a7b978eb85d48784c76291f27e7a1f1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 264 Replaced goods"
+    },
+    {
+      "id": "acl_rem_services_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 267 applies to a failed service guarantee. Except for section 60, failure solely due to the specified third-party or independent cause is excluded.",
+      "boolean_inputs": [
+        "consumer",
+        "services_in_trade",
+        "applicable_guarantee_failed",
+        "section_60",
+        "only_third_party_or_independent_cause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "services_in_trade"
+          },
+          {
+            "var": "applicable_guarantee_failed"
+          },
+          {
+            "or": [
+              {
+                "var": "section_60"
+              },
+              {
+                "not": {
+                  "var": "only_third_party_or_independent_cause"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "267",
+      "provision_key": "v3:cd7b7e2e2a2ca785dd0c049e0440ba743dc18f3cd79a9a6541320583bafa650d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a85f23f2532e94cb51cb5359be96af9149f8dfbab78bdc21fbbb97b5e0a3bfea",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 267 Action against suppliers of services / subsection (1)"
+    },
+    {
+      "id": "acl_rem_services_minor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A remediable non-major failure permits a requirement to remedy within a reasonable time.",
+      "boolean_inputs": [
+        "remediable",
+        "major"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remediable"
+          },
+          {
+            "not": {
+              "var": "major"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "267",
+      "provision_key": "v3:cd7b7e2e2a2ca785dd0c049e0440ba743dc18f3cd79a9a6541320583bafa650d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a85f23f2532e94cb51cb5359be96af9149f8dfbab78bdc21fbbb97b5e0a3bfea",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 267 Action against suppliers of services / subsection (2)"
+    },
+    {
+      "id": "acl_rem_services_escalation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After refusal or failure to comply with the requirement, the consumer may recover reasonable remedy costs or terminate.",
+      "boolean_inputs": [
+        "requirement_made",
+        "refused_or_failed",
+        "not_within_reasonable_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirement_made"
+          },
+          {
+            "or": [
+              {
+                "var": "refused_or_failed"
+              },
+              {
+                "var": "not_within_reasonable_time"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "267",
+      "provision_key": "v3:cd7b7e2e2a2ca785dd0c049e0440ba743dc18f3cd79a9a6541320583bafa650d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a85f23f2532e94cb51cb5359be96af9149f8dfbab78bdc21fbbb97b5e0a3bfea",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 267 Action against suppliers of services / subsection (2)"
+    },
+    {
+      "id": "acl_rem_services_serious",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An irremediable or major failure permits termination or compensation for reduction in value.",
+      "boolean_inputs": [
+        "irremediable",
+        "major"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "irremediable"
+          },
+          {
+            "var": "major"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "267",
+      "provision_key": "v3:cd7b7e2e2a2ca785dd0c049e0440ba743dc18f3cd79a9a6541320583bafa650d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a85f23f2532e94cb51cb5359be96af9149f8dfbab78bdc21fbbb97b5e0a3bfea",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 267 Action against suppliers of services / subsection (3)"
+    },
+    {
+      "id": "acl_rem_services_loss",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Damages may be recovered for foreseeable loss caused by the failure.",
+      "boolean_inputs": [
+        "loss_due_to_failure",
+        "reasonably_foreseeable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "loss_due_to_failure"
+          },
+          {
+            "var": "reasonably_foreseeable"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "267",
+      "provision_key": "v3:cd7b7e2e2a2ca785dd0c049e0440ba743dc18f3cd79a9a6541320583bafa650d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a85f23f2532e94cb51cb5359be96af9149f8dfbab78bdc21fbbb97b5e0a3bfea",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 267 Action against suppliers of services / subsection (4)"
+    },
+    {
+      "id": "acl_rem_services_loss_additional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) applies in addition to subsections (2) and (3).",
+      "boolean_inputs": [
+        "loss_rule_satisfied"
+      ],
+      "formula": {
+        "var": "loss_rule_satisfied"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "267",
+      "provision_key": "v3:cd7b7e2e2a2ca785dd0c049e0440ba743dc18f3cd79a9a6541320583bafa650d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a85f23f2532e94cb51cb5359be96af9149f8dfbab78bdc21fbbb97b5e0a3bfea",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 267 Action against suppliers of services / subsection (5)"
+    },
+    {
+      "id": "acl_rem_services_major",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 268(1) lists alternative major service failures, including qualified unfitness, failure to achieve a known result and unsafe situations.",
+      "boolean_inputs": [
+        "reasonable_consumer_declines",
+        "common_unfit",
+        "common_easily_timely",
+        "particular_unfit_known",
+        "particular_easily_timely",
+        "result_unachievable_known",
+        "result_easily_timely",
+        "unsafe_situation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reasonable_consumer_declines"
+          },
+          {
+            "and": [
+              {
+                "var": "common_unfit"
+              },
+              {
+                "not": {
+                  "var": "common_easily_timely"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "particular_unfit_known"
+              },
+              {
+                "not": {
+                  "var": "particular_easily_timely"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "result_unachievable_known"
+              },
+              {
+                "not": {
+                  "var": "result_easily_timely"
+                }
+              }
+            ]
+          },
+          {
+            "var": "unsafe_situation"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "268",
+      "provision_key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+      "extractor_version": 5,
+      "excerpt_sha256": "77b2bde83bc618c482e46063563e7e2242a6a520e14781acc252fe95ff86c742",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 268 When a failure to comply with a guarantee is a major failure / subsection (1)"
+    },
+    {
+      "id": "acl_rem_services_multiple_min",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Two or more applicable failures may together constitute a major failure.",
+      "unit": "failures",
+      "value": 2,
+      "source_key": "competition-consumer-act-2010",
+      "provision": "268",
+      "provision_key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+      "extractor_version": 5,
+      "excerpt_sha256": "77b2bde83bc618c482e46063563e7e2242a6a520e14781acc252fe95ff86c742",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 268 When a failure to comply with a guarantee is a major failure / subsection (2)"
+    },
+    {
+      "id": "acl_rem_services_multiple",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The failures taken as a whole must make the services unacceptable to a fully acquainted reasonable consumer.",
+      "boolean_inputs": [
+        "multiple_applicable",
+        "reasonable_consumer_declines_all"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multiple_applicable"
+          },
+          {
+            "var": "reasonable_consumer_declines_all"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "268",
+      "provision_key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+      "extractor_version": 5,
+      "excerpt_sha256": "77b2bde83bc618c482e46063563e7e2242a6a520e14781acc252fe95ff86c742",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 268 When a failure to comply with a guarantee is a major failure / subsection (2)"
+    },
+    {
+      "id": "acl_rem_services_multiple_independent_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The multiple-failure rule applies regardless of earlier action under section 267.",
+      "boolean_inputs": [
+        "multiple_test_met"
+      ],
+      "formula": {
+        "var": "multiple_test_met"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "268",
+      "provision_key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+      "extractor_version": 5,
+      "excerpt_sha256": "77b2bde83bc618c482e46063563e7e2242a6a520e14781acc252fe95ff86c742",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 268 When a failure to comply with a guarantee is a major failure / subsection (3)"
+    },
+    {
+      "id": "acl_rem_termination_known",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Termination takes effect when made known to the supplier by words or conduct.",
+      "boolean_inputs": [
+        "known_to_supplier"
+      ],
+      "formula": {
+        "var": "known_to_supplier"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "269",
+      "provision_key": "v3:2f4ebbddce9087adfadde62444f67c5d63191e5d114e8788f2efe05049e3d2d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e43f72b353769c58d9842fb0c0f5ca4ecba3df1fda5bf74b902da5090ff4b022",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 269 Termination of contracts for the supply of services / subsection (2)"
+    },
+    {
+      "id": "acl_rem_termination_alternative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If communication is not reasonably practicable, termination takes effect when reasonably indicated.",
+      "boolean_inputs": [
+        "communication_not_practicable",
+        "reasonable_indication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "communication_not_practicable"
+          },
+          {
+            "var": "reasonable_indication"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "269",
+      "provision_key": "v3:2f4ebbddce9087adfadde62444f67c5d63191e5d114e8788f2efe05049e3d2d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e43f72b353769c58d9842fb0c0f5ca4ecba3df1fda5bf74b902da5090ff4b022",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 269 Termination of contracts for the supply of services / subsection (2)"
+    },
+    {
+      "id": "acl_rem_unconsumed_refund",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The consumer may recover money and other consideration to the extent services have not already been consumed at termination.",
+      "boolean_inputs": [
+        "termination_effective",
+        "unconsumed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "termination_effective"
+          },
+          {
+            "var": "unconsumed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "269",
+      "provision_key": "v3:2f4ebbddce9087adfadde62444f67c5d63191e5d114e8788f2efe05049e3d2d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e43f72b353769c58d9842fb0c0f5ca4ecba3df1fda5bf74b902da5090ff4b022",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 269 Termination of contracts for the supply of services / subsection (3)"
     }
   ]
 }

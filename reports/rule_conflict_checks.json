@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "33876809b0389e40cc745f82802b26b61047f5f6c1d7ab7437c65bf58c291c22",
+  "scenarios_sha256": "3d853a440165d117a9d696ca92a9a4898be51abbaab592c8bcfafc56f60f50ab",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -12366,6 +12366,434 @@
           "source_key": "fair-work-act-2009",
           "provision": "26",
           "sha256": "5ae3894892550a2468093e541ad8cf8b44c6f37ab35e6a8a4685cf8776c2e3da"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-goods-minor-serious",
+      "interpretation": "A remediable non-major failure cannot also be irremediable or major.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_minor",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "259",
+          "sha256": "b3351f9c3f37e6a627ca4d1f0448e01cc3ee0ded3eec61422f4d6644b16c90db"
+        },
+        {
+          "id": "acl_rem_serious",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "259",
+          "sha256": "aa2a0110bdb250049e81b89743a9d73f7968e54cc9b9317bc17c3f1c93d2a719"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-services-minor-serious",
+      "interpretation": "A remediable non-major service failure excludes the serious pathway.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_services_minor",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "267",
+          "sha256": "f61c506bd7610d9c6c46fd38581b6d8aa224e4c948d807628d6060de2262a0c0"
+        },
+        {
+          "id": "acl_rem_services_serious",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "267",
+          "sha256": "fe1d57da4926ad97a39a7fe8a6cf6c67f731ec977b971c53281a4a557ff7e421"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-goods-escalation",
+      "interpretation": "The remedy requirement may lead to escalation after refusal or failure.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 12,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "major": false,
+          "not_within_reasonable_time": false,
+          "refused_or_failed": true,
+          "remediable": true,
+          "requirement_made": true
+        },
+        {
+          "major": false,
+          "not_within_reasonable_time": true,
+          "refused_or_failed": false,
+          "remediable": true,
+          "requirement_made": true
+        },
+        {
+          "major": false,
+          "not_within_reasonable_time": true,
+          "refused_or_failed": true,
+          "remediable": true,
+          "requirement_made": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_escalation",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "259",
+          "sha256": "3e6ebd416adeff2bdc72b8537ab8a145ba86436fb4f01570875dd54c61ff8026"
+        },
+        {
+          "id": "acl_rem_minor",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "259",
+          "sha256": "b3351f9c3f37e6a627ca4d1f0448e01cc3ee0ded3eec61422f4d6644b16c90db"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-services-escalation",
+      "interpretation": "A required service remedy can lead to escalation.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 12,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "major": false,
+          "not_within_reasonable_time": false,
+          "refused_or_failed": true,
+          "remediable": true,
+          "requirement_made": true
+        },
+        {
+          "major": false,
+          "not_within_reasonable_time": true,
+          "refused_or_failed": false,
+          "remediable": true,
+          "requirement_made": true
+        },
+        {
+          "major": false,
+          "not_within_reasonable_time": true,
+          "refused_or_failed": true,
+          "remediable": true,
+          "requirement_made": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_services_escalation",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "267",
+          "sha256": "d84f4142495186f3675eea94e0524f60b8e4cef5a116c602a3c64d05097436f9"
+        },
+        {
+          "id": "acl_rem_services_minor",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "267",
+          "sha256": "f61c506bd7610d9c6c46fd38581b6d8aa224e4c948d807628d6060de2262a0c0"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-rejection-bar",
+      "interpretation": "Section 262 bars rejection even where a section 259 pathway is otherwise available.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 51,
+      "barred": 960,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_escalation",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "259",
+          "sha256": "3e6ebd416adeff2bdc72b8537ab8a145ba86436fb4f01570875dd54c61ff8026"
+        },
+        {
+          "id": "acl_rem_minor",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "259",
+          "sha256": "b3351f9c3f37e6a627ca4d1f0448e01cc3ee0ded3eec61422f4d6644b16c90db"
+        },
+        {
+          "id": "acl_rem_reject_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "262",
+          "sha256": "6c02b611f57768519d0f02b5da9a82b3d412ca09d48570e7410de31b9f0bc045"
+        },
+        {
+          "id": "acl_rem_serious",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "259",
+          "sha256": "aa2a0110bdb250049e81b89743a9d73f7968e54cc9b9317bc17c3f1c93d2a719"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-goods-loss-exclusion",
+      "interpretation": "The section 259(5) exclusion applies to damages under subsection (4).",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_consequential",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "259",
+          "sha256": "6ff649976697ec41457e381df159aa4a5c97cdb7070ce059b4f3649ba7222fbf"
+        },
+        {
+          "id": "acl_rem_goods_loss_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "259",
+          "sha256": "6afc37d89bfb7955ce2b76c5951db73d069e1121a4d9f7f15253d04aaefe8172"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-services-excluded-cause",
+      "interpretation": "Outside section 60, the specified sole cause excludes the section 267 pathway.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_services_scope",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "267",
+          "sha256": "359fe35b42b937f3691a1fba5c211742b47c1cf195cae07e1eeb9bc67bdc0bff"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-services-section60",
+      "interpretation": "Section 60 is excepted from the specified sole-cause restriction.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "applicable_guarantee_failed": true,
+          "consumer": true,
+          "only_third_party_or_independent_cause": true,
+          "services_in_trade": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_services_scope",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "267",
+          "sha256": "359fe35b42b937f3691a1fba5c211742b47c1cf195cae07e1eeb9bc67bdc0bff"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-goods-easily-remedied",
+      "interpretation": "An easily and timely remediable common-purpose unfitness alone does not meet this major-failure ground.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_goods_major",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "260",
+          "sha256": "9f234b105f7c8a4f5e815c8c47ab72cf79ca89fc7fa44c12fed6b852d206a6c6"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-services-easily-remedied",
+      "interpretation": "An easily and timely remediable common-purpose unfitness alone does not meet this major-failure ground.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_services_major",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "268",
+          "sha256": "e91aac1c73f3e1ff9e233de2a491e517d8c785811de0d535e42a9a0709ec1ef5"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-goods-multiple",
+      "interpretation": "The cumulative route requires at least two applicable failures.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_goods_multiple",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "260",
+          "sha256": "51ca657fe875514e436b2903ecc61e767d449c681a537a4c6bf60cd0a01bd60c"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-services-multiple",
+      "interpretation": "The cumulative service route requires at least two applicable failures.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_services_multiple",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "268",
+          "sha256": "81b19ff2d4ad959f8db93524b31fb8e2f66308dfd7e97d14788e376cf54441af"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-return-collect",
+      "interpretation": "A significant specified return cost moves collection to the supplier.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_collect_required",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "263",
+          "sha256": "fc95f234385d37b82f7cd0d6fa57534ee80debd7a4168734f10bb34827abddbc"
+        },
+        {
+          "id": "acl_rem_return_required",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "263",
+          "sha256": "1378ada8e04a06e722d6541ba19894cf89e78c8328baf7bb4e92221438ada1ce"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-replacement-availability",
+      "interpretation": "Replacement on election requires reasonably available goods of the same type and similar value.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_replace_elected",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "263",
+          "sha256": "92a6d0a134a494662694bbd5e10234dd25de1126917849397a07335c8b228f3c"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-refund-credit",
+      "interpretation": "A refund cannot be satisfied by allowing acquisition of supplier goods.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_no_store_credit",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "263",
+          "sha256": "4d6a5d00889b3327e444bb9337ae3eee4493736b4cbb4c317ab9d6d3b20c7c58"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-termination-alternative",
+      "interpretation": "Reasonable indication is the alternative timing route when communication is not reasonably practicable.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_termination_alternative",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "269",
+          "sha256": "d6de3340a1599e7864d0b2a4cec40bd0c9915a8664295cbb2b2a09ac7c5545dd"
+        }
+      ]
+    },
+    {
+      "id": "acl-rem-unconsumed-refund",
+      "interpretation": "The termination refund covers the unconsumed extent of services.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_unconsumed_refund",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "269",
+          "sha256": "cff286b03991107bfbc852de73302aa71c7e7b0050e60b8f74243f48ce619800"
         }
       ]
     }

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:57:51.061684+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "259",
+  "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 259 Action against suppliers of goods",
+  "extractor_version": 5,
+  "provision_sha256": "6aa850e6ff6dda5c0829c82083d6a25e5a8cacabf356525341b0458868d5605b",
+  "focus": "4",
+  "focus_span": {
+    "start": 1421,
+    "end": 1706,
+    "sha256": "17c28aca6f56848cd06d4e0aa84bd23bfa47d444922d1ce18cbd1b36525743bf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the causation and foreseeability conditions for damages.",
+  "usage": {
+    "elapsed_ms": 2153.29,
+    "prompt_sha256": "4e2bd00703374590ec7c92b6350b30a603642486727db0f78ed656cf6b402448",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 366,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 203,
+    "load_duration_ns": 139564283
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2153.29,
+        "prompt_sha256": "4e2bd00703374590ec7c92b6350b30a603642486727db0f78ed656cf6b402448",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 366,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 139564283
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "causation_and_foreseeability",
+    "meaning": "true means the loss or damage was both caused by the supplier's failure to comply with the guarantee and was reasonably foreseeable",
+    "inputs": [
+      "guarantee_compliance_failure",
+      "loss_or_damage_suffered",
+      "reasonably_foreseeable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "guarantee_compliance_failure",
+          "value": true
+        },
+        {
+          "input": "loss_or_damage_suffered",
+          "value": true
+        },
+        {
+          "input": "reasonably_foreseeable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal standard of 'reasonably foreseeable' in detail",
+      "does not model the specific nature of the loss or damage",
+      "does not model the exact legal test for causation under the Act"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "guarantee_compliance_failure"
+      },
+      {
+        "var": "loss_or_damage_suffered"
+      },
+      {
+        "var": "reasonably_foreseeable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1421,
+    "end": 1705,
+    "sha256": "dc51f8bd22069d8a30a3df7b8d41cde1a5eae47cfb83104071fcc491ba9fd7b7"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

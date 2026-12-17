@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "competition-consumer-act-2010",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "extractor_version": 5,
+  "provision_key": "v3:89812e28955b02e4bd76a11ff09485ee4a422a3fe97a829241e2ff7cb901da55",
+  "focus": "2",
+  "focus_sha256": "312905427566276d27fd7ebbcaf729f95b73d38a77f7b3fb2c85a9774390c9f3",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1891.26,
+        "prompt_sha256": "44fef39ecd1a6cd14d67683c332300f47556c3ced8d74a8c52ab4e65fe434069",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 473,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 165,
+        "load_duration_ns": 137546243
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2990.55,
+        "prompt_sha256": "6a26c388412949462dcbb2ec9624e77db7a3f40f959cae1e6aefb3249afbbb8f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 660,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 132351588
+      },
+      "validation_error": "input does not affect the predicate: supplier_refuses"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1827.73,
+        "prompt_sha256": "c1bf4fadf49b72c879ec6e9475edf2f569437d908bbbbb01786adc87efeab510",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 670,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 130793202
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "8bcfa4ba2d6384aa98751c44bb8c3da1765537e57292444d3e1b6ca3424ccacf",
+  "lean_sha256": "e4e2fc5ab2aa2e43bd2b238a266b253be04d9fb433929c1137f67b89849ce07a",
+  "usage": {
+    "attempts": 34,
+    "missing_usage": 0,
+    "prompt_tokens": 25627,
+    "generated_tokens": 8359,
+    "model_elapsed_ms": 114342.02
+  },
+  "comparisons": [
+    {
+      "section": "287",
+      "status": "unreviewed",
+      "assumptions": "The premises are in a moveable dwelling park. Compare the duty trigger.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "288",
+      "status": "unreviewed",
+      "assumptions": "The applicable award, agreement or contract permits the notice.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "289",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "290",
+      "status": "unreviewed",
+      "assumptions": "The flags concern eligibility under the affordable housing scheme.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "290A",
+      "status": "unreviewed",
+      "assumptions": "A qualifying public or community lessor reasonably believes the tenant acted. Each flag includes the statutory property, person and mental-element qualifications.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "tenant_used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_property": false,
+            "intentionally_or_recklessly_endangered_person": false,
+            "intentionally_or_recklessly_interfered__b34c7f0b": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_property": false,
+            "intentionally_or_recklessly_endangered_person": true,
+            "intentionally_or_recklessly_interfered__b34c7f0b": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_property": false,
+            "intentionally_or_recklessly_endangered_person": true,
+            "intentionally_or_recklessly_interfered__b34c7f0b": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_property": true,
+            "intentionally_or_recklessly_endangered_person": false,
+            "intentionally_or_recklessly_interfered__b34c7f0b": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_property": true,
+            "intentionally_or_recklessly_endangered_person": false,
+            "intentionally_or_recklessly_interfered__b34c7f0b": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_property": true,
+            "intentionally_or_recklessly_endangered_person": true,
+            "intentionally_or_recklessly_interfered__b34c7f0b": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_used_premises_for_illegal_activity": false,
+            "intentionally_or_recklessly_destroyed_property": true,
+            "intentionally_or_recklessly_endangered_person": true,
+            "intentionally_or_recklessly_interfered__b34c7f0b": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_used_premises_for_illegal_activity": true,
+            "intentionally_or_recklessly_destroyed_property": false,
+            "intentionally_or_recklessly_endangered_person": false,
+            "intentionally_or_recklessly_interfered__b34c7f0b": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "290B",
+      "status": "unreviewed",
+      "assumptions": "The tenancy is not a short moveable tenancy; the program is administered under an Act.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "290C",
+      "status": "unreviewed",
+      "assumptions": "The tenancy is not a short moveable tenancy and the works are planned.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "290D",
+      "status": "unreviewed",
+      "assumptions": "The tenancy is not a short moveable tenancy.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "premises_requires_significant_repairs": false,
+            "lessor_intends_to_carry_out_significant_4c3e88e3": true,
+            "repairs_or_renovations_cannot_be_safely_c9e8ba93": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "premises_requires_significant_repairs": true,
+            "lessor_intends_to_carry_out_significant_4c3e88e3": false,
+            "repairs_or_renovations_cannot_be_safely_c9e8ba93": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "290E",
+      "status": "unreviewed",
+      "assumptions": "The tenancy is not a short moveable tenancy. The second flag is the six-month future-use route.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "290F",
+      "status": "unreviewed",
+      "assumptions": "The tenant has stopped being a student. Accommodation meets the statutory definition and is not a moveable park.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "290G",
+      "status": "unreviewed",
+      "assumptions": "The tenancy is not a short moveable tenancy and the relative qualifies under the Act.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "lessor_needs_occupation": false,
+            "relative_needs_occupation": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_needs_occupation": true,
+            "relative_needs_occupation": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "291",
+      "status": "unreviewed",
+      "assumptions": "A fixed-term end notice is proposed. The event flags mean the notice is given because of the qualifying event, including an adverse act for a government complaint.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "292",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    }
+  ]
+}

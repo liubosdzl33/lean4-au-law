@@ -383,3 +383,24 @@ Qwen3 8B recorded 15 attempts, 9,792 prompt tokens, 3,405 generated tokens
 and 44.58 seconds of model-call time. Nine candidates support comparisons.
 Section 277's notice flag cannot establish a separate written agreement.
 Sections 278, 279, 280 and 286 differ on some restricted assignments.
+
+## Further notices to leave
+
+[NoticeToLeaveGrounds.lean](../LeanAuLaw/Queensland/NoticeToLeaveGrounds.lean)
+covers selected rules in sections 287–292, including sections 290A–290G.
+It separates voluntary and compulsory park closure, employment and assistance
+grounds, serious breach, property-use grounds and fixed-term protections.
+The model uses supplied findings for reasonable belief, relevant actors and
+property, employment terms, retaliation and approved student status.
+Other notice and termination requirements still apply.
+
+Run `python3 tools/draft_queensland.py --source tenancies --notice-grounds`
+to generate missing local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_notice_grounds --check --verify-lean`
+to reproduce the restricted comparisons.
+
+The Qwen3 8B run recorded 34 attempts, 25,627 prompt tokens, 8,359 generated
+tokens and 114.34 seconds of model-call time. Eleven candidates were checked.
+Section 289 failed candidate validation. Section 292 lacks a timing input
+for a comparable gate. Eleven drafts support restricted comparisons, with
+differences in sections 290A, 290D and 290G.

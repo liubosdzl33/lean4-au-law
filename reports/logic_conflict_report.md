@@ -3628,3 +3628,13 @@ acceptance exception from the general non-waiver rule. It also checks the
 short moveable-tenancy exclusions and shared-facility requirement.
 The [draft comparisons](qld_tenancy_ending_comparisons.json) concern supplied
 findings and do not establish statutory consistency across all ending routes.
+
+## Queensland further notices to leave
+
+The [notice-ground model](../LeanAuLaw/Queensland/NoticeToLeaveGrounds.lean)
+checks selected rules in sections 287–292. It distinguishes compulsory
+closure deadlines, serious-breach mental elements, safety conditions for
+renovations, and the fixed-term retaliation bar. The model requires supplied
+legal findings and does not determine whether a particular notice is valid.
+The [draft comparisons](qld_notice_grounds_comparisons.json) examine selected
+local encodings under stated assumptions.

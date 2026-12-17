@@ -310,6 +310,28 @@ _rooming["pairs"].extend(zip(
 ))
 
 
+# Further residential notices to leave.
+_rooming["headings"].update({
+    "288": "Notice to leave if tenant’s employment ends or",
+    "289": "Notice to leave if tenant’s entitlement to supported",
+    "290": "Notice to leave if tenant’s entitlement under affordable",
+    "290A": "Notice to leave because of serious breach at public or",
+    "290B": "Notice to leave for State government program",
+    "290C": "Notice to leave for planned demolition or redevelopment",
+    "290D": "Notice to leave for significant repair or renovations",
+    "290E": "Notice to leave for change of use",
+    "290F": "Notice to leave if entitlement to student accommodation",
+    "290G": "Notice to leave for owner occupation",
+    "291": "Notice to leave for end of fixed term agreement",
+    "292": "Notice to leave for end of agreed short tenancy period",
+    "293": "Application for termination for failure to leave",
+})
+_rooming["pairs"].extend(zip(
+    ["287", "288", "289", "290", "290A", "290B", "290C", "290D", "290E", "290F", "290G", "291", "292"],
+    ["288", "289", "290", "290A", "290B", "290C", "290D", "290E", "290F", "290G", "291", "292", "293"],
+))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])
@@ -366,7 +388,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "256AA": "for", "256AB": "making", "256G": "working dog",
                         "259A": "notice to", "264": "order of",
                         "278": "tenant’s", "279": "of", "282": "tribunal", "283": "dwelling",
-                        "285": "moveable", "287": "park"})
+                        "285": "moveable", "287": "park", "288": "occupy",
+                        "288": "ends or", "289": "supported", "290": "affordable", "290A": "public or"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

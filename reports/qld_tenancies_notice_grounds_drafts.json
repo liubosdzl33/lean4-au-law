@@ -1,0 +1,2167 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "287": "When is a notice for compulsory park closure required?",
+      "288": "When may a lessor give notice after employment entitlement ends?",
+      "289": "When may a lessor give notice for ending supported accommodation?",
+      "290": "When may a lessor give notice for ending housing assistance?",
+      "290A": "When may a qualifying lessor give notice for serious breach?",
+      "290B": "When may a lessor give notice for a State government program?",
+      "290C": "When may a lessor give notice for planned demolition or redevelopment?",
+      "290D": "When may a lessor give notice for significant repairs or renovations?",
+      "290E": "When may a lessor give notice for change of use?",
+      "290F": "When may a lessor give notice for ending student accommodation entitlement?",
+      "290G": "When may a lessor give notice for owner occupation?",
+      "291": "When is a fixed-term end notice prohibited?",
+      "292": "When must an end-of-short-tenancy notice be given?"
+    }
+  },
+  "drafts": {
+    "287": {
+      "binding": {
+        "section": "287",
+        "text_sha256": "857906210a8cbcc5b6f9f7fdc2a28d7ca1a45c10a621e4455a948d4d6628a88a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2292.78,
+            "prompt_sha256": "13ed42fc89f81adeafbcb905f33d5d495e5ea9591e72ec458f37b1456bb7e376",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 628,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 131347513
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_for_compulsory_park_closure_required",
+        "meaning": "true means the lessor must give a notice to leave the premises to the tenant within 24 hours of the authority ending",
+        "inputs": [
+          "authority_ending"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "authority_ending",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13",
+        "limitations": [
+          "the specific use of the park premises is not modeled",
+          "the conditions under subsection (2)(a) are not modeled",
+          "the distinction between voluntary and compulsory closure is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "authority_ending"
+      },
+      "evidence": {
+        "start": 703,
+        "end": 776,
+        "sha256": "3af12105da8c401481a76fa237a77ac1f659c1039d4c111810cf464a86ff99d0",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_for_compulsory_park_closure_required (arg_authority_ending : Bool) : Bool :=\n  arg_authority_ending\ntheorem candidate_notice_for_compulsory_park_closure_required_has_true_case : candidate_notice_for_compulsory_park_closure_required true = true := by decide\ntheorem candidate_notice_for_compulsory_park_closure_required_has_false_case : candidate_notice_for_compulsory_park_closure_required false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "288": {
+      "binding": {
+        "section": "288",
+        "text_sha256": "4ae521ae781d658f8120d3f4df06bdd7347740a67dfad4e7d46a0e08ce9bd278"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3806.96,
+            "prompt_sha256": "669313236ef62c7cfe1763d2fa0df318a06baef6ae1da072a647bfb18816f72f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 470,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 248,
+            "load_duration_ns": 128287318
+          },
+          "candidate": {
+            "name": "notice_to_leave_allowed",
+            "meaning": "true means the lessor may give a notice to leave the premises to the tenant",
+            "inputs": [
+              "tenant_occupies_under_employment_terms",
+              "employment_ends_or_entitlement_ends"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_occupies_under_employment_terms",
+                  "value": true
+                },
+                {
+                  "input": "employment_ends",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_occupies_under_employment_terms",
+                  "value": true
+                },
+                {
+                  "input": "entitlement_ends_under_employment_terms",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10",
+            "limitations": [
+              "subject_to_industrial_award_or_agreement_or_contract_of_employment",
+              "notice_to_leave_must_be_called_notice_to_leave_for_ending_of_entitlement_under_employment"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2410.24,
+            "prompt_sha256": "26c229038d23ff7f7ea565b6a8b7ff15b24e8838f52350210d83fa9733c3aa6e",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 711,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 127979383
+          },
+          "candidate": {
+            "name": "notice_to_leave_allowed",
+            "meaning": "true means the lessor may give a notice to leave the premises to the tenant",
+            "inputs": [
+              "tenant_occupies_under_employment_terms",
+              "employment_ends",
+              "entitlement_ends_under_employment_terms"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_occupies_under_employment_terms",
+                  "value": true
+                },
+                {
+                  "input": "employment_ends",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_occupies_under_employment_terms",
+                  "value": true
+                },
+                {
+                  "input": "entitlement_ends_under_employment_terms",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10",
+            "limitations": [
+              "subject_to_industrial_award_or_agreement_or_contract_of_employment",
+              "notice_to_leave_must_be_called_notice_to_leave_for_ending_of_entitlement_under_employment",
+              "notice_to_leave_must_be_given_after_employment_entitlement_ends"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4251.69,
+            "prompt_sha256": "a3f1badc7457ecebf3efe73d3255dff58fe5d57547bca072d961177891e344ba",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 731,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 235,
+            "load_duration_ns": 132618064
+          },
+          "candidate": {
+            "name": "notice_to_leave_allowed",
+            "meaning": "true means the lessor may give a notice to leave the premises to the tenant",
+            "inputs": [
+              "tenant_occupies_under_employment_terms",
+              "employment_ends",
+              "entitlement_ends_under_employment_terms"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_occupies_under_employment_terms",
+                  "value": true
+                },
+                {
+                  "input": "employment_ends",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_occupies_under_employment_terms",
+                  "value": true
+                },
+                {
+                  "input": "entitlement_ends_under_employment_terms",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10",
+            "limitations": [
+              "subject_to_industrial_award_or_agreement_or_contract_of_employment",
+              "notice_to_leave_must_be_called_notice_to_leave_for_ending_of_entitlement_under_employment",
+              "notice_to_leave_must_be_given_after_employment_entitlement_ends",
+              "unmodeled: notice_to_leave_must_be_given_after_employment_entitlement_ends"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2096.75,
+            "prompt_sha256": "48caa05a09ef5c26d1ac4568b04a13f2f35b9c0ed8e1ad8ccad061068622927a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 774,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 129166952
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_leave_allowed",
+        "meaning": "true means the lessor may give a notice to leave the premises to the tenant",
+        "inputs": [
+          "tenant_occupies_under_employment_terms",
+          "employment_ends",
+          "entitlement_ends_under_employment_terms"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_occupies_under_employment_terms",
+              "value": true
+            },
+            {
+              "input": "employment_ends",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tenant_occupies_under_employment_terms",
+              "value": true
+            },
+            {
+              "input": "entitlement_ends_under_employment_terms",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "subject_to_industrial_award_or_agreement_or_contract_of_employment",
+          "notice_to_leave_must_be_called_notice_to_leave_for_ending_of_entitlement_under_employment",
+          "unmodeled: notice_to_leave_must_be_given_after_employment_entitlement_ends"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "tenant_occupies_under_employment_terms"
+              },
+              {
+                "var": "employment_ends"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "tenant_occupies_under_employment_terms"
+              },
+              {
+                "var": "entitlement_ends_under_employment_terms"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 131,
+        "end": 278,
+        "sha256": "bc341fc4f53be0f53ba70422a3217f32bb528e5174c052aaba75011bcd10d84f",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_leave_allowed (arg_tenant_occupies_under_employment_terms arg_employment_ends arg_entitlement_ends_under_employment_terms : Bool) : Bool :=\n  ((arg_tenant_occupies_under_employment_terms && arg_employment_ends) || (arg_tenant_occupies_under_employment_terms && arg_entitlement_ends_under_employment_terms))\ntheorem candidate_notice_to_leave_allowed_has_true_case : candidate_notice_to_leave_allowed true false true = true := by decide\ntheorem candidate_notice_to_leave_allowed_has_false_case : candidate_notice_to_leave_allowed false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "289": {
+      "binding": {
+        "section": "289",
+        "text_sha256": "e73350644708644c365a02f6c370537a8c167ebda7c866aa00bbe0c12f120e4e"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2419.76,
+            "prompt_sha256": "9ce967fdf2a1d3a1df213faeb2ab4992f6da6168d9f9e868421b72c6cdca9328",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 526,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 136361502
+          },
+          "original_name": "may_give_notice_for_ending_supported_accommodation",
+          "name_normalized": true,
+          "input_renames": {
+            "tenant_right_of_occupancy_arises_from_approved_supported_accommodation": "tenant_right_of_occupancy_arises_from_a_bdad50f0"
+          },
+          "candidate": {
+            "name": "qld_section_289",
+            "meaning": "true means the lessor is permitted to give notice to leave under section 289(2) when the tenant no longer meets the eligibility criteria for supported accommodation as defined in subsection (1)",
+            "inputs": [
+              "tenant_right_of_occupancy_arises_from_a_bdad50f0",
+              "evidence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_ceases_to_be_eligible_to_be_provided_with_approved_supported_accommodation",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_to_be_eligible_to_continue_to_occupy_particular_premises",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10",
+            "limitations": [
+              "the specific eligibility criteria for supported accommodation are not modeled",
+              "the definition of 'approved supported accommodation' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3111.19,
+            "prompt_sha256": "b6bf703fd078e0e096e9c1cdca4079548451e51e3d1654d6da1f9e7e8637428a",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 777,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 239,
+            "load_duration_ns": 130729066
+          },
+          "input_renames": {
+            "tenant_right_of_occupancy_arises_from_approved_supported_accommodation": "tenant_right_of_occupancy_arises_from_a_bdad50f0",
+            "tenant_ceases_to_be_eligible_to_be_provided_with_approved_supported_accommodation": "tenant_ceases_to_be_eligible_to_be_prov_fd09110b",
+            "tenant_ceases_to_be_eligible_to_continue_to_occupy_particular_premises": "tenant_ceases_to_be_eligible_to_continu_36be3864"
+          },
+          "candidate": {
+            "name": "qld_section_289",
+            "meaning": "true means the lessor may give notice to leave under section 289(2) when the tenant no longer meets the eligibility criteria for supported accommodation as defined in subsection (1)",
+            "inputs": [
+              "tenant_right_of_occupancy_arises_from_a_bdad50f0",
+              "tenant_ceases_to_be_eligible_to_be_prov_fd09110b",
+              "tenant_ceases_to_be_eligible_to_continu_36be3864"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_ceases_to_be_eligible_to_be_prov_fd09110b",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_to_be_eligible_to_continu_36be3864",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10",
+            "limitations": [
+              "the specific eligibility criteria for supported accommodation are not modeled",
+              "the definition of 'approved supported accommodation' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4449.18,
+            "prompt_sha256": "cb84b324315ac2fd246930ab4c2e243071502e74b8e4554cc11ab9fa2111cd62",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 812,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 265,
+            "load_duration_ns": 129429847
+          },
+          "input_renames": {
+            "tenant_right_of_occupancy_arises_from_approved_supported_accommodation": "tenant_right_of_occupancy_arises_from_a_bdad50f0",
+            "tenant_ceases_to_be_eligible_to_be_provided_with_approved_supported_accommodation": "tenant_ceases_to_be_eligible_to_be_prov_fd09110b",
+            "tenant_ceases_to_be_eligiable_to_continue_to_occupy_particular_premises": "tenant_ceases_to_be_eligiable_to_contin_211dbadf"
+          },
+          "candidate": {
+            "name": "qld_section_289",
+            "meaning": "true means the lessor may give notice to leave under section 289(2) when the tenant no longer meets the eligibility criteria for supported accommodation as defined in subsection (1)",
+            "inputs": [
+              "tenant_right_of_occupancy_arises_from_a_bdad50f0",
+              "tenant_ceases_to_be_eligible_to_be_prov_fd09110b",
+              "tenant_ceases_to_be_eligiable_to_contin_211dbadf"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_ceases_to_be_eligible_to_be_prov_fd09110b",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_to_be_eligiable_to_contin_211dbadf",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10",
+            "limitations": [
+              "the specific eligibility criteria for supported accommodation are not modeled",
+              "the definition of 'approved supported accommodation' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2420.31,
+            "prompt_sha256": "ae7f0a7eaaee7b9f1618b886f9981c74189b65926765be80b5c38cdc82d20aef",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 830,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 129786852
+          },
+          "input_renames": {
+            "tenant_right_of_occupancy_from_approved_supported_accommodation": "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+            "tenant_ceases_eligible_for_provided_accommodation": "tenant_ceases_eligible_for_provided_acc_fe03b3c2"
+          },
+          "candidate": {
+            "name": "qld_section_289",
+            "meaning": "true means the lessor may give notice to leave under section 289(2) when the tenant no longer meets the eligibility criteria for supported accommodation as defined in subsection (1)",
+            "inputs": [
+              "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+              "tenant_ceases_eligible_for_provided_acc_fe03b3c2",
+              "tenant_ceases_eligible_to_continue_occupation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_ceases_eligible_for_provided_acc_fe03b3c2",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_eligible_to_continue_occupation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "the specific eligibility criteria for supported accommodation are not modeled",
+              "the definition of 'approved supported accommodation' is not modeled",
+              "the tenant's right of occupancy arising from approved supported accommodation is not modeled"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['tenant_right_of_occupancy_from_approved_c4e6bd7e']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2599.93,
+            "prompt_sha256": "c894a84cc63147745aa099c9294b439a1130888f5443636d586afc6d5f96b18b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 808,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 130565024
+          },
+          "input_renames": {
+            "tenant_right_of_occupancy_from_approved_supported_accommodation": "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+            "tenant_ceases_eligible_for_provided_supported_accommodation": "tenant_ceases_eligible_for_provided_sup_291ff230"
+          },
+          "candidate": {
+            "name": "qld_section_289",
+            "meaning": "true means the lessor may give notice to leave under section 289(2) when the tenant no longer meets the eligibility criteria for supported accommodation as defined in subsection (1)",
+            "inputs": [
+              "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+              "tenant_ceases_eligible_for_provided_sup_291ff230",
+              "tenant_ceases_eligible_to_continue_occupation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_ceases_eligible_for_provided_sup_291ff230",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_eligiable_to_continue_occupation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "the specific eligibility criteria for supported accommodation are not modeled",
+              "the definition of 'approved supported accommodation' is not modeled",
+              "the tenant's right of occupancy arising from approved supported accommodation is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4393.66,
+            "prompt_sha256": "6c99b1c4be1b7b6bdcb11e9d4d0057408d17a3e77a625815753824ad440f6668",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 794,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 233,
+            "load_duration_ns": 130937430
+          },
+          "input_renames": {
+            "tenant_right_of_occupancy_from_approved_supported_accommodation": "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+            "tenant_ceases_eligible_for_provided_supported_accommodation": "tenant_ceases_eligible_for_provided_sup_291ff230"
+          },
+          "candidate": {
+            "name": "qld_section_289",
+            "meaning": "true means the lessor may give notice to leave under section 289(2) when the tenant no longer meets the eligibility criteria for supported accommodation as defined in subsection (1)",
+            "inputs": [
+              "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+              "tenant_ceases_eligible_for_provided_sup_291ff230",
+              "tenant_ceases_eligible_to_continue_occupation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_ceases_eligible_for_provided_sup_291ff230",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_eligible_to_continue_occupation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "the specific eligibility criteria for supported accommodation are not modeled",
+              "the definition of 'approved supported accommodation' is not modeled",
+              "the tenant's right of occupancy arising from approved supported accommodation is not modeled"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['tenant_right_of_occupancy_from_approved_c4e6bd7e']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2245.42,
+            "prompt_sha256": "a127ae66a3b6a206e6440262bf1edf9f42e2ba10a5130ec43ca83c096f085497",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 859,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 133279070
+          },
+          "input_renames": {
+            "tenant_right_of_occupancy_from_approved_supported_accommodation": "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+            "tenant_ceases_eligible_for_provided_supported_accommodation": "tenant_ceases_eligible_for_provided_sup_291ff230"
+          },
+          "candidate": {
+            "name": "qld_section_289",
+            "meaning": "true means the lessor may give notice to leave under section 289(2) when the tenant no longer meets the eligibility criteria for supported accommodation as defined in subsection (1)",
+            "inputs": [
+              "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+              "tenant_ceases_eligible_for_provided_sup_291ff230",
+              "tenant_ceases_eligible_to_continue_occupation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_ceases_eligible_for_provided_sup_291ff230",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_elig_gible_to_continue_occupation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "the specific eligibility criteria for supported accommodation are not modeled",
+              "the definition of 'approved supported accommodation' is not modeled",
+              "the tenant's right of occupancy arising from approved supported accommodation is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2845.98,
+            "prompt_sha256": "2681e5112266770fc799325043c47e3f420685f748b97134a1eca1d56e14c98b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 795,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 233,
+            "load_duration_ns": 130789692
+          },
+          "input_renames": {
+            "tenant_right_of_occupancy_from_approved_supported_accommodation": "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+            "tenant_ceases_eligible_for_provided_supported_accommodation": "tenant_ceases_eligible_for_provided_sup_291ff230"
+          },
+          "candidate": {
+            "name": "qld_section_289",
+            "meaning": "true means the lessor may give notice to leave under section 289(2) when the tenant no longer meets the eligibility criteria for supported accommodation as defined in subsection (1)",
+            "inputs": [
+              "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+              "tenant_ceases_eligible_for_provided_sup_291ff230",
+              "tenant_ceases_eligible_to_continue_occupation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_ceases_eligible_for_provided_sup_291ff230",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_eligible_to_continue_occupation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "the specific eligibility criteria for supported accommodation are not modeled",
+              "the definition of 'approved supported accommodation' is not modeled",
+              "the tenant's right of occupancy arising from approved supported accommodation is not modeled"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['tenant_right_of_occupancy_from_approved_c4e6bd7e']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2622.56,
+            "prompt_sha256": "89142c5172d27b8edfd24c4779d9fe9f7a807da5654f9d79071e047694cc14b4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 810,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 130193174
+          },
+          "input_renames": {
+            "tenant_right_of_occupancy_from_approved_supported_accommodation": "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+            "tenant_ceases_eligible_for_provided_supported_accommodation": "tenant_ceases_eligible_for_provided_sup_291ff230"
+          },
+          "candidate": {
+            "name": "qld_section_289",
+            "meaning": "true means the lessor may give notice to leave under section 289(2) when the tenant no longer meets the eligibility criteria for supported accommodation as defined in subsection (1)",
+            "inputs": [
+              "tenant_right_of_occupancy_from_approved_c4e6bd7e",
+              "tenant_ceases_eligible_for_provided_sup_291ff230",
+              "tenant_ceases_eligible_to_continue_occupation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_ceases_eligible_for_provided_sup_291ff230",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_elig_b291ff230",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "the specific eligibility criteria for supported accommodation are not modeled",
+              "the definition of 'approved supported accommodation' is not modeled",
+              "the tenant's right of occupancy arising from approved supported accommodation is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      ]
+    },
+    "290": {
+      "binding": {
+        "section": "290",
+        "text_sha256": "6d77984d6e334fd428bd9b265b643bad5b5c54172ebb18b6b6f5ad6469cf4fcc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4390.58,
+            "prompt_sha256": "76ebaf587a115ecf0ed906330052cf2191f0728d6c74a18932c83759b88dc5bd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 433,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 312,
+            "load_duration_ns": 127348264
+          },
+          "input_renames": {
+            "tenant_ceases_eligible_to_continue_occupy_preminses": "tenant_ceases_eligible_to_continue_occu_124827cb"
+          },
+          "candidate": {
+            "name": "notice_to_leave_for_ending_of_housing_assistance",
+            "meaning": "true means the lessor may give notice to leave the premises when the tenant's entitlement under an affordable housing scheme ends",
+            "inputs": [
+              "tenant_occupies_under_affordable_housing_scheme",
+              "tenant_ceases_eligible_to_receive_assistance",
+              "tenant_ceases_eligible_to_continue_occu_124827cb"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_occupies_under_affordable_housing_scheme",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_eligible_to_receive_assistance",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_occupies_under_affordable_housing_scheme",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_eligible_to_continue_occu_124827cb",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "does not model the specific conditions under which eligibility ends",
+              "does not model the process or timing of giving notice",
+              "does not model the tenant's right to challenge the notice"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3054.15,
+            "prompt_sha256": "a368616c56853f4b9ac18fc8ea986874b807afae87056aabefc7113dc2f5be12",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 745,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 264,
+            "load_duration_ns": 130931000
+          },
+          "candidate": {
+            "name": "may_lessor_give_notice_to_leave",
+            "meaning": "true means the lessor may give notice to leave the premises when the tenant's entitlement under an affordable housing scheme ends",
+            "inputs": [
+              "tenant_occupies_under_affordable_housing_scheme",
+              "tenant_ceases_eligible_to_receive_assistance",
+              "tenant_ceases_eligible_to_continue_occu_124827cb"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_occupies_under_affordable_housing_scheme",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_eligible_to_receive_assistance",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_occupies_under_affordable_housing_scheme",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_eligible_to_continue_occu_124827cb",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "does not model the specific conditions under which eligibility ends",
+              "does not model the process or timing of giving notice",
+              "does not model the tenant's right to challenge the notice"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4561.78,
+            "prompt_sha256": "051dc7755db091d45ca17d48988c255b791a287c245ea2847f9dd7b35dd0b000",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 742,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 264,
+            "load_duration_ns": 127862143
+          },
+          "candidate": {
+            "name": "may_lessor_give_notice_to_leave",
+            "meaning": "true means the lessor may give notice to leave the premises when the tenant's entitlement under an affordable housing scheme ends",
+            "inputs": [
+              "tenant_occupies_under_affordable_housing_scheme",
+              "tenant_ceases_eligible_to_receive_assistance",
+              "tenant_ceases_eligible_to_continue_occu_124827cb"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_occupies_under_affordable_housing_scheme",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_eligible_to_receive_assistance",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_occupies_under_affordable_housing_scheme",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_eligible_to_continue_occu_124827cb",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "does not model the specific conditions under which eligibility ends",
+              "does not model the process or timing of giving notice",
+              "does not model the tenant's right to challenge the notice"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2400.07,
+            "prompt_sha256": "57d7caab02c98762eaf0cfac358ee49148b3d1c7ec32484699f202d4af00d85e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 766,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 134085949
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_lessor_give_notice_to_leave",
+        "meaning": "true means the lessor may give notice to leave the premises when the tenant's entitlement under an affordable housing scheme ends",
+        "inputs": [
+          "tenant_occupies_under_affordable_housing_scheme",
+          "tenant_ceases_eligible_to_receive_assistance",
+          "tenant_ceases_eligible_to_continue_occu"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_occupies_under_affordable_housing_scheme",
+              "value": true
+            },
+            {
+              "input": "tenant_ceases_eligible_to_receive_assistance",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tenant_occupies_under_affordable_housing_scheme",
+              "value": true
+            },
+            {
+              "input": "tenant_ceases_eligible_to_continue_occu",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific conditions under which eligibility ends",
+          "does not model the process or timing of giving notice",
+          "does not model the tenant's right to challenge the notice"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "tenant_occupies_under_affordable_housing_scheme"
+              },
+              {
+                "var": "tenant_ceases_eligible_to_receive_assistance"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "tenant_occupies_under_affordable_housing_scheme"
+              },
+              {
+                "var": "tenant_ceases_eligible_to_continue_occu"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 131,
+        "sha256": "94ed7dd3392d94032c3fdf2bc853d24a4e25bb80c5b8e335853806b95708cc60",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_lessor_give_notice_to_leave (arg_tenant_occupies_under_affordable_housing_scheme arg_tenant_ceases_eligible_to_receive_assistance arg_tenant_ceases_eligible_to_continue_occu : Bool) : Bool :=\n  ((arg_tenant_occupies_under_affordable_housing_scheme && arg_tenant_ceases_eligible_to_receive_assistance) || (arg_tenant_occupies_under_affordable_housing_scheme && arg_tenant_ceases_eligible_to_continue_occu))\ntheorem candidate_may_lessor_give_notice_to_leave_has_true_case : candidate_may_lessor_give_notice_to_leave true false true = true := by decide\ntheorem candidate_may_lessor_give_notice_to_leave_has_false_case : candidate_may_lessor_give_notice_to_leave false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "290A": {
+      "binding": {
+        "section": "290A",
+        "text_sha256": "e882d92eb04034536c8ef4669fa5824f2a2d9483fa4fbce1636918da3a5f5bfa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5793.34,
+            "prompt_sha256": "dedc68512234916c4a81be171b7d9588b0f3b5855c1d516a8bb3f5898d0c9443",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 842,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 406,
+            "load_duration_ns": 134288063
+          },
+          "input_renames": {
+            "intentionally_or_recklessly_destroyed_or_seriously_damaged_premises": "intentionally_or_recklessly_destroyed_o_2bab4ab1",
+            "intentionally_or_recklessly_endangered_person_in_premises": "intentionally_or_recklessly_endangered__3e778d8d",
+            "intentionally_or_recklessly_interfered_with_peace_comfort_or_privacy": "intentionally_or_recklessly_interfered__cbce0681"
+          },
+          "candidate": {
+            "name": "may_give_notice_for_serious_breach",
+            "meaning": "true means the lessor has a reasonable belief that the tenant, an occupant, a guest of the tenant, or a person allowed on the premises by the tenant has committed one of the specified serious breaches.",
+            "inputs": [
+              "tenant_used_premises_for_illegal_activity",
+              "intentionally_or_recklessly_destroyed_o_2bab4ab1",
+              "intentionally_or_recklessly_endangered__3e778d8d",
+              "intentionally_or_recklessly_interfered__cbce0681"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_used_premises_for_illegal_activity",
+                  "value": true
+                },
+                {
+                  "input": "intentionally_or_recklessly_destroyed_o_2bab4ab1",
+                  "value": true
+                },
+                {
+                  "input": "intentionally_or_reckly_endangered_person_in_premises",
+                  "value": true
+                },
+                {
+                  "input": "intentionally_or_recklessly_interfered__cbce0681",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L11, L12, L13, L14, L15, L16, L17, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33",
+            "limitations": [
+              "the lessor must be one of the specified types (chief executive of the housing department or community housing provider)",
+              "the belief must be reasonable",
+              "the breach must be one of the specific types listed in subsection (2)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5056.8,
+            "prompt_sha256": "bf38758310a8d00e77704723450bd247ab6cc71e126d5ab10bd7710c72f0f280",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1244,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 350,
+            "load_duration_ns": 140176793
+          },
+          "input_renames": {
+            "intentionally_or_recklessly_interfered_with_peace": "intentionally_or_recklessly_interfered__b34c7f0b"
+          },
+          "candidate": {
+            "name": "may_give_notice_for_serious_breach",
+            "meaning": "true means the lessor has a reasonable belief that the tenant, an occupant, a guest of the tenant, or a person allowed on the premises by the tenant has committed one of the specified serious breaches.",
+            "inputs": [
+              "tenant_used_premises_for_illegal_activity",
+              "intentionally_or_recklessly_destroyed_property",
+              "intentionally_or_recklessly_endangered_person",
+              "intentionally_or_recklessly_interfered__b34c7f0b"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_used_premises_for_illegal_activity",
+                  "value": true
+                },
+                {
+                  "input": "intentionally_or_recklessly_destroyed_property",
+                  "value": true
+                },
+                {
+                  "input": "intentionally_or_recklessly_endangered_person",
+                  "value": true
+                },
+                {
+                  "input": "intentionally_or_recklessly_interfered__b34c7f0b",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L11, L12, L13, L14, L15, L16, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33",
+            "limitations": [
+              "the lessor must be one of the specified types (chief executive of the housing department or community housing provider)",
+              "the belief must be reasonable",
+              "the breach must be one of the specific types listed in subsection (2)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4836.69,
+            "prompt_sha256": "f94082ed8eadedb46f507d3b9ecb6c832f92120eb3e127760bed4817e83a16ba",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1220,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 351,
+            "load_duration_ns": 138585180
+          },
+          "input_renames": {
+            "intentionally_or_recklessly_interfered_with_peace": "intentionally_or_recklessly_interfered__b34c7f0b"
+          },
+          "candidate": {
+            "name": "may_give_notice_for_serious_breach",
+            "meaning": "true means the lessor has a reasonable belief that the tenant, an occupant, a guest of the tenant, or a person allowed on the premises by the tenant has committed one of the specified serious breaches.",
+            "inputs": [
+              "tenant_used_premises_for_illegal_activity",
+              "intentionally_or_recklessly_destroyed_property",
+              "intentionally_or_recklessly_endangered_person",
+              "intentionally_or_recklessly_interfered__b34c7f0b"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_used_premises_for_illegal_activity",
+                  "value": true
+                },
+                {
+                  "input": "intentionally_or_recklessly_destroyed_property",
+                  "value": true
+                },
+                {
+                  "input": "intention,ally_or_recklessly_endangered_person",
+                  "value": true
+                },
+                {
+                  "input": "intentionally_or_recklessly_interfered__b34c7f0b",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L11, L12, L13, L14, L15, L16, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33",
+            "limitations": [
+              "the lessor must be one of the specified types (chief executive of the housing department or community housing provider)",
+              "the belief must be reasonable",
+              "the breach must be one of the specific types listed in subsection (2)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2955.57,
+            "prompt_sha256": "40d0e9dfbccaece33468545d8a1a44b07e713fd8eb183d95504af49aa5cf91d1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1245,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 269,
+            "load_duration_ns": 129695701
+          },
+          "input_renames": {
+            "intentionally_or_recklessly_interfered_with_peace": "intentionally_or_recklessly_interfered__b34c7f0b"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice_for_serious_breach",
+        "meaning": "true means the lessor has a reasonable belief that the tenant, an occupant, a guest of the tenant, or a person allowed on the premises by the tenant has committed one of the specified serious breaches.",
+        "inputs": [
+          "tenant_used_premises_for_illegal_activity",
+          "intentionally_or_recklessly_destroyed_property",
+          "intentionally_or_recklessly_endangered_person",
+          "intentionally_or_recklessly_interfered__b34c7f0b"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_used_premises_for_illegal_activity",
+              "value": true
+            },
+            {
+              "input": "intentionally_or_recklessly_destroyed_property",
+              "value": true
+            },
+            {
+              "input": "intentionally_or_recklessly_endangered_person",
+              "value": true
+            },
+            {
+              "input": "intentionally_or_recklessly_interfered__b34c7f0b",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11, L12, L13",
+        "limitations": [
+          "the lessor must be one of the specified types (chief executive of the housing department or community housing provider)",
+          "the belief must be reasonable",
+          "the breach must be one of the specific types listed in subsection (2)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tenant_used_premises_for_illegal_activity"
+          },
+          {
+            "var": "intentionally_or_recklessly_destroyed_property"
+          },
+          {
+            "var": "intentionally_or_recklessly_endangered_person"
+          },
+          {
+            "var": "intentionally_or_recklessly_interfered__b34c7f0b"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 544,
+        "end": 752,
+        "sha256": "95c9d7d4c81f4ff4a48791a132fa94414ab019ddb41a64f1528096b0bb4544f6",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L11",
+          "L12",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice_for_serious_breach (arg_tenant_used_premises_for_illegal_activity arg_intentionally_or_recklessly_destroyed_property arg_intentionally_or_recklessly_endangered_person arg_intentionally_or_recklessly_interfered__b34c7f0b : Bool) : Bool :=\n  (arg_tenant_used_premises_for_illegal_activity && arg_intentionally_or_recklessly_destroyed_property && arg_intentionally_or_recklessly_endangered_person && arg_intentionally_or_recklessly_interfered__b34c7f0b)\ntheorem candidate_may_give_notice_for_serious_breach_has_true_case : candidate_may_give_notice_for_serious_breach true true true true = true := by decide\ntheorem candidate_may_give_notice_for_serious_breach_has_false_case : candidate_may_give_notice_for_serious_breach false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "290B": {
+      "binding": {
+        "section": "290B",
+        "text_sha256": "21aab4c31e565a660f233b848835464690e32b771ff9066abb447d82c449eb3c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1821.76,
+            "prompt_sha256": "7e786f9d219a5228079ef93214c936aa4195443c8b87298f7508652b6214f9da",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 389,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 129093055
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_leave_for_state_government_program",
+        "meaning": "true means the lessor may give notice to leave the premises to the tenant if the premises are required for use under a program administered by the State under an Act",
+        "inputs": [
+          "premises_required_for_use_under_state_program"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_required_for_use_under_state_program",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "short_tenancy_excluded",
+          "program_administered_by_state_under_act"
+        ]
+      },
+      "formula": {
+        "var": "premises_required_for_use_under_state_program"
+      },
+      "evidence": {
+        "start": 123,
+        "end": 197,
+        "sha256": "fe349991fdb3b29402216c1de49ec7d06672ab086b43182898b4798212e9c17d",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_leave_for_state_government_program (arg_premises_required_for_use_under_state_program : Bool) : Bool :=\n  arg_premises_required_for_use_under_state_program\ntheorem candidate_notice_to_leave_for_state_government_program_has_true_case : candidate_notice_to_leave_for_state_government_program true = true := by decide\ntheorem candidate_notice_to_leave_for_state_government_program_has_false_case : candidate_notice_to_leave_for_state_government_program false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "290C": {
+      "binding": {
+        "section": "290C",
+        "text_sha256": "757fc2cfce4910f32a672adf99e4f37b2f2b30861cef30626438d6173aaf1c27"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1970.97,
+            "prompt_sha256": "3c4fc1a5ef29ced79b1f8237b465161e210423e7c739fe0c34c53f0f165400c9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 468,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 153,
+            "load_duration_ns": 128731920
+          },
+          "input_renames": {
+            "require_premises_vacant_for_demolition_or_redevelopment": "require_premises_vacant_for_demolition__40ca8111"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_leave_for_demolition_or_redevelopment",
+        "meaning": "true means the lessor may give notice to leave the premises to the tenant if the lessor requires the premises to be vacant for a planned demolition or redevelopment",
+        "inputs": [
+          "require_premises_vacant_for_demolition__40ca8111"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "require_premises_vacant_for_demolition__40ca8111",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "does_not_apply_to_short_tenancy_moveable_dwelling"
+        ]
+      },
+      "formula": {
+        "var": "require_premises_vacant_for_demolition__40ca8111"
+      },
+      "evidence": {
+        "start": 134,
+        "end": 210,
+        "sha256": "043c970557912d41e6e59f44f508942730f82e7bca089756d53dbddb697be73f",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_leave_for_demolition_or_redevelopment (arg_require_premises_vacant_for_demolition__40ca8111 : Bool) : Bool :=\n  arg_require_premises_vacant_for_demolition__40ca8111\ntheorem candidate_notice_to_leave_for_demolition_or_redevelopment_has_true_case : candidate_notice_to_leave_for_demolition_or_redevelopment true = true := by decide\ntheorem candidate_notice_to_leave_for_demolition_or_redevelopment_has_false_case : candidate_notice_to_leave_for_demolition_or_redevelopment false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "290D": {
+      "binding": {
+        "section": "290D",
+        "text_sha256": "401f3bc35c4267163d98fbee870caef35c612aa80ec32224cc2d08d983613003"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3918.4,
+            "prompt_sha256": "81ee3a4b5eb0b4961c65b5c6955783a1ae19ef1aa85acdc97687cadf101324b2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 442,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 241,
+            "load_duration_ns": 132495337
+          },
+          "original_name": "notice_to_leave_for_significant_repair_or_renovations",
+          "name_normalized": true,
+          "input_renames": {
+            "lessor_intends_to_carry_out_significant_renovations": "lessor_intends_to_carry_out_significant_4c3e88e3",
+            "repairs_or_renovations_cannot_be_safely_carried_out_while_occupied": "repairs_or_renovations_cannot_be_safely_c9e8ba93"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_290d",
+        "meaning": "true means the lessor may give notice to leave the premises for significant repair or renovations",
+        "inputs": [
+          "premises_requires_significant_repairs",
+          "lessor_intends_to_carry_out_significant_4c3e88e3",
+          "repairs_or_renovations_cannot_be_safely_c9e8ba93"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_requires_significant_repairs",
+              "value": true
+            },
+            {
+              "input": "lessor_intends_to_carry_out_significant_4c3e88e3",
+              "value": true
+            },
+            {
+              "input": "repairs_or_renovations_cannot_be_safely_c9e8ba93",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L4, L7",
+        "limitations": [
+          "does_not_apply_to_short_tenancy",
+          "must_be_a_residential_tenancy"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "premises_requires_significant_repairs"
+          },
+          {
+            "var": "lessor_intends_to_carry_out_significant_4c3e88e3"
+          },
+          {
+            "var": "repairs_or_renovations_cannot_be_safely_c9e8ba93"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 413,
+        "sha256": "c9f8d5663d0ae9d7fefc5de40fed3dbe323a9aab3a421fe159bd383a8cff3776",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L4",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_290d (arg_premises_requires_significant_repairs arg_lessor_intends_to_carry_out_significant_4c3e88e3 arg_repairs_or_renovations_cannot_be_safely_c9e8ba93 : Bool) : Bool :=\n  (arg_premises_requires_significant_repairs && arg_lessor_intends_to_carry_out_significant_4c3e88e3 && arg_repairs_or_renovations_cannot_be_safely_c9e8ba93)\ntheorem candidate_qld_section_290d_has_true_case : candidate_qld_section_290d true true true = true := by decide\ntheorem candidate_qld_section_290d_has_false_case : candidate_qld_section_290d false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "290E": {
+      "binding": {
+        "section": "290E",
+        "text_sha256": "2bfa72e33a1c51d4ded153e9752720b6806ee22a2e0a5ae993b1d293885f79a9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2089.4,
+            "prompt_sha256": "b898b628616c89ccd19b677153c94b55940ab7fe153c3d253241b561c96a8b54",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 511,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 136338458
+          },
+          "input_renames": {
+            "require_use_other_than_residential_tenancy_for_at_least_6_months": "require_use_other_than_residential_tena_c868393f"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_leave_for_change_of_use",
+        "meaning": "true means the lessor may give notice to leave the premises for change of use",
+        "inputs": [
+          "require_use_other_than_residential_tenancy",
+          "require_use_other_than_residential_tena_c868393f"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "require_use_other_than_residential_tenancy",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "require_use_other_than_residential_tena_c868393f",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L5, L6, L7",
+        "limitations": [
+          "short_tenancy_moveable_dwelling"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "require_use_other_than_residential_tenancy"
+          },
+          {
+            "var": "require_use_other_than_residential_tena_c868393f"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 39,
+        "end": 383,
+        "sha256": "81af770769323e4e205124478494cfcb2b6d2fb21516842dc61ff2f39c0dfd5b",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_leave_for_change_of_use (arg_require_use_other_than_residential_tenancy arg_require_use_other_than_residential_tena_c868393f : Bool) : Bool :=\n  (arg_require_use_other_than_residential_tenancy || arg_require_use_other_than_residential_tena_c868393f)\ntheorem candidate_notice_to_leave_for_change_of_use_has_true_case : candidate_notice_to_leave_for_change_of_use false true = true := by decide\ntheorem candidate_notice_to_leave_for_change_of_use_has_false_case : candidate_notice_to_leave_for_change_of_use false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "290F": {
+      "binding": {
+        "section": "290F",
+        "text_sha256": "628b1b7e1c47449741f3682127efe10af0cb3c12466cd4619777c741b67d8a73"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2420.8,
+            "prompt_sha256": "366a10dc98655980c9df9a4ab0fe4c515e9b4d98af583a65650eb782153c55d6",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 558,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 130768933
+          },
+          "original_name": "notice_to_leave_for_ending_of_entitlement_to_student_accommodation",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_290f",
+        "meaning": "true means the lessor may give notice to leave the premises to the tenant if the tenant stops being a student",
+        "inputs": [
+          "premises_used_for_student_accommodation",
+          "entitlement_depends_on_being_student"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_used_for_student_accommodation",
+              "value": true
+            },
+            {
+              "input": "entitlement_depends_on_being_student",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L5, L8",
+        "limitations": [
+          "moveable_dwelling_premises_in_moveable_dwelling_park",
+          "student_definition_not_modelled",
+          "student_accommodation_definition_not_modelled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "premises_used_for_student_accommodation"
+          },
+          {
+            "var": "entitlement_depends_on_being_student"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 456,
+        "sha256": "153e1fe9f8db2d42d9b68167ff1b2fae2f96980573615918f190a03aff5db23b",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L5",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_290f (arg_premises_used_for_student_accommodation arg_entitlement_depends_on_being_student : Bool) : Bool :=\n  (arg_premises_used_for_student_accommodation && arg_entitlement_depends_on_being_student)\ntheorem candidate_qld_section_290f_has_true_case : candidate_qld_section_290f true true = true := by decide\ntheorem candidate_qld_section_290f_has_false_case : candidate_qld_section_290f false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "290G": {
+      "binding": {
+        "section": "290G",
+        "text_sha256": "aa8ba8ed019527d8d2519ea12c0780f161da0868e8a95ff5dd6514d65f693735"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1780.16,
+            "prompt_sha256": "bc60efa589cdc2067714e48c787da5b7bff2f7b95f09a9ff594c880adf1ed18a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 128275796
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the lessor has provided the notice to leave for owner occupation as required by the Act",
+        "inputs": [
+          "lessor_needs_occupation",
+          "relative_needs_occupation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_needs_occupation",
+              "value": true
+            },
+            {
+              "input": "relative_needs_occupation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "short_tenancy_excluded",
+          "notice_must_be_given_correctly"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_needs_occupation"
+          },
+          {
+            "var": "relative_needs_occupation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 115,
+        "end": 196,
+        "sha256": "8c7bdc93ac3913ffd84ed94e351055f735d4f9af255c841b1892d42869d31afb",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_lessor_needs_occupation arg_relative_needs_occupation : Bool) : Bool :=\n  (arg_lessor_needs_occupation && arg_relative_needs_occupation)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "291": {
+      "binding": {
+        "section": "291",
+        "text_sha256": "09c55cfe329c9b8434ebf8b3c56d47fb2bdc9394204db437374d5e56b4c01f4d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5310.93,
+            "prompt_sha256": "d077b8deef93dd9529ad2affa1282a2e54f5e083bda5ab3b9330f073aa4a7981",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 626,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 370,
+            "load_duration_ns": 127996592
+          },
+          "candidate": {
+            "name": "prohibited_fixed_term_end_notice",
+            "meaning": "true means the lessor is prohibited from giving a notice to leave for end of fixed term agreement",
+            "inputs": [
+              "tenant_applied_for_tribunal_order",
+              "evidence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_applied_for_tribunal_order",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_complained_to_government",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_enforced_rights",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tribunal_order_in_force",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "retaliatory_action",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L6, L7, L9, L10, L13, L15, L17, L18, L19",
+            "limitations": [
+              "application_of_tribunal_order",
+              "complaint_to_government_entity",
+              "enforcement_of_rights",
+              "tribunal_order_in_force",
+              "retaliatory_action"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5064.54,
+            "prompt_sha256": "924faeb1ff0de4f0e25747f82215096d0b812dd9aed46dd572e7a43616aacb23",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1007,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 345,
+            "load_duration_ns": 137179973
+          },
+          "candidate": {
+            "name": "prohibited_fixed_term_end_notice",
+            "meaning": "true means the lessor is prohibited from giving a notice to leave for end of fixed term agreement",
+            "inputs": [
+              "tenant_applied_for_tribunal_order",
+              "tenant_complained_to_government",
+              "tenant_enforced_rights",
+              "tribunal_order_in_force",
+              "retaliatory_action"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_applied_for_tribunal_order",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_complained_to_government",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_enforced_rights",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tribunal_order_in_force",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "retaliatory_action",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23",
+            "limitations": [
+              "fixed_term_agreement",
+              "notice_to_leave",
+              "tribunal_order",
+              "government_complaint",
+              "enforcement_of_rights",
+              "retaliatory_action"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5683.42,
+            "prompt_sha256": "42245d29e24340bf9a0dc51806d712f4171c654c6fa05cd0389d38b197bef07f",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1016,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 401,
+            "load_duration_ns": 137742693
+          },
+          "candidate": {
+            "name": "prohibited_fixed_term_end_notice",
+            "meaning": "true means the lessor is prohibited from giving a notice to leave for end of fixed term agreement",
+            "inputs": [
+              "tenant_applied_for_tribunal_order",
+              "tenant_complained_to_government",
+              "tenant_enforced_rights",
+              "tribunal_order_in_force",
+              "retaliatory_action"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_applied_for_tribunal_order",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_complained_to_government",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_enforced_rights",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tribunal_order_in_force",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "retaliatory_action",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23",
+            "limitations": [
+              "fixed_term_agreement",
+              "notice_to_leave",
+              "tribunal_order",
+              "government_complaint",
+              "enforcement_of_rights",
+              "retaliatory_action"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4788.41,
+            "prompt_sha256": "f3d795257b77dae50aa40e36ed3afadfa6b22618966b1d983236fe9ca1959437",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1040,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 271,
+            "load_duration_ns": 136970263
+          },
+          "candidate": {
+            "name": "prohibited_fixed_term_end_notice",
+            "meaning": "true means the lessor is prohibited from giving a notice to leave for end of fixed term agreement",
+            "inputs": [
+              "tenant_applied_for_tribunal_order",
+              "tenant_complained_to_government",
+              "tenant_enforced_rights",
+              "tribunal_order_in_force",
+              "retaliatory_action"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_applied_for_tribunal_order",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_complained_to_government",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenant_enforced_rights",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tribunal_order_in_force",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "retaliatory_action",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L7, L8, L9",
+            "limitations": [
+              "fixed_term_agreement",
+              "notice_to_leave",
+              "tribunal_order",
+              "government_complaint",
+              "enforcement_of_rights",
+              "retaliatory_action"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2336.83,
+            "prompt_sha256": "506c2fc7cc756376cbcf845d739a105b6cbafbb4d2aa9e21104b80e80b71b92d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 946,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 138163352
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_fixed_term_end_notice",
+        "meaning": "true means the lessor is prohibited from giving a notice to leave for end of fixed term agreement",
+        "inputs": [
+          "tenant_applied_for_tribunal_order",
+          "tenant_complained_to_government",
+          "tenant_enforced_rights",
+          "tribunal_order_in_force",
+          "retaliatory_action"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_applied_for_tribunal_order",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tenant_complained_to_government",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tenant_enforced_rights",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tribunal_order_in_force",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "retaliatory_action",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "fixed_term_agreement",
+          "notice_to_leave",
+          "tribunal_order",
+          "government_complaint",
+          "enforcement_of_rights",
+          "retaliatory_action"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "tenant_applied_for_tribunal_order"
+          },
+          {
+            "var": "tenant_complained_to_government"
+          },
+          {
+            "var": "tenant_enforced_rights"
+          },
+          {
+            "var": "tribunal_order_in_force"
+          },
+          {
+            "var": "retaliatory_action"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 377,
+        "end": 547,
+        "sha256": "277e72f1ec51e76bfa803cfb3c5b3dadf7ffd65e82133f217b14aa4fe6e7475e",
+        "truth_table_rows": 32,
+        "true_rows": 31,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_fixed_term_end_notice (arg_tenant_applied_for_tribunal_order arg_tenant_complained_to_government arg_tenant_enforced_rights arg_tribunal_order_in_force arg_retaliatory_action : Bool) : Bool :=\n  (arg_tenant_applied_for_tribunal_order || arg_tenant_complained_to_government || arg_tenant_enforced_rights || arg_tribunal_order_in_force || arg_retaliatory_action)\ntheorem candidate_prohibited_fixed_term_end_notice_has_true_case : candidate_prohibited_fixed_term_end_notice false false false false true = true := by decide\ntheorem candidate_prohibited_fixed_term_end_notice_has_false_case : candidate_prohibited_fixed_term_end_notice false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "292": {
+      "binding": {
+        "section": "292",
+        "text_sha256": "1a5ba13e9e0549197bab520b4f185bfb604f5e870180b9592acdb08fa9e395e7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2141.01,
+            "prompt_sha256": "d531240f3c08f2301bd6ef9f775641971b12c388a5adf71ceaa8e6213d39d4b7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 598,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 130754616
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the notice to leave for end of short tenancy (moveable dwelling) has been provided at least 2 days before the period mentioned in subsection (2) ends",
+        "inputs": [
+          "period_ends",
+          "notice_sent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "period_ends",
+              "value": true
+            },
+            {
+              "input": "notice_sent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L16, L17",
+        "limitations": [
+          "the exact date of the period mentioned in subsection (2) is not modeled",
+          "the method of notice delivery is not modeled",
+          "the consequences of not giving notice are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "period_ends"
+          },
+          {
+            "var": "notice_sent"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 856,
+        "end": 1002,
+        "sha256": "377321cad9c9544fee601d9f06e117144c8367b2a803f078a345e83cc3adc720",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_period_ends arg_notice_sent : Bool) : Bool :=\n  (arg_period_ends && arg_notice_sent)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

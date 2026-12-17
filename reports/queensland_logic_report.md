@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules within 266 pinned section boundaries across two Acts. The boundaries
+rules within 279 pinned section boundaries across two Acts. The boundaries
 do not establish complete formalisation of each section. These are separate
 from the Commonwealth heading totals.
 
@@ -364,3 +364,12 @@ some assignments. Section 277's notice flag cannot establish a separate
 written agreement. The section 278 comparison assumes acceptance of the
 full rent amount and a rent-related notice where indicated. These are
 draft discrepancies, not established conflicts between provisions.
+
+## Further notices to leave
+
+The [notice-ground comparisons](qld_notice_grounds_comparisons.json) cover
+eleven drafts under restricted findings. Sections 290A, 290D and 290G differ
+on some assignments. Section 289 failed candidate validation and section 292
+lacks a timing input. The comparison for section 290A assumes a qualifying
+lessor and reasonable belief about the specified conduct.
+These differences concern draft encodings.

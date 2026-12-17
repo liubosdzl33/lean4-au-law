@@ -74,23 +74,40 @@ DUTY_JOBS = {
 }
 
 
+PROVISION_JOBS = {
+    "64": "When does subsection 64(1A)(b) require written consent for an alteration? Use short inputs.",
+    "65": "What conditions must premises meet on the agreed occupation day under section 65(1)?",
+    "65A": "When may the renter request urgent repairs under section 65A(2)?",
+    "65B": "When is advertising permitted under section 65B? Focus on reasonable belief.",
+    "65C": "Who must keep sufficient records under section 65C(1)?",
+    "65D": "When must the provider produce records under section 65D?",
+    "65E": "When must advertising records be kept under section 65E(1)?",
+    "65F": "When must a provider or agent produce records under section 65F?",
+    "66": "When must the provider give the rights and duties statement under section 66(1)?",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties"), default="interpretation")
+    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties", "provision"), default="interpretation")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true", help="verify recorded candidates without model calls")
+    parser.add_argument("--retry-failed", action="store_true", help="retry failed drafts, retaining prior attempts")
     args = parser.parse_args()
-    if args.source in ("tenancies", "rent-orders", "utilities", "duties"):
+    import shutil
+    if not shutil.which("lean"):
+        parser.error("lean is required on PATH; add ~/.elan/bin")
+    if args.source in ("tenancies", "rent-orders", "utilities", "duties", "provision"):
         from tools.verify_victoria_tenancies import KEY, PINS as TENANCY_PINS, evidence, section_texts as tenancy_texts
         source, payload = read_source(key=KEY)
         if evidence(source, payload) != json.loads(TENANCY_PINS.read_text()):
             raise ValueError("tenancy section fingerprints differ")
         sections = tenancy_texts(payload)
         jobs = {"tenancies": TENANCY_JOBS, "rent-orders": RENT_ORDER_JOBS, "utilities": UTILITY_JOBS,
-                "duties": DUTY_JOBS}[args.source]
+                "duties": DUTY_JOBS, "provision": PROVISION_JOBS}[args.source]
         default_report = {"tenancies": "vic_tenancies_drafts.json", "rent-orders": "vic_rent_orders_drafts.json",
-                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json"}[args.source]
+                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json", "provision": "vic_provision_drafts.json"}[args.source]
         args.output = args.output or ROOT / "reports" / default_report
     else:
         source, payload = read_source()
@@ -120,10 +137,11 @@ def main() -> None:
                     raise ValueError(f"candidate differs: {section}")
                 if args.check and check_lean(lean)["exit_code"]:
                     raise ValueError(f"Lean check failed: {section}")
-            continue
+            if existing["status"] == "unreviewed" or not args.retry_failed or args.check:
+                continue
         if args.check:
             raise ValueError(f"missing draft: {section}")
-        attempts = []
+        attempts = list(existing["attempts"]) if existing else []
         draft = {"binding": binding, "status": "failed", "attempts": attempts}
         lock = acquire_model_workload_lock()
         try:

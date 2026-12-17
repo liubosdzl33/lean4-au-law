@@ -1,0 +1,135 @@
+{
+  "model_sha256": "bd09dc9f106c8dc284649e3ca32c158183310c35b3315288cb698be08f6f355b",
+  "pins_sha256": "c7b108eeb2d3b3e3d6d4acef6a880291a543adcbd8366879ed19404fdf6fb4e1",
+  "scope": "Finite supplied findings. Overlaps do not establish legal contradictions.",
+  "checks": [
+    {
+      "name": "fixture-consent",
+      "expected": "disjoint",
+      "assignments": 16,
+      "overlaps": 0,
+      "witnesses": []
+    },
+    {
+      "name": "prescribed-fixture-ambiguity",
+      "expected": "overlap",
+      "assignments": 4,
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "fixture": true,
+          "prescribed": true
+        }
+      ]
+    },
+    {
+      "name": "assessed-alteration",
+      "expected": "disjoint",
+      "assignments": 32,
+      "overlaps": 0,
+      "witnesses": []
+    },
+    {
+      "name": "other-refusal-grounds",
+      "expected": "overlap",
+      "assignments": 8,
+      "overlaps": 3,
+      "witnesses": [
+        {
+          "health": true,
+          "notice": false,
+          "significant": true
+        },
+        {
+          "health": true,
+          "notice": true,
+          "significant": false
+        },
+        {
+          "health": true,
+          "notice": true,
+          "significant": true
+        }
+      ]
+    },
+    {
+      "name": "unreasonable-refusal",
+      "expected": "disjoint",
+      "assignments": 4,
+      "overlaps": 0,
+      "witnesses": []
+    },
+    {
+      "name": "restoration-alternatives",
+      "expected": "disjoint",
+      "assignments": 32,
+      "overlaps": 0,
+      "witnesses": []
+    },
+    {
+      "name": "bond-exceptions",
+      "expected": "disjoint",
+      "assignments": 16,
+      "overlaps": 0,
+      "witnesses": []
+    },
+    {
+      "name": "bond-threshold",
+      "expected": "disjoint",
+      "assignments": 4,
+      "overlaps": 0,
+      "witnesses": []
+    },
+    {
+      "name": "tribunal-route",
+      "expected": "disjoint",
+      "assignments": 4,
+      "overlaps": 0,
+      "witnesses": []
+    },
+    {
+      "name": "entry-delay",
+      "expected": "disjoint",
+      "assignments": 8,
+      "overlaps": 0,
+      "witnesses": []
+    },
+    {
+      "name": "belief-vs-actual",
+      "expected": "overlap",
+      "assignments": 8,
+      "overlaps": 3,
+      "witnesses": [
+        {
+          "actor": false,
+          "belief": false,
+          "compliant": false
+        },
+        {
+          "actor": false,
+          "belief": true,
+          "compliant": false
+        },
+        {
+          "actor": true,
+          "belief": true,
+          "compliant": false
+        }
+      ]
+    },
+    {
+      "name": "production-trigger",
+      "expected": "disjoint",
+      "assignments": 16,
+      "overlaps": 0,
+      "witnesses": []
+    },
+    {
+      "name": "agent-authority",
+      "expected": "disjoint",
+      "assignments": 256,
+      "overlaps": 0,
+      "witnesses": []
+    }
+  ]
+}

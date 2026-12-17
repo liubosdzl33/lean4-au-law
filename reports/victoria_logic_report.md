@@ -75,3 +75,31 @@ Section 63A's draft reverses the reasonableness exception. The section 63
 draft also introduces a separate responsibility finding. These differences
 concern the drafts under the recorded assumptions. They do not establish
 conflicts in the legislation.
+
+
+## Modifications and provision of premises
+
+The [premises model](../LeanAuLaw/Victoria/ResidentialTenancyProvision.lean)
+covers selected rules in sections 64–66. The
+[13 interaction checks](vic_provision_checks.json) compare finite supplied
+findings against Lean. They distinguish reasonable belief at advertising
+from actual minimum-standard compliance at occupation. Both can differ
+without a contradiction. They also identify cases where the non-exhaustive
+refusal grounds in section 64(1C) coexist with a category protected against
+unreasonable refusal by section 64(1B). The reasonableness finding and the
+section 64(1D) exception require separate assessment.
+
+The wording of section 64(1) permits prescribed modifications without
+consent, while section 64(1A)(a) separately refers to any fixtures requiring
+written consent. The fixture screen follows the latter wording. Whether a
+particular prescribed modification is also a fixture needs review against
+the regulations and the applicable interpretation.
+
+
+Eight local drafts were compared. Section 64 failed validation and remains
+uncompared. The batch recorded 14 attempts, of which one interrupted call has
+no persisted usage. The other attempts used 24,641 prompt tokens and 5,538
+generated tokens in 77.56 seconds of model-call time. Section 65D's draft
+conflates the production trigger with manner and timing, and section 65F omits
+the records condition. Section 66's draft combines provider status with
+compliance conditions. The comparison report records the assumptions.

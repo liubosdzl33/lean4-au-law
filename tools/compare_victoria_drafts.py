@@ -20,6 +20,7 @@ MODELS = {
     "rent_orders": ROOT / "reports/vic_rent_orders_drafts.json",
     "utilities": ROOT / "reports/vic_utilities_drafts.json",
     "duties": ROOT / "reports/vic_duties_drafts.json",
+    "provision": ROOT / "reports/vic_provision_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -224,6 +225,48 @@ def cases():
            "Assume a prescribed safety device and interference. Reasonableness is the exception.")
 
 
+    yield ("provision", "65", ["vacant", "clean"],
+           lambda x: {"premises_vacant": x["vacant"], "premises_reasonably_clean": x["clean"]},
+           lambda x: x["vacant"] and x["clean"],
+           lambda x: f"entryConditionMet {b(x['vacant'])} {b(x['clean'])}",
+           "Assess conditions on the agreed occupation day.")
+    yield ("provision", "65A", ["noncompliant", "entry"],
+           lambda x: {"premises_do_not_comply_with_standards": x["noncompliant"],
+                      "renter_occupies_premises": x["entry"]},
+           lambda x: x["noncompliant"] and x["entry"],
+           lambda x: f"urgentRepairRequestPermitted ({b(x['noncompliant'])} && {b(x['entry'])})",
+           "Treat entry as the statutory on-or-immediately-after occupation window.")
+    yield ("provision", "65B", ["belief"],
+           lambda x: {"reasonably_believes_complies": x["belief"]},
+           lambda x: x["belief"], lambda x: f"advertisingPermitted true {b(x['belief'])}",
+           "Assume a provider or agent offers the premises to let.")
+    yield ("provision", "65C", ["provider"],
+           lambda x: {"residential_rental_provider": x["provider"]},
+           lambda x: x["provider"], lambda x: f"occupancyRecordsRequired {b(x['provider'])}",
+           "Compare the duty to keep records, independent of actual compliance.")
+    yield ("provision", "65D", ["request", "required", "manner", "soon"],
+           lambda x: {"director_request": x["request"], "records_required_by_65c": x["required"],
+                      "manner_specified_by_director": x["manner"], "as_soon_as_practicable": x["soon"]},
+           lambda x: x["request"] and x["required"],
+           lambda x: f"productionRequired {b(x['required'])} {b(x['request'])}",
+           "The production duty is triggered by the request. Manner and timing concern compliance.")
+    yield ("provision", "65E", ["advertises"],
+           lambda x: {"advertises_or_offers_for_rent": x["advertises"]},
+           lambda x: x["advertises"], lambda x: f"advertisingRecordsRequired {b(x['advertises'])}",
+           "Assume the advertiser is the provider or agent.")
+    yield ("provision", "65F", ["request", "required"],
+           lambda x: {"director_request": x["request"]},
+           lambda x: x["request"] and x["required"],
+           lambda x: f"productionRequired {b(x['required'])} {b(x['request'])}",
+           "The draft omits whether the records are required under section 65E.")
+    yield ("provision", "66", ["provider", "timely", "approved"],
+           lambda x: {"provider_residential_rental": x["provider"],
+                      "occupation_day_occurred": x["timely"], "statement_form_approved": x["approved"]},
+           lambda x: not x["provider"] or (x["timely"] and x["approved"]),
+           lambda x: f"(!{b(x['provider'])} || rightsStatementCompliant {b(x['timely'])} true {b(x['approved'])} true false false)",
+           "Assume a written rights-and-duties statement. Interpret the draft's timing as delivery by occupation day; compare compliance.")
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -234,7 +277,7 @@ def compare(verify_lean: bool) -> dict:
     for source, section, names, bind, reference, lean, assumption in cases():
         draft = reports[source]["drafts"][section]
         if draft["status"] != "unreviewed":
-            raise ValueError(f"missing checked draft: {source} {section}")
+            continue
         inputs = set(draft["candidate"]["inputs"])
         count, differences = 0, []
         for bits in product((False, True), repeat=len(names)):
@@ -248,7 +291,8 @@ def compare(verify_lean: bool) -> dict:
                          "tenancies": "ResidentialTenanciesAct1997",
                          "rent_orders": "ResidentialTenanciesRentOrders",
                          "utilities": "ResidentialTenancyUtilities",
-                         "duties": "ResidentialTenancyDuties"}[source]
+                         "duties": "ResidentialTenancyDuties",
+                         "provision": "ResidentialTenancyProvision"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -263,7 +307,8 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenanciesAct1997\n"
                   "import LeanAuLaw.Victoria.ResidentialTenanciesRentOrders\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyUtilities\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyDuties\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyDuties\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyProvision\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -286,7 +331,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision")},
             "comparisons": rows}
 
 

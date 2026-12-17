@@ -1,0 +1,662 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "64": "When does subsection 64(1A)(b) require written consent for an alteration? Use short inputs.",
+      "65": "What conditions must premises meet on the agreed occupation day under section 65(1)?",
+      "65A": "When may the renter request urgent repairs under section 65A(2)?",
+      "65B": "When is advertising permitted under section 65B? Focus on reasonable belief.",
+      "65C": "Who must keep sufficient records under section 65C(1)?",
+      "65D": "When must the provider produce records under section 65D?",
+      "65E": "When must advertising records be kept under section 65E(1)?",
+      "65F": "When must a provider or agent produce records under section 65F?",
+      "66": "When must the provider give the rights and duties statement under section 66(1)?"
+    }
+  },
+  "drafts": {
+    "64": {
+      "binding": {
+        "section": "64",
+        "text_sha256": "d455b3bc36dd3725498e6b94acb09a57a16eeea0ec1cc56bf530017d17ae1a61"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3370.8,
+            "prompt_sha256": "63acc66e75bf15da00ae29f5a7f054e2bf938f1939d46f7c39e370c6ed8bed4e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 3220,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 230,
+            "load_duration_ns": 131007425
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 14091.6,
+            "prompt_sha256": "e20d62eb21d80a62bab1ec1d14a5647f0ad13ea5c286aa2e6aae5e0f2206b18d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 3237,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 137143751
+          },
+          "error": "candidate fields do not match the schema"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 13149.11,
+            "prompt_sha256": "41196689cbf11e58f46519af7ed822d4d3812afef0e77f81d5a93c633f335ce1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 3237,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 138618443
+          },
+          "error": "candidate fields do not match the schema"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2718.62,
+            "prompt_sha256": "63acc66e75bf15da00ae29f5a7f054e2bf938f1939d46f7c39e370c6ed8bed4e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 3220,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 230,
+            "load_duration_ns": 137722916
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 13722.09,
+            "prompt_sha256": "e20d62eb21d80a62bab1ec1d14a5647f0ad13ea5c286aa2e6aae5e0f2206b18d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 3237,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 140020322
+          },
+          "error": "candidate fields do not match the schema"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 12692.38,
+            "prompt_sha256": "41196689cbf11e58f46519af7ed822d4d3812afef0e77f81d5a93c633f335ce1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 3237,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 138126876
+          },
+          "error": "candidate fields do not match the schema"
+        }
+      ]
+    },
+    "65": {
+      "binding": {
+        "section": "65",
+        "text_sha256": "685cd30b73b667ef57cfe63ea5d4596401f4ef2028200eba4bc4d725e4a5160a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "error": "Interrupted after model response because lean was missing from PATH; usage was not persisted."
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2135.14,
+            "prompt_sha256": "ecb36348fe9c11c934b022c115702d6720933bb56506f2257608b3cf8f78eb93",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 855,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 137965808
+          }
+        }
+      ],
+      "candidate": {
+        "name": "premises_vacant_and_clean",
+        "meaning": "true means the premises are vacant and in a reasonably clean condition on the agreed occupation day",
+        "inputs": [
+          "premises_vacant",
+          "premises_reasonably_clean"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_vacant",
+              "value": true
+            },
+            {
+              "input": "premises_reasonably_clean",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10, L11",
+        "limitations": [
+          "reasonably clean is not defined in the text",
+          "vacant is not explicitly defined in the text",
+          "no guidance on what constitutes a reasonably clean condition"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "premises_vacant"
+          },
+          {
+            "var": "premises_reasonably_clean"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 694,
+        "end": 867,
+        "sha256": "476f5af5d2c16bea9a4aa0f660f195cf3c159493682e1d930c5e1fd328a4b31c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_premises_vacant_and_clean (arg_premises_vacant arg_premises_reasonably_clean : Bool) : Bool :=\n  (arg_premises_vacant && arg_premises_reasonably_clean)\ntheorem candidate_premises_vacant_and_clean_has_true_case : candidate_premises_vacant_and_clean true true = true := by decide\ntheorem candidate_premises_vacant_and_clean_has_false_case : candidate_premises_vacant_and_clean false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "65A": {
+      "binding": {
+        "section": "65A",
+        "text_sha256": "dbba77e64a26c79c6837f823e292a6412d2e411600b89844bb98b42e097baa6c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2573.39,
+            "prompt_sha256": "b99482ef28c4f7ed08e286ab4e696e77265e32bcdda58388ab9ba28dad8f93c4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 628,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 231,
+            "load_duration_ns": 129737126
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_request_urgent_repairs",
+        "meaning": "true means the renter is entitled to request urgent repairs under section 65A(2) of the Residential Tenancies Act 1997",
+        "inputs": [
+          "premises_do_not_comply_with_standards",
+          "renter_occupies_premises"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_do_not_comply_with_standards",
+              "value": true
+            },
+            {
+              "input": "renter_occupies_premises",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L17, L18, L19, L20, L21",
+        "limitations": [
+          "does not model the definition of 'rental minimum standards'",
+          "does not model the definition of 'urgent repairs'",
+          "does not model the procedural requirements for issuing the request",
+          "does not model the time limits for issuing the request"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "premises_do_not_comply_with_standards"
+          },
+          {
+            "var": "renter_occupies_premises"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 900,
+        "end": 1257,
+        "sha256": "59d8f319a3943e6d4dcd7b7229fcdbf2cd57c598d86be897a7cb20963d14409d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L17",
+          "L18",
+          "L19",
+          "L20",
+          "L21"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_request_urgent_repairs (arg_premises_do_not_comply_with_standards arg_renter_occupies_premises : Bool) : Bool :=\n  (arg_premises_do_not_comply_with_standards && arg_renter_occupies_premises)\ntheorem candidate_may_request_urgent_repairs_has_true_case : candidate_may_request_urgent_repairs true true = true := by decide\ntheorem candidate_may_request_urgent_repairs_has_false_case : candidate_may_request_urgent_repairs false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "65B": {
+      "binding": {
+        "section": "65B",
+        "text_sha256": "e1b1ca52a95be7f4b7f39718048b778d828cf84c702ea88283ee22e8db01908b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1884.18,
+            "prompt_sha256": "e3e5102f37be66d62222ffa7a7fb81ce5cce33ee916493449dccbd07eb321b42",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 516,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 128247488
+          }
+        }
+      ],
+      "candidate": {
+        "name": "advertising_permitted",
+        "meaning": "true means the residential rental provider or the provider's agent reasonably believes the premises comply with the rental minimum standards at the time of advertising",
+        "inputs": [
+          "reasonably_believes_complies"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonably_believes_complies",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "the reasonableness of the belief is not explicitly modeled",
+          "the definition of 'rental minimum standards' is not modeled",
+          "the distinction between 'reasonably believes' and 'knows' is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "reasonably_believes_complies"
+      },
+      "evidence": {
+        "start": 507,
+        "end": 581,
+        "sha256": "5d59da7f71146f80838a4e24af1e14633b2137fd6a14ecc6d410bce4717db482",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_advertising_permitted (arg_reasonably_believes_complies : Bool) : Bool :=\n  arg_reasonably_believes_complies\ntheorem candidate_advertising_permitted_has_true_case : candidate_advertising_permitted true = true := by decide\ntheorem candidate_advertising_permitted_has_false_case : candidate_advertising_permitted false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "65C": {
+      "binding": {
+        "section": "65C",
+        "text_sha256": "c9c7de7294931dc5035df567623c4f04980dd77fca63a98bf35533046f0be5f2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1805.08,
+            "prompt_sha256": "589d5af20d88a20eef51216df6366a3e9ece9f12597a5150e6f08f5a773892f4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 425,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 145,
+            "load_duration_ns": 127549142
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_keep_sufficient_records",
+        "meaning": "true means the residential rental provider is required to maintain records sufficient to show compliance with section 65A",
+        "inputs": [
+          "residential_rental_provider"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "residential_rental_provider",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model what constitutes 'sufficient records'",
+          "does not model the content of the guidance under subsection (2)",
+          "does not model the publication requirements in subsection (3)"
+        ]
+      },
+      "formula": {
+        "var": "residential_rental_provider"
+      },
+      "evidence": {
+        "start": 310,
+        "end": 367,
+        "sha256": "38955710aceb3ccaee77c4d07056d4562b4b7e82c7f4ea0058e589a8fade251e",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_keep_sufficient_records (arg_residential_rental_provider : Bool) : Bool :=\n  arg_residential_rental_provider\ntheorem candidate_must_keep_sufficient_records_has_true_case : candidate_must_keep_sufficient_records true = true := by decide\ntheorem candidate_must_keep_sufficient_records_has_false_case : candidate_must_keep_sufficient_records false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "65D": {
+      "binding": {
+        "section": "65D",
+        "text_sha256": "7d0451604b499b42e962cc6d813a1e548e1d79a38d313624ee7c4f0345604a4c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3068.99,
+            "prompt_sha256": "22908badbfd6c714dce831b9912ae069e47c85379d296387d0c05f5531c077f1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 421,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 243,
+            "load_duration_ns": 125910376
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_produce_records",
+        "meaning": "true means the provider is required to produce records as requested by the Director under section 65D",
+        "inputs": [
+          "director_request",
+          "records_required_by_65c",
+          "manner_specified_by_director",
+          "as_soon_as_practicable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "director_request",
+              "value": true
+            },
+            {
+              "input": "records_required_by_65c",
+              "value": true
+            },
+            {
+              "input": "manner_specified_by_director",
+              "value": true
+            },
+            {
+              "input": "as_soon_as_practicable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7, L8",
+        "limitations": [
+          "does not model the definition of 'relevant records'",
+          "does not model the exact nature of the 'manner specified by the Director'",
+          "does not model the legal consequences beyond penalty units",
+          "does not model the context of 'as soon as practicable'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "director_request"
+          },
+          {
+            "var": "records_required_by_65c"
+          },
+          {
+            "var": "manner_specified_by_director"
+          },
+          {
+            "var": "as_soon_as_practicable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 310,
+        "end": 551,
+        "sha256": "77ed3371db6285096af22da7eb4cadccbe0872f9a2476c8a38fefb04df94eecd",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_produce_records (arg_director_request arg_records_required_by_65c arg_manner_specified_by_director arg_as_soon_as_practicable : Bool) : Bool :=\n  (arg_director_request && arg_records_required_by_65c && arg_manner_specified_by_director && arg_as_soon_as_practicable)\ntheorem candidate_must_produce_records_has_true_case : candidate_must_produce_records true true true true = true := by decide\ntheorem candidate_must_produce_records_has_false_case : candidate_must_produce_records false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "65E": {
+      "binding": {
+        "section": "65E",
+        "text_sha256": "3b69c96a3a3a159487756b33dc4ae4ba43dfa93a95bc515f2f2405eaa49a9428"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1928.54,
+            "prompt_sha256": "6df1d15a5c11934808bbff455023a24169f3eeccaf186492e8d63e6830cc5789",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 537,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 128180681
+          }
+        }
+      ],
+      "candidate": {
+        "name": "records_must_be_kept",
+        "meaning": "true means the provider or agent must keep records sufficient to demonstrate compliance with section 65B",
+        "inputs": [
+          "advertises_or_offers_for_rent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "advertises_or_offers_for_rent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L7, L8, L9",
+        "limitations": [
+          "what constitutes 'sufficient records' is not modeled",
+          "the role of the Director in publishing guidance is not modeled",
+          "the requirement to publish in Government Gazette and Internet site is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "advertises_or_offers_for_rent"
+      },
+      "evidence": {
+        "start": 310,
+        "end": 574,
+        "sha256": "47526bc6fc69c34e00ea7a26e5ea00589a8c1f605b03d4b6ea58c17b6ec7dbc0",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_records_must_be_kept (arg_advertises_or_offers_for_rent : Bool) : Bool :=\n  arg_advertises_or_offers_for_rent\ntheorem candidate_records_must_be_kept_has_true_case : candidate_records_must_be_kept true = true := by decide\ntheorem candidate_records_must_be_kept_has_false_case : candidate_records_must_be_kept false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "65F": {
+      "binding": {
+        "section": "65F",
+        "text_sha256": "4ecd70479414a9e316dc3708400cd051723d45f38b33e81bdb51dceb793406c1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1761.16,
+            "prompt_sha256": "4597b37291f6f0fd766c13bbbc63a06d6367938e13a2ce5eb56d403611223892",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 429,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 148,
+            "load_duration_ns": 131219605
+          }
+        }
+      ],
+      "candidate": {
+        "name": "produce_records_on_request",
+        "meaning": "true means the Director has requested records and the provider or agent must produce them as soon as practicable",
+        "inputs": [
+          "director_request"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "director_request",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L8",
+        "limitations": [
+          "does not model the specific records required (referenced in s 65E)",
+          "does not model the penalty units for non-compliance",
+          "does not model the timing mechanism for 'as soon as practicable'"
+        ]
+      },
+      "formula": {
+        "var": "director_request"
+      },
+      "evidence": {
+        "start": 163,
+        "end": 478,
+        "sha256": "a741ebf2ec16120259d0d726036f0afc05234aa42047c379b4b9f5ef4eee7716",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_produce_records_on_request (arg_director_request : Bool) : Bool :=\n  arg_director_request\ntheorem candidate_produce_records_on_request_has_true_case : candidate_produce_records_on_request true = true := by decide\ntheorem candidate_produce_records_on_request_has_false_case : candidate_produce_records_on_request false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "66": {
+      "binding": {
+        "section": "66",
+        "text_sha256": "f0dc277028993664c5fd5712c75155e63118be2946edf15e7523749e1b373fc6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2658.24,
+            "prompt_sha256": "7129d2b3de0236bb7a3a813cd70e1c0d5184148d10e5b1a1c75f5df04ff8b6fd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1442,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 210,
+            "load_duration_ns": 136014605
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_give_rights_duties_statement",
+        "meaning": "true means the provider must give the rights and duties statement under section 66(1) on or before the occupation day",
+        "inputs": [
+          "provider_residential_rental",
+          "occupation_day_occurred",
+          "statement_form_approved"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provider_residential_rental",
+              "value": true
+            },
+            {
+              "input": "occupation_day_occurred",
+              "value": true
+            },
+            {
+              "input": "statement_form_approved",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L12, L13, L14",
+        "limitations": [
+          "does not model the definition of 'residential rental provider'",
+          "does not model the definition of 'occupation day'",
+          "does not model the form of the statement",
+          "does not model the approval process by the Director"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "provider_residential_rental"
+          },
+          {
+            "var": "occupation_day_occurred"
+          },
+          {
+            "var": "statement_form_approved"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 142,
+        "end": 661,
+        "sha256": "1e4859c2a3d1a44d3c8a5c2e1f17c7dc3340a22dd47358902698de3f6e8c4de5",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_give_rights_duties_statement (arg_provider_residential_rental arg_occupation_day_occurred arg_statement_form_approved : Bool) : Bool :=\n  (arg_provider_residential_rental && arg_occupation_day_occurred && arg_statement_form_approved)\ntheorem candidate_must_give_rights_duties_statement_has_true_case : candidate_must_give_rights_duties_statement true true true = true := by decide\ntheorem candidate_must_give_rights_duties_statement_has_false_case : candidate_must_give_rights_duties_statement false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

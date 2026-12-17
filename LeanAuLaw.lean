@@ -315,3 +315,5 @@ import LeanAuLaw.Victoria.ResidentialTenanciesRentOrders
 import LeanAuLaw.Victoria.ResidentialTenancyUtilities
 
 import LeanAuLaw.Victoria.ResidentialTenancyDuties
+
+import LeanAuLaw.Victoria.ResidentialTenancyProvision

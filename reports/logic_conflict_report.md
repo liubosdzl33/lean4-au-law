@@ -4587,3 +4587,18 @@ was left unbound because the draft lacks the section 91W order trigger.
 Nine local draft records used 12,462 prompt and 2,500 generated tokens across
 10 recorded attempts. These are draft discrepancies and supplied-finding
 checks. They do not establish conflicts in the legislation.
+
+## Victorian SDA residency agreements
+
+The [SDA checks](vic_sda_checks.json) cover 194 finite assignments for
+sections 91YA–91YB. They distinguish alternative grounds, the stay pending
+determination, and the additional conditions for an SDA agreement order.
+
+Both [local draft comparisons](vic_draft_comparisons.json) found differences
+on the grounds screen. The drafts require coercion or deception, missing
+information and missing explanation together. The source provides alternative
+grounds, with the explanation ground conditional on a statement being given.
+The comparison assumes an eligible resident and valid application and ignores
+explanation where no statement was given. It does not establish a conflict
+in the legislation. Two local drafts used 3,020 prompt tokens and 444 generated
+tokens across two recorded attempts.

@@ -1,0 +1,177 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "91YA": "When may an SDA resident apply under section 91YA(1)?",
+      "91YB": "When may the Tribunal make an order under section 91YB(1)(b)?"
+    }
+  },
+  "drafts": {
+    "91YA": {
+      "binding": {
+        "section": "91YA",
+        "text_sha256": "d4912202aec975d9bf1f8e0fee29ce7d9a9625bbed77003951f1c6dfc17238a5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2516.4,
+            "prompt_sha256": "781e30cbbc7f26f041a1d1f783c7911654d8a5325176ab94650ddd8a55d9f428",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1556,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 126508846
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_91ya1",
+        "meaning": "true means the SDA resident may apply under section 91YA(1) based on the specified grounds",
+        "inputs": [
+          "coerced_or_deceived",
+          "no_info_statement",
+          "no_explanation_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "coerced_or_deceived",
+              "value": true
+            },
+            {
+              "input": "no_info_statement",
+              "value": true
+            },
+            {
+              "input": "no_explanation_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L41, L42, L43",
+        "limitations": [
+          "does not model the Tribunal's discretion in determining the application",
+          "does not model the requirement for the application to be made without consent",
+          "does not model the procedural timelines for hearing the application"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "coerced_or_deceived"
+          },
+          {
+            "var": "no_info_statement"
+          },
+          {
+            "var": "no_explanation_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1990,
+        "end": 2122,
+        "sha256": "eb4ea26c6675bcda5aa5229803fde5021c943be9eb6443199f1637dbe48944c1",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L41",
+          "L42",
+          "L43"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_91ya1 (arg_coerced_or_deceived arg_no_info_statement arg_no_explanation_given : Bool) : Bool :=\n  (arg_coerced_or_deceived && arg_no_info_statement && arg_no_explanation_given)\ntheorem candidate_may_apply_91ya1_has_true_case : candidate_may_apply_91ya1 true true true = true := by decide\ntheorem candidate_may_apply_91ya1_has_false_case : candidate_may_apply_91ya1 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91YB": {
+      "binding": {
+        "section": "91YB",
+        "text_sha256": "bc0a7a232fa100d80f8ffbd19f2ba08fab1300a43adfbc4097383e37e3f879be"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3027.39,
+            "prompt_sha256": "6a1513873fdc7c26d328ebc7dbc9944c0aa6df0eba6af5a4489256a85b401aef",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 245,
+            "load_duration_ns": 128400490
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_tribunal_make_order_under_91yb_1_b",
+        "meaning": "the tribunal may make an order under section 91YB(1)(b) if the condition in subsection (1)(b) is satisfied",
+        "inputs": [
+          "sdar_resident_coerced_or_deceived",
+          "sdar_resident_no_info_statement",
+          "sdar_resident_no_explanation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "sdar_resident_coerced_or_deceived",
+              "value": true
+            },
+            {
+              "input": "sdar_resident_no_info_statement",
+              "value": true
+            },
+            {
+              "input": "sdar_resident_no_explanation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "does not model the application under section 91YA(1)",
+          "does not model the Tribunal's satisfaction",
+          "does not model the requirement to terminate the agreement",
+          "does not model the requirement to enter into a new agreement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "sdar_resident_coerced_or_deceived"
+          },
+          {
+            "var": "sdar_resident_no_info_statement"
+          },
+          {
+            "var": "sdar_resident_no_explanation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 558,
+        "end": 728,
+        "sha256": "2af54abe6a34d9a32d09bccd3e46f8521c0eb48004e927ec77d0a076077475e4",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_tribunal_make_order_under_91yb_1_b (arg_sdar_resident_coerced_or_deceived arg_sdar_resident_no_info_statement arg_sdar_resident_no_explanation : Bool) : Bool :=\n  (arg_sdar_resident_coerced_or_deceived && arg_sdar_resident_no_info_statement && arg_sdar_resident_no_explanation)\ntheorem candidate_may_tribunal_make_order_under_91yb_1_b_has_true_case : candidate_may_tribunal_make_order_under_91yb_1_b true true true = true := by decide\ntheorem candidate_may_tribunal_make_order_under_91yb_1_b_has_false_case : candidate_may_tribunal_make_order_under_91yb_1_b false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

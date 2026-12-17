@@ -57,6 +57,11 @@ def read_source(download: bool = False, key: str = "vic-interpretation-of-legisl
 def extract_sections(payload: bytes, headings: dict[str, str], pairs: list[tuple[str, str]]) -> dict[str, str]:
     text = subprocess.run(["pdftotext", "-layout", "-", "-"], input=payload,
                           capture_output=True, check=True).stdout.decode()
+    # Authorised PDFs may reproduce provisions in historical endnotes.
+    # Only match headings in the enacted body before the endnotes.
+    endnotes = re.search(r"^[ \t]*Endnotes[ \t]*$", text, re.M)
+    if endnotes:
+        text = text[:endnotes.start()]
     starts = {}
     for number, title in headings.items():
         pattern = rf"^[ \t]*(?:S\.[ \t]*{number}[ \t]+)?{number}[ \t]+{re.escape(title)}[^\n]*"

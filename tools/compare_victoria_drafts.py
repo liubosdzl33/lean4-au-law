@@ -32,6 +32,7 @@ MODELS = {
     "entry_remedies": ROOT / "reports/vic_entry_remedies_drafts.json",
     "termination": ROOT / "reports/vic_termination_drafts.json",
     "creation_protection": ROOT / "reports/vic_creation_protection_drafts.json",
+    "sda": ROOT / "reports/vic_sda_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -660,6 +661,24 @@ def cases():
            lambda x: f"!personalCrossExaminationAllowed {b(x['subjected'] or x['protected'])} true false false false",
            "Compare permission without leave in a relevant proceeding by the person against whom protection applies.")
 
+    for section, keys in (
+        ("91YA", ("coerced_or_deceived", "no_info_statement", "no_explanation_given")),
+        ("91YB", ("sdar_resident_coerced_or_deceived", "sdar_resident_no_info_statement", "sdar_resident_no_explanation")),
+    ):
+        def bind_sda(x, keys=keys):
+            return dict(zip(keys, (x["coercion"], not x["given"], not (x["given"] and x["explained"])), strict=True))
+        def sda_reference(x):
+            return x["coercion"] or not x["given"] or (x["given"] and not x["explained"])
+        def sda_ground_expr(x):
+            return f"sdaGround {b(x['coercion'])} {b(not x['given'])} {b(x['given'])} {b(x['given'] and x['explained'])}"
+        def sda_lean(x, section=section):
+            ground = sda_ground_expr(x)
+            if section == "91YA":
+                return f"applicationAvailable true true true false ({ground})"
+            return f"orderAvailable .terminate true ({ground}) false false"
+        yield ("sda", section, ["coercion", "given", "explained"], bind_sda, sda_reference, sda_lean,
+               "Assume an eligible resident and valid application. Compare grounds only, with statement receipt and explanation under sections 498D–498E supplied.")
+
 
 UNBOUND = {
     ("creation_protection", "91X"): "Draft inputs do not represent the making of a section 91W order, the statutory trigger.",
@@ -698,7 +717,7 @@ def compare(verify_lean: bool) -> dict:
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
                          "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry",
                          "entry_remedies": "ResidentialTenancyEntryRemedies",
-                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection"}[source]
+                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -726,6 +745,7 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyEntryRemedies\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyTermination\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyProtection\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancySda\n"
                   "open LeanAuLaw.Victoria.ResidentialTenancyCreation\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
@@ -752,7 +772,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda")},
             "comparisons": rows}
 
 

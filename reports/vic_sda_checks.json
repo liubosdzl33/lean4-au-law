@@ -1,0 +1,63 @@
+{
+  "model_sha256": "6c35f72e4cafe6231788d98be007d28c41c2e88569d664549be3d049507c9545",
+  "scope_pins_sha256": "dd7e95d0d9246d75c8b394682c64eb35eeb2d2f057fd784d1841b82c1b2242da",
+  "scope": "Sections 91YA\u201391YB. SDA status, authority, allegations and findings are supplied.",
+  "checks": [
+    {
+      "scenario": "explanation",
+      "assignments": 4
+    },
+    {
+      "scenario": "ground",
+      "assignments": 16
+    },
+    {
+      "scenario": "application",
+      "assignments": 32
+    },
+    {
+      "scenario": "proceeding-party",
+      "assignments": 16
+    },
+    {
+      "scenario": "stay",
+      "assignments": 4
+    },
+    {
+      "scenario": "dismissal",
+      "assignments": 2
+    },
+    {
+      "scenario": "date",
+      "assignments": 2
+    },
+    {
+      "scenario": "adjournment",
+      "assignments": 2
+    },
+    {
+      "scenario": "bond-or-revocation",
+      "assignments": 4
+    },
+    {
+      "scenario": "apportionment",
+      "assignments": 4
+    },
+    {
+      "scenario": "representative",
+      "assignments": 10
+    },
+    {
+      "scenario": "order-options",
+      "assignments": 48
+    },
+    {
+      "scenario": "directions",
+      "assignments": 48
+    },
+    {
+      "scenario": "hearing-deadline",
+      "assignments": 2
+    }
+  ]
+}

@@ -356,3 +356,22 @@ days, or determine liability. Section 91W orders remain discretionary.
 python3 tools/check_victoria_protection.py --check --verify-lean
 python3 -m tools.draft_victoria --source creation-protection --check
 ```
+
+## SDA residency applications
+
+Sections 91YA–91YB are modeled in
+[ResidentialTenancySda](../LeanAuLaw/Victoria/ResidentialTenancySda.lean).
+The screens cover application grounds and representatives, the stay pending
+determination, hearing deadlines, order options, and conditional directions
+and bond remedies. A new SDA agreement order requires all existing renters
+to be SDA residents and the SDA provider to be the rental provider.
+
+Findings about coercion, deception, receipt and explanation of information,
+and authority are supplied. The model does not decide those facts or prescribe
+an outcome. Sections 498D–498E compliance is supplied and remains outside
+this increment.
+
+```sh
+python3 tools/check_victoria_sda.py --check --verify-lean
+python3 -m tools.draft_victoria --source sda --check
+```

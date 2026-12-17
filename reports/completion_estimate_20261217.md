@@ -3,16 +3,21 @@
 ## Current answer
 
 At the observed local drafting pace, the first pass of the pinned 26-source
-queue has approximately **24 hours** left, assuming uninterrupted operation.
+queue has approximately **23.5 hours** left, assuming uninterrupted operation.
 This is an estimate for processing pending segments, including unsuccessful
 attempts. It excludes retries, semantic review, Lean modelling and legal
 validation. There is no defensible completion date for all Australian law.
 
 The [checkpoint estimate](segment_campaign_estimate.json), observed at
-10:22 AEDT, counted 28,054 expected segments, 8,637 unreviewed drafts,
-1,278 failures and 18,139 pending. Across 12.94 hours since the baseline,
-the net rate was approximately 753 segments per hour. The projection is
+11:24 AEDT, counted 28,054 expected segments, 9,203 unreviewed drafts,
+1,378 failures and 17,473 pending. Across 13.98 hours since the baseline,
+the net rate was approximately 745 segments per hour. The projection is
 sensitive to model availability, retries and segment complexity.
+
+A second equally fast GPU could bring this first-pass estimate to roughly
+12 hours if work is balanced. The [two-worker guide](../docs/SECOND_GPU_WORKER.md)
+and [allocation plan](second_gpu_plan.json) explain the handoff. The second
+GPU has not been connected or benchmarked.
 
 ## Review pace and illustrative scale
 
@@ -31,9 +36,9 @@ the drafting and review stages can overlap.
 
 ## Formalisation coverage
 
-The [coverage audit](formalization_gap.json) matches 3,535 source-bound rules
-to 981 of 23,111 extracted headings across 18 pinned sources, about 4%.
-The remaining 22,130 headings have no matching rule in this audit. A matching
+The [coverage audit](formalization_gap.json) matches 3,545 source-bound rules
+to 982 of 23,111 extracted headings across 18 pinned sources, about 4%.
+The remaining 22,129 headings have no matching rule in this audit. A matching
 rule may cover only part of a heading. The heading audit and the segment queue
 use different units and source sets.
 

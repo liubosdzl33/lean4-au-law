@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:19:30.315656+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "354",
+  "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments",
+  "extractor_version": 5,
+  "provision_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+  "focus": "4",
+  "focus_span": {
+    "start": 3813,
+    "end": 4426,
+    "sha256": "0b906875cb7c7c74bfd9a0d783c357fda0911d0226dfe4c5f193731b22d9e04b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the Commonwealth contractual arrangement chain definition in 354(4).",
+  "usage": {
+    "elapsed_ms": 2236.58,
+    "prompt_sha256": "113a6c4dd64d895a6713eb2edc81d5ab05770b21775b9ef90a907ea53059f002",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 438,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 203,
+    "load_duration_ns": 133903023
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2236.58,
+        "prompt_sha256": "113a6c4dd64d895a6713eb2edc81d5ab05770b21775b9ef90a907ea53059f002",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 438,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 133903023
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "commonwealth_contractual_arrangement_chain",
+    "meaning": "a chain or series of contractual arrangements where the terms and conditions of the first arrangement are fulfilled by a non-party and at least one party to the primary arrangement is a Commonwealth entity",
+    "inputs": [
+      "terms_fulfilled_by_non_party",
+      "at_least_one_commonwealth_entity_party"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "terms_fulfilled_by_non_party",
+          "value": true
+        },
+        {
+          "input": "at_least_one_commonwealth_entity_party",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4",
+    "limitations": [
+      "does not model the definition of 'Commonwealth entity' from section 335A",
+      "does not model the inclusion of 'deed, contract, undertaking or any other form of legally binding arrangement' from L6"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "terms_fulfilled_by_non_party"
+      },
+      {
+        "var": "at_least_one_commonwealth_entity_party"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3834,
+    "end": 4259,
+    "sha256": "44bf2358f2575ee537e6f6f587173c643537e2994933bd527c07b18fa59e5920"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

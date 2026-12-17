@@ -1,0 +1,41 @@
+{
+  "jobs": [
+    {
+      "name": "coverage-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "focus": "1",
+      "task": "Identify the current and proposed instrument coverage discrimination grounds in 354(1)."
+    },
+    {
+      "name": "coverage-2a",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "focus": "2A",
+      "task": "Identify all conditions for the 354(2A) current-coverage exception."
+    },
+    {
+      "name": "coverage-2b",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "focus": "2B",
+      "task": "Identify all conditions for the 354(2B) proposed-coverage exception."
+    },
+    {
+      "name": "coverage-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "focus": "3",
+      "task": "Identify the regulated business discrimination grounds under 354(3)."
+    },
+    {
+      "name": "coverage-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "focus": "4",
+      "task": "Identify the Commonwealth contractual arrangement chain definition in 354(4)."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

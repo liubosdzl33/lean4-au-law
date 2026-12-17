@@ -1,0 +1,122 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/instrument_coverage/coverage-1.json",
+      "reviewed_rule": "fw_coverage_current_ground",
+      "variables": [
+        "nes",
+        "instrument",
+        "agreement"
+      ],
+      "candidate_bindings": {
+        "employees_covered_ne": {
+          "var": "nes"
+        },
+        "proposed_employees_covered_ne": false,
+        "national_employment_standards": {
+          "var": "nes"
+        },
+        "proposed_national_employment_standards": false,
+        "workplace_instrument_type": {
+          "var": "instrument"
+        },
+        "proposed_workplace_instrument_type": false,
+        "enterprise_agreement_cover": {
+          "var": "agreement"
+        },
+        "proposed_enterprise_agreement_cover": false
+      },
+      "reviewed_bindings": {
+        "nes": {
+          "var": "nes"
+        },
+        "instrument": {
+          "var": "instrument"
+        },
+        "agreement_org": {
+          "var": "agreement"
+        }
+      },
+      "assumptions": "Restricts comparison to current coverage. Interprets the candidate NES labels as the same finding and the agreement label as coverage or noncoverage involving an employee organisation. The candidate requires all three types together."
+    },
+    {
+      "candidate": "reports/candidates/instrument_coverage/coverage-3.json",
+      "reviewed_rule": "fw_coverage_business_scope",
+      "variables": [
+        "covered",
+        "notCovered",
+        "type",
+        "kind"
+      ],
+      "candidate_bindings": {
+        "regulated_workers_covered": {
+          "var": "covered"
+        },
+        "regulated_workers_not_covered": {
+          "var": "notCovered"
+        },
+        "particular_type_workplace_instrument": {
+          "var": "type"
+        },
+        "particular_kind_workplace_instrument": {
+          "var": "kind"
+        }
+      },
+      "reviewed_bindings": {
+        "discriminates": true,
+        "current_instrument": {
+          "and": [
+            {
+              "or": [
+                {
+                  "var": "covered"
+                },
+                {
+                  "var": "notCovered"
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "var": "type"
+                },
+                {
+                  "var": "kind"
+                }
+              ]
+            }
+          ]
+        },
+        "proposed_instrument": false
+      },
+      "assumptions": "Assumes discrimination against a regulated business and compares current coverage only. Type and kind flags denote a particular qualifying instrument."
+    },
+    {
+      "candidate": "reports/candidates/instrument_coverage/coverage-4.json",
+      "reviewed_rule": "fw_coverage_chain",
+      "variables": [
+        "nonparty",
+        "entity"
+      ],
+      "candidate_bindings": {
+        "terms_fulfilled_by_non_party": {
+          "var": "nonparty"
+        },
+        "at_least_one_commonwealth_entity_party": {
+          "var": "entity"
+        }
+      },
+      "reviewed_bindings": {
+        "chain": true,
+        "primary_terms_nonparty": {
+          "var": "nonparty"
+        },
+        "primary_entity": {
+          "var": "entity"
+        }
+      },
+      "assumptions": "Assumes a chain or series of contractual arrangements and that the nonparty fulfils the primary arrangement under another arrangement. The draft does not independently establish the chain."
+    }
+  ]
+}

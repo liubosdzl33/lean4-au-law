@@ -1,0 +1,161 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:19:25.508493+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "354",
+  "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments",
+  "extractor_version": 5,
+  "provision_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+  "focus": "3",
+  "focus_span": {
+    "start": 3183,
+    "end": 3813,
+    "sha256": "3c6b796fe9357da928ee275070651b3f6eae2de5112cfe17a80ea38ce6e053a8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the regulated business discrimination grounds under 354(3).",
+  "usage": {
+    "elapsed_ms": 4251.61,
+    "prompt_sha256": "7e9fa73194fad97fa2f52c256d9068f2d46988efee40da352a8cd9109522a930",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 438,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 307,
+    "load_duration_ns": 134388479
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4251.61,
+        "prompt_sha256": "7e9fa73194fad97fa2f52c256d9068f2d46988efee40da352a8cd9109522a930",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 438,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 307,
+        "load_duration_ns": 134388479
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "regulated_business_discrimination_grounds",
+    "meaning": "true means the regulated business is discriminated against based on the status of regulated workers' coverage by a workplace instrument",
+    "inputs": [
+      "regulated_workers_covered",
+      "regulated_workers_not_covered",
+      "particular_type_workplace_instrument",
+      "particular_kind_workplace_instrument"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "regulated_workers_covered",
+          "value": true
+        },
+        {
+          "input": "particular_type_workplace_instrument",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "regulated_workers_not_covered",
+          "value": true
+        },
+        {
+          "input": "particular_type_workplace_instrument",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "regulated_workers_covered",
+          "value": true
+        },
+        {
+          "input": "particular_kind_workplace_instrument",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "regulated_workers_not_covered",
+          "value": true
+        },
+        {
+          "input": "particular_kind_workplace_instrument",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the civil remedy provision aspect",
+      "does not model the note about Part 4 ‑ 1",
+      "does not model the definitions section"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "regulated_workers_covered"
+          },
+          {
+            "var": "particular_type_workplace_instrument"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "regulated_workers_not_covered"
+          },
+          {
+            "var": "particular_type_workplace_instrument"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "regulated_workers_covered"
+          },
+          {
+            "var": "particular_kind_workplace_instrument"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "regulated_workers_not_covered"
+          },
+          {
+            "var": "particular_kind_workplace_instrument"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3183,
+    "end": 3732,
+    "sha256": "f56dd1b5e3b9d5ad4e7b3337519b5811f71f0b74d9725e951a5e9460b07796ee"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 9,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

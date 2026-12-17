@@ -1,0 +1,171 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/instrument_coverage_checkpoint.json",
+      "sha256": "33c098f424fccd66becd760d05cd90679223bf6b299f37642769669af440cd30",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "coverage-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4585.85,
+                "prompt_sha256": "6fd0555a791a972f90db03aeaece6bb9ee39222c21051030dcf6bd03e3311bef",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 521,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 354,
+                "load_duration_ns": 135734945
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "coverage-2a",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 5630.94,
+                "prompt_sha256": "48944a98c112f523b0533edfc2db218aa98c5463bf6c83239e9959213ca0c8ae",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 551,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 412,
+                "load_duration_ns": 128878083
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4539.74,
+                "prompt_sha256": "663a868d3f465ec30c203636ea429a02cd8786f4e27fb142517236bfd25d16e4",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 918,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 344,
+                "load_duration_ns": 126602083
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4766.4,
+                "prompt_sha256": "b096c3fe8acf9aa73eb5a7e44060710f6a21bc62adb96497d19fc477fdafa905",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 916,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 344,
+                "load_duration_ns": 138572348
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "coverage-2b",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 5837.41,
+                "prompt_sha256": "5fa7133b2d1c2930c1967d40a423936fb996a82882bf30c1a1f43ebde49150c8",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 565,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 429,
+                "load_duration_ns": 137316855
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5083.56,
+                "prompt_sha256": "a7caa818b73c6494e93f3bb16ef2c1efc06ef040edd732f333712805b5376a27",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 967,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 383,
+                "load_duration_ns": 138213448
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5002.11,
+                "prompt_sha256": "58da56b7c88c0059e83d63c081daa3700f3c3077d3469e42958190060220fa66",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 969,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 383,
+                "load_duration_ns": 132203176
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "coverage-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4251.61,
+                "prompt_sha256": "7e9fa73194fad97fa2f52c256d9068f2d46988efee40da352a8cd9109522a930",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 438,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 307,
+                "load_duration_ns": 134388479
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "coverage-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2236.58,
+                "prompt_sha256": "113a6c4dd64d895a6713eb2edc81d5ab05770b21775b9ef90a907ea53059f002",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 438,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 203,
+                "load_duration_ns": 133903023
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 9,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 6283,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 3159,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 41934.2,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

@@ -11,7 +11,7 @@ row. The relationship includes the actor, target and any required existing or
 proposed contract. The model evaluates multiple possible rows. A threat or
 organisation must concern a table action. Exclusions are findings about the
 action being assessed. Authorisation under another law, prescribed State or
-Territory law and the 354(2A)/(2B) circumstances require separate legal review.
+Territory law requires separate legal review. The [section 354 model](FAIR_WORK_INSTRUMENT_COVERAGE.md) can supply the 354(2A)/(2B) finding.
 
 Item 7(d) excludes penalties relating to money legally owed to the association.
 The exclusion does not remove the other item 7 branches. The stand-down

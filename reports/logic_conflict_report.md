@@ -3485,3 +3485,13 @@ authorisation, stand-down, the item 7(d) money exception and threats or
 organisation. All 399 configured checks meet their expectations. The table
 uses supplied relationship and action findings. Section 354 still requires
 separate classification.
+
+## Fair Work instrument coverage
+
+The [section 354 model](../docs/FAIR_WORK_INSTRUMENT_COVERAGE.md) adds
+seven checks for Commonwealth exceptions, protected industrial action,
+business discrimination, contractual chains and ministerial powers.
+The [draft comparison](instrument_coverage_bindings.json) finds six
+differences in eight current-ground assignments. Two other comparisons agree
+under their stated assumptions. These checks use supplied findings and
+do not establish a conflict in the legislation.

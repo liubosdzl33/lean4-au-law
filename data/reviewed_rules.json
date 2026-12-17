@@ -122148,6 +122148,358 @@
       "excerpt_sha256": "fb7fb7340758621669bb427fb17d45998727fc61521e3d798142c10c241e3cb5",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 3 — Workplace rights / section 342 Meaning of adverse action / subsection (4)"
+    },
+    {
+      "id": "fw_coverage_current_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(a) includes coverage and noncoverage by NES, instrument type or kind, or an agreement with or without an employee organisation.",
+      "boolean_inputs": [
+        "nes",
+        "instrument",
+        "agreement_org"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nes"
+          },
+          {
+            "var": "instrument"
+          },
+          {
+            "var": "agreement_org"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "354",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (1)"
+    },
+    {
+      "id": "fw_coverage_proposed_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b) concerns proposed instrument or agreement coverage. It does not separately list the NES.",
+      "boolean_inputs": [
+        "instrument",
+        "agreement_org"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "instrument"
+          },
+          {
+            "var": "agreement_org"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "354",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (1)"
+    },
+    {
+      "id": "fw_coverage_protected_industrial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) excludes protected industrial action from subsection (1) only.",
+      "boolean_inputs": [
+        "protected_action"
+      ],
+      "formula": {
+        "var": "protected_action"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "354",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (2)"
+    },
+    {
+      "id": "fw_coverage_current_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Requires the current agreement coverage condition, a qualifying Commonwealth actor and a qualifying purpose. The determined-contract purpose concerns entering into or fulfilling terms of a type determined under (2C).",
+      "boolean_inputs": [
+        "no_agreement",
+        "agreement_without_org",
+        "entity",
+        "entity_contract",
+        "chain_contract",
+        "grant",
+        "goods_services",
+        "determined_contract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "no_agreement"
+              },
+              {
+                "var": "agreement_without_org"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "entity"
+              },
+              {
+                "var": "entity_contract"
+              },
+              {
+                "var": "chain_contract"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "grant"
+              },
+              {
+                "var": "goods_services"
+              },
+              {
+                "var": "determined_contract"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "354",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (2A)"
+    },
+    {
+      "id": "fw_coverage_proposed_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Requires the proposed agreement coverage condition, a qualifying Commonwealth actor and a qualifying purpose. The determined-contract purpose concerns entering into or fulfilling terms of a type determined under (2C).",
+      "boolean_inputs": [
+        "no_agreement",
+        "agreement_without_org",
+        "entity",
+        "entity_contract",
+        "chain_contract",
+        "grant",
+        "goods_services",
+        "determined_contract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "no_agreement"
+              },
+              {
+                "var": "agreement_without_org"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "entity"
+              },
+              {
+                "var": "entity_contract"
+              },
+              {
+                "var": "chain_contract"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "grant"
+              },
+              {
+                "var": "goods_services"
+              },
+              {
+                "var": "determined_contract"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "354",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (2B)"
+    },
+    {
+      "id": "fw_coverage_business_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) concerns discrimination against a regulated business because of current or proposed instrument coverage of regulated workers.",
+      "boolean_inputs": [
+        "discriminates",
+        "current_instrument",
+        "proposed_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discriminates"
+          },
+          {
+            "or": [
+              {
+                "var": "current_instrument"
+              },
+              {
+                "var": "proposed_instrument"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "354",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (3)"
+    },
+    {
+      "id": "fw_coverage_determination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A determination of a contractual arrangement type under (2C) is made by an authorised Minister by legislative instrument.",
+      "boolean_inputs": [
+        "authorised_minister",
+        "instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorised_minister"
+          },
+          {
+            "var": "instrument"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "354",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (2C)"
+    },
+    {
+      "id": "fw_coverage_delegation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Delegation of the (2C) power is in writing to another Minister.",
+      "boolean_inputs": [
+        "minister_delegates",
+        "writing",
+        "another_minister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister_delegates"
+          },
+          {
+            "var": "writing"
+          },
+          {
+            "var": "another_minister"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "354",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (2D)"
+    },
+    {
+      "id": "fw_coverage_chain",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A chain or series requires fulfilment of primary terms under another arrangement by a nonparty and at least one Commonwealth entity party to the primary arrangement.",
+      "boolean_inputs": [
+        "chain",
+        "primary_terms_nonparty",
+        "primary_entity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chain"
+          },
+          {
+            "var": "primary_terms_nonparty"
+          },
+          {
+            "var": "primary_entity"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "354",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (4)"
+    },
+    {
+      "id": "fw_coverage_arrangement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Contractual arrangement includes a deed, contract, undertaking or other legally binding arrangement.",
+      "boolean_inputs": [
+        "deed",
+        "contract",
+        "undertaking",
+        "other_binding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deed"
+          },
+          {
+            "var": "contract"
+          },
+          {
+            "var": "undertaking"
+          },
+          {
+            "var": "other_binding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "354",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (4)"
     }
   ]
 }

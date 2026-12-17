@@ -213,3 +213,5 @@ import LeanAuLaw.Commonwealth.LiquidYouthWaiting
 import LeanAuLaw.Commonwealth.FairWorkProtections
 
 import LeanAuLaw.Commonwealth.FairWorkAdverseAction
+
+import LeanAuLaw.Commonwealth.FairWorkInstrumentCoverage

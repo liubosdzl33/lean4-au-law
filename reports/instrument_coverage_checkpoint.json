@@ -1,0 +1,36 @@
+{
+  "updated_at_utc": "2026-12-17T00:19:30.329291+00:00",
+  "jobs_sha256": "c8334cbfa87911c1e3446265aad6f3c33c86bcb0b8058165e29d9b21c8a47386",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "coverage-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "734c044042fe4f9f57781a94f612a1bd099b1c2dd7ae892a6cb79d3705c3f96d"
+    },
+    {
+      "name": "coverage-2a",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/instrument_coverage/coverage-2a.instrument_coverage_checkpoint.c8334cbfa879.failure.json",
+      "failure_report_sha256": "687dd32338a433f41a5f6ab01c96af21b9813a91cea6e0704203240af15e3607"
+    },
+    {
+      "name": "coverage-2b",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/instrument_coverage/coverage-2b.instrument_coverage_checkpoint.c8334cbfa879.failure.json",
+      "failure_report_sha256": "1378b77d7254119f7ed0ab406515f16deacbdd2a1d3de4644e54b8cd47720bf0"
+    },
+    {
+      "name": "coverage-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a5dacf26a9a7b7153359026ffd7dab09980a5d732331622a56cf0234f2f1a815"
+    },
+    {
+      "name": "coverage-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cb980e905e761fd64883bb0a9ac248e07cafdceb79bc64af833a9af0187df32b"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "354",
+  "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+  "provision_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "354(1)": {
+      "start": 74,
+      "end": 957,
+      "sha256": "928276d8805429a48ff1904746907e88af0d0e5294bbb5daf8b2f4e5629dcfb6"
+    },
+    "354(2)": {
+      "start": 958,
+      "end": 1023,
+      "sha256": "4a0b1ee5e27421417b70a23882d08ba7417a39bd9cc60531b492f87f8c9f8003"
+    },
+    "354(2A)": {
+      "start": 1024,
+      "end": 1918,
+      "sha256": "e7a82dae7156c08babbd1c0571031b6678d65e5d4e29a6761c5e14715425ca10"
+    },
+    "354(2B)": {
+      "start": 1919,
+      "end": 2871,
+      "sha256": "34413fe84d39301c0a9a659ca48619fdb1931fe6a131f02148f779893ab982c5"
+    },
+    "354(2C)": {
+      "start": 2872,
+      "end": 3030,
+      "sha256": "663b2aed87f57b4255bde69db77b3b2fccb4f4e41f96a9157b4e2efc1f0058a9"
+    },
+    "354(2D)": {
+      "start": 3031,
+      "end": 3182,
+      "sha256": "ed22b51a5e5e7f3a5b1a964f9bbde88424a6908672c053aff9fe0e60bb5eb146"
+    },
+    "354(3)": {
+      "start": 3183,
+      "end": 3812,
+      "sha256": "024553f8be0ec3c6f0ec3b3510dd1ecf361f28fdf571638c8ea42b19d7cc0db3"
+    },
+    "354(4)": {
+      "start": 3813,
+      "end": 4426,
+      "sha256": "0b906875cb7c7c74bfd9a0d783c357fda0911d0226dfe4c5f193731b22d9e04b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_coverage_current_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nes",
+        "instrument",
+        "agreement_org"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nes"
+          },
+          {
+            "var": "instrument"
+          },
+          {
+            "var": "agreement_org"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(a) includes coverage and noncoverage by NES, instrument type or kind, or an agreement with or without an employee organisation.",
+      "passage_ids": [
+        "354(1)"
+      ]
+    },
+    {
+      "id": "fw_coverage_proposed_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "instrument",
+        "agreement_org"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "instrument"
+          },
+          {
+            "var": "agreement_org"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(b) concerns proposed instrument or agreement coverage. It does not separately list the NES.",
+      "passage_ids": [
+        "354(1)"
+      ]
+    },
+    {
+      "id": "fw_coverage_protected_industrial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "protected_action"
+      ],
+      "formula": {
+        "var": "protected_action"
+      },
+      "review_note": "Subsection (2) excludes protected industrial action from subsection (1) only.",
+      "passage_ids": [
+        "354(2)"
+      ]
+    },
+    {
+      "id": "fw_coverage_current_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "no_agreement",
+        "agreement_without_org",
+        "entity",
+        "entity_contract",
+        "chain_contract",
+        "grant",
+        "goods_services",
+        "determined_contract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "no_agreement"
+              },
+              {
+                "var": "agreement_without_org"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "entity"
+              },
+              {
+                "var": "entity_contract"
+              },
+              {
+                "var": "chain_contract"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "grant"
+              },
+              {
+                "var": "goods_services"
+              },
+              {
+                "var": "determined_contract"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Requires the current agreement coverage condition, a qualifying Commonwealth actor and a qualifying purpose. The determined-contract purpose concerns entering into or fulfilling terms of a type determined under (2C).",
+      "passage_ids": [
+        "354(2A)"
+      ]
+    },
+    {
+      "id": "fw_coverage_proposed_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "no_agreement",
+        "agreement_without_org",
+        "entity",
+        "entity_contract",
+        "chain_contract",
+        "grant",
+        "goods_services",
+        "determined_contract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "no_agreement"
+              },
+              {
+                "var": "agreement_without_org"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "entity"
+              },
+              {
+                "var": "entity_contract"
+              },
+              {
+                "var": "chain_contract"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "grant"
+              },
+              {
+                "var": "goods_services"
+              },
+              {
+                "var": "determined_contract"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Requires the proposed agreement coverage condition, a qualifying Commonwealth actor and a qualifying purpose. The determined-contract purpose concerns entering into or fulfilling terms of a type determined under (2C).",
+      "passage_ids": [
+        "354(2B)"
+      ]
+    },
+    {
+      "id": "fw_coverage_business_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "discriminates",
+        "current_instrument",
+        "proposed_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discriminates"
+          },
+          {
+            "or": [
+              {
+                "var": "current_instrument"
+              },
+              {
+                "var": "proposed_instrument"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (3) concerns discrimination against a regulated business because of current or proposed instrument coverage of regulated workers.",
+      "passage_ids": [
+        "354(3)"
+      ]
+    },
+    {
+      "id": "fw_coverage_determination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2C",
+      "boolean_inputs": [
+        "authorised_minister",
+        "instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorised_minister"
+          },
+          {
+            "var": "instrument"
+          }
+        ]
+      },
+      "review_note": "A determination of a contractual arrangement type under (2C) is made by an authorised Minister by legislative instrument.",
+      "passage_ids": [
+        "354(2C)"
+      ]
+    },
+    {
+      "id": "fw_coverage_delegation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2D",
+      "boolean_inputs": [
+        "minister_delegates",
+        "writing",
+        "another_minister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister_delegates"
+          },
+          {
+            "var": "writing"
+          },
+          {
+            "var": "another_minister"
+          }
+        ]
+      },
+      "review_note": "Delegation of the (2C) power is in writing to another Minister.",
+      "passage_ids": [
+        "354(2D)"
+      ]
+    },
+    {
+      "id": "fw_coverage_chain",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "chain",
+        "primary_terms_nonparty",
+        "primary_entity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chain"
+          },
+          {
+            "var": "primary_terms_nonparty"
+          },
+          {
+            "var": "primary_entity"
+          }
+        ]
+      },
+      "review_note": "A chain or series requires fulfilment of primary terms under another arrangement by a nonparty and at least one Commonwealth entity party to the primary arrangement.",
+      "passage_ids": [
+        "354(4)"
+      ]
+    },
+    {
+      "id": "fw_coverage_arrangement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "deed",
+        "contract",
+        "undertaking",
+        "other_binding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deed"
+          },
+          {
+            "var": "contract"
+          },
+          {
+            "var": "undertaking"
+          },
+          {
+            "var": "other_binding"
+          }
+        ]
+      },
+      "review_note": "Contractual arrangement includes a deed, contract, undertaking or other legally binding arrangement.",
+      "passage_ids": [
+        "354(4)"
+      ]
+    }
+  ]
+}

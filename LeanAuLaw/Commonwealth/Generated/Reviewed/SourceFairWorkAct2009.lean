@@ -9155,6 +9155,237 @@ theorem fw_adverse_employer_exception_depends_on_discrimination_against_employer
 theorem fw_adverse_employer_exception_rejecting_assignment :
     fw_adverse_employer_exception false = false := rfl
 
+/- Reviewed on 2026-12-17. Paragraph (1)(a) includes coverage and noncoverage by NES, instrument type or kind, or an agreement with or without an employee organisation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a. -/
+def fw_coverage_current_ground (nes instrument agreement_org : Bool) : Bool :=
+  (nes || instrument || agreement_org)
+theorem fw_coverage_current_ground_satisfying_assignment :
+    fw_coverage_current_ground false false true = true := rfl
+theorem fw_coverage_current_ground_depends_on_nes :
+    (fw_coverage_current_ground false false false = false) ∧
+      fw_coverage_current_ground true false false = true := by constructor <;> rfl
+theorem fw_coverage_current_ground_depends_on_instrument :
+    (fw_coverage_current_ground false false false = false) ∧
+      fw_coverage_current_ground false true false = true := by constructor <;> rfl
+theorem fw_coverage_current_ground_depends_on_agreement_org :
+    (fw_coverage_current_ground false false false = false) ∧
+      fw_coverage_current_ground false false true = true := by constructor <;> rfl
+theorem fw_coverage_current_ground_rejecting_assignment :
+    fw_coverage_current_ground false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(b) concerns proposed instrument or agreement coverage. It does not separately list the NES.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a. -/
+def fw_coverage_proposed_ground (instrument agreement_org : Bool) : Bool :=
+  (instrument || agreement_org)
+theorem fw_coverage_proposed_ground_satisfying_assignment :
+    fw_coverage_proposed_ground false true = true := rfl
+theorem fw_coverage_proposed_ground_depends_on_instrument :
+    (fw_coverage_proposed_ground false false = false) ∧
+      fw_coverage_proposed_ground true false = true := by constructor <;> rfl
+theorem fw_coverage_proposed_ground_depends_on_agreement_org :
+    (fw_coverage_proposed_ground false false = false) ∧
+      fw_coverage_proposed_ground false true = true := by constructor <;> rfl
+theorem fw_coverage_proposed_ground_rejecting_assignment :
+    fw_coverage_proposed_ground false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) excludes protected industrial action from subsection (1) only.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a. -/
+def fw_coverage_protected_industrial (protected_action : Bool) : Bool :=
+  protected_action
+theorem fw_coverage_protected_industrial_satisfying_assignment :
+    fw_coverage_protected_industrial true = true := rfl
+theorem fw_coverage_protected_industrial_depends_on_protected_action :
+    (fw_coverage_protected_industrial false = false) ∧
+      fw_coverage_protected_industrial true = true := by constructor <;> rfl
+theorem fw_coverage_protected_industrial_rejecting_assignment :
+    fw_coverage_protected_industrial false = false := rfl
+
+/- Reviewed on 2026-12-17. Requires the current agreement coverage condition, a qualifying Commonwealth actor and a qualifying purpose. The determined-contract purpose concerns entering into or fulfilling terms of a type determined under (2C).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a. -/
+def fw_coverage_current_exception (no_agreement agreement_without_org entity entity_contract chain_contract grant goods_services determined_contract : Bool) : Bool :=
+  ((no_agreement || agreement_without_org) && (entity || entity_contract || chain_contract) && (grant || goods_services || determined_contract))
+theorem fw_coverage_current_exception_satisfying_assignment :
+    fw_coverage_current_exception false true false false true false false true = true := rfl
+theorem fw_coverage_current_exception_depends_on_no_agreement :
+    (fw_coverage_current_exception false false false false true false false true = false) ∧
+      fw_coverage_current_exception true false false false true false false true = true := by constructor <;> rfl
+theorem fw_coverage_current_exception_depends_on_agreement_without_org :
+    (fw_coverage_current_exception false false false false true false false true = false) ∧
+      fw_coverage_current_exception false true false false true false false true = true := by constructor <;> rfl
+theorem fw_coverage_current_exception_depends_on_entity :
+    (fw_coverage_current_exception false true false false false false false true = false) ∧
+      fw_coverage_current_exception false true true false false false false true = true := by constructor <;> rfl
+theorem fw_coverage_current_exception_depends_on_entity_contract :
+    (fw_coverage_current_exception false true false false false false false true = false) ∧
+      fw_coverage_current_exception false true false true false false false true = true := by constructor <;> rfl
+theorem fw_coverage_current_exception_depends_on_chain_contract :
+    (fw_coverage_current_exception false true false false false false false true = false) ∧
+      fw_coverage_current_exception false true false false true false false true = true := by constructor <;> rfl
+theorem fw_coverage_current_exception_depends_on_grant :
+    (fw_coverage_current_exception false true false false true false false false = false) ∧
+      fw_coverage_current_exception false true false false true true false false = true := by constructor <;> rfl
+theorem fw_coverage_current_exception_depends_on_goods_services :
+    (fw_coverage_current_exception false true false false true false false false = false) ∧
+      fw_coverage_current_exception false true false false true false true false = true := by constructor <;> rfl
+theorem fw_coverage_current_exception_depends_on_determined_contract :
+    (fw_coverage_current_exception false true false false true false false false = false) ∧
+      fw_coverage_current_exception false true false false true false false true = true := by constructor <;> rfl
+theorem fw_coverage_current_exception_rejecting_assignment :
+    fw_coverage_current_exception false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Requires the proposed agreement coverage condition, a qualifying Commonwealth actor and a qualifying purpose. The determined-contract purpose concerns entering into or fulfilling terms of a type determined under (2C).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a. -/
+def fw_coverage_proposed_exception (no_agreement agreement_without_org entity entity_contract chain_contract grant goods_services determined_contract : Bool) : Bool :=
+  ((no_agreement || agreement_without_org) && (entity || entity_contract || chain_contract) && (grant || goods_services || determined_contract))
+theorem fw_coverage_proposed_exception_satisfying_assignment :
+    fw_coverage_proposed_exception false true false false true false false true = true := rfl
+theorem fw_coverage_proposed_exception_depends_on_no_agreement :
+    (fw_coverage_proposed_exception false false false false true false false true = false) ∧
+      fw_coverage_proposed_exception true false false false true false false true = true := by constructor <;> rfl
+theorem fw_coverage_proposed_exception_depends_on_agreement_without_org :
+    (fw_coverage_proposed_exception false false false false true false false true = false) ∧
+      fw_coverage_proposed_exception false true false false true false false true = true := by constructor <;> rfl
+theorem fw_coverage_proposed_exception_depends_on_entity :
+    (fw_coverage_proposed_exception false true false false false false false true = false) ∧
+      fw_coverage_proposed_exception false true true false false false false true = true := by constructor <;> rfl
+theorem fw_coverage_proposed_exception_depends_on_entity_contract :
+    (fw_coverage_proposed_exception false true false false false false false true = false) ∧
+      fw_coverage_proposed_exception false true false true false false false true = true := by constructor <;> rfl
+theorem fw_coverage_proposed_exception_depends_on_chain_contract :
+    (fw_coverage_proposed_exception false true false false false false false true = false) ∧
+      fw_coverage_proposed_exception false true false false true false false true = true := by constructor <;> rfl
+theorem fw_coverage_proposed_exception_depends_on_grant :
+    (fw_coverage_proposed_exception false true false false true false false false = false) ∧
+      fw_coverage_proposed_exception false true false false true true false false = true := by constructor <;> rfl
+theorem fw_coverage_proposed_exception_depends_on_goods_services :
+    (fw_coverage_proposed_exception false true false false true false false false = false) ∧
+      fw_coverage_proposed_exception false true false false true false true false = true := by constructor <;> rfl
+theorem fw_coverage_proposed_exception_depends_on_determined_contract :
+    (fw_coverage_proposed_exception false true false false true false false false = false) ∧
+      fw_coverage_proposed_exception false true false false true false false true = true := by constructor <;> rfl
+theorem fw_coverage_proposed_exception_rejecting_assignment :
+    fw_coverage_proposed_exception false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) concerns discrimination against a regulated business because of current or proposed instrument coverage of regulated workers.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a. -/
+def fw_coverage_business_scope (discriminates current_instrument proposed_instrument : Bool) : Bool :=
+  (discriminates && (current_instrument || proposed_instrument))
+theorem fw_coverage_business_scope_satisfying_assignment :
+    fw_coverage_business_scope true false true = true := rfl
+theorem fw_coverage_business_scope_depends_on_discriminates :
+    (fw_coverage_business_scope false false true = false) ∧
+      fw_coverage_business_scope true false true = true := by constructor <;> rfl
+theorem fw_coverage_business_scope_depends_on_current_instrument :
+    (fw_coverage_business_scope true false false = false) ∧
+      fw_coverage_business_scope true true false = true := by constructor <;> rfl
+theorem fw_coverage_business_scope_depends_on_proposed_instrument :
+    (fw_coverage_business_scope true false false = false) ∧
+      fw_coverage_business_scope true false true = true := by constructor <;> rfl
+theorem fw_coverage_business_scope_rejecting_assignment :
+    fw_coverage_business_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A determination of a contractual arrangement type under (2C) is made by an authorised Minister by legislative instrument.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (2C).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a. -/
+def fw_coverage_determination (authorised_minister instrument : Bool) : Bool :=
+  (authorised_minister && instrument)
+theorem fw_coverage_determination_satisfying_assignment :
+    fw_coverage_determination true true = true := rfl
+theorem fw_coverage_determination_depends_on_authorised_minister :
+    (fw_coverage_determination false true = false) ∧
+      fw_coverage_determination true true = true := by constructor <;> rfl
+theorem fw_coverage_determination_depends_on_instrument :
+    (fw_coverage_determination true false = false) ∧
+      fw_coverage_determination true true = true := by constructor <;> rfl
+theorem fw_coverage_determination_rejecting_assignment :
+    fw_coverage_determination false false = false := rfl
+
+/- Reviewed on 2026-12-17. Delegation of the (2C) power is in writing to another Minister.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (2D).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a. -/
+def fw_coverage_delegation (minister_delegates writing another_minister : Bool) : Bool :=
+  (minister_delegates && writing && another_minister)
+theorem fw_coverage_delegation_satisfying_assignment :
+    fw_coverage_delegation true true true = true := rfl
+theorem fw_coverage_delegation_depends_on_minister_delegates :
+    (fw_coverage_delegation false true true = false) ∧
+      fw_coverage_delegation true true true = true := by constructor <;> rfl
+theorem fw_coverage_delegation_depends_on_writing :
+    (fw_coverage_delegation true false true = false) ∧
+      fw_coverage_delegation true true true = true := by constructor <;> rfl
+theorem fw_coverage_delegation_depends_on_another_minister :
+    (fw_coverage_delegation true true false = false) ∧
+      fw_coverage_delegation true true true = true := by constructor <;> rfl
+theorem fw_coverage_delegation_rejecting_assignment :
+    fw_coverage_delegation false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A chain or series requires fulfilment of primary terms under another arrangement by a nonparty and at least one Commonwealth entity party to the primary arrangement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a. -/
+def fw_coverage_chain (chain primary_terms_nonparty primary_entity : Bool) : Bool :=
+  (chain && primary_terms_nonparty && primary_entity)
+theorem fw_coverage_chain_satisfying_assignment :
+    fw_coverage_chain true true true = true := rfl
+theorem fw_coverage_chain_depends_on_chain :
+    (fw_coverage_chain false true true = false) ∧
+      fw_coverage_chain true true true = true := by constructor <;> rfl
+theorem fw_coverage_chain_depends_on_primary_terms_nonparty :
+    (fw_coverage_chain true false true = false) ∧
+      fw_coverage_chain true true true = true := by constructor <;> rfl
+theorem fw_coverage_chain_depends_on_primary_entity :
+    (fw_coverage_chain true true false = false) ∧
+      fw_coverage_chain true true true = true := by constructor <;> rfl
+theorem fw_coverage_chain_rejecting_assignment :
+    fw_coverage_chain false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Contractual arrangement includes a deed, contract, undertaking or other legally binding arrangement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a. -/
+def fw_coverage_arrangement (deed contract undertaking other_binding : Bool) : Bool :=
+  (deed || contract || undertaking || other_binding)
+theorem fw_coverage_arrangement_satisfying_assignment :
+    fw_coverage_arrangement false false false true = true := rfl
+theorem fw_coverage_arrangement_depends_on_deed :
+    (fw_coverage_arrangement false false false false = false) ∧
+      fw_coverage_arrangement true false false false = true := by constructor <;> rfl
+theorem fw_coverage_arrangement_depends_on_contract :
+    (fw_coverage_arrangement false false false false = false) ∧
+      fw_coverage_arrangement false true false false = true := by constructor <;> rfl
+theorem fw_coverage_arrangement_depends_on_undertaking :
+    (fw_coverage_arrangement false false false false = false) ∧
+      fw_coverage_arrangement false false true false = true := by constructor <;> rfl
+theorem fw_coverage_arrangement_depends_on_other_binding :
+    (fw_coverage_arrangement false false false false = false) ∧
+      fw_coverage_arrangement false false false true = true := by constructor <;> rfl
+theorem fw_coverage_arrangement_rejecting_assignment :
+    fw_coverage_arrangement false false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -14338,5 +14569,125 @@ theorem fw_adverse_employer_exception_input_assignments_are_distinct : (booleanA
 theorem fw_adverse_employer_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem fw_adverse_employer_exception_truth_table_true_count : booleanTrueCount fw_adverse_employer_exception_truth_table = 1 := by decide
 theorem fw_adverse_employer_exception_truth_table_false_count : booleanFalseCount fw_adverse_employer_exception_truth_table = 1 := by decide
+
+def fw_coverage_current_ground_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nes, instrument, agreement_org] =>
+        fw_coverage_current_ground nes instrument agreement_org
+    | _ => false)
+theorem fw_coverage_current_ground_truth_table_row_count : fw_coverage_current_ground_truth_table.length = 8 := by simp [fw_coverage_current_ground_truth_table, booleanAssignments_length]
+theorem fw_coverage_current_ground_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_coverage_current_ground_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_coverage_current_ground_truth_table_true_count : booleanTrueCount fw_coverage_current_ground_truth_table = 7 := by decide
+theorem fw_coverage_current_ground_truth_table_false_count : booleanFalseCount fw_coverage_current_ground_truth_table = 1 := by decide
+
+def fw_coverage_proposed_ground_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [instrument, agreement_org] =>
+        fw_coverage_proposed_ground instrument agreement_org
+    | _ => false)
+theorem fw_coverage_proposed_ground_truth_table_row_count : fw_coverage_proposed_ground_truth_table.length = 4 := by simp [fw_coverage_proposed_ground_truth_table, booleanAssignments_length]
+theorem fw_coverage_proposed_ground_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_coverage_proposed_ground_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_coverage_proposed_ground_truth_table_true_count : booleanTrueCount fw_coverage_proposed_ground_truth_table = 3 := by decide
+theorem fw_coverage_proposed_ground_truth_table_false_count : booleanFalseCount fw_coverage_proposed_ground_truth_table = 1 := by decide
+
+def fw_coverage_protected_industrial_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [protected_action] =>
+        fw_coverage_protected_industrial protected_action
+    | _ => false)
+theorem fw_coverage_protected_industrial_truth_table_row_count : fw_coverage_protected_industrial_truth_table.length = 2 := by simp [fw_coverage_protected_industrial_truth_table, booleanAssignments_length]
+theorem fw_coverage_protected_industrial_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_coverage_protected_industrial_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_coverage_protected_industrial_truth_table_true_count : booleanTrueCount fw_coverage_protected_industrial_truth_table = 1 := by decide
+theorem fw_coverage_protected_industrial_truth_table_false_count : booleanFalseCount fw_coverage_protected_industrial_truth_table = 1 := by decide
+
+def fw_coverage_current_exception_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [no_agreement, agreement_without_org, entity, entity_contract, chain_contract, grant, goods_services, determined_contract] =>
+        fw_coverage_current_exception no_agreement agreement_without_org entity entity_contract chain_contract grant goods_services determined_contract
+    | _ => false)
+theorem fw_coverage_current_exception_truth_table_row_count : fw_coverage_current_exception_truth_table.length = 256 := by simp [fw_coverage_current_exception_truth_table, booleanAssignments_length]
+theorem fw_coverage_current_exception_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem fw_coverage_current_exception_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem fw_coverage_current_exception_truth_table_true_count : booleanTrueCount fw_coverage_current_exception_truth_table = 147 := by decide
+theorem fw_coverage_current_exception_truth_table_false_count : booleanFalseCount fw_coverage_current_exception_truth_table = 109 := by decide
+
+def fw_coverage_proposed_exception_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [no_agreement, agreement_without_org, entity, entity_contract, chain_contract, grant, goods_services, determined_contract] =>
+        fw_coverage_proposed_exception no_agreement agreement_without_org entity entity_contract chain_contract grant goods_services determined_contract
+    | _ => false)
+theorem fw_coverage_proposed_exception_truth_table_row_count : fw_coverage_proposed_exception_truth_table.length = 256 := by simp [fw_coverage_proposed_exception_truth_table, booleanAssignments_length]
+theorem fw_coverage_proposed_exception_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem fw_coverage_proposed_exception_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem fw_coverage_proposed_exception_truth_table_true_count : booleanTrueCount fw_coverage_proposed_exception_truth_table = 147 := by decide
+theorem fw_coverage_proposed_exception_truth_table_false_count : booleanFalseCount fw_coverage_proposed_exception_truth_table = 109 := by decide
+
+def fw_coverage_business_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [discriminates, current_instrument, proposed_instrument] =>
+        fw_coverage_business_scope discriminates current_instrument proposed_instrument
+    | _ => false)
+theorem fw_coverage_business_scope_truth_table_row_count : fw_coverage_business_scope_truth_table.length = 8 := by simp [fw_coverage_business_scope_truth_table, booleanAssignments_length]
+theorem fw_coverage_business_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_coverage_business_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_coverage_business_scope_truth_table_true_count : booleanTrueCount fw_coverage_business_scope_truth_table = 3 := by decide
+theorem fw_coverage_business_scope_truth_table_false_count : booleanFalseCount fw_coverage_business_scope_truth_table = 5 := by decide
+
+def fw_coverage_determination_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [authorised_minister, instrument] =>
+        fw_coverage_determination authorised_minister instrument
+    | _ => false)
+theorem fw_coverage_determination_truth_table_row_count : fw_coverage_determination_truth_table.length = 4 := by simp [fw_coverage_determination_truth_table, booleanAssignments_length]
+theorem fw_coverage_determination_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_coverage_determination_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_coverage_determination_truth_table_true_count : booleanTrueCount fw_coverage_determination_truth_table = 1 := by decide
+theorem fw_coverage_determination_truth_table_false_count : booleanFalseCount fw_coverage_determination_truth_table = 3 := by decide
+
+def fw_coverage_delegation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [minister_delegates, writing, another_minister] =>
+        fw_coverage_delegation minister_delegates writing another_minister
+    | _ => false)
+theorem fw_coverage_delegation_truth_table_row_count : fw_coverage_delegation_truth_table.length = 8 := by simp [fw_coverage_delegation_truth_table, booleanAssignments_length]
+theorem fw_coverage_delegation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_coverage_delegation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_coverage_delegation_truth_table_true_count : booleanTrueCount fw_coverage_delegation_truth_table = 1 := by decide
+theorem fw_coverage_delegation_truth_table_false_count : booleanFalseCount fw_coverage_delegation_truth_table = 7 := by decide
+
+def fw_coverage_chain_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chain, primary_terms_nonparty, primary_entity] =>
+        fw_coverage_chain chain primary_terms_nonparty primary_entity
+    | _ => false)
+theorem fw_coverage_chain_truth_table_row_count : fw_coverage_chain_truth_table.length = 8 := by simp [fw_coverage_chain_truth_table, booleanAssignments_length]
+theorem fw_coverage_chain_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_coverage_chain_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_coverage_chain_truth_table_true_count : booleanTrueCount fw_coverage_chain_truth_table = 1 := by decide
+theorem fw_coverage_chain_truth_table_false_count : booleanFalseCount fw_coverage_chain_truth_table = 7 := by decide
+
+def fw_coverage_arrangement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [deed, contract, undertaking, other_binding] =>
+        fw_coverage_arrangement deed contract undertaking other_binding
+    | _ => false)
+theorem fw_coverage_arrangement_truth_table_row_count : fw_coverage_arrangement_truth_table.length = 16 := by simp [fw_coverage_arrangement_truth_table, booleanAssignments_length]
+theorem fw_coverage_arrangement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_coverage_arrangement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_coverage_arrangement_truth_table_true_count : booleanTrueCount fw_coverage_arrangement_truth_table = 15 := by decide
+theorem fw_coverage_arrangement_truth_table_false_count : booleanFalseCount fw_coverage_arrangement_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

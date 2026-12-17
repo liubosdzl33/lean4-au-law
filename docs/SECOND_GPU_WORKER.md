@@ -31,28 +31,46 @@ Keep the Ollama API private. Each machine can call its own loopback service.
 
 ## Assign source ownership
 
-Choose disjoint source keys using the latest
-[queue estimate](../reports/segment_campaign_estimate.json). The following
-assignment is an example. Rebalance using pending segments, not the number of
-Acts. Both computers must use the same repository revision, model and settings.
+The [allocation plan](../reports/second_gpu_plan.json) balances pending
+segments across the two workers and groups all versions of each source key.
+It assumes equal speeds. Generate a new plan from a fresh estimate with
 
 ```sh
-# Second computer, after transferring existing checkpoints for these sources
-python3 tools/run_segment_campaign.py --watch \
-  --source-key income-tax-assessment-act-1997 \
-  --source-key migration-regulations-1994 \
-  --source-key fair-work-act-2009
+python3 tools/estimate_segment_campaign.py --output reports/segment_campaign_estimate.json
+python3 tools/plan_second_gpu.py --output reports/second_gpu_plan.json
 ```
 
-On the primary computer, configure the existing service to exclude those
-same keys. Run `systemctl --user edit lean-au-law-segment-campaign.service`
-and add the following override only when the second worker is ready.
+After measuring both workers, use `--secondary-rate 0.8` if the second
+processes 80% as many segments per hour as the primary. The plan is a
+suggestion and does not change running services. Copy the same plan and
+repository revision to the second computer. Keep model and segment settings
+identical.
 
-```ini
-[Service]
-ExecStart=
-ExecStart=/usr/bin/env python3 tools/run_segment_campaign.py --watch --exclude-source-key income-tax-assessment-act-1997 --exclude-source-key migration-regulations-1994 --exclude-source-key fair-work-act-2009
+On the second computer, after transferring its checkpoints, run
+
+```bash
+mapfile -t keys < <(python3 -c 'import json; print(*json.load(open("reports/second_gpu_plan.json"))["secondary"]["source_keys"], sep="\n")')
+args=()
+for key in "${keys[@]}"; do args+=(--source-key "$key"); done
+python3 tools/run_segment_campaign.py --watch "${args[@]}"
 ```
+
+On the primary, obtain the matching service override text with
+
+```sh
+python3 - <<'PYCODE'
+import json
+keys = json.load(open("reports/second_gpu_plan.json"))["secondary"]["source_keys"]
+print("[Service]\nExecStart=")
+print("ExecStart=/usr/bin/env python3 tools/run_segment_campaign.py --watch " +
+      " ".join("--exclude-source-key " + key for key in keys))
+PYCODE
+```
+
+Use `systemctl --user edit lean-au-law-segment-campaign.service` to install
+that override during the handoff. Both computers must use the same ownership
+plan. Do not start the secondary until the primary has relinquished those
+sources.
 
 The primary worker must be stopped during handoff and restarted with the
 override before the secondary starts drafting. Transfer the selected source
@@ -72,6 +90,11 @@ The estimate tool reads the primary's state, so it omits secondary progress
 until checkpoints are transferred back. No automatic network sync is provided.
 
 ## Expected benefit
+
+The [17 December snapshot](../reports/segment_campaign_estimate.json) recorded
+about 745 first-pass segments per hour on the primary. An equally fast second
+worker with balanced work could reduce the remaining 17,473 segments from
+about 23.5 hours to roughly 12 hours. This is an untested projection.
 
 Two comparable GPUs can approach twice the aggregate drafting throughput
 when both have independent work. Actual speed depends on source mix, failures,

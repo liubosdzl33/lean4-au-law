@@ -1,0 +1,154 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T00:18:24.246172+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "354",
+  "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 5 — Other protections / section 354 Coverage by particular instruments",
+  "extractor_version": 5,
+  "provision_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+  "focus": "1",
+  "focus_span": {
+    "start": 74,
+    "end": 958,
+    "sha256": "42cbe3e7520924dc2b97f059ffbf265e0ac8db781f775a543cb2a7ef513bf870"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the current and proposed instrument coverage discrimination grounds in 354(1).",
+  "usage": {
+    "elapsed_ms": 4585.85,
+    "prompt_sha256": "6fd0555a791a972f90db03aeaece6bb9ee39222c21051030dcf6bd03e3311bef",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 521,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 354,
+    "load_duration_ns": 135734945
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4585.85,
+        "prompt_sha256": "6fd0555a791a972f90db03aeaece6bb9ee39222c21051030dcf6bd03e3311bef",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 521,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 354,
+        "load_duration_ns": 135734945
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "coverage_discrimination_grounds",
+    "meaning": "true means the employer is being discriminated against based on coverage status of employees by workplace instruments or enterprise agreements",
+    "inputs": [
+      "employees_covered_ne",
+      "proposed_employees_covered_ne",
+      "national_employment_standards",
+      "proposed_national_employment_standards",
+      "workplace_instrument_type",
+      "proposed_workplace_instrument_type",
+      "enterprise_agreement_cover",
+      "proposed_enterprise_agreement_cover"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employees_covered_ne",
+          "value": true
+        },
+        {
+          "input": "national_employment_standards",
+          "value": true
+        },
+        {
+          "input": "workplace_instrument_type",
+          "value": true
+        },
+        {
+          "input": "enterprise_agreement_cover",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "proposed_employees_covered_ne",
+          "value": true
+        },
+        {
+          "input": "proposed_national_employment_standards",
+          "value": true
+        },
+        {
+          "input": "proposed_workplace_instrument_type",
+          "value": true
+        },
+        {
+          "input": "proposed_enterprise_agreement_cover",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "does not model the legal consequences of discrimination",
+      "does not model the definition of 'workplace instrument'",
+      "does not model the definition of 'enterprise agreement'",
+      "does not model the definition of 'employee organisation'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "employees_covered_ne"
+          },
+          {
+            "var": "national_employment_standards"
+          },
+          {
+            "var": "workplace_instrument_type"
+          },
+          {
+            "var": "enterprise_agreement_cover"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "proposed_employees_covered_ne"
+          },
+          {
+            "var": "proposed_national_employment_standards"
+          },
+          {
+            "var": "proposed_workplace_instrument_type"
+          },
+          {
+            "var": "proposed_enterprise_agreement_cover"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 74,
+    "end": 878,
+    "sha256": "eaa118e6bf9b2d21fbad41ee0acad1cc7cdca6f255bc7577d94a5ef5418ed6f0"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 31,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

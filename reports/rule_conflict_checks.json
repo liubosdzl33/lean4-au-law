@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "11579d5f09d2467b6efbfaa9fffc8be84d392145b2a7e1cb5763355ec146021d",
+  "scenarios_sha256": "1c175ad50e14a53efd19c138231c918c03f95e3d6a6eabe3a75085cff8b24c36",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -10259,6 +10259,231 @@
           "source_key": "fair-work-act-2009",
           "provision": "342",
           "sha256": "eaf999823469f6050c6bd68e420ba08950145064be1eb54f35979596e824b69d"
+        }
+      ]
+    },
+    {
+      "id": "coverage-exception-needs-purpose",
+      "interpretation": "The current-coverage exception cannot apply without a qualifying purpose.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 147,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_coverage_current_exception",
+          "source_key": "fair-work-act-2009",
+          "provision": "354",
+          "sha256": "585a2d3e6ab643228be0a04f624d1502fc5fd5356f333bad9dd3ff89bb292772"
+        }
+      ]
+    },
+    {
+      "id": "coverage-exception-needs-actor",
+      "interpretation": "The current-coverage exception requires a qualifying Commonwealth actor.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 147,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_coverage_current_exception",
+          "source_key": "fair-work-act-2009",
+          "provision": "354",
+          "sha256": "585a2d3e6ab643228be0a04f624d1502fc5fd5356f333bad9dd3ff89bb292772"
+        }
+      ]
+    },
+    {
+      "id": "coverage-proposed-exception-preserves-current",
+      "interpretation": "A proposed-coverage exception can coexist with failure of the current-coverage exception.",
+      "expect": "overlap",
+      "assignments": 1024,
+      "enabled": 588,
+      "barred": 436,
+      "overlap": 147,
+      "witnesses": [
+        {
+          "currentNo": false,
+          "currentOrg": false,
+          "proposedNo": false,
+          "proposedOrg": true,
+          "entity": false,
+          "entity_contract": false,
+          "chain_contract": true,
+          "grant": false,
+          "goods_services": false,
+          "determined_contract": true
+        },
+        {
+          "currentNo": false,
+          "currentOrg": false,
+          "proposedNo": false,
+          "proposedOrg": true,
+          "entity": false,
+          "entity_contract": false,
+          "chain_contract": true,
+          "grant": false,
+          "goods_services": true,
+          "determined_contract": false
+        },
+        {
+          "currentNo": false,
+          "currentOrg": false,
+          "proposedNo": false,
+          "proposedOrg": true,
+          "entity": false,
+          "entity_contract": false,
+          "chain_contract": true,
+          "grant": false,
+          "goods_services": true,
+          "determined_contract": true
+        },
+        {
+          "currentNo": false,
+          "currentOrg": false,
+          "proposedNo": false,
+          "proposedOrg": true,
+          "entity": false,
+          "entity_contract": false,
+          "chain_contract": true,
+          "grant": true,
+          "goods_services": false,
+          "determined_contract": false
+        },
+        {
+          "currentNo": false,
+          "currentOrg": false,
+          "proposedNo": false,
+          "proposedOrg": true,
+          "entity": false,
+          "entity_contract": false,
+          "chain_contract": true,
+          "grant": true,
+          "goods_services": false,
+          "determined_contract": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_coverage_current_exception",
+          "source_key": "fair-work-act-2009",
+          "provision": "354",
+          "sha256": "585a2d3e6ab643228be0a04f624d1502fc5fd5356f333bad9dd3ff89bb292772"
+        },
+        {
+          "id": "fw_coverage_proposed_exception",
+          "source_key": "fair-work-act-2009",
+          "provision": "354",
+          "sha256": "2fd918f5ca2c43916f91bbce906b7df33ac549ba3c1994f81eaacb23436f1559"
+        }
+      ]
+    },
+    {
+      "id": "coverage-protected-and-business",
+      "interpretation": "Protected industrial action under subsection (2) does not remove the separate subsection (3) business rule.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 8,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "protected_action": true,
+          "discriminates": true,
+          "current_instrument": false,
+          "proposed_instrument": true
+        },
+        {
+          "protected_action": true,
+          "discriminates": true,
+          "current_instrument": true,
+          "proposed_instrument": false
+        },
+        {
+          "protected_action": true,
+          "discriminates": true,
+          "current_instrument": true,
+          "proposed_instrument": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_coverage_business_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "354",
+          "sha256": "f08314604e8ef178e1248567ef4a7cb71634bf9f7b7b617a788459c166be3972"
+        },
+        {
+          "id": "fw_coverage_protected_industrial",
+          "source_key": "fair-work-act-2009",
+          "provision": "354",
+          "sha256": "9ebff9f85091bb4b7e585c615b9853f97d18766f264fadaa9b66024044012895"
+        }
+      ]
+    },
+    {
+      "id": "coverage-chain-needs-entity",
+      "interpretation": "A Commonwealth contractual arrangement chain requires a Commonwealth entity party to the primary arrangement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_coverage_chain",
+          "source_key": "fair-work-act-2009",
+          "provision": "354",
+          "sha256": "240df2693effd4aed1cf286e5b64db2122e04e2731c776844f536413a5436731"
+        }
+      ]
+    },
+    {
+      "id": "coverage-delegation-needs-minister",
+      "interpretation": "A delegation under subsection (2D) must be to another Minister.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_coverage_delegation",
+          "source_key": "fair-work-act-2009",
+          "provision": "354",
+          "sha256": "521e9e9ef009e03949a290b1262f7a605afe6960edae0c46423207f78de60bee"
+        }
+      ]
+    },
+    {
+      "id": "coverage-determination-needs-instrument",
+      "interpretation": "The subsection (2C) determination is made by legislative instrument.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_coverage_determination",
+          "source_key": "fair-work-act-2009",
+          "provision": "354",
+          "sha256": "9ceaef05cbad98d69ac60f8cd9f30c90f306cc458734f2655d2a6f6d0e67d124"
         }
       ]
     }

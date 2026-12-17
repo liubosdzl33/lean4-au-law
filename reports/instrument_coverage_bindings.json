@@ -1,0 +1,197 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/instrument_coverage/coverage-1.json",
+      "candidate_sha256": "734c044042fe4f9f57781a94f612a1bd099b1c2dd7ae892a6cb79d3705c3f96d",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "reviewed_rule": "fw_coverage_current_ground",
+      "reviewed_formula_sha256": "e9219945cb6102cc81628b8cd6814e7de33bf9ce19c03099302ae1cabfb1f2c2",
+      "assumptions": "Restricts comparison to current coverage. Interprets the candidate NES labels as the same finding and the agreement label as coverage or noncoverage involving an employee organisation. The candidate requires all three types together.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "nes": false,
+            "instrument": false,
+            "agreement": true
+          },
+          "candidate_inputs": {
+            "employees_covered_ne": false,
+            "proposed_employees_covered_ne": false,
+            "national_employment_standards": false,
+            "proposed_national_employment_standards": false,
+            "workplace_instrument_type": false,
+            "proposed_workplace_instrument_type": false,
+            "enterprise_agreement_cover": true,
+            "proposed_enterprise_agreement_cover": false
+          },
+          "reviewed_inputs": {
+            "nes": false,
+            "instrument": false,
+            "agreement_org": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nes": false,
+            "instrument": true,
+            "agreement": false
+          },
+          "candidate_inputs": {
+            "employees_covered_ne": false,
+            "proposed_employees_covered_ne": false,
+            "national_employment_standards": false,
+            "proposed_national_employment_standards": false,
+            "workplace_instrument_type": true,
+            "proposed_workplace_instrument_type": false,
+            "enterprise_agreement_cover": false,
+            "proposed_enterprise_agreement_cover": false
+          },
+          "reviewed_inputs": {
+            "nes": false,
+            "instrument": true,
+            "agreement_org": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nes": false,
+            "instrument": true,
+            "agreement": true
+          },
+          "candidate_inputs": {
+            "employees_covered_ne": false,
+            "proposed_employees_covered_ne": false,
+            "national_employment_standards": false,
+            "proposed_national_employment_standards": false,
+            "workplace_instrument_type": true,
+            "proposed_workplace_instrument_type": false,
+            "enterprise_agreement_cover": true,
+            "proposed_enterprise_agreement_cover": false
+          },
+          "reviewed_inputs": {
+            "nes": false,
+            "instrument": true,
+            "agreement_org": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nes": true,
+            "instrument": false,
+            "agreement": false
+          },
+          "candidate_inputs": {
+            "employees_covered_ne": true,
+            "proposed_employees_covered_ne": false,
+            "national_employment_standards": true,
+            "proposed_national_employment_standards": false,
+            "workplace_instrument_type": false,
+            "proposed_workplace_instrument_type": false,
+            "enterprise_agreement_cover": false,
+            "proposed_enterprise_agreement_cover": false
+          },
+          "reviewed_inputs": {
+            "nes": true,
+            "instrument": false,
+            "agreement_org": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nes": true,
+            "instrument": false,
+            "agreement": true
+          },
+          "candidate_inputs": {
+            "employees_covered_ne": true,
+            "proposed_employees_covered_ne": false,
+            "national_employment_standards": true,
+            "proposed_national_employment_standards": false,
+            "workplace_instrument_type": false,
+            "proposed_workplace_instrument_type": false,
+            "enterprise_agreement_cover": true,
+            "proposed_enterprise_agreement_cover": false
+          },
+          "reviewed_inputs": {
+            "nes": true,
+            "instrument": false,
+            "agreement_org": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nes": true,
+            "instrument": true,
+            "agreement": false
+          },
+          "candidate_inputs": {
+            "employees_covered_ne": true,
+            "proposed_employees_covered_ne": false,
+            "national_employment_standards": true,
+            "proposed_national_employment_standards": false,
+            "workplace_instrument_type": true,
+            "proposed_workplace_instrument_type": false,
+            "enterprise_agreement_cover": false,
+            "proposed_enterprise_agreement_cover": false
+          },
+          "reviewed_inputs": {
+            "nes": true,
+            "instrument": true,
+            "agreement_org": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/instrument_coverage/coverage-3.json",
+      "candidate_sha256": "a5dacf26a9a7b7153359026ffd7dab09980a5d732331622a56cf0234f2f1a815",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "reviewed_rule": "fw_coverage_business_scope",
+      "reviewed_formula_sha256": "9842e394f274c9a911d62f33c253a9f75764cf54f5207efc12e170b710605d50",
+      "assumptions": "Assumes discrimination against a regulated business and compares current coverage only. Type and kind flags denote a particular qualifying instrument.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/instrument_coverage/coverage-4.json",
+      "candidate_sha256": "cb980e905e761fd64883bb0a9ac248e07cafdceb79bc64af833a9af0187df32b",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+      "reviewed_rule": "fw_coverage_chain",
+      "reviewed_formula_sha256": "8bff4c5d824168397e8327784c3d56c9a76698aaaea236dbded776b581cb5428",
+      "assumptions": "Assumes a chain or series of contractual arrangements and that the nonparty fulfils the primary arrangement under another arrangement. The draft does not independently establish the chain.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "34e1a47659a718e3da38c4881beedff7965fabc91c121ea7d39d1790bdce8728"
+}

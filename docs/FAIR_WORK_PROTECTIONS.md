@@ -17,7 +17,7 @@ The caller supplies classifications such as adverse action under section 342,
 the circumstances under 354(2A) and (2B), applicable anti-discrimination law,
 and whether an activity or illness satisfies the relevant definition.
 The [section 342 table](FAIR_WORK_ADVERSE_ACTION.md) is modelled separately.
-The complete section 354 exceptions remain supplied findings. The prospective-employment exceptions in 341(4) and (5) concern
+The [section 354 model](FAIR_WORK_INSTRUMENT_COVERAGE.md) can supply the employer exception finding. The prospective-employment exceptions in 341(4) and (5) concern
 section 340(1). These predicates do not determine liability or remedies.
 
 The [local batch](../data/draft_jobs/fair_protections.json) produced eight

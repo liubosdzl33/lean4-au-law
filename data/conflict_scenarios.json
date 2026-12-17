@@ -6600,7 +6600,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "Failure to table on time does not itself affect the determination’s validity."
+      "interpretation": "Failure to table on time does not itself affect the determination\u2019s validity."
     },
     {
       "id": "arrival-repeal-endpoints",
@@ -8277,7 +8277,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "A substantial-compliance declaration requires an interested person’s application."
+      "interpretation": "A substantial-compliance declaration requires an interested person\u2019s application."
     },
     {
       "id": "limits-cancellation-carrier-ordered-consent",
@@ -10679,7 +10679,7 @@
         "var": "specialCircumstancesAppropriate"
       },
       "expect": "disjoint",
-      "interpretation": "Special circumstances may permit consideration of another person’s resources."
+      "interpretation": "Special circumstances may permit consideration of another person\u2019s resources."
     },
     {
       "id": "opinion-resignation-child-needs-factors",
@@ -11897,7 +11897,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The deputy title pathways depend on the appointee’s choice."
+      "interpretation": "The deputy title pathways depend on the appointee\u2019s choice."
     },
     {
       "id": "notices-streams-secretary-effect",
@@ -12558,7 +12558,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The substitution power requires the Minister’s public-interest view."
+      "interpretation": "The substitution power requires the Minister\u2019s public-interest view."
     },
     {
       "id": "positions-homes-protection-redaction",
@@ -14701,7 +14701,7 @@
         ]
       },
       "expect": "disjoint",
-      "interpretation": "Sections 11A–11C cannot qualify by the division route; the other listed routes are held false.",
+      "interpretation": "Sections 11A\u201311C cannot qualify by the division route; the other listed routes are held false.",
       "domain": true
     },
     {
@@ -15633,7 +15633,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary’s start-of-period payability expectation is a separate finding."
+      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary\u2019s start-of-period payability expectation is a separate finding."
     },
     {
       "id": "youth-repeated-start-branches",
@@ -17108,6 +17108,343 @@
       "expect": "disjoint",
       "interpretation": "Subsection 342(2) requires a threat or organisation of a table action.",
       "domain": true
+    },
+    {
+      "id": "coverage-exception-needs-purpose",
+      "variables": [
+        "no_agreement",
+        "agreement_without_org",
+        "entity",
+        "entity_contract",
+        "chain_contract",
+        "grant",
+        "goods_services",
+        "determined_contract"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_coverage_current_exception",
+          "inputs": {
+            "no_agreement": {
+              "var": "no_agreement"
+            },
+            "agreement_without_org": {
+              "var": "agreement_without_org"
+            },
+            "entity": {
+              "var": "entity"
+            },
+            "entity_contract": {
+              "var": "entity_contract"
+            },
+            "chain_contract": {
+              "var": "chain_contract"
+            },
+            "grant": {
+              "var": "grant"
+            },
+            "goods_services": {
+              "var": "goods_services"
+            },
+            "determined_contract": {
+              "var": "determined_contract"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "grant"
+            }
+          },
+          {
+            "not": {
+              "var": "goods_services"
+            }
+          },
+          {
+            "not": {
+              "var": "determined_contract"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The current-coverage exception cannot apply without a qualifying purpose."
+    },
+    {
+      "id": "coverage-exception-needs-actor",
+      "variables": [
+        "no_agreement",
+        "agreement_without_org",
+        "entity",
+        "entity_contract",
+        "chain_contract",
+        "grant",
+        "goods_services",
+        "determined_contract"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_coverage_current_exception",
+          "inputs": {
+            "no_agreement": {
+              "var": "no_agreement"
+            },
+            "agreement_without_org": {
+              "var": "agreement_without_org"
+            },
+            "entity": {
+              "var": "entity"
+            },
+            "entity_contract": {
+              "var": "entity_contract"
+            },
+            "chain_contract": {
+              "var": "chain_contract"
+            },
+            "grant": {
+              "var": "grant"
+            },
+            "goods_services": {
+              "var": "goods_services"
+            },
+            "determined_contract": {
+              "var": "determined_contract"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "entity"
+            }
+          },
+          {
+            "not": {
+              "var": "entity_contract"
+            }
+          },
+          {
+            "not": {
+              "var": "chain_contract"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The current-coverage exception requires a qualifying Commonwealth actor."
+    },
+    {
+      "id": "coverage-proposed-exception-preserves-current",
+      "variables": [
+        "currentNo",
+        "currentOrg",
+        "proposedNo",
+        "proposedOrg",
+        "entity",
+        "entity_contract",
+        "chain_contract",
+        "grant",
+        "goods_services",
+        "determined_contract"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_coverage_proposed_exception",
+          "inputs": {
+            "no_agreement": {
+              "var": "proposedNo"
+            },
+            "agreement_without_org": {
+              "var": "proposedOrg"
+            },
+            "entity": {
+              "var": "entity"
+            },
+            "entity_contract": {
+              "var": "entity_contract"
+            },
+            "chain_contract": {
+              "var": "chain_contract"
+            },
+            "grant": {
+              "var": "grant"
+            },
+            "goods_services": {
+              "var": "goods_services"
+            },
+            "determined_contract": {
+              "var": "determined_contract"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "fw_coverage_current_exception",
+            "inputs": {
+              "no_agreement": {
+                "var": "currentNo"
+              },
+              "agreement_without_org": {
+                "var": "currentOrg"
+              },
+              "entity": {
+                "var": "entity"
+              },
+              "entity_contract": {
+                "var": "entity_contract"
+              },
+              "chain_contract": {
+                "var": "chain_contract"
+              },
+              "grant": {
+                "var": "grant"
+              },
+              "goods_services": {
+                "var": "goods_services"
+              },
+              "determined_contract": {
+                "var": "determined_contract"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A proposed-coverage exception can coexist with failure of the current-coverage exception."
+    },
+    {
+      "id": "coverage-protected-and-business",
+      "variables": [
+        "protected_action",
+        "discriminates",
+        "current_instrument",
+        "proposed_instrument"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_coverage_protected_industrial",
+          "inputs": {
+            "protected_action": {
+              "var": "protected_action"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fw_coverage_business_scope",
+          "inputs": {
+            "discriminates": {
+              "var": "discriminates"
+            },
+            "current_instrument": {
+              "var": "current_instrument"
+            },
+            "proposed_instrument": {
+              "var": "proposed_instrument"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Protected industrial action under subsection (2) does not remove the separate subsection (3) business rule."
+    },
+    {
+      "id": "coverage-chain-needs-entity",
+      "variables": [
+        "chain",
+        "primary_terms_nonparty",
+        "primary_entity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_coverage_chain",
+          "inputs": {
+            "chain": {
+              "var": "chain"
+            },
+            "primary_terms_nonparty": {
+              "var": "primary_terms_nonparty"
+            },
+            "primary_entity": {
+              "var": "primary_entity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "primary_entity"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A Commonwealth contractual arrangement chain requires a Commonwealth entity party to the primary arrangement."
+    },
+    {
+      "id": "coverage-delegation-needs-minister",
+      "variables": [
+        "minister_delegates",
+        "writing",
+        "another_minister"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_coverage_delegation",
+          "inputs": {
+            "minister_delegates": {
+              "var": "minister_delegates"
+            },
+            "writing": {
+              "var": "writing"
+            },
+            "another_minister": {
+              "var": "another_minister"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "another_minister"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A delegation under subsection (2D) must be to another Minister."
+    },
+    {
+      "id": "coverage-determination-needs-instrument",
+      "variables": [
+        "authorised_minister",
+        "instrument"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_coverage_determination",
+          "inputs": {
+            "authorised_minister": {
+              "var": "authorised_minister"
+            },
+            "instrument": {
+              "var": "instrument"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "instrument"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The subsection (2C) determination is made by legislative instrument."
     }
   ]
 }

@@ -10917,6 +10917,52 @@
               "sha256": "8574ef45aba6bc91532ac85ae3284e8e63bc59081eba3e9e06724024ebc9771e"
             }
           }
+        },
+        "354": {
+          "provision_key": "v3:fc367808c3868cb0cbc2820901c5fb150f7a3bcdb04b469d8259a0d3d904e11c",
+          "text_sha256": "50f44f216b56a2364630d1498895f8d097a4a088e6d1ac31fc2ca9012f1d065a",
+          "passages": {
+            "354(1)": {
+              "start": 74,
+              "end": 957,
+              "sha256": "928276d8805429a48ff1904746907e88af0d0e5294bbb5daf8b2f4e5629dcfb6"
+            },
+            "354(2)": {
+              "start": 958,
+              "end": 1023,
+              "sha256": "4a0b1ee5e27421417b70a23882d08ba7417a39bd9cc60531b492f87f8c9f8003"
+            },
+            "354(2A)": {
+              "start": 1024,
+              "end": 1918,
+              "sha256": "e7a82dae7156c08babbd1c0571031b6678d65e5d4e29a6761c5e14715425ca10"
+            },
+            "354(2B)": {
+              "start": 1919,
+              "end": 2871,
+              "sha256": "34413fe84d39301c0a9a659ca48619fdb1931fe6a131f02148f779893ab982c5"
+            },
+            "354(2C)": {
+              "start": 2872,
+              "end": 3030,
+              "sha256": "663b2aed87f57b4255bde69db77b3b2fccb4f4e41f96a9157b4e2efc1f0058a9"
+            },
+            "354(2D)": {
+              "start": 3031,
+              "end": 3182,
+              "sha256": "ed22b51a5e5e7f3a5b1a964f9bbde88424a6908672c053aff9fe0e60bb5eb146"
+            },
+            "354(3)": {
+              "start": 3183,
+              "end": 3812,
+              "sha256": "024553f8be0ec3c6f0ec3b3510dd1ecf361f28fdf571638c8ea42b19d7cc0db3"
+            },
+            "354(4)": {
+              "start": 3813,
+              "end": 4426,
+              "sha256": "0b906875cb7c7c74bfd9a0d783c357fda0911d0226dfe4c5f193731b22d9e04b"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -12454,6 +12500,36 @@
         ],
         "fw_adverse_employer_exception": [
           "342(4)"
+        ],
+        "fw_coverage_current_ground": [
+          "354(1)"
+        ],
+        "fw_coverage_proposed_ground": [
+          "354(1)"
+        ],
+        "fw_coverage_protected_industrial": [
+          "354(2)"
+        ],
+        "fw_coverage_current_exception": [
+          "354(2A)"
+        ],
+        "fw_coverage_proposed_exception": [
+          "354(2B)"
+        ],
+        "fw_coverage_business_scope": [
+          "354(3)"
+        ],
+        "fw_coverage_determination": [
+          "354(2C)"
+        ],
+        "fw_coverage_delegation": [
+          "354(2D)"
+        ],
+        "fw_coverage_chain": [
+          "354(4)"
+        ],
+        "fw_coverage_arrangement": [
+          "354(4)"
         ]
       }
     },

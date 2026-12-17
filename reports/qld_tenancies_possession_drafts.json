@@ -1,0 +1,724 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "350": "When may an owner apply for a warrant of possession?",
+      "351": "When does a warrant of possession end under subsection 351(4)?",
+      "353": "When must possession be recovered only in a way authorised by the Act?",
+      "355": "When is a tenant taken to have abandoned premises after notice?",
+      "356": "When may a tenant dispute an abandonment termination notice?",
+      "357": "When may a lessor apply for an order about abandonment?"
+    }
+  },
+  "drafts": {
+    "350": {
+      "binding": {
+        "section": "350",
+        "text_sha256": "f94eb34434c46461d7af47068a9a3ad4134120d6a776d55b0343acf5650ac190"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2087.65,
+            "prompt_sha256": "5e4ec2ded5621cf20043740fcdd62ed53240cb4efdb26402e9b70767b77e33f8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 623,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 136015102
+          }
+        }
+      ],
+      "candidate": {
+        "name": "owner_applies_for_warrant",
+        "meaning": "true means the owner is eligible to apply for a warrant of possession under the conditions stated in the subsection",
+        "inputs": [
+          "no_tenancy_agreement",
+          "person_occupying_without_consent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "no_tenancy_agreement",
+              "value": true
+            },
+            {
+              "input": "person_occupying_without_consent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L5, L6, L7, L8, L9",
+        "limitations": [
+          "excessive_hardship_not_covered",
+          "other_process_not_covered"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "no_tenancy_agreement"
+          },
+          {
+            "var": "person_occupying_without_consent"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 42,
+        "end": 547,
+        "sha256": "b4e04a74a74886dfcc050706f92aa44a8c8beddaed261a0ac2fb1a577db87378",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_owner_applies_for_warrant (arg_no_tenancy_agreement arg_person_occupying_without_consent : Bool) : Bool :=\n  (arg_no_tenancy_agreement && arg_person_occupying_without_consent)\ntheorem candidate_owner_applies_for_warrant_has_true_case : candidate_owner_applies_for_warrant true true = true := by decide\ntheorem candidate_owner_applies_for_warrant_has_false_case : candidate_owner_applies_for_warrant false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "351": {
+      "binding": {
+        "section": "351",
+        "text_sha256": "367c48ca594211f580f1e5d4363ce513ff695ecfeb64c005f5ff73b3ef39a16e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2777.63,
+            "prompt_sha256": "10e67f511a89d1de132265462f0c94505cf8b2ee0a9938e85f210d157df34a8e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1065,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 127228682
+          }
+        }
+      ],
+      "candidate": {
+        "name": "warrant_ends",
+        "meaning": "true means the warrant of possession ends on the later day specified in the warrant under subsection 351(4)(b) due to special circumstances",
+        "inputs": [
+          "special_circumstances",
+          "later_day_specified"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "special_circumstances",
+              "value": true
+            },
+            {
+              "input": "later_day_specified",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L28, L29, L30, L31, L32, L33, L34",
+        "limitations": [
+          "the specific nature of the special circumstances is not modeled",
+          "the process by which the tribunal determines special circumstances is not modeled",
+          "the definition of 'later day' is not explicitly modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "special_circumstances"
+          },
+          {
+            "var": "later_day_specified"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1822,
+        "end": 2299,
+        "sha256": "c4f507ab7cdbccbb459b9988b8ac188adb990167e2f8cb23d34b83d837248d52",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L28",
+          "L29",
+          "L30",
+          "L31",
+          "L32",
+          "L33",
+          "L34"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_warrant_ends (arg_special_circumstances arg_later_day_specified : Bool) : Bool :=\n  (arg_special_circumstances && arg_later_day_specified)\ntheorem candidate_warrant_ends_has_true_case : candidate_warrant_ends true true = true := by decide\ntheorem candidate_warrant_ends_has_false_case : candidate_warrant_ends false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "353": {
+      "binding": {
+        "section": "353",
+        "text_sha256": "ac29a7b4d4eed0f09de007bc7ecf973246be088a9d9238fe6326e8afd4aaed5d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1587.72,
+            "prompt_sha256": "7ca0ac1d8b08583a73c33bb882b8bc9b0e472fb9620cc5c1f7fe9f8cd2d8bcb9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 422,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 134,
+            "load_duration_ns": 127913813
+          }
+        }
+      ],
+      "candidate": {
+        "name": "possession_recovery_authorised",
+        "meaning": "true means possession may be recovered in a way authorised by the Act",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "the specific ways of recovery authorised by the Act are not modeled",
+          "the conditions under which notice is given are not modeled",
+          "the definition of 'premises' is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 459,
+        "end": 531,
+        "sha256": "6efaf5649db40ecaad731cae79e26d0c9781d96a9b1c09e8e2e8c5b4594ac5ba",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_possession_recovery_authorised (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_possession_recovery_authorised_has_true_case : candidate_possession_recovery_authorised true = true := by decide\ntheorem candidate_possession_recovery_authorised_has_false_case : candidate_possession_recovery_authorised false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "355": {
+      "binding": {
+        "section": "355",
+        "text_sha256": "ad8ab9507fd53337c73385aff6ad1af1413f66889e0128f87a5c0b33a70c0f58"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5213.31,
+            "prompt_sha256": "76992fbfb052b788562f81404b5a8c2b6eb1f7c3cf70fbe4130dc0ee1cdf5de7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 768,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 370,
+            "load_duration_ns": 129941322
+          },
+          "candidate": {
+            "name": "tenant_abandoned_premisses",
+            "meaning": "true means the tenant is taken to have abandoned the premises as per the law",
+            "inputs": [
+              "notice_received",
+              "no_action_taken",
+              "no_response_to_entry_notice",
+              "rent_not_paid",
+              "uncollected_mail_present",
+              "household_goods_absent",
+              "services_disconnected",
+              "neighbours_report_abandonment"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_received",
+                  "value": true
+                },
+                {
+                  "input": "no_action_taken",
+                  "value": true
+                },
+                {
+                  "input": "no_response_to_entry_notice",
+                  "value": true
+                },
+                {
+                  "input": "rent_not_paid",
+                  "value": true
+                },
+                {
+                  "input": "uncollected_mail_present",
+                  "value": true
+                },
+                {
+                  "input": "household_goods_absent",
+                  "value": true
+                },
+                {
+                  "input": "services_disconnected",
+                  "value": true
+                },
+                {
+                  "input": "neighbours_report_abandonment",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L19, L20, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L32",
+            "limitations": [
+              "the legal interpretation of 'reasonable grounds' is not fully modeled",
+              "the subjective nature of 'reasonable grounds' is not captured",
+              "the interaction between the listed factors and the legal judgment is not modeled",
+              "the requirement for the notice to be in approved form is not modeled",
+              "the time frame of 7 days is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5413.08,
+            "prompt_sha256": "5fae386f445712a501836b1cdcaddd7b612b0771abe5b0e90e222b2c42707977",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1143,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 370,
+            "load_duration_ns": 130263087
+          },
+          "candidate": {
+            "name": "tenant_abandoned_premises",
+            "meaning": "true means the tenant is taken to have abandoned the premises as per the law",
+            "inputs": [
+              "notice_received",
+              "no_action_taken",
+              "no_response_to_entry_notice",
+              "rent_not_paid",
+              "uncollected_mail_present",
+              "household_goods_absent",
+              "services_disconnected",
+              "neighbours_report_abandonment"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_received",
+                  "value": true
+                },
+                {
+                  "input": "no_action_taken",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "no_response_to_entry_notice",
+                  "value": true
+                },
+                {
+                  "input": "rent_not_paid",
+                  "value": true
+                },
+                {
+                  "input": "uncollected_mail_present",
+                  "value": true
+                },
+                {
+                  "input": "household_goods_absent",
+                  "value": true
+                },
+                {
+                  "input": "services_disconnected",
+                  "value": true
+                },
+                {
+                  "input": "neighbours_report_abandonment",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L19, L20, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32",
+            "limitations": [
+              "the legal interpretation of 'reasonable grounds' is not fully modeled",
+              "the subjective nature of 'reasonable grounds' is not captured",
+              "the interaction between the listed factors and the legal judgment is not modeled",
+              "the requirement for the notice to be in approved form is not modeled",
+              "the time frame of 7 days is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5240.66,
+            "prompt_sha256": "90c60e61f8d8af6a28cd1299958b813acf3797c0b44b28b11822dd3ed502f834",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1139,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 370,
+            "load_duration_ns": 138748935
+          },
+          "candidate": {
+            "name": "tenant_abandoned_premises",
+            "meaning": "true means the tenant is taken to have abandoned the premises as per the law",
+            "inputs": [
+              "notice_received",
+              "no_action_taken",
+              "no_response_to_entry_notice",
+              "rent_not_paid",
+              "uncollected_mail_present",
+              "household_goods_absent",
+              "services_disconnected",
+              "neighbours_report_abandonment"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_received",
+                  "value": true
+                },
+                {
+                  "input": "no_action_taken",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "no_response_to_entry_notice",
+                  "value": true
+                },
+                {
+                  "input": "rent_not_paid",
+                  "value": true
+                },
+                {
+                  "input": "uncollected_mail_present",
+                  "value": true
+                },
+                {
+                  "input": "household_goods_absent",
+                  "value": true
+                },
+                {
+                  "input": "services_disconnected",
+                  "value": true
+                },
+                {
+                  "input": "neighbours_report_abandonment",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L19, L20, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32",
+            "limitations": [
+              "the legal interpretation of 'reasonable grounds' is not fully modeled",
+              "the subjective nature of 'reasonable grounds' is not captured",
+              "the interaction between the listed factors and the legal judgment is not modeled",
+              "the requirement for the notice to be in approved form is not modeled",
+              "the time frame of 7 days is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4609.48,
+            "prompt_sha256": "42a1bcedfb5b9e5e55ec5644ac2680c360da5efac4e967b7d267a3ebf77acffe",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1163,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 334,
+            "load_duration_ns": 129149079
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenant_abandoned_premises",
+        "meaning": "true means the tenant is taken to have abandoned the premises as per the law",
+        "inputs": [
+          "notice_received",
+          "no_action_taken",
+          "no_response_to_entry_notice",
+          "rent_not_paid",
+          "uncollected_mail_present",
+          "household_goods_absent",
+          "services_disconnected",
+          "neighbours_report_abandonment"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_received",
+              "value": true
+            },
+            {
+              "input": "no_action_taken",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "no_response_to_entry_notice",
+              "value": true
+            },
+            {
+              "input": "rent_not_paid",
+              "value": true
+            },
+            {
+              "input": "uncollected_mail_present",
+              "value": true
+            },
+            {
+              "input": "household_goods_absent",
+              "value": true
+            },
+            {
+              "input": "services_disconnected",
+              "value": true
+            },
+            {
+              "input": "neighbours_report_abandonment",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L19, L20, L21",
+        "limitations": [
+          "the legal interpretation of 'reasonable grounds' is not fully modeled",
+          "the subjective nature of 'reasonable grounds' is not captured",
+          "the interaction between the listed factors and the legal judgment is not modeled",
+          "the requirement for the notice to be in approved form is not modeled",
+          "the time frame of 7 days is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_received"
+              },
+              {
+                "var": "no_action_taken"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "no_response_to_entry_notice"
+              },
+              {
+                "var": "rent_not_paid"
+              },
+              {
+                "var": "uncollected_mail_present"
+              },
+              {
+                "var": "household_goods_absent"
+              },
+              {
+                "var": "services_disconnected"
+              },
+              {
+                "var": "neighbours_report_abandonment"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1186,
+        "end": 1402,
+        "sha256": "7b0b7a710b06efb7c63ca8d4713d3c2f31738f9ea98ddb063255d9faf3769664",
+        "truth_table_rows": 256,
+        "true_rows": 67,
+        "line_ids": [
+          "L19",
+          "L20",
+          "L21"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenant_abandoned_premises (arg_notice_received arg_no_action_taken arg_no_response_to_entry_notice arg_rent_not_paid arg_uncollected_mail_present arg_household_goods_absent arg_services_disconnected arg_neighbours_report_abandonment : Bool) : Bool :=\n  ((arg_notice_received && arg_no_action_taken) || (arg_no_response_to_entry_notice && arg_rent_not_paid && arg_uncollected_mail_present && arg_household_goods_absent && arg_services_disconnected && arg_neighbours_report_abandonment))\ntheorem candidate_tenant_abandoned_premises_has_true_case : candidate_tenant_abandoned_premises false false true true true true true true = true := by decide\ntheorem candidate_tenant_abandoned_premises_has_false_case : candidate_tenant_abandoned_premises false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "356": {
+      "binding": {
+        "section": "356",
+        "text_sha256": "197403c88c3bce93a8c21a1b7bd18bd2628ae88d7aee4ee87cb9c4d680d1cd19"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2181.68,
+            "prompt_sha256": "c17f55acd11094d4c03706280293a2a55ac97cb18d605fbd160891f6e0c0be47",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 621,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 136342264
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenant_disputes_abandonment_notice",
+        "meaning": "true means the tenant has a valid reason to challenge the abandonment termination notice under the Act",
+        "inputs": [
+          "notice_given",
+          "application_made_within_28_days",
+          "application_made_within_7_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "application_made_within_28_days",
+              "value": true
+            },
+            {
+              "input": "application_made_within_7_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L6, L14",
+        "limitations": [
+          "the specific grounds for dispute are not modeled",
+          "the tribunal's discretion is not modeled",
+          "the compensation calculation is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "application_made_within_28_days"
+          },
+          {
+            "var": "application_made_within_7_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 54,
+        "end": 766,
+        "sha256": "b505a72b1de46e6f3b207c2968cf3f627ebf48436841997487df62516c6b8075",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L6",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenant_disputes_abandonment_notice (arg_notice_given arg_application_made_within_28_days arg_application_made_within_7_days : Bool) : Bool :=\n  (arg_notice_given && arg_application_made_within_28_days && arg_application_made_within_7_days)\ntheorem candidate_tenant_disputes_abandonment_notice_has_true_case : candidate_tenant_disputes_abandonment_notice true true true = true := by decide\ntheorem candidate_tenant_disputes_abandonment_notice_has_false_case : candidate_tenant_disputes_abandonment_notice false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "357": {
+      "binding": {
+        "section": "357",
+        "text_sha256": "56e3a8c7726112281b21e07152a49f4d35db5af077062bced8367c87ee0bf944"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2219.17,
+            "prompt_sha256": "d98f2b87886119d12ccef4979027109c9b43a6d8f6ec5930d0e9b1885323f915",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 839,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 133823040
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_abandonment_order",
+        "meaning": "true means the lessor has reasonable grounds to believe the tenant has abandoned the premises",
+        "inputs": [
+          "reasonable_grounds_to_believe_abandonment",
+          "tenant_has_abandoned_premises"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonable_grounds_to_believe_abandonment",
+              "value": true
+            },
+            {
+              "input": "tenant_has_abandoned_premises",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "the tribunal or registrar may consider additional factors listed in subsection (6)",
+          "the tenant may apply for a review under section 361",
+          "the application may be decided by a tribunal or registrar"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reasonable_grounds_to_believe_abandonment"
+          },
+          {
+            "var": "tenant_has_abandoned_premises"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 35,
+        "end": 113,
+        "sha256": "e1c543eba97b349d63ea47e472f26927d7421a7cea9f3574d376fee5064d0e16",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_abandonment_order (arg_reasonable_grounds_to_believe_abandonment arg_tenant_has_abandoned_premises : Bool) : Bool :=\n  (arg_reasonable_grounds_to_believe_abandonment && arg_tenant_has_abandoned_premises)\ntheorem candidate_may_apply_for_abandonment_order_has_true_case : candidate_may_apply_for_abandonment_order true true = true := by decide\ntheorem candidate_may_apply_for_abandonment_order_has_false_case : candidate_may_apply_for_abandonment_order false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

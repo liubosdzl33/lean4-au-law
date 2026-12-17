@@ -1,0 +1,121 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "26f8493984063a793d4f223090de2d848ea3478856a2e109d3e38989a6302166",
+  "lean_sha256": "f41c411a632a1cc86c1a88c83ca9c9063474ce233791ed1414912f45c88ad2ef",
+  "usage": {
+    "attempts": 9,
+    "missing_usage": 0,
+    "prompt_tokens": 7783,
+    "generated_tokens": 2338,
+    "model_elapsed_ms": 31330.38
+  },
+  "comparisons": [
+    {
+      "section": "350",
+      "status": "unreviewed",
+      "assumptions": "The applicant is the owner and the agreement finding means no agreement is in effect.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "351",
+      "status": "unreviewed",
+      "assumptions": "The tribunal is satisfied when special circumstances are flagged; a stated later day is day 20.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "353",
+      "status": "unreviewed",
+      "limitation": "A notice flag does not establish whether the occupant is a current or holding-over tenant or whether recovery is authorised."
+    },
+    {
+      "section": "355",
+      "status": "unreviewed",
+      "assumptions": "The notice is valid under section 355. No action means no section 356 action within seven days of receipt. Listed indicators do not themselves deem abandonment.",
+      "assignments": 256,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_received": false,
+            "no_action_taken": false,
+            "no_response_to_entry_notice": true,
+            "rent_not_paid": true,
+            "uncollected_mail_present": true,
+            "household_goods_absent": true,
+            "services_disconnected": true,
+            "neighbours_report_abandonment": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_received": false,
+            "no_action_taken": true,
+            "no_response_to_entry_notice": true,
+            "rent_not_paid": true,
+            "uncollected_mail_present": true,
+            "household_goods_absent": true,
+            "services_disconnected": true,
+            "neighbours_report_abandonment": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_received": true,
+            "no_action_taken": false,
+            "no_response_to_entry_notice": true,
+            "rent_not_paid": true,
+            "uncollected_mail_present": true,
+            "household_goods_absent": true,
+            "services_disconnected": true,
+            "neighbours_report_abandonment": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "356",
+      "status": "unreviewed",
+      "assumptions": "A tenant disputes a valid notice and applies; the flags measure days after giving, not receipt.",
+      "assignments": 6,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": true,
+            "application_made_within_28_days": true,
+            "application_made_within_7_days": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "357",
+      "status": "unreviewed",
+      "assumptions": "The applicant is the lessor. Actual abandonment is distinct from reasonable belief.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "reasonable_grounds_to_believe_abandonment": true,
+            "tenant_has_abandoned_premises": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ]
+}

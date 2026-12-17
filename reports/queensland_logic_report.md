@@ -442,3 +442,14 @@ separates required considerations from discretionary findings in sections
 cover four drafts. Sections 345A, 347, 347A and 347B cannot be compared
 without separate findings about consideration or justification. The absence
 of a comparable draft does not establish statutory consistency.
+
+
+## Queensland possession and abandonment
+
+The [possession model](../LeanAuLaw/Queensland/PossessionAndAbandonment.lean)
+checks selected rules in sections 350–351, 353 and 355–357. The
+[restricted comparisons](qld_possession_comparisons.json) identify differences
+in drafts for sections 355, 356 and 357. Section 353 lacks the relevant
+recovery findings. The model shows that deemed abandonment and a later
+dispute route can coexist. These draft differences do not establish a
+statutory conflict.

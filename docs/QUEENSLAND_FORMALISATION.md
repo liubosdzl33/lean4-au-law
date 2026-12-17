@@ -555,3 +555,24 @@ Qwen3 8B recorded 13 attempts, 9,943 prompt tokens, 3,112 generated tokens
 and 40.47 seconds of model-call time. Four of eight drafts support restricted
 comparisons. Sections 345A, 347, 347A and 347B lack the separate findings
 needed to compare a duty to consider or a justification judgment.
+
+
+## Possession and abandonment
+
+[PossessionAndAbandonment.lean](../LeanAuLaw/Queensland/PossessionAndAbandonment.lean)
+covers selected rules in sections 350–351, 353 and 355–357. It checks
+application eligibility, warrant dates, authorised recovery and abandonment
+notice and dispute timing. The model distinguishes the seven days after
+receipt in section 355 from the deadlines after giving notice in section 356.
+A deemed abandonment can coexist with a later dispute route.
+
+Run `python3 tools/draft_queensland.py --source tenancies --possession`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_possession --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_possession_comparisons.json).
+
+Qwen3 8B recorded 9 attempts, 7,783 prompt tokens, 2,338 generated tokens
+and 31.33 seconds of model-call time. Section 353 lacks the facts needed for
+comparison. Sections 355, 356 and 357 differ on some assignments. The section
+355 indicators can support reasonable belief without themselves deeming
+abandonment. Dates and valid-notice findings are supplied.

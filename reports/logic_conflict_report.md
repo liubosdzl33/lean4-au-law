@@ -4719,3 +4719,20 @@ meanings do not support a faithful comparison. Eight drafts used 6,897
 prompt and 2,726 generated tokens across ten recorded attempts. These
 findings concern draft encodings and supplied facts. They do not establish
 a conflict in the legislation.
+
+## Victorian rooming-house terms and consent
+
+The [terms and consent checks](vic_rooming_terms_checks.json) cover 3,954
+finite assignments for sections 94AB–94AF and 94B–94D. The model checks
+that an increase requires all effective consents and that conversion of an
+exclusive right produces a shared right. Notice expiry, withdrawal and
+the last-consent waiting period are checked at whole-day boundaries.
+
+The [local draft comparisons](vic_draft_comparisons.json) match 94AB and
+94AE on the supplied domains. Differences in 94ABA, 94AC, 94AD, 94AF,
+94B, 94C and 94D include treating alternative prohibited terms as joint
+requirements, omitting application or prior-agreement conditions, and
+treating a timely withdrawal as supporting effectiveness. The notice
+comparison groups some omitted fields together. Eleven recorded attempts
+used 9,788 prompt and 3,362 generated tokens. These are draft-encoding
+differences. The checks did not establish a conflict in the legislation.

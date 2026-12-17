@@ -174,6 +174,13 @@
       "generated_tokens": 2726,
       "model_elapsed_ms": 32903.73,
       "missing_usage_attempts": 0
+    },
+    "rooming_terms": {
+      "recorded_attempts": 11,
+      "prompt_tokens": 9788,
+      "generated_tokens": 3362,
+      "model_elapsed_ms": 43998.46,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -279,7 +286,8 @@
     "notice_limits": "8f0e1c531236d0eab70ef70d7bd6f95e60aebcf7e6662943a671b40ac2cb7de8",
     "notice_procedure": "a08379af307576525b927635859c80863c7236d132e452f5d4c8c81648bf266c",
     "challenges": "814d6cfbd85ebeb3c3f266f821cbf4be5fbaf1b1f204826afd69218d41b89c7b",
-    "rooming": "f618ce91e17330b5461aa93e49726b8e636a68d640d057cac325c382f8948c95"
+    "rooming": "f618ce91e17330b5461aa93e49726b8e636a68d640d057cac325c382f8948c95",
+    "rooming_terms": "6ad005afd36e4ac5ad5e8741664965ee01d8292943968ce680cf4b00ebc0c720"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -307,7 +315,8 @@
     "ResidentialTenancyNoticeLimits": "4184a5adf7c0ea8a5cb763f63fa85e2a912fe3c0b34ec434f5e78d514d03a38a",
     "ResidentialTenancyNoticeProcedure": "04ba977aed1eab8007babf4189a991649ca8975937eb3680b1041e7bf26fcf51",
     "ResidentialTenancyChallenges": "17bc5659cc00e65d199a5d6a7499fc44327a52770ba43382b9572aed7584f77c",
-    "RoomingHouseResidency": "0466e274a669a3200a5eb73a8b3226343980f7c2128907e0046fab63dee1c5b1"
+    "RoomingHouseResidency": "0466e274a669a3200a5eb73a8b3226343980f7c2128907e0046fab63dee1c5b1",
+    "RoomingHouseTermsAndConsent": "272f47fcb9732d83d3c6f2803f07c728a5fb57353ce1e05cc1649375bcca3381"
   },
   "comparisons": [
     {
@@ -5873,6 +5882,438 @@
           },
           "draft": false,
           "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "rooming_terms",
+      "section": "94AB",
+      "assumptions": "Compare section 94AB consistency requirements. Section 94AC invalidity is checked separately.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "rooming_terms",
+      "section": "94ABA",
+      "assumptions": "Compare the voidness of a term under subsection (2), which does not require preparation or authorisation.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "prohibited": true,
+            "fixed": true,
+            "preparing": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "rooming_terms",
+      "section": "94AC",
+      "assumptions": "Assume a fixed term rooming house agreement.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "prohibited": false,
+            "mustNot": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "prohibited": true,
+            "mustNot": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "rooming_terms",
+      "section": "94AD",
+      "assumptions": "Each flag denotes a term meeting the statutory description. Cleaning terms have the prescribed-form exception.",
+      "assignments": 512,
+      "differences": 505,
+      "counterexamples": [
+        {
+          "findings": {
+            "insurance": false,
+            "liability": false,
+            "breach": false,
+            "clean": false,
+            "cost": false,
+            "benefit": false,
+            "prescribed": false,
+            "preparation": true,
+            "inForm": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "insurance": false,
+            "liability": false,
+            "breach": false,
+            "clean": false,
+            "cost": false,
+            "benefit": false,
+            "prescribed": false,
+            "preparation": true,
+            "inForm": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "insurance": false,
+            "liability": false,
+            "breach": false,
+            "clean": false,
+            "cost": false,
+            "benefit": false,
+            "prescribed": true,
+            "preparation": false,
+            "inForm": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "insurance": false,
+            "liability": false,
+            "breach": false,
+            "clean": false,
+            "cost": false,
+            "benefit": false,
+            "prescribed": true,
+            "preparation": false,
+            "inForm": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "insurance": false,
+            "liability": false,
+            "breach": false,
+            "clean": false,
+            "cost": false,
+            "benefit": false,
+            "prescribed": true,
+            "preparation": true,
+            "inForm": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "insurance": false,
+            "liability": false,
+            "breach": false,
+            "clean": false,
+            "cost": false,
+            "benefit": false,
+            "prescribed": true,
+            "preparation": true,
+            "inForm": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "insurance": false,
+            "liability": false,
+            "breach": false,
+            "clean": false,
+            "cost": false,
+            "benefit": true,
+            "prescribed": false,
+            "preparation": false,
+            "inForm": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "insurance": false,
+            "liability": false,
+            "breach": false,
+            "clean": false,
+            "cost": false,
+            "benefit": true,
+            "prescribed": false,
+            "preparation": false,
+            "inForm": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "rooming_terms",
+      "section": "94AE",
+      "assumptions": "Assume the term requires cleaning or its cost. Restore means the condition immediately before the agreement.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "rooming_terms",
+      "section": "94AF",
+      "assumptions": "Application is by the resident. Continuing means after a previous fixed term agreement ended. Notice alone does not trigger this order.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": false,
+            "application": true,
+            "existing": true,
+            "notFullyWritten": true,
+            "continuing": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "application": false,
+            "existing": true,
+            "notFullyWritten": true,
+            "continuing": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rooming_terms",
+      "section": "94B",
+      "assumptions": "Assume one existing resident and a timely notice and consent if supplied. Compare the combined permission and conversion outcome.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": true,
+            "received": true,
+            "effective": true,
+            "exclusive": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rooming_terms",
+      "section": "94C",
+      "assumptions": "Other fields jointly represent written notice, both rents, consent and timing statements and lawful capacity. Notice timing uses whole days.",
+      "assignments": 1024,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "given": true,
+            "approved": true,
+            "date": true,
+            "section": true,
+            "seeks": true,
+            "capacity": true,
+            "noNotice": true,
+            "operator": true,
+            "otherFields": false,
+            "active": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "approved": true,
+            "date": true,
+            "section": true,
+            "seeks": true,
+            "capacity": true,
+            "noNotice": true,
+            "operator": true,
+            "otherFields": false,
+            "active": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "approved": true,
+            "date": true,
+            "section": true,
+            "seeks": true,
+            "capacity": true,
+            "noNotice": true,
+            "operator": true,
+            "otherFields": true,
+            "active": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rooming_terms",
+      "section": "94D",
+      "assumptions": "Assume the last consent day is 10. Valid refers to the notice; withdrawal must be written to the operator within three days.",
+      "assignments": 1024,
+      "differences": 13,
+      "counterexamples": [
+        {
+          "findings": {
+            "received": true,
+            "valid": false,
+            "written": true,
+            "capacity": true,
+            "signed": true,
+            "dated": true,
+            "withdrawal": false,
+            "within": false,
+            "toOperator": false,
+            "waiting": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "received": true,
+            "valid": false,
+            "written": true,
+            "capacity": true,
+            "signed": true,
+            "dated": true,
+            "withdrawal": false,
+            "within": false,
+            "toOperator": true,
+            "waiting": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "received": true,
+            "valid": false,
+            "written": true,
+            "capacity": true,
+            "signed": true,
+            "dated": true,
+            "withdrawal": false,
+            "within": true,
+            "toOperator": false,
+            "waiting": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "received": true,
+            "valid": false,
+            "written": true,
+            "capacity": true,
+            "signed": true,
+            "dated": true,
+            "withdrawal": false,
+            "within": true,
+            "toOperator": true,
+            "waiting": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "received": true,
+            "valid": false,
+            "written": true,
+            "capacity": true,
+            "signed": true,
+            "dated": true,
+            "withdrawal": true,
+            "within": false,
+            "toOperator": false,
+            "waiting": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "received": true,
+            "valid": false,
+            "written": true,
+            "capacity": true,
+            "signed": true,
+            "dated": true,
+            "withdrawal": true,
+            "within": false,
+            "toOperator": true,
+            "waiting": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "received": true,
+            "valid": false,
+            "written": true,
+            "capacity": true,
+            "signed": true,
+            "dated": true,
+            "withdrawal": true,
+            "within": true,
+            "toOperator": false,
+            "waiting": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "received": true,
+            "valid": false,
+            "written": true,
+            "capacity": true,
+            "signed": true,
+            "dated": true,
+            "withdrawal": true,
+            "within": true,
+            "toOperator": false,
+            "waiting": true
+          },
+          "draft": true,
+          "lean_reference": false
         }
       ]
     }

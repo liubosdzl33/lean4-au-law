@@ -156,6 +156,13 @@ HEADINGS = {
     "93": "Rights cannot be assigned", "93A": "Fixed term rooming house agreements",
     "94": "Power to enter agreements other than fixed term",
     "94A": "Harsh and unconscionable terms", "94AB": "Additional terms for fixed term rooming house",
+    "94ABA": "Offence to include prohibited term in fixed term",
+    "94AC": "Invalid terms", "94AD": "Prohibited terms—general",
+    "94AE": "Prescribed terms—professional cleaning",
+    "94AF": "Application to Tribunal to order preparation of",
+    "94B": "Consent required for increase in room capacity",
+    "94C": "Notice of increase in room capacity", "94D": "Consent of resident to increased room capacity",
+    "94E": "Occupancy application forms must include",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -195,6 +202,8 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("91ZZU", "91ZZV"), ("91ZZV", "92"),
     ("92", "92A"), ("92A", "92B"), ("92B", "92C"), ("92C", "93"),
     ("93", "93A"), ("93A", "94"), ("94", "94A"), ("94A", "94AB"),
+    ("94AB", "94ABA"), ("94ABA", "94AC"), ("94AC", "94AD"), ("94AD", "94AE"),
+    ("94AE", "94AF"), ("94AF", "94B"), ("94B", "94C"), ("94C", "94D"), ("94D", "94E"),
 ]
 
 

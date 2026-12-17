@@ -1,0 +1,927 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "94AB": "What additional terms may a fixed term rooming house agreement include?",
+      "94ABA": "When is preparing or authorising a fixed term agreement with a prohibited term forbidden and what is the effect on that term?",
+      "94AC": "When is a term in a fixed term rooming house agreement invalid?",
+      "94AD": "Which terms are prohibited in a fixed term rooming house agreement and what exceptions apply?",
+      "94AE": "When may a fixed term rooming house agreement include a professional cleaning term?",
+      "94AF": "When may the Tribunal order preparation of a fixed term rooming house agreement?",
+      "94B": "When may room capacity be increased and when does an exclusive right become shared?",
+      "94C": "What must a notice of increased room capacity contain and when is it invalid or expired?",
+      "94D": "What makes consent to increased room capacity effective and when may it be withdrawn?"
+    }
+  },
+  "drafts": {
+    "94AB": {
+      "binding": {
+        "section": "94AB",
+        "text_sha256": "b69a8e278ffa5592f851df3fc5b55ce2556419c163e696baa409407f4369ad46"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1770.66,
+            "prompt_sha256": "636d84c15835def77be3a96edb9558121909f142e8996c95e01193e750a9ba8a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 503,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 153,
+            "load_duration_ns": 136103202
+          }
+        }
+      ],
+      "candidate": {
+        "name": "additional_terms_allowed",
+        "meaning": "true means the agreement may include terms not inconsistent with the Act or the prescribed form",
+        "inputs": [
+          "term_not_inconsistent_with_act",
+          "term_complies_with_form"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_not_inconsistent_with_act",
+              "value": true
+            },
+            {
+              "input": "term_complies_with_form",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "does not model invalid terms under section 94AC",
+          "does not model the specific content of the additional terms"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "term_not_inconsistent_with_act"
+          },
+          {
+            "var": "term_complies_with_form"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 200,
+        "end": 407,
+        "sha256": "d8c996f86804cf206b4a192330c607888fea1a2586536078c4d66e1ca5de629f",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_additional_terms_allowed (arg_term_not_inconsistent_with_act arg_term_complies_with_form : Bool) : Bool :=\n  (arg_term_not_inconsistent_with_act && arg_term_complies_with_form)\ntheorem candidate_additional_terms_allowed_has_true_case : candidate_additional_terms_allowed true true = true := by decide\ntheorem candidate_additional_terms_allowed_has_false_case : candidate_additional_terms_allowed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94ABA": {
+      "binding": {
+        "section": "94ABA",
+        "text_sha256": "26f46e6c04bd3d7c252d1b70649b2fe452cd92641eab4de43c8ece5c786abe8d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2454.81,
+            "prompt_sha256": "6bd99c365f748cc1bc765ed17594b7dad130d11b3092f4455db5d6e0eedb0918",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 473,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 131698604
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_term_in_fixed_term_agreement",
+        "meaning": "true means the term is void and unenforceable",
+        "inputs": [
+          "term_referenced_in_94ad",
+          "agreement_is_fixed_term_rooming_house",
+          "preparing_or_authorising_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_referenced_in_94ad",
+              "value": true
+            },
+            {
+              "input": "agreement_is_fixed_term_rooming_house",
+              "value": true
+            },
+            {
+              "input": "preparing_or_authorising_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the penalty units",
+          "does not model the voiding effect explicitly",
+          "does not model the amendment references"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "term_referenced_in_94ad"
+          },
+          {
+            "var": "agreement_is_fixed_term_rooming_house"
+          },
+          {
+            "var": "preparing_or_authorising_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 251,
+        "sha256": "3646fdd64e3c2fd790a3818f4ab9dfb63431886ddb84cb96f0602a785b678de5",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_term_in_fixed_term_agreement (arg_term_referenced_in_94ad arg_agreement_is_fixed_term_rooming_house arg_preparing_or_authorising_agreement : Bool) : Bool :=\n  (arg_term_referenced_in_94ad && arg_agreement_is_fixed_term_rooming_house && arg_preparing_or_authorising_agreement)\ntheorem candidate_prohibited_term_in_fixed_term_agreement_has_true_case : candidate_prohibited_term_in_fixed_term_agreement true true true = true := by decide\ntheorem candidate_prohibited_term_in_fixed_term_agreement_has_false_case : candidate_prohibited_term_in_fixed_term_agreement false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94AC": {
+      "binding": {
+        "section": "94AC",
+        "text_sha256": "d8facb9fcc75dd42baa52e3c8a00ed88994fbd3ab618081dd8ac0a6979bc9c7b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1710.42,
+            "prompt_sha256": "33271469cc974bbc856ceb604240f18ab212532fa630c3a6b172a450cb72e39e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 487,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 131971583
+          }
+        }
+      ],
+      "candidate": {
+        "name": "term_invalid",
+        "meaning": "true means the term is invalid under the Act",
+        "inputs": [
+          "term_prohibited",
+          "term_required_excluded"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_prohibited",
+              "value": true
+            },
+            {
+              "input": "term_required_excluded",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "does not model the Tribunal's declaration process",
+          "does not model the effect of section 94A",
+          "does not model the interaction with section 84 or 91"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "term_prohibited"
+          },
+          {
+            "var": "term_required_excluded"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 583,
+        "end": 740,
+        "sha256": "46a6bf9296c4ece6bb66055d36d715a96917f40f95eb3dc3d2a4ec564f246825",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_term_invalid (arg_term_prohibited arg_term_required_excluded : Bool) : Bool :=\n  (arg_term_prohibited && arg_term_required_excluded)\ntheorem candidate_term_invalid_has_true_case : candidate_term_invalid true true = true := by decide\ntheorem candidate_term_invalid_has_false_case : candidate_term_invalid false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94AD": {
+      "binding": {
+        "section": "94AD",
+        "text_sha256": "395deebf8bc60be8c43c3aad99d09ee7ae4dc80536c55d6d4357926b81ee5e9b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4236.56,
+            "prompt_sha256": "9911574c178ef00eaafe6c32bbce20c4af1255b30fdf4552aca35fbf84af7f87",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1180,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 327,
+            "load_duration_ns": 133791589
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5283.27,
+            "prompt_sha256": "3284673640dbf6945844d1034d1da1236eb9f42f51ac081e6b811ebf6d312c32",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1197,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 388,
+            "load_duration_ns": 136802759
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_terms_in_fixed_term_agreement",
+        "meaning": "true means the term is prohibited under s 94AD(1) or s 94AD(2) of the Residential Tenancies Act 1997",
+        "inputs": [
+          "term_requires_insurance",
+          "term_exempts_operator_liability",
+          "term_liability_for_contra",
+          "term_professional_cleaning_required",
+          "term_resident_pays_cleaning_cost",
+          "term_rent_reduction_on_non_contra",
+          "term_other_prescribed_prohibited_term",
+          "term_party_bears_other_party_costs"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_requires_insurance",
+              "value": true
+            },
+            {
+              "input": "term_exempts_operator_liability",
+              "value": true
+            },
+            {
+              "input": "term_liability_for_contra",
+              "value": true
+            },
+            {
+              "input": "term_professional_cleaning_required",
+              "value": true
+            },
+            {
+              "input": "term_resident_pays_cleaning_cost",
+              "value": true
+            },
+            {
+              "input": "term_rent_reduction_on_non_contra",
+              "value": true
+            },
+            {
+              "input": "term_other_prescribed_prohibited_term",
+              "value": true
+            },
+            {
+              "input": "term_party_bears_other_party_costs",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the exceptions provided in s 94AD(1)(d), (1)(e), (1)(f), and (1)(g)",
+          "does not model the validity of prohibited terms under s 94AC",
+          "does not model the form requirements under s 93A(2)(b)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "term_requires_insurance"
+          },
+          {
+            "var": "term_exempts_operator_liability"
+          },
+          {
+            "var": "term_liability_for_contra"
+          },
+          {
+            "var": "term_professional_cleaning_required"
+          },
+          {
+            "var": "term_resident_pays_cleaning_cost"
+          },
+          {
+            "var": "term_rent_reduction_on_non_contra"
+          },
+          {
+            "var": "term_other_prescribed_prohibited_term"
+          },
+          {
+            "var": "term_party_bears_other_party_costs"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 251,
+        "end": 501,
+        "sha256": "fd19781308dc8798b11cee22e2f50f62439a9a74a04a8803ab428a2ed43de9f3",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_terms_in_fixed_term_agreement (arg_term_requires_insurance arg_term_exempts_operator_liability arg_term_liability_for_contra arg_term_professional_cleaning_required arg_term_resident_pays_cleaning_cost arg_term_rent_reduction_on_non_contra arg_term_other_prescribed_prohibited_term arg_term_party_bears_other_party_costs : Bool) : Bool :=\n  (arg_term_requires_insurance && arg_term_exempts_operator_liability && arg_term_liability_for_contra && arg_term_professional_cleaning_required && arg_term_resident_pays_cleaning_cost && arg_term_rent_reduction_on_non_contra && arg_term_other_prescribed_prohibited_term && arg_term_party_bears_other_party_costs)\ntheorem candidate_prohibited_terms_in_fixed_term_agreement_has_true_case : candidate_prohibited_terms_in_fixed_term_agreement true true true true true true true true = true := by decide\ntheorem candidate_prohibited_terms_in_fixed_term_agreement_has_false_case : candidate_prohibited_terms_in_fixed_term_agreement false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94AE": {
+      "binding": {
+        "section": "94AE",
+        "text_sha256": "da04781a5dfb94454393b24f93800365d8eca68509ffe3adba7f7a3087b4253a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2276.76,
+            "prompt_sha256": "96c1ef090c21296e47fec4e3bbe3dbd6f8321f6784fed9ecbdf709bf0b5b1533",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 558,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 136197684
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_include_professional_cleaning_term",
+        "meaning": "true means the agreement may include a professional cleaning term",
+        "inputs": [
+          "professional_cleaning_required_to_restore",
+          "room_condition_before_agreement",
+          "fair_wear_and_tear_accounted_for"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "professional_cleaning_required_to_restore",
+              "value": true
+            },
+            {
+              "input": "room_condition_before_agreement",
+              "value": true
+            },
+            {
+              "input": "fair_wear_and_tear_accounted_for",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "cleaning_frequency_not_modelled",
+          "responsibility_for_cleaning_not_modelled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "professional_cleaning_required_to_restore"
+          },
+          {
+            "var": "room_condition_before_agreement"
+          },
+          {
+            "var": "fair_wear_and_tear_accounted_for"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 583,
+        "end": 755,
+        "sha256": "76ed303883c4a45ea1aa0c16a87fa464d1380ae1c8db6b80f67e35dddd9e804f",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_include_professional_cleaning_term (arg_professional_cleaning_required_to_restore arg_room_condition_before_agreement arg_fair_wear_and_tear_accounted_for : Bool) : Bool :=\n  (arg_professional_cleaning_required_to_restore && arg_room_condition_before_agreement && arg_fair_wear_and_tear_accounted_for)\ntheorem candidate_may_include_professional_cleaning_term_has_true_case : candidate_may_include_professional_cleaning_term true true true = true := by decide\ntheorem candidate_may_include_professional_cleaning_term_has_false_case : candidate_may_include_professional_cleaning_term false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94AF": {
+      "binding": {
+        "section": "94AF",
+        "text_sha256": "7feca298d57a179d6c115ce5a58be3570d9bfafa86033a9f3aea8aa0478dff8d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2314.7,
+            "prompt_sha256": "7f122351c3684a0da27fdd8b5cb90fafbe416b2f92f775c0dab71f92dfe79198",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 806,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 138935972
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_order_preparation",
+        "meaning": "true means the Tribunal may order preparation of a fixed term rooming house agreement",
+        "inputs": [
+          "notice_given",
+          "existing_agreement_not_in_writing",
+          "resident_continuing_occupation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "existing_agreement_not_in_writing",
+              "value": true
+            },
+            {
+              "input": "resident_continuing_occupation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14",
+        "limitations": [
+          "the Tribunal's satisfaction is not modeled",
+          "the application by the resident is not modeled",
+          "the commencement date is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "existing_agreement_not_in_writing"
+          },
+          {
+            "var": "resident_continuing_occupation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 812,
+        "end": 978,
+        "sha256": "44ab903b5a426018419c9a1f8559bd877d0383e0c9ce5fd94829c8b5b57c0dba",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_order_preparation (arg_notice_given arg_existing_agreement_not_in_writing arg_resident_continuing_occupation : Bool) : Bool :=\n  (arg_notice_given && arg_existing_agreement_not_in_writing && arg_resident_continuing_occupation)\ntheorem candidate_may_order_preparation_has_true_case : candidate_may_order_preparation true true true = true := by decide\ntheorem candidate_may_order_preparation_has_false_case : candidate_may_order_preparation false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94B": {
+      "binding": {
+        "section": "94B",
+        "text_sha256": "6da97064e8eae969c89c041fe28e84b80d01c0772d4168005648e3c33e4c4bcf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2525.23,
+            "prompt_sha256": "01be80abba3b54ab1ef9da01bceac341b8a3434cafa2fd7a684e54ea506b5f32",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 714,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 138063257
+          }
+        }
+      ],
+      "candidate": {
+        "name": "room_capacity_increase_and_right_sharing",
+        "meaning": "true means the rooming house operator may increase room capacity and an exclusive right becomes shared",
+        "inputs": [
+          "notice_given",
+          "consent_received",
+          "consent_effective"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "consent_received",
+              "value": true
+            },
+            {
+              "input": "consent_effective",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15, L16, L17",
+        "limitations": [
+          "does not model the definition of 'room capacity'",
+          "does not model the process of giving notice under section 94C",
+          "does not model the process of obtaining consent under section 94D",
+          "does not model the penalty for non-compliance"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "consent_received"
+          },
+          {
+            "var": "consent_effective"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 615,
+        "end": 832,
+        "sha256": "9323042f1c604ad604063da230fac97abb3ac2247611b1287a0b4f253efb6889",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L15",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_room_capacity_increase_and_right_sharing (arg_notice_given arg_consent_received arg_consent_effective : Bool) : Bool :=\n  (arg_notice_given && arg_consent_received && arg_consent_effective)\ntheorem candidate_room_capacity_increase_and_right_sharing_has_true_case : candidate_room_capacity_increase_and_right_sharing true true true = true := by decide\ntheorem candidate_room_capacity_increase_and_right_sharing_has_false_case : candidate_room_capacity_increase_and_right_sharing false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94C": {
+      "binding": {
+        "section": "94C",
+        "text_sha256": "62eb56a73f5d80c0e7f88ec9b43ca1d6cceee8b9a883e2ad11b25cad918ca2ab"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 13002.89,
+            "prompt_sha256": "eee6652db50c18a986fe0b4f9603b2065fecc8cc35513aaccb4f662349aa29cd",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1473,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 137251002
+          },
+          "error": "candidate fields do not match the schema"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3247.4,
+            "prompt_sha256": "ba8628e98447fb9809575eaa79baa53c60f6be10d4318d18ec36701908bb891b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1490,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 308,
+            "load_duration_ns": 135586625
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_of_increased_room_capacity_valid",
+        "meaning": "the notice is valid and not expired",
+        "inputs": [
+          "notice_given",
+          "form_approved",
+          "date_stated",
+          "section_94b_referenced",
+          "consent_sought",
+          "number_people_specified",
+          "consent_notification_excluded",
+          "occupancy_selection_stated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "form_approved",
+              "value": true
+            },
+            {
+              "input": "date_stated",
+              "value": true
+            },
+            {
+              "input": "section_94b_referenced",
+              "value": true
+            },
+            {
+              "input": "consent_sought",
+              "value": true
+            },
+            {
+              "input": "number_people_specified",
+              "value": true
+            },
+            {
+              "input": "consent_notification_excluded",
+              "value": true
+            },
+            {
+              "input": "occupancy_selection_stated",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exact wording of the consent withdrawal period",
+          "does not model the 14-day expiry period",
+          "does not model the invalidity conditions in subsection (3)",
+          "does not model the consent effectiveness conditions in subsection (1)(f)(ii)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "form_approved"
+          },
+          {
+            "var": "date_stated"
+          },
+          {
+            "var": "section_94b_referenced"
+          },
+          {
+            "var": "consent_sought"
+          },
+          {
+            "var": "number_people_specified"
+          },
+          {
+            "var": "consent_notification_excluded"
+          },
+          {
+            "var": "occupancy_selection_stated"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 228,
+        "sha256": "677af9532533892967dac756f38bdf687cf65a13cf262c38c94552ba3e452404",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_of_increased_room_capacity_valid (arg_notice_given arg_form_approved arg_date_stated arg_section_94b_referenced arg_consent_sought arg_number_people_specified arg_consent_notification_excluded arg_occupancy_selection_stated : Bool) : Bool :=\n  (arg_notice_given && arg_form_approved && arg_date_stated && arg_section_94b_referenced && arg_consent_sought && arg_number_people_specified && arg_consent_notification_excluded && arg_occupancy_selection_stated)\ntheorem candidate_notice_of_increased_room_capacity_valid_has_true_case : candidate_notice_of_increased_room_capacity_valid true true true true true true true true = true := by decide\ntheorem candidate_notice_of_increased_room_capacity_valid_has_false_case : candidate_notice_of_increased_room_capacity_valid false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94D": {
+      "binding": {
+        "section": "94D",
+        "text_sha256": "6cb121e898787d91a7e7e7e9e54d0f976823a87c7bec829c0e6c18c5cfb47b07"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5175.76,
+            "prompt_sha256": "307e894715f58ff2e19a22e59ba44eb980059d6b88951c8e9ff79233438716b3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 907,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 388,
+            "load_duration_ns": 137481956
+          }
+        }
+      ],
+      "candidate": {
+        "name": "consent_effective",
+        "meaning": "true means the consent to increased room capacity is effective and may not be withdrawn",
+        "inputs": [
+          "notice_given",
+          "written_consent",
+          "capacity_specified",
+          "signed_by_resident",
+          "dated_signing",
+          "withdrawal_notice_given",
+          "withdrawal_within_3_days",
+          "waiting_period_complete"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "written_consent",
+              "value": true
+            },
+            {
+              "input": "capacity_specified",
+              "value": true
+            },
+            {
+              "input": "signed_by_resident",
+              "value": true
+            },
+            {
+              "input": "dated_signing",
+              "value": true
+            },
+            {
+              "input": "waiting_period_complete",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "written_consent",
+              "value": true
+            },
+            {
+              "input": "capacity_specified",
+              "value": true
+            },
+            {
+              "input": "signed_by_resident",
+              "value": true
+            },
+            {
+              "input": "dated_signing",
+              "value": true
+            },
+            {
+              "input": "withdrawal_notice_given",
+              "value": true
+            },
+            {
+              "input": "withdrawal_within_3_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the notice under section 94B is invalid",
+          "the consent is not in writing",
+          "the capacity is not specified",
+          "the consent is not signed by the resident",
+          "the consent is not dated",
+          "the withdrawal notice is not given within 3 days",
+          "the waiting period has not completed"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "written_consent"
+              },
+              {
+                "var": "capacity_specified"
+              },
+              {
+                "var": "signed_by_resident"
+              },
+              {
+                "var": "dated_signing"
+              },
+              {
+                "var": "waiting_period_complete"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "written_consent"
+              },
+              {
+                "var": "capacity_specified"
+              },
+              {
+                "var": "signed_by_resident"
+              },
+              {
+                "var": "dated_signing"
+              },
+              {
+                "var": "withdrawal_notice_given"
+              },
+              {
+                "var": "withdrawal_within_3_days"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 222,
+        "sha256": "9901d21b5df532310637a8c4aa096231c160fe3bc34823d11412e88268b617c7",
+        "truth_table_rows": 256,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_consent_effective (arg_notice_given arg_written_consent arg_capacity_specified arg_signed_by_resident arg_dated_signing arg_withdrawal_notice_given arg_withdrawal_within_3_days arg_waiting_period_complete : Bool) : Bool :=\n  ((arg_notice_given && arg_written_consent && arg_capacity_specified && arg_signed_by_resident && arg_dated_signing && arg_waiting_period_complete) || (arg_notice_given && arg_written_consent && arg_capacity_specified && arg_signed_by_resident && arg_dated_signing && arg_withdrawal_notice_given && arg_withdrawal_within_3_days))\ntheorem candidate_consent_effective_has_true_case : candidate_consent_effective true true true true true false false true = true := by decide\ntheorem candidate_consent_effective_has_false_case : candidate_consent_effective false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

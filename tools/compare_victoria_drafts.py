@@ -40,6 +40,7 @@ MODELS = {
     "notice_procedure": ROOT / "reports/vic_notice_procedure_drafts.json",
     "challenges": ROOT / "reports/vic_challenge_drafts.json",
     "rooming": ROOT / "reports/vic_rooming_drafts.json",
+    "rooming_terms": ROOT / "reports/vic_rooming_terms_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -1003,6 +1004,70 @@ def cases():
            lambda x: f"tribunalMayVaryOrInvalidate {b(x['application'])} {b(x['eligible'])} {b(x['harsh'])} false {b(x['equity'])}",
            "Application means a resident application. Eligible means an agreement under section 94(2) or a fixed term rooming house agreement. Grounds are supplied Tribunal findings.")
 
+
+    yield ("rooming_terms", "94AB", ["act", "form"],
+           lambda x: {"term_not_inconsistent_with_act": x["act"], "term_complies_with_form": x["form"]},
+           lambda x: x["act"] and x["form"],
+           lambda x: f"additionalTermPermitted {b(x['act'])} {b(x['form'])}",
+           "Compare section 94AB consistency requirements. Section 94AC invalidity is checked separately.")
+    yield ("rooming_terms", "94ABA", ["prohibited", "fixed", "preparing"],
+           lambda x: {"term_referenced_in_94ad": x["prohibited"], "agreement_is_fixed_term_rooming_house": x["fixed"],
+                      "preparing_or_authorising_agreement": x["preparing"]},
+           lambda x: x["fixed"] and x["prohibited"],
+           lambda x: f"prohibitedTermVoid ({b(x['fixed'])} && {b(x['prohibited'])})",
+           "Compare the voidness of a term under subsection (2), which does not require preparation or authorisation.")
+    yield ("rooming_terms", "94AC", ["prohibited", "mustNot"],
+           lambda x: {"term_prohibited": x["prohibited"], "term_required_excluded": x["mustNot"]},
+           lambda x: x["prohibited"] or x["mustNot"],
+           lambda x: f"invalidFixedTerm {b(x['mustNot'])} {b(x['prohibited'])}",
+           "Assume a fixed term rooming house agreement.")
+    yield ("rooming_terms", "94AD", ["insurance", "liability", "breach", "clean", "cost", "benefit", "prescribed", "preparation", "inForm"],
+           lambda x: {"term_requires_insurance": x["insurance"], "term_exempts_operator_liability": x["liability"],
+                      "term_liability_for_contra": x["breach"], "term_professional_cleaning_required": x["clean"],
+                      "term_resident_pays_cleaning_cost": x["cost"], "term_rent_reduction_on_non_contra": x["benefit"],
+                      "term_other_prescribed_prohibited_term": x["prescribed"], "term_party_bears_other_party_costs": x["preparation"]},
+           lambda x: any(x[k] for k in ("insurance", "liability", "breach", "benefit", "prescribed", "preparation")) or
+                     ((x["clean"] or x["cost"]) and not x["inForm"]),
+           lambda x: " || ".join(f"prohibitedTerm .{kind} {b(x['inForm'])}" for kind, key in
+                     (("insurance", "insurance"), ("operatorLiabilityExemption", "liability"), ("breachPayment", "breach"),
+                      ("endCleaning", "clean"), ("endCleaningCost", "cost"), ("nonBreachBenefit", "benefit"),
+                      ("prescribed", "prescribed"), ("preparationCosts", "preparation")) if x[key]) or "false",
+           "Each flag denotes a term meeting the statutory description. Cleaning terms have the prescribed-form exception.")
+    yield ("rooming_terms", "94AE", ["required", "restore", "wear"],
+           lambda x: {"professional_cleaning_required_to_restore": x["required"], "room_condition_before_agreement": x["restore"],
+                      "fair_wear_and_tear_accounted_for": x["wear"]},
+           lambda x: all(x.values()),
+           lambda x: f"cleaningTermPermitted true {b(x['required'] and x['restore'])} {b(x['wear'])}",
+           "Assume the term requires cleaning or its cost. Restore means the condition immediately before the agreement.")
+    yield ("rooming_terms", "94AF", ["notice", "application", "existing", "notFullyWritten", "continuing"],
+           lambda x: {"notice_given": x["notice"], "existing_agreement_not_in_writing": x["existing"] and x["notFullyWritten"],
+                      "resident_continuing_occupation": x["continuing"]},
+           lambda x: all(x[k] for k in ("application", "existing", "notFullyWritten", "continuing")),
+           lambda x: f"tribunalMayOrderFixedTerm {b(x['application'])} {b(x['existing'])} {b(x['notFullyWritten'])} {b(x['continuing'])}",
+           "Application is by the resident. Continuing means after a previous fixed term agreement ended. Notice alone does not trigger this order.")
+    yield ("rooming_terms", "94B", ["notice", "received", "effective", "exclusive"],
+           lambda x: {"notice_given": x["notice"], "consent_received": x["received"], "consent_effective": x["effective"]},
+           lambda x: all(x.values()),
+           lambda x: f"capacityIncreasePermitted {b(x['notice'])} [⟨{b(x['received'])}, {b(x['effective'])}, 0, 10, true, true, true, true, none, false⟩] 17 && convertedToShared .{'exclusive' if x['exclusive'] else 'shared'} ⟨{b(x['received'])}, {b(x['effective'])}, 0, 10, true, true, true, true, none, false⟩ 10 17",
+           "Assume one existing resident and a timely notice and consent if supplied. Compare the combined permission and conversion outcome.")
+    yield ("rooming_terms", "94C", ["given", "approved", "date", "section", "seeks", "capacity", "noNotice", "operator", "otherFields", "active"],
+           lambda x: {"notice_given": x["given"], "form_approved": x["approved"], "date_stated": x["date"],
+                      "section_94b_referenced": x["section"], "consent_sought": x["seeks"], "number_people_specified": x["capacity"],
+                      "consent_notification_excluded": x["noNotice"], "occupancy_selection_stated": x["operator"]},
+           lambda x: all(x.values()),
+           lambda x: f"capacityNoticeValid ⟨true, {b(x['approved'])}, {b(x['date'])}, {b(x['section'])}, {b(x['seeks'])}, {b(x['capacity'])}, {b(x['noNotice'])}, {b(x['operator'])}, " +
+                     ", ".join([b(x["otherFields"])] * 7) + f"⟩ && {b(x['given'])} && capacityNoticeActive 0 {1 if x['active'] else 14}",
+           "Other fields jointly represent written notice, both rents, consent and timing statements and lawful capacity. Notice timing uses whole days.")
+    yield ("rooming_terms", "94D", ["received", "valid", "written", "capacity", "signed", "dated", "withdrawal", "within", "toOperator", "waiting"],
+           lambda x: {"notice_given": x["received"], "written_consent": x["written"], "capacity_specified": x["capacity"],
+                      "signed_by_resident": x["signed"], "dated_signing": x["dated"], "withdrawal_notice_given": x["withdrawal"],
+                      "withdrawal_within_3_days": x["within"], "waiting_period_complete": x["waiting"]},
+           lambda x: all(x[k] for k in ("received", "valid", "written", "capacity", "signed", "dated", "waiting")) and
+                     not (x["withdrawal"] and x["within"] and x["toOperator"]),
+           lambda x: f"consentEffectiveAt ⟨{b(x['received'])}, {b(x['valid'])}, 0, 10, {b(x['written'])}, {b(x['capacity'])}, {b(x['signed'])}, {b(x['dated'])}, " +
+                     f"{('(some ' + ('13' if x['within'] else '14') + ')') if x['withdrawal'] else 'none'}, {b(x['toOperator'])}⟩ 10 {17 if x['waiting'] else 16}",
+           "Assume the last consent day is 10. Valid refers to the notice; withdrawal must be written to the operator within three days.")
+
 UNBOUND = {
     ("rooming", "92A"): "The draft uses the right it is meant to explain as its input.",
     ("rooming", "92B"): "The draft inputs do not represent the shared right or operator selection.",
@@ -1047,7 +1112,7 @@ def compare(verify_lean: bool) -> dict:
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
                          "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry",
                          "entry_remedies": "ResidentialTenancyEntryRemedies",
-                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda", "vacating": "ResidentialTenancyVacating", "provider_notice": "ResidentialTenancyProviderNotice", "housing_notice": "ResidentialTenancyHousingNotice", "notice_limits": "ResidentialTenancyNoticeLimits", "notice_procedure": "ResidentialTenancyNoticeProcedure", "challenges": "ResidentialTenancyChallenges", "rooming": "RoomingHouseResidency"}[source]
+                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda", "vacating": "ResidentialTenancyVacating", "provider_notice": "ResidentialTenancyProviderNotice", "housing_notice": "ResidentialTenancyHousingNotice", "notice_limits": "ResidentialTenancyNoticeLimits", "notice_procedure": "ResidentialTenancyNoticeProcedure", "challenges": "ResidentialTenancyChallenges", "rooming": "RoomingHouseResidency", "rooming_terms": "RoomingHouseTermsAndConsent"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -1083,6 +1148,7 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyNoticeProcedure\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyChallenges\n"
                   "import LeanAuLaw.Victoria.RoomingHouseResidency\n"
+                  "import LeanAuLaw.Victoria.RoomingHouseTermsAndConsent\n"
                   "open LeanAuLaw.Victoria.ResidentialTenancyCreation\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
@@ -1109,7 +1175,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda", "ResidentialTenancyVacating", "ResidentialTenancyProviderNotice", "ResidentialTenancyHousingNotice", "ResidentialTenancyNoticeLimits", "ResidentialTenancyNoticeProcedure", "ResidentialTenancyChallenges", "RoomingHouseResidency")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda", "ResidentialTenancyVacating", "ResidentialTenancyProviderNotice", "ResidentialTenancyHousingNotice", "ResidentialTenancyNoticeLimits", "ResidentialTenancyNoticeProcedure", "ResidentialTenancyChallenges", "RoomingHouseResidency", "RoomingHouseTermsAndConsent")},
             "comparisons": rows}
 
 

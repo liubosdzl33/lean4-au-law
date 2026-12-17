@@ -528,3 +528,28 @@ A valid form does not establish the validity of every term.
 python3 tools/check_victoria_rooming.py --check --verify-lean
 python3 -m tools.draft_victoria --source rooming --check
 ```
+
+## Rooming-house terms and capacity consent
+
+[RoomingHouseTermsAndConsent](../LeanAuLaw/Victoria/RoomingHouseTermsAndConsent.lean)
+models sections 94AB–94AF and 94B–94D. It distinguishes prohibited terms
+from the act of preparing an agreement containing them, and models the
+prescribed-form exception for end-of-agreement cleaning terms. The Tribunal
+may order preparation of a fixed term agreement on the specified findings.
+
+Capacity notices require the section 94C contents and a lawful capacity.
+The notice ceases to have effect after 14 days. Written withdrawal to the
+operator within three days defeats consent. Consent takes effect at the
+end of seven days after the last resident's consent. An effective consent
+can convert an exclusive right to a shared right. An increase requires
+compliant notice and effective consent for every existing resident.
+
+The model uses whole-day boundaries. The caller supplies the complete
+resident list, classified term contents and Tribunal findings. The notice
+must be active when consent is given in this model. Exact times and legal
+interpretation of boundary cases need review.
+
+```sh
+python3 tools/check_victoria_rooming_terms.py --check --verify-lean
+python3 -m tools.draft_victoria --source rooming-terms --check
+```

@@ -1,0 +1,59 @@
+{
+  "model_sha256": "272f47fcb9732d83d3c6f2803f07c728a5fb57353ce1e05cc1649375bcca3381",
+  "scope_pins_sha256": "125f7a65470d09865d077ef6c577db23de427746cb0e542eda806ace15aeecc8",
+  "scope": "Sections 94AB\u201394AF and 94B\u201394D. Day boundaries and complete resident lists are supplied.",
+  "checks": [
+    {
+      "scenario": "additional-terms",
+      "assignments": 4
+    },
+    {
+      "scenario": "invalid-term",
+      "assignments": 4
+    },
+    {
+      "scenario": "preparation-offence",
+      "assignments": 8
+    },
+    {
+      "scenario": "void-term",
+      "assignments": 2
+    },
+    {
+      "scenario": "cleaning",
+      "assignments": 8
+    },
+    {
+      "scenario": "tribunal-order",
+      "assignments": 16
+    },
+    {
+      "scenario": "prohibited-terms",
+      "assignments": 18
+    },
+    {
+      "scenario": "notice-content",
+      "assignments": 16
+    },
+    {
+      "scenario": "notice-expiry",
+      "assignments": 16
+    },
+    {
+      "scenario": "consent-form-and-withdrawal",
+      "assignments": 1920
+    },
+    {
+      "scenario": "consent-effect",
+      "assignments": 1920
+    },
+    {
+      "scenario": "capacity-increase",
+      "assignments": 20
+    },
+    {
+      "scenario": "conversion",
+      "assignments": 2
+    }
+  ]
+}

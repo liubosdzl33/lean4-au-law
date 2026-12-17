@@ -1,0 +1,46 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "408",
+  "provision_key": "v3:d0ac6ad50c4e27530ea2c19128dd1f0dde01078d3a3fd194801fe0db1f55e643",
+  "provision_sha256": "f98344dadb9e85db571e7fb114c29292183e691194173da196fa9b679719f7ec",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "408": {
+      "start": 0,
+      "end": 342,
+      "sha256": "f98344dadb9e85db571e7fb114c29292183e691194173da196fa9b679719f7ec"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ind_protected",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "employeeClaim",
+        "employeeResponse",
+        "employerResponse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employeeClaim"
+          },
+          {
+            "var": "employeeResponse"
+          },
+          {
+            "var": "employerResponse"
+          }
+        ]
+      },
+      "review_note": "Protected action for a proposed agreement is one of the three specified kinds; classification under sections 409–411 is supplied.",
+      "passage_ids": [
+        "408"
+      ]
+    }
+  ]
+}

@@ -14890,6 +14890,141 @@
               "sha256": "8531a5d0e58f974a24e014fbcc3609796cec582e689782a5a954ae5abd9dcbfe"
             }
           }
+        },
+        "408": {
+          "provision_key": "v3:d0ac6ad50c4e27530ea2c19128dd1f0dde01078d3a3fd194801fe0db1f55e643",
+          "text_sha256": "f98344dadb9e85db571e7fb114c29292183e691194173da196fa9b679719f7ec",
+          "passages": {
+            "408": {
+              "start": 0,
+              "end": 342,
+              "sha256": "f98344dadb9e85db571e7fb114c29292183e691194173da196fa9b679719f7ec"
+            }
+          }
+        },
+        "412": {
+          "provision_key": "v3:ddaec3c8c2a55c7ee66a4a1a53b03f8d2627e77bcdfa515f81b8920ce1062303",
+          "text_sha256": "ae71d37a14f7b5ad29fd83333329bfd8b618ac42cf19b82fd2f46ed4934ff354",
+          "passages": {
+            "412(1)": {
+              "start": 42,
+              "end": 413,
+              "sha256": "6512c8941938de9a6d7a705c13391b42fc07b05a772e1fb555371164c08aa1ee"
+            },
+            "412(2)": {
+              "start": 414,
+              "end": 617,
+              "sha256": "e0723e93d0cc5b9567a8fad0e1f8f3b28218b4f94356a4e1a9d457cae6a8e238"
+            },
+            "412(3)": {
+              "start": 618,
+              "end": 1353,
+              "sha256": "e911b264c55f0a3d6eeb614a3743f0d0ce7bfe83225f7b0393783db4bb035f16"
+            },
+            "412(4)": {
+              "start": 1354,
+              "end": 1507,
+              "sha256": "00ae8c038c4b1cccbdc1cdef16494d514b21ad57635b5816b7424a4ce282aaa8"
+            },
+            "412(5)": {
+              "start": 1508,
+              "end": 1702,
+              "sha256": "a5dec132b66713960ce086f1e814bb675fb7d0d7136e28f2787d1e846653e75c"
+            }
+          }
+        },
+        "413": {
+          "provision_key": "v3:d4dac94cdbc3d7725b65fc72be728857280995c7f2497df0f647e309583d06f3",
+          "text_sha256": "b298e4249ffe2cdf21d9a7aa64c3d781e95b552ed6f553b80c649e1563e33e9f",
+          "passages": {
+            "413(1)": {
+              "start": 111,
+              "end": 291,
+              "sha256": "6ecc691ecbd233b8d790982af4c4675cac87e77803acb806332c0759f8cef291"
+            },
+            "413(2)": {
+              "start": 292,
+              "end": 477,
+              "sha256": "701d3d4fb8bf4872495a8e2dbce5d3be7ecc33b3c47a7f9bd2f4811275a79914"
+            },
+            "413(3)": {
+              "start": 478,
+              "end": 882,
+              "sha256": "5c0546ce69f70f46fa4b2eeedd9927dba9ea8fd832870d0df17e9b0c7d1605e7"
+            },
+            "413(4)": {
+              "start": 883,
+              "end": 1013,
+              "sha256": "152759316fdfed6cd42f6dc9377d69482f2b4b6f3265f82489e05a5af5c94281"
+            },
+            "413(5)": {
+              "start": 1014,
+              "end": 1649,
+              "sha256": "1a6b0cfd0bd6b4289825505ea0fcf9a3bb7212047be77349576f9e4c5d88fa4a"
+            },
+            "413(6)": {
+              "start": 1650,
+              "end": 1952,
+              "sha256": "27bc79f99306ace4086d95b1a6c5909885e0bd45809e6d7a576e9bcde9fc78c3"
+            },
+            "413(7)": {
+              "start": 1953,
+              "end": 2303,
+              "sha256": "7721bf72d1cc3693fcf74d0f22deac5ccff2b938493d8e616803417d34deac8c"
+            }
+          }
+        },
+        "414": {
+          "provision_key": "v3:479c4e8e1167d06b438a29b204b736d0e1a9bee9068185840d9e8343764a3870",
+          "text_sha256": "3f2b825b90f4c9a80feeec566f37b1bcc8174c2c6481f403ab1a55df2a45ce7a",
+          "passages": {
+            "414(1)": {
+              "start": 88,
+              "end": 329,
+              "sha256": "d6298c4359dca76556f6f201b5a3325a304d392ae991d892e2b24c0be6c73ac3"
+            },
+            "414(2)": {
+              "start": 330,
+              "end": 887,
+              "sha256": "d5efeb3d8b162ecea5de8fe7f4381d8ee3fd90bf2d0488b80fc86da8a55c7695"
+            },
+            "414(3)": {
+              "start": 888,
+              "end": 1089,
+              "sha256": "202f0168f63b7a8c429d37d86d7790d1e39b35a19987056d09736136e07f3e2d"
+            },
+            "414(4)": {
+              "start": 1090,
+              "end": 1379,
+              "sha256": "cbfa9c32a8570e5f3aa200dfa8430e1d19a9b305f7b2010064141a8a893c1a86"
+            },
+            "414(5)": {
+              "start": 1380,
+              "end": 1757,
+              "sha256": "f127d4d0c85398624b1df5d3651b3e60b036cc52335b21ecc3412367f54ec2de"
+            },
+            "414(6)": {
+              "start": 1758,
+              "end": 1869,
+              "sha256": "bca8fd990db7def6ffad0659355d57d2a5b1d44bef8d0274698e789a5e5805d4"
+            }
+          }
+        },
+        "415": {
+          "provision_key": "v3:88a0b944e7d1c306aafee2ae05a21771392754a42c003a0dcda4a6764dc04aaf",
+          "text_sha256": "df1b935ce9826bb11f3262b646a7cfc153b3a3558a3633b5f8f14befa88899d0",
+          "passages": {
+            "415(1)": {
+              "start": 23,
+              "end": 402,
+              "sha256": "ca8e0b8acc746403223d9b06682bcdba87082fabaf323b35c495173a2bcd47c1"
+            },
+            "415(2)": {
+              "start": 403,
+              "end": 560,
+              "sha256": "2aef57f16a0157adf1c82357df4a180930d8d4065197fc8e36173c241269c7e2"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -16862,6 +16997,73 @@
         ],
         "fw_state_contract_enforcement": [
           "27(2)"
+        ],
+        "fw_ind_protected": [
+          "408"
+        ],
+        "fw_ind_pattern_base": [
+          "412(1)"
+        ],
+        "fw_ind_pattern_exception": [
+          "412(2)"
+        ],
+        "fw_ind_pattern": [
+          "412(1)",
+          "412(2)"
+        ],
+        "fw_ind_burden": [
+          "412(4)"
+        ],
+        "fw_ind_type": [
+          "413(2)"
+        ],
+        "fw_ind_genuine": [
+          "413(3)"
+        ],
+        "fw_ind_notice": [
+          "413(4)"
+        ],
+        "fw_ind_orders": [
+          "413(5)"
+        ],
+        "fw_ind_expiry": [
+          "413(6)"
+        ],
+        "fw_ind_orders_in_force": [
+          "413(7)"
+        ],
+        "fw_ind_common": [
+          "413(1)",
+          "413(2)",
+          "413(3)",
+          "413(4)",
+          "413(5)",
+          "413(6)",
+          "413(7)"
+        ],
+        "fw_ind_claim_notice": [
+          "414(1)"
+        ],
+        "fw_ind_claim_period": [
+          "414(2)"
+        ],
+        "fw_ind_claim_ballot": [
+          "414(3)"
+        ],
+        "fw_ind_employee_response": [
+          "414(4)"
+        ],
+        "fw_ind_employer_response": [
+          "414(5)"
+        ],
+        "fw_ind_notice_content": [
+          "414(6)"
+        ],
+        "fw_ind_immunity": [
+          "415(1)"
+        ],
+        "fw_ind_defamation": [
+          "415(2)"
         ]
       }
     },

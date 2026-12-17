@@ -143453,6 +143453,627 @@
       "excerpt_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
       "reviewed_on": "2026-12-18",
       "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing"
+    },
+    {
+      "id": "fw_ind_protected",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Protected action for a proposed agreement is one of the three specified kinds; classification under sections 409–411 is supplied.",
+      "boolean_inputs": [
+        "employeeClaim",
+        "employeeResponse",
+        "employerResponse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employeeClaim"
+          },
+          {
+            "var": "employeeResponse"
+          },
+          {
+            "var": "employerResponse"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "408",
+      "provision_key": "v3:d0ac6ad50c4e27530ea2c19128dd1f0dde01078d3a3fd194801fe0db1f55e643",
+      "extractor_version": 5,
+      "excerpt_sha256": "f98344dadb9e85db571e7fb114c29292183e691194173da196fa9b679719f7ec",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 408 Protected industrial action"
+    },
+    {
+      "id": "fw_ind_pattern_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Pattern bargaining requires all three multi-agreement and employer conditions.",
+      "boolean_inputs": [
+        "representativeTwoOrMore",
+        "seekingCommonTermsTwoOrMore",
+        "relatesTwoOrMoreEmployers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representativeTwoOrMore"
+          },
+          {
+            "var": "seekingCommonTermsTwoOrMore"
+          },
+          {
+            "var": "relatesTwoOrMoreEmployers"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "412",
+      "provision_key": "v3:ddaec3c8c2a55c7ee66a4a1a53b03f8d2627e77bcdfa515f81b8920ce1062303",
+      "extractor_version": 5,
+      "excerpt_sha256": "ae71d37a14f7b5ad29fd83333329bfd8b618ac42cf19b82fd2f46ed4934ff354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 412 Pattern bargaining / subsection (1)"
+    },
+    {
+      "id": "fw_ind_pattern_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception applies to the extent the representative genuinely tries to reach agreement with the particular employer.",
+      "boolean_inputs": [
+        "genuinelyTryingWithEmployer"
+      ],
+      "formula": {
+        "var": "genuinelyTryingWithEmployer"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "412",
+      "provision_key": "v3:ddaec3c8c2a55c7ee66a4a1a53b03f8d2627e77bcdfa515f81b8920ce1062303",
+      "extractor_version": 5,
+      "excerpt_sha256": "ae71d37a14f7b5ad29fd83333329bfd8b618ac42cf19b82fd2f46ed4934ff354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 412 Pattern bargaining / subsection (2)"
+    },
+    {
+      "id": "fw_ind_pattern",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception in subsection 2 limits the subsection 1 classification for the particular employer.",
+      "boolean_inputs": [
+        "patternBase",
+        "genuineWithEmployer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "patternBase"
+          },
+          {
+            "not": {
+              "var": "genuineWithEmployer"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "412",
+      "provision_key": "v3:ddaec3c8c2a55c7ee66a4a1a53b03f8d2627e77bcdfa515f81b8920ce1062303",
+      "extractor_version": 5,
+      "excerpt_sha256": "ae71d37a14f7b5ad29fd83333329bfd8b618ac42cf19b82fd2f46ed4934ff354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 412 Pattern bargaining / subsection (1)"
+    },
+    {
+      "id": "fw_ind_burden",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person relying on subsection 2 bears the burden of proving its application.",
+      "boolean_inputs": [
+        "seeksToRely"
+      ],
+      "formula": {
+        "var": "seeksToRely"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "412",
+      "provision_key": "v3:ddaec3c8c2a55c7ee66a4a1a53b03f8d2627e77bcdfa515f81b8920ce1062303",
+      "extractor_version": 5,
+      "excerpt_sha256": "ae71d37a14f7b5ad29fd83333329bfd8b618ac42cf19b82fd2f46ed4934ff354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 412 Pattern bargaining / subsection (4)"
+    },
+    {
+      "id": "fw_ind_type",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The action must not relate to a greenfields or cooperative workplace agreement.",
+      "boolean_inputs": [
+        "greenfields",
+        "cooperative"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "greenfields"
+            },
+            {
+              "var": "cooperative"
+            }
+          ]
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "413",
+      "provision_key": "v3:d4dac94cdbc3d7725b65fc72be728857280995c7f2497df0f647e309583d06f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b298e4249ffe2cdf21d9a7aa64c3d781e95b552ed6f553b80c649e1563e33e9f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 413 Common requirements that apply for industrial action to be protected industrial action / subsection (2)"
+    },
+    {
+      "id": "fw_ind_genuine",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The relevant bargaining representative must genuinely try to reach agreement in each applicable role.",
+      "boolean_inputs": [
+        "organiserIsRepresentative",
+        "organiserIsEmployee",
+        "representativeTrying",
+        "employeeRepresentativeTrying"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "organiserIsRepresentative"
+                }
+              },
+              {
+                "var": "representativeTrying"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "organiserIsEmployee"
+                }
+              },
+              {
+                "var": "employeeRepresentativeTrying"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "413",
+      "provision_key": "v3:d4dac94cdbc3d7725b65fc72be728857280995c7f2497df0f647e309583d06f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b298e4249ffe2cdf21d9a7aa64c3d781e95b552ed6f553b80c649e1563e33e9f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 413 Common requirements that apply for industrial action to be protected industrial action / subsection (3)"
+    },
+    {
+      "id": "fw_ind_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 414 notice requirements must have been met.",
+      "boolean_inputs": [
+        "section414Met"
+      ],
+      "formula": {
+        "var": "section414Met"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "413",
+      "provision_key": "v3:d4dac94cdbc3d7725b65fc72be728857280995c7f2497df0f647e309583d06f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b298e4249ffe2cdf21d9a7aa64c3d781e95b552ed6f553b80c649e1563e33e9f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 413 Common requirements that apply for industrial action to be protected industrial action / subsection (4)"
+    },
+    {
+      "id": "fw_ind_orders",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Relevant applicable orders must have been complied with by the specified representative or employee and representative.",
+      "boolean_inputs": [
+        "organiserIsRepresentative",
+        "organiserIsEmployee",
+        "representativeComplied",
+        "employeeAndRepresentativeComplied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "organiserIsRepresentative"
+                }
+              },
+              {
+                "var": "representativeComplied"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "organiserIsEmployee"
+                }
+              },
+              {
+                "var": "employeeAndRepresentativeComplied"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "413",
+      "provision_key": "v3:d4dac94cdbc3d7725b65fc72be728857280995c7f2497df0f647e309583d06f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b298e4249ffe2cdf21d9a7aa64c3d781e95b552ed6f553b80c649e1563e33e9f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 413 Common requirements that apply for industrial action to be protected industrial action / subsection (5)"
+    },
+    {
+      "id": "fw_ind_expiry",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The action must not contravene section 417.",
+      "boolean_inputs": [
+        "section417Contravened"
+      ],
+      "formula": {
+        "not": {
+          "var": "section417Contravened"
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "413",
+      "provision_key": "v3:d4dac94cdbc3d7725b65fc72be728857280995c7f2497df0f647e309583d06f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b298e4249ffe2cdf21d9a7aa64c3d781e95b552ed6f553b80c649e1563e33e9f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 413 Common requirements that apply for industrial action to be protected industrial action / subsection (6)"
+    },
+    {
+      "id": "fw_ind_orders_in_force",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "None of the specified orders or declarations may be in operation.",
+      "boolean_inputs": [
+        "division6Order",
+        "ministerDeclaration",
+        "intractableDeclaration"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "division6Order"
+            },
+            {
+              "var": "ministerDeclaration"
+            },
+            {
+              "var": "intractableDeclaration"
+            }
+          ]
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "413",
+      "provision_key": "v3:d4dac94cdbc3d7725b65fc72be728857280995c7f2497df0f647e309583d06f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b298e4249ffe2cdf21d9a7aa64c3d781e95b552ed6f553b80c649e1563e33e9f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 413 Common requirements that apply for industrial action to be protected industrial action / subsection (7)"
+    },
+    {
+      "id": "fw_ind_common",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The common requirements in subsections 2–7 must all be met.",
+      "boolean_inputs": [
+        "typeAllowed",
+        "genuine",
+        "noticeMet",
+        "ordersComplied",
+        "section417Complied",
+        "noOrderOrDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "typeAllowed"
+          },
+          {
+            "var": "genuine"
+          },
+          {
+            "var": "noticeMet"
+          },
+          {
+            "var": "ordersComplied"
+          },
+          {
+            "var": "section417Complied"
+          },
+          {
+            "var": "noOrderOrDeclaration"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "413",
+      "provision_key": "v3:d4dac94cdbc3d7725b65fc72be728857280995c7f2497df0f647e309583d06f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b298e4249ffe2cdf21d9a7aa64c3d781e95b552ed6f553b80c649e1563e33e9f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 413 Common requirements that apply for industrial action to be protected industrial action / subsection (1)"
+    },
+    {
+      "id": "fw_ind_claim_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A covered employee’s bargaining representative gives written notice to the employee’s employer before claim action.",
+      "boolean_inputs": [
+        "coveredEmployeeRepresentative",
+        "representativeNoticeWritten",
+        "correctEmployer",
+        "beforeAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredEmployeeRepresentative"
+          },
+          {
+            "var": "representativeNoticeWritten"
+          },
+          {
+            "var": "correctEmployer"
+          },
+          {
+            "var": "beforeAction"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "414",
+      "provision_key": "v3:479c4e8e1167d06b438a29b204b736d0e1a9bee9068185840d9e8343764a3870",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2b825b90f4c9a80feeec566f37b1bcc8174c2c6481f403ab1a55df2a45ce7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 414 Notice requirements for industrial action / subsection (1)"
+    },
+    {
+      "id": "fw_ind_claim_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The minimum is three working days or 120 hours for a multi-enterprise agreement, subject to any longer ballot-order period.",
+      "boolean_inputs": [
+        "multiEnterprise",
+        "threeWorkingDaysMet",
+        "oneHundredTwentyHoursMet",
+        "longerSpecified",
+        "longerPeriodMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "multiEnterprise"
+                  },
+                  {
+                    "var": "oneHundredTwentyHoursMet"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "multiEnterprise"
+                    }
+                  },
+                  {
+                    "var": "threeWorkingDaysMet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "longerSpecified"
+                }
+              },
+              {
+                "var": "longerPeriodMet"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "414",
+      "provision_key": "v3:479c4e8e1167d06b438a29b204b736d0e1a9bee9068185840d9e8343764a3870",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2b825b90f4c9a80feeec566f37b1bcc8174c2c6481f403ab1a55df2a45ce7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 414 Notice requirements for industrial action / subsection (2)"
+    },
+    {
+      "id": "fw_ind_claim_ballot",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Claim-action notice cannot precede declaration of the protected action ballot results.",
+      "boolean_inputs": [
+        "resultsDeclaredBeforeNotice"
+      ],
+      "formula": {
+        "var": "resultsDeclaredBeforeNotice"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "414",
+      "provision_key": "v3:479c4e8e1167d06b438a29b204b736d0e1a9bee9068185840d9e8343764a3870",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2b825b90f4c9a80feeec566f37b1bcc8174c2c6481f403ab1a55df2a45ce7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 414 Notice requirements for industrial action / subsection (3)"
+    },
+    {
+      "id": "fw_ind_employee_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A covered employee’s bargaining representative gives written notice to the employer before employee response action.",
+      "boolean_inputs": [
+        "coveredEmployeeRepresentative",
+        "representativeNoticeWritten",
+        "correctEmployer",
+        "beforeAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredEmployeeRepresentative"
+          },
+          {
+            "var": "representativeNoticeWritten"
+          },
+          {
+            "var": "correctEmployer"
+          },
+          {
+            "var": "beforeAction"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "414",
+      "provision_key": "v3:479c4e8e1167d06b438a29b204b736d0e1a9bee9068185840d9e8343764a3870",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2b825b90f4c9a80feeec566f37b1bcc8174c2c6481f403ab1a55df2a45ce7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 414 Notice requirements for industrial action / subsection (4)"
+    },
+    {
+      "id": "fw_ind_employer_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before employer response action, written notice goes to each relevant representative and reasonable steps notify employees.",
+      "boolean_inputs": [
+        "writtenNoticeEachRepresentative",
+        "reasonableStepsNotifyEmployees",
+        "beforeAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNoticeEachRepresentative"
+          },
+          {
+            "var": "reasonableStepsNotifyEmployees"
+          },
+          {
+            "var": "beforeAction"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "414",
+      "provision_key": "v3:479c4e8e1167d06b438a29b204b736d0e1a9bee9068185840d9e8343764a3870",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2b825b90f4c9a80feeec566f37b1bcc8174c2c6481f403ab1a55df2a45ce7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 414 Notice requirements for industrial action / subsection (5)"
+    },
+    {
+      "id": "fw_ind_notice_content",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice under this section specifies the nature and start day of the action.",
+      "boolean_inputs": [
+        "natureSpecified",
+        "startDaySpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "natureSpecified"
+          },
+          {
+            "var": "startDaySpecified"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "414",
+      "provision_key": "v3:479c4e8e1167d06b438a29b204b736d0e1a9bee9068185840d9e8343764a3870",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2b825b90f4c9a80feeec566f37b1bcc8174c2c6481f403ab1a55df2a45ce7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision B — Common requirements for industrial action to be protected industrial action / section 414 Notice requirements for industrial action / subsection (6)"
+    },
+    {
+      "id": "fw_ind_immunity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified State or Territory action bar applies to protected action subject to the listed exclusions.",
+      "boolean_inputs": [
+        "protectedAction",
+        "stateTerritoryLaw",
+        "personalInjuryInvolvedOrLikely",
+        "wilfulOrRecklessDestructionOrDamage",
+        "unlawfulPropertyTakingKeepingUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "protectedAction"
+          },
+          {
+            "var": "stateTerritoryLaw"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "personalInjuryInvolvedOrLikely"
+                },
+                {
+                  "var": "wilfulOrRecklessDestructionOrDamage"
+                },
+                {
+                  "var": "unlawfulPropertyTakingKeepingUse"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "415",
+      "provision_key": "v3:88a0b944e7d1c306aafee2ae05a21771392754a42c003a0dcda4a6764dc04aaf",
+      "extractor_version": 5,
+      "excerpt_sha256": "df1b935ce9826bb11f3262b646a7cfc153b3a3558a3633b5f8f14befa88899d0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision C — Significance of industrial action being protected industrial action / section 415 Immunity provision / subsection (1)"
+    },
+    {
+      "id": "fw_ind_defamation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 1 does not prevent a defamation action concerning conduct in the course of industrial action.",
+      "boolean_inputs": [
+        "defamationInCourseOfAction"
+      ],
+      "formula": {
+        "var": "defamationInCourseOfAction"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "415",
+      "provision_key": "v3:88a0b944e7d1c306aafee2ae05a21771392754a42c003a0dcda4a6764dc04aaf",
+      "extractor_version": 5,
+      "excerpt_sha256": "df1b935ce9826bb11f3262b646a7cfc153b3a3558a3633b5f8f14befa88899d0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision C — Significance of industrial action being protected industrial action / section 415 Immunity provision / subsection (2)"
     }
   ]
 }

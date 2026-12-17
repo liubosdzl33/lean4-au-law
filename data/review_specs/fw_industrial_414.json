@@ -1,0 +1,229 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "414",
+  "provision_key": "v3:479c4e8e1167d06b438a29b204b736d0e1a9bee9068185840d9e8343764a3870",
+  "provision_sha256": "3f2b825b90f4c9a80feeec566f37b1bcc8174c2c6481f403ab1a55df2a45ce7a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "414(1)": {
+      "start": 88,
+      "end": 329,
+      "sha256": "d6298c4359dca76556f6f201b5a3325a304d392ae991d892e2b24c0be6c73ac3"
+    },
+    "414(2)": {
+      "start": 330,
+      "end": 887,
+      "sha256": "d5efeb3d8b162ecea5de8fe7f4381d8ee3fd90bf2d0488b80fc86da8a55c7695"
+    },
+    "414(3)": {
+      "start": 888,
+      "end": 1089,
+      "sha256": "202f0168f63b7a8c429d37d86d7790d1e39b35a19987056d09736136e07f3e2d"
+    },
+    "414(4)": {
+      "start": 1090,
+      "end": 1379,
+      "sha256": "cbfa9c32a8570e5f3aa200dfa8430e1d19a9b305f7b2010064141a8a893c1a86"
+    },
+    "414(5)": {
+      "start": 1380,
+      "end": 1757,
+      "sha256": "f127d4d0c85398624b1df5d3651b3e60b036cc52335b21ecc3412367f54ec2de"
+    },
+    "414(6)": {
+      "start": 1758,
+      "end": 1869,
+      "sha256": "bca8fd990db7def6ffad0659355d57d2a5b1d44bef8d0274698e789a5e5805d4"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ind_claim_notice",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "coveredEmployeeRepresentative",
+        "representativeNoticeWritten",
+        "correctEmployer",
+        "beforeAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredEmployeeRepresentative"
+          },
+          {
+            "var": "representativeNoticeWritten"
+          },
+          {
+            "var": "correctEmployer"
+          },
+          {
+            "var": "beforeAction"
+          }
+        ]
+      },
+      "review_note": "A covered employee’s bargaining representative gives written notice to the employee’s employer before claim action.",
+      "passage_ids": [
+        "414(1)"
+      ]
+    },
+    {
+      "id": "fw_ind_claim_period",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "multiEnterprise",
+        "threeWorkingDaysMet",
+        "oneHundredTwentyHoursMet",
+        "longerSpecified",
+        "longerPeriodMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "multiEnterprise"
+                  },
+                  {
+                    "var": "oneHundredTwentyHoursMet"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "multiEnterprise"
+                    }
+                  },
+                  {
+                    "var": "threeWorkingDaysMet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "longerSpecified"
+                }
+              },
+              {
+                "var": "longerPeriodMet"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The minimum is three working days or 120 hours for a multi-enterprise agreement, subject to any longer ballot-order period.",
+      "passage_ids": [
+        "414(2)"
+      ]
+    },
+    {
+      "id": "fw_ind_claim_ballot",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "resultsDeclaredBeforeNotice"
+      ],
+      "formula": {
+        "var": "resultsDeclaredBeforeNotice"
+      },
+      "review_note": "Claim-action notice cannot precede declaration of the protected action ballot results.",
+      "passage_ids": [
+        "414(3)"
+      ]
+    },
+    {
+      "id": "fw_ind_employee_response",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "coveredEmployeeRepresentative",
+        "representativeNoticeWritten",
+        "correctEmployer",
+        "beforeAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredEmployeeRepresentative"
+          },
+          {
+            "var": "representativeNoticeWritten"
+          },
+          {
+            "var": "correctEmployer"
+          },
+          {
+            "var": "beforeAction"
+          }
+        ]
+      },
+      "review_note": "A covered employee’s bargaining representative gives written notice to the employer before employee response action.",
+      "passage_ids": [
+        "414(4)"
+      ]
+    },
+    {
+      "id": "fw_ind_employer_response",
+      "subsection": "5",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "writtenNoticeEachRepresentative",
+        "reasonableStepsNotifyEmployees",
+        "beforeAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNoticeEachRepresentative"
+          },
+          {
+            "var": "reasonableStepsNotifyEmployees"
+          },
+          {
+            "var": "beforeAction"
+          }
+        ]
+      },
+      "review_note": "Before employer response action, written notice goes to each relevant representative and reasonable steps notify employees.",
+      "passage_ids": [
+        "414(5)"
+      ]
+    },
+    {
+      "id": "fw_ind_notice_content",
+      "subsection": "6",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "natureSpecified",
+        "startDaySpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "natureSpecified"
+          },
+          {
+            "var": "startDaySpecified"
+          }
+        ]
+      },
+      "review_note": "A notice under this section specifies the nature and start day of the action.",
+      "passage_ids": [
+        "414(6)"
+      ]
+    }
+  ]
+}

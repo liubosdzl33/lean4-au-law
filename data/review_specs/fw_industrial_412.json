@@ -1,0 +1,122 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "412",
+  "provision_key": "v3:ddaec3c8c2a55c7ee66a4a1a53b03f8d2627e77bcdfa515f81b8920ce1062303",
+  "provision_sha256": "ae71d37a14f7b5ad29fd83333329bfd8b618ac42cf19b82fd2f46ed4934ff354",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "412(1)": {
+      "start": 42,
+      "end": 413,
+      "sha256": "6512c8941938de9a6d7a705c13391b42fc07b05a772e1fb555371164c08aa1ee"
+    },
+    "412(2)": {
+      "start": 414,
+      "end": 617,
+      "sha256": "e0723e93d0cc5b9567a8fad0e1f8f3b28218b4f94356a4e1a9d457cae6a8e238"
+    },
+    "412(3)": {
+      "start": 618,
+      "end": 1353,
+      "sha256": "e911b264c55f0a3d6eeb614a3743f0d0ce7bfe83225f7b0393783db4bb035f16"
+    },
+    "412(4)": {
+      "start": 1354,
+      "end": 1507,
+      "sha256": "00ae8c038c4b1cccbdc1cdef16494d514b21ad57635b5816b7424a4ce282aaa8"
+    },
+    "412(5)": {
+      "start": 1508,
+      "end": 1702,
+      "sha256": "a5dec132b66713960ce086f1e814bb675fb7d0d7136e28f2787d1e846653e75c"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ind_pattern_base",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "representativeTwoOrMore",
+        "seekingCommonTermsTwoOrMore",
+        "relatesTwoOrMoreEmployers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representativeTwoOrMore"
+          },
+          {
+            "var": "seekingCommonTermsTwoOrMore"
+          },
+          {
+            "var": "relatesTwoOrMoreEmployers"
+          }
+        ]
+      },
+      "review_note": "Pattern bargaining requires all three multi-agreement and employer conditions.",
+      "passage_ids": [
+        "412(1)"
+      ]
+    },
+    {
+      "id": "fw_ind_pattern_exception",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "genuinelyTryingWithEmployer"
+      ],
+      "formula": {
+        "var": "genuinelyTryingWithEmployer"
+      },
+      "review_note": "The exception applies to the extent the representative genuinely tries to reach agreement with the particular employer.",
+      "passage_ids": [
+        "412(2)"
+      ]
+    },
+    {
+      "id": "fw_ind_pattern",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "patternBase",
+        "genuineWithEmployer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "patternBase"
+          },
+          {
+            "not": {
+              "var": "genuineWithEmployer"
+            }
+          }
+        ]
+      },
+      "review_note": "The exception in subsection 2 limits the subsection 1 classification for the particular employer.",
+      "passage_ids": [
+        "412(1)",
+        "412(2)"
+      ]
+    },
+    {
+      "id": "fw_ind_burden",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "seeksToRely"
+      ],
+      "formula": {
+        "var": "seeksToRely"
+      },
+      "review_note": "A person relying on subsection 2 bears the burden of proving its application.",
+      "passage_ids": [
+        "412(4)"
+      ]
+    }
+  ]
+}

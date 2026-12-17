@@ -1,0 +1,266 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "413",
+  "provision_key": "v3:d4dac94cdbc3d7725b65fc72be728857280995c7f2497df0f647e309583d06f3",
+  "provision_sha256": "b298e4249ffe2cdf21d9a7aa64c3d781e95b552ed6f553b80c649e1563e33e9f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "413(1)": {
+      "start": 111,
+      "end": 291,
+      "sha256": "6ecc691ecbd233b8d790982af4c4675cac87e77803acb806332c0759f8cef291"
+    },
+    "413(2)": {
+      "start": 292,
+      "end": 477,
+      "sha256": "701d3d4fb8bf4872495a8e2dbce5d3be7ecc33b3c47a7f9bd2f4811275a79914"
+    },
+    "413(3)": {
+      "start": 478,
+      "end": 882,
+      "sha256": "5c0546ce69f70f46fa4b2eeedd9927dba9ea8fd832870d0df17e9b0c7d1605e7"
+    },
+    "413(4)": {
+      "start": 883,
+      "end": 1013,
+      "sha256": "152759316fdfed6cd42f6dc9377d69482f2b4b6f3265f82489e05a5af5c94281"
+    },
+    "413(5)": {
+      "start": 1014,
+      "end": 1649,
+      "sha256": "1a6b0cfd0bd6b4289825505ea0fcf9a3bb7212047be77349576f9e4c5d88fa4a"
+    },
+    "413(6)": {
+      "start": 1650,
+      "end": 1952,
+      "sha256": "27bc79f99306ace4086d95b1a6c5909885e0bd45809e6d7a576e9bcde9fc78c3"
+    },
+    "413(7)": {
+      "start": 1953,
+      "end": 2303,
+      "sha256": "7721bf72d1cc3693fcf74d0f22deac5ccff2b938493d8e616803417d34deac8c"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ind_type",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "greenfields",
+        "cooperative"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "greenfields"
+            },
+            {
+              "var": "cooperative"
+            }
+          ]
+        }
+      },
+      "review_note": "The action must not relate to a greenfields or cooperative workplace agreement.",
+      "passage_ids": [
+        "413(2)"
+      ]
+    },
+    {
+      "id": "fw_ind_genuine",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "organiserIsRepresentative",
+        "organiserIsEmployee",
+        "representativeTrying",
+        "employeeRepresentativeTrying"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "organiserIsRepresentative"
+                }
+              },
+              {
+                "var": "representativeTrying"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "organiserIsEmployee"
+                }
+              },
+              {
+                "var": "employeeRepresentativeTrying"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The relevant bargaining representative must genuinely try to reach agreement in each applicable role.",
+      "passage_ids": [
+        "413(3)"
+      ]
+    },
+    {
+      "id": "fw_ind_notice",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "section414Met"
+      ],
+      "formula": {
+        "var": "section414Met"
+      },
+      "review_note": "Section 414 notice requirements must have been met.",
+      "passage_ids": [
+        "413(4)"
+      ]
+    },
+    {
+      "id": "fw_ind_orders",
+      "subsection": "5",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "organiserIsRepresentative",
+        "organiserIsEmployee",
+        "representativeComplied",
+        "employeeAndRepresentativeComplied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "organiserIsRepresentative"
+                }
+              },
+              {
+                "var": "representativeComplied"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "organiserIsEmployee"
+                }
+              },
+              {
+                "var": "employeeAndRepresentativeComplied"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Relevant applicable orders must have been complied with by the specified representative or employee and representative.",
+      "passage_ids": [
+        "413(5)"
+      ]
+    },
+    {
+      "id": "fw_ind_expiry",
+      "subsection": "6",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "section417Contravened"
+      ],
+      "formula": {
+        "not": {
+          "var": "section417Contravened"
+        }
+      },
+      "review_note": "The action must not contravene section 417.",
+      "passage_ids": [
+        "413(6)"
+      ]
+    },
+    {
+      "id": "fw_ind_orders_in_force",
+      "subsection": "7",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "division6Order",
+        "ministerDeclaration",
+        "intractableDeclaration"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "division6Order"
+            },
+            {
+              "var": "ministerDeclaration"
+            },
+            {
+              "var": "intractableDeclaration"
+            }
+          ]
+        }
+      },
+      "review_note": "None of the specified orders or declarations may be in operation.",
+      "passage_ids": [
+        "413(7)"
+      ]
+    },
+    {
+      "id": "fw_ind_common",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "typeAllowed",
+        "genuine",
+        "noticeMet",
+        "ordersComplied",
+        "section417Complied",
+        "noOrderOrDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "typeAllowed"
+          },
+          {
+            "var": "genuine"
+          },
+          {
+            "var": "noticeMet"
+          },
+          {
+            "var": "ordersComplied"
+          },
+          {
+            "var": "section417Complied"
+          },
+          {
+            "var": "noOrderOrDeclaration"
+          }
+        ]
+      },
+      "review_note": "The common requirements in subsections 2–7 must all be met.",
+      "passage_ids": [
+        "413(1)",
+        "413(2)",
+        "413(3)",
+        "413(4)",
+        "413(5)",
+        "413(6)",
+        "413(7)"
+      ]
+    }
+  ]
+}

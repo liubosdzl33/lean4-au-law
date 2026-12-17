@@ -1,0 +1,80 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "415",
+  "provision_key": "v3:88a0b944e7d1c306aafee2ae05a21771392754a42c003a0dcda4a6764dc04aaf",
+  "provision_sha256": "df1b935ce9826bb11f3262b646a7cfc153b3a3558a3633b5f8f14befa88899d0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "415(1)": {
+      "start": 23,
+      "end": 402,
+      "sha256": "ca8e0b8acc746403223d9b06682bcdba87082fabaf323b35c495173a2bcd47c1"
+    },
+    "415(2)": {
+      "start": 403,
+      "end": 560,
+      "sha256": "2aef57f16a0157adf1c82357df4a180930d8d4065197fc8e36173c241269c7e2"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_ind_immunity",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "protectedAction",
+        "stateTerritoryLaw",
+        "personalInjuryInvolvedOrLikely",
+        "wilfulOrRecklessDestructionOrDamage",
+        "unlawfulPropertyTakingKeepingUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "protectedAction"
+          },
+          {
+            "var": "stateTerritoryLaw"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "personalInjuryInvolvedOrLikely"
+                },
+                {
+                  "var": "wilfulOrRecklessDestructionOrDamage"
+                },
+                {
+                  "var": "unlawfulPropertyTakingKeepingUse"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The specified State or Territory action bar applies to protected action subject to the listed exclusions.",
+      "passage_ids": [
+        "415(1)"
+      ]
+    },
+    {
+      "id": "fw_ind_defamation",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "defamationInCourseOfAction"
+      ],
+      "formula": {
+        "var": "defamationInCourseOfAction"
+      },
+      "review_note": "Subsection 1 does not prevent a defamation action concerning conduct in the course of industrial action.",
+      "passage_ids": [
+        "415(2)"
+      ]
+    }
+  ]
+}

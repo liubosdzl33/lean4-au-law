@@ -4278,3 +4278,17 @@ The [section 187 interaction proof](../LeanAuLaw/Commonwealth/CorporateDutyInter
 shows that deeming good faith and best interests leaves the proper-purpose
 condition in the encoded section 181 screen. This is a bounded logical
 interaction under supplied facts.
+
+
+## Fair Work industrial action
+
+The [industrial action model](../docs/FAIR_WORK_INDUSTRIAL_ACTION.md)
+checks notice boundaries, the common requirements and the State or Territory
+action-bar exclusions. The encoded section 415 injury exclusion defeats the
+bar even when the action is classified as protected. The defamation carve-out
+remains separate. These proofs use supplied classifications and do not
+establish the legal outcome of a particular dispute.
+
+The local section 415 draft treated exclusions as conditions for immunity.
+The reviewed encoding corrects that inversion. The five draft responses
+remain unreviewed prose suggestions.

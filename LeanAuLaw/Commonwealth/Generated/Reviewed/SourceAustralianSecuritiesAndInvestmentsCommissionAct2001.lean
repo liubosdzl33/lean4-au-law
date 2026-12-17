@@ -1210,6 +1210,324 @@ theorem asic_12ds_indirect_optout_depends_on_customerInformedQualifyingOtherBefo
 theorem asic_12ds_indirect_optout_rejecting_assignment :
     asic_12ds_indirect_optout false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection (1) gives the customer a return and refund right where a person contravenes 12DQ in relation to the product sold to the customer, whether by that person or another. The statutory period is separate.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DT Right of return and refund for add ‑ on insurance product sold in contravention of section 12DQ / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8dd0088857785b540e9fa732c610b6da29892cf4d7b67934472fd6ac0bfafc65. -/
+def asic_12dt_right (contravenes12dq addonSoldToOther : Bool) : Bool :=
+  (contravenes12dq && addonSoldToOther)
+theorem asic_12dt_right_satisfying_assignment :
+    asic_12dt_right true true = true := rfl
+theorem asic_12dt_right_depends_on_contravenes12dq :
+    (asic_12dt_right false true = false) ∧
+      asic_12dt_right true true = true := by constructor <;> rfl
+theorem asic_12dt_right_depends_on_addonSoldToOther :
+    (asic_12dt_right true false = false) ∧
+      asic_12dt_right true true = true := by constructor <;> rfl
+theorem asic_12dt_right_rejecting_assignment :
+    asic_12dt_right false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2)(a) terminates the constituting legal relationship on return without penalty to the customer.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DT Right of return and refund for add ‑ on insurance product sold in contravention of section 12DQ / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8dd0088857785b540e9fa732c610b6da29892cf4d7b67934472fd6ac0bfafc65. -/
+def asic_12dt_relationship (returnedUnderRight constitutedByRelationship : Bool) : Bool :=
+  (returnedUnderRight && constitutedByRelationship)
+theorem asic_12dt_relationship_satisfying_assignment :
+    asic_12dt_relationship true true = true := rfl
+theorem asic_12dt_relationship_depends_on_returnedUnderRight :
+    (asic_12dt_relationship false true = false) ∧
+      asic_12dt_relationship true true = true := by constructor <;> rfl
+theorem asic_12dt_relationship_depends_on_constitutedByRelationship :
+    (asic_12dt_relationship true false = false) ∧
+      asic_12dt_relationship true true = true := by constructor <;> rfl
+theorem asic_12dt_relationship_rejecting_assignment :
+    asic_12dt_relationship false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2)(b) terminates the acquisition contract on return without penalty to the customer.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DT Right of return and refund for add ‑ on insurance product sold in contravention of section 12DQ / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8dd0088857785b540e9fa732c610b6da29892cf4d7b67934472fd6ac0bfafc65. -/
+def asic_12dt_contract (returnedUnderRight acquisitionContract : Bool) : Bool :=
+  (returnedUnderRight && acquisitionContract)
+theorem asic_12dt_contract_satisfying_assignment :
+    asic_12dt_contract true true = true := rfl
+theorem asic_12dt_contract_depends_on_returnedUnderRight :
+    (asic_12dt_contract false true = false) ∧
+      asic_12dt_contract true true = true := by constructor <;> rfl
+theorem asic_12dt_contract_depends_on_acquisitionContract :
+    (asic_12dt_contract true false = false) ∧
+      asic_12dt_contract true true = true := by constructor <;> rfl
+theorem asic_12dt_contract_rejecting_assignment :
+    asic_12dt_contract false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) requires the entire amount paid, with a permitted reduction for amounts paid as a result of a claim. The reduction cannot exceed the amount paid for a nonnegative refund.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DT Right of return and refund for add ‑ on insurance product sold in contravention of section 12DQ / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8dd0088857785b540e9fa732c610b6da29892cf4d7b67934472fd6ac0bfafc65. -/
+def asic_12dt_refund (reductionWithinPaid reductionWithinClaim : Bool) : Bool :=
+  (reductionWithinPaid && reductionWithinClaim)
+theorem asic_12dt_refund_satisfying_assignment :
+    asic_12dt_refund true true = true := rfl
+theorem asic_12dt_refund_depends_on_reductionWithinPaid :
+    (asic_12dt_refund false true = false) ∧
+      asic_12dt_refund true true = true := by constructor <;> rfl
+theorem asic_12dt_refund_depends_on_reductionWithinClaim :
+    (asic_12dt_refund true false = false) ∧
+      asic_12dt_refund true true = true := by constructor <;> rfl
+theorem asic_12dt_refund_rejecting_assignment :
+    asic_12dt_refund false false = false := rfl
+
+/- Reviewed on 2026-12-18. The exception requires personal advice to which Division 2 of Part 7.7A applies, and a related principal product provided and recommended by the adviser.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DU Exception for financial advisers.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: db5f5f27c7c49e9d7544e3f3c629a5fe237d81c36472648b759473daf8ebfa36. -/
+def asic_12du_adviser (personalAdviceBestInterests addonRelatedPrincipalProvided principalRecommendedInAdvice : Bool) : Bool :=
+  (personalAdviceBestInterests && addonRelatedPrincipalProvided && principalRecommendedInAdvice)
+theorem asic_12du_adviser_satisfying_assignment :
+    asic_12du_adviser true true true = true := rfl
+theorem asic_12du_adviser_depends_on_personalAdviceBestInterests :
+    (asic_12du_adviser false true true = false) ∧
+      asic_12du_adviser true true true = true := by constructor <;> rfl
+theorem asic_12du_adviser_depends_on_addonRelatedPrincipalProvided :
+    (asic_12du_adviser true false true = false) ∧
+      asic_12du_adviser true true true = true := by constructor <;> rfl
+theorem asic_12du_adviser_depends_on_principalRecommendedInAdvice :
+    (asic_12du_adviser true true false = false) ∧
+      asic_12du_adviser true true true = true := by constructor <;> rfl
+theorem asic_12du_adviser_rejecting_assignment :
+    asic_12du_adviser false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) excludes 12DQ for a sale covered by an in-force Part 7.9A order providing a no-sale period.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DV Exception for product covered by product intervention order / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 198e00f7fdb3a72c14b2becd593ae09e2124f65b7081f55f933629fd179632f4. -/
+def asic_12dv_sale (orderInForce coversSale providesNoSalePeriod : Bool) : Bool :=
+  (orderInForce && coversSale && providesNoSalePeriod)
+theorem asic_12dv_sale_satisfying_assignment :
+    asic_12dv_sale true true true = true := rfl
+theorem asic_12dv_sale_depends_on_orderInForce :
+    (asic_12dv_sale false true true = false) ∧
+      asic_12dv_sale true true true = true := by constructor <;> rfl
+theorem asic_12dv_sale_depends_on_coversSale :
+    (asic_12dv_sale true false true = false) ∧
+      asic_12dv_sale true true true = true := by constructor <;> rfl
+theorem asic_12dv_sale_depends_on_providesNoSalePeriod :
+    (asic_12dv_sale true true false = false) ∧
+      asic_12dv_sale true true true = true := by constructor <;> rfl
+theorem asic_12dv_sale_rejecting_assignment :
+    asic_12dv_sale false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) excludes 12DR and 12DS for offers, requests or invitations where the product would be covered if offered to a consumer.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DV Exception for product covered by product intervention order / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 198e00f7fdb3a72c14b2becd593ae09e2124f65b7081f55f933629fd179632f4. -/
+def asic_12dv_offer (orderInForce wouldCoverIfOfferedToConsumer providesNoSalePeriod : Bool) : Bool :=
+  (orderInForce && wouldCoverIfOfferedToConsumer && providesNoSalePeriod)
+theorem asic_12dv_offer_satisfying_assignment :
+    asic_12dv_offer true true true = true := rfl
+theorem asic_12dv_offer_depends_on_orderInForce :
+    (asic_12dv_offer false true true = false) ∧
+      asic_12dv_offer true true true = true := by constructor <;> rfl
+theorem asic_12dv_offer_depends_on_wouldCoverIfOfferedToConsumer :
+    (asic_12dv_offer true false true = false) ∧
+      asic_12dv_offer true true true = true := by constructor <;> rfl
+theorem asic_12dv_offer_depends_on_providesNoSalePeriod :
+    (asic_12dv_offer true true false = false) ∧
+      asic_12dv_offer true true true = true := by constructor <;> rfl
+theorem asic_12dv_offer_rejecting_assignment :
+    asic_12dv_offer false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) defines a motor vehicle by motor power, road design, passenger design or motorcycle status, and carrying capacity at most 2 tonnes.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DW Exception for comprehensive motor vehicle insurance / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e3184cee8301d4b5d8a54257e315f2a9aa92417318f09f0b4784f528aff58cd1. -/
+def asic_12dw_motor (motorPowered roadDesigned passengerDesignedOrMotorcycle capacityAtMostTwoTonnes : Bool) : Bool :=
+  (motorPowered && roadDesigned && passengerDesignedOrMotorcycle && capacityAtMostTwoTonnes)
+theorem asic_12dw_motor_satisfying_assignment :
+    asic_12dw_motor true true true true = true := rfl
+theorem asic_12dw_motor_depends_on_motorPowered :
+    (asic_12dw_motor false true true true = false) ∧
+      asic_12dw_motor true true true true = true := by constructor <;> rfl
+theorem asic_12dw_motor_depends_on_roadDesigned :
+    (asic_12dw_motor true false true true = false) ∧
+      asic_12dw_motor true true true true = true := by constructor <;> rfl
+theorem asic_12dw_motor_depends_on_passengerDesignedOrMotorcycle :
+    (asic_12dw_motor true true false true = false) ∧
+      asic_12dw_motor true true true true = true := by constructor <;> rfl
+theorem asic_12dw_motor_depends_on_capacityAtMostTwoTonnes :
+    (asic_12dw_motor true true true false = false) ∧
+      asic_12dw_motor true true true true = true := by constructor <;> rfl
+theorem asic_12dw_motor_rejecting_assignment :
+    asic_12dw_motor false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (1)–(2) require cover to an individual owning or qualifying under a lease of a motor vehicle, and all three specified cover categories. Additional cover is permitted.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DW Exception for comprehensive motor vehicle insurance / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e3184cee8301d4b5d8a54257e315f2a9aa92417318f09f0b4784f528aff58cd1. -/
+def asic_12dw_cover (individual ownsWhollyOrPartly usesUnderLeaseAtLeastFourMonths accidentVehicle otherPropertyAccident fireTheftMalice : Bool) : Bool :=
+  (individual && (ownsWhollyOrPartly || usesUnderLeaseAtLeastFourMonths) && accidentVehicle && otherPropertyAccident && fireTheftMalice)
+theorem asic_12dw_cover_satisfying_assignment :
+    asic_12dw_cover true false true true true true = true := rfl
+theorem asic_12dw_cover_depends_on_individual :
+    (asic_12dw_cover false false true true true true = false) ∧
+      asic_12dw_cover true false true true true true = true := by constructor <;> rfl
+theorem asic_12dw_cover_depends_on_ownsWhollyOrPartly :
+    (asic_12dw_cover true false false true true true = false) ∧
+      asic_12dw_cover true true false true true true = true := by constructor <;> rfl
+theorem asic_12dw_cover_depends_on_usesUnderLeaseAtLeastFourMonths :
+    (asic_12dw_cover true false false true true true = false) ∧
+      asic_12dw_cover true false true true true true = true := by constructor <;> rfl
+theorem asic_12dw_cover_depends_on_accidentVehicle :
+    (asic_12dw_cover true false true false true true = false) ∧
+      asic_12dw_cover true false true true true true = true := by constructor <;> rfl
+theorem asic_12dw_cover_depends_on_otherPropertyAccident :
+    (asic_12dw_cover true false true true false true = false) ∧
+      asic_12dw_cover true false true true true true = true := by constructor <;> rfl
+theorem asic_12dw_cover_depends_on_fireTheftMalice :
+    (asic_12dw_cover true false true true true false = false) ∧
+      asic_12dw_cover true false true true true true = true := by constructor <;> rfl
+theorem asic_12dw_cover_rejecting_assignment :
+    asic_12dw_cover false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) permits regulations to exempt a class of add-on products. Subsection (2) permits conditions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DX Exemption by regulations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0b14ec4a8e24772bb59eb4827cb907de51173ad8197759e252c3cf79949ac4a8. -/
+def asic_12dx_class (regulationsExemptClass productInClass : Bool) : Bool :=
+  (regulationsExemptClass && productInClass)
+theorem asic_12dx_class_satisfying_assignment :
+    asic_12dx_class true true = true := rfl
+theorem asic_12dx_class_depends_on_regulationsExemptClass :
+    (asic_12dx_class false true = false) ∧
+      asic_12dx_class true true = true := by constructor <;> rfl
+theorem asic_12dx_class_depends_on_productInClass :
+    (asic_12dx_class true false = false) ∧
+      asic_12dx_class true true = true := by constructor <;> rfl
+theorem asic_12dx_class_rejecting_assignment :
+    asic_12dx_class false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) permits a notifiable instrument to exempt a product or class sold by a specified person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DY Exemption by ASIC / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b82969249e3c2aaebb3915fd3774eb6af14869c74cffad369d3fc9cad73abe17. -/
+def asic_12dy_scope (notifiableInstrumentExemption specifiedPerson specifiedProductOrClass : Bool) : Bool :=
+  (notifiableInstrumentExemption && specifiedPerson && specifiedProductOrClass)
+theorem asic_12dy_scope_satisfying_assignment :
+    asic_12dy_scope true true true = true := rfl
+theorem asic_12dy_scope_depends_on_notifiableInstrumentExemption :
+    (asic_12dy_scope false true true = false) ∧
+      asic_12dy_scope true true true = true := by constructor <;> rfl
+theorem asic_12dy_scope_depends_on_specifiedPerson :
+    (asic_12dy_scope true false true = false) ∧
+      asic_12dy_scope true true true = true := by constructor <;> rfl
+theorem asic_12dy_scope_depends_on_specifiedProductOrClass :
+    (asic_12dy_scope true true false = false) ∧
+      asic_12dy_scope true true true = true := by constructor <;> rfl
+theorem asic_12dy_scope_rejecting_assignment :
+    asic_12dy_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) requires regard to the specified evidence, risk, differences and other matters ASIC considers relevant. Consideration does not require a favourable finding.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DY Exemption by ASIC / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b82969249e3c2aaebb3915fd3774eb6af14869c74cffad369d3fc9cad73abe17. -/
+def asic_12dy_considerations (valueEvidence riskWithoutExemption understandingEvidence productDifferences otherRelevantMatters : Bool) : Bool :=
+  (valueEvidence && riskWithoutExemption && understandingEvidence && productDifferences && otherRelevantMatters)
+theorem asic_12dy_considerations_satisfying_assignment :
+    asic_12dy_considerations true true true true true = true := rfl
+theorem asic_12dy_considerations_depends_on_valueEvidence :
+    (asic_12dy_considerations false true true true true = false) ∧
+      asic_12dy_considerations true true true true true = true := by constructor <;> rfl
+theorem asic_12dy_considerations_depends_on_riskWithoutExemption :
+    (asic_12dy_considerations true false true true true = false) ∧
+      asic_12dy_considerations true true true true true = true := by constructor <;> rfl
+theorem asic_12dy_considerations_depends_on_understandingEvidence :
+    (asic_12dy_considerations true true false true true = false) ∧
+      asic_12dy_considerations true true true true true = true := by constructor <;> rfl
+theorem asic_12dy_considerations_depends_on_productDifferences :
+    (asic_12dy_considerations true true true false true = false) ∧
+      asic_12dy_considerations true true true true true = true := by constructor <;> rfl
+theorem asic_12dy_considerations_depends_on_otherRelevantMatters :
+    (asic_12dy_considerations true true true true false = false) ∧
+      asic_12dy_considerations true true true true true = true := by constructor <;> rfl
+theorem asic_12dy_considerations_rejecting_assignment :
+    asic_12dy_considerations false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (1)–(2) disapply 12DQ–12DS for a relevant exemption under 12DX or 12DY, subject to subsection (3).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DZ Effect of exemption / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af6a28e64c94a0a4f646a0d76aa032018e83520b89c58368ff953e9fccbd01bb. -/
+def asic_12dz_exemption (dxApplies dyApplies : Bool) : Bool :=
+  (dxApplies || dyApplies)
+theorem asic_12dz_exemption_satisfying_assignment :
+    asic_12dz_exemption false true = true := rfl
+theorem asic_12dz_exemption_depends_on_dxApplies :
+    (asic_12dz_exemption false false = false) ∧
+      asic_12dz_exemption true false = true := by constructor <;> rfl
+theorem asic_12dz_exemption_depends_on_dyApplies :
+    (asic_12dz_exemption false false = false) ∧
+      asic_12dz_exemption false true = true := by constructor <;> rfl
+theorem asic_12dz_exemption_rejecting_assignment :
+    asic_12dz_exemption false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) prevents subsections (1) and (2) applying where an in-force Part 7.9A order relates to the product and provides a no-sale period.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DZ Effect of exemption / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af6a28e64c94a0a4f646a0d76aa032018e83520b89c58368ff953e9fccbd01bb. -/
+def asic_12dz_order (orderInForce relatesToProduct providesNoSalePeriod : Bool) : Bool :=
+  (orderInForce && relatesToProduct && providesNoSalePeriod)
+theorem asic_12dz_order_satisfying_assignment :
+    asic_12dz_order true true true = true := rfl
+theorem asic_12dz_order_depends_on_orderInForce :
+    (asic_12dz_order false true true = false) ∧
+      asic_12dz_order true true true = true := by constructor <;> rfl
+theorem asic_12dz_order_depends_on_relatesToProduct :
+    (asic_12dz_order true false true = false) ∧
+      asic_12dz_order true true true = true := by constructor <;> rfl
+theorem asic_12dz_order_depends_on_providesNoSalePeriod :
+    (asic_12dz_order true true false = false) ∧
+      asic_12dz_order true true true = true := by constructor <;> rfl
+theorem asic_12dz_order_rejecting_assignment :
+    asic_12dz_order false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) prohibits contravening an exemption condition in the specified sale, arrangement or consumer offer cases, subject to subsection (2).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DZA Contravention of conditions on exemption / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c4b06686a6baf0a621be221421342ca7fb6bddabeaa845d237a313453bd281e4. -/
+def asic_12dza_condition (saleOrOfferExemptProduct principalSaleWithExemptArrangement consumerOfferOrInvitationExempt conditionContravened : Bool) : Bool :=
+  ((saleOrOfferExemptProduct || principalSaleWithExemptArrangement || consumerOfferOrInvitationExempt) && conditionContravened)
+theorem asic_12dza_condition_satisfying_assignment :
+    asic_12dza_condition false false true true = true := rfl
+theorem asic_12dza_condition_depends_on_saleOrOfferExemptProduct :
+    (asic_12dza_condition false false false true = false) ∧
+      asic_12dza_condition true false false true = true := by constructor <;> rfl
+theorem asic_12dza_condition_depends_on_principalSaleWithExemptArrangement :
+    (asic_12dza_condition false false false true = false) ∧
+      asic_12dza_condition false true false true = true := by constructor <;> rfl
+theorem asic_12dza_condition_depends_on_consumerOfferOrInvitationExempt :
+    (asic_12dza_condition false false false true = false) ∧
+      asic_12dza_condition false false true true = true := by constructor <;> rfl
+theorem asic_12dza_condition_depends_on_conditionContravened :
+    (asic_12dza_condition false false true false = false) ∧
+      asic_12dza_condition false false true true = true := by constructor <;> rfl
+theorem asic_12dza_condition_rejecting_assignment :
+    asic_12dza_condition false false false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -1857,5 +2175,185 @@ theorem asic_12ds_indirect_optout_input_assignments_are_distinct : (booleanAssig
 theorem asic_12ds_indirect_optout_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem asic_12ds_indirect_optout_truth_table_true_count : booleanTrueCount asic_12ds_indirect_optout_truth_table = 1 := by decide
 theorem asic_12ds_indirect_optout_truth_table_false_count : booleanFalseCount asic_12ds_indirect_optout_truth_table = 15 := by decide
+
+def asic_12dt_right_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contravenes12dq, addonSoldToOther] =>
+        asic_12dt_right contravenes12dq addonSoldToOther
+    | _ => false)
+theorem asic_12dt_right_truth_table_row_count : asic_12dt_right_truth_table.length = 4 := by simp [asic_12dt_right_truth_table, booleanAssignments_length]
+theorem asic_12dt_right_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dt_right_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dt_right_truth_table_true_count : booleanTrueCount asic_12dt_right_truth_table = 1 := by decide
+theorem asic_12dt_right_truth_table_false_count : booleanFalseCount asic_12dt_right_truth_table = 3 := by decide
+
+def asic_12dt_relationship_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [returnedUnderRight, constitutedByRelationship] =>
+        asic_12dt_relationship returnedUnderRight constitutedByRelationship
+    | _ => false)
+theorem asic_12dt_relationship_truth_table_row_count : asic_12dt_relationship_truth_table.length = 4 := by simp [asic_12dt_relationship_truth_table, booleanAssignments_length]
+theorem asic_12dt_relationship_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dt_relationship_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dt_relationship_truth_table_true_count : booleanTrueCount asic_12dt_relationship_truth_table = 1 := by decide
+theorem asic_12dt_relationship_truth_table_false_count : booleanFalseCount asic_12dt_relationship_truth_table = 3 := by decide
+
+def asic_12dt_contract_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [returnedUnderRight, acquisitionContract] =>
+        asic_12dt_contract returnedUnderRight acquisitionContract
+    | _ => false)
+theorem asic_12dt_contract_truth_table_row_count : asic_12dt_contract_truth_table.length = 4 := by simp [asic_12dt_contract_truth_table, booleanAssignments_length]
+theorem asic_12dt_contract_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dt_contract_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dt_contract_truth_table_true_count : booleanTrueCount asic_12dt_contract_truth_table = 1 := by decide
+theorem asic_12dt_contract_truth_table_false_count : booleanFalseCount asic_12dt_contract_truth_table = 3 := by decide
+
+def asic_12dt_refund_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reductionWithinPaid, reductionWithinClaim] =>
+        asic_12dt_refund reductionWithinPaid reductionWithinClaim
+    | _ => false)
+theorem asic_12dt_refund_truth_table_row_count : asic_12dt_refund_truth_table.length = 4 := by simp [asic_12dt_refund_truth_table, booleanAssignments_length]
+theorem asic_12dt_refund_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dt_refund_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dt_refund_truth_table_true_count : booleanTrueCount asic_12dt_refund_truth_table = 1 := by decide
+theorem asic_12dt_refund_truth_table_false_count : booleanFalseCount asic_12dt_refund_truth_table = 3 := by decide
+
+def asic_12du_adviser_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [personalAdviceBestInterests, addonRelatedPrincipalProvided, principalRecommendedInAdvice] =>
+        asic_12du_adviser personalAdviceBestInterests addonRelatedPrincipalProvided principalRecommendedInAdvice
+    | _ => false)
+theorem asic_12du_adviser_truth_table_row_count : asic_12du_adviser_truth_table.length = 8 := by simp [asic_12du_adviser_truth_table, booleanAssignments_length]
+theorem asic_12du_adviser_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12du_adviser_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12du_adviser_truth_table_true_count : booleanTrueCount asic_12du_adviser_truth_table = 1 := by decide
+theorem asic_12du_adviser_truth_table_false_count : booleanFalseCount asic_12du_adviser_truth_table = 7 := by decide
+
+def asic_12dv_sale_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [orderInForce, coversSale, providesNoSalePeriod] =>
+        asic_12dv_sale orderInForce coversSale providesNoSalePeriod
+    | _ => false)
+theorem asic_12dv_sale_truth_table_row_count : asic_12dv_sale_truth_table.length = 8 := by simp [asic_12dv_sale_truth_table, booleanAssignments_length]
+theorem asic_12dv_sale_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dv_sale_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dv_sale_truth_table_true_count : booleanTrueCount asic_12dv_sale_truth_table = 1 := by decide
+theorem asic_12dv_sale_truth_table_false_count : booleanFalseCount asic_12dv_sale_truth_table = 7 := by decide
+
+def asic_12dv_offer_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [orderInForce, wouldCoverIfOfferedToConsumer, providesNoSalePeriod] =>
+        asic_12dv_offer orderInForce wouldCoverIfOfferedToConsumer providesNoSalePeriod
+    | _ => false)
+theorem asic_12dv_offer_truth_table_row_count : asic_12dv_offer_truth_table.length = 8 := by simp [asic_12dv_offer_truth_table, booleanAssignments_length]
+theorem asic_12dv_offer_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dv_offer_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dv_offer_truth_table_true_count : booleanTrueCount asic_12dv_offer_truth_table = 1 := by decide
+theorem asic_12dv_offer_truth_table_false_count : booleanFalseCount asic_12dv_offer_truth_table = 7 := by decide
+
+def asic_12dw_motor_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [motorPowered, roadDesigned, passengerDesignedOrMotorcycle, capacityAtMostTwoTonnes] =>
+        asic_12dw_motor motorPowered roadDesigned passengerDesignedOrMotorcycle capacityAtMostTwoTonnes
+    | _ => false)
+theorem asic_12dw_motor_truth_table_row_count : asic_12dw_motor_truth_table.length = 16 := by simp [asic_12dw_motor_truth_table, booleanAssignments_length]
+theorem asic_12dw_motor_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dw_motor_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dw_motor_truth_table_true_count : booleanTrueCount asic_12dw_motor_truth_table = 1 := by decide
+theorem asic_12dw_motor_truth_table_false_count : booleanFalseCount asic_12dw_motor_truth_table = 15 := by decide
+
+def asic_12dw_cover_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [individual, ownsWhollyOrPartly, usesUnderLeaseAtLeastFourMonths, accidentVehicle, otherPropertyAccident, fireTheftMalice] =>
+        asic_12dw_cover individual ownsWhollyOrPartly usesUnderLeaseAtLeastFourMonths accidentVehicle otherPropertyAccident fireTheftMalice
+    | _ => false)
+theorem asic_12dw_cover_truth_table_row_count : asic_12dw_cover_truth_table.length = 64 := by simp [asic_12dw_cover_truth_table, booleanAssignments_length]
+theorem asic_12dw_cover_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12dw_cover_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12dw_cover_truth_table_true_count : booleanTrueCount asic_12dw_cover_truth_table = 3 := by decide
+theorem asic_12dw_cover_truth_table_false_count : booleanFalseCount asic_12dw_cover_truth_table = 61 := by decide
+
+def asic_12dx_class_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [regulationsExemptClass, productInClass] =>
+        asic_12dx_class regulationsExemptClass productInClass
+    | _ => false)
+theorem asic_12dx_class_truth_table_row_count : asic_12dx_class_truth_table.length = 4 := by simp [asic_12dx_class_truth_table, booleanAssignments_length]
+theorem asic_12dx_class_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dx_class_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dx_class_truth_table_true_count : booleanTrueCount asic_12dx_class_truth_table = 1 := by decide
+theorem asic_12dx_class_truth_table_false_count : booleanFalseCount asic_12dx_class_truth_table = 3 := by decide
+
+def asic_12dy_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notifiableInstrumentExemption, specifiedPerson, specifiedProductOrClass] =>
+        asic_12dy_scope notifiableInstrumentExemption specifiedPerson specifiedProductOrClass
+    | _ => false)
+theorem asic_12dy_scope_truth_table_row_count : asic_12dy_scope_truth_table.length = 8 := by simp [asic_12dy_scope_truth_table, booleanAssignments_length]
+theorem asic_12dy_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dy_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dy_scope_truth_table_true_count : booleanTrueCount asic_12dy_scope_truth_table = 1 := by decide
+theorem asic_12dy_scope_truth_table_false_count : booleanFalseCount asic_12dy_scope_truth_table = 7 := by decide
+
+def asic_12dy_considerations_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [valueEvidence, riskWithoutExemption, understandingEvidence, productDifferences, otherRelevantMatters] =>
+        asic_12dy_considerations valueEvidence riskWithoutExemption understandingEvidence productDifferences otherRelevantMatters
+    | _ => false)
+theorem asic_12dy_considerations_truth_table_row_count : asic_12dy_considerations_truth_table.length = 32 := by simp [asic_12dy_considerations_truth_table, booleanAssignments_length]
+theorem asic_12dy_considerations_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12dy_considerations_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12dy_considerations_truth_table_true_count : booleanTrueCount asic_12dy_considerations_truth_table = 1 := by decide
+theorem asic_12dy_considerations_truth_table_false_count : booleanFalseCount asic_12dy_considerations_truth_table = 31 := by decide
+
+def asic_12dz_exemption_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dxApplies, dyApplies] =>
+        asic_12dz_exemption dxApplies dyApplies
+    | _ => false)
+theorem asic_12dz_exemption_truth_table_row_count : asic_12dz_exemption_truth_table.length = 4 := by simp [asic_12dz_exemption_truth_table, booleanAssignments_length]
+theorem asic_12dz_exemption_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dz_exemption_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dz_exemption_truth_table_true_count : booleanTrueCount asic_12dz_exemption_truth_table = 3 := by decide
+theorem asic_12dz_exemption_truth_table_false_count : booleanFalseCount asic_12dz_exemption_truth_table = 1 := by decide
+
+def asic_12dz_order_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [orderInForce, relatesToProduct, providesNoSalePeriod] =>
+        asic_12dz_order orderInForce relatesToProduct providesNoSalePeriod
+    | _ => false)
+theorem asic_12dz_order_truth_table_row_count : asic_12dz_order_truth_table.length = 8 := by simp [asic_12dz_order_truth_table, booleanAssignments_length]
+theorem asic_12dz_order_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dz_order_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dz_order_truth_table_true_count : booleanTrueCount asic_12dz_order_truth_table = 1 := by decide
+theorem asic_12dz_order_truth_table_false_count : booleanFalseCount asic_12dz_order_truth_table = 7 := by decide
+
+def asic_12dza_condition_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [saleOrOfferExemptProduct, principalSaleWithExemptArrangement, consumerOfferOrInvitationExempt, conditionContravened] =>
+        asic_12dza_condition saleOrOfferExemptProduct principalSaleWithExemptArrangement consumerOfferOrInvitationExempt conditionContravened
+    | _ => false)
+theorem asic_12dza_condition_truth_table_row_count : asic_12dza_condition_truth_table.length = 16 := by simp [asic_12dza_condition_truth_table, booleanAssignments_length]
+theorem asic_12dza_condition_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dza_condition_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dza_condition_truth_table_true_count : booleanTrueCount asic_12dza_condition_truth_table = 7 := by decide
+theorem asic_12dza_condition_truth_table_false_count : booleanFalseCount asic_12dza_condition_truth_table = 9 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

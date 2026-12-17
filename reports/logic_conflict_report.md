@@ -4990,3 +4990,10 @@ the offer exceptions and the possible overlap of direct and indirect notices.
 The [finite cases](addon_insurance_checks.json) include the local calendar
 boundaries and the sale-time limit. Sections 12DT–12DZ and applicable
 instruments require separate assessment before reaching a legal conclusion.
+
+The [refund and exemption model](../docs/ADDON_INSURANCE_EXEMPTIONS.md)
+adds sections 12DT–12DZA. Its 3,921 finite cases cover refund deadlines,
+amounts, and exemption combinations. Three new
+[interaction checks](rule_conflict_checks.json) verify the order override
+and adviser exclusion. The model keeps instrument applicability and
+criminal responsibility as separate findings.

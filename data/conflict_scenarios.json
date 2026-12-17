@@ -29876,6 +29876,207 @@
       },
       "expect": "overlap",
       "interpretation": "Direct and qualifying indirect opt-out notices may both precede an offer. The two screens can overlap."
+    },
+    {
+      "id": "asic-12dz-order-override",
+      "variables": [
+        "dx",
+        "dy",
+        "force",
+        "related",
+        "period"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12dz_exemption",
+              "inputs": {
+                "dxApplies": {
+                  "var": "dx"
+                },
+                "dyApplies": {
+                  "var": "dy"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12dz_order",
+                "inputs": {
+                  "orderInForce": {
+                    "var": "force"
+                  },
+                  "relatesToProduct": {
+                    "var": "related"
+                  },
+                  "providesNoSalePeriod": {
+                    "var": "period"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12dz_order",
+          "inputs": {
+            "orderInForce": {
+              "var": "force"
+            },
+            "relatesToProduct": {
+              "var": "related"
+            },
+            "providesNoSalePeriod": {
+              "var": "period"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An applicable product intervention order prevents the 12DZ instrument exemption."
+    },
+    {
+      "id": "asic-12dq-adviser-exception",
+      "variables": [
+        "principal",
+        "seller",
+        "addon",
+        "advice",
+        "provided",
+        "recommended"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12dq_principal_sale",
+              "inputs": {
+                "principalAcquiredOrCommitted": {
+                  "var": "principal"
+                },
+                "principalProviderSells": {
+                  "var": "seller"
+                },
+                "addonProduct": {
+                  "var": "addon"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12du_adviser",
+                "inputs": {
+                  "personalAdviceBestInterests": {
+                    "var": "advice"
+                  },
+                  "addonRelatedPrincipalProvided": {
+                    "var": "provided"
+                  },
+                  "principalRecommendedInAdvice": {
+                    "var": "recommended"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12du_adviser",
+          "inputs": {
+            "personalAdviceBestInterests": {
+              "var": "advice"
+            },
+            "addonRelatedPrincipalProvided": {
+              "var": "provided"
+            },
+            "principalRecommendedInAdvice": {
+              "var": "recommended"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying adviser exception excludes the principal-sale screen."
+    },
+    {
+      "id": "asic-12dza-order-override",
+      "variables": [
+        "direct",
+        "arrangement",
+        "offer",
+        "breach",
+        "force",
+        "related",
+        "period"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12dza_condition",
+              "inputs": {
+                "saleOrOfferExemptProduct": {
+                  "var": "direct"
+                },
+                "principalSaleWithExemptArrangement": {
+                  "var": "arrangement"
+                },
+                "consumerOfferOrInvitationExempt": {
+                  "var": "offer"
+                },
+                "conditionContravened": {
+                  "var": "breach"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12dz_order",
+                "inputs": {
+                  "orderInForce": {
+                    "var": "force"
+                  },
+                  "relatesToProduct": {
+                    "var": "related"
+                  },
+                  "providesNoSalePeriod": {
+                    "var": "period"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12dz_order",
+          "inputs": {
+            "orderInForce": {
+              "var": "force"
+            },
+            "relatesToProduct": {
+              "var": "related"
+            },
+            "providesNoSalePeriod": {
+              "var": "period"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified order excludes the exemption-condition screen under 12DZA(2)."
     }
   ]
 }

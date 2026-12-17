@@ -1,0 +1,96 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DY",
+  "provision_key": "v3:178fcb6518ee0cb08422c2d7e58fbeba07b0d8cc9c7a0274c964c190eb36bfc6",
+  "provision_sha256": "b82969249e3c2aaebb3915fd3774eb6af14869c74cffad369d3fc9cad73abe17",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DY": {
+      "start": 0,
+      "end": 1452,
+      "sha256": "b82969249e3c2aaebb3915fd3774eb6af14869c74cffad369d3fc9cad73abe17"
+    },
+    "12DY(1)": {
+      "start": 23,
+      "end": 381,
+      "sha256": "3e6669e02e7d1cfefe099cb1354825586333ad877d5869518ed25789d07ff258"
+    },
+    "12DY(2)": {
+      "start": 382,
+      "end": 1151,
+      "sha256": "c7ecedda4e1b50d57a9822084e6f8151782352732a2a7bc852c802f328b7d33e"
+    },
+    "12DY(3)": {
+      "start": 1152,
+      "end": 1452,
+      "sha256": "b6080d29a4ec01cf0c3b5ec07b5afa79bf42cfd2d77904fb7027dcc804801ceb"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dy_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "notifiableInstrumentExemption",
+        "specifiedPerson",
+        "specifiedProductOrClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notifiableInstrumentExemption"
+          },
+          {
+            "var": "specifiedPerson"
+          },
+          {
+            "var": "specifiedProductOrClass"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits a notifiable instrument to exempt a product or class sold by a specified person.",
+      "passage_ids": [
+        "12DY(1)"
+      ]
+    },
+    {
+      "id": "asic_12dy_considerations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "valueEvidence",
+        "riskWithoutExemption",
+        "understandingEvidence",
+        "productDifferences",
+        "otherRelevantMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valueEvidence"
+          },
+          {
+            "var": "riskWithoutExemption"
+          },
+          {
+            "var": "understandingEvidence"
+          },
+          {
+            "var": "productDifferences"
+          },
+          {
+            "var": "otherRelevantMatters"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires regard to the specified evidence, risk, differences and other matters ASIC considers relevant. Consideration does not require a favourable finding.",
+      "passage_ids": [
+        "12DY(2)"
+      ]
+    }
+  ]
+}

@@ -38718,6 +38718,189 @@
               "sha256": "59e1787a8fa9ddf0f1a10192309680275bd6903c30858ae5dc9cec5a163f1e31"
             }
           }
+        },
+        "12DT": {
+          "provision_key": "v3:094cc421a8f7dad77558cdd1b2246ab9b0debe4fefd04d94548871889918d435",
+          "text_sha256": "8dd0088857785b540e9fa732c610b6da29892cf4d7b67934472fd6ac0bfafc65",
+          "passages": {
+            "12DT": {
+              "start": 0,
+              "end": 1527,
+              "sha256": "8dd0088857785b540e9fa732c610b6da29892cf4d7b67934472fd6ac0bfafc65"
+            },
+            "12DT(1)": {
+              "start": 101,
+              "end": 686,
+              "sha256": "99223154945fdbcab6cb1944bdcb6545169c8977a5f7de4e6d4c1a99da6fde3a"
+            },
+            "12DT(2)": {
+              "start": 687,
+              "end": 1178,
+              "sha256": "a301ac8908b877a447d5a4ed909cb15ad50f2dd9ab94f26cafb8ab5adeee8bfa"
+            },
+            "12DT(3)": {
+              "start": 1179,
+              "end": 1413,
+              "sha256": "73ae1c58c012e8fc504c27cf95e3c82040ab9537273236d28812630bc4d790af"
+            },
+            "12DT(4)": {
+              "start": 1414,
+              "end": 1527,
+              "sha256": "c00d0e9c9eb28537b147fea74f99abf07157ab9eb56533119859239197e7320b"
+            }
+          }
+        },
+        "12DU": {
+          "provision_key": "v3:f3f7100bab1080a10d3dc0fe845294214dfea108bebb64eae327019a303b6409",
+          "text_sha256": "db5f5f27c7c49e9d7544e3f3c629a5fe237d81c36472648b759473daf8ebfa36",
+          "passages": {
+            "12DU": {
+              "start": 0,
+              "end": 882,
+              "sha256": "db5f5f27c7c49e9d7544e3f3c629a5fe237d81c36472648b759473daf8ebfa36"
+            }
+          }
+        },
+        "12DV": {
+          "provision_key": "v3:978750c3fadea2ad03ad3abcf9cdb945e18f8934fb0f7286509ae00958e3d88b",
+          "text_sha256": "198e00f7fdb3a72c14b2becd593ae09e2124f65b7081f55f933629fd179632f4",
+          "passages": {
+            "12DV": {
+              "start": 0,
+              "end": 1010,
+              "sha256": "198e00f7fdb3a72c14b2becd593ae09e2124f65b7081f55f933629fd179632f4"
+            },
+            "12DV(1)": {
+              "start": 65,
+              "end": 484,
+              "sha256": "e3a2fb0c0a796ad3e55866e4bd9041737d0b8d2b4ec6476b9cabba2076bdf8da"
+            },
+            "12DV(2)": {
+              "start": 485,
+              "end": 1010,
+              "sha256": "0c82bf055be4871361b9ae085a747a101d44010c05a705f35e7325206354d874"
+            }
+          }
+        },
+        "12DW": {
+          "provision_key": "v3:8f014ae552a1ba6990b364f4dc85138f86fd5dc7064dc0180b21744388a704bd",
+          "text_sha256": "e3184cee8301d4b5d8a54257e315f2a9aa92417318f09f0b4784f528aff58cd1",
+          "passages": {
+            "12DW": {
+              "start": 0,
+              "end": 1530,
+              "sha256": "e3184cee8301d4b5d8a54257e315f2a9aa92417318f09f0b4784f528aff58cd1"
+            },
+            "12DW(1)": {
+              "start": 57,
+              "end": 921,
+              "sha256": "40d3dbecb31012d5fffbf12bc69930f5ccb512bd738bd3bea20739aaaeaa2250"
+            },
+            "12DW(2)": {
+              "start": 922,
+              "end": 1296,
+              "sha256": "5d77da120b6cffdae28bcf5e89dbade43d2f0c3f8da401c4cd8471a38cfb24e5"
+            },
+            "12DW(3)": {
+              "start": 1297,
+              "end": 1530,
+              "sha256": "89df7b230b25abee8906dcd3ef0671cb82035b8849a0b50edc5a2ce5c639e3b9"
+            }
+          }
+        },
+        "12DX": {
+          "provision_key": "v3:dd1549b60342d2afc761a6755d2c3d518198b0b1d80a611f8444a9228ea7d391",
+          "text_sha256": "0b14ec4a8e24772bb59eb4827cb907de51173ad8197759e252c3cf79949ac4a8",
+          "passages": {
+            "12DX": {
+              "start": 0,
+              "end": 385,
+              "sha256": "0b14ec4a8e24772bb59eb4827cb907de51173ad8197759e252c3cf79949ac4a8"
+            },
+            "12DX(1)": {
+              "start": 73,
+              "end": 202,
+              "sha256": "50c7965fc09c340f4e212b51cc768e906d6eda69db868f436b6ea49276fbccb4"
+            },
+            "12DX(2)": {
+              "start": 203,
+              "end": 385,
+              "sha256": "bcbf9fefe1b0b90368602c9d7993ab99870052965cb45df5c8154f6bc2dba95d"
+            }
+          }
+        },
+        "12DY": {
+          "provision_key": "v3:178fcb6518ee0cb08422c2d7e58fbeba07b0d8cc9c7a0274c964c190eb36bfc6",
+          "text_sha256": "b82969249e3c2aaebb3915fd3774eb6af14869c74cffad369d3fc9cad73abe17",
+          "passages": {
+            "12DY": {
+              "start": 0,
+              "end": 1452,
+              "sha256": "b82969249e3c2aaebb3915fd3774eb6af14869c74cffad369d3fc9cad73abe17"
+            },
+            "12DY(1)": {
+              "start": 23,
+              "end": 381,
+              "sha256": "3e6669e02e7d1cfefe099cb1354825586333ad877d5869518ed25789d07ff258"
+            },
+            "12DY(2)": {
+              "start": 382,
+              "end": 1151,
+              "sha256": "c7ecedda4e1b50d57a9822084e6f8151782352732a2a7bc852c802f328b7d33e"
+            },
+            "12DY(3)": {
+              "start": 1152,
+              "end": 1452,
+              "sha256": "b6080d29a4ec01cf0c3b5ec07b5afa79bf42cfd2d77904fb7027dcc804801ceb"
+            }
+          }
+        },
+        "12DZ": {
+          "provision_key": "v3:4120c4dd6883018d86a66ece6e11f055ae248c7df5f2bc2b1d1b7eb36653e7bc",
+          "text_sha256": "af6a28e64c94a0a4f646a0d76aa032018e83520b89c58368ff953e9fccbd01bb",
+          "passages": {
+            "12DZ": {
+              "start": 0,
+              "end": 1105,
+              "sha256": "af6a28e64c94a0a4f646a0d76aa032018e83520b89c58368ff953e9fccbd01bb"
+            },
+            "12DZ(1)": {
+              "start": 25,
+              "end": 356,
+              "sha256": "57e9c8ca0d72e043429aef89aa81d546630b1ca33a8ce78d486574093e45cb80"
+            },
+            "12DZ(2)": {
+              "start": 357,
+              "end": 805,
+              "sha256": "f7dbe839e0bdf85c81c66b69a875e19714cf746eaaf6ef2225e764b74b9a8e8c"
+            },
+            "12DZ(3)": {
+              "start": 806,
+              "end": 1105,
+              "sha256": "18f54f69603283c338c4cf4204b018e72ae21171120b4a694bafc3286b709f54"
+            }
+          }
+        },
+        "12DZA": {
+          "provision_key": "v3:716ef2dceb79448462fe737c9876e412394a50c04871dcef2903120c582c8115",
+          "text_sha256": "c4b06686a6baf0a621be221421342ca7fb6bddabeaa845d237a313453bd281e4",
+          "passages": {
+            "12DZA": {
+              "start": 0,
+              "end": 1272,
+              "sha256": "c4b06686a6baf0a621be221421342ca7fb6bddabeaa845d237a313453bd281e4"
+            },
+            "12DZA(1)": {
+              "start": 47,
+              "end": 979,
+              "sha256": "ffc78083d117a9f1a0521e325b2e7748737867aecc9018484976267399e29e3d"
+            },
+            "12DZA(2)": {
+              "start": 980,
+              "end": 1272,
+              "sha256": "89d1a4074a3fb0abbbae7a2fa56142ef215520d14bae1430ea62f3a4843f886c"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -38892,6 +39075,55 @@
         ],
         "asic_12ds_indirect_optout": [
           "12DS(2)"
+        ],
+        "asic_12dt_right": [
+          "12DT(1)"
+        ],
+        "asic_12dt_relationship": [
+          "12DT(2)"
+        ],
+        "asic_12dt_contract": [
+          "12DT(2)"
+        ],
+        "asic_12dt_refund": [
+          "12DT(3)"
+        ],
+        "asic_12du_adviser": [
+          "12DU"
+        ],
+        "asic_12dv_sale": [
+          "12DV(1)"
+        ],
+        "asic_12dv_offer": [
+          "12DV(2)"
+        ],
+        "asic_12dw_motor": [
+          "12DW(3)"
+        ],
+        "asic_12dw_cover": [
+          "12DW(1)",
+          "12DW(2)"
+        ],
+        "asic_12dx_class": [
+          "12DX(1)",
+          "12DX(2)"
+        ],
+        "asic_12dy_scope": [
+          "12DY(1)"
+        ],
+        "asic_12dy_considerations": [
+          "12DY(2)"
+        ],
+        "asic_12dz_exemption": [
+          "12DZ(1)",
+          "12DZ(2)"
+        ],
+        "asic_12dz_order": [
+          "12DZ(3)"
+        ],
+        "asic_12dza_condition": [
+          "12DZA(1)",
+          "12DZA(2)"
         ]
       }
     }

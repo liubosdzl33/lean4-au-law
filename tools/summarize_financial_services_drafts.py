@@ -11,7 +11,8 @@ sys.path.insert(0, str(ROOT))
 OUT = ROOT / "reports/financial_services_local_drafts.json"
 LABELS = ("12DA", "12DB", "12DC", "12DD", "12DE", "12DF", "12DG",
           "12DH", "12DI", "12DJ", "12DK", "12DL", "12DM", "12DN",
-          "12DO", "12DP", "12DQ", "12DR", "12DS")
+          "12DO", "12DP", "12DQ", "12DR", "12DS",
+          "12DT", "12DU", "12DV", "12DW", "12DX", "12DY", "12DZ", "12DZA")
 NOTES = {
     "12DA": "The draft identifies the general prohibition and document exception. The reviewed screen also records the hypothetical continuous-disclosure exceptions.",
     "12DB": "The draft describes misleading as a default unless proven otherwise. The presumption applies to testimonial categories in proceedings and subsection (1B) rejects an onus of proving non-misleading conduct. The reviewed screen also distinguishes the listed categories and document exceptions.",
@@ -32,9 +33,19 @@ NOTES = {
     "12DQ": "The draft compresses the sale rules. The reviewed screens distinguish principal and third-party sales, absence of a deferral period, and the statutory sale-time limit.",
     "12DR": "The draft compresses the timing and customer-contact exceptions. The reviewed screens distinguish pre-deferral, the six-week window and contact limited to its initiated purpose. The draft saw a truncated prefix.",
     "12DS": "The draft captures direct notice. The reviewed screens also cover notice to a qualifying other person before the offer, request or invitation.",
+    "12DT": "The draft identifies the return right. The reviewed model distinguishes the 1019B deadline branch, the default deadline and the permitted claim reduction.",
+    "12DU": "The draft omits that the adviser must both provide and recommend the related principal product in the course of the advice.",
+    "12DV": "The draft misidentifies the exception as an unconscionable-conduct rule. The text disapplies 12DQ–12DS for the specified order coverage, with distinct sale and offer tests.",
+    "12DW": "The draft misidentifies the affected rules. The reviewed screen requires the eligible individual and all three specified cover categories, with the statutory motor-vehicle definition.",
+    "12DX": "The draft identifies conditional regulations. The reviewed model separates class scope from the applicability and conditions of an exemption.",
+    "12DY": "The draft summarises the power. The reviewed model records specified-person and product scope and all mandatory considerations without requiring a favourable outcome.",
+    "12DZ": "The draft compresses the effect of exemptions and orders. The reviewed model distinguishes the order override from the exemption and preserves the separate sale and offer rules.",
+    "12DZA": "The draft identifies condition contravention. The reviewed screen includes the specified principal-product arrangement and consumer offers, with the product-order exception.",
 }
 
 def spec_path(label):
+    if label in ("12DT", "12DU", "12DV", "12DW", "12DX", "12DY", "12DZ", "12DZA"):
+        return ROOT / f"data/review_specs/asic_addon_exemptions_{label}.json"
     prefix = "asic_addon_insurance" if label in ("12DO", "12DP", "12DQ", "12DR", "12DS") else "asic_financial_conduct"
     return ROOT / f"data/review_specs/{prefix}_{label}.json"
 

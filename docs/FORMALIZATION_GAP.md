@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 24 Commonwealth sources and 25,180 extracted
-heading candidates. **1,336** have at least one matching rule and **23,844**
-have none. All **4,880** ledger rules match a heading. These counts describe
+heading candidates. **1,344** have at least one matching rule and **23,836**
+have none. All **4,895** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -42,8 +42,9 @@ for sections 12DK, 12DL and 12DN. Its
 [finite checks](../reports/financial_market_conduct_checks.json) exercise
 2,800 assignments, including publication exclusions for four other sections.
 The [add-on insurance model](ADDON_INSURANCE.md) adds thirteen rules for
-sections 12DO–12DS and 6,137 finite checks. The later exemptions and
-remedies remain to be modeled.
+sections 12DO–12DS and 6,137 finite checks. The
+[exemption and refund model](ADDON_INSURANCE_EXEMPTIONS.md) adds fifteen
+rules for sections 12DT–12DZA and 3,921 finite checks.
 
 
 ## Acts Interpretation commencement and service

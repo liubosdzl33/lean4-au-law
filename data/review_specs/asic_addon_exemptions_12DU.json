@@ -1,0 +1,46 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DU",
+  "provision_key": "v3:f3f7100bab1080a10d3dc0fe845294214dfea108bebb64eae327019a303b6409",
+  "provision_sha256": "db5f5f27c7c49e9d7544e3f3c629a5fe237d81c36472648b759473daf8ebfa36",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DU": {
+      "start": 0,
+      "end": 882,
+      "sha256": "db5f5f27c7c49e9d7544e3f3c629a5fe237d81c36472648b759473daf8ebfa36"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12du_adviser",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "personalAdviceBestInterests",
+        "addonRelatedPrincipalProvided",
+        "principalRecommendedInAdvice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personalAdviceBestInterests"
+          },
+          {
+            "var": "addonRelatedPrincipalProvided"
+          },
+          {
+            "var": "principalRecommendedInAdvice"
+          }
+        ]
+      },
+      "review_note": "The exception requires personal advice to which Division 2 of Part 7.7A applies, and a related principal product provided and recommended by the adviser.",
+      "passage_ids": [
+        "12DU"
+      ]
+    }
+  ]
+}

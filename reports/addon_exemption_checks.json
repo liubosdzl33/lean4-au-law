@@ -1,0 +1,60 @@
+{
+  "model_sha256": "ca7f15605b85daa6831c867af04ae07a6ebae1f0c24bc50f4a17b966dfc33215",
+  "spec_sha256": {
+    "12DT": "5352b15651c6e308721e93dd2a5df7abe6e8358cb92bbb094f06c5289128805a",
+    "12DU": "2de3d9dda76d1625a3a6786a0fed6494f8288770fff808c8b2b5b5dc9083cecd",
+    "12DV": "ec57a07580b224b0ab3b4dd28dbdceb457df99893fdbcff4758e4a1650f8dd22",
+    "12DW": "d8b1bdd6ece19774df142b70a1b5da1657ef88b8af3e8d987bc0f43973a57dc9",
+    "12DX": "bc8d9d42ed85a5fbafbee02098001bd7da9e897ed4307f6f8fea135fbadeb3bf",
+    "12DY": "558ddef43063da5ff0f42ebf82667c000a34fb17e59ad32d018a8a634f9c87be",
+    "12DZ": "cdec51c62d9ba33215f6e64d3166b6a8b5ae98ad3ffaeeafacb6648815bfe7c6",
+    "12DZA": "b91d01fce0876fe818678369399b854e1be3bb0ad38349b225bee066bcc96a68"
+  },
+  "scope": "Selected refund and exemption screens. Instrument applicability, legal findings and calendar adjustments are supplied.",
+  "checks": [
+    {
+      "scenario": "motor-cover",
+      "assignments": 1024
+    },
+    {
+      "scenario": "adviser",
+      "assignments": 8
+    },
+    {
+      "scenario": "regulator-considerations",
+      "assignments": 32
+    },
+    {
+      "scenario": "sale-exempt",
+      "assignments": 512
+    },
+    {
+      "scenario": "offer-exempt",
+      "assignments": 512
+    },
+    {
+      "scenario": "effective-sale",
+      "assignments": 512
+    },
+    {
+      "scenario": "effective-offer",
+      "assignments": 512
+    },
+    {
+      "scenario": "condition-contravention",
+      "assignments": 512
+    },
+    {
+      "scenario": "refund-amount",
+      "assignments": 288
+    },
+    {
+      "scenario": "calendar-deadline",
+      "assignments": 4
+    },
+    {
+      "scenario": "return-window",
+      "assignments": 5
+    }
+  ]
+}

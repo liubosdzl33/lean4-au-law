@@ -1,0 +1,53 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DX",
+  "provision_key": "v3:dd1549b60342d2afc761a6755d2c3d518198b0b1d80a611f8444a9228ea7d391",
+  "provision_sha256": "0b14ec4a8e24772bb59eb4827cb907de51173ad8197759e252c3cf79949ac4a8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DX": {
+      "start": 0,
+      "end": 385,
+      "sha256": "0b14ec4a8e24772bb59eb4827cb907de51173ad8197759e252c3cf79949ac4a8"
+    },
+    "12DX(1)": {
+      "start": 73,
+      "end": 202,
+      "sha256": "50c7965fc09c340f4e212b51cc768e906d6eda69db868f436b6ea49276fbccb4"
+    },
+    "12DX(2)": {
+      "start": 203,
+      "end": 385,
+      "sha256": "bcbf9fefe1b0b90368602c9d7993ab99870052965cb45df5c8154f6bc2dba95d"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dx_class",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "regulationsExemptClass",
+        "productInClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulationsExemptClass"
+          },
+          {
+            "var": "productInClass"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits regulations to exempt a class of add-on products. Subsection (2) permits conditions.",
+      "passage_ids": [
+        "12DX(1)",
+        "12DX(2)"
+      ]
+    }
+  ]
+}

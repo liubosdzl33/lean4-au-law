@@ -1,0 +1,83 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DV",
+  "provision_key": "v3:978750c3fadea2ad03ad3abcf9cdb945e18f8934fb0f7286509ae00958e3d88b",
+  "provision_sha256": "198e00f7fdb3a72c14b2becd593ae09e2124f65b7081f55f933629fd179632f4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DV": {
+      "start": 0,
+      "end": 1010,
+      "sha256": "198e00f7fdb3a72c14b2becd593ae09e2124f65b7081f55f933629fd179632f4"
+    },
+    "12DV(1)": {
+      "start": 65,
+      "end": 484,
+      "sha256": "e3a2fb0c0a796ad3e55866e4bd9041737d0b8d2b4ec6476b9cabba2076bdf8da"
+    },
+    "12DV(2)": {
+      "start": 485,
+      "end": 1010,
+      "sha256": "0c82bf055be4871361b9ae085a747a101d44010c05a705f35e7325206354d874"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dv_sale",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "orderInForce",
+        "coversSale",
+        "providesNoSalePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "var": "coversSale"
+          },
+          {
+            "var": "providesNoSalePeriod"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) excludes 12DQ for a sale covered by an in-force Part 7.9A order providing a no-sale period.",
+      "passage_ids": [
+        "12DV(1)"
+      ]
+    },
+    {
+      "id": "asic_12dv_offer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "orderInForce",
+        "wouldCoverIfOfferedToConsumer",
+        "providesNoSalePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "var": "wouldCoverIfOfferedToConsumer"
+          },
+          {
+            "var": "providesNoSalePeriod"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) excludes 12DR and 12DS for offers, requests or invitations where the product would be covered if offered to a consumer.",
+      "passage_ids": [
+        "12DV(2)"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "9d7100e4a7aec9eebd67b76d818a8b6f748b49886585f8e2e297ab78bc8ca4cf",
+  "scenarios_sha256": "e3c0961d35b3b8fd06427bf6ebdad279d609b8edcf6fcf6e19b2817f8532be9b",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -17892,6 +17892,81 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12DS",
           "sha256": "5f44e074aa58173866bacc9aee096f6d7ed4e38d00885939b7bc1b826e7c7511"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dz-order-override",
+      "interpretation": "An applicable product intervention order prevents the 12DZ instrument exemption.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 21,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dz_exemption",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DZ",
+          "sha256": "b0b64b2ef5316825f80e15f30e216fb2ec2355b3866ac686627af4f495969c5d"
+        },
+        {
+          "id": "asic_12dz_order",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DZ",
+          "sha256": "2db81d5ddebbbab9da747913f587b5207bc9027a18fac4da162fa453f8e8e2c1"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dq-adviser-exception",
+      "interpretation": "A qualifying adviser exception excludes the principal-sale screen.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dq_principal_sale",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DQ",
+          "sha256": "2dc6074af6ad48c924f5d4fcf6dd9c3102dab8650ebbfe25c61a35400caa1685"
+        },
+        {
+          "id": "asic_12du_adviser",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DU",
+          "sha256": "39e6528819b233d00dd2431206780cb531b51485a901697d1d9a421deb0bedab"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dza-order-override",
+      "interpretation": "The specified order excludes the exemption-condition screen under 12DZA(2).",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 49,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dz_order",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DZ",
+          "sha256": "2db81d5ddebbbab9da747913f587b5207bc9027a18fac4da162fa453f8e8e2c1"
+        },
+        {
+          "id": "asic_12dza_condition",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DZA",
+          "sha256": "81ab5047e2f5ceec13923c4f60107860b3ef03b6d4e692a850f00b9cc322cfa8"
         }
       ]
     }

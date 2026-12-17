@@ -1,0 +1,65 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DZA",
+  "provision_key": "v3:716ef2dceb79448462fe737c9876e412394a50c04871dcef2903120c582c8115",
+  "provision_sha256": "c4b06686a6baf0a621be221421342ca7fb6bddabeaa845d237a313453bd281e4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DZA": {
+      "start": 0,
+      "end": 1272,
+      "sha256": "c4b06686a6baf0a621be221421342ca7fb6bddabeaa845d237a313453bd281e4"
+    },
+    "12DZA(1)": {
+      "start": 47,
+      "end": 979,
+      "sha256": "ffc78083d117a9f1a0521e325b2e7748737867aecc9018484976267399e29e3d"
+    },
+    "12DZA(2)": {
+      "start": 980,
+      "end": 1272,
+      "sha256": "89d1a4074a3fb0abbbae7a2fa56142ef215520d14bae1430ea62f3a4843f886c"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dza_condition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "saleOrOfferExemptProduct",
+        "principalSaleWithExemptArrangement",
+        "consumerOfferOrInvitationExempt",
+        "conditionContravened"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "saleOrOfferExemptProduct"
+              },
+              {
+                "var": "principalSaleWithExemptArrangement"
+              },
+              {
+                "var": "consumerOfferOrInvitationExempt"
+              }
+            ]
+          },
+          {
+            "var": "conditionContravened"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) prohibits contravening an exemption condition in the specified sale, arrangement or consumer offer cases, subject to subsection (2).",
+      "passage_ids": [
+        "12DZA(1)",
+        "12DZA(2)"
+      ]
+    }
+  ]
+}

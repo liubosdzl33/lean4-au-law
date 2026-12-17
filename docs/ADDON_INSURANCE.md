@@ -45,9 +45,10 @@ response limited to the initiated purpose.
 Section 12DS covers prior direct opt-out notice and notice to the qualifying
 principal provider or other arranged person. It includes written offers.
 
-These screens precede assessment of section 12DT remedies, sections 12DU–12DZ
-and applicable instruments. They do not determine criminal liability or
-whether an exemption applies.
+The [exemption and refund model](ADDON_INSURANCE_EXEMPTIONS.md) applies
+sections 12DT–12DZA to these screens. The caller supplies instrument
+applicability and legal findings. The screens do not determine criminal
+liability.
 
 ## Checks
 

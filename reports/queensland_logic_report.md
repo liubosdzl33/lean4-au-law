@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules within 256 pinned section boundaries across two Acts. The boundaries
+rules within 266 pinned section boundaries across two Acts. The boundaries
 do not establish complete formalisation of each section. These are separate
 from the Commonwealth heading totals.
 
@@ -355,3 +355,12 @@ Section 275's notice flag does not establish that a copy of the rules was
 given. Section 276A assumes reasonable belief, timely application and
 qualifying events in the required order. These discrepancies concern local
 drafts and do not establish conflicts between statutory provisions.
+
+## Residential tenancy endings
+
+The [ending comparisons](qld_tenancy_ending_comparisons.json) cover nine
+drafts under restricted findings. Sections 278, 279, 280 and 286 differ on
+some assignments. Section 277's notice flag cannot establish a separate
+written agreement. The section 278 comparison assumes acceptance of the
+full rent amount and a rent-related notice where indicated. These are
+draft discrepancies, not established conflicts between provisions.

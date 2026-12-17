@@ -52,6 +52,7 @@ jobs:
           python3 -m tools.compare_queensland_rooming_pets --check --verify-lean
           python3 -m tools.compare_queensland_room_entry --check --verify-lean
           python3 -m tools.compare_queensland_house_rules --check --verify-lean
+          python3 -m tools.compare_queensland_tenancy_ending --check --verify-lean
       - name: Check Victorian draft comparisons against Lean
         run: python3 -m tools.compare_victoria_drafts --check --verify-lean
       - name: Check subsection pilot evidence
@@ -110,6 +111,7 @@ jobs:
           python3 tools/draft_queensland.py --source tenancies --rooming-pets --check
           python3 tools/draft_queensland.py --source tenancies --room-entry --check
           python3 tools/draft_queensland.py --source tenancies --house-rules --check
+          python3 tools/draft_queensland.py --source tenancies --tenancy-ending --check
       - name: Verify pinned Victorian source documents on manual runs
         if: github.event_name == 'workflow_dispatch'
         run: |

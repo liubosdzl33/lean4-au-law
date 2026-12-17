@@ -365,3 +365,21 @@ Eleven candidates support restricted comparisons. Section 275's notice flag
 does not establish that a copy of the rules was given. Sections 266, 267,
 269 and 276A differ on some tested assignments. The section 276A comparison
 assumes reasonable belief and timely application.
+
+## Residential tenancy endings
+
+[ResidentialTenancyEnding.lean](../LeanAuLaw/Queensland/ResidentialTenancyEnding.lean)
+covers selected rules in sections 277–286. It distinguishes the statutory
+ending routes from notices, rent waiver and its timely full-payment exception,
+and grounds for remedy, relocation, frustration and sale notices.
+Cross-referenced notice validity and calendar-month findings are supplied.
+
+Run `python3 tools/draft_queensland.py --source tenancies --tenancy-ending`
+to generate local drafts and add `--check` to validate the stored records.
+Run `python3 -m tools.compare_queensland_tenancy_ending --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_tenancy_ending_comparisons.json).
+
+Qwen3 8B recorded 15 attempts, 9,792 prompt tokens, 3,405 generated tokens
+and 44.58 seconds of model-call time. Nine candidates support comparisons.
+Section 277's notice flag cannot establish a separate written agreement.
+Sections 278, 279, 280 and 286 differ on some restricted assignments.

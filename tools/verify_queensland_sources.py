@@ -292,6 +292,24 @@ _rooming["pairs"].extend(zip(
 ))
 
 
+# Residential tenancy endings and notices.
+_rooming["headings"].update({
+    "278": "Acceptance of rent does not operate as waiver of tenant’s",
+    "279": "Offer or payment of rent does not operate as waiver of",
+    "280": "Notice to remedy tenant’s breach", "281": "Notice to leave for unremedied breach",
+    "282": "Notice to leave for tenant’s noncompliance with tribunal",
+    "283": "Notice to leave for noncompliance (moveable dwelling",
+    "284": "Notice to leave if agreement frustrated",
+    "285": "Notice to leave if agreement frustrated (moveable",
+    "286": "Notice to leave if premises being sold",
+    "287": "Notice to leave if closure of moveable dwelling park",
+})
+_rooming["pairs"].extend(zip(
+    ["277", "278", "279", "280", "281", "282", "283", "284", "285", "286"],
+    ["278", "279", "280", "281", "282", "283", "284", "285", "286", "287"],
+))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])
@@ -346,7 +364,9 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                    "219A": "repairs to be", "220": "payment for"}
         wrapped.update({"254": "structural", "255": "make", "256": "without",
                         "256AA": "for", "256AB": "making", "256G": "working dog",
-                        "259A": "notice to", "264": "order of"})
+                        "259A": "notice to", "264": "order of",
+                        "278": "tenant’s", "279": "of", "282": "tribunal", "283": "dwelling",
+                        "285": "moveable", "287": "park"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

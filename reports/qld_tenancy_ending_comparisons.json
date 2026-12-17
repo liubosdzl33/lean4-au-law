@@ -1,0 +1,179 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "cb49562ef436b931e73d71996a9a3adf95eec139a765f934359b4064c2513a32",
+  "lean_sha256": "68fd9482f4337c044983c62b6bf161bc55e1cc73fc37d6df6d6603e41e530ffc",
+  "usage": {
+    "attempts": 15,
+    "missing_usage": 0,
+    "prompt_tokens": 9792,
+    "generated_tokens": 3405,
+    "model_elapsed_ms": 44579.79
+  },
+  "comparisons": [
+    {
+      "section": "277",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "278",
+      "status": "unreviewed",
+      "assumptions": "Only acceptance is considered. The notice concerns rent and the full required amount is accepted.",
+      "assignments": 4,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "demand_for_rent": false,
+            "proceeding_for_recovery": false,
+            "acceptance_of_rent": true,
+            "notice_to_remedy_breach": false,
+            "amount_tendered_within_remedy_period": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "demand_for_rent": false,
+            "proceeding_for_recovery": false,
+            "acceptance_of_rent": true,
+            "notice_to_remedy_breach": false,
+            "amount_tendered_within_remedy_period": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "demand_for_rent": false,
+            "proceeding_for_recovery": false,
+            "acceptance_of_rent": true,
+            "notice_to_remedy_breach": true,
+            "amount_tendered_within_remedy_period": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "demand_for_rent": false,
+            "proceeding_for_recovery": false,
+            "acceptance_of_rent": true,
+            "notice_to_remedy_breach": true,
+            "amount_tendered_within_remedy_period": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "279",
+      "status": "unreviewed",
+      "assumptions": "Rent payable is paid. Any asserted waiver is based solely on that payment.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "payment_of_rent": true,
+            "waiver_of_breach": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "280",
+      "status": "unreviewed",
+      "assumptions": "The tenancy is not a short moveable tenancy. Both flags are reasonably believed; the second concerns another term of the agreement.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "rent_unpaid_7_days": false,
+            "breach_not_remediated": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "rent_unpaid_7_days": true,
+            "breach_not_remediated": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "281",
+      "status": "unreviewed",
+      "assumptions": "Notice means a valid remedy notice; failure means noncompliance within the allowed period.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "282",
+      "status": "unreviewed",
+      "assumptions": "The flag denotes failure to comply with an applicable tribunal order.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "283",
+      "status": "unreviewed",
+      "assumptions": "The notice is valid and failure occurred within the required period.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "284",
+      "status": "unreviewed",
+      "assumptions": "Notice is within one month. Damage is not due to breach; the residence flag means use is no longer lawful.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "285",
+      "status": "unreviewed",
+      "assumptions": "These are moveable dwelling premises in a park. The facility is generally available to occupants, the loss is not due to breach, and notice is within one month.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "286",
+      "status": "unreviewed",
+      "assumptions": "The tenancy is not a short moveable tenancy. Either sale route suffices.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "preparation_requires_vacant": false,
+            "contract_to_sell_with_vacant": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "preparation_requires_vacant": true,
+            "contract_to_sell_with_vacant": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ]
+}

@@ -3618,3 +3618,13 @@ existing rules and the rent-notice exception to retaliation. The
 [local draft comparisons](qld_house_rules_comparisons.json) record differences
 under stated assumptions. A difference in a draft is not evidence of a
 contradiction in the Act.
+
+## Queensland residential tenancy endings
+
+The [ending model](../LeanAuLaw/Queensland/ResidentialTenancyEnding.lean)
+checks selected rules in sections 277–286. Lean distinguishes a notice from
+the handover required to end an agreement, and the timely full-rent
+acceptance exception from the general non-waiver rule. It also checks the
+short moveable-tenancy exclusions and shared-facility requirement.
+The [draft comparisons](qld_tenancy_ending_comparisons.json) concern supplied
+findings and do not establish statutory consistency across all ending routes.

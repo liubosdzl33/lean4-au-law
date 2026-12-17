@@ -1,0 +1,1085 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "277": "When does a residential tenancy agreement end?",
+      "278": "When does acceptance of rent waive a tenant's breach?",
+      "279": "When does payment of rent waive a lessor's breach?",
+      "280": "When may a lessor give a notice to remedy a breach?",
+      "281": "When may a lessor give a notice to leave for an unremedied breach?",
+      "282": "When may a lessor give a notice to leave for noncompliance with a tribunal order?",
+      "283": "When may a lessor give a notice to leave for failure to relocate a moveable dwelling?",
+      "284": "When may a lessor give a notice to leave for frustration?",
+      "285": "When may a lessor give a notice to leave for frustration in a moveable dwelling park?",
+      "286": "When may a lessor give a notice to leave for sale?"
+    }
+  },
+  "drafts": {
+    "277": {
+      "binding": {
+        "section": "277",
+        "text_sha256": "fe36d59e062c8673913de1b35230943f248e89e6cc8ddc5121360b36847a0ce8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1749.49,
+            "prompt_sha256": "23ef742bf0acf2c84c921915d9f3b50c6865afc34d600307908af9bba5c5978d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 884,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 137,
+            "load_duration_ns": 138276295
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenancy_ends_by_agreement",
+        "meaning": "true means the lessor and tenant agree, in a separate written document, to end the residential tenancy agreement",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "the agreement must be in writing",
+          "the agreement must be separate from the original tenancy agreement",
+          "the agreement must be between the lessor and tenant"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 150,
+        "end": 220,
+        "sha256": "3a8e59936528b45a141b784491869d97eeba790dc5d9caa18fc1d8849c8eb0ff",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenancy_ends_by_agreement (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_tenancy_ends_by_agreement_has_true_case : candidate_tenancy_ends_by_agreement true = true := by decide\ntheorem candidate_tenancy_ends_by_agreement_has_false_case : candidate_tenancy_ends_by_agreement false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "278": {
+      "binding": {
+        "section": "278",
+        "text_sha256": "751c339b7245cfad75433422c084623e31dacbc09261fbf7a68646fbddc37a8c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2563.81,
+            "prompt_sha256": "e5ba7563fd25efcfe0ceff63cd5def1e2e978d93bef945c8d72844aa9b7568e9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 656,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 227,
+            "load_duration_ns": 126897450
+          },
+          "candidate": {
+            "name": "acceptance_of_rent_does_not_waive_breach",
+            "meaning": "true means acceptance of rent by the lessor does not constitute a waiver of the tenant's breach",
+            "inputs": [
+              "demand_for_rent",
+              "proceeding_for_recovery",
+              "acceptance_of_rent"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "demand_for_rent",
+                  "value": true
+                },
+                {
+                  "input": "proceeding_for_recovery",
+                  "value": true
+                },
+                {
+                  "input": "acceptance_of_rent",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10",
+            "limitations": [
+              "waiver_of_breach_not_applicable_if_lessor_gives_notice_to_remedy_breach",
+              "waiver_only_if_amount_tendered_within_allowed_remedy_period"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4138.37,
+            "prompt_sha256": "96f5da995ba4d858fc79fbf66f74c2423ffeafa00fa1249b0e820394cd3f9d55",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 885,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 283,
+            "load_duration_ns": 135538018
+          },
+          "candidate": {
+            "name": "acceptance_of_rent_does_not_waive_breach",
+            "meaning": "true means acceptance of rent by the lessor does not constitute a waiver of the tenant's breach",
+            "inputs": [
+              "demand_for_rent",
+              "proceeding_for_recovery",
+              "acceptance_of_rent",
+              "notice_to_remedy_breach",
+              "amount_tendered_within_remedy_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "demand_for_rent",
+                  "value": true
+                },
+                {
+                  "input": "proceeding_for_recovery",
+                  "value": true
+                },
+                {
+                  "input": "acceptance_of_rent",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "notice_to_remedy_breach",
+                  "value": true
+                },
+                {
+                  "input": "amount_tendered_within_remedy_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17",
+            "limitations": [
+              "waiver_of_breach_not_applicable_if_lessor_gives_notice_to_remedy_breach",
+              "waiver_only_if_amount_tendered_within_allowed_remedy_period",
+              "waiver_of_breach_not_applicable_for_rent_failure_breach"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3335.4,
+            "prompt_sha256": "3550d89aa9440ef721c6e3595d4b1fcf8d6eb3ee1aabc9d4c09511c95344f439",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 984,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 283,
+            "load_duration_ns": 137559720
+          },
+          "candidate": {
+            "name": "acceptance_of_rent_does_not_waive_breach",
+            "meaning": "true means acceptance of rent by the lessor does not constitute a waiver of the tenant's breach",
+            "inputs": [
+              "demand_for_rent",
+              "proceeding_for_recovery",
+              "acceptance_of_rent",
+              "notice_to_remedy_breach",
+              "amount_tendered_within_remedy_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "demand_for_rent",
+                  "value": true
+                },
+                {
+                  "input": "proceeding_for_recovery",
+                  "value": true
+                },
+                {
+                  "input": "acceptance_of_rent",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "notice_to_remedy_breach",
+                  "value": true
+                },
+                {
+                  "input": "amount_tendered_within_remedy_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17",
+            "limitations": [
+              "waiver_of_breach_not_applicable_if_lessor_gives_notice_to_remedy_breach",
+              "waiver_only_if_amount_tendered_within_allowed_remedy_period",
+              "waiver_of_breach_not_applicable_for_rent_failure_breach"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3695.57,
+            "prompt_sha256": "70b1aa293d5d868dac9de4c79f169f15f7ef6c574864eb9d6e0e73bc54463e01",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1008,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 263,
+            "load_duration_ns": 131574506
+          }
+        }
+      ],
+      "candidate": {
+        "name": "acceptance_of_rent_does_not_waive_breach",
+        "meaning": "true means acceptance of rent by the lessor does not constitute a waiver of the tenant's breach",
+        "inputs": [
+          "demand_for_rent",
+          "proceeding_for_recovery",
+          "acceptance_of_rent",
+          "notice_to_remedy_breach",
+          "amount_tendered_within_remedy_period"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "demand_for_rent",
+              "value": true
+            },
+            {
+              "input": "proceeding_for_recovery",
+              "value": true
+            },
+            {
+              "input": "acceptance_of_rent",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_to_remedy_breach",
+              "value": true
+            },
+            {
+              "input": "amount_tendered_within_remedy_period",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "waiver_of_breach_not_applicable_if_lessor_gives_notice_to_remedy_breach",
+          "waiver_only_if_amount_tendered_within_allowed_remedy_period",
+          "waiver_of_breach_not_applicable_for_rent_failure_breach",
+          "unmodeled: waiver_of_breach_not_applicable_for_rent_failure_breach_is_exclusive_to_subsection_2"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "demand_for_rent"
+              },
+              {
+                "var": "proceeding_for_recovery"
+              },
+              {
+                "var": "acceptance_of_rent"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_to_remedy_breach"
+              },
+              {
+                "var": "amount_tendered_within_remedy_period"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 155,
+        "sha256": "27077194b7545d44f4e4f69982b74a824a4b24e4063f857cda5a7effdad6c3ac",
+        "truth_table_rows": 32,
+        "true_rows": 11,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_acceptance_of_rent_does_not_waive_breach (arg_demand_for_rent arg_proceeding_for_recovery arg_acceptance_of_rent arg_notice_to_remedy_breach arg_amount_tendered_within_remedy_period : Bool) : Bool :=\n  ((arg_demand_for_rent && arg_proceeding_for_recovery && arg_acceptance_of_rent) || (arg_notice_to_remedy_breach && arg_amount_tendered_within_remedy_period))\ntheorem candidate_acceptance_of_rent_does_not_waive_breach_has_true_case : candidate_acceptance_of_rent_does_not_waive_breach false false false true true = true := by decide\ntheorem candidate_acceptance_of_rent_does_not_waive_breach_has_false_case : candidate_acceptance_of_rent_does_not_waive_breach false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "279": {
+      "binding": {
+        "section": "279",
+        "text_sha256": "99c7cd3d1667d5672bc8dc00c915add3a313216603688767909b315bdb09896f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2140.13,
+            "prompt_sha256": "73ef6d23404695f0f0ebafc7373841388ae0ca22935dd33691bd7dfd10a3ac07",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 423,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 129155085
+          },
+          "candidate": {
+            "name": "payment_of_rent_waives_breach",
+            "meaning": "true means payment of rent does not waive a lessor's breach",
+            "inputs": [
+              "payment_of_rent_waives_breach"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "payment_of_rent",
+                  "value": true
+                },
+                {
+                  "input": "waiver_of_breach",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8",
+            "limitations": [
+              "does not model the specific conditions under which a breach may be considered unremedied",
+              "does not model the legal consequences of payment of rent beyond the waiver of breach",
+              "does not model the interaction with other subsections of section 279"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2344.63,
+            "prompt_sha256": "53d6e59cb6fb02f6dfb34d19da57ad6a3f15385462ea58e5f03f51d251be07f0",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 633,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 130548177
+          }
+        }
+      ],
+      "candidate": {
+        "name": "payment_of_rent_waives_breach",
+        "meaning": "true means payment of rent does not waive a lessor's breach",
+        "inputs": [
+          "payment_of_rent",
+          "waiver_of_breach"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "payment_of_rent",
+              "value": true
+            },
+            {
+              "input": "waiver_of_breach",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L5, L6, L7, L8",
+        "limitations": [
+          "does not model the specific conditions under which a breach may be considered unremedied",
+          "does not model the legal consequences of payment of rent beyond the waiver of breach",
+          "does not model the interaction with other subsections of section 279"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "payment_of_rent"
+          },
+          {
+            "not": {
+              "var": "waiver_of_breach"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 473,
+        "sha256": "d5ec9717ef74aa0677972f01bd22c0290d4b1c7de2a5bc4834287e6eae61425e",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_payment_of_rent_waives_breach (arg_payment_of_rent arg_waiver_of_breach : Bool) : Bool :=\n  (arg_payment_of_rent && (!arg_waiver_of_breach))\ntheorem candidate_payment_of_rent_waives_breach_has_true_case : candidate_payment_of_rent_waives_breach true false = true := by decide\ntheorem candidate_payment_of_rent_waives_breach_has_false_case : candidate_payment_of_rent_waives_breach false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "280": {
+      "binding": {
+        "section": "280",
+        "text_sha256": "854d7cc7510b5cf7c8e872164637107ecfd7e8ada9cdab7b6859ebc5825a2f0f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2195.31,
+            "prompt_sha256": "a4d83f09bef986c027f38c0c438aef716115377bbf10ce5f437bd20ef5683b99",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 589,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 129632003
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_remedy_breach",
+        "meaning": "true means the lessor may give a notice to the tenant requiring the tenant to remedy the breach within the allowed remedy period",
+        "inputs": [
+          "rent_unpaid_7_days",
+          "breach_not_remediated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rent_unpaid_7_days",
+              "value": true
+            },
+            {
+              "input": "breach_not_remediated",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L6, L8",
+        "limitations": [
+          "agreement_for_short_tenancy",
+          "notice_requirements_not_met",
+          "allowed_remedy_period_not_defined"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rent_unpaid_7_days"
+          },
+          {
+            "var": "breach_not_remediated"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 44,
+        "end": 505,
+        "sha256": "1f6325e4af2f2a97e67afa41f039ce6a9454dfb40f1d1d3b0eda1133fb63f8a5",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L6",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_remedy_breach (arg_rent_unpaid_7_days arg_breach_not_remediated : Bool) : Bool :=\n  (arg_rent_unpaid_7_days && arg_breach_not_remediated)\ntheorem candidate_notice_to_remedy_breach_has_true_case : candidate_notice_to_remedy_breach true true = true := by decide\ntheorem candidate_notice_to_remedy_breach_has_false_case : candidate_notice_to_remedy_breach false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "281": {
+      "binding": {
+        "section": "281",
+        "text_sha256": "2a0f5a9fd16c0f97144d49f5e85fb4363ebf23b86d86c89099472258df544596"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3636.7,
+            "prompt_sha256": "a9fd1c744f7b6d91ec5051b4adb07f269e74572ecdefe21bd1aa0abffa28ff16",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 433,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 239,
+            "load_duration_ns": 128940765
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_leave_for_unremedied_breach",
+        "meaning": "true means the lessor may give a notice to leave the premises because the tenant has failed to comply, within the allowed remedy period, with a notice to remedy breach given to the tenant by the lessor.",
+        "inputs": [
+          "notice_to_remedy_breach_given",
+          "tenant_failed_to_comply",
+          "within_allowed_remedy_period"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_remedy_breach_given",
+              "value": true
+            },
+            {
+              "input": "tenant_failed_to_comply",
+              "value": true
+            },
+            {
+              "input": "within_allowed_remedy_period",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4, L5",
+        "limitations": [
+          "allowed_remedy_period is not explicitly defined in this subsection",
+          "compliance is not explicitly defined in this subsection",
+          "notice_to_remedy_breach_given is not explicitly defined in this subsection"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_remedy_breach_given"
+          },
+          {
+            "var": "tenant_failed_to_comply"
+          },
+          {
+            "var": "within_allowed_remedy_period"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 300,
+        "sha256": "26b9202740359a9aa60899d5e0d27162ac28657a4c9ab51da1c869715dd26ae3",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_leave_for_unremedied_breach (arg_notice_to_remedy_breach_given arg_tenant_failed_to_comply arg_within_allowed_remedy_period : Bool) : Bool :=\n  (arg_notice_to_remedy_breach_given && arg_tenant_failed_to_comply && arg_within_allowed_remedy_period)\ntheorem candidate_notice_to_leave_for_unremedied_breach_has_true_case : candidate_notice_to_leave_for_unremedied_breach true true true = true := by decide\ntheorem candidate_notice_to_leave_for_unremedied_breach_has_false_case : candidate_notice_to_leave_for_unremedied_breach false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "282": {
+      "binding": {
+        "section": "282",
+        "text_sha256": "fde2186c809615dfaab5fe7724f39ade29d3eb5fb80718c9a0c75f6355be360e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2071.55,
+            "prompt_sha256": "3ac23fdeede68e8f5a7252d160d8ce438d17c7a335e3ded18ce8bf85631aeb9f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 370,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 137773008
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_leave_for_noncompliance",
+        "meaning": "true means the lessor may give a notice to leave the premises to the tenant because the tenant has failed to comply with an order of a tribunal.",
+        "inputs": [
+          "tenant_has_failed_to_comply_with_tribunal_order"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_has_failed_to_comply_with_tribunal_order",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L4, L5",
+        "limitations": [
+          "the specific tribunal order must be in force",
+          "the tenant must have been served with the tribunal order",
+          "the lessor must have followed the procedures outlined in the Act for serving the order"
+        ]
+      },
+      "formula": {
+        "var": "tenant_has_failed_to_comply_with_tribunal_order"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 250,
+        "sha256": "a355af795a520ccbf538ceb77fa65c1f94036bbf224f5e70d43e5e6c36e38342",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_leave_for_noncompliance (arg_tenant_has_failed_to_comply_with_tribunal_order : Bool) : Bool :=\n  arg_tenant_has_failed_to_comply_with_tribunal_order\ntheorem candidate_notice_to_leave_for_noncompliance_has_true_case : candidate_notice_to_leave_for_noncompliance true = true := by decide\ntheorem candidate_notice_to_leave_for_noncompliance_has_false_case : candidate_notice_to_leave_for_noncompliance false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "283": {
+      "binding": {
+        "section": "283",
+        "text_sha256": "0167bf26a81938acecb36ac205f52dcad473d4c7436c4fe3f357b7a4f71cd552"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3197.89,
+            "prompt_sha256": "c971fc6fc820f0898afe1f35db4d19a99ef10fb0359eb7f06b8d2d0295653afe",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 521,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 238,
+            "load_duration_ns": 128264598
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_give_notice_to_leave_for_noncompliance",
+        "meaning": "true means the lessor has given a notice to relocate, the tenant has failed to comply within the required period, and the premises are moveable dwelling premises in a moveable dwelling park",
+        "inputs": [
+          "notice_to_relocate_given",
+          "tenant_failed_to_comply",
+          "premises_are_moveable_dwelling_park"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_relocate_given",
+              "value": true
+            },
+            {
+              "input": "tenant_failed_to_comply",
+              "value": true
+            },
+            {
+              "input": "premises_are_moveable_dwelling_park",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_to_relocate_given",
+              "value": true
+            },
+            {
+              "input": "tenant_failed_to_comply",
+              "value": true
+            },
+            {
+              "input": "premises_are_moveable_dwelling_park",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L3, L2",
+        "limitations": [
+          "the notice to relocate must comply with section 223",
+          "the required period must be specified in the notice to relocate"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_to_relocate_given"
+              },
+              {
+                "var": "tenant_failed_to_comply"
+              },
+              {
+                "var": "premises_are_moveable_dwelling_park"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_to_relocate_given"
+              },
+              {
+                "var": "tenant_failed_to_comply"
+              },
+              {
+                "var": "premises_are_moveable_dwelling_park"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 62,
+        "end": 332,
+        "sha256": "8e871cd008237369375cc0c0810c4d98eab120bc4bcaea4d0cd4391ae89b6c1f",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_give_notice_to_leave_for_noncompliance (arg_notice_to_relocate_given arg_tenant_failed_to_comply arg_premises_are_moveable_dwelling_park : Bool) : Bool :=\n  ((arg_notice_to_relocate_given && arg_tenant_failed_to_comply && arg_premises_are_moveable_dwelling_park) || (arg_notice_to_relocate_given && arg_tenant_failed_to_comply && arg_premises_are_moveable_dwelling_park))\ntheorem candidate_can_give_notice_to_leave_for_noncompliance_has_true_case : candidate_can_give_notice_to_leave_for_noncompliance true true true = true := by decide\ntheorem candidate_can_give_notice_to_leave_for_noncompliance_has_false_case : candidate_can_give_notice_to_leave_for_noncompliance false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "284": {
+      "binding": {
+        "section": "284",
+        "text_sha256": "0abb6519c50c18446e092f4aa9f94909550b29f54d14616caa51d75dcc704beb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4609.14,
+            "prompt_sha256": "118fe57b45b08053c8671864755e5c838ef46c9a7a9d98aa1a15e1a7330c6238",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 517,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 311,
+            "load_duration_ns": 126192558
+          },
+          "candidate": {
+            "name": "may_give_notice_to_leave_for_frustration",
+            "meaning": "true means the lessor may give a notice to leave the premises because the premises have been destroyed, or made completely or partly unfit to live in, other than because of a breach of the agreement; or no longer may be used lawfully as a residence; or have been appropriated or acquired compulsorily by an authority",
+            "inputs": [
+              "premises_destroyed_or_unfit_to_live_in",
+              "evidence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "premises_destroyed_or_unfit_to_live_in",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "premises_no_longer_used_as_residence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "prem,ises_appropriated_or_acquired_compulsorily",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L4, L7, L8",
+            "limitations": [
+              "the event must occur within 1 month",
+              "the condition must not be due to breach of agreement"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2938.86,
+            "prompt_sha256": "4d6bf55530df45eb0875856f1a84c8eb5296f1d17b338e77156712cac23fe794",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 856,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 265,
+            "load_duration_ns": 126402712
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice_to_leave_for_frustration",
+        "meaning": "true means the lessor may give a notice to leave the premises because the premises have been destroyed, or made completely or partly unfit to live in, other than because of a breach of the agreement; or no longer may be used lawfully as a residence; or have been appropriated or acquired compulsorily by an authority",
+        "inputs": [
+          "premises_destroyed_or_unfit_to_live_in",
+          "premises_no_longer_used_as_residence",
+          "premises_appropriated_or_acquired_compulsorily"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_destroyed_or_unfit_to_live_in",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "premises_no_longer_used_as_residence",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "premises_appropriated_or_acquired_compulsorily",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L4, L7, L8",
+        "limitations": [
+          "the event must occur within 1 month",
+          "the condition must not be due to breach of agreement",
+          "unmodeled: evidence of breach of agreement",
+          "unmodeled: notice must be given within 1 month"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "premises_destroyed_or_unfit_to_live_in"
+          },
+          {
+            "var": "premises_no_longer_used_as_residence"
+          },
+          {
+            "var": "premises_appropriated_or_acquired_compulsorily"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 494,
+        "sha256": "c36924e8203dc7457519b67468de80bf9a9b19fca840933dfff43d9724e2b966",
+        "truth_table_rows": 8,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L4",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice_to_leave_for_frustration (arg_premises_destroyed_or_unfit_to_live_in arg_premises_no_longer_used_as_residence arg_premises_appropriated_or_acquired_compulsorily : Bool) : Bool :=\n  (arg_premises_destroyed_or_unfit_to_live_in || arg_premises_no_longer_used_as_residence || arg_premises_appropriated_or_acquired_compulsorily)\ntheorem candidate_may_give_notice_to_leave_for_frustration_has_true_case : candidate_may_give_notice_to_leave_for_frustration false false true = true := by decide\ntheorem candidate_may_give_notice_to_leave_for_frustration_has_false_case : candidate_may_give_notice_to_leave_for_frustration false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "285": {
+      "binding": {
+        "section": "285",
+        "text_sha256": "8315f1fd28d134c72ebebcd61bd144551acb052606e24147a6f3dfb338daddf4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3684.31,
+            "prompt_sha256": "5097f192311cf454e1b96aee15f07611e4f47f44ccd284e61cb40140f60704ec",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 603,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 266,
+            "load_duration_ns": 133621151
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_leave_for_non_livability",
+        "meaning": "true means the park has become an unfit place in which to live in a moveable dwelling, and a notice to leave may be given under this section only if a facility in the park generally available for use by occupants of moveable dwellings in the park has been destroyed, or become completely or partially unavailable for use, other than because of a breach of the agreement.",
+        "inputs": [
+          "park_unfit_for_living",
+          "facility_destroyed_or_unavailable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "park_unfit_for_living",
+              "value": true
+            },
+            {
+              "input": "facility_destroyed_or_unavailable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L10, L11",
+        "limitations": [
+          "not_modelled: the time frame for giving notice (within 1 month after the park becoming an unfit place in which to live) is not directly captured in the Boolean structure.",
+          "not_modelled: the distinction between a breach of the agreement and other causes of facility unavailability is not explicitly modeled."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "park_unfit_for_living"
+          },
+          {
+            "var": "facility_destroyed_or_unavailable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 276,
+        "end": 692,
+        "sha256": "2ed20987cfd7e28cea42c25a5fcc1ee7eee8f9f282b81eb82ebe18ef88e38988",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_leave_for_non_livability (arg_park_unfit_for_living arg_facility_destroyed_or_unavailable : Bool) : Bool :=\n  (arg_park_unfit_for_living && arg_facility_destroyed_or_unavailable)\ntheorem candidate_notice_to_leave_for_non_livability_has_true_case : candidate_notice_to_leave_for_non_livability true true = true := by decide\ntheorem candidate_notice_to_leave_for_non_livability_has_false_case : candidate_notice_to_leave_for_non_livability false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "286": {
+      "binding": {
+        "section": "286",
+        "text_sha256": "a4575b539e59750122f7ad1be7555139d47b2d276e17fbc6c3998f51acdcee86"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2278.63,
+            "prompt_sha256": "37aa5bc0c3338b2886b0a328877233b7cc76661c85aac704c2946011add845f9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 430,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 130362196
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_leave_for_sale",
+        "meaning": "true means the lessor may give the tenant a notice to leave the premises for sale",
+        "inputs": [
+          "preparation_requires_vacant",
+          "contract_to_sell_with_vacant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "preparation_requires_vacant",
+              "value": true
+            },
+            {
+              "input": "contract_to_sell_with_vacant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L5, L6, L7",
+        "limitations": [
+          "does_not_apply_to_short_tenancy",
+          "must_be_residential_tenancy"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "preparation_requires_vacant"
+          },
+          {
+            "var": "contract_to_sell_with_vacant"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 48,
+        "end": 414,
+        "sha256": "e7b3c047ce29c01b4a8ef29ac3ed90b9d4ba8f5931f1e34d40878db1d1008d4e",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_leave_for_sale (arg_preparation_requires_vacant arg_contract_to_sell_with_vacant : Bool) : Bool :=\n  (arg_preparation_requires_vacant && arg_contract_to_sell_with_vacant)\ntheorem candidate_notice_to_leave_for_sale_has_true_case : candidate_notice_to_leave_for_sale true true = true := by decide\ntheorem candidate_notice_to_leave_for_sale_has_false_case : candidate_notice_to_leave_for_sale false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

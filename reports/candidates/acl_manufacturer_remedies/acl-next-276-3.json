@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T02:12:02.919700+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "276",
+  "provision_key": "v3:80c9ea569e73d6f1e8033897ede030a59c4000a27f344c99ec291ee7555b8813",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 276 This Part not to be excluded etc. by contract",
+  "extractor_version": 5,
+  "provision_sha256": "3ae12558807de5425c0eb4b177d011fd4054e4d73c22d44b3d25ba0f282e1aa4",
+  "focus": "3",
+  "focus_span": {
+    "start": 847,
+    "end": 949,
+    "sha256": "7b233523dd35eb9c28184bbfd67fe07b634f4373d1701a5cb8cc981bf23ba043"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the exception to section 276.",
+  "usage": {
+    "elapsed_ms": 1293.91,
+    "prompt_sha256": "706c57d6bb70eac6a6d2205d5452260f8a68b733a0c52d318e16010d07d1e397",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 341,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 107,
+    "load_duration_ns": 142615739
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1293.91,
+        "prompt_sha256": "706c57d6bb70eac6a6d2205d5452260f8a68b733a0c52d318e16010d07d1e397",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 341,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 107,
+        "load_duration_ns": 142615739
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exception_to_section_276",
+    "meaning": "true means the term is excluded by section 276A(4)",
+    "inputs": [
+      "term_is_referred_to_in_276a4"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "term_is_referred_to_in_276a4",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "application_of_section_276A",
+      "contractual_exclusion"
+    ]
+  },
+  "formula": {
+    "var": "term_is_referred_to_in_276a4"
+  },
+  "evidence_span": {
+    "start": 847,
+    "end": 949,
+    "sha256": "7b233523dd35eb9c28184bbfd67fe07b634f4373d1701a5cb8cc981bf23ba043"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

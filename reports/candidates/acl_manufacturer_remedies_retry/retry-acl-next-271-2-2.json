@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T02:13:15.658767+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "271",
+  "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods",
+  "extractor_version": 5,
+  "provision_sha256": "92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1",
+  "focus": "2(a)",
+  "focus_span": {
+    "start": 428,
+    "end": 582,
+    "sha256": "d78a55914cced0b44595052e2de9518094edbf42eada7cc7aaff6482cafbc861"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the sole third-party cause exclusion for manufacturer quality claims.",
+  "usage": {
+    "elapsed_ms": 1296.03,
+    "prompt_sha256": "236c73de02639384d716980b628c390bef7bc5c64f4a6a72abb93e40dce234fa",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 351,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 88,
+    "load_duration_ns": 142112650
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1296.03,
+        "prompt_sha256": "236c73de02639384d716980b628c390bef7bc5c64f4a6a72abb93e40dce234fa",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 351,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 88,
+        "load_duration_ns": 142112650
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "third_party_cause_exclusion",
+    "meaning": "true means the claim is excluded if the damage was caused by a third party, not the manufacturer's quality",
+    "inputs": [
+      "third_party_cause"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "third_party_cause",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "manufacturer_quality_claim",
+      "intent_to_exclude"
+    ]
+  },
+  "formula": {
+    "var": "third_party_cause"
+  },
+  "evidence_span": {
+    "start": 428,
+    "end": 581,
+    "sha256": "b72ccd36c4fe8d4bfed0341777894d72cecb76369670e033e58ca867d01dc3c1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

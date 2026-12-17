@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T02:11:58.752619+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "276",
+  "provision_key": "v3:80c9ea569e73d6f1e8033897ede030a59c4000a27f344c99ec291ee7555b8813",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 276 This Part not to be excluded etc. by contract",
+  "extractor_version": 5,
+  "provision_sha256": "3ae12558807de5425c0eb4b177d011fd4054e4d73c22d44b3d25ba0f282e1aa4",
+  "focus": "1",
+  "focus_span": {
+    "start": 50,
+    "end": 626,
+    "sha256": "208d893c58be45cd9c5261145a9d0d9e9041f47c6cd6aa8bdc9c985f0669b422"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when contractual terms are void to the extent of exclusion.",
+  "usage": {
+    "elapsed_ms": 2544.11,
+    "prompt_sha256": "dcd2dc5e9d803f656c8cedd866272518531f027b1de51fc0b864173d811e0892",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 458,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 232,
+    "load_duration_ns": 144758714
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2544.11,
+        "prompt_sha256": "dcd2dc5e9d803f656c8cedd866272518531f027b1de51fc0b864173d811e0892",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 458,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 232,
+        "load_duration_ns": 144758714
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "contractual_terms_void_for_exclusion",
+    "meaning": "true means the term excludes, restricts, or modifies the application of this Part, the exercise of a right conferred by this Part, or liability for failure to comply with a guarantee under Division 1 of Part 3-2.",
+    "inputs": [
+      "term_excludes_part",
+      "term_restricts_right",
+      "term_modifies_liability"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "term_excludes_part",
+          "value": true
+        },
+        {
+          "input": "term_restricts_right",
+          "value": true
+        },
+        {
+          "input": "term_modifies_liability",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the specific provision of this Part that is excluded, restricted, or modified",
+      "does not model the nature of the guarantee or the supply of goods or services",
+      "does not model the contractual context or the term's incorporation"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "term_excludes_part"
+      },
+      {
+        "var": "term_restricts_right"
+      },
+      {
+        "var": "term_modifies_liability"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 50,
+    "end": 625,
+    "sha256": "3f53dd6401eb23a6de2578ad3b240c9f122e9e3f70d863c225b9316a35dba6ec"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

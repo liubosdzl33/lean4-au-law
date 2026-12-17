@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T02:13:30.792889+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "275",
+  "provision_key": "v3:7b5f3f60710a64f296143c882f3db46e0316c8042ee3e179fbea5a22ecfafd85",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 275 Limitation of liability etc.",
+  "extractor_version": 5,
+  "provision_sha256": "9081da4720f02addca1cea0abdb48f9edaed866964e369a5b6e4134e6d69ff11",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 519,
+    "sha256": "9081da4720f02addca1cea0abdb48f9edaed866964e369a5b6e4134e6d69ff11"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the proper law governing limits on service guarantee liability.",
+  "usage": {
+    "elapsed_ms": 3806.33,
+    "prompt_sha256": "a791936bfc5dc0a9717ce2d3326a1b504441eba07e353d63b2fc95b2668a6264",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 446,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 242,
+    "load_duration_ns": 132772590
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3806.33,
+        "prompt_sha256": "a791936bfc5dc0a9717ce2d3326a1b504441eba07e353d63b2fc95b2668a6264",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 446,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 242,
+        "load_duration_ns": 132772590
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "proper_law_governing_service_liability",
+    "meaning": "true means the law of a State or Territory is the proper law of the contract and applies to limit or preclude liability for a failure to comply with a guarantee",
+    "inputs": [
+      "state_territory_law_proper",
+      "limit_liability_for_failure",
+      "preclude_liability_for_failure"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_territory_law_proper",
+          "value": true
+        },
+        {
+          "input": "limit_liability_for_failure",
+          "value": true
+        },
+        {
+          "input": "preclude_liability_for_failure",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4, L5",
+    "limitations": [
+      "does not model the specific guarantee in Subdivision B of Division 1 of Part 3 ‑ 2",
+      "does not model the conditions under which a law is deemed the proper law of the contract",
+      "does not model the exact nature of the breach of a term of the contract for the supply of services"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "state_territory_law_proper"
+      },
+      {
+        "var": "limit_liability_for_failure"
+      },
+      {
+        "var": "preclude_liability_for_failure"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 177,
+    "end": 519,
+    "sha256": "d4df6cce4a360a04805b3d88161f5740bf53166c6c42e5b05acb43bd5b663889"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,122 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T02:11:15.699094+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "273",
+  "provision_key": "v3:cc3253587363eb4f49148da6047e254e825bfbbbdae9d8fc2eeb1173a27c9be9",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 273 Time limit for actions against manufacturers of goods",
+  "extractor_version": 5,
+  "provision_sha256": "e3a3d145d98f7a6cc6e513f341aca1c341d566f9fc9b094832ec26731b129b82",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 338,
+    "sha256": "e3a3d145d98f7a6cc6e513f341aca1c341d566f9fc9b094832ec26731b129b82"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the time limit and awareness trigger for manufacturer actions.",
+  "usage": {
+    "elapsed_ms": 1564.42,
+    "prompt_sha256": "76a3ace7dc6250a7de0bbbbef6f0914c60d3e4db238f1f31c7b4629fa8f76351",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 385,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 139,
+    "load_duration_ns": 135047889
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1564.42,
+        "prompt_sha256": "76a3ace7dc6250a7de0bbbbef6f0914c60d3e4db238f1f31c7b4629fa8f76351",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 385,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 139,
+        "load_duration_ns": 135047889
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "awareness_trigger_within_time_limit",
+    "meaning": "true means the affected person became aware, or ought reasonably to have become aware, of non-compliance within 3 years",
+    "inputs": [
+      "notice_given",
+      "time_elapsed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "time_elapsed",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "time_elapsed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "reasonableness of awareness is not modeled",
+      "exact timing of awareness is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "not": {
+              "var": "time_elapsed"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "notice_given"
+            }
+          },
+          {
+            "var": "time_elapsed"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 338,
+    "sha256": "e3a3d145d98f7a6cc6e513f341aca1c341d566f9fc9b094832ec26731b129b82"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 2,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

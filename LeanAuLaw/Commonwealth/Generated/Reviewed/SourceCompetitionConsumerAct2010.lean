@@ -7270,6 +7270,534 @@ theorem acl_rem_unconsumed_refund_depends_on_unconsumed :
 theorem acl_rem_unconsumed_refund_rejecting_assignment :
     acl_rem_unconsumed_refund false false = false := rfl
 
+/- Reviewed on 2026-12-17. A consumer may terminate connected services when goods are rejected under section 259, a refund is required under section 263(4)(a), and connected services are supplied in trade or commerce.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 265 Termination of contracts for the supply of services that are connected with rejected goods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8308ab9e72413460f6f14cf906df0f7744a23aaa2d87dd3349296b5004894599. -/
+def acl_rem_connected_services (valid_rejection refund_required connected_services_in_trade : Bool) : Bool :=
+  (valid_rejection && refund_required && connected_services_in_trade)
+theorem acl_rem_connected_services_satisfying_assignment :
+    acl_rem_connected_services true true true = true := rfl
+theorem acl_rem_connected_services_depends_on_valid_rejection :
+    (acl_rem_connected_services false true true = false) ∧
+      acl_rem_connected_services true true true = true := by constructor <;> rfl
+theorem acl_rem_connected_services_depends_on_refund_required :
+    (acl_rem_connected_services true false true = false) ∧
+      acl_rem_connected_services true true true = true := by constructor <;> rfl
+theorem acl_rem_connected_services_depends_on_connected_services_in_trade :
+    (acl_rem_connected_services true true false = false) ∧
+      acl_rem_connected_services true true true = true := by constructor <;> rfl
+theorem acl_rem_connected_services_rejecting_assignment :
+    acl_rem_connected_services false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Termination takes effect when made known by words or conduct.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 265 Termination of contracts for the supply of services that are connected with rejected goods / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8308ab9e72413460f6f14cf906df0f7744a23aaa2d87dd3349296b5004894599. -/
+def acl_rem_connected_services_known (termination_known : Bool) : Bool :=
+  termination_known
+theorem acl_rem_connected_services_known_satisfying_assignment :
+    acl_rem_connected_services_known true = true := rfl
+theorem acl_rem_connected_services_known_depends_on_termination_known :
+    (acl_rem_connected_services_known false = false) ∧
+      acl_rem_connected_services_known true = true := by constructor <;> rfl
+theorem acl_rem_connected_services_known_rejecting_assignment :
+    acl_rem_connected_services_known false = false := rfl
+
+/- Reviewed on 2026-12-17. If communication is not reasonably practicable, reasonable indication determines when termination takes effect.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 265 Termination of contracts for the supply of services that are connected with rejected goods / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8308ab9e72413460f6f14cf906df0f7744a23aaa2d87dd3349296b5004894599. -/
+def acl_rem_connected_services_indicated (communication_not_practicable reasonable_indication : Bool) : Bool :=
+  (communication_not_practicable && reasonable_indication)
+theorem acl_rem_connected_services_indicated_satisfying_assignment :
+    acl_rem_connected_services_indicated true true = true := rfl
+theorem acl_rem_connected_services_indicated_depends_on_communication_not_practicable :
+    (acl_rem_connected_services_indicated false true = false) ∧
+      acl_rem_connected_services_indicated true true = true := by constructor <;> rfl
+theorem acl_rem_connected_services_indicated_depends_on_reasonable_indication :
+    (acl_rem_connected_services_indicated true false = false) ∧
+      acl_rem_connected_services_indicated true true = true := by constructor <;> rfl
+theorem acl_rem_connected_services_indicated_rejecting_assignment :
+    acl_rem_connected_services_indicated false false = false := rfl
+
+/- Reviewed on 2026-12-17. Refund of money and other consideration is limited to services not already consumed at termination.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 265 Termination of contracts for the supply of services that are connected with rejected goods / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8308ab9e72413460f6f14cf906df0f7744a23aaa2d87dd3349296b5004894599. -/
+def acl_rem_connected_services_refund (termination_effective unconsumed : Bool) : Bool :=
+  (termination_effective && unconsumed)
+theorem acl_rem_connected_services_refund_satisfying_assignment :
+    acl_rem_connected_services_refund true true = true := rfl
+theorem acl_rem_connected_services_refund_depends_on_termination_effective :
+    (acl_rem_connected_services_refund false true = false) ∧
+      acl_rem_connected_services_refund true true = true := by constructor <;> rfl
+theorem acl_rem_connected_services_refund_depends_on_unconsumed :
+    (acl_rem_connected_services_refund true false = false) ∧
+      acl_rem_connected_services_refund true true = true := by constructor <;> rfl
+theorem acl_rem_connected_services_refund_rejecting_assignment :
+    acl_rem_connected_services_refund false false = false := rfl
+
+/- Reviewed on 2026-12-17. A gift recipient can exercise the goods subdivision rights as if acquiring from the supplier, subject to defences available against the consumer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 266 Rights of gift recipients.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 21771fe034ecf6e267e55831d8ce1011912b76b139e476aff67822259aa9890f. -/
+def acl_rem_gift_recipient (consumer_acquired_goods gifted_to_other no_available_supplier_defence : Bool) : Bool :=
+  (consumer_acquired_goods && gifted_to_other && no_available_supplier_defence)
+theorem acl_rem_gift_recipient_satisfying_assignment :
+    acl_rem_gift_recipient true true true = true := rfl
+theorem acl_rem_gift_recipient_depends_on_consumer_acquired_goods :
+    (acl_rem_gift_recipient false true true = false) ∧
+      acl_rem_gift_recipient true true true = true := by constructor <;> rfl
+theorem acl_rem_gift_recipient_depends_on_gifted_to_other :
+    (acl_rem_gift_recipient true false true = false) ∧
+      acl_rem_gift_recipient true true true = true := by constructor <;> rfl
+theorem acl_rem_gift_recipient_depends_on_no_available_supplier_defence :
+    (acl_rem_gift_recipient true true false = false) ∧
+      acl_rem_gift_recipient true true true = true := by constructor <;> rfl
+theorem acl_rem_gift_recipient_rejecting_assignment :
+    acl_rem_gift_recipient false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Termination under section 267 of services connected to goods supplied in trade or commerce triggers deemed rejection and the section 270 consequences.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 270 Termination of contracts for the supply of goods that are connected with terminated services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 73bae582f46af06dae777eb9a081635cf79fd304cc0b087edc602b20e22e4227. -/
+def acl_rem_connected_goods (services_terminated_under_267 connected_goods_in_trade : Bool) : Bool :=
+  (services_terminated_under_267 && connected_goods_in_trade)
+theorem acl_rem_connected_goods_satisfying_assignment :
+    acl_rem_connected_goods true true = true := rfl
+theorem acl_rem_connected_goods_depends_on_services_terminated_under_267 :
+    (acl_rem_connected_goods false true = false) ∧
+      acl_rem_connected_goods true true = true := by constructor <;> rfl
+theorem acl_rem_connected_goods_depends_on_connected_goods_in_trade :
+    (acl_rem_connected_goods true false = false) ∧
+      acl_rem_connected_goods true true = true := by constructor <;> rfl
+theorem acl_rem_connected_goods_rejecting_assignment :
+    acl_rem_connected_goods false false = false := rfl
+
+/- Reviewed on 2026-12-17. Return is required unless already returned or retrieved or significant cost arises for a specified reason.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 270 Termination of contracts for the supply of goods that are connected with terminated services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 73bae582f46af06dae777eb9a081635cf79fd304cc0b087edc602b20e22e4227. -/
+def acl_rem_connected_return (connected_goods already_returned significant_specified_cost : Bool) : Bool :=
+  (connected_goods && (!already_returned) && (!significant_specified_cost))
+theorem acl_rem_connected_return_satisfying_assignment :
+    acl_rem_connected_return true false false = true := rfl
+theorem acl_rem_connected_return_depends_on_connected_goods :
+    (acl_rem_connected_return false false false = false) ∧
+      acl_rem_connected_return true false false = true := by constructor <;> rfl
+theorem acl_rem_connected_return_depends_on_already_returned :
+    (acl_rem_connected_return true false false = true) ∧
+      acl_rem_connected_return true true false = false := by constructor <;> rfl
+theorem acl_rem_connected_return_depends_on_significant_specified_cost :
+    (acl_rem_connected_return true false false = true) ∧
+      acl_rem_connected_return true false true = false := by constructor <;> rfl
+theorem acl_rem_connected_return_rejecting_assignment :
+    acl_rem_connected_return false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The supplier collects at its expense when subsection (1)(d)(ii) applies.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 270 Termination of contracts for the supply of goods that are connected with terminated services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 73bae582f46af06dae777eb9a081635cf79fd304cc0b087edc602b20e22e4227. -/
+def acl_rem_connected_collect (connected_goods significant_specified_cost : Bool) : Bool :=
+  (connected_goods && significant_specified_cost)
+theorem acl_rem_connected_collect_satisfying_assignment :
+    acl_rem_connected_collect true true = true := rfl
+theorem acl_rem_connected_collect_depends_on_connected_goods :
+    (acl_rem_connected_collect false true = false) ∧
+      acl_rem_connected_collect true true = true := by constructor <;> rfl
+theorem acl_rem_connected_collect_depends_on_significant_specified_cost :
+    (acl_rem_connected_collect true false = false) ∧
+      acl_rem_connected_collect true true = true := by constructor <;> rfl
+theorem acl_rem_connected_collect_rejecting_assignment :
+    acl_rem_connected_collect false false = false := rfl
+
+/- Reviewed on 2026-12-17. An affected person may seek manufacturer damages for failure of the section 54 guarantee applying to consumer goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1. -/
+def acl_rem_manufacturer_quality (quality_guarantee_applies failed : Bool) : Bool :=
+  (quality_guarantee_applies && failed)
+theorem acl_rem_manufacturer_quality_satisfying_assignment :
+    acl_rem_manufacturer_quality true true = true := rfl
+theorem acl_rem_manufacturer_quality_depends_on_quality_guarantee_applies :
+    (acl_rem_manufacturer_quality false true = false) ∧
+      acl_rem_manufacturer_quality true true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_quality_depends_on_failed :
+    (acl_rem_manufacturer_quality true false = false) ∧
+      acl_rem_manufacturer_quality true true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_quality_rejecting_assignment :
+    acl_rem_manufacturer_quality false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 271(2) excludes subsection (1) when failure occurred only because of a listed cause. Other person excludes manufacturer agents and employees; higher price is relative to recommended or average retail price.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1. -/
+def acl_rem_manufacturer_quality_exclusion (only_other_person only_independent_after_control only_higher_price : Bool) : Bool :=
+  (only_other_person || only_independent_after_control || only_higher_price)
+theorem acl_rem_manufacturer_quality_exclusion_satisfying_assignment :
+    acl_rem_manufacturer_quality_exclusion false false true = true := rfl
+theorem acl_rem_manufacturer_quality_exclusion_depends_on_only_other_person :
+    (acl_rem_manufacturer_quality_exclusion false false false = false) ∧
+      acl_rem_manufacturer_quality_exclusion true false false = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_quality_exclusion_depends_on_only_independent_after_control :
+    (acl_rem_manufacturer_quality_exclusion false false false = false) ∧
+      acl_rem_manufacturer_quality_exclusion false true false = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_quality_exclusion_depends_on_only_higher_price :
+    (acl_rem_manufacturer_quality_exclusion false false false = false) ∧
+      acl_rem_manufacturer_quality_exclusion false false true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_quality_exclusion_rejecting_assignment :
+    acl_rem_manufacturer_quality_exclusion false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 271(3) requires supply by description in trade to a consumer, manufacturer application or consent, and failure of the applicable section 56 guarantee.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1. -/
+def acl_rem_manufacturer_description (description_supply_in_trade manufacturer_description_authorised guarantee_56_applies failed : Bool) : Bool :=
+  (description_supply_in_trade && manufacturer_description_authorised && guarantee_56_applies && failed)
+theorem acl_rem_manufacturer_description_satisfying_assignment :
+    acl_rem_manufacturer_description true true true true = true := rfl
+theorem acl_rem_manufacturer_description_depends_on_description_supply_in_trade :
+    (acl_rem_manufacturer_description false true true true = false) ∧
+      acl_rem_manufacturer_description true true true true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_description_depends_on_manufacturer_description_authorised :
+    (acl_rem_manufacturer_description true false true true = false) ∧
+      acl_rem_manufacturer_description true true true true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_description_depends_on_guarantee_56_applies :
+    (acl_rem_manufacturer_description true true false true = false) ∧
+      acl_rem_manufacturer_description true true true true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_description_depends_on_failed :
+    (acl_rem_manufacturer_description true true true false = false) ∧
+      acl_rem_manufacturer_description true true true true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_description_rejecting_assignment :
+    acl_rem_manufacturer_description false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 271(4) excludes the description route for the specified sole causes.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1. -/
+def acl_rem_manufacturer_description_exclusion (only_other_person only_independent_after_control : Bool) : Bool :=
+  (only_other_person || only_independent_after_control)
+theorem acl_rem_manufacturer_description_exclusion_satisfying_assignment :
+    acl_rem_manufacturer_description_exclusion false true = true := rfl
+theorem acl_rem_manufacturer_description_exclusion_depends_on_only_other_person :
+    (acl_rem_manufacturer_description_exclusion false false = false) ∧
+      acl_rem_manufacturer_description_exclusion true false = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_description_exclusion_depends_on_only_independent_after_control :
+    (acl_rem_manufacturer_description_exclusion false false = false) ∧
+      acl_rem_manufacturer_description_exclusion false true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_description_exclusion_rejecting_assignment :
+    acl_rem_manufacturer_description_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 271(5) covers failures of applicable section 58 or 59(1) guarantees.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1. -/
+def acl_rem_manufacturer_title (title_or_undisturbed_possession_applies failed : Bool) : Bool :=
+  (title_or_undisturbed_possession_applies && failed)
+theorem acl_rem_manufacturer_title_satisfying_assignment :
+    acl_rem_manufacturer_title true true = true := rfl
+theorem acl_rem_manufacturer_title_depends_on_title_or_undisturbed_possession_applies :
+    (acl_rem_manufacturer_title false true = false) ∧
+      acl_rem_manufacturer_title true true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_title_depends_on_failed :
+    (acl_rem_manufacturer_title true false = false) ∧
+      acl_rem_manufacturer_title true true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_title_rejecting_assignment :
+    acl_rem_manufacturer_title false false = false := rfl
+
+/- Reviewed on 2026-12-17. After a qualifying express-warranty request, the reduction-in-value action requires refusal or failure, including failure within reasonable time.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1. -/
+def acl_rem_manufacturer_warranty_request (warranty_request_repair_or_replace refused_or_failed not_within_reasonable_time : Bool) : Bool :=
+  (warranty_request_repair_or_replace && (refused_or_failed || not_within_reasonable_time))
+theorem acl_rem_manufacturer_warranty_request_satisfying_assignment :
+    acl_rem_manufacturer_warranty_request true false true = true := rfl
+theorem acl_rem_manufacturer_warranty_request_depends_on_warranty_request_repair_or_replace :
+    (acl_rem_manufacturer_warranty_request false false true = false) ∧
+      acl_rem_manufacturer_warranty_request true false true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_warranty_request_depends_on_refused_or_failed :
+    (acl_rem_manufacturer_warranty_request true false false = false) ∧
+      acl_rem_manufacturer_warranty_request true true false = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_warranty_request_depends_on_not_within_reasonable_time :
+    (acl_rem_manufacturer_warranty_request true false false = false) ∧
+      acl_rem_manufacturer_warranty_request true false true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_warranty_request_rejecting_assignment :
+    acl_rem_manufacturer_warranty_request false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A qualifying request bars the section 272(1)(a) action until refusal or failure, including failure within reasonable time.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1. -/
+def acl_rem_manufacturer_warranty_bar (warranty_request_repair_or_replace refused_or_failed not_within_reasonable_time : Bool) : Bool :=
+  (warranty_request_repair_or_replace && (!(refused_or_failed || not_within_reasonable_time)))
+theorem acl_rem_manufacturer_warranty_bar_satisfying_assignment :
+    acl_rem_manufacturer_warranty_bar true false false = true := rfl
+theorem acl_rem_manufacturer_warranty_bar_depends_on_warranty_request_repair_or_replace :
+    (acl_rem_manufacturer_warranty_bar false false false = false) ∧
+      acl_rem_manufacturer_warranty_bar true false false = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_warranty_bar_depends_on_refused_or_failed :
+    (acl_rem_manufacturer_warranty_bar true false false = true) ∧
+      acl_rem_manufacturer_warranty_bar true true false = false := by constructor <;> rfl
+theorem acl_rem_manufacturer_warranty_bar_depends_on_not_within_reasonable_time :
+    (acl_rem_manufacturer_warranty_bar true false false = true) ∧
+      acl_rem_manufacturer_warranty_bar true false true = false := by constructor <;> rfl
+theorem acl_rem_manufacturer_warranty_bar_rejecting_assignment :
+    acl_rem_manufacturer_warranty_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Reduction in value resulting from the failure is measured below the lower of the consumer price and average retail price at supply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 272 Damages that may be recovered by action against manufacturers of goods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b82d081771123d2fc6fc551846bd23710242a6890143f4ded91f8fc4678ebd3c. -/
+def acl_rem_manufacturer_reduction (failure_reduces_value : Bool) : Bool :=
+  failure_reduces_value
+theorem acl_rem_manufacturer_reduction_satisfying_assignment :
+    acl_rem_manufacturer_reduction true = true := rfl
+theorem acl_rem_manufacturer_reduction_depends_on_failure_reduces_value :
+    (acl_rem_manufacturer_reduction false = false) ∧
+      acl_rem_manufacturer_reduction true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_reduction_rejecting_assignment :
+    acl_rem_manufacturer_reduction false = false := rfl
+
+/- Reviewed on 2026-12-17. The consequential loss route excludes loss through reduction in value of the goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 272 Damages that may be recovered by action against manufacturers of goods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b82d081771123d2fc6fc551846bd23710242a6890143f4ded91f8fc4678ebd3c. -/
+def acl_rem_manufacturer_loss (caused_by_failure reasonably_foreseeable reduction_in_value_loss : Bool) : Bool :=
+  (caused_by_failure && reasonably_foreseeable && (!reduction_in_value_loss))
+theorem acl_rem_manufacturer_loss_satisfying_assignment :
+    acl_rem_manufacturer_loss true true false = true := rfl
+theorem acl_rem_manufacturer_loss_depends_on_caused_by_failure :
+    (acl_rem_manufacturer_loss false true false = false) ∧
+      acl_rem_manufacturer_loss true true false = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_loss_depends_on_reasonably_foreseeable :
+    (acl_rem_manufacturer_loss true false false = false) ∧
+      acl_rem_manufacturer_loss true true false = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_loss_depends_on_reduction_in_value_loss :
+    (acl_rem_manufacturer_loss true true false = true) ∧
+      acl_rem_manufacturer_loss true true true = false := by constructor <;> rfl
+theorem acl_rem_manufacturer_loss_rejecting_assignment :
+    acl_rem_manufacturer_loss false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The cost of inspecting and returning goods to the manufacturer is taken to be reasonably foreseeable loss.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 272 Damages that may be recovered by action against manufacturers of goods / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b82d081771123d2fc6fc551846bd23710242a6890143f4ded91f8fc4678ebd3c. -/
+def acl_rem_manufacturer_inspection (inspection_or_return_cost : Bool) : Bool :=
+  inspection_or_return_cost
+theorem acl_rem_manufacturer_inspection_satisfying_assignment :
+    acl_rem_manufacturer_inspection true = true := rfl
+theorem acl_rem_manufacturer_inspection_depends_on_inspection_or_return_cost :
+    (acl_rem_manufacturer_inspection false = false) ∧
+      acl_rem_manufacturer_inspection true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_inspection_rejecting_assignment :
+    acl_rem_manufacturer_inspection false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 273 gives three years after the day of first actual or reasonable awareness of the failure.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 273 Time limit for actions against manufacturers of goods.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e3a3d145d98f7a6cc6e513f341aca1c341d566f9fc9b094832ec26731b129b82. -/
+/-- The source amount is expressed in years. -/
+def acl_rem_manufacturer_limit_years : Nat := 3
+theorem acl_rem_manufacturer_limit_years_equals_3 : acl_rem_manufacturer_limit_years = 3 := rfl
+
+/- Reviewed on 2026-12-17. The period runs from the day the affected person first became aware or ought reasonably to have become aware of noncompliance.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 273 Time limit for actions against manufacturers of goods.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e3a3d145d98f7a6cc6e513f341aca1c341d566f9fc9b094832ec26731b129b82. -/
+def acl_rem_manufacturer_time (within_three_years_after_awareness : Bool) : Bool :=
+  within_three_years_after_awareness
+theorem acl_rem_manufacturer_time_satisfying_assignment :
+    acl_rem_manufacturer_time true = true := rfl
+theorem acl_rem_manufacturer_time_depends_on_within_three_years_after_awareness :
+    (acl_rem_manufacturer_time false = false) ∧
+      acl_rem_manufacturer_time true = true := by constructor <;> rfl
+theorem acl_rem_manufacturer_time_rejecting_assignment :
+    acl_rem_manufacturer_time false = false := rfl
+
+/- Reviewed on 2026-12-17. Indemnity applies where the supplier owes section 259(4) damages and the manufacturer is or would be liable under section 271 for the same loss.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900. -/
+def acl_rem_indemnity_damage (supplier_liable_259_4 manufacturer_liable_271_same_loss : Bool) : Bool :=
+  (supplier_liable_259_4 && manufacturer_liable_271_same_loss)
+theorem acl_rem_indemnity_damage_satisfying_assignment :
+    acl_rem_indemnity_damage true true = true := rfl
+theorem acl_rem_indemnity_damage_depends_on_supplier_liable_259_4 :
+    (acl_rem_indemnity_damage false true = false) ∧
+      acl_rem_indemnity_damage true true = true := by constructor <;> rfl
+theorem acl_rem_indemnity_damage_depends_on_manufacturer_liable_271_same_loss :
+    (acl_rem_indemnity_damage true false = false) ∧
+      acl_rem_indemnity_damage true true = true := by constructor <;> rfl
+theorem acl_rem_indemnity_damage_rejecting_assignment :
+    acl_rem_indemnity_damage false false = false := rfl
+
+/- Reviewed on 2026-12-17. The additional indemnity covers costs for section 54, qualifying section 55 disclosures to the manufacturer, or section 56 manufacturer-authorised descriptions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900. -/
+def acl_rem_indemnity_costs (supplier_incurs_liability_costs guarantee_54 guarantee_55_disclosed_to_manufacturer guarantee_56_manufacturer_description : Bool) : Bool :=
+  (supplier_incurs_liability_costs && (guarantee_54 || guarantee_55_disclosed_to_manufacturer || guarantee_56_manufacturer_description))
+theorem acl_rem_indemnity_costs_satisfying_assignment :
+    acl_rem_indemnity_costs true false false true = true := rfl
+theorem acl_rem_indemnity_costs_depends_on_supplier_incurs_liability_costs :
+    (acl_rem_indemnity_costs false false false true = false) ∧
+      acl_rem_indemnity_costs true false false true = true := by constructor <;> rfl
+theorem acl_rem_indemnity_costs_depends_on_guarantee_54 :
+    (acl_rem_indemnity_costs true false false false = false) ∧
+      acl_rem_indemnity_costs true true false false = true := by constructor <;> rfl
+theorem acl_rem_indemnity_costs_depends_on_guarantee_55_disclosed_to_manufacturer :
+    (acl_rem_indemnity_costs true false false false = false) ∧
+      acl_rem_indemnity_costs true false true false = true := by constructor <;> rfl
+theorem acl_rem_indemnity_costs_depends_on_guarantee_56_manufacturer_description :
+    (acl_rem_indemnity_costs true false false false = false) ∧
+      acl_rem_indemnity_costs true false false true = true := by constructor <;> rfl
+theorem acl_rem_indemnity_costs_rejecting_assignment :
+    acl_rem_indemnity_costs false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A supplier may seek legal or equitable relief in a competent court as on a contract of indemnity.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900. -/
+def acl_rem_indemnity_action (indemnity_liability competent_court : Bool) : Bool :=
+  (indemnity_liability && competent_court)
+theorem acl_rem_indemnity_action_satisfying_assignment :
+    acl_rem_indemnity_action true true = true := rfl
+theorem acl_rem_indemnity_action_depends_on_indemnity_liability :
+    (acl_rem_indemnity_action false true = false) ∧
+      acl_rem_indemnity_action true true = true := by constructor <;> rfl
+theorem acl_rem_indemnity_action_depends_on_competent_court :
+    (acl_rem_indemnity_action true false = false) ∧
+      acl_rem_indemnity_action true true = true := by constructor <;> rfl
+theorem acl_rem_indemnity_action_rejecting_assignment :
+    acl_rem_indemnity_action false false = false := rfl
+
+/- Reviewed on 2026-12-17. The action may be commenced within three years after the earliest specified payment or proceeding day.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900. -/
+/-- The source amount is expressed in years. -/
+def acl_rem_indemnity_limit_years : Nat := 3
+theorem acl_rem_indemnity_limit_years_equals_3 : acl_rem_indemnity_limit_years = 3 := rfl
+
+/- Reviewed on 2026-12-17. Use the earliest day of payment or other discharge in whole or part, or the first consumer proceeding against the supplier concerning that liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900. -/
+def acl_rem_indemnity_time (within_three_years_earliest_event : Bool) : Bool :=
+  within_three_years_earliest_event
+theorem acl_rem_indemnity_time_satisfying_assignment :
+    acl_rem_indemnity_time true = true := rfl
+theorem acl_rem_indemnity_time_depends_on_within_three_years_earliest_event :
+    (acl_rem_indemnity_time false = false) ∧
+      acl_rem_indemnity_time true = true := by constructor <;> rfl
+theorem acl_rem_indemnity_time_rejecting_assignment :
+    acl_rem_indemnity_time false = false := rfl
+
+/- Reviewed on 2026-12-17. The proper State or Territory law applies to limit or preclude liability and recovery for service guarantee failure as it does for breach of a service contract term.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 275 Limitation of liability etc..
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9081da4720f02addca1cea0abdb48f9edaed866964e369a5b6e4134e6d69ff11. -/
+def acl_rem_state_limit (service_guarantee_failed state_or_territory_proper_law : Bool) : Bool :=
+  (service_guarantee_failed && state_or_territory_proper_law)
+theorem acl_rem_state_limit_satisfying_assignment :
+    acl_rem_state_limit true true = true := rfl
+theorem acl_rem_state_limit_depends_on_service_guarantee_failed :
+    (acl_rem_state_limit false true = false) ∧
+      acl_rem_state_limit true true = true := by constructor <;> rfl
+theorem acl_rem_state_limit_depends_on_state_or_territory_proper_law :
+    (acl_rem_state_limit true false = false) ∧
+      acl_rem_state_limit true true = true := by constructor <;> rfl
+theorem acl_rem_state_limit_rejecting_assignment :
+    acl_rem_state_limit false false = false := rfl
+
+/- Reviewed on 2026-12-17. A term is void to the extent it excludes, restricts or modifies Part 5-4, rights or relevant liability, subject to section 276(3).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 276 This Part not to be excluded etc. by contract / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3ae12558807de5425c0eb4b177d011fd4054e4d73c22d44b3d25ba0f282e1aa4. -/
+def acl_rem_contract_void (contract_term purports_or_effect_exclusion_part purports_or_effect_right purports_or_effect_liability section_276a_exception : Bool) : Bool :=
+  (contract_term && (purports_or_effect_exclusion_part || purports_or_effect_right || purports_or_effect_liability) && (!section_276a_exception))
+theorem acl_rem_contract_void_satisfying_assignment :
+    acl_rem_contract_void true false false true false = true := rfl
+theorem acl_rem_contract_void_depends_on_contract_term :
+    (acl_rem_contract_void false false false true false = false) ∧
+      acl_rem_contract_void true false false true false = true := by constructor <;> rfl
+theorem acl_rem_contract_void_depends_on_purports_or_effect_exclusion_part :
+    (acl_rem_contract_void true false false false false = false) ∧
+      acl_rem_contract_void true true false false false = true := by constructor <;> rfl
+theorem acl_rem_contract_void_depends_on_purports_or_effect_right :
+    (acl_rem_contract_void true false false false false = false) ∧
+      acl_rem_contract_void true false true false false = true := by constructor <;> rfl
+theorem acl_rem_contract_void_depends_on_purports_or_effect_liability :
+    (acl_rem_contract_void true false false false false = false) ∧
+      acl_rem_contract_void true false false true false = true := by constructor <;> rfl
+theorem acl_rem_contract_void_depends_on_section_276a_exception :
+    (acl_rem_contract_void true false false true false = true) ∧
+      acl_rem_contract_void true false false true true = false := by constructor <;> rfl
+theorem acl_rem_contract_void_rejecting_assignment :
+    acl_rem_contract_void false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For application of a provision of the Part, exclusion requires express exclusion or inconsistency.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 276 This Part not to be excluded etc. by contract / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3ae12558807de5425c0eb4b177d011fd4054e4d73c22d44b3d25ba0f282e1aa4. -/
+def acl_rem_term_application (express inconsistent : Bool) : Bool :=
+  (express || inconsistent)
+theorem acl_rem_term_application_satisfying_assignment :
+    acl_rem_term_application false true = true := rfl
+theorem acl_rem_term_application_depends_on_express :
+    (acl_rem_term_application false false = false) ∧
+      acl_rem_term_application true false = true := by constructor <;> rfl
+theorem acl_rem_term_application_depends_on_inconsistent :
+    (acl_rem_term_application false false = false) ∧
+      acl_rem_term_application false true = true := by constructor <;> rfl
+theorem acl_rem_term_application_rejecting_assignment :
+    acl_rem_term_application false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 276 does not apply to the contract term referred to in section 276A(4).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 276 This Part not to be excluded etc. by contract / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3ae12558807de5425c0eb4b177d011fd4054e4d73c22d44b3d25ba0f282e1aa4. -/
+def acl_rem_contract_exception (term_referred_to_276a_4 : Bool) : Bool :=
+  term_referred_to_276a_4
+theorem acl_rem_contract_exception_satisfying_assignment :
+    acl_rem_contract_exception true = true := rfl
+theorem acl_rem_contract_exception_depends_on_term_referred_to_276a_4 :
+    (acl_rem_contract_exception false = false) ∧
+      acl_rem_contract_exception true = true := by constructor <;> rfl
+theorem acl_rem_contract_exception_rejecting_assignment :
+    acl_rem_contract_exception false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -11529,5 +12057,329 @@ theorem acl_rem_unconsumed_refund_input_assignments_are_distinct : (booleanAssig
 theorem acl_rem_unconsumed_refund_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem acl_rem_unconsumed_refund_truth_table_true_count : booleanTrueCount acl_rem_unconsumed_refund_truth_table = 1 := by decide
 theorem acl_rem_unconsumed_refund_truth_table_false_count : booleanFalseCount acl_rem_unconsumed_refund_truth_table = 3 := by decide
+
+def acl_rem_connected_services_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [valid_rejection, refund_required, connected_services_in_trade] =>
+        acl_rem_connected_services valid_rejection refund_required connected_services_in_trade
+    | _ => false)
+theorem acl_rem_connected_services_truth_table_row_count : acl_rem_connected_services_truth_table.length = 8 := by simp [acl_rem_connected_services_truth_table, booleanAssignments_length]
+theorem acl_rem_connected_services_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_rem_connected_services_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_rem_connected_services_truth_table_true_count : booleanTrueCount acl_rem_connected_services_truth_table = 1 := by decide
+theorem acl_rem_connected_services_truth_table_false_count : booleanFalseCount acl_rem_connected_services_truth_table = 7 := by decide
+
+def acl_rem_connected_services_known_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [termination_known] =>
+        acl_rem_connected_services_known termination_known
+    | _ => false)
+theorem acl_rem_connected_services_known_truth_table_row_count : acl_rem_connected_services_known_truth_table.length = 2 := by simp [acl_rem_connected_services_known_truth_table, booleanAssignments_length]
+theorem acl_rem_connected_services_known_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_rem_connected_services_known_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_rem_connected_services_known_truth_table_true_count : booleanTrueCount acl_rem_connected_services_known_truth_table = 1 := by decide
+theorem acl_rem_connected_services_known_truth_table_false_count : booleanFalseCount acl_rem_connected_services_known_truth_table = 1 := by decide
+
+def acl_rem_connected_services_indicated_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [communication_not_practicable, reasonable_indication] =>
+        acl_rem_connected_services_indicated communication_not_practicable reasonable_indication
+    | _ => false)
+theorem acl_rem_connected_services_indicated_truth_table_row_count : acl_rem_connected_services_indicated_truth_table.length = 4 := by simp [acl_rem_connected_services_indicated_truth_table, booleanAssignments_length]
+theorem acl_rem_connected_services_indicated_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_connected_services_indicated_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_connected_services_indicated_truth_table_true_count : booleanTrueCount acl_rem_connected_services_indicated_truth_table = 1 := by decide
+theorem acl_rem_connected_services_indicated_truth_table_false_count : booleanFalseCount acl_rem_connected_services_indicated_truth_table = 3 := by decide
+
+def acl_rem_connected_services_refund_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [termination_effective, unconsumed] =>
+        acl_rem_connected_services_refund termination_effective unconsumed
+    | _ => false)
+theorem acl_rem_connected_services_refund_truth_table_row_count : acl_rem_connected_services_refund_truth_table.length = 4 := by simp [acl_rem_connected_services_refund_truth_table, booleanAssignments_length]
+theorem acl_rem_connected_services_refund_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_connected_services_refund_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_connected_services_refund_truth_table_true_count : booleanTrueCount acl_rem_connected_services_refund_truth_table = 1 := by decide
+theorem acl_rem_connected_services_refund_truth_table_false_count : booleanFalseCount acl_rem_connected_services_refund_truth_table = 3 := by decide
+
+def acl_rem_gift_recipient_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consumer_acquired_goods, gifted_to_other, no_available_supplier_defence] =>
+        acl_rem_gift_recipient consumer_acquired_goods gifted_to_other no_available_supplier_defence
+    | _ => false)
+theorem acl_rem_gift_recipient_truth_table_row_count : acl_rem_gift_recipient_truth_table.length = 8 := by simp [acl_rem_gift_recipient_truth_table, booleanAssignments_length]
+theorem acl_rem_gift_recipient_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_rem_gift_recipient_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_rem_gift_recipient_truth_table_true_count : booleanTrueCount acl_rem_gift_recipient_truth_table = 1 := by decide
+theorem acl_rem_gift_recipient_truth_table_false_count : booleanFalseCount acl_rem_gift_recipient_truth_table = 7 := by decide
+
+def acl_rem_connected_goods_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [services_terminated_under_267, connected_goods_in_trade] =>
+        acl_rem_connected_goods services_terminated_under_267 connected_goods_in_trade
+    | _ => false)
+theorem acl_rem_connected_goods_truth_table_row_count : acl_rem_connected_goods_truth_table.length = 4 := by simp [acl_rem_connected_goods_truth_table, booleanAssignments_length]
+theorem acl_rem_connected_goods_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_connected_goods_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_connected_goods_truth_table_true_count : booleanTrueCount acl_rem_connected_goods_truth_table = 1 := by decide
+theorem acl_rem_connected_goods_truth_table_false_count : booleanFalseCount acl_rem_connected_goods_truth_table = 3 := by decide
+
+def acl_rem_connected_return_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [connected_goods, already_returned, significant_specified_cost] =>
+        acl_rem_connected_return connected_goods already_returned significant_specified_cost
+    | _ => false)
+theorem acl_rem_connected_return_truth_table_row_count : acl_rem_connected_return_truth_table.length = 8 := by simp [acl_rem_connected_return_truth_table, booleanAssignments_length]
+theorem acl_rem_connected_return_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_rem_connected_return_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_rem_connected_return_truth_table_true_count : booleanTrueCount acl_rem_connected_return_truth_table = 1 := by decide
+theorem acl_rem_connected_return_truth_table_false_count : booleanFalseCount acl_rem_connected_return_truth_table = 7 := by decide
+
+def acl_rem_connected_collect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [connected_goods, significant_specified_cost] =>
+        acl_rem_connected_collect connected_goods significant_specified_cost
+    | _ => false)
+theorem acl_rem_connected_collect_truth_table_row_count : acl_rem_connected_collect_truth_table.length = 4 := by simp [acl_rem_connected_collect_truth_table, booleanAssignments_length]
+theorem acl_rem_connected_collect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_connected_collect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_connected_collect_truth_table_true_count : booleanTrueCount acl_rem_connected_collect_truth_table = 1 := by decide
+theorem acl_rem_connected_collect_truth_table_false_count : booleanFalseCount acl_rem_connected_collect_truth_table = 3 := by decide
+
+def acl_rem_manufacturer_quality_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [quality_guarantee_applies, failed] =>
+        acl_rem_manufacturer_quality quality_guarantee_applies failed
+    | _ => false)
+theorem acl_rem_manufacturer_quality_truth_table_row_count : acl_rem_manufacturer_quality_truth_table.length = 4 := by simp [acl_rem_manufacturer_quality_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_quality_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_manufacturer_quality_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_manufacturer_quality_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_quality_truth_table = 1 := by decide
+theorem acl_rem_manufacturer_quality_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_quality_truth_table = 3 := by decide
+
+def acl_rem_manufacturer_quality_exclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [only_other_person, only_independent_after_control, only_higher_price] =>
+        acl_rem_manufacturer_quality_exclusion only_other_person only_independent_after_control only_higher_price
+    | _ => false)
+theorem acl_rem_manufacturer_quality_exclusion_truth_table_row_count : acl_rem_manufacturer_quality_exclusion_truth_table.length = 8 := by simp [acl_rem_manufacturer_quality_exclusion_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_quality_exclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_rem_manufacturer_quality_exclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_rem_manufacturer_quality_exclusion_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_quality_exclusion_truth_table = 7 := by decide
+theorem acl_rem_manufacturer_quality_exclusion_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_quality_exclusion_truth_table = 1 := by decide
+
+def acl_rem_manufacturer_description_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [description_supply_in_trade, manufacturer_description_authorised, guarantee_56_applies, failed] =>
+        acl_rem_manufacturer_description description_supply_in_trade manufacturer_description_authorised guarantee_56_applies failed
+    | _ => false)
+theorem acl_rem_manufacturer_description_truth_table_row_count : acl_rem_manufacturer_description_truth_table.length = 16 := by simp [acl_rem_manufacturer_description_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_description_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_rem_manufacturer_description_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_rem_manufacturer_description_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_description_truth_table = 1 := by decide
+theorem acl_rem_manufacturer_description_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_description_truth_table = 15 := by decide
+
+def acl_rem_manufacturer_description_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [only_other_person, only_independent_after_control] =>
+        acl_rem_manufacturer_description_exclusion only_other_person only_independent_after_control
+    | _ => false)
+theorem acl_rem_manufacturer_description_exclusion_truth_table_row_count : acl_rem_manufacturer_description_exclusion_truth_table.length = 4 := by simp [acl_rem_manufacturer_description_exclusion_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_description_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_manufacturer_description_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_manufacturer_description_exclusion_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_description_exclusion_truth_table = 3 := by decide
+theorem acl_rem_manufacturer_description_exclusion_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_description_exclusion_truth_table = 1 := by decide
+
+def acl_rem_manufacturer_title_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [title_or_undisturbed_possession_applies, failed] =>
+        acl_rem_manufacturer_title title_or_undisturbed_possession_applies failed
+    | _ => false)
+theorem acl_rem_manufacturer_title_truth_table_row_count : acl_rem_manufacturer_title_truth_table.length = 4 := by simp [acl_rem_manufacturer_title_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_title_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_manufacturer_title_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_manufacturer_title_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_title_truth_table = 1 := by decide
+theorem acl_rem_manufacturer_title_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_title_truth_table = 3 := by decide
+
+def acl_rem_manufacturer_warranty_request_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [warranty_request_repair_or_replace, refused_or_failed, not_within_reasonable_time] =>
+        acl_rem_manufacturer_warranty_request warranty_request_repair_or_replace refused_or_failed not_within_reasonable_time
+    | _ => false)
+theorem acl_rem_manufacturer_warranty_request_truth_table_row_count : acl_rem_manufacturer_warranty_request_truth_table.length = 8 := by simp [acl_rem_manufacturer_warranty_request_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_warranty_request_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_rem_manufacturer_warranty_request_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_rem_manufacturer_warranty_request_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_warranty_request_truth_table = 3 := by decide
+theorem acl_rem_manufacturer_warranty_request_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_warranty_request_truth_table = 5 := by decide
+
+def acl_rem_manufacturer_warranty_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [warranty_request_repair_or_replace, refused_or_failed, not_within_reasonable_time] =>
+        acl_rem_manufacturer_warranty_bar warranty_request_repair_or_replace refused_or_failed not_within_reasonable_time
+    | _ => false)
+theorem acl_rem_manufacturer_warranty_bar_truth_table_row_count : acl_rem_manufacturer_warranty_bar_truth_table.length = 8 := by simp [acl_rem_manufacturer_warranty_bar_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_warranty_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_rem_manufacturer_warranty_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_rem_manufacturer_warranty_bar_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_warranty_bar_truth_table = 1 := by decide
+theorem acl_rem_manufacturer_warranty_bar_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_warranty_bar_truth_table = 7 := by decide
+
+def acl_rem_manufacturer_reduction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [failure_reduces_value] =>
+        acl_rem_manufacturer_reduction failure_reduces_value
+    | _ => false)
+theorem acl_rem_manufacturer_reduction_truth_table_row_count : acl_rem_manufacturer_reduction_truth_table.length = 2 := by simp [acl_rem_manufacturer_reduction_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_reduction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_rem_manufacturer_reduction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_rem_manufacturer_reduction_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_reduction_truth_table = 1 := by decide
+theorem acl_rem_manufacturer_reduction_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_reduction_truth_table = 1 := by decide
+
+def acl_rem_manufacturer_loss_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [caused_by_failure, reasonably_foreseeable, reduction_in_value_loss] =>
+        acl_rem_manufacturer_loss caused_by_failure reasonably_foreseeable reduction_in_value_loss
+    | _ => false)
+theorem acl_rem_manufacturer_loss_truth_table_row_count : acl_rem_manufacturer_loss_truth_table.length = 8 := by simp [acl_rem_manufacturer_loss_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_loss_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_rem_manufacturer_loss_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_rem_manufacturer_loss_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_loss_truth_table = 1 := by decide
+theorem acl_rem_manufacturer_loss_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_loss_truth_table = 7 := by decide
+
+def acl_rem_manufacturer_inspection_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [inspection_or_return_cost] =>
+        acl_rem_manufacturer_inspection inspection_or_return_cost
+    | _ => false)
+theorem acl_rem_manufacturer_inspection_truth_table_row_count : acl_rem_manufacturer_inspection_truth_table.length = 2 := by simp [acl_rem_manufacturer_inspection_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_inspection_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_rem_manufacturer_inspection_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_rem_manufacturer_inspection_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_inspection_truth_table = 1 := by decide
+theorem acl_rem_manufacturer_inspection_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_inspection_truth_table = 1 := by decide
+
+def acl_rem_manufacturer_time_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [within_three_years_after_awareness] =>
+        acl_rem_manufacturer_time within_three_years_after_awareness
+    | _ => false)
+theorem acl_rem_manufacturer_time_truth_table_row_count : acl_rem_manufacturer_time_truth_table.length = 2 := by simp [acl_rem_manufacturer_time_truth_table, booleanAssignments_length]
+theorem acl_rem_manufacturer_time_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_rem_manufacturer_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_rem_manufacturer_time_truth_table_true_count : booleanTrueCount acl_rem_manufacturer_time_truth_table = 1 := by decide
+theorem acl_rem_manufacturer_time_truth_table_false_count : booleanFalseCount acl_rem_manufacturer_time_truth_table = 1 := by decide
+
+def acl_rem_indemnity_damage_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [supplier_liable_259_4, manufacturer_liable_271_same_loss] =>
+        acl_rem_indemnity_damage supplier_liable_259_4 manufacturer_liable_271_same_loss
+    | _ => false)
+theorem acl_rem_indemnity_damage_truth_table_row_count : acl_rem_indemnity_damage_truth_table.length = 4 := by simp [acl_rem_indemnity_damage_truth_table, booleanAssignments_length]
+theorem acl_rem_indemnity_damage_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_indemnity_damage_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_indemnity_damage_truth_table_true_count : booleanTrueCount acl_rem_indemnity_damage_truth_table = 1 := by decide
+theorem acl_rem_indemnity_damage_truth_table_false_count : booleanFalseCount acl_rem_indemnity_damage_truth_table = 3 := by decide
+
+def acl_rem_indemnity_costs_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supplier_incurs_liability_costs, guarantee_54, guarantee_55_disclosed_to_manufacturer, guarantee_56_manufacturer_description] =>
+        acl_rem_indemnity_costs supplier_incurs_liability_costs guarantee_54 guarantee_55_disclosed_to_manufacturer guarantee_56_manufacturer_description
+    | _ => false)
+theorem acl_rem_indemnity_costs_truth_table_row_count : acl_rem_indemnity_costs_truth_table.length = 16 := by simp [acl_rem_indemnity_costs_truth_table, booleanAssignments_length]
+theorem acl_rem_indemnity_costs_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_rem_indemnity_costs_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_rem_indemnity_costs_truth_table_true_count : booleanTrueCount acl_rem_indemnity_costs_truth_table = 7 := by decide
+theorem acl_rem_indemnity_costs_truth_table_false_count : booleanFalseCount acl_rem_indemnity_costs_truth_table = 9 := by decide
+
+def acl_rem_indemnity_action_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [indemnity_liability, competent_court] =>
+        acl_rem_indemnity_action indemnity_liability competent_court
+    | _ => false)
+theorem acl_rem_indemnity_action_truth_table_row_count : acl_rem_indemnity_action_truth_table.length = 4 := by simp [acl_rem_indemnity_action_truth_table, booleanAssignments_length]
+theorem acl_rem_indemnity_action_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_indemnity_action_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_indemnity_action_truth_table_true_count : booleanTrueCount acl_rem_indemnity_action_truth_table = 1 := by decide
+theorem acl_rem_indemnity_action_truth_table_false_count : booleanFalseCount acl_rem_indemnity_action_truth_table = 3 := by decide
+
+def acl_rem_indemnity_time_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [within_three_years_earliest_event] =>
+        acl_rem_indemnity_time within_three_years_earliest_event
+    | _ => false)
+theorem acl_rem_indemnity_time_truth_table_row_count : acl_rem_indemnity_time_truth_table.length = 2 := by simp [acl_rem_indemnity_time_truth_table, booleanAssignments_length]
+theorem acl_rem_indemnity_time_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_rem_indemnity_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_rem_indemnity_time_truth_table_true_count : booleanTrueCount acl_rem_indemnity_time_truth_table = 1 := by decide
+theorem acl_rem_indemnity_time_truth_table_false_count : booleanFalseCount acl_rem_indemnity_time_truth_table = 1 := by decide
+
+def acl_rem_state_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [service_guarantee_failed, state_or_territory_proper_law] =>
+        acl_rem_state_limit service_guarantee_failed state_or_territory_proper_law
+    | _ => false)
+theorem acl_rem_state_limit_truth_table_row_count : acl_rem_state_limit_truth_table.length = 4 := by simp [acl_rem_state_limit_truth_table, booleanAssignments_length]
+theorem acl_rem_state_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_state_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_state_limit_truth_table_true_count : booleanTrueCount acl_rem_state_limit_truth_table = 1 := by decide
+theorem acl_rem_state_limit_truth_table_false_count : booleanFalseCount acl_rem_state_limit_truth_table = 3 := by decide
+
+def acl_rem_contract_void_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [contract_term, purports_or_effect_exclusion_part, purports_or_effect_right, purports_or_effect_liability, section_276a_exception] =>
+        acl_rem_contract_void contract_term purports_or_effect_exclusion_part purports_or_effect_right purports_or_effect_liability section_276a_exception
+    | _ => false)
+theorem acl_rem_contract_void_truth_table_row_count : acl_rem_contract_void_truth_table.length = 32 := by simp [acl_rem_contract_void_truth_table, booleanAssignments_length]
+theorem acl_rem_contract_void_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_rem_contract_void_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_rem_contract_void_truth_table_true_count : booleanTrueCount acl_rem_contract_void_truth_table = 7 := by decide
+theorem acl_rem_contract_void_truth_table_false_count : booleanFalseCount acl_rem_contract_void_truth_table = 25 := by decide
+
+def acl_rem_term_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [express, inconsistent] =>
+        acl_rem_term_application express inconsistent
+    | _ => false)
+theorem acl_rem_term_application_truth_table_row_count : acl_rem_term_application_truth_table.length = 4 := by simp [acl_rem_term_application_truth_table, booleanAssignments_length]
+theorem acl_rem_term_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_rem_term_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_rem_term_application_truth_table_true_count : booleanTrueCount acl_rem_term_application_truth_table = 3 := by decide
+theorem acl_rem_term_application_truth_table_false_count : booleanFalseCount acl_rem_term_application_truth_table = 1 := by decide
+
+def acl_rem_contract_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [term_referred_to_276a_4] =>
+        acl_rem_contract_exception term_referred_to_276a_4
+    | _ => false)
+theorem acl_rem_contract_exception_truth_table_row_count : acl_rem_contract_exception_truth_table.length = 2 := by simp [acl_rem_contract_exception_truth_table, booleanAssignments_length]
+theorem acl_rem_contract_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_rem_contract_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_rem_contract_exception_truth_table_true_count : booleanTrueCount acl_rem_contract_exception_truth_table = 1 := by decide
+theorem acl_rem_contract_exception_truth_table_false_count : booleanFalseCount acl_rem_contract_exception_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

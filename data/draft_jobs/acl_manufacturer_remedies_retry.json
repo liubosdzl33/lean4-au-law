@@ -1,0 +1,47 @@
+{
+  "jobs": [
+    {
+      "name": "retry-acl-next-270-1-0",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:2a208abe03b2f70b91fe4216cf34c21054e4111ca732c375241873463aac18f7",
+      "focus": "1(c)",
+      "task": "Identify when goods are taken to have been rejected on service termination."
+    },
+    {
+      "name": "retry-acl-next-270-1-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:2a208abe03b2f70b91fe4216cf34c21054e4111ca732c375241873463aac18f7",
+      "focus": "1(d)",
+      "task": "Identify return and significant-cost exceptions for connected goods."
+    },
+    {
+      "name": "retry-acl-next-271-2-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "focus": "2(a)",
+      "task": "Identify the sole third-party cause exclusion for manufacturer quality claims."
+    },
+    {
+      "name": "retry-acl-next-271-2-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "focus": "2(b)",
+      "task": "Identify the independent cause exclusion for manufacturer quality claims."
+    },
+    {
+      "name": "retry-acl-next-274-2-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:29a82c90f40e46cc8ed53d5b251fcf9d5ed796b2452cd4583df02f0f21b06e64",
+      "focus": "2(b)",
+      "task": "Identify which guarantee failures give rise to the supplier cost indemnity."
+    },
+    {
+      "name": "retry-acl-next-275-5",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7b5f3f60710a64f296143c882f3db46e0316c8042ee3e179fbea5a22ecfafd85",
+      "focus": "",
+      "task": "Identify the proper law governing limits on service guarantee liability."
+    }
+  ],
+  "limits": "Unreviewed source-bound drafts."
+}

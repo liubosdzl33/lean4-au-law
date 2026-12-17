@@ -128073,6 +128073,770 @@
       "excerpt_sha256": "e43f72b353769c58d9842fb0c0f5ca4ecba3df1fda5bf74b902da5090ff4b022",
       "reviewed_on": "2026-12-17",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 269 Termination of contracts for the supply of services / subsection (3)"
+    },
+    {
+      "id": "acl_rem_connected_services",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A consumer may terminate connected services when goods are rejected under section 259, a refund is required under section 263(4)(a), and connected services are supplied in trade or commerce.",
+      "boolean_inputs": [
+        "valid_rejection",
+        "refund_required",
+        "connected_services_in_trade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_rejection"
+          },
+          {
+            "var": "refund_required"
+          },
+          {
+            "var": "connected_services_in_trade"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "265",
+      "provision_key": "v3:2ce1d53d6fc1d465b46a8c8e7c00966f9222598766be0b8737846aab5d0d00f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "8308ab9e72413460f6f14cf906df0f7744a23aaa2d87dd3349296b5004894599",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 265 Termination of contracts for the supply of services that are connected with rejected goods / subsection (1)"
+    },
+    {
+      "id": "acl_rem_connected_services_known",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Termination takes effect when made known by words or conduct.",
+      "boolean_inputs": [
+        "termination_known"
+      ],
+      "formula": {
+        "var": "termination_known"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "265",
+      "provision_key": "v3:2ce1d53d6fc1d465b46a8c8e7c00966f9222598766be0b8737846aab5d0d00f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "8308ab9e72413460f6f14cf906df0f7744a23aaa2d87dd3349296b5004894599",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 265 Termination of contracts for the supply of services that are connected with rejected goods / subsection (2)"
+    },
+    {
+      "id": "acl_rem_connected_services_indicated",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If communication is not reasonably practicable, reasonable indication determines when termination takes effect.",
+      "boolean_inputs": [
+        "communication_not_practicable",
+        "reasonable_indication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "communication_not_practicable"
+          },
+          {
+            "var": "reasonable_indication"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "265",
+      "provision_key": "v3:2ce1d53d6fc1d465b46a8c8e7c00966f9222598766be0b8737846aab5d0d00f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "8308ab9e72413460f6f14cf906df0f7744a23aaa2d87dd3349296b5004894599",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 265 Termination of contracts for the supply of services that are connected with rejected goods / subsection (2)"
+    },
+    {
+      "id": "acl_rem_connected_services_refund",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Refund of money and other consideration is limited to services not already consumed at termination.",
+      "boolean_inputs": [
+        "termination_effective",
+        "unconsumed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "termination_effective"
+          },
+          {
+            "var": "unconsumed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "265",
+      "provision_key": "v3:2ce1d53d6fc1d465b46a8c8e7c00966f9222598766be0b8737846aab5d0d00f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "8308ab9e72413460f6f14cf906df0f7744a23aaa2d87dd3349296b5004894599",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 265 Termination of contracts for the supply of services that are connected with rejected goods / subsection (3)"
+    },
+    {
+      "id": "acl_rem_gift_recipient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A gift recipient can exercise the goods subdivision rights as if acquiring from the supplier, subject to defences available against the consumer.",
+      "boolean_inputs": [
+        "consumer_acquired_goods",
+        "gifted_to_other",
+        "no_available_supplier_defence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumer_acquired_goods"
+          },
+          {
+            "var": "gifted_to_other"
+          },
+          {
+            "var": "no_available_supplier_defence"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "266",
+      "provision_key": "v3:c9c27fa9275f1acc5461c94564c038e3eb837766f87111789272313d5b1e2f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "21771fe034ecf6e267e55831d8ce1011912b76b139e476aff67822259aa9890f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 266 Rights of gift recipients"
+    },
+    {
+      "id": "acl_rem_connected_goods",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Termination under section 267 of services connected to goods supplied in trade or commerce triggers deemed rejection and the section 270 consequences.",
+      "boolean_inputs": [
+        "services_terminated_under_267",
+        "connected_goods_in_trade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "services_terminated_under_267"
+          },
+          {
+            "var": "connected_goods_in_trade"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "270",
+      "provision_key": "v3:2a208abe03b2f70b91fe4216cf34c21054e4111ca732c375241873463aac18f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "73bae582f46af06dae777eb9a081635cf79fd304cc0b087edc602b20e22e4227",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 270 Termination of contracts for the supply of goods that are connected with terminated services / subsection (1)"
+    },
+    {
+      "id": "acl_rem_connected_return",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Return is required unless already returned or retrieved or significant cost arises for a specified reason.",
+      "boolean_inputs": [
+        "connected_goods",
+        "already_returned",
+        "significant_specified_cost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "connected_goods"
+          },
+          {
+            "not": {
+              "var": "already_returned"
+            }
+          },
+          {
+            "not": {
+              "var": "significant_specified_cost"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "270",
+      "provision_key": "v3:2a208abe03b2f70b91fe4216cf34c21054e4111ca732c375241873463aac18f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "73bae582f46af06dae777eb9a081635cf79fd304cc0b087edc602b20e22e4227",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 270 Termination of contracts for the supply of goods that are connected with terminated services / subsection (1)"
+    },
+    {
+      "id": "acl_rem_connected_collect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier collects at its expense when subsection (1)(d)(ii) applies.",
+      "boolean_inputs": [
+        "connected_goods",
+        "significant_specified_cost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "connected_goods"
+          },
+          {
+            "var": "significant_specified_cost"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "270",
+      "provision_key": "v3:2a208abe03b2f70b91fe4216cf34c21054e4111ca732c375241873463aac18f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "73bae582f46af06dae777eb9a081635cf79fd304cc0b087edc602b20e22e4227",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 270 Termination of contracts for the supply of goods that are connected with terminated services / subsection (2)"
+    },
+    {
+      "id": "acl_rem_manufacturer_quality",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An affected person may seek manufacturer damages for failure of the section 54 guarantee applying to consumer goods.",
+      "boolean_inputs": [
+        "quality_guarantee_applies",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "quality_guarantee_applies"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "271",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "extractor_version": 5,
+      "excerpt_sha256": "92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (1)"
+    },
+    {
+      "id": "acl_rem_manufacturer_quality_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 271(2) excludes subsection (1) when failure occurred only because of a listed cause. Other person excludes manufacturer agents and employees; higher price is relative to recommended or average retail price.",
+      "boolean_inputs": [
+        "only_other_person",
+        "only_independent_after_control",
+        "only_higher_price"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "only_other_person"
+          },
+          {
+            "var": "only_independent_after_control"
+          },
+          {
+            "var": "only_higher_price"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "271",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "extractor_version": 5,
+      "excerpt_sha256": "92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (2)"
+    },
+    {
+      "id": "acl_rem_manufacturer_description",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 271(3) requires supply by description in trade to a consumer, manufacturer application or consent, and failure of the applicable section 56 guarantee.",
+      "boolean_inputs": [
+        "description_supply_in_trade",
+        "manufacturer_description_authorised",
+        "guarantee_56_applies",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "description_supply_in_trade"
+          },
+          {
+            "var": "manufacturer_description_authorised"
+          },
+          {
+            "var": "guarantee_56_applies"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "271",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "extractor_version": 5,
+      "excerpt_sha256": "92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (3)"
+    },
+    {
+      "id": "acl_rem_manufacturer_description_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 271(4) excludes the description route for the specified sole causes.",
+      "boolean_inputs": [
+        "only_other_person",
+        "only_independent_after_control"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "only_other_person"
+          },
+          {
+            "var": "only_independent_after_control"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "271",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "extractor_version": 5,
+      "excerpt_sha256": "92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (4)"
+    },
+    {
+      "id": "acl_rem_manufacturer_title",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 271(5) covers failures of applicable section 58 or 59(1) guarantees.",
+      "boolean_inputs": [
+        "title_or_undisturbed_possession_applies",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "title_or_undisturbed_possession_applies"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "271",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "extractor_version": 5,
+      "excerpt_sha256": "92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (5)"
+    },
+    {
+      "id": "acl_rem_manufacturer_warranty_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After a qualifying express-warranty request, the reduction-in-value action requires refusal or failure, including failure within reasonable time.",
+      "boolean_inputs": [
+        "warranty_request_repair_or_replace",
+        "refused_or_failed",
+        "not_within_reasonable_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "warranty_request_repair_or_replace"
+          },
+          {
+            "or": [
+              {
+                "var": "refused_or_failed"
+              },
+              {
+                "var": "not_within_reasonable_time"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "271",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "extractor_version": 5,
+      "excerpt_sha256": "92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (6)"
+    },
+    {
+      "id": "acl_rem_manufacturer_warranty_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying request bars the section 272(1)(a) action until refusal or failure, including failure within reasonable time.",
+      "boolean_inputs": [
+        "warranty_request_repair_or_replace",
+        "refused_or_failed",
+        "not_within_reasonable_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "warranty_request_repair_or_replace"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "refused_or_failed"
+                },
+                {
+                  "var": "not_within_reasonable_time"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "271",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "extractor_version": 5,
+      "excerpt_sha256": "92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods / subsection (6)"
+    },
+    {
+      "id": "acl_rem_manufacturer_reduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reduction in value resulting from the failure is measured below the lower of the consumer price and average retail price at supply.",
+      "boolean_inputs": [
+        "failure_reduces_value"
+      ],
+      "formula": {
+        "var": "failure_reduces_value"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "272",
+      "provision_key": "v3:7e6536a60cffa8cd9734e12c06e81907840ee643b5cad5efe12ec5fd2343e61b",
+      "extractor_version": 5,
+      "excerpt_sha256": "b82d081771123d2fc6fc551846bd23710242a6890143f4ded91f8fc4678ebd3c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 272 Damages that may be recovered by action against manufacturers of goods / subsection (1)"
+    },
+    {
+      "id": "acl_rem_manufacturer_loss",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The consequential loss route excludes loss through reduction in value of the goods.",
+      "boolean_inputs": [
+        "caused_by_failure",
+        "reasonably_foreseeable",
+        "reduction_in_value_loss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "caused_by_failure"
+          },
+          {
+            "var": "reasonably_foreseeable"
+          },
+          {
+            "not": {
+              "var": "reduction_in_value_loss"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "272",
+      "provision_key": "v3:7e6536a60cffa8cd9734e12c06e81907840ee643b5cad5efe12ec5fd2343e61b",
+      "extractor_version": 5,
+      "excerpt_sha256": "b82d081771123d2fc6fc551846bd23710242a6890143f4ded91f8fc4678ebd3c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 272 Damages that may be recovered by action against manufacturers of goods / subsection (1)"
+    },
+    {
+      "id": "acl_rem_manufacturer_inspection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The cost of inspecting and returning goods to the manufacturer is taken to be reasonably foreseeable loss.",
+      "boolean_inputs": [
+        "inspection_or_return_cost"
+      ],
+      "formula": {
+        "var": "inspection_or_return_cost"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "272",
+      "provision_key": "v3:7e6536a60cffa8cd9734e12c06e81907840ee643b5cad5efe12ec5fd2343e61b",
+      "extractor_version": 5,
+      "excerpt_sha256": "b82d081771123d2fc6fc551846bd23710242a6890143f4ded91f8fc4678ebd3c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 272 Damages that may be recovered by action against manufacturers of goods / subsection (2)"
+    },
+    {
+      "id": "acl_rem_manufacturer_limit_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Section 273 gives three years after the day of first actual or reasonable awareness of the failure.",
+      "unit": "years",
+      "value": 3,
+      "source_key": "competition-consumer-act-2010",
+      "provision": "273",
+      "provision_key": "v3:cc3253587363eb4f49148da6047e254e825bfbbbdae9d8fc2eeb1173a27c9be9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3a3d145d98f7a6cc6e513f341aca1c341d566f9fc9b094832ec26731b129b82",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 273 Time limit for actions against manufacturers of goods"
+    },
+    {
+      "id": "acl_rem_manufacturer_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The period runs from the day the affected person first became aware or ought reasonably to have become aware of noncompliance.",
+      "boolean_inputs": [
+        "within_three_years_after_awareness"
+      ],
+      "formula": {
+        "var": "within_three_years_after_awareness"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "273",
+      "provision_key": "v3:cc3253587363eb4f49148da6047e254e825bfbbbdae9d8fc2eeb1173a27c9be9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3a3d145d98f7a6cc6e513f341aca1c341d566f9fc9b094832ec26731b129b82",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 273 Time limit for actions against manufacturers of goods"
+    },
+    {
+      "id": "acl_rem_indemnity_damage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Indemnity applies where the supplier owes section 259(4) damages and the manufacturer is or would be liable under section 271 for the same loss.",
+      "boolean_inputs": [
+        "supplier_liable_259_4",
+        "manufacturer_liable_271_same_loss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_liable_259_4"
+          },
+          {
+            "var": "manufacturer_liable_271_same_loss"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "274",
+      "provision_key": "v3:29a82c90f40e46cc8ed53d5b251fcf9d5ed796b2452cd4583df02f0f21b06e64",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers / subsection (1)"
+    },
+    {
+      "id": "acl_rem_indemnity_costs",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The additional indemnity covers costs for section 54, qualifying section 55 disclosures to the manufacturer, or section 56 manufacturer-authorised descriptions.",
+      "boolean_inputs": [
+        "supplier_incurs_liability_costs",
+        "guarantee_54",
+        "guarantee_55_disclosed_to_manufacturer",
+        "guarantee_56_manufacturer_description"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_incurs_liability_costs"
+          },
+          {
+            "or": [
+              {
+                "var": "guarantee_54"
+              },
+              {
+                "var": "guarantee_55_disclosed_to_manufacturer"
+              },
+              {
+                "var": "guarantee_56_manufacturer_description"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "274",
+      "provision_key": "v3:29a82c90f40e46cc8ed53d5b251fcf9d5ed796b2452cd4583df02f0f21b06e64",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers / subsection (2)"
+    },
+    {
+      "id": "acl_rem_indemnity_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A supplier may seek legal or equitable relief in a competent court as on a contract of indemnity.",
+      "boolean_inputs": [
+        "indemnity_liability",
+        "competent_court"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indemnity_liability"
+          },
+          {
+            "var": "competent_court"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "274",
+      "provision_key": "v3:29a82c90f40e46cc8ed53d5b251fcf9d5ed796b2452cd4583df02f0f21b06e64",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers / subsection (3)"
+    },
+    {
+      "id": "acl_rem_indemnity_limit_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The action may be commenced within three years after the earliest specified payment or proceeding day.",
+      "unit": "years",
+      "value": 3,
+      "source_key": "competition-consumer-act-2010",
+      "provision": "274",
+      "provision_key": "v3:29a82c90f40e46cc8ed53d5b251fcf9d5ed796b2452cd4583df02f0f21b06e64",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers / subsection (4)"
+    },
+    {
+      "id": "acl_rem_indemnity_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use the earliest day of payment or other discharge in whole or part, or the first consumer proceeding against the supplier concerning that liability.",
+      "boolean_inputs": [
+        "within_three_years_earliest_event"
+      ],
+      "formula": {
+        "var": "within_three_years_earliest_event"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "274",
+      "provision_key": "v3:29a82c90f40e46cc8ed53d5b251fcf9d5ed796b2452cd4583df02f0f21b06e64",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers / subsection (4)"
+    },
+    {
+      "id": "acl_rem_state_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The proper State or Territory law applies to limit or preclude liability and recovery for service guarantee failure as it does for breach of a service contract term.",
+      "boolean_inputs": [
+        "service_guarantee_failed",
+        "state_or_territory_proper_law"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "service_guarantee_failed"
+          },
+          {
+            "var": "state_or_territory_proper_law"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "275",
+      "provision_key": "v3:7b5f3f60710a64f296143c882f3db46e0316c8042ee3e179fbea5a22ecfafd85",
+      "extractor_version": 5,
+      "excerpt_sha256": "9081da4720f02addca1cea0abdb48f9edaed866964e369a5b6e4134e6d69ff11",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 275 Limitation of liability etc."
+    },
+    {
+      "id": "acl_rem_contract_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term is void to the extent it excludes, restricts or modifies Part 5-4, rights or relevant liability, subject to section 276(3).",
+      "boolean_inputs": [
+        "contract_term",
+        "purports_or_effect_exclusion_part",
+        "purports_or_effect_right",
+        "purports_or_effect_liability",
+        "section_276a_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contract_term"
+          },
+          {
+            "or": [
+              {
+                "var": "purports_or_effect_exclusion_part"
+              },
+              {
+                "var": "purports_or_effect_right"
+              },
+              {
+                "var": "purports_or_effect_liability"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "section_276a_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "276",
+      "provision_key": "v3:80c9ea569e73d6f1e8033897ede030a59c4000a27f344c99ec291ee7555b8813",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ae12558807de5425c0eb4b177d011fd4054e4d73c22d44b3d25ba0f282e1aa4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 276 This Part not to be excluded etc. by contract / subsection (1)"
+    },
+    {
+      "id": "acl_rem_term_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For application of a provision of the Part, exclusion requires express exclusion or inconsistency.",
+      "boolean_inputs": [
+        "express",
+        "inconsistent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "express"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "276",
+      "provision_key": "v3:80c9ea569e73d6f1e8033897ede030a59c4000a27f344c99ec291ee7555b8813",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ae12558807de5425c0eb4b177d011fd4054e4d73c22d44b3d25ba0f282e1aa4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 276 This Part not to be excluded etc. by contract / subsection (2)"
+    },
+    {
+      "id": "acl_rem_contract_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 276 does not apply to the contract term referred to in section 276A(4).",
+      "boolean_inputs": [
+        "term_referred_to_276a_4"
+      ],
+      "formula": {
+        "var": "term_referred_to_276a_4"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "276",
+      "provision_key": "v3:80c9ea569e73d6f1e8033897ede030a59c4000a27f344c99ec291ee7555b8813",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ae12558807de5425c0eb4b177d011fd4054e4d73c22d44b3d25ba0f282e1aa4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 276 This Part not to be excluded etc. by contract / subsection (3)"
     }
   ]
 }

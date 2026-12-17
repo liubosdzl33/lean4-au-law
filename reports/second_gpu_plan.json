@@ -4,7 +4,6 @@
     "source_keys": [
       "acts-interpretation-act-1901",
       "banking-act-1959",
-      "biosecurity-act-2015",
       "commonwealth-electoral-act-1918",
       "commonwealth-of-australia-constitution-act",
       "competition-and-consumer-regulations-2010",
@@ -21,10 +20,11 @@
       "social-security-act-1991",
       "taxation-administration-act-1953"
     ],
-    "pending_segments": 8248
+    "pending_segments": 8140
   },
   "secondary": {
     "source_keys": [
+      "biosecurity-act-2015",
       "corporations-act-2001",
       "corporations-regulations-2001",
       "crimes-act-1914",
@@ -33,8 +33,8 @@
       "migration-act-1958",
       "migration-regulations-1994"
     ],
-    "pending_segments": 8165
+    "pending_segments": 8126
   },
   "limits": "First-pass pending segments only. Failures, retries and differing source complexity are excluded. Stop workers and transfer checkpoints before changing ownership.",
-  "estimate_sha256": "b3b9caf6056cebde710a152c113afc76feda29735537d04c6391f44efe377de8"
+  "estimate_sha256": "11da58ce3bd5df03034e5363c468f5aa41bd84fe25d56039d4de6dc4f435f799"
 }

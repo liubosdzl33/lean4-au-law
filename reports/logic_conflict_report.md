@@ -3550,3 +3550,13 @@ return and collection duties, and termination refunds. Section 60's exception
 to the service exclusion is an intended overlap. The
 [draft comparisons](acl_supplier_remedies_bindings.json) show discrepancies
 under supplied bindings. These findings concern the encoded scenarios.
+
+## Consumer Law connected contracts and manufacturers
+
+The [connected-contract and manufacturer model](../docs/CONSUMER_MANUFACTURER_REMEDIES.md)
+adds 16 checks for sections 265–266 and 270–276. The checks distinguish
+quality and description exclusions, warranty-request limits, indemnity
+routes, service-law limits and contractual exceptions. The
+[draft comparisons](acl_manufacturer_remedies_bindings.json) record
+discrepancies under explicit bindings. These checks do not establish the
+absence of other legal conflicts.

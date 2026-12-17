@@ -1,0 +1,240 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "271",
+  "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+  "provision_sha256": "92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "271(1)": {
+      "start": 54,
+      "end": 321,
+      "sha256": "044094904f69566c5d5896a84b267cfdb4653757cae16221a59129bc6d6d847e"
+    },
+    "271(2)": {
+      "start": 322,
+      "end": 850,
+      "sha256": "db98b65401222200e58f78c7fb5e3926a9365da988340bb6e6d239f40d4972e3"
+    },
+    "271(3)": {
+      "start": 851,
+      "end": 1321,
+      "sha256": "fae39b619f5a3342d0415118ef44f636afc9da6fa81a4b17d9032f4c1cb85304"
+    },
+    "271(4)": {
+      "start": 1322,
+      "end": 1658,
+      "sha256": "e7a80dd067f1712aacb5207a0a5ec4b53b1afc9797c5175811fea0895088957e"
+    },
+    "271(5)": {
+      "start": 1659,
+      "end": 1935,
+      "sha256": "9f97c05b3df2a4bd746d982878b367a1929dc0f5147b92cc50808df6b6e24506"
+    },
+    "271(6)": {
+      "start": 1936,
+      "end": 2585,
+      "sha256": "2a521818e5eb44600eecdb6b7bc9b46b2d73365051f6fe8c0edbece7ab408bcd"
+    },
+    "271(7)": {
+      "start": 2586,
+      "end": 2734,
+      "sha256": "8d67530a1f62890d3b93ff0cc0b64cb2827be3a0e18cbed4b58b4f850ad4da9c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_manufacturer_quality",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "quality_guarantee_applies",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "quality_guarantee_applies"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "review_note": "An affected person may seek manufacturer damages for failure of the section 54 guarantee applying to consumer goods.",
+      "passage_ids": [
+        "271(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_manufacturer_quality_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "only_other_person",
+        "only_independent_after_control",
+        "only_higher_price"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "only_other_person"
+          },
+          {
+            "var": "only_independent_after_control"
+          },
+          {
+            "var": "only_higher_price"
+          }
+        ]
+      },
+      "review_note": "Section 271(2) excludes subsection (1) when failure occurred only because of a listed cause. Other person excludes manufacturer agents and employees; higher price is relative to recommended or average retail price.",
+      "passage_ids": [
+        "271(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_manufacturer_description",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "description_supply_in_trade",
+        "manufacturer_description_authorised",
+        "guarantee_56_applies",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "description_supply_in_trade"
+          },
+          {
+            "var": "manufacturer_description_authorised"
+          },
+          {
+            "var": "guarantee_56_applies"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "review_note": "Section 271(3) requires supply by description in trade to a consumer, manufacturer application or consent, and failure of the applicable section 56 guarantee.",
+      "passage_ids": [
+        "271(3)"
+      ]
+    },
+    {
+      "id": "acl_rem_manufacturer_description_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "only_other_person",
+        "only_independent_after_control"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "only_other_person"
+          },
+          {
+            "var": "only_independent_after_control"
+          }
+        ]
+      },
+      "review_note": "Section 271(4) excludes the description route for the specified sole causes.",
+      "passage_ids": [
+        "271(4)"
+      ]
+    },
+    {
+      "id": "acl_rem_manufacturer_title",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "title_or_undisturbed_possession_applies",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "title_or_undisturbed_possession_applies"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "review_note": "Section 271(5) covers failures of applicable section 58 or 59(1) guarantees.",
+      "passage_ids": [
+        "271(5)"
+      ]
+    },
+    {
+      "id": "acl_rem_manufacturer_warranty_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "warranty_request_repair_or_replace",
+        "refused_or_failed",
+        "not_within_reasonable_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "warranty_request_repair_or_replace"
+          },
+          {
+            "or": [
+              {
+                "var": "refused_or_failed"
+              },
+              {
+                "var": "not_within_reasonable_time"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "After a qualifying express-warranty request, the reduction-in-value action requires refusal or failure, including failure within reasonable time.",
+      "passage_ids": [
+        "271(6)"
+      ]
+    },
+    {
+      "id": "acl_rem_manufacturer_warranty_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "warranty_request_repair_or_replace",
+        "refused_or_failed",
+        "not_within_reasonable_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "warranty_request_repair_or_replace"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "refused_or_failed"
+                },
+                {
+                  "var": "not_within_reasonable_time"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A qualifying request bars the section 272(1)(a) action until refusal or failure, including failure within reasonable time.",
+      "passage_ids": [
+        "271(6)"
+      ]
+    }
+  ]
+}

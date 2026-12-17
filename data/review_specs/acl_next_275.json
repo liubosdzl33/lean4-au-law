@@ -1,0 +1,42 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "275",
+  "provision_key": "v3:7b5f3f60710a64f296143c882f3db46e0316c8042ee3e179fbea5a22ecfafd85",
+  "provision_sha256": "9081da4720f02addca1cea0abdb48f9edaed866964e369a5b6e4134e6d69ff11",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "275": {
+      "start": 0,
+      "end": 519,
+      "sha256": "9081da4720f02addca1cea0abdb48f9edaed866964e369a5b6e4134e6d69ff11"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_state_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "service_guarantee_failed",
+        "state_or_territory_proper_law"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "service_guarantee_failed"
+          },
+          {
+            "var": "state_or_territory_proper_law"
+          }
+        ]
+      },
+      "review_note": "The proper State or Territory law applies to limit or preclude liability and recovery for service guarantee failure as it does for breach of a service contract term.",
+      "passage_ids": [
+        "275"
+      ]
+    }
+  ]
+}

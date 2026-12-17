@@ -1,0 +1,88 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "272",
+  "provision_key": "v3:7e6536a60cffa8cd9734e12c06e81907840ee643b5cad5efe12ec5fd2343e61b",
+  "provision_sha256": "b82d081771123d2fc6fc551846bd23710242a6890143f4ded91f8fc4678ebd3c",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "272(1)": {
+      "start": 75,
+      "end": 768,
+      "sha256": "165db1b7df5662e6dbab7f63226920975972c318e4647ffcc3fd6d4ee2f5d135"
+    },
+    "272(2)": {
+      "start": 769,
+      "end": 1009,
+      "sha256": "3c68dd0b6d1e0f4a86c929906004fd2226017302843e8689b33cace9187857fd"
+    },
+    "272(3)": {
+      "start": 1010,
+      "end": 1120,
+      "sha256": "9d10eaa3be0fccf6e27af66b7b59bc84cbc24ba298c556ed47b49293b8999ba5"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_manufacturer_reduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "failure_reduces_value"
+      ],
+      "formula": {
+        "var": "failure_reduces_value"
+      },
+      "review_note": "Reduction in value resulting from the failure is measured below the lower of the consumer price and average retail price at supply.",
+      "passage_ids": [
+        "272(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_manufacturer_loss",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "caused_by_failure",
+        "reasonably_foreseeable",
+        "reduction_in_value_loss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "caused_by_failure"
+          },
+          {
+            "var": "reasonably_foreseeable"
+          },
+          {
+            "not": {
+              "var": "reduction_in_value_loss"
+            }
+          }
+        ]
+      },
+      "review_note": "The consequential loss route excludes loss through reduction in value of the goods.",
+      "passage_ids": [
+        "272(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_manufacturer_inspection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inspection_and_return_cost"
+      ],
+      "formula": {
+        "var": "inspection_and_return_cost"
+      },
+      "review_note": "The cost of inspecting and returning goods to the manufacturer is taken to be reasonably foreseeable loss.",
+      "passage_ids": [
+        "272(2)"
+      ]
+    }
+  ]
+}

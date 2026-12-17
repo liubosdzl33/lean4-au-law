@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T02:11:07.268777+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "271",
+  "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 271 Action for damages against manufacturers of goods",
+  "extractor_version": 5,
+  "provision_sha256": "92436962c7663deb6e510e2fcd2e3fc2439d29bf8e7a0c963c667f488e39e7a1",
+  "focus": "6",
+  "focus_span": {
+    "start": 1936,
+    "end": 2586,
+    "sha256": "975b016a86cdd5d16858a789c1b6ce862c3498b22fbd69e6ec0a1e4d9f8eef68"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the effect of a qualifying express-warranty request on a manufacturer action.",
+  "usage": {
+    "elapsed_ms": 2089.49,
+    "prompt_sha256": "18f8a212babf40bc227efe6cd8e35ea3cdfc5aabb623f02fe1c8f46abf765ed3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 469,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 193,
+    "load_duration_ns": 137337846
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2089.49,
+        "prompt_sha256": "18f8a212babf40bc227efe6cd8e35ea3cdfc5aabb623f02fe1c8f46abf765ed3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 469,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 193,
+        "load_duration_ns": 137337846
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "manufacturer_action_affected",
+    "meaning": "true means the manufacturer has refused or failed to remedy the failure, or has failed to remedy the failure within a reasonable time",
+    "inputs": [
+      "notice_given",
+      "remedy_refused",
+      "remedy_failed",
+      "reasonable_time_expired"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "remedy_refused",
+          "value": true
+        },
+        {
+          "input": "remedy_failed",
+          "value": true
+        },
+        {
+          "input": "reasonable_time_expired",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the condition of the goods at the time of the failure",
+      "the nature of the express warranty",
+      "the intent of the manufacturer in providing the warranty"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "remedy_refused"
+      },
+      {
+        "var": "remedy_failed"
+      },
+      {
+        "var": "reasonable_time_expired"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2282,
+    "end": 2585,
+    "sha256": "61fdd5ced48b09a3144d75e75287fa9f145fffa03b80166d4a413c18a9b8f9fa"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,117 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "265",
+  "provision_key": "v3:2ce1d53d6fc1d465b46a8c8e7c00966f9222598766be0b8737846aab5d0d00f7",
+  "provision_sha256": "8308ab9e72413460f6f14cf906df0f7744a23aaa2d87dd3349296b5004894599",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "265(1)": {
+      "start": 95,
+      "end": 480,
+      "sha256": "31250135d8ddeb474c2ab69a64a9739b93f938fe4a71508461f3b03cc330b7b5"
+    },
+    "265(2)": {
+      "start": 481,
+      "end": 916,
+      "sha256": "7970a6befb4aae5a062ae458a0244afbc13bf9a0b5ba5b77df0be6b80bcb4636"
+    },
+    "265(3)": {
+      "start": 917,
+      "end": 1298,
+      "sha256": "54d9c621628ed8f3d7f2691b0e8d17c13cc00d2045cc013e6fd8d530a52e5f5c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_connected_services",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "valid_rejection",
+        "refund_required",
+        "connected_services_in_trade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_rejection"
+          },
+          {
+            "var": "refund_required"
+          },
+          {
+            "var": "connected_services_in_trade"
+          }
+        ]
+      },
+      "review_note": "A consumer may terminate connected services when goods are rejected under section 259, a refund is required under section 263(4)(a), and connected services are supplied in trade or commerce.",
+      "passage_ids": [
+        "265(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_connected_services_known",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "termination_known"
+      ],
+      "formula": {
+        "var": "termination_known"
+      },
+      "review_note": "Termination takes effect when made known by words or conduct.",
+      "passage_ids": [
+        "265(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_connected_services_indicated",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "communication_not_practicable",
+        "reasonable_indication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "communication_not_practicable"
+          },
+          {
+            "var": "reasonable_indication"
+          }
+        ]
+      },
+      "review_note": "If communication is not reasonably practicable, reasonable indication determines when termination takes effect.",
+      "passage_ids": [
+        "265(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_connected_services_refund",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "termination_effective",
+        "unconsumed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "termination_effective"
+          },
+          {
+            "var": "unconsumed"
+          }
+        ]
+      },
+      "review_note": "Refund of money and other consideration is limited to services not already consumed at termination.",
+      "passage_ids": [
+        "265(3)"
+      ]
+    }
+  ]
+}

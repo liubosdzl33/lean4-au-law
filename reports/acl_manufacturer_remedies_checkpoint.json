@@ -1,0 +1,75 @@
+{
+  "updated_at_utc": "2026-12-17T02:12:02.933806+00:00",
+  "jobs_sha256": "67b27844ee4b6c617377a9dcb2696aee33272af8a188706d08048c62fc70829e",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-next-265-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d9203fe7250d470c94ef5b257916b53847d3cc203f95f5873e8073704c2266cd"
+    },
+    {
+      "name": "acl-next-266",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d6c49cd4f9ca5ecf9eb498adfa06c1edc998386d5b79bd88ebe0b541f2356bfd"
+    },
+    {
+      "name": "acl-next-270-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/acl_manufacturer_remedies/acl-next-270-1.acl_manufacturer_remedies_checkpoint.67b27844ee4b.failure.json",
+      "failure_report_sha256": "a7ef36684ad405fd1baf3068ec0c6a57fd64953952645c94b77c148cf65f2c02"
+    },
+    {
+      "name": "acl-next-271-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/acl_manufacturer_remedies/acl-next-271-2.acl_manufacturer_remedies_checkpoint.67b27844ee4b.failure.json",
+      "failure_report_sha256": "70481ed95e386cdf8e71185637840384ca267017cd019569ad6b24731bf61581"
+    },
+    {
+      "name": "acl-next-271-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "20cdfa6bf59087916ef98525101459686e8f011e5626d6acd20c02e88df442fe"
+    },
+    {
+      "name": "acl-next-272-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4eb5aa75f020b5ccb94fbc5839f3a5d995da4afbe0797f414a3eab6097c18ce7"
+    },
+    {
+      "name": "acl-next-273",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8a55904d0beeec36dbacd3ac8b1dee0dab2dc216870469db198d0094033581de"
+    },
+    {
+      "name": "acl-next-274-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/acl_manufacturer_remedies/acl-next-274-2.acl_manufacturer_remedies_checkpoint.67b27844ee4b.failure.json",
+      "failure_report_sha256": "7cf8a95cefc947d757860ed9cd33497f38c0e35747be7800a67325ae601b1f75"
+    },
+    {
+      "name": "acl-next-274-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "510cd8e9c165bd283a122574b64399f5b273f014c4f5caeeca2af02c7f636e10"
+    },
+    {
+      "name": "acl-next-275",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/acl_manufacturer_remedies/acl-next-275.acl_manufacturer_remedies_checkpoint.67b27844ee4b.failure.json",
+      "failure_report_sha256": "29188f54f352115f6764ae2c34c60715a8af7bbb264eb5d975cc4c987d0b1438"
+    },
+    {
+      "name": "acl-next-276-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a5cab3695cefed1cc4e07891b0686a1bdeeefc5ed27acf02609e17b91be62a10"
+    },
+    {
+      "name": "acl-next-276-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ced946e7674bb56af7fb96359bb84e88135f537564c2e546075fdab33750f2ff"
+    }
+  ]
+}

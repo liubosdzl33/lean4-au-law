@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T02:11:11.373173+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "272",
+  "provision_key": "v3:7e6536a60cffa8cd9734e12c06e81907840ee643b5cad5efe12ec5fd2343e61b",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 2 — Action for damages against manufacturers of goods / section 272 Damages that may be recovered by action against manufacturers of goods",
+  "extractor_version": 5,
+  "provision_sha256": "b82d081771123d2fc6fc551846bd23710242a6890143f4ded91f8fc4678ebd3c",
+  "focus": "1",
+  "focus_span": {
+    "start": 75,
+    "end": 769,
+    "sha256": "02c2a72de7b3c5457fa134de16938f6c458d0f56bedc8c45d0973fec35796504"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the two kinds of damages recoverable against a manufacturer.",
+  "usage": {
+    "elapsed_ms": 2214.73,
+    "prompt_sha256": "48b0ea2d501a7d1514cba6f6f837dab1aa7950498445f6f343b69ef96656072f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 477,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 134362327
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2214.73,
+        "prompt_sha256": "48b0ea2d501a7d1514cba6f6f837dab1aa7950498445f6f343b69ef96656072f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 477,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 134362327
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "damages_recoverable",
+    "meaning": "true means the affected person is entitled to recover damages as specified in the subsection.",
+    "inputs": [
+      "price_paid",
+      "average_retail_price",
+      "reasonably_foreseeable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "price_paid",
+          "value": true
+        },
+        {
+          "input": "average_retail_price",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "reasonably_foreseeable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "the specific calculation of the lower price between price_paid and average_retail_price is not modeled",
+      "the determination of reasonably foreseeable loss or damage is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "price_paid"
+          },
+          {
+            "var": "average_retail_price"
+          }
+        ]
+      },
+      {
+        "var": "reasonably_foreseeable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 75,
+    "end": 768,
+    "sha256": "165db1b7df5662e6dbab7f63226920975972c318e4647ffcc3fd6d4ee2f5d135"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

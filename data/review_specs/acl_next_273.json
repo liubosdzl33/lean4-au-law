@@ -1,0 +1,45 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "273",
+  "provision_key": "v3:cc3253587363eb4f49148da6047e254e825bfbbbdae9d8fc2eeb1173a27c9be9",
+  "provision_sha256": "e3a3d145d98f7a6cc6e513f341aca1c341d566f9fc9b094832ec26731b129b82",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "273": {
+      "start": 0,
+      "end": 338,
+      "sha256": "e3a3d145d98f7a6cc6e513f341aca1c341d566f9fc9b094832ec26731b129b82"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_manufacturer_limit_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 3,
+      "unit": "years",
+      "review_note": "Section 273 gives three years after the day of first actual or reasonable awareness of the failure.",
+      "passage_ids": [
+        "273"
+      ]
+    },
+    {
+      "id": "acl_rem_manufacturer_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "within_three_years_after_awareness"
+      ],
+      "formula": {
+        "var": "within_three_years_after_awareness"
+      },
+      "review_note": "The period runs from the day the affected person first became aware or ought reasonably to have become aware of noncompliance.",
+      "passage_ids": [
+        "273"
+      ]
+    }
+  ]
+}

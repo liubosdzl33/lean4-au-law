@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "3d853a440165d117a9d696ca92a9a4898be51abbaab592c8bcfafc56f60f50ab",
+  "scenarios_sha256": "8ae802066869efd049a8c8f2f24f875501162fa190ec238e5722b021d20f56d6",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -12794,6 +12794,403 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "269",
           "sha256": "cff286b03991107bfbc852de73302aa71c7e7b0050e60b8f74243f48ce619800"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-connected-service-refund",
+      "interpretation": "Section 265 requires a refund for the rejected goods.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_connected_services",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "265",
+          "sha256": "9bf0eea397322cbffcba35c62df7946ef791c2624f2f5590834206baf55c8534"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-connected-service-time",
+      "interpretation": "Reasonable indication is the alternative timing route when communication is impracticable.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_connected_services_indicated",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "265",
+          "sha256": "557422789ae3744bb5b00663a4b650280366ca53f07fd8bfdf9132d3863c5a6b"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-connected-service-refund-limit",
+      "interpretation": "The connected-service refund covers only the unconsumed extent.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_connected_services_refund",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "265",
+          "sha256": "a9c248a9223a8c424351880bbdf61bc6310379266eed0b91628540ddb605e402"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-gift-defence",
+      "interpretation": "The gift recipient is subject to defences available against the consumer.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_gift_recipient",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "266",
+          "sha256": "2b6c4c10c202bc464b8bb85d594c9e988ad6ac25fcad531f5b521f0687a8f620"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-connected-return-collect",
+      "interpretation": "Significant specified cost shifts collection to the supplier.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_connected_collect",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "270",
+          "sha256": "d70d008519071be8ebf013d9c364e5733468f949629141995f79b42a9c25784b"
+        },
+        {
+          "id": "acl_rem_connected_return",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "270",
+          "sha256": "9277e9e580495e65df947924371bf47aec7ddcbca7b3e7925d2afb388b82c1f4"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-quality-exclusion",
+      "interpretation": "The section 271(2) sole-cause exclusions displace the quality action.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 28,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_manufacturer_quality",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "271",
+          "sha256": "e59d0daa4b0e1075b97bda99cfa5ac3cf5a854efc685cbc373c96faa96de5b4d"
+        },
+        {
+          "id": "acl_rem_manufacturer_quality_exclusion",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "271",
+          "sha256": "7d6cc202ee2761612076375cec2fc743a75bea73064b28f2c89e9d3e4f0ea4e8"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-description-exclusion",
+      "interpretation": "The section 271(4) sole-cause exclusions displace the description action.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 48,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_manufacturer_description",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "271",
+          "sha256": "d46227ae63745fd581d5d11d1e7907122a775ca0a452685850d51fdd5bcd3154"
+        },
+        {
+          "id": "acl_rem_manufacturer_description_exclusion",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "271",
+          "sha256": "f53b6b88e6ad99fad308661fb1d0c5b5725b748b0846beefeacd56542b4be283"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-higher-price-description",
+      "interpretation": "The higher-price exclusion is confined to the quality route.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 2,
+      "barred": 64,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "description_supply_in_trade": true,
+          "failed": true,
+          "guarantee_56_applies": true,
+          "manufacturer_description_authorised": true,
+          "only_higher_price": true,
+          "only_independent_after_control": false,
+          "only_other_person": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_manufacturer_description",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "271",
+          "sha256": "d46227ae63745fd581d5d11d1e7907122a775ca0a452685850d51fdd5bcd3154"
+        },
+        {
+          "id": "acl_rem_manufacturer_description_exclusion",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "271",
+          "sha256": "f53b6b88e6ad99fad308661fb1d0c5b5725b748b0846beefeacd56542b4be283"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-warranty-bar",
+      "interpretation": "Refusal or failure after a qualifying warranty request removes the reduction-action bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_manufacturer_warranty_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "271",
+          "sha256": "d556f12df5688d6aef306911e143f1fc5c432f64e8bbc0a09d62710db95afae4"
+        },
+        {
+          "id": "acl_rem_manufacturer_warranty_request",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "271",
+          "sha256": "db018687df99cb1aedcb9cdcdb63b98073a5d4c12bf5ebcca83969f47fa2bbec"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-warranty-not-requested",
+      "interpretation": "The bar requires a qualifying express-warranty request.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_manufacturer_warranty_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "271",
+          "sha256": "d556f12df5688d6aef306911e143f1fc5c432f64e8bbc0a09d62710db95afae4"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-loss-no-double-count",
+      "interpretation": "Section 272(1)(b) excludes loss through reduction in value.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_manufacturer_loss",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "272",
+          "sha256": "0994d012666cdb8dab143a78085b0c9ac837547ce3d85617f7cf501c49215781"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-indemnity-routes",
+      "interpretation": "The damages and additional cost indemnity routes can both apply.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 16,
+      "barred": 28,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "guarantee_54": false,
+          "guarantee_55_disclosed_to_manufacturer": false,
+          "guarantee_56_manufacturer_description": true,
+          "manufacturer_liable_271_same_loss": true,
+          "supplier_incurs_liability_costs": true,
+          "supplier_liable_259_4": true
+        },
+        {
+          "guarantee_54": false,
+          "guarantee_55_disclosed_to_manufacturer": true,
+          "guarantee_56_manufacturer_description": false,
+          "manufacturer_liable_271_same_loss": true,
+          "supplier_incurs_liability_costs": true,
+          "supplier_liable_259_4": true
+        },
+        {
+          "guarantee_54": false,
+          "guarantee_55_disclosed_to_manufacturer": true,
+          "guarantee_56_manufacturer_description": true,
+          "manufacturer_liable_271_same_loss": true,
+          "supplier_incurs_liability_costs": true,
+          "supplier_liable_259_4": true
+        },
+        {
+          "guarantee_54": true,
+          "guarantee_55_disclosed_to_manufacturer": false,
+          "guarantee_56_manufacturer_description": false,
+          "manufacturer_liable_271_same_loss": true,
+          "supplier_incurs_liability_costs": true,
+          "supplier_liable_259_4": true
+        },
+        {
+          "guarantee_54": true,
+          "guarantee_55_disclosed_to_manufacturer": false,
+          "guarantee_56_manufacturer_description": true,
+          "manufacturer_liable_271_same_loss": true,
+          "supplier_incurs_liability_costs": true,
+          "supplier_liable_259_4": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_indemnity_costs",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "274",
+          "sha256": "e06112b5d1ae7b5cd768d34cfb877ced3cc37d3df20a9e14935b42d863fb3c41"
+        },
+        {
+          "id": "acl_rem_indemnity_damage",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "274",
+          "sha256": "d8e062a22bcc4763cbd3b72bcf17f32015425aff5cde28f2870c91a1cda16eb7"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-indemnity-scope",
+      "interpretation": "The section 274(1) indemnity requires manufacturer liability for the same loss.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_indemnity_damage",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "274",
+          "sha256": "d8e062a22bcc4763cbd3b72bcf17f32015425aff5cde28f2870c91a1cda16eb7"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-contract-exception",
+      "interpretation": "Section 276 does not apply to a term referred to in section 276A(4).",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_contract_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "276",
+          "sha256": "689696402a94465c97ddb4e59273fe26065c0884e72e15f86687f8ebbdd6e8b5"
+        },
+        {
+          "id": "acl_rem_contract_void",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "276",
+          "sha256": "041d4f661a180728720db605bccc051115f5a01c9c662288c1e7ddc92b5c52b8"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-contract-application",
+      "interpretation": "Exclusion of application requires express exclusion or inconsistency.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_term_application",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "276",
+          "sha256": "840ae16da87e4abd4497ef175b363a6b4e867b2642e7bbca6a4d4206165bf593"
+        }
+      ]
+    },
+    {
+      "id": "acl-next-service-state-law",
+      "interpretation": "Section 275 requires State or Territory law to be the proper law of the contract.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_rem_state_limit",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "275",
+          "sha256": "47be3816e584c398f54204f5ee3084cf68c1957dc954d6f53cc438a4c365c3be"
         }
       ]
     }

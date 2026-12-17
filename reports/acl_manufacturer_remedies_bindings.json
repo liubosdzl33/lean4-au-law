@@ -1,0 +1,462 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-265-1.json",
+      "candidate_sha256": "d9203fe7250d470c94ef5b257916b53847d3cc203f95f5873e8073704c2266cd",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:2ce1d53d6fc1d465b46a8c8e7c00966f9222598766be0b8737846aab5d0d00f7",
+      "reviewed_rule": "acl_rem_connected_services",
+      "reviewed_formula_sha256": "fa3a29f4fbe62696ed08f8c626b4c8c7794ec93d1bdd43f1c0513a376d5ae6e8",
+      "assumptions": "Assume notice is a valid section 259 rejection and the connected services are supplied in trade or commerce.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-266.json",
+      "candidate_sha256": "d6c49cd4f9ca5ecf9eb498adfa06c1edc998386d5b79bd88ebe0b541f2356bfd",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:c9c27fa9275f1acc5461c94564c038e3eb837766f87111789272313d5b1e2f09",
+      "reviewed_rule": "acl_rem_gift_recipient",
+      "reviewed_formula_sha256": "6fbad7de2807a0db160f905d6c09ed40321fa6e72ad2770143eb1e80a1b5a971",
+      "assumptions": "The draft omits the defence condition. The comparison concerns the gift-recipient gateway, with hypothetical rights considered separately.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "acquired": true,
+            "gift": true,
+            "noDefence": false
+          },
+          "candidate_inputs": {
+            "gift_given": true,
+            "consumer_acquired": true
+          },
+          "reviewed_inputs": {
+            "consumer_acquired_goods": true,
+            "gifted_to_other": true,
+            "no_available_supplier_defence": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-271-6.json",
+      "candidate_sha256": "20cdfa6bf59087916ef98525101459686e8f011e5626d6acd20c02e88df442fe",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "reviewed_rule": "acl_rem_manufacturer_warranty_request",
+      "reviewed_formula_sha256": "b7948de1ebf945d424bea701f93dc0ccc9d29ef2cf72101ceb51bbabf9c92130",
+      "assumptions": "Assume notice is a qualifying express-warranty request. Refusal, failure and failure within reasonable time are alternative grounds.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "failed": false,
+            "late": false,
+            "refused": true,
+            "request": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "remedy_refused": true,
+            "remedy_failed": false,
+            "reasonable_time_expired": false
+          },
+          "reviewed_inputs": {
+            "warranty_request_repair_or_replace": true,
+            "refused_or_failed": true,
+            "not_within_reasonable_time": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": false,
+            "late": true,
+            "refused": false,
+            "request": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "remedy_refused": false,
+            "remedy_failed": false,
+            "reasonable_time_expired": true
+          },
+          "reviewed_inputs": {
+            "warranty_request_repair_or_replace": true,
+            "refused_or_failed": false,
+            "not_within_reasonable_time": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": false,
+            "late": true,
+            "refused": true,
+            "request": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "remedy_refused": true,
+            "remedy_failed": false,
+            "reasonable_time_expired": true
+          },
+          "reviewed_inputs": {
+            "warranty_request_repair_or_replace": true,
+            "refused_or_failed": true,
+            "not_within_reasonable_time": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "late": false,
+            "refused": false,
+            "request": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "remedy_refused": false,
+            "remedy_failed": true,
+            "reasonable_time_expired": false
+          },
+          "reviewed_inputs": {
+            "warranty_request_repair_or_replace": true,
+            "refused_or_failed": true,
+            "not_within_reasonable_time": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "late": false,
+            "refused": true,
+            "request": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "remedy_refused": true,
+            "remedy_failed": true,
+            "reasonable_time_expired": false
+          },
+          "reviewed_inputs": {
+            "warranty_request_repair_or_replace": true,
+            "refused_or_failed": true,
+            "not_within_reasonable_time": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "late": true,
+            "refused": false,
+            "request": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "remedy_refused": false,
+            "remedy_failed": true,
+            "reasonable_time_expired": true
+          },
+          "reviewed_inputs": {
+            "warranty_request_repair_or_replace": true,
+            "refused_or_failed": true,
+            "not_within_reasonable_time": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-273.json",
+      "candidate_sha256": "8a55904d0beeec36dbacd3ac8b1dee0dab2dc216870469db198d0094033581de",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:cc3253587363eb4f49148da6047e254e825bfbbbdae9d8fc2eeb1173a27c9be9",
+      "reviewed_rule": "acl_rem_manufacturer_time",
+      "reviewed_formula_sha256": "6bbf7148d6686f08f508c182da61fc25300d9ef4911195f00c82a768a81d39ad",
+      "assumptions": "Assume expired means the statutory three-year period has elapsed since first actual or reasonable awareness. Notice is not a section 273 condition.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "expired": false,
+            "notice": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "time_elapsed": false
+          },
+          "reviewed_inputs": {
+            "within_three_years_after_awareness": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "expired": true,
+            "notice": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "time_elapsed": true
+          },
+          "reviewed_inputs": {
+            "within_three_years_after_awareness": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-276-1.json",
+      "candidate_sha256": "a5cab3695cefed1cc4e07891b0686a1bdeeefc5ed27acf02609e17b91be62a10",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:80c9ea569e73d6f1e8033897ede030a59c4000a27f344c99ec291ee7555b8813",
+      "reviewed_rule": "acl_rem_contract_void",
+      "reviewed_formula_sha256": "93bf3ed7d5557ff687e74c9d951ca985175a2e57aa02a1f21f89f11f68a1546d",
+      "assumptions": "Assume a contract term outside section 276A(4), with each flag denoting a relevant exclusion, restriction or modification. Application exclusions must satisfy section 276(2).",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "liability": false,
+            "part": false,
+            "right": true
+          },
+          "candidate_inputs": {
+            "term_excludes_part": false,
+            "term_restricts_right": true,
+            "term_modifies_liability": false
+          },
+          "reviewed_inputs": {
+            "contract_term": true,
+            "purports_or_effect_exclusion_part": false,
+            "purports_or_effect_right": true,
+            "purports_or_effect_liability": false,
+            "section_276a_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "part": true,
+            "right": false
+          },
+          "candidate_inputs": {
+            "term_excludes_part": true,
+            "term_restricts_right": false,
+            "term_modifies_liability": false
+          },
+          "reviewed_inputs": {
+            "contract_term": true,
+            "purports_or_effect_exclusion_part": true,
+            "purports_or_effect_right": false,
+            "purports_or_effect_liability": false,
+            "section_276a_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "part": true,
+            "right": true
+          },
+          "candidate_inputs": {
+            "term_excludes_part": true,
+            "term_restricts_right": true,
+            "term_modifies_liability": false
+          },
+          "reviewed_inputs": {
+            "contract_term": true,
+            "purports_or_effect_exclusion_part": true,
+            "purports_or_effect_right": true,
+            "purports_or_effect_liability": false,
+            "section_276a_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": true,
+            "part": false,
+            "right": false
+          },
+          "candidate_inputs": {
+            "term_excludes_part": false,
+            "term_restricts_right": false,
+            "term_modifies_liability": true
+          },
+          "reviewed_inputs": {
+            "contract_term": true,
+            "purports_or_effect_exclusion_part": false,
+            "purports_or_effect_right": false,
+            "purports_or_effect_liability": true,
+            "section_276a_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": true,
+            "part": false,
+            "right": true
+          },
+          "candidate_inputs": {
+            "term_excludes_part": false,
+            "term_restricts_right": true,
+            "term_modifies_liability": true
+          },
+          "reviewed_inputs": {
+            "contract_term": true,
+            "purports_or_effect_exclusion_part": false,
+            "purports_or_effect_right": true,
+            "purports_or_effect_liability": true,
+            "section_276a_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": true,
+            "part": true,
+            "right": false
+          },
+          "candidate_inputs": {
+            "term_excludes_part": true,
+            "term_restricts_right": false,
+            "term_modifies_liability": true
+          },
+          "reviewed_inputs": {
+            "contract_term": true,
+            "purports_or_effect_exclusion_part": true,
+            "purports_or_effect_right": false,
+            "purports_or_effect_liability": true,
+            "section_276a_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-276-3.json",
+      "candidate_sha256": "ced946e7674bb56af7fb96359bb84e88135f537564c2e546075fdab33750f2ff",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:80c9ea569e73d6f1e8033897ede030a59c4000a27f344c99ec291ee7555b8813",
+      "reviewed_rule": "acl_rem_contract_exception",
+      "reviewed_formula_sha256": "4f109becfcde3f1887822e065fead4d589ae56f8a9e1019184d270963a5ef609",
+      "assumptions": "Compare the exception trigger only. Section 276A(4) classification is supplied.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies_retry/retry-acl-next-270-1-0.json",
+      "candidate_sha256": "5053edb069923f0123475ae6bca941141c0389417bf5335d6609e551270742ce",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:2a208abe03b2f70b91fe4216cf34c21054e4111ca732c375241873463aac18f7",
+      "reviewed_rule": "acl_rem_connected_goods",
+      "reviewed_formula_sha256": "ef1ac5babbf6efa23362d6573e27539dc74d01d1692571671f9e0f0c03a0097d",
+      "assumptions": "Assume effective termination under section 267. The draft omits the connected goods and trade conditions.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "connected": false,
+            "terminated": true
+          },
+          "candidate_inputs": {
+            "termination_effective": true
+          },
+          "reviewed_inputs": {
+            "services_terminated_under_267": true,
+            "connected_goods_in_trade": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies_retry/retry-acl-next-271-2-2.json",
+      "candidate_sha256": "cfbe0c6f5960ccc9b467a7c41ddbed9346d5c1b71d1b1f47a29aa42e25402618",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "reviewed_rule": "acl_rem_manufacturer_quality_exclusion",
+      "reviewed_formula_sha256": "2be77f70b3789d07989de39ed51b2dd9cd41c78983da51c879ea90c79f249ef6",
+      "assumptions": "Restrict to the third-party route. Assume the cause is sole and the person is outside the manufacturer, its employees and agents.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies_retry/retry-acl-next-271-2-3.json",
+      "candidate_sha256": "1e55a099b9d66388dcc3cba4dddf0173cedd2f4fb80f143bba15e13e0e4e7328",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "reviewed_rule": "acl_rem_manufacturer_quality_exclusion",
+      "reviewed_formula_sha256": "2be77f70b3789d07989de39ed51b2dd9cd41c78983da51c879ea90c79f249ef6",
+      "assumptions": "Restrict to the independent cause route. Assume the independent cause is the sole cause and the event occurred after goods left manufacturer control.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "2d2982d3c4e2a4b633c8654a2f893de964fa34833e70435e7dc45f6b72bfb7b5"
+}

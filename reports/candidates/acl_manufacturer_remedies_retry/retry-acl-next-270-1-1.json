@@ -1,0 +1,130 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T02:13:00.268128+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "270",
+  "provision_key": "v3:2a208abe03b2f70b91fe4216cf34c21054e4111ca732c375241873463aac18f7",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 270 Termination of contracts for the supply of goods that are connected with terminated services",
+  "extractor_version": 5,
+  "provision_sha256": "73bae582f46af06dae777eb9a081635cf79fd304cc0b087edc602b20e22e4227",
+  "focus": "1(d)",
+  "focus_span": {
+    "start": 439,
+    "end": 868,
+    "sha256": "971ceb63b4c9be4338b19a3ebcc27635cf1dc9162c1c83f18d4fc838cd927365"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify return and significant-cost exceptions for connected goods.",
+  "usage": {
+    "elapsed_ms": 2823.89,
+    "prompt_sha256": "2f0050a5817f4126f19716a0bc1a06de21ede9e34e7dfcc314383ae046b8de46",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 419,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 229,
+    "load_duration_ns": 130627366
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2823.89,
+        "prompt_sha256": "2f0050a5817f4126f19716a0bc1a06de21ede9e34e7dfcc314383ae046b8de46",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 419,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 229,
+        "load_duration_ns": 130627366
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "return_and_significant_cost_exceptions",
+    "meaning": "true means the consumer is exempt from returning goods under subsection 1(d) due to return conditions or significant cost",
+    "inputs": [
+      "goods_returned",
+      "goods_retrieved",
+      "return_without_significant_cost",
+      "size_or_height_issue",
+      "method_of_attachment_issue"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "goods_returned",
+          "value": true
+        },
+        {
+          "input": "goods_retrieved",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "return_without_significant_cost",
+          "value": false
+        },
+        {
+          "input": "size_or_height_issue",
+          "value": true
+        },
+        {
+          "input": "method_of_attachment_issue",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the nature of the failure to comply with the guarantee",
+      "does not model the specific guarantee referenced in the rejection"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "goods_returned"
+          },
+          {
+            "var": "goods_retrieved"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "return_without_significant_cost"
+            }
+          },
+          {
+            "var": "size_or_height_issue"
+          },
+          {
+            "var": "method_of_attachment_issue"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 439,
+    "end": 867,
+    "sha256": "233d9f974fb143a37f45b4548985f243dc45a404232391961c17cb28ab34b50f"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

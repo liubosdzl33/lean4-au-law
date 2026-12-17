@@ -1,0 +1,131 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T02:10:16.448087+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "266",
+  "provision_key": "v3:c9c27fa9275f1acc5461c94564c038e3eb837766f87111789272313d5b1e2f09",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 266 Rights of gift recipients",
+  "extractor_version": 5,
+  "provision_sha256": "21771fe034ecf6e267e55831d8ce1011912b76b139e476aff67822259aa9890f",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 495,
+    "sha256": "21771fe034ecf6e267e55831d8ce1011912b76b139e476aff67822259aa9890f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the rights and limits of gift recipients.",
+  "usage": {
+    "elapsed_ms": 1702.05,
+    "prompt_sha256": "e5901259a7fcdeb07f507f8552126cb45475009d422e325b730ec7f97e17ad17",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 643,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 164,
+    "load_duration_ns": 130976084
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3534.26,
+        "prompt_sha256": "476a8c4167a307454dd2a5413f8640be0edf31dbd602e0b809837d987282b3f8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 420,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 235,
+        "load_duration_ns": 129779185
+      },
+      "validation_error": "input does not affect the predicate: supplier_defense_available"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1702.05,
+        "prompt_sha256": "e5901259a7fcdeb07f507f8552126cb45475009d422e325b730ec7f97e17ad17",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 643,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 130976084
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gift_recipient_rights",
+    "meaning": "true means the gift recipient may exercise rights or remedies under this Subdivision as if they had acquired the goods directly from the supplier",
+    "inputs": [
+      "gift_given",
+      "consumer_acquired"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "gift_given",
+          "value": true
+        },
+        {
+          "input": "consumer_acquired",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "gift_given",
+          "value": true
+        },
+        {
+          "input": "consumer_acquired",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4",
+    "limitations": [
+      "does not model the specific defenses available to the supplier",
+      "does not model the exact rights or remedies available under this Subdivision",
+      "does not model the conditions under which the supplier may raise a defense"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "gift_given"
+          },
+          {
+            "var": "consumer_acquired"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "gift_given"
+          },
+          {
+            "var": "consumer_acquired"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 227,
+    "end": 495,
+    "sha256": "842291f76d642b4ea3ad95ea590157b8d61aafb1880dc36fe058093036879d9f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

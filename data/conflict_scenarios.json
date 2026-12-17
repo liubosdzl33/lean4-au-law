@@ -20968,6 +20968,624 @@
       },
       "expect": "disjoint",
       "interpretation": "The termination refund covers the unconsumed extent of services."
+    },
+    {
+      "id": "acl-next-connected-service-refund",
+      "variables": [
+        "connected_services_in_trade",
+        "refund_required",
+        "valid_rejection"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_connected_services",
+          "inputs": {
+            "valid_rejection": {
+              "var": "valid_rejection"
+            },
+            "refund_required": {
+              "var": "refund_required"
+            },
+            "connected_services_in_trade": {
+              "var": "connected_services_in_trade"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "refund_required"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 265 requires a refund for the rejected goods."
+    },
+    {
+      "id": "acl-next-connected-service-time",
+      "variables": [
+        "communication_not_practicable",
+        "reasonable_indication"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_connected_services_indicated",
+          "inputs": {
+            "communication_not_practicable": {
+              "var": "communication_not_practicable"
+            },
+            "reasonable_indication": {
+              "var": "reasonable_indication"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "communication_not_practicable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Reasonable indication is the alternative timing route when communication is impracticable."
+    },
+    {
+      "id": "acl-next-connected-service-refund-limit",
+      "variables": [
+        "termination_effective",
+        "unconsumed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_connected_services_refund",
+          "inputs": {
+            "termination_effective": {
+              "var": "termination_effective"
+            },
+            "unconsumed": {
+              "var": "unconsumed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "unconsumed"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The connected-service refund covers only the unconsumed extent."
+    },
+    {
+      "id": "acl-next-gift-defence",
+      "variables": [
+        "consumer_acquired_goods",
+        "gifted_to_other",
+        "no_available_supplier_defence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_gift_recipient",
+          "inputs": {
+            "consumer_acquired_goods": {
+              "var": "consumer_acquired_goods"
+            },
+            "gifted_to_other": {
+              "var": "gifted_to_other"
+            },
+            "no_available_supplier_defence": {
+              "var": "no_available_supplier_defence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "no_available_supplier_defence"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The gift recipient is subject to defences available against the consumer."
+    },
+    {
+      "id": "acl-next-connected-return-collect",
+      "variables": [
+        "already_returned",
+        "connected_goods",
+        "significant_specified_cost"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_connected_return",
+          "inputs": {
+            "connected_goods": {
+              "var": "connected_goods"
+            },
+            "already_returned": {
+              "var": "already_returned"
+            },
+            "significant_specified_cost": {
+              "var": "significant_specified_cost"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_connected_collect",
+          "inputs": {
+            "connected_goods": {
+              "var": "connected_goods"
+            },
+            "significant_specified_cost": {
+              "var": "significant_specified_cost"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Significant specified cost shifts collection to the supplier."
+    },
+    {
+      "id": "acl-next-quality-exclusion",
+      "variables": [
+        "failed",
+        "only_higher_price",
+        "only_independent_after_control",
+        "only_other_person",
+        "quality_guarantee_applies"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_rem_manufacturer_quality",
+              "inputs": {
+                "quality_guarantee_applies": {
+                  "var": "quality_guarantee_applies"
+                },
+                "failed": {
+                  "var": "failed"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "acl_rem_manufacturer_quality_exclusion",
+                "inputs": {
+                  "only_other_person": {
+                    "var": "only_other_person"
+                  },
+                  "only_independent_after_control": {
+                    "var": "only_independent_after_control"
+                  },
+                  "only_higher_price": {
+                    "var": "only_higher_price"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_manufacturer_quality_exclusion",
+          "inputs": {
+            "only_other_person": {
+              "var": "only_other_person"
+            },
+            "only_independent_after_control": {
+              "var": "only_independent_after_control"
+            },
+            "only_higher_price": {
+              "var": "only_higher_price"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 271(2) sole-cause exclusions displace the quality action."
+    },
+    {
+      "id": "acl-next-description-exclusion",
+      "variables": [
+        "description_supply_in_trade",
+        "failed",
+        "guarantee_56_applies",
+        "manufacturer_description_authorised",
+        "only_independent_after_control",
+        "only_other_person"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_rem_manufacturer_description",
+              "inputs": {
+                "description_supply_in_trade": {
+                  "var": "description_supply_in_trade"
+                },
+                "manufacturer_description_authorised": {
+                  "var": "manufacturer_description_authorised"
+                },
+                "guarantee_56_applies": {
+                  "var": "guarantee_56_applies"
+                },
+                "failed": {
+                  "var": "failed"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "acl_rem_manufacturer_description_exclusion",
+                "inputs": {
+                  "only_other_person": {
+                    "var": "only_other_person"
+                  },
+                  "only_independent_after_control": {
+                    "var": "only_independent_after_control"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_manufacturer_description_exclusion",
+          "inputs": {
+            "only_other_person": {
+              "var": "only_other_person"
+            },
+            "only_independent_after_control": {
+              "var": "only_independent_after_control"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 271(4) sole-cause exclusions displace the description action."
+    },
+    {
+      "id": "acl-next-higher-price-description",
+      "variables": [
+        "description_supply_in_trade",
+        "failed",
+        "guarantee_56_applies",
+        "manufacturer_description_authorised",
+        "only_higher_price",
+        "only_independent_after_control",
+        "only_other_person"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_rem_manufacturer_description",
+              "inputs": {
+                "description_supply_in_trade": {
+                  "var": "description_supply_in_trade"
+                },
+                "manufacturer_description_authorised": {
+                  "var": "manufacturer_description_authorised"
+                },
+                "guarantee_56_applies": {
+                  "var": "guarantee_56_applies"
+                },
+                "failed": {
+                  "var": "failed"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "acl_rem_manufacturer_description_exclusion",
+                "inputs": {
+                  "only_other_person": {
+                    "var": "only_other_person"
+                  },
+                  "only_independent_after_control": {
+                    "var": "only_independent_after_control"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "only_higher_price"
+      },
+      "expect": "overlap",
+      "interpretation": "The higher-price exclusion is confined to the quality route."
+    },
+    {
+      "id": "acl-next-warranty-bar",
+      "variables": [
+        "not_within_reasonable_time",
+        "refused_or_failed",
+        "warranty_request_repair_or_replace"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_manufacturer_warranty_request",
+          "inputs": {
+            "warranty_request_repair_or_replace": {
+              "var": "warranty_request_repair_or_replace"
+            },
+            "refused_or_failed": {
+              "var": "refused_or_failed"
+            },
+            "not_within_reasonable_time": {
+              "var": "not_within_reasonable_time"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_manufacturer_warranty_bar",
+          "inputs": {
+            "warranty_request_repair_or_replace": {
+              "var": "warranty_request_repair_or_replace"
+            },
+            "refused_or_failed": {
+              "var": "refused_or_failed"
+            },
+            "not_within_reasonable_time": {
+              "var": "not_within_reasonable_time"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Refusal or failure after a qualifying warranty request removes the reduction-action bar."
+    },
+    {
+      "id": "acl-next-warranty-not-requested",
+      "variables": [
+        "not_within_reasonable_time",
+        "refused_or_failed",
+        "warranty_request_repair_or_replace"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_manufacturer_warranty_bar",
+          "inputs": {
+            "warranty_request_repair_or_replace": {
+              "var": "warranty_request_repair_or_replace"
+            },
+            "refused_or_failed": {
+              "var": "refused_or_failed"
+            },
+            "not_within_reasonable_time": {
+              "var": "not_within_reasonable_time"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "warranty_request_repair_or_replace"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The bar requires a qualifying express-warranty request."
+    },
+    {
+      "id": "acl-next-loss-no-double-count",
+      "variables": [
+        "caused_by_failure",
+        "reasonably_foreseeable",
+        "reduction_in_value_loss"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_manufacturer_loss",
+          "inputs": {
+            "caused_by_failure": {
+              "var": "caused_by_failure"
+            },
+            "reasonably_foreseeable": {
+              "var": "reasonably_foreseeable"
+            },
+            "reduction_in_value_loss": {
+              "var": "reduction_in_value_loss"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "reduction_in_value_loss"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 272(1)(b) excludes loss through reduction in value."
+    },
+    {
+      "id": "acl-next-indemnity-routes",
+      "variables": [
+        "guarantee_54",
+        "guarantee_55_disclosed_to_manufacturer",
+        "guarantee_56_manufacturer_description",
+        "manufacturer_liable_271_same_loss",
+        "supplier_incurs_liability_costs",
+        "supplier_liable_259_4"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_indemnity_damage",
+          "inputs": {
+            "supplier_liable_259_4": {
+              "var": "supplier_liable_259_4"
+            },
+            "manufacturer_liable_271_same_loss": {
+              "var": "manufacturer_liable_271_same_loss"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_indemnity_costs",
+          "inputs": {
+            "supplier_incurs_liability_costs": {
+              "var": "supplier_incurs_liability_costs"
+            },
+            "guarantee_54": {
+              "var": "guarantee_54"
+            },
+            "guarantee_55_disclosed_to_manufacturer": {
+              "var": "guarantee_55_disclosed_to_manufacturer"
+            },
+            "guarantee_56_manufacturer_description": {
+              "var": "guarantee_56_manufacturer_description"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The damages and additional cost indemnity routes can both apply."
+    },
+    {
+      "id": "acl-next-indemnity-scope",
+      "variables": [
+        "manufacturer_liable_271_same_loss",
+        "supplier_liable_259_4"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_indemnity_damage",
+          "inputs": {
+            "supplier_liable_259_4": {
+              "var": "supplier_liable_259_4"
+            },
+            "manufacturer_liable_271_same_loss": {
+              "var": "manufacturer_liable_271_same_loss"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "manufacturer_liable_271_same_loss"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 274(1) indemnity requires manufacturer liability for the same loss."
+    },
+    {
+      "id": "acl-next-contract-exception",
+      "variables": [
+        "contract_term",
+        "purports_or_effect_exclusion_part",
+        "purports_or_effect_liability",
+        "purports_or_effect_right",
+        "section_276a_exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_contract_void",
+          "inputs": {
+            "contract_term": {
+              "var": "contract_term"
+            },
+            "purports_or_effect_exclusion_part": {
+              "var": "purports_or_effect_exclusion_part"
+            },
+            "purports_or_effect_right": {
+              "var": "purports_or_effect_right"
+            },
+            "purports_or_effect_liability": {
+              "var": "purports_or_effect_liability"
+            },
+            "section_276a_exception": {
+              "var": "section_276a_exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_rem_contract_exception",
+          "inputs": {
+            "term_referred_to_276a_4": {
+              "var": "section_276a_exception"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 276 does not apply to a term referred to in section 276A(4)."
+    },
+    {
+      "id": "acl-next-contract-application",
+      "variables": [
+        "express",
+        "inconsistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_term_application",
+          "inputs": {
+            "express": {
+              "var": "express"
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "express"
+            }
+          },
+          {
+            "not": {
+              "var": "inconsistent"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Exclusion of application requires express exclusion or inconsistency."
+    },
+    {
+      "id": "acl-next-service-state-law",
+      "variables": [
+        "service_guarantee_failed",
+        "state_or_territory_proper_law"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_rem_state_limit",
+          "inputs": {
+            "service_guarantee_failed": {
+              "var": "service_guarantee_failed"
+            },
+            "state_or_territory_proper_law": {
+              "var": "state_or_territory_proper_law"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "state_or_territory_proper_law"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 275 requires State or Territory law to be the proper law of the contract."
     }
   ]
 }

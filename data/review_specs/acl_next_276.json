@@ -1,0 +1,108 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "276",
+  "provision_key": "v3:80c9ea569e73d6f1e8033897ede030a59c4000a27f344c99ec291ee7555b8813",
+  "provision_sha256": "3ae12558807de5425c0eb4b177d011fd4054e4d73c22d44b3d25ba0f282e1aa4",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "276(1)": {
+      "start": 50,
+      "end": 625,
+      "sha256": "3f53dd6401eb23a6de2578ad3b240c9f122e9e3f70d863c225b9316a35dba6ec"
+    },
+    "276(2)": {
+      "start": 626,
+      "end": 846,
+      "sha256": "4ec1d6f9fdfc6e4c1c59194464c7bf7e1d29e8aa487afd1703435dd7e0c3dd4e"
+    },
+    "276(3)": {
+      "start": 847,
+      "end": 949,
+      "sha256": "7b233523dd35eb9c28184bbfd67fe07b634f4373d1701a5cb8cc981bf23ba043"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_contract_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "contract_term",
+        "purports_or_effect_exclusion_part",
+        "purports_or_effect_right",
+        "purports_or_effect_liability",
+        "section_276a_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contract_term"
+          },
+          {
+            "or": [
+              {
+                "var": "purports_or_effect_exclusion_part"
+              },
+              {
+                "var": "purports_or_effect_right"
+              },
+              {
+                "var": "purports_or_effect_liability"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "section_276a_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "A term is void to the extent it excludes, restricts or modifies Part 5-4, rights or relevant liability, subject to section 276(3).",
+      "passage_ids": [
+        "276(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_term_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "express",
+        "inconsistent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "express"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "review_note": "For application of a provision of the Part, exclusion requires express exclusion or inconsistency.",
+      "passage_ids": [
+        "276(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_contract_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "term_referred_to_276a_4"
+      ],
+      "formula": {
+        "var": "term_referred_to_276a_4"
+      },
+      "review_note": "Section 276 does not apply to the contract term referred to in section 276A(4).",
+      "passage_ids": [
+        "276(3)"
+      ]
+    }
+  ]
+}

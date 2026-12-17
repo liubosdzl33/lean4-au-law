@@ -1,0 +1,257 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-265-1.json",
+      "reviewed_rule": "acl_rem_connected_services",
+      "variables": [
+        "connected",
+        "notice",
+        "refund"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "refund_required": {
+          "var": "refund"
+        },
+        "services_connected": {
+          "var": "connected"
+        }
+      },
+      "reviewed_bindings": {
+        "valid_rejection": {
+          "var": "notice"
+        },
+        "refund_required": {
+          "var": "refund"
+        },
+        "connected_services_in_trade": {
+          "var": "connected"
+        }
+      },
+      "assumptions": "Assume notice is a valid section 259 rejection and the connected services are supplied in trade or commerce."
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-266.json",
+      "reviewed_rule": "acl_rem_gift_recipient",
+      "variables": [
+        "acquired",
+        "gift",
+        "noDefence"
+      ],
+      "candidate_bindings": {
+        "gift_given": {
+          "var": "gift"
+        },
+        "consumer_acquired": {
+          "var": "acquired"
+        }
+      },
+      "reviewed_bindings": {
+        "consumer_acquired_goods": {
+          "var": "acquired"
+        },
+        "gifted_to_other": {
+          "var": "gift"
+        },
+        "no_available_supplier_defence": {
+          "var": "noDefence"
+        }
+      },
+      "assumptions": "The draft omits the defence condition. The comparison concerns the gift-recipient gateway, with hypothetical rights considered separately."
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-271-6.json",
+      "reviewed_rule": "acl_rem_manufacturer_warranty_request",
+      "variables": [
+        "failed",
+        "late",
+        "refused",
+        "request"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "request"
+        },
+        "remedy_refused": {
+          "var": "refused"
+        },
+        "remedy_failed": {
+          "var": "failed"
+        },
+        "reasonable_time_expired": {
+          "var": "late"
+        }
+      },
+      "reviewed_bindings": {
+        "warranty_request_repair_or_replace": {
+          "var": "request"
+        },
+        "refused_or_failed": {
+          "or": [
+            {
+              "var": "refused"
+            },
+            {
+              "var": "failed"
+            }
+          ]
+        },
+        "not_within_reasonable_time": {
+          "var": "late"
+        }
+      },
+      "assumptions": "Assume notice is a qualifying express-warranty request. Refusal, failure and failure within reasonable time are alternative grounds."
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-273.json",
+      "reviewed_rule": "acl_rem_manufacturer_time",
+      "variables": [
+        "expired",
+        "notice"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "time_elapsed": {
+          "var": "expired"
+        }
+      },
+      "reviewed_bindings": {
+        "within_three_years_after_awareness": {
+          "not": {
+            "var": "expired"
+          }
+        }
+      },
+      "assumptions": "Assume expired means the statutory three-year period has elapsed since first actual or reasonable awareness. Notice is not a section 273 condition."
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-276-1.json",
+      "reviewed_rule": "acl_rem_contract_void",
+      "variables": [
+        "liability",
+        "part",
+        "right"
+      ],
+      "candidate_bindings": {
+        "term_excludes_part": {
+          "var": "part"
+        },
+        "term_restricts_right": {
+          "var": "right"
+        },
+        "term_modifies_liability": {
+          "var": "liability"
+        }
+      },
+      "reviewed_bindings": {
+        "contract_term": true,
+        "purports_or_effect_exclusion_part": {
+          "var": "part"
+        },
+        "purports_or_effect_right": {
+          "var": "right"
+        },
+        "purports_or_effect_liability": {
+          "var": "liability"
+        },
+        "section_276a_exception": false
+      },
+      "assumptions": "Assume a contract term outside section 276A(4), with each flag denoting a relevant exclusion, restriction or modification. Application exclusions must satisfy section 276(2)."
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies/acl-next-276-3.json",
+      "reviewed_rule": "acl_rem_contract_exception",
+      "variables": [
+        "exception"
+      ],
+      "candidate_bindings": {
+        "term_is_referred_to_in_276a4": {
+          "var": "exception"
+        }
+      },
+      "reviewed_bindings": {
+        "term_referred_to_276a_4": {
+          "var": "exception"
+        }
+      },
+      "assumptions": "Compare the exception trigger only. Section 276A(4) classification is supplied."
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies_retry/retry-acl-next-270-1-0.json",
+      "reviewed_rule": "acl_rem_connected_goods",
+      "variables": [
+        "connected",
+        "terminated"
+      ],
+      "candidate_bindings": {
+        "termination_effective": {
+          "var": "terminated"
+        }
+      },
+      "reviewed_bindings": {
+        "services_terminated_under_267": {
+          "var": "terminated"
+        },
+        "connected_goods_in_trade": {
+          "var": "connected"
+        }
+      },
+      "assumptions": "Assume effective termination under section 267. The draft omits the connected goods and trade conditions."
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies_retry/retry-acl-next-271-2-2.json",
+      "reviewed_rule": "acl_rem_manufacturer_quality_exclusion",
+      "variables": [
+        "third"
+      ],
+      "candidate_bindings": {
+        "third_party_cause": {
+          "var": "third"
+        }
+      },
+      "reviewed_bindings": {
+        "only_other_person": {
+          "var": "third"
+        },
+        "only_independent_after_control": false,
+        "only_higher_price": false
+      },
+      "assumptions": "Restrict to the third-party route. Assume the cause is sole and the person is outside the manufacturer, its employees and agents."
+    },
+    {
+      "candidate": "reports/candidates/acl_manufacturer_remedies_retry/retry-acl-next-271-2-3.json",
+      "reviewed_rule": "acl_rem_manufacturer_quality_exclusion",
+      "variables": [
+        "after",
+        "independent"
+      ],
+      "candidate_bindings": {
+        "cause_independent_of_human_control": {
+          "var": "independent"
+        },
+        "event_occurred_after_manufacturer_control": {
+          "var": "after"
+        }
+      },
+      "reviewed_bindings": {
+        "only_other_person": false,
+        "only_independent_after_control": {
+          "and": [
+            {
+              "var": "independent"
+            },
+            {
+              "var": "after"
+            }
+          ]
+        },
+        "only_higher_price": false
+      },
+      "assumptions": "Restrict to the independent cause route. Assume the independent cause is the sole cause and the event occurred after goods left manufacturer control."
+    }
+  ]
+}

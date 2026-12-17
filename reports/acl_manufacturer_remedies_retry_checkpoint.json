@@ -1,0 +1,37 @@
+{
+  "updated_at_utc": "2026-12-17T02:13:30.808612+00:00",
+  "jobs_sha256": "e09efa8cecdff48f88986de448572446b491e7064d570f3eb11a7a7f6523d2c9",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "retry-acl-next-270-1-0",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5053edb069923f0123475ae6bca941141c0389417bf5335d6609e551270742ce"
+    },
+    {
+      "name": "retry-acl-next-270-1-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0d989bb3392011203d9ee1a602c06adbf6f7e14aac7eaefeb4d706ba01b1a77c"
+    },
+    {
+      "name": "retry-acl-next-271-2-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cfbe0c6f5960ccc9b467a7c41ddbed9346d5c1b71d1b1f47a29aa42e25402618"
+    },
+    {
+      "name": "retry-acl-next-271-2-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1e55a099b9d66388dcc3cba4dddf0173cedd2f4fb80f143bba15e13e0e4e7328"
+    },
+    {
+      "name": "retry-acl-next-274-2-4",
+      "status": "failed",
+      "error": "draft generation failed: lean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 334, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 107, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 99, in focused_span\n    raise ValueError(f\"paragraph boundary after {focus} is ambiguous\")\nValueError: paragraph boundary after 2(b) is ambiguous\n"
+    },
+    {
+      "name": "retry-acl-next-275-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "142de4980757b37eb2a041ff2d50507d1336fc54a2c9ff221dcb1f1032f1750f"
+    }
+  ]
+}

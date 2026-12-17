@@ -1,0 +1,101 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "270",
+  "provision_key": "v3:2a208abe03b2f70b91fe4216cf34c21054e4111ca732c375241873463aac18f7",
+  "provision_sha256": "73bae582f46af06dae777eb9a081635cf79fd304cc0b087edc602b20e22e4227",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "270(1)": {
+      "start": 97,
+      "end": 1060,
+      "sha256": "98089f2ac2d82034c31eeca68620121e446a68bfcb08fbcc6bcecb5d88ba727c"
+    },
+    "270(2)": {
+      "start": 1061,
+      "end": 1161,
+      "sha256": "46565a2076d9736f31a9ae5ab8423e98450c705aaa67735e6c80bb9bd81bea36"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_connected_goods",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "services_terminated_under_267",
+        "connected_goods_in_trade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "services_terminated_under_267"
+          },
+          {
+            "var": "connected_goods_in_trade"
+          }
+        ]
+      },
+      "review_note": "Termination under section 267 of services connected to goods supplied in trade or commerce triggers deemed rejection and the section 270 consequences.",
+      "passage_ids": [
+        "270(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_connected_return",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "connected_goods",
+        "already_returned",
+        "significant_specified_cost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "connected_goods"
+          },
+          {
+            "not": {
+              "var": "already_returned"
+            }
+          },
+          {
+            "not": {
+              "var": "significant_specified_cost"
+            }
+          }
+        ]
+      },
+      "review_note": "Return is required unless already returned or retrieved or significant cost arises for a specified reason.",
+      "passage_ids": [
+        "270(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_connected_collect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "connected_goods",
+        "significant_specified_cost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "connected_goods"
+          },
+          {
+            "var": "significant_specified_cost"
+          }
+        ]
+      },
+      "review_note": "The supplier collects at its expense when subsection (1)(d)(ii) applies.",
+      "passage_ids": [
+        "270(2)"
+      ]
+    }
+  ]
+}

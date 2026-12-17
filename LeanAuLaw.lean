@@ -231,3 +231,5 @@ import LeanAuLaw.Commonwealth.Constitution
 import LeanAuLaw.Commonwealth.FairWorkStateInteraction
 
 import LeanAuLaw.Commonwealth.ConsumerSupplierRemedies
+
+import LeanAuLaw.Commonwealth.ConsumerManufacturerRemedies

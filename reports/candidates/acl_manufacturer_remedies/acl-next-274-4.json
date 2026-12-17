@@ -1,0 +1,109 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T02:11:39.724873+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "274",
+  "provision_key": "v3:29a82c90f40e46cc8ed53d5b251fcf9d5ed796b2452cd4583df02f0f21b06e64",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 274 Indemnification of suppliers by manufacturers",
+  "extractor_version": 5,
+  "provision_sha256": "6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900",
+  "focus": "4",
+  "focus_span": {
+    "start": 1642,
+    "end": 2174,
+    "sha256": "2f625c037f97d5ae75040ac409f9806425a597e0f5799461f5922982cf43a477"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the event triggering the manufacturer indemnity limitation period.",
+  "usage": {
+    "elapsed_ms": 2214.04,
+    "prompt_sha256": "c47574c1e9d3d80c4ff75ce7deed4920649d24a6c37dfaa22592dff18cd8b7af",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 430,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 134891026
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2214.04,
+        "prompt_sha256": "c47574c1e9d3d80c4ff75ce7deed4920649d24a6c37dfaa22592dff18cd8b7af",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 430,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 134891026
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "trigger_manufacturer_indemnity_limitation",
+    "meaning": "the earliest day on which the manufacturer indemnity limitation period begins",
+    "inputs": [
+      "notice_given",
+      "payment_made",
+      "proceeding_started"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_made",
+          "value": true
+        },
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "proceeding_started",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the 3-year period",
+      "does not model the 'earliest of the following days' logic",
+      "does not model the 'otherwise discharged in whole or in part' condition"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "payment_made"
+          },
+          {
+            "var": "notice_given"
+          }
+        ]
+      },
+      {
+        "var": "proceeding_started"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1642,
+    "end": 2174,
+    "sha256": "2f625c037f97d5ae75040ac409f9806425a597e0f5799461f5922982cf43a477"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

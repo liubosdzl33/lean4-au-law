@@ -1,0 +1,89 @@
+{
+  "jobs": [
+    {
+      "name": "acl-next-265-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:2ce1d53d6fc1d465b46a8c8e7c00966f9222598766be0b8737846aab5d0d00f7",
+      "focus": "1",
+      "task": "Identify the conditions for terminating services connected with rejected goods."
+    },
+    {
+      "name": "acl-next-266",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:c9c27fa9275f1acc5461c94564c038e3eb837766f87111789272313d5b1e2f09",
+      "focus": "",
+      "task": "Identify the rights and limits of gift recipients."
+    },
+    {
+      "name": "acl-next-270-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:2a208abe03b2f70b91fe4216cf34c21054e4111ca732c375241873463aac18f7",
+      "focus": "1",
+      "task": "Identify deemed rejection and duties for goods connected with terminated services."
+    },
+    {
+      "name": "acl-next-271-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "focus": "2",
+      "task": "Identify the exclusions from the manufacturer quality guarantee action."
+    },
+    {
+      "name": "acl-next-271-6",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:670576b3383f8906329cc9b6fbf3bed81231ee852a419452da3e46dbe378179b",
+      "focus": "6",
+      "task": "Identify the effect of a qualifying express-warranty request on a manufacturer action."
+    },
+    {
+      "name": "acl-next-272-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7e6536a60cffa8cd9734e12c06e81907840ee643b5cad5efe12ec5fd2343e61b",
+      "focus": "1",
+      "task": "Identify the two kinds of damages recoverable against a manufacturer."
+    },
+    {
+      "name": "acl-next-273",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:cc3253587363eb4f49148da6047e254e825bfbbbdae9d8fc2eeb1173a27c9be9",
+      "focus": "",
+      "task": "Identify the time limit and awareness trigger for manufacturer actions."
+    },
+    {
+      "name": "acl-next-274-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:29a82c90f40e46cc8ed53d5b251fcf9d5ed796b2452cd4583df02f0f21b06e64",
+      "focus": "2",
+      "task": "Identify the additional manufacturer indemnity for supplier costs."
+    },
+    {
+      "name": "acl-next-274-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:29a82c90f40e46cc8ed53d5b251fcf9d5ed796b2452cd4583df02f0f21b06e64",
+      "focus": "4",
+      "task": "Identify the event triggering the manufacturer indemnity limitation period."
+    },
+    {
+      "name": "acl-next-275",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7b5f3f60710a64f296143c882f3db46e0316c8042ee3e179fbea5a22ecfafd85",
+      "focus": "",
+      "task": "Identify when State or Territory law limits service guarantee liability."
+    },
+    {
+      "name": "acl-next-276-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:80c9ea569e73d6f1e8033897ede030a59c4000a27f344c99ec291ee7555b8813",
+      "focus": "1",
+      "task": "Identify when contractual terms are void to the extent of exclusion."
+    },
+    {
+      "name": "acl-next-276-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:80c9ea569e73d6f1e8033897ede030a59c4000a27f344c99ec291ee7555b8813",
+      "focus": "3",
+      "task": "Identify the exception to section 276."
+    }
+  ],
+  "limits": "Unreviewed source-bound drafts."
+}

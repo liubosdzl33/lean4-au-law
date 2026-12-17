@@ -1,0 +1,141 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "274",
+  "provision_key": "v3:29a82c90f40e46cc8ed53d5b251fcf9d5ed796b2452cd4583df02f0f21b06e64",
+  "provision_sha256": "6d49f292ef4b1e1727bfa063141be7dd7339d7067e68cb8fd8b65ca1aeca1900",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "274(1)": {
+      "start": 50,
+      "end": 415,
+      "sha256": "61a1a561e864898237fadc7b6c00eb73b56a148ce8ca0f8e49a077b0d3d32c49"
+    },
+    "274(2)": {
+      "start": 416,
+      "end": 1317,
+      "sha256": "e0de064e99bfe89e5b6e8551db4a84bebaca9506649bc5502fdd484338552bef"
+    },
+    "274(3)": {
+      "start": 1318,
+      "end": 1641,
+      "sha256": "658c02d04a3244d56e2dc3db5f74c36c63497c517c8f865fb9fcf7c6cee34272"
+    },
+    "274(4)": {
+      "start": 1642,
+      "end": 2174,
+      "sha256": "2f625c037f97d5ae75040ac409f9806425a597e0f5799461f5922982cf43a477"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_rem_indemnity_damage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplier_liable_259_4",
+        "manufacturer_liable_271_same_loss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_liable_259_4"
+          },
+          {
+            "var": "manufacturer_liable_271_same_loss"
+          }
+        ]
+      },
+      "review_note": "Indemnity applies where the supplier owes section 259(4) damages and the manufacturer is or would be liable under section 271 for the same loss.",
+      "passage_ids": [
+        "274(1)"
+      ]
+    },
+    {
+      "id": "acl_rem_indemnity_costs",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "supplier_incurs_liability_costs",
+        "guarantee_54",
+        "guarantee_55_disclosed_to_manufacturer",
+        "guarantee_56_manufacturer_description"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_incurs_liability_costs"
+          },
+          {
+            "or": [
+              {
+                "var": "guarantee_54"
+              },
+              {
+                "var": "guarantee_55_disclosed_to_manufacturer"
+              },
+              {
+                "var": "guarantee_56_manufacturer_description"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The additional indemnity covers costs for section 54, qualifying section 55 disclosures to the manufacturer, or section 56 manufacturer-authorised descriptions.",
+      "passage_ids": [
+        "274(2)"
+      ]
+    },
+    {
+      "id": "acl_rem_indemnity_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "indemnity_liability",
+        "competent_court"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indemnity_liability"
+          },
+          {
+            "var": "competent_court"
+          }
+        ]
+      },
+      "review_note": "A supplier may seek legal or equitable relief in a competent court as on a contract of indemnity.",
+      "passage_ids": [
+        "274(3)"
+      ]
+    },
+    {
+      "id": "acl_rem_indemnity_limit_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "4",
+      "value": 3,
+      "unit": "years",
+      "review_note": "The action may be commenced within three years after the earliest specified payment or proceeding day.",
+      "passage_ids": [
+        "274(4)"
+      ]
+    },
+    {
+      "id": "acl_rem_indemnity_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "within_three_years_earliest_event"
+      ],
+      "formula": {
+        "var": "within_three_years_earliest_event"
+      },
+      "review_note": "Use the earliest day of payment or other discharge in whole or part, or the first consumer proceeding against the supplier concerning that liability.",
+      "passage_ids": [
+        "274(4)"
+      ]
+    }
+  ]
+}

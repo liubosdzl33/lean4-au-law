@@ -6,7 +6,8 @@ composes selected rules from sections 408 and 412–415 of the Fair Work Act
 `data/review_specs/fw_industrial_*.json` bind each rule to pinned passages.
 
 Section 408 identifies three categories. Classification under sections 409–411
-is supplied and remains outside this model. Section 412’s pattern-bargaining
+is composed in the [category model](../LeanAuLaw/Commonwealth/FairWorkActionCategories.lean).
+ Section 412’s pattern-bargaining
 exception is evaluated for the particular employer. The non-exhaustive
 factors in subsection 412(3) inform that finding and do not determine it.
 Subsection 412(4) assigns the burden of proving the exception to the person
@@ -47,3 +48,27 @@ python3 -m unittest discover -s tests
 The metadata check runs offline. Passage verification requires the pinned
 source cache. The Lean proofs establish properties of the encoding on supplied
 facts. They do not decide whether particular action is protected.
+
+
+## Action categories and suspended action
+
+Sections 409–411 now compose the claim, employee-response and employer-response
+screens with the common requirements. Sections 429–430 model the limited
+post-suspension route without another ballot and its separate notice.
+The caller supplies the findings about covered parties, permitted matters,
+reasonable belief, relevant orders, ballot scope and timing. An officer is
+included as a representative only in the specified employee-organisation
+circumstances. The section 429 route does not extend the original type or
+duration of authorised action.
+
+The [category drafts](../reports/fair_work_action_categories_drafts.json) and
+[suspension drafts](../reports/fair_work_suspension_notice_drafts.json) used
+3,127 prompt and 753 generated tokens across five Qwen3 8B calls. Model-call
+time totalled 9.30 seconds and wall time 56.38 seconds. Cache counts were
+unavailable. The prose drafts remain unreviewed. The section 410 draft omitted
+the representative and significance qualifications for demarcation. The section
+411 draft omitted the section 448A condition. The reviewed model retains them.
+
+```sh
+python3 tools/check_review_spec_links.py data/review_specs/fw_action_*.json
+```

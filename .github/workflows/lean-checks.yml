@@ -41,7 +41,9 @@ jobs:
       - name: Check corporate duty passage links
         run: python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/corporations_duties_181_183.json --check-metadata
       - name: Check industrial action source links
-        run: python3 tools/check_review_spec_links.py data/review_specs/fw_industrial_*.json
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/fw_industrial_*.json
+          python3 tools/check_review_spec_links.py data/review_specs/fw_action_*.json
       - name: Check privacy source links
         run: python3 tools/check_privacy_source_links.py --check
       - name: Check spill meetings

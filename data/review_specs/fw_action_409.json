@@ -1,0 +1,288 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "409",
+  "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+  "provision_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "409(1)": {
+      "start": 48,
+      "end": 825,
+      "sha256": "6f18333e2821cfb5e2040e79bbb6c9764194d16608da477467e37b0db1cf9e6c"
+    },
+    "409(2)": {
+      "start": 826,
+      "end": 946,
+      "sha256": "5d15b54140915974906ec3fe17becddfe4c127b2a85ac9acc63c01f397025693"
+    },
+    "409(3)": {
+      "start": 947,
+      "end": 1122,
+      "sha256": "ecc396dfe5d55bd04f6281290bd494a8214cf2705a4859bfd6eb0b479cb406f0"
+    },
+    "409(4)": {
+      "start": 1123,
+      "end": 1343,
+      "sha256": "dcf65f186cecb7ff477fab99a012767a20dc358b2454374ea8e10a5d12837568"
+    },
+    "409(5)": {
+      "start": 1344,
+      "end": 1651,
+      "sha256": "dc25842347182e40655141fd2adcc18e3ba15f66115ad249700a793f508819c9"
+    },
+    "409(6)": {
+      "start": 1652,
+      "end": 1880,
+      "sha256": "0cedfacb59dbdf178af94a394b681af88791c9857947c0ab6cf204deb5a6123a"
+    },
+    "409(6A)": {
+      "start": 1881,
+      "end": 2225,
+      "sha256": "8e11a77d31c7fed39326b7e875d68251807d70be65388d3562c8e28d90e7905a"
+    },
+    "409(7)": {
+      "start": 2226,
+      "end": 2500,
+      "sha256": "14c4e48ed190e7a95d295c038e0f783f6ee0e1a0e56546b7349e8c6f0e98d0fd"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_action_claim_purpose",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "onlyPermitted",
+        "reasonablyBelievedOnlyPermitted"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "onlyPermitted"
+          },
+          {
+            "var": "reasonablyBelievedOnlyPermitted"
+          }
+        ]
+      },
+      "review_note": "Claims must concern only permitted matters or be reasonably believed to do so.",
+      "passage_ids": [
+        "409(1)"
+      ]
+    },
+    {
+      "id": "fw_action_claim_actor",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "againstCoveredEmployer",
+        "eligibleRepresentative",
+        "ballotGroupEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "againstCoveredEmployer"
+          },
+          {
+            "or": [
+              {
+                "var": "eligibleRepresentative"
+              },
+              {
+                "var": "ballotGroupEmployee"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The action is against a covered employer and organised or engaged in by a covered employee’s representative or a specified ballot-group employee.",
+      "passage_ids": [
+        "409(1)"
+      ]
+    },
+    {
+      "id": "fw_action_claim_base",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "claimPurpose",
+        "claimActor",
+        "commonMet",
+        "additionalMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimPurpose"
+          },
+          {
+            "var": "claimActor"
+          },
+          {
+            "var": "commonMet"
+          },
+          {
+            "var": "additionalMet"
+          }
+        ]
+      },
+      "review_note": "Employee claim action requires the purpose, actor, common and additional requirements.",
+      "passage_ids": [
+        "409(1)"
+      ]
+    },
+    {
+      "id": "fw_action_claim_ballot",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "authorisedByProtectedBallot"
+      ],
+      "formula": {
+        "var": "authorisedByProtectedBallot"
+      },
+      "review_note": "The action must be authorised by a protected action ballot.",
+      "passage_ids": [
+        "409(2)"
+      ]
+    },
+    {
+      "id": "fw_action_claim_unlawful",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "supportsUnlawfulTerms"
+      ],
+      "formula": {
+        "not": {
+          "var": "supportsUnlawfulTerms"
+        }
+      },
+      "review_note": "Action cannot support or advance claims for unlawful terms.",
+      "passage_ids": [
+        "409(3)"
+      ]
+    },
+    {
+      "id": "fw_action_claim_pattern",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "relevantRepresentativePatternBargaining"
+      ],
+      "formula": {
+        "not": {
+          "var": "relevantRepresentativePatternBargaining"
+        }
+      },
+      "review_note": "No bargaining representative of a covered employee may be engaging in pattern bargaining for the agreement.",
+      "passage_ids": [
+        "409(4)"
+      ]
+    },
+    {
+      "id": "fw_action_claim_demarcation",
+      "subsection": "5",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "representativeOrganises",
+        "significantDemarcation",
+        "relevantOrderContravened"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "representativeOrganises"
+            }
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "significantDemarcation"
+                }
+              },
+              {
+                "not": {
+                  "var": "relevantOrderContravened"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For representative-organised or engaged action, significant demarcation disputes and relevant orders exclude the action.",
+      "passage_ids": [
+        "409(5)"
+      ]
+    },
+    {
+      "id": "fw_action_claim_after_suspension",
+      "subsection": "6",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "section429Applies",
+        "section430NoticeMet"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "section429Applies"
+            }
+          },
+          {
+            "var": "section430NoticeMet"
+          }
+        ]
+      },
+      "review_note": "Where section 429 applies the section 430 notice requirements must be met.",
+      "passage_ids": [
+        "409(6)"
+      ]
+    },
+    {
+      "id": "fw_action_claim_conferences",
+      "subsection": "6A",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "allApplicantRepresentativesComplied"
+      ],
+      "formula": {
+        "var": "allApplicantRepresentativesComplied"
+      },
+      "review_note": "Each representative who applied for the ballot order must have complied with relevant section 448A orders.",
+      "passage_ids": [
+        "409(6A)"
+      ]
+    },
+    {
+      "id": "fw_action_claim_officer",
+      "subsection": "7",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "organisationIsRelevantRepresentative",
+        "actorIsOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisationIsRelevantRepresentative"
+          },
+          {
+            "var": "actorIsOfficer"
+          }
+        ]
+      },
+      "review_note": "An officer of the employee organisation is included where it is the relevant representative.",
+      "passage_ids": [
+        "409(7)"
+      ]
+    }
+  ]
+}

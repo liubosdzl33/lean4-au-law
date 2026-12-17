@@ -4292,3 +4292,9 @@ establish the legal outcome of a particular dispute.
 The local section 415 draft treated exclusions as conditions for immunity.
 The reviewed encoding corrects that inversion. The five draft responses
 remain unreviewed prose suggestions.
+
+The [category model](../docs/FAIR_WORK_INDUSTRIAL_ACTION.md#action-categories-and-suspended-action)
+connects sections 409–411 to the section 408 screen. Its proofs show that
+missing required post-suspension notice defeats the claim screen, and that
+the ballot-response conference condition applies to the employer route.
+These are conditional properties of the encoding.

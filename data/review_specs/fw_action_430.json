@@ -1,0 +1,116 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "430",
+  "provision_key": "v3:f6e77c5c4135dafb8e44f83c38a3823ac08278f432e795a98c04cea358addfac",
+  "provision_sha256": "a66f78d3c7f8b83f86552d21ab0092e8394d92ade8b7ed1856b0774754a0332b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "430(1)": {
+      "start": 81,
+      "end": 356,
+      "sha256": "8d9ea64e600ea113b9670958ddf7b82705f1868ff40af9925dae0b5df6860940"
+    },
+    "430(2)": {
+      "start": 357,
+      "end": 632,
+      "sha256": "7f48459b23caf6155659efb1c5bb8826d7505859f19c4f0432743362b915fee1"
+    },
+    "430(3)": {
+      "start": 633,
+      "end": 734,
+      "sha256": "48b65eb981a88c9c236d32d4af82990190b8626d54e65bb75ba4caf41ad6cfe5"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_action_post_notice",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "coveredRepresentative",
+        "written",
+        "correctEmployer",
+        "beforeAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredRepresentative"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "correctEmployer"
+          },
+          {
+            "var": "beforeAction"
+          }
+        ]
+      },
+      "review_note": "Before action under 429(2), the covered employee’s representative gives written notice to the employer.",
+      "passage_ids": [
+        "430(1)"
+      ]
+    },
+    {
+      "id": "fw_action_post_period",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "threeWorkingDaysMet",
+        "longerSpecified",
+        "longerMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "threeWorkingDaysMet"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "longerSpecified"
+                }
+              },
+              {
+                "var": "longerMet"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "At least three working days or the specified longer notice period is required.",
+      "passage_ids": [
+        "430(2)"
+      ]
+    },
+    {
+      "id": "fw_action_post_content",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "natureSpecified",
+        "startDaySpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "natureSpecified"
+          },
+          {
+            "var": "startDaySpecified"
+          }
+        ]
+      },
+      "review_note": "The notice states the nature and start day of the employee claim action.",
+      "passage_ids": [
+        "430(3)"
+      ]
+    }
+  ]
+}

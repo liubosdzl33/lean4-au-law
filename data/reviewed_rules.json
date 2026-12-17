@@ -144074,6 +144074,734 @@
       "excerpt_sha256": "df1b935ce9826bb11f3262b646a7cfc153b3a3558a3633b5f8f14befa88899d0",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision C — Significance of industrial action being protected industrial action / section 415 Immunity provision / subsection (2)"
+    },
+    {
+      "id": "fw_action_claim_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Claims must concern only permitted matters or be reasonably believed to do so.",
+      "boolean_inputs": [
+        "onlyPermitted",
+        "reasonablyBelievedOnlyPermitted"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "onlyPermitted"
+          },
+          {
+            "var": "reasonablyBelievedOnlyPermitted"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "409",
+      "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+      "extractor_version": 5,
+      "excerpt_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (1)"
+    },
+    {
+      "id": "fw_action_claim_actor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The action is against a covered employer and organised or engaged in by a covered employee’s representative or a specified ballot-group employee.",
+      "boolean_inputs": [
+        "againstCoveredEmployer",
+        "eligibleRepresentative",
+        "ballotGroupEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "againstCoveredEmployer"
+          },
+          {
+            "or": [
+              {
+                "var": "eligibleRepresentative"
+              },
+              {
+                "var": "ballotGroupEmployee"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "409",
+      "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+      "extractor_version": 5,
+      "excerpt_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (1)"
+    },
+    {
+      "id": "fw_action_claim_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Employee claim action requires the purpose, actor, common and additional requirements.",
+      "boolean_inputs": [
+        "claimPurpose",
+        "claimActor",
+        "commonMet",
+        "additionalMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimPurpose"
+          },
+          {
+            "var": "claimActor"
+          },
+          {
+            "var": "commonMet"
+          },
+          {
+            "var": "additionalMet"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "409",
+      "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+      "extractor_version": 5,
+      "excerpt_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (1)"
+    },
+    {
+      "id": "fw_action_claim_ballot",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The action must be authorised by a protected action ballot.",
+      "boolean_inputs": [
+        "authorisedByProtectedBallot"
+      ],
+      "formula": {
+        "var": "authorisedByProtectedBallot"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "409",
+      "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+      "extractor_version": 5,
+      "excerpt_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (2)"
+    },
+    {
+      "id": "fw_action_claim_unlawful",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Action cannot support or advance claims for unlawful terms.",
+      "boolean_inputs": [
+        "supportsUnlawfulTerms"
+      ],
+      "formula": {
+        "not": {
+          "var": "supportsUnlawfulTerms"
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "409",
+      "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+      "extractor_version": 5,
+      "excerpt_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (3)"
+    },
+    {
+      "id": "fw_action_claim_pattern",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "No bargaining representative of a covered employee may be engaging in pattern bargaining for the agreement.",
+      "boolean_inputs": [
+        "relevantRepresentativePatternBargaining"
+      ],
+      "formula": {
+        "not": {
+          "var": "relevantRepresentativePatternBargaining"
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "409",
+      "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+      "extractor_version": 5,
+      "excerpt_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (4)"
+    },
+    {
+      "id": "fw_action_claim_demarcation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For representative-organised or engaged action, significant demarcation disputes and relevant orders exclude the action.",
+      "boolean_inputs": [
+        "representativeOrganises",
+        "significantDemarcation",
+        "relevantOrderContravened"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "representativeOrganises"
+            }
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "significantDemarcation"
+                }
+              },
+              {
+                "not": {
+                  "var": "relevantOrderContravened"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "409",
+      "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+      "extractor_version": 5,
+      "excerpt_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (5)"
+    },
+    {
+      "id": "fw_action_claim_after_suspension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where section 429 applies the section 430 notice requirements must be met.",
+      "boolean_inputs": [
+        "section429Applies",
+        "section430NoticeMet"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "section429Applies"
+            }
+          },
+          {
+            "var": "section430NoticeMet"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "409",
+      "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+      "extractor_version": 5,
+      "excerpt_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (6)"
+    },
+    {
+      "id": "fw_action_claim_conferences",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each representative who applied for the ballot order must have complied with relevant section 448A orders.",
+      "boolean_inputs": [
+        "allApplicantRepresentativesComplied"
+      ],
+      "formula": {
+        "var": "allApplicantRepresentativesComplied"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "409",
+      "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+      "extractor_version": 5,
+      "excerpt_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (6A)"
+    },
+    {
+      "id": "fw_action_claim_officer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An officer of the employee organisation is included where it is the relevant representative.",
+      "boolean_inputs": [
+        "organisationIsRelevantRepresentative",
+        "actorIsOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisationIsRelevantRepresentative"
+          },
+          {
+            "var": "actorIsOfficer"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "409",
+      "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+      "extractor_version": 5,
+      "excerpt_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (7)"
+    },
+    {
+      "id": "fw_action_employee_response_actor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The actor is a covered employee or relevant representative, acting against a covered employer.",
+      "boolean_inputs": [
+        "againstCoveredEmployer",
+        "eligibleRepresentative",
+        "coveredEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "againstCoveredEmployer"
+          },
+          {
+            "or": [
+              {
+                "var": "eligibleRepresentative"
+              },
+              {
+                "var": "coveredEmployee"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "410",
+      "provision_key": "v3:da42a9877d935ed326a6fe124a1a8f40ec2175794df803442f1d5251c1492a5c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca6cf557478754b6b4d83cdd1cb86b9b3527c0701185e1cd5c1551a39e9768a9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 410 Employee response action / subsection (1)"
+    },
+    {
+      "id": "fw_action_employee_response_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Employee response action responds to employer industrial action and meets the actor, common and demarcation requirements.",
+      "boolean_inputs": [
+        "respondsToEmployerAction",
+        "actorEligible",
+        "commonMet",
+        "demarcationCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "respondsToEmployerAction"
+          },
+          {
+            "var": "actorEligible"
+          },
+          {
+            "var": "commonMet"
+          },
+          {
+            "var": "demarcationCompliant"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "410",
+      "provision_key": "v3:da42a9877d935ed326a6fe124a1a8f40ec2175794df803442f1d5251c1492a5c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca6cf557478754b6b4d83cdd1cb86b9b3527c0701185e1cd5c1551a39e9768a9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 410 Employee response action / subsection (1)"
+    },
+    {
+      "id": "fw_action_employee_response_demarcation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Representative-organised or engaged action cannot significantly relate to demarcation or contravene a relevant order.",
+      "boolean_inputs": [
+        "representativeOrganises",
+        "significantDemarcation",
+        "relevantOrderContravened"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "representativeOrganises"
+            }
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "significantDemarcation"
+                }
+              },
+              {
+                "not": {
+                  "var": "relevantOrderContravened"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "410",
+      "provision_key": "v3:da42a9877d935ed326a6fe124a1a8f40ec2175794df803442f1d5251c1492a5c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca6cf557478754b6b4d83cdd1cb86b9b3527c0701185e1cd5c1551a39e9768a9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 410 Employee response action / subsection (2)"
+    },
+    {
+      "id": "fw_action_employee_response_officer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An officer of the employee organisation is included where it is the relevant representative.",
+      "boolean_inputs": [
+        "organisationIsRelevantRepresentative",
+        "actorIsOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisationIsRelevantRepresentative"
+          },
+          {
+            "var": "actorIsOfficer"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "410",
+      "provision_key": "v3:da42a9877d935ed326a6fe124a1a8f40ec2175794df803442f1d5251c1492a5c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca6cf557478754b6b4d83cdd1cb86b9b3527c0701185e1cd5c1551a39e9768a9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 410 Employee response action / subsection (3)"
+    },
+    {
+      "id": "fw_action_employer_response_target",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The response is to industrial action by a covered employee or their bargaining representative.",
+      "boolean_inputs": [
+        "respondsToCoveredEmployee",
+        "respondsToCoveredRepresentative"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "respondsToCoveredEmployee"
+          },
+          {
+            "var": "respondsToCoveredRepresentative"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "411",
+      "provision_key": "v3:124391ae23d1878f1d99e28fa69826782f0e8ae048f7824d71f949649de5f6f4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0c040192d0df01d3216504ff92a2a8b41f40939e47a8d71610f9a896669af7f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 411 Employer response action / subsection (1)"
+    },
+    {
+      "id": "fw_action_employer_response_actor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The covered employer acts against one or more covered employees.",
+      "boolean_inputs": [
+        "coveredEmployer",
+        "againstCoveredEmployees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredEmployer"
+          },
+          {
+            "var": "againstCoveredEmployees"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "411",
+      "provision_key": "v3:124391ae23d1878f1d99e28fa69826782f0e8ae048f7824d71f949649de5f6f4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0c040192d0df01d3216504ff92a2a8b41f40939e47a8d71610f9a896669af7f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 411 Employer response action / subsection (1)"
+    },
+    {
+      "id": "fw_action_employer_response_conference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a response to ballot-authorised action, the employer and its representatives must not contravene relevant section 448A orders.",
+      "boolean_inputs": [
+        "responseToBallotAuthorisedAction",
+        "employerAndRepresentativesComplied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "responseToBallotAuthorisedAction"
+            }
+          },
+          {
+            "var": "employerAndRepresentativesComplied"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "411",
+      "provision_key": "v3:124391ae23d1878f1d99e28fa69826782f0e8ae048f7824d71f949649de5f6f4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0c040192d0df01d3216504ff92a2a8b41f40939e47a8d71610f9a896669af7f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 411 Employer response action / subsection (3)"
+    },
+    {
+      "id": "fw_action_employer_response_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Employer response action meets the response, actor, common and additional requirements.",
+      "boolean_inputs": [
+        "respondsToEligibleAction",
+        "actorAndTargetMet",
+        "commonMet",
+        "conferenceMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "respondsToEligibleAction"
+          },
+          {
+            "var": "actorAndTargetMet"
+          },
+          {
+            "var": "commonMet"
+          },
+          {
+            "var": "conferenceMet"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "411",
+      "provision_key": "v3:124391ae23d1878f1d99e28fa69826782f0e8ae048f7824d71f949649de5f6f4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0c040192d0df01d3216504ff92a2a8b41f40939e47a8d71610f9a896669af7f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 411 Employer response action / subsection (1)"
+    },
+    {
+      "id": "fw_action_suspension_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The suspension order, ballot coverage and end or revocation conditions must hold.",
+      "boolean_inputs": [
+        "suspensionOrder",
+        "ballotAuthorised",
+        "someNotTakenBefore",
+        "notEndedBefore",
+        "beyondSuspension",
+        "suspensionEndedOrRevoked"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "suspensionOrder"
+          },
+          {
+            "var": "ballotAuthorised"
+          },
+          {
+            "or": [
+              {
+                "var": "someNotTakenBefore"
+              },
+              {
+                "var": "notEndedBefore"
+              },
+              {
+                "var": "beyondSuspension"
+              }
+            ]
+          },
+          {
+            "var": "suspensionEndedOrRevoked"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "429",
+      "provision_key": "v3:f1074cfbbc7bf128d0ab4c148ea2fd7d6f57ed679e0d7008a86aa0819ec34ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "007f5193532a35b7864193524556a87411cda3c26013f462aa0a9261e7973317",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 429 Employee claim action without a further protected action ballot after a period of suspension etc. / subsection (1)"
+    },
+    {
+      "id": "fw_action_suspension_timing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For timing, disregard the suspension period including ballot dates within it.",
+      "boolean_inputs": [
+        "timingMetDisregardingSuspension"
+      ],
+      "formula": {
+        "var": "timingMetDisregardingSuspension"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "429",
+      "provision_key": "v3:f1074cfbbc7bf128d0ab4c148ea2fd7d6f57ed679e0d7008a86aa0819ec34ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "007f5193532a35b7864193524556a87411cda3c26013f462aa0a9261e7973317",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 429 Employee claim action without a further protected action ballot after a period of suspension etc. / subsection (3)"
+    },
+    {
+      "id": "fw_action_suspension_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not authorise action of a different type or duration.",
+      "boolean_inputs": [
+        "sameType",
+        "sameDuration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sameType"
+          },
+          {
+            "var": "sameDuration"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "429",
+      "provision_key": "v3:f1074cfbbc7bf128d0ab4c148ea2fd7d6f57ed679e0d7008a86aa0819ec34ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "007f5193532a35b7864193524556a87411cda3c26013f462aa0a9261e7973317",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 429 Employee claim action without a further protected action ballot after a period of suspension etc. / subsection (4)"
+    },
+    {
+      "id": "fw_action_suspension_no_further_ballot",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where section 429 applies, the authorised action may proceed without another ballot, subject to timing and scope.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "timingMet",
+        "sameTypeAndDuration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "timingMet"
+          },
+          {
+            "var": "sameTypeAndDuration"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "429",
+      "provision_key": "v3:f1074cfbbc7bf128d0ab4c148ea2fd7d6f57ed679e0d7008a86aa0819ec34ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "007f5193532a35b7864193524556a87411cda3c26013f462aa0a9261e7973317",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 429 Employee claim action without a further protected action ballot after a period of suspension etc. / subsection (2)"
+    },
+    {
+      "id": "fw_action_post_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before action under 429(2), the covered employee’s representative gives written notice to the employer.",
+      "boolean_inputs": [
+        "coveredRepresentative",
+        "written",
+        "correctEmployer",
+        "beforeAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredRepresentative"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "correctEmployer"
+          },
+          {
+            "var": "beforeAction"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "430",
+      "provision_key": "v3:f6e77c5c4135dafb8e44f83c38a3823ac08278f432e795a98c04cea358addfac",
+      "extractor_version": 5,
+      "excerpt_sha256": "a66f78d3c7f8b83f86552d21ab0092e8394d92ade8b7ed1856b0774754a0332b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 430 Notice of employee claim action engaged in after a period of suspension etc. / subsection (1)"
+    },
+    {
+      "id": "fw_action_post_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At least three working days or the specified longer notice period is required.",
+      "boolean_inputs": [
+        "threeWorkingDaysMet",
+        "longerSpecified",
+        "longerMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "threeWorkingDaysMet"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "longerSpecified"
+                }
+              },
+              {
+                "var": "longerMet"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "430",
+      "provision_key": "v3:f6e77c5c4135dafb8e44f83c38a3823ac08278f432e795a98c04cea358addfac",
+      "extractor_version": 5,
+      "excerpt_sha256": "a66f78d3c7f8b83f86552d21ab0092e8394d92ade8b7ed1856b0774754a0332b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 430 Notice of employee claim action engaged in after a period of suspension etc. / subsection (2)"
+    },
+    {
+      "id": "fw_action_post_content",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice states the nature and start day of the employee claim action.",
+      "boolean_inputs": [
+        "natureSpecified",
+        "startDaySpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "natureSpecified"
+          },
+          {
+            "var": "startDaySpecified"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "430",
+      "provision_key": "v3:f6e77c5c4135dafb8e44f83c38a3823ac08278f432e795a98c04cea358addfac",
+      "extractor_version": 5,
+      "excerpt_sha256": "a66f78d3c7f8b83f86552d21ab0092e8394d92ade8b7ed1856b0774754a0332b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 430 Notice of employee claim action engaged in after a period of suspension etc. / subsection (3)"
     }
   ]
 }

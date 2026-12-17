@@ -12356,6 +12356,495 @@ theorem fw_ind_defamation_depends_on_defamationInCourseOfAction :
 theorem fw_ind_defamation_rejecting_assignment :
     fw_ind_defamation false = false := rfl
 
+/- Reviewed on 2026-12-18. Claims must concern only permitted matters or be reasonably believed to do so.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15. -/
+def fw_action_claim_purpose (onlyPermitted reasonablyBelievedOnlyPermitted : Bool) : Bool :=
+  (onlyPermitted || reasonablyBelievedOnlyPermitted)
+theorem fw_action_claim_purpose_satisfying_assignment :
+    fw_action_claim_purpose false true = true := rfl
+theorem fw_action_claim_purpose_depends_on_onlyPermitted :
+    (fw_action_claim_purpose false false = false) ∧
+      fw_action_claim_purpose true false = true := by constructor <;> rfl
+theorem fw_action_claim_purpose_depends_on_reasonablyBelievedOnlyPermitted :
+    (fw_action_claim_purpose false false = false) ∧
+      fw_action_claim_purpose false true = true := by constructor <;> rfl
+theorem fw_action_claim_purpose_rejecting_assignment :
+    fw_action_claim_purpose false false = false := rfl
+
+/- Reviewed on 2026-12-18. The action is against a covered employer and organised or engaged in by a covered employee’s representative or a specified ballot-group employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15. -/
+def fw_action_claim_actor (againstCoveredEmployer eligibleRepresentative ballotGroupEmployee : Bool) : Bool :=
+  (againstCoveredEmployer && (eligibleRepresentative || ballotGroupEmployee))
+theorem fw_action_claim_actor_satisfying_assignment :
+    fw_action_claim_actor true false true = true := rfl
+theorem fw_action_claim_actor_depends_on_againstCoveredEmployer :
+    (fw_action_claim_actor false false true = false) ∧
+      fw_action_claim_actor true false true = true := by constructor <;> rfl
+theorem fw_action_claim_actor_depends_on_eligibleRepresentative :
+    (fw_action_claim_actor true false false = false) ∧
+      fw_action_claim_actor true true false = true := by constructor <;> rfl
+theorem fw_action_claim_actor_depends_on_ballotGroupEmployee :
+    (fw_action_claim_actor true false false = false) ∧
+      fw_action_claim_actor true false true = true := by constructor <;> rfl
+theorem fw_action_claim_actor_rejecting_assignment :
+    fw_action_claim_actor false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Employee claim action requires the purpose, actor, common and additional requirements.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15. -/
+def fw_action_claim_base (claimPurpose claimActor commonMet additionalMet : Bool) : Bool :=
+  (claimPurpose && claimActor && commonMet && additionalMet)
+theorem fw_action_claim_base_satisfying_assignment :
+    fw_action_claim_base true true true true = true := rfl
+theorem fw_action_claim_base_depends_on_claimPurpose :
+    (fw_action_claim_base false true true true = false) ∧
+      fw_action_claim_base true true true true = true := by constructor <;> rfl
+theorem fw_action_claim_base_depends_on_claimActor :
+    (fw_action_claim_base true false true true = false) ∧
+      fw_action_claim_base true true true true = true := by constructor <;> rfl
+theorem fw_action_claim_base_depends_on_commonMet :
+    (fw_action_claim_base true true false true = false) ∧
+      fw_action_claim_base true true true true = true := by constructor <;> rfl
+theorem fw_action_claim_base_depends_on_additionalMet :
+    (fw_action_claim_base true true true false = false) ∧
+      fw_action_claim_base true true true true = true := by constructor <;> rfl
+theorem fw_action_claim_base_rejecting_assignment :
+    fw_action_claim_base false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The action must be authorised by a protected action ballot.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15. -/
+def fw_action_claim_ballot (authorisedByProtectedBallot : Bool) : Bool :=
+  authorisedByProtectedBallot
+theorem fw_action_claim_ballot_satisfying_assignment :
+    fw_action_claim_ballot true = true := rfl
+theorem fw_action_claim_ballot_depends_on_authorisedByProtectedBallot :
+    (fw_action_claim_ballot false = false) ∧
+      fw_action_claim_ballot true = true := by constructor <;> rfl
+theorem fw_action_claim_ballot_rejecting_assignment :
+    fw_action_claim_ballot false = false := rfl
+
+/- Reviewed on 2026-12-18. Action cannot support or advance claims for unlawful terms.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15. -/
+def fw_action_claim_unlawful (supportsUnlawfulTerms : Bool) : Bool :=
+  (!supportsUnlawfulTerms)
+theorem fw_action_claim_unlawful_satisfying_assignment :
+    fw_action_claim_unlawful false = true := rfl
+theorem fw_action_claim_unlawful_depends_on_supportsUnlawfulTerms :
+    (fw_action_claim_unlawful false = true) ∧
+      fw_action_claim_unlawful true = false := by constructor <;> rfl
+theorem fw_action_claim_unlawful_rejecting_assignment :
+    fw_action_claim_unlawful true = false := rfl
+
+/- Reviewed on 2026-12-18. No bargaining representative of a covered employee may be engaging in pattern bargaining for the agreement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15. -/
+def fw_action_claim_pattern (relevantRepresentativePatternBargaining : Bool) : Bool :=
+  (!relevantRepresentativePatternBargaining)
+theorem fw_action_claim_pattern_satisfying_assignment :
+    fw_action_claim_pattern false = true := rfl
+theorem fw_action_claim_pattern_depends_on_relevantRepresentativePatternBargaining :
+    (fw_action_claim_pattern false = true) ∧
+      fw_action_claim_pattern true = false := by constructor <;> rfl
+theorem fw_action_claim_pattern_rejecting_assignment :
+    fw_action_claim_pattern true = false := rfl
+
+/- Reviewed on 2026-12-18. For representative-organised or engaged action, significant demarcation disputes and relevant orders exclude the action.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15. -/
+def fw_action_claim_demarcation (representativeOrganises significantDemarcation relevantOrderContravened : Bool) : Bool :=
+  ((!representativeOrganises) || ((!significantDemarcation) && (!relevantOrderContravened)))
+theorem fw_action_claim_demarcation_satisfying_assignment :
+    fw_action_claim_demarcation false false false = true := rfl
+theorem fw_action_claim_demarcation_depends_on_representativeOrganises :
+    (fw_action_claim_demarcation false false true = true) ∧
+      fw_action_claim_demarcation true false true = false := by constructor <;> rfl
+theorem fw_action_claim_demarcation_depends_on_significantDemarcation :
+    (fw_action_claim_demarcation true false false = true) ∧
+      fw_action_claim_demarcation true true false = false := by constructor <;> rfl
+theorem fw_action_claim_demarcation_depends_on_relevantOrderContravened :
+    (fw_action_claim_demarcation true false false = true) ∧
+      fw_action_claim_demarcation true false true = false := by constructor <;> rfl
+theorem fw_action_claim_demarcation_rejecting_assignment :
+    fw_action_claim_demarcation true false true = false := rfl
+
+/- Reviewed on 2026-12-18. Where section 429 applies the section 430 notice requirements must be met.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15. -/
+def fw_action_claim_after_suspension (section429Applies section430NoticeMet : Bool) : Bool :=
+  ((!section429Applies) || section430NoticeMet)
+theorem fw_action_claim_after_suspension_satisfying_assignment :
+    fw_action_claim_after_suspension false false = true := rfl
+theorem fw_action_claim_after_suspension_depends_on_section429Applies :
+    (fw_action_claim_after_suspension false false = true) ∧
+      fw_action_claim_after_suspension true false = false := by constructor <;> rfl
+theorem fw_action_claim_after_suspension_depends_on_section430NoticeMet :
+    (fw_action_claim_after_suspension true false = false) ∧
+      fw_action_claim_after_suspension true true = true := by constructor <;> rfl
+theorem fw_action_claim_after_suspension_rejecting_assignment :
+    fw_action_claim_after_suspension true false = false := rfl
+
+/- Reviewed on 2026-12-18. Each representative who applied for the ballot order must have complied with relevant section 448A orders.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (6A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15. -/
+def fw_action_claim_conferences (allApplicantRepresentativesComplied : Bool) : Bool :=
+  allApplicantRepresentativesComplied
+theorem fw_action_claim_conferences_satisfying_assignment :
+    fw_action_claim_conferences true = true := rfl
+theorem fw_action_claim_conferences_depends_on_allApplicantRepresentativesComplied :
+    (fw_action_claim_conferences false = false) ∧
+      fw_action_claim_conferences true = true := by constructor <;> rfl
+theorem fw_action_claim_conferences_rejecting_assignment :
+    fw_action_claim_conferences false = false := rfl
+
+/- Reviewed on 2026-12-18. An officer of the employee organisation is included where it is the relevant representative.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 409 Employee claim action / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15. -/
+def fw_action_claim_officer (organisationIsRelevantRepresentative actorIsOfficer : Bool) : Bool :=
+  (organisationIsRelevantRepresentative && actorIsOfficer)
+theorem fw_action_claim_officer_satisfying_assignment :
+    fw_action_claim_officer true true = true := rfl
+theorem fw_action_claim_officer_depends_on_organisationIsRelevantRepresentative :
+    (fw_action_claim_officer false true = false) ∧
+      fw_action_claim_officer true true = true := by constructor <;> rfl
+theorem fw_action_claim_officer_depends_on_actorIsOfficer :
+    (fw_action_claim_officer true false = false) ∧
+      fw_action_claim_officer true true = true := by constructor <;> rfl
+theorem fw_action_claim_officer_rejecting_assignment :
+    fw_action_claim_officer false false = false := rfl
+
+/- Reviewed on 2026-12-18. The actor is a covered employee or relevant representative, acting against a covered employer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 410 Employee response action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ca6cf557478754b6b4d83cdd1cb86b9b3527c0701185e1cd5c1551a39e9768a9. -/
+def fw_action_employee_response_actor (againstCoveredEmployer eligibleRepresentative coveredEmployee : Bool) : Bool :=
+  (againstCoveredEmployer && (eligibleRepresentative || coveredEmployee))
+theorem fw_action_employee_response_actor_satisfying_assignment :
+    fw_action_employee_response_actor true false true = true := rfl
+theorem fw_action_employee_response_actor_depends_on_againstCoveredEmployer :
+    (fw_action_employee_response_actor false false true = false) ∧
+      fw_action_employee_response_actor true false true = true := by constructor <;> rfl
+theorem fw_action_employee_response_actor_depends_on_eligibleRepresentative :
+    (fw_action_employee_response_actor true false false = false) ∧
+      fw_action_employee_response_actor true true false = true := by constructor <;> rfl
+theorem fw_action_employee_response_actor_depends_on_coveredEmployee :
+    (fw_action_employee_response_actor true false false = false) ∧
+      fw_action_employee_response_actor true false true = true := by constructor <;> rfl
+theorem fw_action_employee_response_actor_rejecting_assignment :
+    fw_action_employee_response_actor false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Employee response action responds to employer industrial action and meets the actor, common and demarcation requirements.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 410 Employee response action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ca6cf557478754b6b4d83cdd1cb86b9b3527c0701185e1cd5c1551a39e9768a9. -/
+def fw_action_employee_response_base (respondsToEmployerAction actorEligible commonMet demarcationCompliant : Bool) : Bool :=
+  (respondsToEmployerAction && actorEligible && commonMet && demarcationCompliant)
+theorem fw_action_employee_response_base_satisfying_assignment :
+    fw_action_employee_response_base true true true true = true := rfl
+theorem fw_action_employee_response_base_depends_on_respondsToEmployerAction :
+    (fw_action_employee_response_base false true true true = false) ∧
+      fw_action_employee_response_base true true true true = true := by constructor <;> rfl
+theorem fw_action_employee_response_base_depends_on_actorEligible :
+    (fw_action_employee_response_base true false true true = false) ∧
+      fw_action_employee_response_base true true true true = true := by constructor <;> rfl
+theorem fw_action_employee_response_base_depends_on_commonMet :
+    (fw_action_employee_response_base true true false true = false) ∧
+      fw_action_employee_response_base true true true true = true := by constructor <;> rfl
+theorem fw_action_employee_response_base_depends_on_demarcationCompliant :
+    (fw_action_employee_response_base true true true false = false) ∧
+      fw_action_employee_response_base true true true true = true := by constructor <;> rfl
+theorem fw_action_employee_response_base_rejecting_assignment :
+    fw_action_employee_response_base false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Representative-organised or engaged action cannot significantly relate to demarcation or contravene a relevant order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 410 Employee response action / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ca6cf557478754b6b4d83cdd1cb86b9b3527c0701185e1cd5c1551a39e9768a9. -/
+def fw_action_employee_response_demarcation (representativeOrganises significantDemarcation relevantOrderContravened : Bool) : Bool :=
+  ((!representativeOrganises) || ((!significantDemarcation) && (!relevantOrderContravened)))
+theorem fw_action_employee_response_demarcation_satisfying_assignment :
+    fw_action_employee_response_demarcation false false false = true := rfl
+theorem fw_action_employee_response_demarcation_depends_on_representativeOrganises :
+    (fw_action_employee_response_demarcation false false true = true) ∧
+      fw_action_employee_response_demarcation true false true = false := by constructor <;> rfl
+theorem fw_action_employee_response_demarcation_depends_on_significantDemarcation :
+    (fw_action_employee_response_demarcation true false false = true) ∧
+      fw_action_employee_response_demarcation true true false = false := by constructor <;> rfl
+theorem fw_action_employee_response_demarcation_depends_on_relevantOrderContravened :
+    (fw_action_employee_response_demarcation true false false = true) ∧
+      fw_action_employee_response_demarcation true false true = false := by constructor <;> rfl
+theorem fw_action_employee_response_demarcation_rejecting_assignment :
+    fw_action_employee_response_demarcation true false true = false := rfl
+
+/- Reviewed on 2026-12-18. An officer of the employee organisation is included where it is the relevant representative.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 410 Employee response action / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ca6cf557478754b6b4d83cdd1cb86b9b3527c0701185e1cd5c1551a39e9768a9. -/
+def fw_action_employee_response_officer (organisationIsRelevantRepresentative actorIsOfficer : Bool) : Bool :=
+  (organisationIsRelevantRepresentative && actorIsOfficer)
+theorem fw_action_employee_response_officer_satisfying_assignment :
+    fw_action_employee_response_officer true true = true := rfl
+theorem fw_action_employee_response_officer_depends_on_organisationIsRelevantRepresentative :
+    (fw_action_employee_response_officer false true = false) ∧
+      fw_action_employee_response_officer true true = true := by constructor <;> rfl
+theorem fw_action_employee_response_officer_depends_on_actorIsOfficer :
+    (fw_action_employee_response_officer true false = false) ∧
+      fw_action_employee_response_officer true true = true := by constructor <;> rfl
+theorem fw_action_employee_response_officer_rejecting_assignment :
+    fw_action_employee_response_officer false false = false := rfl
+
+/- Reviewed on 2026-12-18. The response is to industrial action by a covered employee or their bargaining representative.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 411 Employer response action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c0c040192d0df01d3216504ff92a2a8b41f40939e47a8d71610f9a896669af7f. -/
+def fw_action_employer_response_target (respondsToCoveredEmployee respondsToCoveredRepresentative : Bool) : Bool :=
+  (respondsToCoveredEmployee || respondsToCoveredRepresentative)
+theorem fw_action_employer_response_target_satisfying_assignment :
+    fw_action_employer_response_target false true = true := rfl
+theorem fw_action_employer_response_target_depends_on_respondsToCoveredEmployee :
+    (fw_action_employer_response_target false false = false) ∧
+      fw_action_employer_response_target true false = true := by constructor <;> rfl
+theorem fw_action_employer_response_target_depends_on_respondsToCoveredRepresentative :
+    (fw_action_employer_response_target false false = false) ∧
+      fw_action_employer_response_target false true = true := by constructor <;> rfl
+theorem fw_action_employer_response_target_rejecting_assignment :
+    fw_action_employer_response_target false false = false := rfl
+
+/- Reviewed on 2026-12-18. The covered employer acts against one or more covered employees.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 411 Employer response action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c0c040192d0df01d3216504ff92a2a8b41f40939e47a8d71610f9a896669af7f. -/
+def fw_action_employer_response_actor (coveredEmployer againstCoveredEmployees : Bool) : Bool :=
+  (coveredEmployer && againstCoveredEmployees)
+theorem fw_action_employer_response_actor_satisfying_assignment :
+    fw_action_employer_response_actor true true = true := rfl
+theorem fw_action_employer_response_actor_depends_on_coveredEmployer :
+    (fw_action_employer_response_actor false true = false) ∧
+      fw_action_employer_response_actor true true = true := by constructor <;> rfl
+theorem fw_action_employer_response_actor_depends_on_againstCoveredEmployees :
+    (fw_action_employer_response_actor true false = false) ∧
+      fw_action_employer_response_actor true true = true := by constructor <;> rfl
+theorem fw_action_employer_response_actor_rejecting_assignment :
+    fw_action_employer_response_actor false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a response to ballot-authorised action, the employer and its representatives must not contravene relevant section 448A orders.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 411 Employer response action / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c0c040192d0df01d3216504ff92a2a8b41f40939e47a8d71610f9a896669af7f. -/
+def fw_action_employer_response_conference (responseToBallotAuthorisedAction employerAndRepresentativesComplied : Bool) : Bool :=
+  ((!responseToBallotAuthorisedAction) || employerAndRepresentativesComplied)
+theorem fw_action_employer_response_conference_satisfying_assignment :
+    fw_action_employer_response_conference false false = true := rfl
+theorem fw_action_employer_response_conference_depends_on_responseToBallotAuthorisedAction :
+    (fw_action_employer_response_conference false false = true) ∧
+      fw_action_employer_response_conference true false = false := by constructor <;> rfl
+theorem fw_action_employer_response_conference_depends_on_employerAndRepresentativesComplied :
+    (fw_action_employer_response_conference true false = false) ∧
+      fw_action_employer_response_conference true true = true := by constructor <;> rfl
+theorem fw_action_employer_response_conference_rejecting_assignment :
+    fw_action_employer_response_conference true false = false := rfl
+
+/- Reviewed on 2026-12-18. Employer response action meets the response, actor, common and additional requirements.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 2 — Protected industrial action / Subdivision A — What is protected industrial action / section 411 Employer response action / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c0c040192d0df01d3216504ff92a2a8b41f40939e47a8d71610f9a896669af7f. -/
+def fw_action_employer_response_base (respondsToEligibleAction actorAndTargetMet commonMet conferenceMet : Bool) : Bool :=
+  (respondsToEligibleAction && actorAndTargetMet && commonMet && conferenceMet)
+theorem fw_action_employer_response_base_satisfying_assignment :
+    fw_action_employer_response_base true true true true = true := rfl
+theorem fw_action_employer_response_base_depends_on_respondsToEligibleAction :
+    (fw_action_employer_response_base false true true true = false) ∧
+      fw_action_employer_response_base true true true true = true := by constructor <;> rfl
+theorem fw_action_employer_response_base_depends_on_actorAndTargetMet :
+    (fw_action_employer_response_base true false true true = false) ∧
+      fw_action_employer_response_base true true true true = true := by constructor <;> rfl
+theorem fw_action_employer_response_base_depends_on_commonMet :
+    (fw_action_employer_response_base true true false true = false) ∧
+      fw_action_employer_response_base true true true true = true := by constructor <;> rfl
+theorem fw_action_employer_response_base_depends_on_conferenceMet :
+    (fw_action_employer_response_base true true true false = false) ∧
+      fw_action_employer_response_base true true true true = true := by constructor <;> rfl
+theorem fw_action_employer_response_base_rejecting_assignment :
+    fw_action_employer_response_base false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The suspension order, ballot coverage and end or revocation conditions must hold.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 429 Employee claim action without a further protected action ballot after a period of suspension etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 007f5193532a35b7864193524556a87411cda3c26013f462aa0a9261e7973317. -/
+def fw_action_suspension_applies (suspensionOrder ballotAuthorised someNotTakenBefore notEndedBefore beyondSuspension suspensionEndedOrRevoked : Bool) : Bool :=
+  (suspensionOrder && ballotAuthorised && (someNotTakenBefore || notEndedBefore || beyondSuspension) && suspensionEndedOrRevoked)
+theorem fw_action_suspension_applies_satisfying_assignment :
+    fw_action_suspension_applies true true false false true true = true := rfl
+theorem fw_action_suspension_applies_depends_on_suspensionOrder :
+    (fw_action_suspension_applies false true false false true true = false) ∧
+      fw_action_suspension_applies true true false false true true = true := by constructor <;> rfl
+theorem fw_action_suspension_applies_depends_on_ballotAuthorised :
+    (fw_action_suspension_applies true false false false true true = false) ∧
+      fw_action_suspension_applies true true false false true true = true := by constructor <;> rfl
+theorem fw_action_suspension_applies_depends_on_someNotTakenBefore :
+    (fw_action_suspension_applies true true false false false true = false) ∧
+      fw_action_suspension_applies true true true false false true = true := by constructor <;> rfl
+theorem fw_action_suspension_applies_depends_on_notEndedBefore :
+    (fw_action_suspension_applies true true false false false true = false) ∧
+      fw_action_suspension_applies true true false true false true = true := by constructor <;> rfl
+theorem fw_action_suspension_applies_depends_on_beyondSuspension :
+    (fw_action_suspension_applies true true false false false true = false) ∧
+      fw_action_suspension_applies true true false false true true = true := by constructor <;> rfl
+theorem fw_action_suspension_applies_depends_on_suspensionEndedOrRevoked :
+    (fw_action_suspension_applies true true false false true false = false) ∧
+      fw_action_suspension_applies true true false false true true = true := by constructor <;> rfl
+theorem fw_action_suspension_applies_rejecting_assignment :
+    fw_action_suspension_applies false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For timing, disregard the suspension period including ballot dates within it.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 429 Employee claim action without a further protected action ballot after a period of suspension etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 007f5193532a35b7864193524556a87411cda3c26013f462aa0a9261e7973317. -/
+def fw_action_suspension_timing (timingMetDisregardingSuspension : Bool) : Bool :=
+  timingMetDisregardingSuspension
+theorem fw_action_suspension_timing_satisfying_assignment :
+    fw_action_suspension_timing true = true := rfl
+theorem fw_action_suspension_timing_depends_on_timingMetDisregardingSuspension :
+    (fw_action_suspension_timing false = false) ∧
+      fw_action_suspension_timing true = true := by constructor <;> rfl
+theorem fw_action_suspension_timing_rejecting_assignment :
+    fw_action_suspension_timing false = false := rfl
+
+/- Reviewed on 2026-12-18. The section does not authorise action of a different type or duration.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 429 Employee claim action without a further protected action ballot after a period of suspension etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 007f5193532a35b7864193524556a87411cda3c26013f462aa0a9261e7973317. -/
+def fw_action_suspension_scope (sameType sameDuration : Bool) : Bool :=
+  (sameType && sameDuration)
+theorem fw_action_suspension_scope_satisfying_assignment :
+    fw_action_suspension_scope true true = true := rfl
+theorem fw_action_suspension_scope_depends_on_sameType :
+    (fw_action_suspension_scope false true = false) ∧
+      fw_action_suspension_scope true true = true := by constructor <;> rfl
+theorem fw_action_suspension_scope_depends_on_sameDuration :
+    (fw_action_suspension_scope true false = false) ∧
+      fw_action_suspension_scope true true = true := by constructor <;> rfl
+theorem fw_action_suspension_scope_rejecting_assignment :
+    fw_action_suspension_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where section 429 applies, the authorised action may proceed without another ballot, subject to timing and scope.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 429 Employee claim action without a further protected action ballot after a period of suspension etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 007f5193532a35b7864193524556a87411cda3c26013f462aa0a9261e7973317. -/
+def fw_action_suspension_no_further_ballot (sectionApplies timingMet sameTypeAndDuration : Bool) : Bool :=
+  (sectionApplies && timingMet && sameTypeAndDuration)
+theorem fw_action_suspension_no_further_ballot_satisfying_assignment :
+    fw_action_suspension_no_further_ballot true true true = true := rfl
+theorem fw_action_suspension_no_further_ballot_depends_on_sectionApplies :
+    (fw_action_suspension_no_further_ballot false true true = false) ∧
+      fw_action_suspension_no_further_ballot true true true = true := by constructor <;> rfl
+theorem fw_action_suspension_no_further_ballot_depends_on_timingMet :
+    (fw_action_suspension_no_further_ballot true false true = false) ∧
+      fw_action_suspension_no_further_ballot true true true = true := by constructor <;> rfl
+theorem fw_action_suspension_no_further_ballot_depends_on_sameTypeAndDuration :
+    (fw_action_suspension_no_further_ballot true true false = false) ∧
+      fw_action_suspension_no_further_ballot true true true = true := by constructor <;> rfl
+theorem fw_action_suspension_no_further_ballot_rejecting_assignment :
+    fw_action_suspension_no_further_ballot false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Before action under 429(2), the covered employee’s representative gives written notice to the employer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 430 Notice of employee claim action engaged in after a period of suspension etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a66f78d3c7f8b83f86552d21ab0092e8394d92ade8b7ed1856b0774754a0332b. -/
+def fw_action_post_notice (coveredRepresentative written correctEmployer beforeAction : Bool) : Bool :=
+  (coveredRepresentative && written && correctEmployer && beforeAction)
+theorem fw_action_post_notice_satisfying_assignment :
+    fw_action_post_notice true true true true = true := rfl
+theorem fw_action_post_notice_depends_on_coveredRepresentative :
+    (fw_action_post_notice false true true true = false) ∧
+      fw_action_post_notice true true true true = true := by constructor <;> rfl
+theorem fw_action_post_notice_depends_on_written :
+    (fw_action_post_notice true false true true = false) ∧
+      fw_action_post_notice true true true true = true := by constructor <;> rfl
+theorem fw_action_post_notice_depends_on_correctEmployer :
+    (fw_action_post_notice true true false true = false) ∧
+      fw_action_post_notice true true true true = true := by constructor <;> rfl
+theorem fw_action_post_notice_depends_on_beforeAction :
+    (fw_action_post_notice true true true false = false) ∧
+      fw_action_post_notice true true true true = true := by constructor <;> rfl
+theorem fw_action_post_notice_rejecting_assignment :
+    fw_action_post_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. At least three working days or the specified longer notice period is required.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 430 Notice of employee claim action engaged in after a period of suspension etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a66f78d3c7f8b83f86552d21ab0092e8394d92ade8b7ed1856b0774754a0332b. -/
+def fw_action_post_period (threeWorkingDaysMet longerSpecified longerMet : Bool) : Bool :=
+  (threeWorkingDaysMet && ((!longerSpecified) || longerMet))
+theorem fw_action_post_period_satisfying_assignment :
+    fw_action_post_period true false false = true := rfl
+theorem fw_action_post_period_depends_on_threeWorkingDaysMet :
+    (fw_action_post_period false false false = false) ∧
+      fw_action_post_period true false false = true := by constructor <;> rfl
+theorem fw_action_post_period_depends_on_longerSpecified :
+    (fw_action_post_period true false false = true) ∧
+      fw_action_post_period true true false = false := by constructor <;> rfl
+theorem fw_action_post_period_depends_on_longerMet :
+    (fw_action_post_period true true false = false) ∧
+      fw_action_post_period true true true = true := by constructor <;> rfl
+theorem fw_action_post_period_rejecting_assignment :
+    fw_action_post_period false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice states the nature and start day of the employee claim action.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 6 — Suspension or termination of protected industrial action by the FWC / section 430 Notice of employee claim action engaged in after a period of suspension etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a66f78d3c7f8b83f86552d21ab0092e8394d92ade8b7ed1856b0774754a0332b. -/
+def fw_action_post_content (natureSpecified startDaySpecified : Bool) : Bool :=
+  (natureSpecified && startDaySpecified)
+theorem fw_action_post_content_satisfying_assignment :
+    fw_action_post_content true true = true := rfl
+theorem fw_action_post_content_depends_on_natureSpecified :
+    (fw_action_post_content false true = false) ∧
+      fw_action_post_content true true = true := by constructor <;> rfl
+theorem fw_action_post_content_depends_on_startDaySpecified :
+    (fw_action_post_content true false = false) ∧
+      fw_action_post_content true true = true := by constructor <;> rfl
+theorem fw_action_post_content_rejecting_assignment :
+    fw_action_post_content false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -19399,5 +19888,305 @@ theorem fw_ind_defamation_input_assignments_are_distinct : (booleanAssignments 1
 theorem fw_ind_defamation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem fw_ind_defamation_truth_table_true_count : booleanTrueCount fw_ind_defamation_truth_table = 1 := by decide
 theorem fw_ind_defamation_truth_table_false_count : booleanFalseCount fw_ind_defamation_truth_table = 1 := by decide
+
+def fw_action_claim_purpose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [onlyPermitted, reasonablyBelievedOnlyPermitted] =>
+        fw_action_claim_purpose onlyPermitted reasonablyBelievedOnlyPermitted
+    | _ => false)
+theorem fw_action_claim_purpose_truth_table_row_count : fw_action_claim_purpose_truth_table.length = 4 := by simp [fw_action_claim_purpose_truth_table, booleanAssignments_length]
+theorem fw_action_claim_purpose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_action_claim_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_action_claim_purpose_truth_table_true_count : booleanTrueCount fw_action_claim_purpose_truth_table = 3 := by decide
+theorem fw_action_claim_purpose_truth_table_false_count : booleanFalseCount fw_action_claim_purpose_truth_table = 1 := by decide
+
+def fw_action_claim_actor_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [againstCoveredEmployer, eligibleRepresentative, ballotGroupEmployee] =>
+        fw_action_claim_actor againstCoveredEmployer eligibleRepresentative ballotGroupEmployee
+    | _ => false)
+theorem fw_action_claim_actor_truth_table_row_count : fw_action_claim_actor_truth_table.length = 8 := by simp [fw_action_claim_actor_truth_table, booleanAssignments_length]
+theorem fw_action_claim_actor_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_action_claim_actor_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_action_claim_actor_truth_table_true_count : booleanTrueCount fw_action_claim_actor_truth_table = 3 := by decide
+theorem fw_action_claim_actor_truth_table_false_count : booleanFalseCount fw_action_claim_actor_truth_table = 5 := by decide
+
+def fw_action_claim_base_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [claimPurpose, claimActor, commonMet, additionalMet] =>
+        fw_action_claim_base claimPurpose claimActor commonMet additionalMet
+    | _ => false)
+theorem fw_action_claim_base_truth_table_row_count : fw_action_claim_base_truth_table.length = 16 := by simp [fw_action_claim_base_truth_table, booleanAssignments_length]
+theorem fw_action_claim_base_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_action_claim_base_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_action_claim_base_truth_table_true_count : booleanTrueCount fw_action_claim_base_truth_table = 1 := by decide
+theorem fw_action_claim_base_truth_table_false_count : booleanFalseCount fw_action_claim_base_truth_table = 15 := by decide
+
+def fw_action_claim_ballot_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [authorisedByProtectedBallot] =>
+        fw_action_claim_ballot authorisedByProtectedBallot
+    | _ => false)
+theorem fw_action_claim_ballot_truth_table_row_count : fw_action_claim_ballot_truth_table.length = 2 := by simp [fw_action_claim_ballot_truth_table, booleanAssignments_length]
+theorem fw_action_claim_ballot_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_action_claim_ballot_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_action_claim_ballot_truth_table_true_count : booleanTrueCount fw_action_claim_ballot_truth_table = 1 := by decide
+theorem fw_action_claim_ballot_truth_table_false_count : booleanFalseCount fw_action_claim_ballot_truth_table = 1 := by decide
+
+def fw_action_claim_unlawful_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [supportsUnlawfulTerms] =>
+        fw_action_claim_unlawful supportsUnlawfulTerms
+    | _ => false)
+theorem fw_action_claim_unlawful_truth_table_row_count : fw_action_claim_unlawful_truth_table.length = 2 := by simp [fw_action_claim_unlawful_truth_table, booleanAssignments_length]
+theorem fw_action_claim_unlawful_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_action_claim_unlawful_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_action_claim_unlawful_truth_table_true_count : booleanTrueCount fw_action_claim_unlawful_truth_table = 1 := by decide
+theorem fw_action_claim_unlawful_truth_table_false_count : booleanFalseCount fw_action_claim_unlawful_truth_table = 1 := by decide
+
+def fw_action_claim_pattern_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [relevantRepresentativePatternBargaining] =>
+        fw_action_claim_pattern relevantRepresentativePatternBargaining
+    | _ => false)
+theorem fw_action_claim_pattern_truth_table_row_count : fw_action_claim_pattern_truth_table.length = 2 := by simp [fw_action_claim_pattern_truth_table, booleanAssignments_length]
+theorem fw_action_claim_pattern_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_action_claim_pattern_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_action_claim_pattern_truth_table_true_count : booleanTrueCount fw_action_claim_pattern_truth_table = 1 := by decide
+theorem fw_action_claim_pattern_truth_table_false_count : booleanFalseCount fw_action_claim_pattern_truth_table = 1 := by decide
+
+def fw_action_claim_demarcation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [representativeOrganises, significantDemarcation, relevantOrderContravened] =>
+        fw_action_claim_demarcation representativeOrganises significantDemarcation relevantOrderContravened
+    | _ => false)
+theorem fw_action_claim_demarcation_truth_table_row_count : fw_action_claim_demarcation_truth_table.length = 8 := by simp [fw_action_claim_demarcation_truth_table, booleanAssignments_length]
+theorem fw_action_claim_demarcation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_action_claim_demarcation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_action_claim_demarcation_truth_table_true_count : booleanTrueCount fw_action_claim_demarcation_truth_table = 5 := by decide
+theorem fw_action_claim_demarcation_truth_table_false_count : booleanFalseCount fw_action_claim_demarcation_truth_table = 3 := by decide
+
+def fw_action_claim_after_suspension_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section429Applies, section430NoticeMet] =>
+        fw_action_claim_after_suspension section429Applies section430NoticeMet
+    | _ => false)
+theorem fw_action_claim_after_suspension_truth_table_row_count : fw_action_claim_after_suspension_truth_table.length = 4 := by simp [fw_action_claim_after_suspension_truth_table, booleanAssignments_length]
+theorem fw_action_claim_after_suspension_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_action_claim_after_suspension_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_action_claim_after_suspension_truth_table_true_count : booleanTrueCount fw_action_claim_after_suspension_truth_table = 3 := by decide
+theorem fw_action_claim_after_suspension_truth_table_false_count : booleanFalseCount fw_action_claim_after_suspension_truth_table = 1 := by decide
+
+def fw_action_claim_conferences_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [allApplicantRepresentativesComplied] =>
+        fw_action_claim_conferences allApplicantRepresentativesComplied
+    | _ => false)
+theorem fw_action_claim_conferences_truth_table_row_count : fw_action_claim_conferences_truth_table.length = 2 := by simp [fw_action_claim_conferences_truth_table, booleanAssignments_length]
+theorem fw_action_claim_conferences_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_action_claim_conferences_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_action_claim_conferences_truth_table_true_count : booleanTrueCount fw_action_claim_conferences_truth_table = 1 := by decide
+theorem fw_action_claim_conferences_truth_table_false_count : booleanFalseCount fw_action_claim_conferences_truth_table = 1 := by decide
+
+def fw_action_claim_officer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [organisationIsRelevantRepresentative, actorIsOfficer] =>
+        fw_action_claim_officer organisationIsRelevantRepresentative actorIsOfficer
+    | _ => false)
+theorem fw_action_claim_officer_truth_table_row_count : fw_action_claim_officer_truth_table.length = 4 := by simp [fw_action_claim_officer_truth_table, booleanAssignments_length]
+theorem fw_action_claim_officer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_action_claim_officer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_action_claim_officer_truth_table_true_count : booleanTrueCount fw_action_claim_officer_truth_table = 1 := by decide
+theorem fw_action_claim_officer_truth_table_false_count : booleanFalseCount fw_action_claim_officer_truth_table = 3 := by decide
+
+def fw_action_employee_response_actor_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [againstCoveredEmployer, eligibleRepresentative, coveredEmployee] =>
+        fw_action_employee_response_actor againstCoveredEmployer eligibleRepresentative coveredEmployee
+    | _ => false)
+theorem fw_action_employee_response_actor_truth_table_row_count : fw_action_employee_response_actor_truth_table.length = 8 := by simp [fw_action_employee_response_actor_truth_table, booleanAssignments_length]
+theorem fw_action_employee_response_actor_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_action_employee_response_actor_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_action_employee_response_actor_truth_table_true_count : booleanTrueCount fw_action_employee_response_actor_truth_table = 3 := by decide
+theorem fw_action_employee_response_actor_truth_table_false_count : booleanFalseCount fw_action_employee_response_actor_truth_table = 5 := by decide
+
+def fw_action_employee_response_base_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [respondsToEmployerAction, actorEligible, commonMet, demarcationCompliant] =>
+        fw_action_employee_response_base respondsToEmployerAction actorEligible commonMet demarcationCompliant
+    | _ => false)
+theorem fw_action_employee_response_base_truth_table_row_count : fw_action_employee_response_base_truth_table.length = 16 := by simp [fw_action_employee_response_base_truth_table, booleanAssignments_length]
+theorem fw_action_employee_response_base_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_action_employee_response_base_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_action_employee_response_base_truth_table_true_count : booleanTrueCount fw_action_employee_response_base_truth_table = 1 := by decide
+theorem fw_action_employee_response_base_truth_table_false_count : booleanFalseCount fw_action_employee_response_base_truth_table = 15 := by decide
+
+def fw_action_employee_response_demarcation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [representativeOrganises, significantDemarcation, relevantOrderContravened] =>
+        fw_action_employee_response_demarcation representativeOrganises significantDemarcation relevantOrderContravened
+    | _ => false)
+theorem fw_action_employee_response_demarcation_truth_table_row_count : fw_action_employee_response_demarcation_truth_table.length = 8 := by simp [fw_action_employee_response_demarcation_truth_table, booleanAssignments_length]
+theorem fw_action_employee_response_demarcation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_action_employee_response_demarcation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_action_employee_response_demarcation_truth_table_true_count : booleanTrueCount fw_action_employee_response_demarcation_truth_table = 5 := by decide
+theorem fw_action_employee_response_demarcation_truth_table_false_count : booleanFalseCount fw_action_employee_response_demarcation_truth_table = 3 := by decide
+
+def fw_action_employee_response_officer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [organisationIsRelevantRepresentative, actorIsOfficer] =>
+        fw_action_employee_response_officer organisationIsRelevantRepresentative actorIsOfficer
+    | _ => false)
+theorem fw_action_employee_response_officer_truth_table_row_count : fw_action_employee_response_officer_truth_table.length = 4 := by simp [fw_action_employee_response_officer_truth_table, booleanAssignments_length]
+theorem fw_action_employee_response_officer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_action_employee_response_officer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_action_employee_response_officer_truth_table_true_count : booleanTrueCount fw_action_employee_response_officer_truth_table = 1 := by decide
+theorem fw_action_employee_response_officer_truth_table_false_count : booleanFalseCount fw_action_employee_response_officer_truth_table = 3 := by decide
+
+def fw_action_employer_response_target_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [respondsToCoveredEmployee, respondsToCoveredRepresentative] =>
+        fw_action_employer_response_target respondsToCoveredEmployee respondsToCoveredRepresentative
+    | _ => false)
+theorem fw_action_employer_response_target_truth_table_row_count : fw_action_employer_response_target_truth_table.length = 4 := by simp [fw_action_employer_response_target_truth_table, booleanAssignments_length]
+theorem fw_action_employer_response_target_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_action_employer_response_target_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_action_employer_response_target_truth_table_true_count : booleanTrueCount fw_action_employer_response_target_truth_table = 3 := by decide
+theorem fw_action_employer_response_target_truth_table_false_count : booleanFalseCount fw_action_employer_response_target_truth_table = 1 := by decide
+
+def fw_action_employer_response_actor_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [coveredEmployer, againstCoveredEmployees] =>
+        fw_action_employer_response_actor coveredEmployer againstCoveredEmployees
+    | _ => false)
+theorem fw_action_employer_response_actor_truth_table_row_count : fw_action_employer_response_actor_truth_table.length = 4 := by simp [fw_action_employer_response_actor_truth_table, booleanAssignments_length]
+theorem fw_action_employer_response_actor_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_action_employer_response_actor_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_action_employer_response_actor_truth_table_true_count : booleanTrueCount fw_action_employer_response_actor_truth_table = 1 := by decide
+theorem fw_action_employer_response_actor_truth_table_false_count : booleanFalseCount fw_action_employer_response_actor_truth_table = 3 := by decide
+
+def fw_action_employer_response_conference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [responseToBallotAuthorisedAction, employerAndRepresentativesComplied] =>
+        fw_action_employer_response_conference responseToBallotAuthorisedAction employerAndRepresentativesComplied
+    | _ => false)
+theorem fw_action_employer_response_conference_truth_table_row_count : fw_action_employer_response_conference_truth_table.length = 4 := by simp [fw_action_employer_response_conference_truth_table, booleanAssignments_length]
+theorem fw_action_employer_response_conference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_action_employer_response_conference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_action_employer_response_conference_truth_table_true_count : booleanTrueCount fw_action_employer_response_conference_truth_table = 3 := by decide
+theorem fw_action_employer_response_conference_truth_table_false_count : booleanFalseCount fw_action_employer_response_conference_truth_table = 1 := by decide
+
+def fw_action_employer_response_base_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [respondsToEligibleAction, actorAndTargetMet, commonMet, conferenceMet] =>
+        fw_action_employer_response_base respondsToEligibleAction actorAndTargetMet commonMet conferenceMet
+    | _ => false)
+theorem fw_action_employer_response_base_truth_table_row_count : fw_action_employer_response_base_truth_table.length = 16 := by simp [fw_action_employer_response_base_truth_table, booleanAssignments_length]
+theorem fw_action_employer_response_base_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_action_employer_response_base_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_action_employer_response_base_truth_table_true_count : booleanTrueCount fw_action_employer_response_base_truth_table = 1 := by decide
+theorem fw_action_employer_response_base_truth_table_false_count : booleanFalseCount fw_action_employer_response_base_truth_table = 15 := by decide
+
+def fw_action_suspension_applies_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [suspensionOrder, ballotAuthorised, someNotTakenBefore, notEndedBefore, beyondSuspension, suspensionEndedOrRevoked] =>
+        fw_action_suspension_applies suspensionOrder ballotAuthorised someNotTakenBefore notEndedBefore beyondSuspension suspensionEndedOrRevoked
+    | _ => false)
+theorem fw_action_suspension_applies_truth_table_row_count : fw_action_suspension_applies_truth_table.length = 64 := by simp [fw_action_suspension_applies_truth_table, booleanAssignments_length]
+theorem fw_action_suspension_applies_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_action_suspension_applies_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_action_suspension_applies_truth_table_true_count : booleanTrueCount fw_action_suspension_applies_truth_table = 7 := by decide
+theorem fw_action_suspension_applies_truth_table_false_count : booleanFalseCount fw_action_suspension_applies_truth_table = 57 := by decide
+
+def fw_action_suspension_timing_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [timingMetDisregardingSuspension] =>
+        fw_action_suspension_timing timingMetDisregardingSuspension
+    | _ => false)
+theorem fw_action_suspension_timing_truth_table_row_count : fw_action_suspension_timing_truth_table.length = 2 := by simp [fw_action_suspension_timing_truth_table, booleanAssignments_length]
+theorem fw_action_suspension_timing_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_action_suspension_timing_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_action_suspension_timing_truth_table_true_count : booleanTrueCount fw_action_suspension_timing_truth_table = 1 := by decide
+theorem fw_action_suspension_timing_truth_table_false_count : booleanFalseCount fw_action_suspension_timing_truth_table = 1 := by decide
+
+def fw_action_suspension_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sameType, sameDuration] =>
+        fw_action_suspension_scope sameType sameDuration
+    | _ => false)
+theorem fw_action_suspension_scope_truth_table_row_count : fw_action_suspension_scope_truth_table.length = 4 := by simp [fw_action_suspension_scope_truth_table, booleanAssignments_length]
+theorem fw_action_suspension_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_action_suspension_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_action_suspension_scope_truth_table_true_count : booleanTrueCount fw_action_suspension_scope_truth_table = 1 := by decide
+theorem fw_action_suspension_scope_truth_table_false_count : booleanFalseCount fw_action_suspension_scope_truth_table = 3 := by decide
+
+def fw_action_suspension_no_further_ballot_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, timingMet, sameTypeAndDuration] =>
+        fw_action_suspension_no_further_ballot sectionApplies timingMet sameTypeAndDuration
+    | _ => false)
+theorem fw_action_suspension_no_further_ballot_truth_table_row_count : fw_action_suspension_no_further_ballot_truth_table.length = 8 := by simp [fw_action_suspension_no_further_ballot_truth_table, booleanAssignments_length]
+theorem fw_action_suspension_no_further_ballot_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_action_suspension_no_further_ballot_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_action_suspension_no_further_ballot_truth_table_true_count : booleanTrueCount fw_action_suspension_no_further_ballot_truth_table = 1 := by decide
+theorem fw_action_suspension_no_further_ballot_truth_table_false_count : booleanFalseCount fw_action_suspension_no_further_ballot_truth_table = 7 := by decide
+
+def fw_action_post_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [coveredRepresentative, written, correctEmployer, beforeAction] =>
+        fw_action_post_notice coveredRepresentative written correctEmployer beforeAction
+    | _ => false)
+theorem fw_action_post_notice_truth_table_row_count : fw_action_post_notice_truth_table.length = 16 := by simp [fw_action_post_notice_truth_table, booleanAssignments_length]
+theorem fw_action_post_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_action_post_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_action_post_notice_truth_table_true_count : booleanTrueCount fw_action_post_notice_truth_table = 1 := by decide
+theorem fw_action_post_notice_truth_table_false_count : booleanFalseCount fw_action_post_notice_truth_table = 15 := by decide
+
+def fw_action_post_period_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [threeWorkingDaysMet, longerSpecified, longerMet] =>
+        fw_action_post_period threeWorkingDaysMet longerSpecified longerMet
+    | _ => false)
+theorem fw_action_post_period_truth_table_row_count : fw_action_post_period_truth_table.length = 8 := by simp [fw_action_post_period_truth_table, booleanAssignments_length]
+theorem fw_action_post_period_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_action_post_period_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_action_post_period_truth_table_true_count : booleanTrueCount fw_action_post_period_truth_table = 3 := by decide
+theorem fw_action_post_period_truth_table_false_count : booleanFalseCount fw_action_post_period_truth_table = 5 := by decide
+
+def fw_action_post_content_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [natureSpecified, startDaySpecified] =>
+        fw_action_post_content natureSpecified startDaySpecified
+    | _ => false)
+theorem fw_action_post_content_truth_table_row_count : fw_action_post_content_truth_table.length = 4 := by simp [fw_action_post_content_truth_table, booleanAssignments_length]
+theorem fw_action_post_content_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_action_post_content_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_action_post_content_truth_table_true_count : booleanTrueCount fw_action_post_content_truth_table = 1 := by decide
+theorem fw_action_post_content_truth_table_false_count : booleanFalseCount fw_action_post_content_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

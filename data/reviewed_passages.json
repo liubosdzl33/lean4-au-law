@@ -15025,6 +15025,141 @@
               "sha256": "2aef57f16a0157adf1c82357df4a180930d8d4065197fc8e36173c241269c7e2"
             }
           }
+        },
+        "409": {
+          "provision_key": "v3:f8c0ff0ebc88200f25b020f1b53d1c04c17b8587a924b0ca4cfaa81e2a4fd306",
+          "text_sha256": "fcb1958d4b2cfd1a421839bbdd3baf56742433f3a724e8580780ad83f58c8e15",
+          "passages": {
+            "409(1)": {
+              "start": 48,
+              "end": 825,
+              "sha256": "6f18333e2821cfb5e2040e79bbb6c9764194d16608da477467e37b0db1cf9e6c"
+            },
+            "409(2)": {
+              "start": 826,
+              "end": 946,
+              "sha256": "5d15b54140915974906ec3fe17becddfe4c127b2a85ac9acc63c01f397025693"
+            },
+            "409(3)": {
+              "start": 947,
+              "end": 1122,
+              "sha256": "ecc396dfe5d55bd04f6281290bd494a8214cf2705a4859bfd6eb0b479cb406f0"
+            },
+            "409(4)": {
+              "start": 1123,
+              "end": 1343,
+              "sha256": "dcf65f186cecb7ff477fab99a012767a20dc358b2454374ea8e10a5d12837568"
+            },
+            "409(5)": {
+              "start": 1344,
+              "end": 1651,
+              "sha256": "dc25842347182e40655141fd2adcc18e3ba15f66115ad249700a793f508819c9"
+            },
+            "409(6)": {
+              "start": 1652,
+              "end": 1880,
+              "sha256": "0cedfacb59dbdf178af94a394b681af88791c9857947c0ab6cf204deb5a6123a"
+            },
+            "409(6A)": {
+              "start": 1881,
+              "end": 2225,
+              "sha256": "8e11a77d31c7fed39326b7e875d68251807d70be65388d3562c8e28d90e7905a"
+            },
+            "409(7)": {
+              "start": 2226,
+              "end": 2500,
+              "sha256": "14c4e48ed190e7a95d295c038e0f783f6ee0e1a0e56546b7349e8c6f0e98d0fd"
+            }
+          }
+        },
+        "410": {
+          "provision_key": "v3:da42a9877d935ed326a6fe124a1a8f40ec2175794df803442f1d5251c1492a5c",
+          "text_sha256": "ca6cf557478754b6b4d83cdd1cb86b9b3527c0701185e1cd5c1551a39e9768a9",
+          "passages": {
+            "410(1)": {
+              "start": 54,
+              "end": 667,
+              "sha256": "4acbdb957f773a57f2bf4c91134fdfc4024ff44f48973ca39da47dda2dba1179"
+            },
+            "410(2)": {
+              "start": 668,
+              "end": 956,
+              "sha256": "d588e88dc27af2d742842c13c2b069099c1385e829e587e74d3b0795a7582be9"
+            },
+            "410(3)": {
+              "start": 957,
+              "end": 1215,
+              "sha256": "482ce0f96f89712dc05fa8f7da6851301c438ca2e66642540337290085c5408f"
+            }
+          }
+        },
+        "411": {
+          "provision_key": "v3:124391ae23d1878f1d99e28fa69826782f0e8ae048f7824d71f949649de5f6f4",
+          "text_sha256": "c0c040192d0df01d3216504ff92a2a8b41f40939e47a8d71610f9a896669af7f",
+          "passages": {
+            "411(1)": {
+              "start": 54,
+              "end": 674,
+              "sha256": "9b65277e0c9f16d85608500ea5bc6d06d9310001da248d0ea0653c3b79af14d3"
+            },
+            "411(2)": {
+              "start": 675,
+              "end": 850,
+              "sha256": "8af8ab44a219ba8f41ab3986b7ddea58881d8d307f9d87feca7eb38c76791e53"
+            },
+            "411(3)": {
+              "start": 851,
+              "end": 1184,
+              "sha256": "63920bfffc51db00bf290c4db19485826378df8c84f93f1342701381f8af95db"
+            }
+          }
+        },
+        "429": {
+          "provision_key": "v3:f1074cfbbc7bf128d0ab4c148ea2fd7d6f57ed679e0d7008a86aa0819ec34ab5",
+          "text_sha256": "007f5193532a35b7864193524556a87411cda3c26013f462aa0a9261e7973317",
+          "passages": {
+            "429(1)": {
+              "start": 130,
+              "end": 839,
+              "sha256": "659c5bb50ba1658aa018536b2a72eedde10ed8c7f22a8c878a7bf6299dbf93e3"
+            },
+            "429(2)": {
+              "start": 840,
+              "end": 933,
+              "sha256": "2e62d0266a9f22b6babc31cd168dbe25540b7f743e83db50ae52f76dce0dff7b"
+            },
+            "429(3)": {
+              "start": 934,
+              "end": 1186,
+              "sha256": "05b6c67ad73ccd52841495ac40d70be53993f046df31d7cf83384aebf9f2495c"
+            },
+            "429(4)": {
+              "start": 1187,
+              "end": 1368,
+              "sha256": "8e65c957e69da2cbe632a7baf1427be93c9a496d69c642b8b21cdd23ef63a4fe"
+            }
+          }
+        },
+        "430": {
+          "provision_key": "v3:f6e77c5c4135dafb8e44f83c38a3823ac08278f432e795a98c04cea358addfac",
+          "text_sha256": "a66f78d3c7f8b83f86552d21ab0092e8394d92ade8b7ed1856b0774754a0332b",
+          "passages": {
+            "430(1)": {
+              "start": 81,
+              "end": 356,
+              "sha256": "8d9ea64e600ea113b9670958ddf7b82705f1868ff40af9925dae0b5df6860940"
+            },
+            "430(2)": {
+              "start": 357,
+              "end": 632,
+              "sha256": "7f48459b23caf6155659efb1c5bb8826d7505859f19c4f0432743362b915fee1"
+            },
+            "430(3)": {
+              "start": 633,
+              "end": 734,
+              "sha256": "48b65eb981a88c9c236d32d4af82990190b8626d54e65bb75ba4caf41ad6cfe5"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -17064,6 +17199,81 @@
         ],
         "fw_ind_defamation": [
           "415(2)"
+        ],
+        "fw_action_claim_purpose": [
+          "409(1)"
+        ],
+        "fw_action_claim_actor": [
+          "409(1)"
+        ],
+        "fw_action_claim_base": [
+          "409(1)"
+        ],
+        "fw_action_claim_ballot": [
+          "409(2)"
+        ],
+        "fw_action_claim_unlawful": [
+          "409(3)"
+        ],
+        "fw_action_claim_pattern": [
+          "409(4)"
+        ],
+        "fw_action_claim_demarcation": [
+          "409(5)"
+        ],
+        "fw_action_claim_after_suspension": [
+          "409(6)"
+        ],
+        "fw_action_claim_conferences": [
+          "409(6A)"
+        ],
+        "fw_action_claim_officer": [
+          "409(7)"
+        ],
+        "fw_action_employee_response_actor": [
+          "410(1)"
+        ],
+        "fw_action_employee_response_base": [
+          "410(1)"
+        ],
+        "fw_action_employee_response_demarcation": [
+          "410(2)"
+        ],
+        "fw_action_employee_response_officer": [
+          "410(3)"
+        ],
+        "fw_action_employer_response_target": [
+          "411(1)"
+        ],
+        "fw_action_employer_response_actor": [
+          "411(1)"
+        ],
+        "fw_action_employer_response_conference": [
+          "411(3)"
+        ],
+        "fw_action_employer_response_base": [
+          "411(1)"
+        ],
+        "fw_action_suspension_applies": [
+          "429(1)"
+        ],
+        "fw_action_suspension_timing": [
+          "429(3)"
+        ],
+        "fw_action_suspension_scope": [
+          "429(4)"
+        ],
+        "fw_action_suspension_no_further_ballot": [
+          "429(2)"
+        ],
+        "fw_action_post_notice": [
+          "430(1)"
+        ],
+        "fw_action_post_period": [
+          "430(2)"
+        ],
+        "fw_action_post_content": [
+          "430(3)"
         ]
       }
     },

@@ -1,0 +1,131 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "411",
+  "provision_key": "v3:124391ae23d1878f1d99e28fa69826782f0e8ae048f7824d71f949649de5f6f4",
+  "provision_sha256": "c0c040192d0df01d3216504ff92a2a8b41f40939e47a8d71610f9a896669af7f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "411(1)": {
+      "start": 54,
+      "end": 674,
+      "sha256": "9b65277e0c9f16d85608500ea5bc6d06d9310001da248d0ea0653c3b79af14d3"
+    },
+    "411(2)": {
+      "start": 675,
+      "end": 850,
+      "sha256": "8af8ab44a219ba8f41ab3986b7ddea58881d8d307f9d87feca7eb38c76791e53"
+    },
+    "411(3)": {
+      "start": 851,
+      "end": 1184,
+      "sha256": "63920bfffc51db00bf290c4db19485826378df8c84f93f1342701381f8af95db"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_action_employer_response_target",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "respondsToCoveredEmployee",
+        "respondsToCoveredRepresentative"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "respondsToCoveredEmployee"
+          },
+          {
+            "var": "respondsToCoveredRepresentative"
+          }
+        ]
+      },
+      "review_note": "The response is to industrial action by a covered employee or their bargaining representative.",
+      "passage_ids": [
+        "411(1)"
+      ]
+    },
+    {
+      "id": "fw_action_employer_response_actor",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "coveredEmployer",
+        "againstCoveredEmployees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredEmployer"
+          },
+          {
+            "var": "againstCoveredEmployees"
+          }
+        ]
+      },
+      "review_note": "The covered employer acts against one or more covered employees.",
+      "passage_ids": [
+        "411(1)"
+      ]
+    },
+    {
+      "id": "fw_action_employer_response_conference",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "responseToBallotAuthorisedAction",
+        "employerAndRepresentativesComplied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "responseToBallotAuthorisedAction"
+            }
+          },
+          {
+            "var": "employerAndRepresentativesComplied"
+          }
+        ]
+      },
+      "review_note": "For a response to ballot-authorised action, the employer and its representatives must not contravene relevant section 448A orders.",
+      "passage_ids": [
+        "411(3)"
+      ]
+    },
+    {
+      "id": "fw_action_employer_response_base",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "respondsToEligibleAction",
+        "actorAndTargetMet",
+        "commonMet",
+        "conferenceMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "respondsToEligibleAction"
+          },
+          {
+            "var": "actorAndTargetMet"
+          },
+          {
+            "var": "commonMet"
+          },
+          {
+            "var": "conferenceMet"
+          }
+        ]
+      },
+      "review_note": "Employer response action meets the response, actor, common and additional requirements.",
+      "passage_ids": [
+        "411(1)"
+      ]
+    }
+  ]
+}

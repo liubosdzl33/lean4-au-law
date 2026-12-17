@@ -1,0 +1,151 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "410",
+  "provision_key": "v3:da42a9877d935ed326a6fe124a1a8f40ec2175794df803442f1d5251c1492a5c",
+  "provision_sha256": "ca6cf557478754b6b4d83cdd1cb86b9b3527c0701185e1cd5c1551a39e9768a9",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "410(1)": {
+      "start": 54,
+      "end": 667,
+      "sha256": "4acbdb957f773a57f2bf4c91134fdfc4024ff44f48973ca39da47dda2dba1179"
+    },
+    "410(2)": {
+      "start": 668,
+      "end": 956,
+      "sha256": "d588e88dc27af2d742842c13c2b069099c1385e829e587e74d3b0795a7582be9"
+    },
+    "410(3)": {
+      "start": 957,
+      "end": 1215,
+      "sha256": "482ce0f96f89712dc05fa8f7da6851301c438ca2e66642540337290085c5408f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_action_employee_response_actor",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "againstCoveredEmployer",
+        "eligibleRepresentative",
+        "coveredEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "againstCoveredEmployer"
+          },
+          {
+            "or": [
+              {
+                "var": "eligibleRepresentative"
+              },
+              {
+                "var": "coveredEmployee"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The actor is a covered employee or relevant representative, acting against a covered employer.",
+      "passage_ids": [
+        "410(1)"
+      ]
+    },
+    {
+      "id": "fw_action_employee_response_base",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "respondsToEmployerAction",
+        "actorEligible",
+        "commonMet",
+        "demarcationCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "respondsToEmployerAction"
+          },
+          {
+            "var": "actorEligible"
+          },
+          {
+            "var": "commonMet"
+          },
+          {
+            "var": "demarcationCompliant"
+          }
+        ]
+      },
+      "review_note": "Employee response action responds to employer industrial action and meets the actor, common and demarcation requirements.",
+      "passage_ids": [
+        "410(1)"
+      ]
+    },
+    {
+      "id": "fw_action_employee_response_demarcation",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "representativeOrganises",
+        "significantDemarcation",
+        "relevantOrderContravened"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "representativeOrganises"
+            }
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "significantDemarcation"
+                }
+              },
+              {
+                "not": {
+                  "var": "relevantOrderContravened"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Representative-organised or engaged action cannot significantly relate to demarcation or contravene a relevant order.",
+      "passage_ids": [
+        "410(2)"
+      ]
+    },
+    {
+      "id": "fw_action_employee_response_officer",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "organisationIsRelevantRepresentative",
+        "actorIsOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "organisationIsRelevantRepresentative"
+          },
+          {
+            "var": "actorIsOfficer"
+          }
+        ]
+      },
+      "review_note": "An officer of the employee organisation is included where it is the relevant representative.",
+      "passage_ids": [
+        "410(3)"
+      ]
+    }
+  ]
+}

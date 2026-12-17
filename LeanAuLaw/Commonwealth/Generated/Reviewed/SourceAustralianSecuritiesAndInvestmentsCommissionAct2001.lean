@@ -619,6 +619,303 @@ theorem asic_12dm_invoice_exception_depends_on_reasonableCausePaymentOrChargeRig
 theorem asic_12dm_invoice_exception_rejecting_assignment :
     asic_12dm_invoice_exception false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection (5) requires promoter provision of financial products and supply to others under transactions arranged or effected by participants, not all promoters. Subsection (6) expands the relevant terms.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DK Pyramid selling of financial products / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 1063add01cedb34475dabc6878c959d5e8001c67c9811cfa2b5615b119ae1e22. -/
+def asic_12dk_scheme (productsProvidedByPromoter productsSuppliedToOthers transactionsByParticipants notAllPromoters : Bool) : Bool :=
+  (productsProvidedByPromoter && productsSuppliedToOthers && transactionsByParticipants && notAllPromoters)
+theorem asic_12dk_scheme_satisfying_assignment :
+    asic_12dk_scheme true true true true = true := rfl
+theorem asic_12dk_scheme_depends_on_productsProvidedByPromoter :
+    (asic_12dk_scheme false true true true = false) ∧
+      asic_12dk_scheme true true true true = true := by constructor <;> rfl
+theorem asic_12dk_scheme_depends_on_productsSuppliedToOthers :
+    (asic_12dk_scheme true false true true = false) ∧
+      asic_12dk_scheme true true true true = true := by constructor <;> rfl
+theorem asic_12dk_scheme_depends_on_transactionsByParticipants :
+    (asic_12dk_scheme true true false true = false) ∧
+      asic_12dk_scheme true true true true = true := by constructor <;> rfl
+theorem asic_12dk_scheme_depends_on_notAllPromoters :
+    (asic_12dk_scheme true true true false = false) ∧
+      asic_12dk_scheme true true true true = true := by constructor <;> rfl
+theorem asic_12dk_scheme_rejecting_assignment :
+    asic_12dk_scheme false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) concerns an actual payment by a participating, applying or invited target to or for the promoter or participant, induced by the specified prospect of benefits from introductions. Subsection (4) governs prospects and partial payments.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DK Pyramid selling of financial products / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 1063add01cedb34475dabc6878c959d5e8001c67c9811cfa2b5615b119ae1e22. -/
+def asic_12dk_actual (promoterOrParticipant schemeApplies targetParticipatesOrAppliedOrInvited paymentToOrForPerson prospectInducedPayment : Bool) : Bool :=
+  (promoterOrParticipant && schemeApplies && targetParticipatesOrAppliedOrInvited && paymentToOrForPerson && prospectInducedPayment)
+theorem asic_12dk_actual_satisfying_assignment :
+    asic_12dk_actual true true true true true = true := rfl
+theorem asic_12dk_actual_depends_on_promoterOrParticipant :
+    (asic_12dk_actual false true true true true = false) ∧
+      asic_12dk_actual true true true true true = true := by constructor <;> rfl
+theorem asic_12dk_actual_depends_on_schemeApplies :
+    (asic_12dk_actual true false true true true = false) ∧
+      asic_12dk_actual true true true true true = true := by constructor <;> rfl
+theorem asic_12dk_actual_depends_on_targetParticipatesOrAppliedOrInvited :
+    (asic_12dk_actual true true false true true = false) ∧
+      asic_12dk_actual true true true true true = true := by constructor <;> rfl
+theorem asic_12dk_actual_depends_on_paymentToOrForPerson :
+    (asic_12dk_actual true true true false true = false) ∧
+      asic_12dk_actual true true true true true = true := by constructor <;> rfl
+theorem asic_12dk_actual_depends_on_prospectInducedPayment :
+    (asic_12dk_actual true true true true false = false) ∧
+      asic_12dk_actual true true true true true = true := by constructor <;> rfl
+theorem asic_12dk_actual_rejecting_assignment :
+    asic_12dk_actual false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) covers an attempt by holding out the specified introduction prospect to induce payment, or joining and payment for a non-participant. The payment must benefit a specified promoter or participant.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DK Pyramid selling of financial products / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 1063add01cedb34475dabc6878c959d5e8001c67c9811cfa2b5615b119ae1e22. -/
+def asic_12dk_attempt (promoterParticipantOrOtherwiseActing schemeApplies introductionProspectAttempt targetPaymentAttempt : Bool) : Bool :=
+  (promoterParticipantOrOtherwiseActing && schemeApplies && introductionProspectAttempt && targetPaymentAttempt)
+theorem asic_12dk_attempt_satisfying_assignment :
+    asic_12dk_attempt true true true true = true := rfl
+theorem asic_12dk_attempt_depends_on_promoterParticipantOrOtherwiseActing :
+    (asic_12dk_attempt false true true true = false) ∧
+      asic_12dk_attempt true true true true = true := by constructor <;> rfl
+theorem asic_12dk_attempt_depends_on_schemeApplies :
+    (asic_12dk_attempt true false true true = false) ∧
+      asic_12dk_attempt true true true true = true := by constructor <;> rfl
+theorem asic_12dk_attempt_depends_on_introductionProspectAttempt :
+    (asic_12dk_attempt true true false true = false) ∧
+      asic_12dk_attempt true true true true = true := by constructor <;> rfl
+theorem asic_12dk_attempt_depends_on_targetPaymentAttempt :
+    (asic_12dk_attempt true true true false = false) ∧
+      asic_12dk_attempt true true true true = true := by constructor <;> rfl
+theorem asic_12dk_attempt_rejecting_assignment :
+    asic_12dk_attempt false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) covers promotion of a scheme requiring payment by a participating, applying or invited target to a specified beneficiary, induced by the prospect of payments from other potential participants.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DK Pyramid selling of financial products / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 1063add01cedb34475dabc6878c959d5e8001c67c9811cfa2b5615b119ae1e22. -/
+def asic_12dk_promotion (promotesOrParticipatesInPromotion schemePaymentFromEligibleTarget paymentBenefitsSpecifiedPerson paymentInducedByProspect : Bool) : Bool :=
+  (promotesOrParticipatesInPromotion && schemePaymentFromEligibleTarget && paymentBenefitsSpecifiedPerson && paymentInducedByProspect)
+theorem asic_12dk_promotion_satisfying_assignment :
+    asic_12dk_promotion true true true true = true := rfl
+theorem asic_12dk_promotion_depends_on_promotesOrParticipatesInPromotion :
+    (asic_12dk_promotion false true true true = false) ∧
+      asic_12dk_promotion true true true true = true := by constructor <;> rfl
+theorem asic_12dk_promotion_depends_on_schemePaymentFromEligibleTarget :
+    (asic_12dk_promotion true false true true = false) ∧
+      asic_12dk_promotion true true true true = true := by constructor <;> rfl
+theorem asic_12dk_promotion_depends_on_paymentBenefitsSpecifiedPerson :
+    (asic_12dk_promotion true true false true = false) ∧
+      asic_12dk_promotion true true true true = true := by constructor <;> rfl
+theorem asic_12dk_promotion_depends_on_paymentInducedByProspect :
+    (asic_12dk_promotion true true true false = false) ∧
+      asic_12dk_promotion true true true true = true := by constructor <;> rfl
+theorem asic_12dk_promotion_rejecting_assignment :
+    asic_12dk_promotion false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (1) and (3) restrict sending a credit or debit card to another person by or on behalf of the issuer, subject to (2).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DL Unsolicited credit cards and debit cards / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: df8bc83e30ac6971b93065b48d652aef67a0c6c60c8b6dd7ae0d23e3cd51b85c. -/
+def asic_12dl_send (issuerOrOnBehalf sendsToAnother isCreditOrDebit permittedSending : Bool) : Bool :=
+  (issuerOrOnBehalf && sendsToAnother && isCreditOrDebit && (!permittedSending))
+theorem asic_12dl_send_satisfying_assignment :
+    asic_12dl_send true true true false = true := rfl
+theorem asic_12dl_send_depends_on_issuerOrOnBehalf :
+    (asic_12dl_send false true true false = false) ∧
+      asic_12dl_send true true true false = true := by constructor <;> rfl
+theorem asic_12dl_send_depends_on_sendsToAnother :
+    (asic_12dl_send true false true false = false) ∧
+      asic_12dl_send true true true false = true := by constructor <;> rfl
+theorem asic_12dl_send_depends_on_isCreditOrDebit :
+    (asic_12dl_send true true false false = false) ∧
+      asic_12dl_send true true true false = true := by constructor <;> rfl
+theorem asic_12dl_send_depends_on_permittedSending :
+    (asic_12dl_send true true true false = true) ∧
+      asic_12dl_send true true true true = false := by constructor <;> rfl
+theorem asic_12dl_send_rejecting_assignment :
+    asic_12dl_send false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) permits a written request by the liable person or renewal, replacement or substitution for a same-kind card previously sent on the required written request or used for an intended purpose.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DL Unsolicited credit cards and debit cards / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: df8bc83e30ac6971b93065b48d652aef67a0c6c60c8b6dd7ae0d23e3cd51b85c. -/
+def asic_12dl_permission (liableWrittenRequest sameKindRenewalOrReplacement priorWrittenRequest priorIntendedUse : Bool) : Bool :=
+  (liableWrittenRequest || (sameKindRenewalOrReplacement && (priorWrittenRequest || priorIntendedUse)))
+theorem asic_12dl_permission_satisfying_assignment :
+    asic_12dl_permission false true false true = true := rfl
+theorem asic_12dl_permission_depends_on_liableWrittenRequest :
+    (asic_12dl_permission false false false false = false) ∧
+      asic_12dl_permission true false false false = true := by constructor <;> rfl
+theorem asic_12dl_permission_depends_on_sameKindRenewalOrReplacement :
+    (asic_12dl_permission false false false true = false) ∧
+      asic_12dl_permission false true false true = true := by constructor <;> rfl
+theorem asic_12dl_permission_depends_on_priorWrittenRequest :
+    (asic_12dl_permission false true false false = false) ∧
+      asic_12dl_permission false true true false = true := by constructor <;> rfl
+theorem asic_12dl_permission_depends_on_priorIntendedUse :
+    (asic_12dl_permission false true false false = false) ∧
+      asic_12dl_permission false true false true = true := by constructor <;> rfl
+theorem asic_12dl_permission_rejecting_assignment :
+    asic_12dl_permission false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (4) prohibits enabling the other person to use a credit card as debit or vice versa without that person’s written request.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DL Unsolicited credit cards and debit cards / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: df8bc83e30ac6971b93065b48d652aef67a0c6c60c8b6dd7ae0d23e3cd51b85c. -/
+def asic_12dl_conversion (enablesOtherCreditAsDebitOrDebitAsCredit writtenRequestByOther : Bool) : Bool :=
+  (enablesOtherCreditAsDebitOrDebitAsCredit && (!writtenRequestByOther))
+theorem asic_12dl_conversion_satisfying_assignment :
+    asic_12dl_conversion true false = true := rfl
+theorem asic_12dl_conversion_depends_on_enablesOtherCreditAsDebitOrDebitAsCredit :
+    (asic_12dl_conversion false false = false) ∧
+      asic_12dl_conversion true false = true := by constructor <;> rfl
+theorem asic_12dl_conversion_depends_on_writtenRequestByOther :
+    (asic_12dl_conversion true false = true) ∧
+      asic_12dl_conversion true true = false := by constructor <;> rfl
+theorem asic_12dl_conversion_rejecting_assignment :
+    asic_12dl_conversion false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (5) covers the listed kinds of credit article that are part of or provide access to a financial-product credit facility, or an article usable as such.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DL Unsolicited credit cards and debit cards / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: df8bc83e30ac6971b93065b48d652aef67a0c6c60c8b6dd7ae0d23e3cd51b85c. -/
+def asic_12dl_credit (creditArticleKind financialCreditFacility usableAsCreditArticle : Bool) : Bool :=
+  ((creditArticleKind && financialCreditFacility) || usableAsCreditArticle)
+theorem asic_12dl_credit_satisfying_assignment :
+    asic_12dl_credit false false true = true := rfl
+theorem asic_12dl_credit_depends_on_creditArticleKind :
+    (asic_12dl_credit false true false = false) ∧
+      asic_12dl_credit true true false = true := by constructor <;> rfl
+theorem asic_12dl_credit_depends_on_financialCreditFacility :
+    (asic_12dl_credit true false false = false) ∧
+      asic_12dl_credit true true false = true := by constructor <;> rfl
+theorem asic_12dl_credit_depends_on_usableAsCreditArticle :
+    (asic_12dl_credit false false false = false) ∧
+      asic_12dl_credit false false true = true := by constructor <;> rfl
+theorem asic_12dl_credit_rejecting_assignment :
+    asic_12dl_credit false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (5) covers articles intended to access the person’s qualifying financial-product account, or articles usable as such.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DL Unsolicited credit cards and debit cards / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: df8bc83e30ac6971b93065b48d652aef67a0c6c60c8b6dd7ae0d23e3cd51b85c. -/
+def asic_12dl_debit (intendedAccountAccess qualifyingAccount usableAsDebitArticle : Bool) : Bool :=
+  ((intendedAccountAccess && qualifyingAccount) || usableAsDebitArticle)
+theorem asic_12dl_debit_satisfying_assignment :
+    asic_12dl_debit false false true = true := rfl
+theorem asic_12dl_debit_depends_on_intendedAccountAccess :
+    (asic_12dl_debit false true false = false) ∧
+      asic_12dl_debit true true false = true := by constructor <;> rfl
+theorem asic_12dl_debit_depends_on_qualifyingAccount :
+    (asic_12dl_debit true false false = false) ∧
+      asic_12dl_debit true true false = true := by constructor <;> rfl
+theorem asic_12dl_debit_depends_on_usableAsDebitArticle :
+    (asic_12dl_debit false false false = false) ∧
+      asic_12dl_debit false false true = true := by constructor <;> rfl
+theorem asic_12dl_debit_rejecting_assignment :
+    asic_12dl_debit false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (5)–(6) define information provider by business and expressly include the listed broadcasting providers without limiting the definition.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DN Application of provisions of this Division to information providers / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9f16e6540f493d2d3b3d5b93d19f14e0d6726c862bf92017b5ef891603d8d87a. -/
+def asic_12dn_provider (businessProvidingInformation listedProvider : Bool) : Bool :=
+  (businessProvidingInformation || listedProvider)
+theorem asic_12dn_provider_satisfying_assignment :
+    asic_12dn_provider false true = true := rfl
+theorem asic_12dn_provider_depends_on_businessProvidingInformation :
+    (asic_12dn_provider false false = false) ∧
+      asic_12dn_provider true false = true := by constructor <;> rfl
+theorem asic_12dn_provider_depends_on_listedProvider :
+    (asic_12dn_provider false false = false) ∧
+      asic_12dn_provider false true = true := by constructor <;> rfl
+theorem asic_12dn_provider_rejecting_assignment :
+    asic_12dn_provider false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) covers publication in the information business or a radio/television broadcast by the specified ABC, SBS or licence-holder provider. It applies only to sections 12DA, 12DB, 12DC and 12DF.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DN Application of provisions of this Division to information providers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9f16e6540f493d2d3b3d5b93d19f14e0d6726c862bf92017b5ef891603d8d87a. -/
+def asic_12dn_general (informationProvider businessPublication eligibleBroadcaster broadcastByProvider : Bool) : Bool :=
+  (informationProvider && (businessPublication || (eligibleBroadcaster && broadcastByProvider)))
+theorem asic_12dn_general_satisfying_assignment :
+    asic_12dn_general true false true true = true := rfl
+theorem asic_12dn_general_depends_on_informationProvider :
+    (asic_12dn_general false false true true = false) ∧
+      asic_12dn_general true false true true = true := by constructor <;> rfl
+theorem asic_12dn_general_depends_on_businessPublication :
+    (asic_12dn_general true false false false = false) ∧
+      asic_12dn_general true true false false = true := by constructor <;> rfl
+theorem asic_12dn_general_depends_on_eligibleBroadcaster :
+    (asic_12dn_general true false false true = false) ∧
+      asic_12dn_general true false true true = true := by constructor <;> rfl
+theorem asic_12dn_general_depends_on_broadcastByProvider :
+    (asic_12dn_general true false true false = false) ∧
+      asic_12dn_general true false true true = true := by constructor <;> rfl
+theorem asic_12dn_general_rejecting_assignment :
+    asic_12dn_general false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) removes the exclusion for the specified financial-services publication where the provider or related body supplies the same kind, or the specified behalf or arrangement connection exists.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DN Application of provisions of this Division to information providers / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9f16e6540f493d2d3b3d5b93d19f14e0d6726c862bf92017b5ef891603d8d87a. -/
+def asic_12dn_services_exception (servicesPublication ownOrRelatedProviderSupply onBehalfOrArrangementSupplier onBehalfOrArrangementRelated : Bool) : Bool :=
+  (servicesPublication && (ownOrRelatedProviderSupply || onBehalfOrArrangementSupplier || onBehalfOrArrangementRelated))
+theorem asic_12dn_services_exception_satisfying_assignment :
+    asic_12dn_services_exception true false false true = true := rfl
+theorem asic_12dn_services_exception_depends_on_servicesPublication :
+    (asic_12dn_services_exception false false false true = false) ∧
+      asic_12dn_services_exception true false false true = true := by constructor <;> rfl
+theorem asic_12dn_services_exception_depends_on_ownOrRelatedProviderSupply :
+    (asic_12dn_services_exception true false false false = false) ∧
+      asic_12dn_services_exception true true false false = true := by constructor <;> rfl
+theorem asic_12dn_services_exception_depends_on_onBehalfOrArrangementSupplier :
+    (asic_12dn_services_exception true false false false = false) ∧
+      asic_12dn_services_exception true false true false = true := by constructor <;> rfl
+theorem asic_12dn_services_exception_depends_on_onBehalfOrArrangementRelated :
+    (asic_12dn_services_exception true false false false = false) ∧
+      asic_12dn_services_exception true false false true = true := by constructor <;> rfl
+theorem asic_12dn_services_exception_rejecting_assignment :
+    asic_12dn_services_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (4) removes the exclusion for the specified land-interest financial-product publication where the provider or related body supplies the same kind, or the specified behalf or arrangement connection exists. Subsection (4A) covers publication before or after the interest.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DN Application of provisions of this Division to information providers / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9f16e6540f493d2d3b3d5b93d19f14e0d6726c862bf92017b5ef891603d8d87a. -/
+def asic_12dn_land_exception (landProductPublication ownOrRelatedProviderSupply onBehalfOrArrangementSupplier onBehalfOrArrangementRelated : Bool) : Bool :=
+  (landProductPublication && (ownOrRelatedProviderSupply || onBehalfOrArrangementSupplier || onBehalfOrArrangementRelated))
+theorem asic_12dn_land_exception_satisfying_assignment :
+    asic_12dn_land_exception true false false true = true := rfl
+theorem asic_12dn_land_exception_depends_on_landProductPublication :
+    (asic_12dn_land_exception false false false true = false) ∧
+      asic_12dn_land_exception true false false true = true := by constructor <;> rfl
+theorem asic_12dn_land_exception_depends_on_ownOrRelatedProviderSupply :
+    (asic_12dn_land_exception true false false false = false) ∧
+      asic_12dn_land_exception true true false false = true := by constructor <;> rfl
+theorem asic_12dn_land_exception_depends_on_onBehalfOrArrangementSupplier :
+    (asic_12dn_land_exception true false false false = false) ∧
+      asic_12dn_land_exception true false true false = true := by constructor <;> rfl
+theorem asic_12dn_land_exception_depends_on_onBehalfOrArrangementRelated :
+    (asic_12dn_land_exception true false false false = false) ∧
+      asic_12dn_land_exception true false false true = true := by constructor <;> rfl
+theorem asic_12dn_land_exception_rejecting_assignment :
+    asic_12dn_land_exception false false false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -954,5 +1251,161 @@ theorem asic_12dm_invoice_exception_input_assignments_are_distinct : (booleanAss
 theorem asic_12dm_invoice_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem asic_12dm_invoice_exception_truth_table_true_count : booleanTrueCount asic_12dm_invoice_exception_truth_table = 1 := by decide
 theorem asic_12dm_invoice_exception_truth_table_false_count : booleanFalseCount asic_12dm_invoice_exception_truth_table = 1 := by decide
+
+def asic_12dk_scheme_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [productsProvidedByPromoter, productsSuppliedToOthers, transactionsByParticipants, notAllPromoters] =>
+        asic_12dk_scheme productsProvidedByPromoter productsSuppliedToOthers transactionsByParticipants notAllPromoters
+    | _ => false)
+theorem asic_12dk_scheme_truth_table_row_count : asic_12dk_scheme_truth_table.length = 16 := by simp [asic_12dk_scheme_truth_table, booleanAssignments_length]
+theorem asic_12dk_scheme_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dk_scheme_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dk_scheme_truth_table_true_count : booleanTrueCount asic_12dk_scheme_truth_table = 1 := by decide
+theorem asic_12dk_scheme_truth_table_false_count : booleanFalseCount asic_12dk_scheme_truth_table = 15 := by decide
+
+def asic_12dk_actual_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [promoterOrParticipant, schemeApplies, targetParticipatesOrAppliedOrInvited, paymentToOrForPerson, prospectInducedPayment] =>
+        asic_12dk_actual promoterOrParticipant schemeApplies targetParticipatesOrAppliedOrInvited paymentToOrForPerson prospectInducedPayment
+    | _ => false)
+theorem asic_12dk_actual_truth_table_row_count : asic_12dk_actual_truth_table.length = 32 := by simp [asic_12dk_actual_truth_table, booleanAssignments_length]
+theorem asic_12dk_actual_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12dk_actual_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12dk_actual_truth_table_true_count : booleanTrueCount asic_12dk_actual_truth_table = 1 := by decide
+theorem asic_12dk_actual_truth_table_false_count : booleanFalseCount asic_12dk_actual_truth_table = 31 := by decide
+
+def asic_12dk_attempt_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [promoterParticipantOrOtherwiseActing, schemeApplies, introductionProspectAttempt, targetPaymentAttempt] =>
+        asic_12dk_attempt promoterParticipantOrOtherwiseActing schemeApplies introductionProspectAttempt targetPaymentAttempt
+    | _ => false)
+theorem asic_12dk_attempt_truth_table_row_count : asic_12dk_attempt_truth_table.length = 16 := by simp [asic_12dk_attempt_truth_table, booleanAssignments_length]
+theorem asic_12dk_attempt_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dk_attempt_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dk_attempt_truth_table_true_count : booleanTrueCount asic_12dk_attempt_truth_table = 1 := by decide
+theorem asic_12dk_attempt_truth_table_false_count : booleanFalseCount asic_12dk_attempt_truth_table = 15 := by decide
+
+def asic_12dk_promotion_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [promotesOrParticipatesInPromotion, schemePaymentFromEligibleTarget, paymentBenefitsSpecifiedPerson, paymentInducedByProspect] =>
+        asic_12dk_promotion promotesOrParticipatesInPromotion schemePaymentFromEligibleTarget paymentBenefitsSpecifiedPerson paymentInducedByProspect
+    | _ => false)
+theorem asic_12dk_promotion_truth_table_row_count : asic_12dk_promotion_truth_table.length = 16 := by simp [asic_12dk_promotion_truth_table, booleanAssignments_length]
+theorem asic_12dk_promotion_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dk_promotion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dk_promotion_truth_table_true_count : booleanTrueCount asic_12dk_promotion_truth_table = 1 := by decide
+theorem asic_12dk_promotion_truth_table_false_count : booleanFalseCount asic_12dk_promotion_truth_table = 15 := by decide
+
+def asic_12dl_send_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [issuerOrOnBehalf, sendsToAnother, isCreditOrDebit, permittedSending] =>
+        asic_12dl_send issuerOrOnBehalf sendsToAnother isCreditOrDebit permittedSending
+    | _ => false)
+theorem asic_12dl_send_truth_table_row_count : asic_12dl_send_truth_table.length = 16 := by simp [asic_12dl_send_truth_table, booleanAssignments_length]
+theorem asic_12dl_send_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dl_send_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dl_send_truth_table_true_count : booleanTrueCount asic_12dl_send_truth_table = 1 := by decide
+theorem asic_12dl_send_truth_table_false_count : booleanFalseCount asic_12dl_send_truth_table = 15 := by decide
+
+def asic_12dl_permission_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [liableWrittenRequest, sameKindRenewalOrReplacement, priorWrittenRequest, priorIntendedUse] =>
+        asic_12dl_permission liableWrittenRequest sameKindRenewalOrReplacement priorWrittenRequest priorIntendedUse
+    | _ => false)
+theorem asic_12dl_permission_truth_table_row_count : asic_12dl_permission_truth_table.length = 16 := by simp [asic_12dl_permission_truth_table, booleanAssignments_length]
+theorem asic_12dl_permission_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dl_permission_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dl_permission_truth_table_true_count : booleanTrueCount asic_12dl_permission_truth_table = 11 := by decide
+theorem asic_12dl_permission_truth_table_false_count : booleanFalseCount asic_12dl_permission_truth_table = 5 := by decide
+
+def asic_12dl_conversion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [enablesOtherCreditAsDebitOrDebitAsCredit, writtenRequestByOther] =>
+        asic_12dl_conversion enablesOtherCreditAsDebitOrDebitAsCredit writtenRequestByOther
+    | _ => false)
+theorem asic_12dl_conversion_truth_table_row_count : asic_12dl_conversion_truth_table.length = 4 := by simp [asic_12dl_conversion_truth_table, booleanAssignments_length]
+theorem asic_12dl_conversion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dl_conversion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dl_conversion_truth_table_true_count : booleanTrueCount asic_12dl_conversion_truth_table = 1 := by decide
+theorem asic_12dl_conversion_truth_table_false_count : booleanFalseCount asic_12dl_conversion_truth_table = 3 := by decide
+
+def asic_12dl_credit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [creditArticleKind, financialCreditFacility, usableAsCreditArticle] =>
+        asic_12dl_credit creditArticleKind financialCreditFacility usableAsCreditArticle
+    | _ => false)
+theorem asic_12dl_credit_truth_table_row_count : asic_12dl_credit_truth_table.length = 8 := by simp [asic_12dl_credit_truth_table, booleanAssignments_length]
+theorem asic_12dl_credit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dl_credit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dl_credit_truth_table_true_count : booleanTrueCount asic_12dl_credit_truth_table = 5 := by decide
+theorem asic_12dl_credit_truth_table_false_count : booleanFalseCount asic_12dl_credit_truth_table = 3 := by decide
+
+def asic_12dl_debit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [intendedAccountAccess, qualifyingAccount, usableAsDebitArticle] =>
+        asic_12dl_debit intendedAccountAccess qualifyingAccount usableAsDebitArticle
+    | _ => false)
+theorem asic_12dl_debit_truth_table_row_count : asic_12dl_debit_truth_table.length = 8 := by simp [asic_12dl_debit_truth_table, booleanAssignments_length]
+theorem asic_12dl_debit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dl_debit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dl_debit_truth_table_true_count : booleanTrueCount asic_12dl_debit_truth_table = 5 := by decide
+theorem asic_12dl_debit_truth_table_false_count : booleanFalseCount asic_12dl_debit_truth_table = 3 := by decide
+
+def asic_12dn_provider_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [businessProvidingInformation, listedProvider] =>
+        asic_12dn_provider businessProvidingInformation listedProvider
+    | _ => false)
+theorem asic_12dn_provider_truth_table_row_count : asic_12dn_provider_truth_table.length = 4 := by simp [asic_12dn_provider_truth_table, booleanAssignments_length]
+theorem asic_12dn_provider_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dn_provider_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dn_provider_truth_table_true_count : booleanTrueCount asic_12dn_provider_truth_table = 3 := by decide
+theorem asic_12dn_provider_truth_table_false_count : booleanFalseCount asic_12dn_provider_truth_table = 1 := by decide
+
+def asic_12dn_general_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [informationProvider, businessPublication, eligibleBroadcaster, broadcastByProvider] =>
+        asic_12dn_general informationProvider businessPublication eligibleBroadcaster broadcastByProvider
+    | _ => false)
+theorem asic_12dn_general_truth_table_row_count : asic_12dn_general_truth_table.length = 16 := by simp [asic_12dn_general_truth_table, booleanAssignments_length]
+theorem asic_12dn_general_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dn_general_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dn_general_truth_table_true_count : booleanTrueCount asic_12dn_general_truth_table = 5 := by decide
+theorem asic_12dn_general_truth_table_false_count : booleanFalseCount asic_12dn_general_truth_table = 11 := by decide
+
+def asic_12dn_services_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [servicesPublication, ownOrRelatedProviderSupply, onBehalfOrArrangementSupplier, onBehalfOrArrangementRelated] =>
+        asic_12dn_services_exception servicesPublication ownOrRelatedProviderSupply onBehalfOrArrangementSupplier onBehalfOrArrangementRelated
+    | _ => false)
+theorem asic_12dn_services_exception_truth_table_row_count : asic_12dn_services_exception_truth_table.length = 16 := by simp [asic_12dn_services_exception_truth_table, booleanAssignments_length]
+theorem asic_12dn_services_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dn_services_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dn_services_exception_truth_table_true_count : booleanTrueCount asic_12dn_services_exception_truth_table = 7 := by decide
+theorem asic_12dn_services_exception_truth_table_false_count : booleanFalseCount asic_12dn_services_exception_truth_table = 9 := by decide
+
+def asic_12dn_land_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [landProductPublication, ownOrRelatedProviderSupply, onBehalfOrArrangementSupplier, onBehalfOrArrangementRelated] =>
+        asic_12dn_land_exception landProductPublication ownOrRelatedProviderSupply onBehalfOrArrangementSupplier onBehalfOrArrangementRelated
+    | _ => false)
+theorem asic_12dn_land_exception_truth_table_row_count : asic_12dn_land_exception_truth_table.length = 16 := by simp [asic_12dn_land_exception_truth_table, booleanAssignments_length]
+theorem asic_12dn_land_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dn_land_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dn_land_exception_truth_table_true_count : booleanTrueCount asic_12dn_land_exception_truth_table = 7 := by decide
+theorem asic_12dn_land_exception_truth_table_false_count : booleanFalseCount asic_12dn_land_exception_truth_table = 9 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

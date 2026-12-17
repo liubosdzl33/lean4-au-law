@@ -1,12 +1,12 @@
 {
-  "created_at_utc": "2026-12-17T23:07:16.955093+00:00",
-  "ledger_sha256": "a4eaaf0b701997fe334ebda4e6137d780ad3b9e60ea6ec9ff2202cc34e0fa6cd",
+  "created_at_utc": "2026-12-17T23:14:03.687664+00:00",
+  "ledger_sha256": "3ff949e6e37cb2cdb7e4d5dd5ebe8896c8e7cf94f248c719b8323d8fd7b410c6",
   "manifest_sha256": "d400bf564f6a678c55521271645209f4c0e64131862786089e8d6155711b713a",
   "checked_in_lean_sha256": "f8aa502d9469c0a6f63b25890374b131879cae998245fa26e77c7954749ced98",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
     "Reviewed/SourceActsInterpretationAct1901.lean": "f595e1e440690c25a53915febc0181274897e75ecdcff119fa9e697c5c554f55",
-    "Reviewed/SourceAustralianSecuritiesAndInvestmentsCommissionAct2001.lean": "d8e73f1950e2472eda0149d4b2d990c57efb25a935ba830527ce892a7cfb6e0c",
+    "Reviewed/SourceAustralianSecuritiesAndInvestmentsCommissionAct2001.lean": "c2d0173c262f9ffc121a4644250d5b17c1da32ba84df3005262b46ab3e972ab8",
     "Reviewed/SourceBankingAct1959.lean": "3591cfa65cc2d157deec048a240ed52561b117bb4b35247cdbc134bbd4913818",
     "Reviewed/SourceCommonwealthOfAustraliaConstitutionAct.lean": "2a8efd9e04465c2d85d799d32da49c19fa6294d3e13698bf2656ac1053fc0187",
     "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "bb37e2eedc6bd5bbd08a3129f11e64d7b68c3dd5e5fbccbdaadab202739eb5b2",
@@ -31,8 +31,8 @@
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
     "ReviewedRules.lean": "f8aa502d9469c0a6f63b25890374b131879cae998245fa26e77c7954749ced98"
   },
-  "rule_count": 4854,
-  "title_section_pairs": 1327,
+  "rule_count": 4867,
+  "title_section_pairs": 1330,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -162,6 +162,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 44.765,
+  "elapsed_seconds": 44.448,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

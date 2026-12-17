@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "d9cdde994114b1d01d7924dcb286566ed45a9f674e80139de1a42ac118d881a5",
+  "scenarios_sha256": "a66e451e701b76281bc828a59026c46faf8b267a3e6b4240e25640453e4bdc4f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -17596,6 +17596,213 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12DM",
           "sha256": "ff4aa3b5472a94c858f6e35d0a76c3b85de4bc0217ff9c81136ddcb10de87016"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dk-scheme-required",
+      "interpretation": "The actual-payment screen requires a trading scheme within subsection (5).",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 1,
+      "barred": 240,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dk_actual",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DK",
+          "sha256": "ca7011a616a6d3c41a40a6f5f8efe2dbf9cd84186af20537a7a53484855fbcfa"
+        },
+        {
+          "id": "asic_12dk_scheme",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DK",
+          "sha256": "f724fa67248152efbb1a275f73dc8c37abbd05703f71398a01afecb12f8ef0f0"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dl-send-permission",
+      "interpretation": "Permitted sending under subsection (2) excludes the subsection (1) screen.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 5,
+      "barred": 88,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dl_permission",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DL",
+          "sha256": "c222f3c821accb8dddce6b4e1b3712bf95165bcaf5f836e6ea08ab1585799782"
+        },
+        {
+          "id": "asic_12dl_send",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DL",
+          "sha256": "fba5364825e6139d075765251bde6fdc34d061ec260b41818308cc76adfbd506"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dl-conversion-request",
+      "interpretation": "Conversion in accordance with the other person’s written request is excluded.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dl_conversion",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DL",
+          "sha256": "3eb52296128f8360de6064b3f3147436dd141f0c2a15b221e0ddd7d267914c0a"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dn-raw-exception",
+      "interpretation": "A publication satisfying the general provider rule may be an advertisement or fall within a connected-supply exception.",
+      "expect": "overlap",
+      "assignments": 8192,
+      "enabled": 2560,
+      "barred": 6896,
+      "overlap": 2155,
+      "witnesses": [
+        {
+          "provider": true,
+          "business": false,
+          "broadcaster": true,
+          "broadcast": true,
+          "ad": false,
+          "services": false,
+          "own": false,
+          "behalf": false,
+          "related": false,
+          "land": true,
+          "landOwn": false,
+          "landBehalf": false,
+          "landRelated": true
+        },
+        {
+          "provider": true,
+          "business": false,
+          "broadcaster": true,
+          "broadcast": true,
+          "ad": false,
+          "services": false,
+          "own": false,
+          "behalf": false,
+          "related": false,
+          "land": true,
+          "landOwn": false,
+          "landBehalf": true,
+          "landRelated": false
+        },
+        {
+          "provider": true,
+          "business": false,
+          "broadcaster": true,
+          "broadcast": true,
+          "ad": false,
+          "services": false,
+          "own": false,
+          "behalf": false,
+          "related": false,
+          "land": true,
+          "landOwn": false,
+          "landBehalf": true,
+          "landRelated": true
+        },
+        {
+          "provider": true,
+          "business": false,
+          "broadcaster": true,
+          "broadcast": true,
+          "ad": false,
+          "services": false,
+          "own": false,
+          "behalf": false,
+          "related": false,
+          "land": true,
+          "landOwn": true,
+          "landBehalf": false,
+          "landRelated": false
+        },
+        {
+          "provider": true,
+          "business": false,
+          "broadcaster": true,
+          "broadcast": true,
+          "ad": false,
+          "services": false,
+          "own": false,
+          "behalf": false,
+          "related": false,
+          "land": true,
+          "landOwn": true,
+          "landBehalf": false,
+          "landRelated": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dn_general",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DN",
+          "sha256": "17663a7df2e3e09efd1835a66d69bf87b95e651c0ed6b469310372adaca43a01"
+        },
+        {
+          "id": "asic_12dn_land_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DN",
+          "sha256": "44222987e868f2e6e5f99b5d931e123c145ace75f3b4d48a71441d42b705ddc2"
+        },
+        {
+          "id": "asic_12dn_services_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DN",
+          "sha256": "6ec4b90849b7806f25211da32508e79e5d96a3e92b2f152e00368857a055f184"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dn-effective-exception",
+      "interpretation": "The effective publication exclusion does not apply to advertisements or the specified connected publications.",
+      "expect": "disjoint",
+      "assignments": 8192,
+      "enabled": 405,
+      "barred": 6896,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dn_general",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DN",
+          "sha256": "17663a7df2e3e09efd1835a66d69bf87b95e651c0ed6b469310372adaca43a01"
+        },
+        {
+          "id": "asic_12dn_land_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DN",
+          "sha256": "44222987e868f2e6e5f99b5d931e123c145ace75f3b4d48a71441d42b705ddc2"
+        },
+        {
+          "id": "asic_12dn_services_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DN",
+          "sha256": "6ec4b90849b7806f25211da32508e79e5d96a3e92b2f152e00368857a055f184"
         }
       ]
     }

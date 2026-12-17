@@ -19,8 +19,8 @@
   "inputs": {
     "data/manifest_reviewed_rules.json": "d400bf564f6a678c55521271645209f4c0e64131862786089e8d6155711b713a",
     "data/campaign_manifests/corporations-act-2001-C2026C00553.json": "b3d27b04b435f4a2a71e069b411cc766f4fd89600dd7bb39c0347cc099cdeb67",
-    "data/reviewed_rules.json": "a4eaaf0b701997fe334ebda4e6137d780ad3b9e60ea6ec9ff2202cc34e0fa6cd",
-    "data/reviewed_passages.json": "84026bbfc6db60439317956fca8917906d75c289111f4945dd49b16bb0f2988f"
+    "data/reviewed_rules.json": "3ff949e6e37cb2cdb7e4d5dd5ebe8896c8e7cf94f248c719b8323d8fd7b410c6",
+    "data/reviewed_passages.json": "91cd651331c91303578268fa410850e1c30dbea78dd69919c0ddafcd3103ddaa"
   },
   "extractor_version": 5,
   "reviewed_rules": 604,

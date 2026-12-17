@@ -1,0 +1,63 @@
+{
+  "model_sha256": "c0a404dfc8f918d536d30c22230cfe6e6e56973be770ac7162025a0f545ed50e",
+  "spec_sha256": {
+    "12DK": "502a21251fbdf96acb1520dd369621ef17a0aaceb048ed4e7c2429ecd882f037",
+    "12DL": "75ebfa61ced1d5d9af1c33f3c4f7310d71e68abc474b4eb38c2f8882c5315674",
+    "12DN": "ce22b251a098bfa9bd92a9ede19e6ac28e0d1a271184c176d707f00f93fc0fb1"
+  },
+  "scope": "Selected ASIC Act scheme, card and publication screens. Legal classifications are supplied.",
+  "checks": [
+    {
+      "scenario": "trading-scheme",
+      "assignments": 16
+    },
+    {
+      "scenario": "actual-payment",
+      "assignments": 64
+    },
+    {
+      "scenario": "attempt",
+      "assignments": 256
+    },
+    {
+      "scenario": "promotion",
+      "assignments": 32
+    },
+    {
+      "scenario": "credit-card",
+      "assignments": 64
+    },
+    {
+      "scenario": "debit-card",
+      "assignments": 16
+    },
+    {
+      "scenario": "card-sending",
+      "assignments": 128
+    },
+    {
+      "scenario": "card-conversion",
+      "assignments": 32
+    },
+    {
+      "scenario": "provider",
+      "assignments": 64
+    },
+    {
+      "scenario": "broadcaster",
+      "assignments": 64
+    },
+    {
+      "scenario": "publication-exclusion",
+      "assignments": 1024
+    },
+    {
+      "scenario": "unaffected-section",
+      "assignments": 1024
+    },
+    {
+      "scenario": "connection",
+      "assignments": 16
+    }
+  ]
+}

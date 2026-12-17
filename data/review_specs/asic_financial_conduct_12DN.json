@@ -1,0 +1,188 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DN",
+  "provision_key": "v3:a933bc9f8b7e2b394b64ce8a0939dfd2f8957b2ae55d780cd3de85999e190245",
+  "provision_sha256": "9f16e6540f493d2d3b3d5b93d19f14e0d6726c862bf92017b5ef891603d8d87a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DN": {
+      "start": 0,
+      "end": 3683,
+      "sha256": "9f16e6540f493d2d3b3d5b93d19f14e0d6726c862bf92017b5ef891603d8d87a"
+    },
+    "12DN(1)": {
+      "start": 86,
+      "end": 640,
+      "sha256": "7800317bad5215f23815c6c94e78712329709fc7b1c01f2bf0e6d1d51907e868"
+    },
+    "12DN(2)": {
+      "start": 641,
+      "end": 787,
+      "sha256": "025273ecae27c52b8cdf67801e8ff1ca856659af1cd81f86d4b77a66b03bdaa8"
+    },
+    "12DN(3)": {
+      "start": 788,
+      "end": 1804,
+      "sha256": "b2cac05df49a77646529519b49ca36b4e9778aa42e08b18abdec010b1235fbcf"
+    },
+    "12DN(4)": {
+      "start": 1805,
+      "end": 2816,
+      "sha256": "806ef08005bb4c42e9c6bb797f8575caaa50e5953d6cf11156342de3946969e1"
+    },
+    "12DN(4A)": {
+      "start": 2817,
+      "end": 2978,
+      "sha256": "0d76e65006a9f2de6d3936a3c855850c254812be04972726aa6c5d966ccd6721"
+    },
+    "12DN(5)": {
+      "start": 2979,
+      "end": 3166,
+      "sha256": "1c516c6e9b7676ca2670df39801ea012ceebcaf786635205a3356cbf7e6ebacc"
+    },
+    "12DN(6)": {
+      "start": 3167,
+      "end": 3683,
+      "sha256": "05dde522b7f69a0f5186d736d9f9a9c1fce6a9c9f256eb2df7095f9fd867eea7"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dn_provider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "businessProvidingInformation",
+        "listedProvider"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "businessProvidingInformation"
+          },
+          {
+            "var": "listedProvider"
+          }
+        ]
+      },
+      "review_note": "Subsections (5)–(6) define information provider by business and expressly include the listed broadcasting providers without limiting the definition.",
+      "passage_ids": [
+        "12DN(5)",
+        "12DN(6)"
+      ]
+    },
+    {
+      "id": "asic_12dn_general",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "informationProvider",
+        "businessPublication",
+        "eligibleBroadcaster",
+        "broadcastByProvider"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationProvider"
+          },
+          {
+            "or": [
+              {
+                "var": "businessPublication"
+              },
+              {
+                "and": [
+                  {
+                    "var": "eligibleBroadcaster"
+                  },
+                  {
+                    "var": "broadcastByProvider"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers publication in the information business or a radio/television broadcast by the specified ABC, SBS or licence-holder provider. It applies only to sections 12DA, 12DB, 12DC and 12DF.",
+      "passage_ids": [
+        "12DN(1)"
+      ]
+    },
+    {
+      "id": "asic_12dn_services_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "servicesPublication",
+        "ownOrRelatedProviderSupply",
+        "onBehalfOrArrangementSupplier",
+        "onBehalfOrArrangementRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "servicesPublication"
+          },
+          {
+            "or": [
+              {
+                "var": "ownOrRelatedProviderSupply"
+              },
+              {
+                "var": "onBehalfOrArrangementSupplier"
+              },
+              {
+                "var": "onBehalfOrArrangementRelated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (3) removes the exclusion for the specified financial-services publication where the provider or related body supplies the same kind, or the specified behalf or arrangement connection exists.",
+      "passage_ids": [
+        "12DN(3)"
+      ]
+    },
+    {
+      "id": "asic_12dn_land_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "landProductPublication",
+        "ownOrRelatedProviderSupply",
+        "onBehalfOrArrangementSupplier",
+        "onBehalfOrArrangementRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "landProductPublication"
+          },
+          {
+            "or": [
+              {
+                "var": "ownOrRelatedProviderSupply"
+              },
+              {
+                "var": "onBehalfOrArrangementSupplier"
+              },
+              {
+                "var": "onBehalfOrArrangementRelated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (4) removes the exclusion for the specified land-interest financial-product publication where the provider or related body supplies the same kind, or the specified behalf or arrangement connection exists. Subsection (4A) covers publication before or after the interest.",
+      "passage_ids": [
+        "12DN(4)",
+        "12DN(4A)"
+      ]
+    }
+  ]
+}

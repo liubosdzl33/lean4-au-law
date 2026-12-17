@@ -29275,6 +29275,392 @@
       },
       "expect": "disjoint",
       "interpretation": "Reasonable cause to believe a payment or charge right existed excludes the invoice screen."
+    },
+    {
+      "id": "asic-12dk-scheme-required",
+      "variables": [
+        "provided",
+        "supplied",
+        "transactions",
+        "notAll",
+        "role",
+        "target",
+        "payment",
+        "prospect"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12dk_actual",
+          "inputs": {
+            "promoterOrParticipant": {
+              "var": "role"
+            },
+            "schemeApplies": {
+              "rule": {
+                "id": "asic_12dk_scheme",
+                "inputs": {
+                  "productsProvidedByPromoter": {
+                    "var": "provided"
+                  },
+                  "productsSuppliedToOthers": {
+                    "var": "supplied"
+                  },
+                  "transactionsByParticipants": {
+                    "var": "transactions"
+                  },
+                  "notAllPromoters": {
+                    "var": "notAll"
+                  }
+                }
+              }
+            },
+            "targetParticipatesOrAppliedOrInvited": {
+              "var": "target"
+            },
+            "paymentToOrForPerson": {
+              "var": "payment"
+            },
+            "prospectInducedPayment": {
+              "var": "prospect"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "asic_12dk_scheme",
+            "inputs": {
+              "productsProvidedByPromoter": {
+                "var": "provided"
+              },
+              "productsSuppliedToOthers": {
+                "var": "supplied"
+              },
+              "transactionsByParticipants": {
+                "var": "transactions"
+              },
+              "notAllPromoters": {
+                "var": "notAll"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The actual-payment screen requires a trading scheme within subsection (5)."
+    },
+    {
+      "id": "asic-12dl-send-permission",
+      "variables": [
+        "issuer",
+        "send",
+        "card",
+        "request",
+        "same",
+        "priorRequest",
+        "used"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12dl_send",
+          "inputs": {
+            "issuerOrOnBehalf": {
+              "var": "issuer"
+            },
+            "sendsToAnother": {
+              "var": "send"
+            },
+            "isCreditOrDebit": {
+              "var": "card"
+            },
+            "permittedSending": {
+              "rule": {
+                "id": "asic_12dl_permission",
+                "inputs": {
+                  "liableWrittenRequest": {
+                    "var": "request"
+                  },
+                  "sameKindRenewalOrReplacement": {
+                    "var": "same"
+                  },
+                  "priorWrittenRequest": {
+                    "var": "priorRequest"
+                  },
+                  "priorIntendedUse": {
+                    "var": "used"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12dl_permission",
+          "inputs": {
+            "liableWrittenRequest": {
+              "var": "request"
+            },
+            "sameKindRenewalOrReplacement": {
+              "var": "same"
+            },
+            "priorWrittenRequest": {
+              "var": "priorRequest"
+            },
+            "priorIntendedUse": {
+              "var": "used"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Permitted sending under subsection (2) excludes the subsection (1) screen."
+    },
+    {
+      "id": "asic-12dl-conversion-request",
+      "variables": [
+        "enable",
+        "request"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12dl_conversion",
+          "inputs": {
+            "enablesOtherCreditAsDebitOrDebitAsCredit": {
+              "var": "enable"
+            },
+            "writtenRequestByOther": {
+              "var": "request"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "request"
+      },
+      "expect": "disjoint",
+      "interpretation": "Conversion in accordance with the other person’s written request is excluded."
+    },
+    {
+      "id": "asic-12dn-raw-exception",
+      "variables": [
+        "provider",
+        "business",
+        "broadcaster",
+        "broadcast",
+        "ad",
+        "services",
+        "own",
+        "behalf",
+        "related",
+        "land",
+        "landOwn",
+        "landBehalf",
+        "landRelated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12dn_general",
+          "inputs": {
+            "informationProvider": {
+              "var": "provider"
+            },
+            "businessPublication": {
+              "var": "business"
+            },
+            "eligibleBroadcaster": {
+              "var": "broadcaster"
+            },
+            "broadcastByProvider": {
+              "var": "broadcast"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "ad"
+          },
+          {
+            "rule": {
+              "id": "asic_12dn_services_exception",
+              "inputs": {
+                "servicesPublication": {
+                  "var": "services"
+                },
+                "ownOrRelatedProviderSupply": {
+                  "var": "own"
+                },
+                "onBehalfOrArrangementSupplier": {
+                  "var": "behalf"
+                },
+                "onBehalfOrArrangementRelated": {
+                  "var": "related"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12dn_land_exception",
+              "inputs": {
+                "landProductPublication": {
+                  "var": "land"
+                },
+                "ownOrRelatedProviderSupply": {
+                  "var": "landOwn"
+                },
+                "onBehalfOrArrangementSupplier": {
+                  "var": "landBehalf"
+                },
+                "onBehalfOrArrangementRelated": {
+                  "var": "landRelated"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "A publication satisfying the general provider rule may be an advertisement or fall within a connected-supply exception."
+    },
+    {
+      "id": "asic-12dn-effective-exception",
+      "variables": [
+        "provider",
+        "business",
+        "broadcaster",
+        "broadcast",
+        "ad",
+        "services",
+        "own",
+        "behalf",
+        "related",
+        "land",
+        "landOwn",
+        "landBehalf",
+        "landRelated"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12dn_general",
+              "inputs": {
+                "informationProvider": {
+                  "var": "provider"
+                },
+                "businessPublication": {
+                  "var": "business"
+                },
+                "eligibleBroadcaster": {
+                  "var": "broadcaster"
+                },
+                "broadcastByProvider": {
+                  "var": "broadcast"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "ad"
+                },
+                {
+                  "rule": {
+                    "id": "asic_12dn_services_exception",
+                    "inputs": {
+                      "servicesPublication": {
+                        "var": "services"
+                      },
+                      "ownOrRelatedProviderSupply": {
+                        "var": "own"
+                      },
+                      "onBehalfOrArrangementSupplier": {
+                        "var": "behalf"
+                      },
+                      "onBehalfOrArrangementRelated": {
+                        "var": "related"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "asic_12dn_land_exception",
+                    "inputs": {
+                      "landProductPublication": {
+                        "var": "land"
+                      },
+                      "ownOrRelatedProviderSupply": {
+                        "var": "landOwn"
+                      },
+                      "onBehalfOrArrangementSupplier": {
+                        "var": "landBehalf"
+                      },
+                      "onBehalfOrArrangementRelated": {
+                        "var": "landRelated"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "ad"
+          },
+          {
+            "rule": {
+              "id": "asic_12dn_services_exception",
+              "inputs": {
+                "servicesPublication": {
+                  "var": "services"
+                },
+                "ownOrRelatedProviderSupply": {
+                  "var": "own"
+                },
+                "onBehalfOrArrangementSupplier": {
+                  "var": "behalf"
+                },
+                "onBehalfOrArrangementRelated": {
+                  "var": "related"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12dn_land_exception",
+              "inputs": {
+                "landProductPublication": {
+                  "var": "land"
+                },
+                "ownOrRelatedProviderSupply": {
+                  "var": "landOwn"
+                },
+                "onBehalfOrArrangementSupplier": {
+                  "var": "landBehalf"
+                },
+                "onBehalfOrArrangementRelated": {
+                  "var": "landRelated"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The effective publication exclusion does not apply to advertisements or the specified connected publications."
     }
   ]
 }

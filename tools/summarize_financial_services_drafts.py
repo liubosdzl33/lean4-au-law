@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "reports/financial_services_local_drafts.json"
 LABELS = ("12DA", "12DB", "12DC", "12DD", "12DE", "12DF", "12DG",
-          "12DH", "12DI", "12DJ", "12DM")
+          "12DH", "12DI", "12DJ", "12DK", "12DL", "12DM", "12DN")
 NOTES = {
     "12DA": "The draft identifies the general prohibition and document exception. The reviewed screen also records the hypothetical continuous-disclosure exceptions.",
     "12DB": "The draft describes misleading as a default unless proven otherwise. The presumption applies to testimonial categories in proceedings and subsection (1B) rejects an onus of proving non-misleading conduct. The reviewed screen also distinguishes the listed categories and document exceptions.",
@@ -22,7 +22,10 @@ NOTES = {
     "12DH": "The draft calls the promises false. The provision requires inducement by the specified representation and a post-contract contingency, without a separate falsity element.",
     "12DI": "The draft describes intent not to supply. The reviewed model also covers materially different supply and the separate reasonable-grounds test at acceptance.",
     "12DJ": "The draft describes the conduct. The reviewed screen preserves the connection to supply to a consumer or payment by a consumer.",
+    "12DK": "The draft covers actual payment only and saw a truncated prefix. The full text separately covers attempts, promotion, trading-scheme elements and the substantial-inducement and partial-payment rules.",
+    "12DL": "The draft omits the intended-use alternative for a previous card and the separate card-conversion restriction. The reviewed model includes both and the statutory card definitions.",
     "12DM": "The draft combines the reasonable-cause exceptions. The reviewed screens distinguish payment from payment or charge, and the guide records the separate burdens.",
+    "12DN": "The draft describes a continuous range of sections. The full text names only 12DA, 12DB, 12DC and 12DF. The reviewed model also distinguishes the provider and publication exceptions. The draft saw a truncated prefix.",
 }
 
 

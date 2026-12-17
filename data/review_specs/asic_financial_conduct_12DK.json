@@ -1,0 +1,186 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DK",
+  "provision_key": "v3:84409d7ee667efa5bda77577770e847d4bb59b9f669e44d0c60167b2ac9aa365",
+  "provision_sha256": "1063add01cedb34475dabc6878c959d5e8001c67c9811cfa2b5615b119ae1e22",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DK": {
+      "start": 0,
+      "end": 4934,
+      "sha256": "1063add01cedb34475dabc6878c959d5e8001c67c9811cfa2b5615b119ae1e22"
+    },
+    "12DK(1)": {
+      "start": 43,
+      "end": 848,
+      "sha256": "8592f75a19cdda4ed421383f90cb58a90d26c896e141645c25a461c356236602"
+    },
+    "12DK(2)": {
+      "start": 849,
+      "end": 1897,
+      "sha256": "1100d03c3454da36d2d0be6712c6f293688e683c4e8b658407f22ab302e4b29a"
+    },
+    "12DK(3)": {
+      "start": 1898,
+      "end": 2651,
+      "sha256": "c66d673a76847b22272340daf7f73cd737e5b2d94eaa9e0eed1b7310642f4c45"
+    },
+    "12DK(3A)": {
+      "start": 2652,
+      "end": 2850,
+      "sha256": "c8c5f96b45dc04bbe7747d1c351eeaf93df4f01a36a18749cd381f7b96e1e5c6"
+    },
+    "12DK(4)": {
+      "start": 2851,
+      "end": 3573,
+      "sha256": "d754a2f97e5a120f8f73413c5c1ff00ab581298ed02557348deb4e2313e0a5b7"
+    },
+    "12DK(5)": {
+      "start": 3574,
+      "end": 4233,
+      "sha256": "39f489d2d7040ed9d9558553c9339946e899bc70d52929e97f83af4080c3d09a"
+    },
+    "12DK(6)": {
+      "start": 4234,
+      "end": 4934,
+      "sha256": "62b30a2e37f1f63f5008c6832aed56fc7ab674ca348e57f4037eaf922b750eea"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dk_scheme",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "productsProvidedByPromoter",
+        "productsSuppliedToOthers",
+        "transactionsByParticipants",
+        "notAllPromoters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "productsProvidedByPromoter"
+          },
+          {
+            "var": "productsSuppliedToOthers"
+          },
+          {
+            "var": "transactionsByParticipants"
+          },
+          {
+            "var": "notAllPromoters"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) requires promoter provision of financial products and supply to others under transactions arranged or effected by participants, not all promoters. Subsection (6) expands the relevant terms.",
+      "passage_ids": [
+        "12DK(5)",
+        "12DK(6)"
+      ]
+    },
+    {
+      "id": "asic_12dk_actual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "promoterOrParticipant",
+        "schemeApplies",
+        "targetParticipatesOrAppliedOrInvited",
+        "paymentToOrForPerson",
+        "prospectInducedPayment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "promoterOrParticipant"
+          },
+          {
+            "var": "schemeApplies"
+          },
+          {
+            "var": "targetParticipatesOrAppliedOrInvited"
+          },
+          {
+            "var": "paymentToOrForPerson"
+          },
+          {
+            "var": "prospectInducedPayment"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) concerns an actual payment by a participating, applying or invited target to or for the promoter or participant, induced by the specified prospect of benefits from introductions. Subsection (4) governs prospects and partial payments.",
+      "passage_ids": [
+        "12DK(1)",
+        "12DK(4)"
+      ]
+    },
+    {
+      "id": "asic_12dk_attempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "promoterParticipantOrOtherwiseActing",
+        "schemeApplies",
+        "introductionProspectAttempt",
+        "targetPaymentAttempt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "promoterParticipantOrOtherwiseActing"
+          },
+          {
+            "var": "schemeApplies"
+          },
+          {
+            "var": "introductionProspectAttempt"
+          },
+          {
+            "var": "targetPaymentAttempt"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) covers an attempt by holding out the specified introduction prospect to induce payment, or joining and payment for a non-participant. The payment must benefit a specified promoter or participant.",
+      "passage_ids": [
+        "12DK(2)",
+        "12DK(4)"
+      ]
+    },
+    {
+      "id": "asic_12dk_promotion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "promotesOrParticipatesInPromotion",
+        "schemePaymentFromEligibleTarget",
+        "paymentBenefitsSpecifiedPerson",
+        "paymentInducedByProspect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "promotesOrParticipatesInPromotion"
+          },
+          {
+            "var": "schemePaymentFromEligibleTarget"
+          },
+          {
+            "var": "paymentBenefitsSpecifiedPerson"
+          },
+          {
+            "var": "paymentInducedByProspect"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) covers promotion of a scheme requiring payment by a participating, applying or invited target to a specified beneficiary, induced by the prospect of payments from other potential participants.",
+      "passage_ids": [
+        "12DK(3)",
+        "12DK(4)"
+      ]
+    }
+  ]
+}

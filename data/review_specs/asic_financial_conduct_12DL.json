@@ -1,0 +1,209 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DL",
+  "provision_key": "v3:cf8ee1f15196dc32594ebd50bc030d5370599b5813771b9313ca2626a8ea1589",
+  "provision_sha256": "df8bc83e30ac6971b93065b48d652aef67a0c6c60c8b6dd7ae0d23e3cd51b85c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DL": {
+      "start": 0,
+      "end": 2629,
+      "sha256": "df8bc83e30ac6971b93065b48d652aef67a0c6c60c8b6dd7ae0d23e3cd51b85c"
+    },
+    "12DL(1)": {
+      "start": 46,
+      "end": 261,
+      "sha256": "96e746cdd2ee53000ed17278211929d0935304d6e5250a0c307995c7c66daa63"
+    },
+    "12DL(2)": {
+      "start": 262,
+      "end": 971,
+      "sha256": "b2e46907fda46a44dd6aec0d16b4e1e29ca5c580968836c50828f5e3a69a194f"
+    },
+    "12DL(3)": {
+      "start": 972,
+      "end": 1083,
+      "sha256": "4d26484e1ae028b76d348796c76643265c3ab0abdbd19a4bd52a93ada21103ce"
+    },
+    "12DL(4)": {
+      "start": 1084,
+      "end": 1433,
+      "sha256": "f12ad8a9eb917a8ab30c2c3fea67407ddcfe4ce61d7f76b22897fc8658fa64fa"
+    },
+    "12DL(4A)": {
+      "start": 1434,
+      "end": 1627,
+      "sha256": "92d6fe971229fcf5e56ad647aaad6b61535b52bcdc6e37b4ac534fc044cd9dcc"
+    },
+    "12DL(5)": {
+      "start": 1628,
+      "end": 2629,
+      "sha256": "5d5cc2067c8720ec5b03d916d17320036a1e37662b5635c63863069cd9aba494"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dl_send",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "issuerOrOnBehalf",
+        "sendsToAnother",
+        "isCreditOrDebit",
+        "permittedSending"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "issuerOrOnBehalf"
+          },
+          {
+            "var": "sendsToAnother"
+          },
+          {
+            "var": "isCreditOrDebit"
+          },
+          {
+            "not": {
+              "var": "permittedSending"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (1) and (3) restrict sending a credit or debit card to another person by or on behalf of the issuer, subject to (2).",
+      "passage_ids": [
+        "12DL(1)",
+        "12DL(3)"
+      ]
+    },
+    {
+      "id": "asic_12dl_permission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "liableWrittenRequest",
+        "sameKindRenewalOrReplacement",
+        "priorWrittenRequest",
+        "priorIntendedUse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "liableWrittenRequest"
+          },
+          {
+            "and": [
+              {
+                "var": "sameKindRenewalOrReplacement"
+              },
+              {
+                "or": [
+                  {
+                    "var": "priorWrittenRequest"
+                  },
+                  {
+                    "var": "priorIntendedUse"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2) permits a written request by the liable person or renewal, replacement or substitution for a same-kind card previously sent on the required written request or used for an intended purpose.",
+      "passage_ids": [
+        "12DL(2)"
+      ]
+    },
+    {
+      "id": "asic_12dl_conversion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "enablesOtherCreditAsDebitOrDebitAsCredit",
+        "writtenRequestByOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enablesOtherCreditAsDebitOrDebitAsCredit"
+          },
+          {
+            "not": {
+              "var": "writtenRequestByOther"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (4) prohibits enabling the other person to use a credit card as debit or vice versa without that person’s written request.",
+      "passage_ids": [
+        "12DL(4)"
+      ]
+    },
+    {
+      "id": "asic_12dl_credit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "creditArticleKind",
+        "financialCreditFacility",
+        "usableAsCreditArticle"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "creditArticleKind"
+              },
+              {
+                "var": "financialCreditFacility"
+              }
+            ]
+          },
+          {
+            "var": "usableAsCreditArticle"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) covers the listed kinds of credit article that are part of or provide access to a financial-product credit facility, or an article usable as such.",
+      "passage_ids": [
+        "12DL(5)"
+      ]
+    },
+    {
+      "id": "asic_12dl_debit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "intendedAccountAccess",
+        "qualifyingAccount",
+        "usableAsDebitArticle"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "intendedAccountAccess"
+              },
+              {
+                "var": "qualifyingAccount"
+              }
+            ]
+          },
+          {
+            "var": "usableAsDebitArticle"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) covers articles intended to access the person’s qualifying financial-product account, or articles usable as such.",
+      "passage_ids": [
+        "12DL(5)"
+      ]
+    }
+  ]
+}

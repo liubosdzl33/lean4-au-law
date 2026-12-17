@@ -87,7 +87,9 @@ reasonable cause to believe there was a right to payment on the person in
 the specified proceeding. The model takes the reasonable-cause findings as
 inputs.
 
-Sections 12DK, 12DL and 12DN remain to be modeled.
+The [market conduct model](FINANCIAL_MARKET_CONDUCT.md) covers sections
+12DK, 12DL and 12DN and supplies publication-adjusted screens for sections
+12DA, 12DB, 12DC and 12DF.
 
 The caller supplies legal classifications, reasonableness findings, financial
 services context and external statutory tests. The model does not determine
@@ -96,8 +98,8 @@ Strict-liability notes and external offence provisions require separate
 assessment.
 
 The [local draft snapshot](../reports/financial_services_local_drafts.json)
-records eleven Qwen proposals, their source hashes, token counts and elapsed
-times. The section 12DB and 12DE drafts received 3,000-character prefixes
+records fourteen Qwen proposals, their source hashes, token counts and elapsed
+times. The section 12DB, 12DE, 12DK and 12DN drafts received 3,000-character prefixes
 of longer provisions. Source and prefix hashes are recorded separately.
 Review notes identify omissions and compressed conditions. The
 proposals were compared with the source before the rules were imported.

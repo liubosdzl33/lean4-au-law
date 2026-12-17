@@ -57,6 +57,7 @@ jobs:
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/asic_financial_conduct_*.json
           python3 tools/check_financial_services_conduct.py --check --verify-lean
+          python3 tools/check_financial_market_conduct.py --check --verify-lean
           python3 tools/summarize_financial_services_drafts.py --check
       - name: Check federal acquisition queue and Judiciary Act jurisdiction
         run: |

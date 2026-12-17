@@ -4966,3 +4966,17 @@ supply unavailable. Both can apply. The three new interaction checks also
 confirm that the reasonable-cause exceptions exclude their respective
 assertion and invoice screens. The findings depend on supplied legal
 classifications and do not determine criminal guilt.
+
+## ASIC trading schemes, cards and information providers
+
+The [market model](../docs/FINANCIAL_MARKET_CONDUCT.md) adds 2,800 finite
+checks for sections 12DK, 12DL and 12DN. Five new
+[interactions](rule_conflict_checks.json) test scheme scope, permitted
+card sending, written conversion requests and publication exceptions.
+The general information-provider rule can overlap advertisements and
+connected-supply publications. The effective exclusion removes those
+cases and applies only to sections 12DA, 12DB, 12DC and 12DF.
+
+The checks use supplied findings about scheme participants, prospects,
+card types and publication connections. They do not determine criminal
+liability or establish a contradiction in the Act.

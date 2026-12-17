@@ -1,0 +1,67 @@
+{
+  "model_sha256": "869aa9bd2a8cb34fac3fb52608029d1bd89f40d29bed1a14c2b94025ac679601",
+  "scope_pins_sha256": "104701f2398263b93629de87280c947dd01dadaefe3187f0cb2340609474292a",
+  "scope": "Sections 91ZR\u201391ZY. Statutory findings, dates and provider status are supplied.",
+  "checks": [
+    {
+      "scenario": "listed-conduct",
+      "assignments": 128
+    },
+    {
+      "scenario": "public-housing",
+      "assignments": 8
+    },
+    {
+      "scenario": "prescribed-offence",
+      "assignments": 8
+    },
+    {
+      "scenario": "child-term",
+      "assignments": 4
+    },
+    {
+      "scenario": "false-statement",
+      "assignments": 16
+    },
+    {
+      "scenario": "transfer",
+      "assignments": 4
+    },
+    {
+      "scenario": "transfer-review",
+      "assignments": 4
+    },
+    {
+      "scenario": "repair",
+      "assignments": 16
+    },
+    {
+      "scenario": "demolition",
+      "assignments": 8
+    },
+    {
+      "scenario": "work-timing",
+      "assignments": 8
+    },
+    {
+      "scenario": "conviction-prerequisite",
+      "assignments": 1
+    },
+    {
+      "scenario": "residence-reference",
+      "assignments": 12
+    },
+    {
+      "scenario": "principal-residence",
+      "assignments": 192
+    },
+    {
+      "scenario": "principal-residence-dates",
+      "assignments": 84
+    },
+    {
+      "scenario": "work-notice-dates",
+      "assignments": 54
+    }
+  ]
+}

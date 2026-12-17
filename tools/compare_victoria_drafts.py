@@ -35,6 +35,7 @@ MODELS = {
     "sda": ROOT / "reports/vic_sda_drafts.json",
     "vacating": ROOT / "reports/vic_vacating_drafts.json",
     "provider_notice": ROOT / "reports/vic_provider_notice_drafts.json",
+    "housing_notice": ROOT / "reports/vic_housing_notice_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -786,6 +787,58 @@ def cases():
            lambda x: f"fourteenOrLater (illegalPurposeGround {b(x['used'])} {b(x['permitted'])} {b(x['illegal'])}) 0 {14 if x['timely'] else 13}",
            "Compare grounds and the 14-day date. Detection means a supplied finding of illegal use or permitted use.")
 
+    yield ("housing_notice", "91ZR", ["a", "b", "c", "d1", "d2", "e", "f1", "f2", "g", "attempt", "attemptA"],
+           lambda x: {"illegally_trafficked_drug": x["a"], "illegally_supplied_to_under_18": x["b"],
+                      "illegally_posessed_preparatory_item": x["c"], "illegally_posessed_tablet_press": x["d1"],
+                      "illegally_posessed_precursor_chemical": x["d2"], "illegally_caused_to_traffick": x["e"],
+                      "illegally_permitted_use_for_trafficking": x["f1"], "illegally_cultivated_narcotic_plant": x["g"]},
+           lambda x: any(x.values()),
+           lambda x: f"publicHousingConductGround true true (listedPublicHousingConduct {b(x['a'] or x['attemptA'])} {b(x['b'])} {b(x['c'])} {b(x['d1'] or x['d2'])} {b(x['e'])} {b(x['f1'] or x['f2'])} {b(x['g'] or x['attempt'])})",
+           "Assume Homes Victoria, public housing and the required location. Each flag is a complete statutory finding, including any required mental element.")
+    yield ("housing_notice", "91ZS", ["offence", "location"],
+           lambda x: {"renter_committed_prescribed_indictable_offence": x["offence"],
+                      "offence_occurred_on_rented_prems_or_common_area": x["location"]},
+           lambda x: all(x.values()),
+           lambda x: f"prescribedOffenceGround true true {b(x['offence'] and x['location'])}",
+           "Assume Homes Victoria and public housing. Commission is supplied; conviction is not a prerequisite.")
+    yield ("housing_notice", "91ZT", ["term", "under16", "timely"],
+           lambda x: {"renter_failed_comply_term": x["term"] and x["under16"],
+                      "termination_date_meets_requirements": x["timely"]},
+           lambda x: all(x.values()),
+           lambda x: f"noticePeriod 0 {14 if x['timely'] else 13} 14 && childTermGround {b(x['term'])} {b(x['under16'])}",
+           "Compare the ground and the 14-day notice requirement.")
+    yield ("housing_notice", "91ZU", ["eligibility", "false", "misleading", "induced"],
+           lambda x: {"statement_related_to_eligibility": x["eligibility"], "renter_knew_statement_was_false": x["false"],
+                      "authority_was_induced_by_statement": x["induced"]},
+           lambda x: x["eligibility"] and (x["false"] or x["misleading"]) and x["induced"],
+           lambda x: f"falseStatementGround true {b(x['induced'])} {b(x['eligibility'])} {b(x['false'] or x['misleading'])}",
+           "Assume a housing statutory authority; knowledge of misleading content is an alternative to knowledge of falsity.")
+    yield ("housing_notice", "91ZV", ["assignment", "sublet", "purportedAssignment", "purportedSublet"],
+           lambda x: dict(zip(("assignment_without_consent", "sub_letting_without_consent",
+                               "purported_assignment_without_consent", "purported_sub_letting_without_consent"), x.values(), strict=True)),
+           lambda x: any(x.values()),
+           lambda x: f"unconsentedTransferGround {b(any(x.values()))} false",
+           "All findings concern the whole or part without provider consent. Tribunal exceptions require separate review.")
+    yield ("housing_notice", "91ZW", ["actual", "stated", "intention", "atMostTwo"],
+           lambda x: {"provider_principal_residence_before_agreement": x["actual"],
+                      "agreement_states_principal_residence": x["stated"], "provider_intends_resume_occupancy": x["intention"],
+                      "not_more_than_two_agreements": x["atMostTwo"]},
+           lambda x: all(x.values()),
+           lambda x: f"principalResidenceGround .{'first' if x['atMostTwo'] else 'later'} true {b(x['actual'])} false {b(x['stated'])} false {b(x['intention'])}",
+           "Assume fixed term. Actual and stated residence findings use the applicable first or second agreement reference.")
+    yield ("housing_notice", "91ZX", ["intent", "permits", "vacant", "owned", "five", "lastTiming", "otherTiming"],
+           lambda x: {"intends_repair_renovate_reconstruct": x["intent"], "obtained_permits_consents": x["permits"],
+                      "work_cannot_be_carried_out_without_vacating": x["vacant"]},
+           lambda x: x["intent"] and x["permits"] and x["vacant"] and (x["lastTiming"] if x["owned"] and x["five"] else x["otherTiming"]),
+           lambda x: f"repairGround {b(x['intent'])} (workTiming {b(x['owned'] and x['five'])} {b(x['lastTiming'])} {b(x['otherTiming'])}) {b(x['permits'])} {b(x['vacant'])}",
+           "Compare subsection (1), including the applicable immediate start timing. All necessary permits and consents are supplied.")
+    yield ("housing_notice", "91ZY", ["intent", "owned", "five", "permits", "lastTiming", "otherTiming"],
+           lambda x: {"demolition_intended": x["intent"], "building_owned_by_provider": x["owned"],
+                      "premises_count_5_or_more": x["five"], "permits_obtained": x["permits"]},
+           lambda x: x["intent"] and x["permits"] and (x["lastTiming"] if x["owned"] and x["five"] else x["otherTiming"]),
+           lambda x: f"demolitionGround {b(x['intent'])} (workTiming {b(x['owned'] and x['five'])} {b(x['lastTiming'])} {b(x['otherTiming'])}) {b(x['permits'])}",
+           "Compare subsection (1), including alternative start timing and all necessary permits and consents.")
+
 UNBOUND = {
     ("creation_protection", "91X"): "Draft inputs do not represent the making of a section 91W order, the statutory trigger.",
     ("termination", "91B"): "Draft inputs do not represent the statutory termination basis.",
@@ -823,7 +876,7 @@ def compare(verify_lean: bool) -> dict:
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
                          "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry",
                          "entry_remedies": "ResidentialTenancyEntryRemedies",
-                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda", "vacating": "ResidentialTenancyVacating", "provider_notice": "ResidentialTenancyProviderNotice"}[source]
+                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda", "vacating": "ResidentialTenancyVacating", "provider_notice": "ResidentialTenancyProviderNotice", "housing_notice": "ResidentialTenancyHousingNotice"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -854,6 +907,7 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancySda\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyVacating\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyProviderNotice\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyHousingNotice\n"
                   "open LeanAuLaw.Victoria.ResidentialTenancyCreation\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
@@ -880,7 +934,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda", "ResidentialTenancyVacating", "ResidentialTenancyProviderNotice")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda", "ResidentialTenancyVacating", "ResidentialTenancyProviderNotice", "ResidentialTenancyHousingNotice")},
             "comparisons": rows}
 
 

@@ -139,6 +139,13 @@
       "generated_tokens": 2073,
       "model_elapsed_ms": 26280.61,
       "missing_usage_attempts": 0
+    },
+    "housing_notice": {
+      "recorded_attempts": 8,
+      "prompt_tokens": 6186,
+      "generated_tokens": 1910,
+      "model_elapsed_ms": 26462.08,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -197,7 +204,8 @@
     "creation_protection": "1f9b30f796a7425fc5a0c3b03b7d83b28eb6a108ab6c3868d9cfcc5355d547f4",
     "sda": "34b420fd602984dc9b28557680e92176457a037b13475b48a77163f5921e29fc",
     "vacating": "73b9b314323710d12ba5291f2653df5e47dc0052add9295502cd35e3e80f0a16",
-    "provider_notice": "10e9d45f0343dfb733d3c304e99ab4c7aabd241eb70408211bbbdd8146c675a0"
+    "provider_notice": "10e9d45f0343dfb733d3c304e99ab4c7aabd241eb70408211bbbdd8146c675a0",
+    "housing_notice": "1579e8741652421e46c840dad4f1c8440994a7407d29cf607966f540ad0165d7"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -220,7 +228,8 @@
     "ResidentialTenancyProtection": "00e54466c8f79031b801c9d76dd55bf9ba725a4e75719a6bf181c1bfc3de97b7",
     "ResidentialTenancySda": "6c35f72e4cafe6231788d98be007d28c41c2e88569d664549be3d049507c9545",
     "ResidentialTenancyVacating": "eeeb81fab38d25827a1c4b59383e53e4a5ac06c014bbc28104b84960deb15eaf",
-    "ResidentialTenancyProviderNotice": "f8b5382a75e7c6c332af832bfc6ef2075060b60e67847a385d80da3786d92b93"
+    "ResidentialTenancyProviderNotice": "f8b5382a75e7c6c332af832bfc6ef2075060b60e67847a385d80da3786d92b93",
+    "ResidentialTenancyHousingNotice": "869aa9bd2a8cb34fac3fb52608029d1bd89f40d29bed1a14c2b94025ac679601"
   },
   "comparisons": [
     {
@@ -3907,6 +3916,582 @@
       "assignments": 16,
       "differences": 0,
       "counterexamples": []
+    },
+    {
+      "source": "housing_notice",
+      "section": "91ZR",
+      "assumptions": "Assume Homes Victoria, public housing and the required location. Each flag is a complete statutory finding, including any required mental element.",
+      "assignments": 2048,
+      "differences": 2039,
+      "counterexamples": [
+        {
+          "findings": {
+            "a": false,
+            "b": false,
+            "c": false,
+            "d1": false,
+            "d2": false,
+            "e": false,
+            "f1": false,
+            "f2": false,
+            "g": false,
+            "attempt": false,
+            "attemptA": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "a": false,
+            "b": false,
+            "c": false,
+            "d1": false,
+            "d2": false,
+            "e": false,
+            "f1": false,
+            "f2": false,
+            "g": false,
+            "attempt": true,
+            "attemptA": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "a": false,
+            "b": false,
+            "c": false,
+            "d1": false,
+            "d2": false,
+            "e": false,
+            "f1": false,
+            "f2": false,
+            "g": false,
+            "attempt": true,
+            "attemptA": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "a": false,
+            "b": false,
+            "c": false,
+            "d1": false,
+            "d2": false,
+            "e": false,
+            "f1": false,
+            "f2": false,
+            "g": true,
+            "attempt": false,
+            "attemptA": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "a": false,
+            "b": false,
+            "c": false,
+            "d1": false,
+            "d2": false,
+            "e": false,
+            "f1": false,
+            "f2": false,
+            "g": true,
+            "attempt": false,
+            "attemptA": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "a": false,
+            "b": false,
+            "c": false,
+            "d1": false,
+            "d2": false,
+            "e": false,
+            "f1": false,
+            "f2": false,
+            "g": true,
+            "attempt": true,
+            "attemptA": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "a": false,
+            "b": false,
+            "c": false,
+            "d1": false,
+            "d2": false,
+            "e": false,
+            "f1": false,
+            "f2": false,
+            "g": true,
+            "attempt": true,
+            "attemptA": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "a": false,
+            "b": false,
+            "c": false,
+            "d1": false,
+            "d2": false,
+            "e": false,
+            "f1": false,
+            "f2": true,
+            "g": false,
+            "attempt": false,
+            "attemptA": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "housing_notice",
+      "section": "91ZS",
+      "assumptions": "Assume Homes Victoria and public housing. Commission is supplied; conviction is not a prerequisite.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "housing_notice",
+      "section": "91ZT",
+      "assumptions": "Compare the ground and the 14-day notice requirement.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "housing_notice",
+      "section": "91ZU",
+      "assumptions": "Assume a housing statutory authority; knowledge of misleading content is an alternative to knowledge of falsity.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "eligibility": true,
+            "false": false,
+            "misleading": true,
+            "induced": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "housing_notice",
+      "section": "91ZV",
+      "assumptions": "All findings concern the whole or part without provider consent. Tribunal exceptions require separate review.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "assignment": false,
+            "sublet": false,
+            "purportedAssignment": false,
+            "purportedSublet": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "assignment": false,
+            "sublet": false,
+            "purportedAssignment": true,
+            "purportedSublet": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "assignment": false,
+            "sublet": true,
+            "purportedAssignment": false,
+            "purportedSublet": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "assignment": false,
+            "sublet": true,
+            "purportedAssignment": false,
+            "purportedSublet": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "assignment": false,
+            "sublet": true,
+            "purportedAssignment": true,
+            "purportedSublet": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "assignment": true,
+            "sublet": false,
+            "purportedAssignment": false,
+            "purportedSublet": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "assignment": true,
+            "sublet": false,
+            "purportedAssignment": false,
+            "purportedSublet": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "assignment": true,
+            "sublet": false,
+            "purportedAssignment": true,
+            "purportedSublet": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "housing_notice",
+      "section": "91ZW",
+      "assumptions": "Assume fixed term. Actual and stated residence findings use the applicable first or second agreement reference.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "actual": false,
+            "stated": false,
+            "intention": false,
+            "atMostTwo": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "actual": false,
+            "stated": false,
+            "intention": true,
+            "atMostTwo": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "actual": false,
+            "stated": true,
+            "intention": false,
+            "atMostTwo": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "actual": false,
+            "stated": true,
+            "intention": true,
+            "atMostTwo": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "actual": true,
+            "stated": false,
+            "intention": false,
+            "atMostTwo": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "actual": true,
+            "stated": false,
+            "intention": true,
+            "atMostTwo": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "actual": true,
+            "stated": true,
+            "intention": false,
+            "atMostTwo": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "actual": true,
+            "stated": true,
+            "intention": true,
+            "atMostTwo": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "housing_notice",
+      "section": "91ZX",
+      "assumptions": "Compare subsection (1), including the applicable immediate start timing. All necessary permits and consents are supplied.",
+      "assignments": 128,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "intent": true,
+            "permits": true,
+            "vacant": true,
+            "owned": false,
+            "five": false,
+            "lastTiming": false,
+            "otherTiming": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "intent": true,
+            "permits": true,
+            "vacant": true,
+            "owned": false,
+            "five": false,
+            "lastTiming": true,
+            "otherTiming": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "intent": true,
+            "permits": true,
+            "vacant": true,
+            "owned": false,
+            "five": true,
+            "lastTiming": false,
+            "otherTiming": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "intent": true,
+            "permits": true,
+            "vacant": true,
+            "owned": false,
+            "five": true,
+            "lastTiming": true,
+            "otherTiming": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "intent": true,
+            "permits": true,
+            "vacant": true,
+            "owned": true,
+            "five": false,
+            "lastTiming": false,
+            "otherTiming": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "intent": true,
+            "permits": true,
+            "vacant": true,
+            "owned": true,
+            "five": false,
+            "lastTiming": true,
+            "otherTiming": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "intent": true,
+            "permits": true,
+            "vacant": true,
+            "owned": true,
+            "five": true,
+            "lastTiming": false,
+            "otherTiming": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "intent": true,
+            "permits": true,
+            "vacant": true,
+            "owned": true,
+            "five": true,
+            "lastTiming": false,
+            "otherTiming": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "housing_notice",
+      "section": "91ZY",
+      "assumptions": "Compare subsection (1), including alternative start timing and all necessary permits and consents.",
+      "assignments": 64,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "intent": true,
+            "owned": false,
+            "five": false,
+            "permits": true,
+            "lastTiming": false,
+            "otherTiming": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "intent": true,
+            "owned": false,
+            "five": false,
+            "permits": true,
+            "lastTiming": true,
+            "otherTiming": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "intent": true,
+            "owned": false,
+            "five": true,
+            "permits": true,
+            "lastTiming": false,
+            "otherTiming": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "intent": true,
+            "owned": false,
+            "five": true,
+            "permits": true,
+            "lastTiming": true,
+            "otherTiming": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "intent": true,
+            "owned": true,
+            "five": false,
+            "permits": true,
+            "lastTiming": false,
+            "otherTiming": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "intent": true,
+            "owned": true,
+            "five": false,
+            "permits": true,
+            "lastTiming": true,
+            "otherTiming": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "intent": true,
+            "owned": true,
+            "five": true,
+            "permits": true,
+            "lastTiming": false,
+            "otherTiming": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "intent": true,
+            "owned": true,
+            "five": true,
+            "permits": true,
+            "lastTiming": false,
+            "otherTiming": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
     }
   ]
 }

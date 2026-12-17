@@ -414,3 +414,25 @@ decide a possession application. A Tribunal order remains discretionary.
 python3 tools/check_victoria_provider_notice.py --check --verify-lean
 python3 -m tools.draft_victoria --source provider-notice --check
 ```
+
+## Public housing and property-use notices
+
+Sections 91ZR–91ZY are modeled in
+[ResidentialTenancyHousingNotice](../LeanAuLaw/Victoria/ResidentialTenancyHousingNotice.lean).
+The screens cover supplied public-housing conduct findings, agreement terms,
+false statements, transfers, principal residence, repairs and demolition.
+Section 91ZS does not require a conviction. The section 91ZV interaction
+with a Tribunal determination under section 81(3) is flagged for review.
+
+The work-notice screens distinguish provider-owned buildings with at least
+five rented premises from other cases. Repairs require that the work cannot
+properly be carried out without the renter vacating. Both work routes use
+90-day notice timing. Section 91ZZO documentary requirements remain separate.
+
+Legal classifications, findings, dates and permissions are supplied. These
+screens do not determine guilt, notice service or possession rights.
+
+```sh
+python3 tools/check_victoria_housing_notice.py --check --verify-lean
+python3 -m tools.draft_victoria --source housing-notice --check
+```

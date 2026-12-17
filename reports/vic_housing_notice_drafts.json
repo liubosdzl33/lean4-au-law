@@ -1,0 +1,734 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "91ZR": "When may Homes Victoria give a notice under section 91ZR(1)?",
+      "91ZS": "When may Homes Victoria give a notice under section 91ZS(1)?",
+      "91ZT": "When may a provider give a notice under section 91ZT(1)?",
+      "91ZU": "When may a housing authority give a notice under section 91ZU(1)?",
+      "91ZV": "When may a provider give a notice under section 91ZV(1)?",
+      "91ZW": "When may a fixed-term provider give notice under section 91ZW(1) and (4)?",
+      "91ZX": "When may a provider give notice under section 91ZX(1)?",
+      "91ZY": "When may a provider give notice under section 91ZY(1)?"
+    }
+  },
+  "drafts": {
+    "91ZR": {
+      "binding": {
+        "section": "91ZR",
+        "text_sha256": "64d920d6bee54517c631584f61ef3a61cb64ee0655f062a49b5cae54b71954a7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6407.74,
+            "prompt_sha256": "41f1678611cbb3b2cb8a9dcec740423704ad23a9467d3df2b5988256cd1fd3b2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1231,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 434,
+            "load_duration_ns": 138137200
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means Homes Victoria may give a notice under section 91ZR(1) as per the conditions in subsection (1)",
+        "inputs": [
+          "illegally_trafficked_drug",
+          "illegally_supplied_to_under_18",
+          "illegally_posessed_preparatory_item",
+          "illegally_posessed_tablet_press",
+          "illegally_posessed_precursor_chemical",
+          "illegally_caused_to_traffick",
+          "illegally_permitted_use_for_trafficking",
+          "illegally_cultivated_narcotic_plant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "illegally_trafficked_drug",
+              "value": true
+            },
+            {
+              "input": "illegally_supplied_to_under_18",
+              "value": true
+            },
+            {
+              "input": "illegally_posessed_preparatory_item",
+              "value": true
+            },
+            {
+              "input": "illegally_posessed_tablet_press",
+              "value": true
+            },
+            {
+              "input": "illegally_posessed_precursor_chemical",
+              "value": true
+            },
+            {
+              "input": "illegally_caused_to_traffick",
+              "value": true
+            },
+            {
+              "input": "illegally_permitted_use_for_trafficking",
+              "value": true
+            },
+            {
+              "input": "illegally_cultivated_narcotic_plant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "does not model the legal definitions of 'drug of dependence', 'precursor chemical', 'preparatory item', 'cultivate', 'traffick', or 'narcotic plant' from other sections",
+          "does not model the requirement for a 14-day notice period",
+          "does not model the legal definitions from the Drugs, Poisons and Controlled Substances Act 1981"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "illegally_trafficked_drug"
+          },
+          {
+            "var": "illegally_supplied_to_under_18"
+          },
+          {
+            "var": "illegally_posessed_preparatory_item"
+          },
+          {
+            "var": "illegally_posessed_tablet_press"
+          },
+          {
+            "var": "illegally_posessed_precursor_chemical"
+          },
+          {
+            "var": "illegally_caused_to_traffick"
+          },
+          {
+            "var": "illegally_permitted_use_for_trafficking"
+          },
+          {
+            "var": "illegally_cultivated_narcotic_plant"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 162,
+        "end": 323,
+        "sha256": "9041d00f6bacefa0b4221552f3b62569dd2342b06d8380826fe94df08f5fe658",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_illegally_trafficked_drug arg_illegally_supplied_to_under_18 arg_illegally_posessed_preparatory_item arg_illegally_posessed_tablet_press arg_illegally_posessed_precursor_chemical arg_illegally_caused_to_traffick arg_illegally_permitted_use_for_trafficking arg_illegally_cultivated_narcotic_plant : Bool) : Bool :=\n  (arg_illegally_trafficked_drug && arg_illegally_supplied_to_under_18 && arg_illegally_posessed_preparatory_item && arg_illegally_posessed_tablet_press && arg_illegally_posessed_precursor_chemical && arg_illegally_caused_to_traffick && arg_illegally_permitted_use_for_trafficking && arg_illegally_cultivated_narcotic_plant)\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice true true true true true true true true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZS": {
+      "binding": {
+        "section": "91ZS",
+        "text_sha256": "807be8b055ad5bc634d42524fb1ff9c32f3272a0efcd2ff45123f2165a8114a3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2332.87,
+            "prompt_sha256": "ea2dfb0e7850a5d10b2c1124459a5c41fb24ae32a27b3a14979dea3269d3e984",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 666,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 136218699
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means Homes Victoria may give a notice to vacate under s 91ZS(1)",
+        "inputs": [
+          "renter_committed_prescribed_indictable_offence",
+          "offence_occurred_on_rented_prems_or_common_area"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_committed_prescribed_indictable_offence",
+              "value": true
+            },
+            {
+              "input": "offence_occurred_on_rented_prems_or_common_area",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "conviction_required_not_stated",
+          "offence_type_not_specified",
+          "notice_period_not_part_of_condition"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "renter_committed_prescribed_indictable_offence"
+          },
+          {
+            "var": "offence_occurred_on_rented_prems_or_common_area"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 172,
+        "end": 336,
+        "sha256": "537069b83d0d607e2215ed8a2359118615c4cffdb63c1a10ab314f8acdc8d7ec",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_renter_committed_prescribed_indictable_offence arg_offence_occurred_on_rented_prems_or_common_area : Bool) : Bool :=\n  (arg_renter_committed_prescribed_indictable_offence && arg_offence_occurred_on_rented_prems_or_common_area)\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice true true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZT": {
+      "binding": {
+        "section": "91ZT",
+        "text_sha256": "007bb1a1b578f1d3990fd51dbfd6c414a3b0b223f6b093e23d427e54ed8c8e9f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2080.25,
+            "prompt_sha256": "7a60431397eb7a7bc7afefeb51a89bc6e17e72bdf7a57de89eb288c77c238df2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 599,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 132733399
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the provider has given the notice as required by the Act",
+        "inputs": [
+          "renter_failed_comply_term",
+          "termination_date_meets_requirements"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_failed_comply_term",
+              "value": true
+            },
+            {
+              "input": "termination_date_meets_requirements",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "the specific term of the agreement prohibiting the child from residing is not modeled",
+          "the exact date of the notice is not modeled",
+          "the identity of the child or the parent is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "renter_failed_comply_term"
+          },
+          {
+            "var": "termination_date_meets_requirements"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 96,
+        "end": 266,
+        "sha256": "e0b5a879c47f6cb7afd808354d89fd4f6f157eb763d31ee4b937a0900cbd2290",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_renter_failed_comply_term arg_termination_date_meets_requirements : Bool) : Bool :=\n  (arg_renter_failed_comply_term && arg_termination_date_meets_requirements)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZU": {
+      "binding": {
+        "section": "91ZU",
+        "text_sha256": "c592e32fea374f0c75a0bc2e4088810ec73493464e53bd5ee25ae83332ed4e31"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2683.02,
+            "prompt_sha256": "9efdd02772d6362a8faedda2d597de4f0761afa96ddab1a334b600ade03d5cba",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 563,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 136406531
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_housing_authority_give_vacate_notice",
+        "meaning": "true means the housing authority may give a notice to vacate under section 91ZU(1) as per the conditions stated.",
+        "inputs": [
+          "statement_related_to_eligibility",
+          "renter_knew_statement_was_false",
+          "authority_was_induced_by_statement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "statement_related_to_eligibility",
+              "value": true
+            },
+            {
+              "input": "renter_knew_statement_was_false",
+              "value": true
+            },
+            {
+              "input": "authority_was_induced_by_statement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the nature of the statement or the specific eligibility matter",
+          "does not model the legal definition of 'public statutory authority'",
+          "does not model the requirement for the notice to specify a termination date"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "statement_related_to_eligibility"
+          },
+          {
+            "var": "renter_knew_statement_was_false"
+          },
+          {
+            "var": "authority_was_induced_by_statement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 235,
+        "sha256": "898154b1bc0d2ce1ec6c4949119f3da963a7892ab9bbad89731626cc01d1ecc7",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_housing_authority_give_vacate_notice (arg_statement_related_to_eligibility arg_renter_knew_statement_was_false arg_authority_was_induced_by_statement : Bool) : Bool :=\n  (arg_statement_related_to_eligibility && arg_renter_knew_statement_was_false && arg_authority_was_induced_by_statement)\ntheorem candidate_can_housing_authority_give_vacate_notice_has_true_case : candidate_can_housing_authority_give_vacate_notice true true true = true := by decide\ntheorem candidate_can_housing_authority_give_vacate_notice_has_false_case : candidate_can_housing_authority_give_vacate_notice false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZV": {
+      "binding": {
+        "section": "91ZV",
+        "text_sha256": "97c12216d58cbed31cd6261d461b790ce4f76ee2ed544e7f856749cc7840b9f2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3401.19,
+            "prompt_sha256": "008eff2f64b129eacbc8e9e47b6c697de5f3972f1a96170e57f7e890430005ee",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 511,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 239,
+            "load_duration_ns": 132023036
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means the provider may give a notice to vacate",
+        "inputs": [
+          "assignment_without_consent",
+          "sub_letting_without_consent",
+          "purported_assignment_without_consent",
+          "purported_sub_letting_without_consent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "assignment_without_consent",
+              "value": true
+            },
+            {
+              "input": "sub_letting_without_consent",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "purported_assignment_without_consent",
+              "value": true
+            },
+            {
+              "input": "purported_sub_letting_without_consent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the requirement for the notice to specify a termination date",
+          "does not model the requirement for the notice to be given under section 91ZV(1)",
+          "does not model the requirement for the provider to be a residential rental provider"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "assignment_without_consent"
+              },
+              {
+                "var": "sub_letting_without_consent"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "purported_assignment_without_consent"
+              },
+              {
+                "var": "purported_sub_letting_without_consent"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 235,
+        "sha256": "d435a3def2714ed2c1fec063d1a4750a18e73bc01f3d8c1d22e9f1dbce3a1338",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_assignment_without_consent arg_sub_letting_without_consent arg_purported_assignment_without_consent arg_purported_sub_letting_without_consent : Bool) : Bool :=\n  ((arg_assignment_without_consent && arg_sub_letting_without_consent) || (arg_purported_assignment_without_consent && arg_purported_sub_letting_without_consent))\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice false false true true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZW": {
+      "binding": {
+        "section": "91ZW",
+        "text_sha256": "ebbef9e8c5db201c70c8057423b24b1fc9af1f0e3f3abfaf59ccccffabae9ea9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3067.5,
+            "prompt_sha256": "3b36e3c94c8e012124a8a2b28823d28dc7b555853d97d4c67b7426c7a3a1d5de",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1168,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 134422473
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_give_notice",
+        "meaning": "true means the provider may give notice under section 91ZW(1) and (4) as per the conditions",
+        "inputs": [
+          "provider_principal_residence_before_agreement",
+          "agreement_states_principal_residence",
+          "provider_intends_resume_occupancy",
+          "not_more_than_two_agreements"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provider_principal_residence_before_agreement",
+              "value": true
+            },
+            {
+              "input": "agreement_states_principal_residence",
+              "value": true
+            },
+            {
+              "input": "provider_intends_resume_occupancy",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "not_more_than_two_agreements",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L15, L16, L17",
+        "limitations": [
+          "does not model the exact timing of the agreements",
+          "does not model the requirement for documentary evidence",
+          "does not model the notice period requirements"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "provider_principal_residence_before_agreement"
+              },
+              {
+                "var": "agreement_states_principal_residence"
+              },
+              {
+                "var": "provider_intends_resume_occupancy"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "not_more_than_two_agreements"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 949,
+        "end": 1099,
+        "sha256": "b05d4b72ac988221f803f6289cf19c4ab67a1a0f1d7f0ad54e13a4b958250d95",
+        "truth_table_rows": 16,
+        "true_rows": 9,
+        "line_ids": [
+          "L15",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_give_notice (arg_provider_principal_residence_before_agreement arg_agreement_states_principal_residence arg_provider_intends_resume_occupancy arg_not_more_than_two_agreements : Bool) : Bool :=\n  ((arg_provider_principal_residence_before_agreement && arg_agreement_states_principal_residence && arg_provider_intends_resume_occupancy) || (!arg_not_more_than_two_agreements))\ntheorem candidate_can_give_notice_has_true_case : candidate_can_give_notice false false false false = true := by decide\ntheorem candidate_can_give_notice_has_false_case : candidate_can_give_notice false false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZX": {
+      "binding": {
+        "section": "91ZX",
+        "text_sha256": "0e4cb9e9c005547f3bcbb9efd965c555c319bd97d9fe6ffdde06bd02f8f903a2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3127.12,
+            "prompt_sha256": "cf0d7e0ef2690b4025d99233f4fbf6432167d8bd4e75c6f9306be44e7a8e35c4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 788,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 131584059
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means the provider may give notice to vacate under section 91ZX(1)",
+        "inputs": [
+          "intends_repair_renovate_reconstruct",
+          "obtained_permits_consents",
+          "work_cannot_be_carried_out_without_vacating"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "intends_repair_renovate_reconstruct",
+              "value": true
+            },
+            {
+              "input": "obtained_permits_consents",
+              "value": true
+            },
+            {
+              "input": "work_cannot_be_carried_out_without_vacating",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "vacating_date_not_specified",
+          "termination_date_not_compliant_with_90_days",
+          "no_documentary_evidence_submitted"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "intends_repair_renovate_reconstruct"
+          },
+          {
+            "var": "obtained_permits_consents"
+          },
+          {
+            "var": "work_cannot_be_carried_out_without_vacating"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 474,
+        "end": 718,
+        "sha256": "27573d5a9bd5e68986a5ac46db832426ffb80dd34c870382dd058b10a7f51080",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_intends_repair_renovate_reconstruct arg_obtained_permits_consents arg_work_cannot_be_carried_out_without_vacating : Bool) : Bool :=\n  (arg_intends_repair_renovate_reconstruct && arg_obtained_permits_consents && arg_work_cannot_be_carried_out_without_vacating)\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice true true true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZY": {
+      "binding": {
+        "section": "91ZY",
+        "text_sha256": "1d78b09c1736edd97644ed1871651579a820f32468f82450fa89207d020c405d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3362.39,
+            "prompt_sha256": "dc2408abaa5a1504fe45b38027bd6694c2e60e1a21d1f7f5af0131b5c115e50e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 660,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 130617323
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_demolition_notice",
+        "meaning": "true means the provider may give notice to vacate under section 91ZY(1)",
+        "inputs": [
+          "demolition_intended",
+          "building_owned_by_provider",
+          "premises_count_5_or_more",
+          "permits_obtained"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "demolition_intended",
+              "value": true
+            },
+            {
+              "input": "building_owned_by_provider",
+              "value": true
+            },
+            {
+              "input": "premises_count_5_or_more",
+              "value": true
+            },
+            {
+              "input": "permits_obtained",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the timing of notice (e.g., immediately after last renter vacates or termination date)",
+          "does not model the requirement for documentary evidence",
+          "does not model the notice specification in subsection (2)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "demolition_intended"
+          },
+          {
+            "var": "building_owned_by_provider"
+          },
+          {
+            "var": "premises_count_5_or_more"
+          },
+          {
+            "var": "permits_obtained"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 123,
+        "sha256": "04046898ce636e03798939cd2639160b306a470aa2c20d17485d130f7f53cd08",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_demolition_notice (arg_demolition_intended arg_building_owned_by_provider arg_premises_count_5_or_more arg_permits_obtained : Bool) : Bool :=\n  (arg_demolition_intended && arg_building_owned_by_provider && arg_premises_count_5_or_more && arg_permits_obtained)\ntheorem candidate_may_give_demolition_notice_has_true_case : candidate_may_give_demolition_notice true true true true = true := by decide\ntheorem candidate_may_give_demolition_notice_has_false_case : candidate_may_give_demolition_notice false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

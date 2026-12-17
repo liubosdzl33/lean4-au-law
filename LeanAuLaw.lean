@@ -437,3 +437,4 @@ import LeanAuLaw.Victoria.ResidentialTenancyProtection
 import LeanAuLaw.Victoria.ResidentialTenancySda
 import LeanAuLaw.Victoria.ResidentialTenancyVacating
 import LeanAuLaw.Victoria.ResidentialTenancyProviderNotice
+import LeanAuLaw.Victoria.ResidentialTenancyHousingNotice

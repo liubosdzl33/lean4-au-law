@@ -4634,3 +4634,19 @@ current noncompliance alone as sufficient for successive breach. The section
 to give one. Nine local drafts used 7,360 prompt tokens and 2,073 generated
 tokens across 10 recorded attempts. These are encoding differences and scoped
 checks, not proof of a conflict in the legislation.
+
+## Victorian public housing and property-use notices
+
+The [housing notice checks](vic_housing_notice_checks.json) cover 547 finite
+assignments for sections 91ZR–91ZY. Section 91ZS does not make conviction a
+prerequisite. The model flags the section 91ZV and section 81(3) interaction
+for legal review where the Tribunal has dispensed with consent. It does not
+resolve that interpretation.
+
+The [local draft comparisons](vic_draft_comparisons.json) found differences
+in sections 91ZR, 91ZU, 91ZV, 91ZW, 91ZX and 91ZY. Examples include treating
+alternative grounds as cumulative, omitting misleading statements, and
+missing the timing branches for building work. Eight local drafts used
+6,186 prompt tokens and 1,910 generated tokens across eight recorded attempts.
+These are encoding differences under supplied findings, with no demonstrated
+conflict in the legislation.

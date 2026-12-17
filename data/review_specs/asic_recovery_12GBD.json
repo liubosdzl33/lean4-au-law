@@ -1,0 +1,174 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GBD",
+  "provision_key": "v3:3c3d22c532e32ec036d89faf2b49086b5fdf20e9bf0177508a19651451f5f9f9",
+  "provision_sha256": "f9e59da7586c3ea8ff09d974889b14c29672f12a33794f661170955e66d383a8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GBD": {
+      "start": 0,
+      "end": 1584,
+      "sha256": "f9e59da7586c3ea8ff09d974889b14c29672f12a33794f661170955e66d383a8"
+    },
+    "12GBD(1)": {
+      "start": 65,
+      "end": 661,
+      "sha256": "4e66b4e3a128f7017e8116bf88e85d3d4a4a0c8cb88941971ac2e80dae8a75ea"
+    },
+    "12GBD(2)": {
+      "start": 662,
+      "end": 809,
+      "sha256": "c7183acf52f88715a4b8fc924dfd3eabb63ae7e66f15303631c43c0a695e7d0e"
+    },
+    "12GBD(3)": {
+      "start": 810,
+      "end": 911,
+      "sha256": "939af26d06d8f12522e342c696172a5a3b73f20997d27426bb9a676d6e51cd63"
+    },
+    "12GBD(4)": {
+      "start": 912,
+      "end": 1106,
+      "sha256": "5263d46e61c8d23294cbdb12027a29fc9c6d2317e52623fe00865b513d4a0e54"
+    },
+    "12GBD(5)": {
+      "start": 1107,
+      "end": 1584,
+      "sha256": "c3d115944bb33f7b13744f4335382104c4674b1a8f12e631e7c58c46cb838912"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gbd_prohibit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "indemnifierRelatedBody",
+        "officerOfFirstBody",
+        "liability12GBBOr12GBCC",
+        "legalCostsProceedingsLiabilityFound"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indemnifierRelatedBody"
+          },
+          {
+            "var": "officerOfFirstBody"
+          },
+          {
+            "or": [
+              {
+                "var": "liability12GBBOr12GBCC"
+              },
+              {
+                "var": "legalCostsProceedingsLiabilityFound"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The first or related body must not indemnify an officer of the first body for the specified order liabilities or legal costs where liability is found. Direct and indirect indemnities are included.",
+      "passage_ids": [
+        "12GBD(1)"
+      ]
+    },
+    {
+      "id": "asic_12gbd_appeal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "liabilityFoundOnProceedingsAndAnyAppeal"
+      ],
+      "formula": {
+        "var": "liabilityFoundOnProceedingsAndAnyAppeal"
+      },
+      "review_note": "The relevant outcome includes the proceedings and any appeal.",
+      "passage_ids": [
+        "12GBD(2)"
+      ]
+    },
+    {
+      "id": "asic_12gbd_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 300,
+      "unit": "penalty_units",
+      "review_note": "Subsection (1) specifies 300 penalty units.",
+      "passage_ids": [
+        "12GBD(1)"
+      ]
+    },
+    {
+      "id": "asic_12gbd_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "purportsToIndemnify",
+        "contravenesSubsection1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportsToIndemnify"
+          },
+          {
+            "var": "contravenesSubsection1"
+          }
+        ]
+      },
+      "review_note": "An indemnity is void to the extent it contravenes subsection (1).",
+      "passage_ids": [
+        "12GBD(4)"
+      ]
+    },
+    {
+      "id": "asic_12gbd_noncorporate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "nonBodyCorporate",
+        "codePart24",
+        "convictionSubsection1",
+        "convictionCode114Related"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonBodyCorporate"
+          },
+          {
+            "var": "codePart24"
+          },
+          {
+            "or": [
+              {
+                "var": "convictionSubsection1"
+              },
+              {
+                "var": "convictionCode114Related"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The special fine applies to the specified non-corporate convictions resulting from Part 2.4 of the Criminal Code.",
+      "passage_ids": [
+        "12GBD(5)"
+      ]
+    },
+    {
+      "id": "asic_12gbd_noncorporate_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "subsection": "5",
+      "value": 30,
+      "unit": "penalty_units",
+      "review_note": "Subsection (5) limits the fine to 30 penalty units.",
+      "passage_ids": [
+        "12GBD(5)"
+      ]
+    }
+  ]
+}

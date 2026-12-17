@@ -5016,3 +5016,13 @@ that the general and special offence screens can coincide on supplied
 facts. They also check the 12DA exclusion, the aggregate fine time
 condition and the pecuniary penalty ceiling. These screens do not
 determine guilt, double punishment or the appropriate penalty.
+
+## ASIC indemnities and recovery
+
+The [recovery model](../docs/ASIC_RECOVERY.md) adds sections 12GBD,
+12GC and 12GCA. The [interaction checks](rule_conflict_checks.json)
+show that default and security can coexist, with security requiring
+cancellation of the order. The screened execution route excludes
+cancellation. An indemnity is void under section 12GBD only to the extent
+it contravenes the prohibition. The compensation duties depend on the
+court's assessment of the specified orders and fine.

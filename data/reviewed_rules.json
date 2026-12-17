@@ -162446,6 +162446,630 @@
       "excerpt_sha256": "8ec23731883164b2c490cd52bd5ce6897b1407fa71a40d6df0c95fe9c8b4a4bb",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBC Maximum pecuniary penalty"
+    },
+    {
+      "id": "asic_12gc_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On default of a covered fine, the Court may exercise existing enforcement powers.",
+      "boolean_inputs": [
+        "fine12GBOr12GN5",
+        "paymentDefault"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fine12GBOr12GN5"
+          },
+          {
+            "var": "paymentDefault"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (1)"
+    },
+    {
+      "id": "asic_12gc_judgment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may on the specified application order enforcement as a judgment debt.",
+      "boolean_inputs": [
+        "fine12GBOr12GN5",
+        "paymentDefault",
+        "ministerOrASICApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fine12GBOr12GN5"
+          },
+          {
+            "var": "paymentDefault"
+          },
+          {
+            "var": "ministerOrASICApplication"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (1)"
+    },
+    {
+      "id": "asic_12gc_security",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court must cancel the order if security for payment is given.",
+      "boolean_inputs": [
+        "orderUnder1",
+        "securityForFine"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnder1"
+          },
+          {
+            "var": "securityForFine"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (2)"
+    },
+    {
+      "id": "asic_12gc_arrangement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before execution the Court may allow a specified time or instalments.",
+      "boolean_inputs": [
+        "orderUnder1",
+        "beforeExecution",
+        "courtAllowsTimeOrInstalments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnder1"
+          },
+          {
+            "var": "beforeExecution"
+          },
+          {
+            "var": "courtAllowsTimeOrInstalments"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (3)"
+    },
+    {
+      "id": "asic_12gc_execution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order subject to the arrangement must not be executed unless payment or an instalment is in default.",
+      "boolean_inputs": [
+        "arrangement",
+        "paymentDefaultUnderArrangement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "arrangement"
+          },
+          {
+            "var": "paymentDefaultUnderArrangement"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (3)"
+    },
+    {
+      "id": "asic_12gc_discharge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Timely payment or payment of all instalments discharges the order in respect of the fine.",
+      "boolean_inputs": [
+        "arrangement",
+        "paidInTimeOrAllInstalments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "arrangement"
+          },
+          {
+            "var": "paidInTimeOrAllInstalments"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (3)"
+    },
+    {
+      "id": "asic_12gc_cease",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (7), the order ceases on payment or, if unpaid, full compliance.",
+      "boolean_inputs": [
+        "orderUnder1",
+        "paid",
+        "fullComplianceIfUnpaid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnder1"
+          },
+          {
+            "or": [
+              {
+                "var": "paid"
+              },
+              {
+                "var": "fullComplianceIfUnpaid"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (4)"
+    },
+    {
+      "id": "asic_12gc_rate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified rate applies to the term of imprisonment imposed under the applied State or Territory law.",
+      "boolean_inputs": [
+        "stateOrTerritoryOrderAppliedBy15A",
+        "inRespectOfCoveredFine"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateOrTerritoryOrderAppliedBy15A"
+          },
+          {
+            "var": "inRespectOfCoveredFine"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (5)"
+    },
+    {
+      "id": "asic_12gc_rate_dollars",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The rate is one day per $25 of the amount of the fine from time to time unpaid.",
+      "unit": "dollars",
+      "value": 25,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (5)"
+    },
+    {
+      "id": "asic_12gc_rate_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The rate is one day per $25 of the amount of the fine from time to time unpaid.",
+      "unit": "days",
+      "value": 1,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (5)"
+    },
+    {
+      "id": "asic_12gc_consecutive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Periods for two or more fines are consecutive subject to subsection (7).",
+      "boolean_inputs": [
+        "multipleFineImprisonment",
+        "subjectToSubsection7"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleFineImprisonment"
+          },
+          {
+            "not": {
+              "var": "subjectToSubsection7"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (6)"
+    },
+    {
+      "id": "asic_12gc_cap",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (8), the Court must order cessation after three years for the qualifying group.",
+      "boolean_inputs": [
+        "threeOrMoreFines",
+        "exceedsThreeYears",
+        "withinTwoYears",
+        "courtFindsSimilarNature"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "threeOrMoreFines"
+          },
+          {
+            "var": "exceedsThreeYears"
+          },
+          {
+            "var": "withinTwoYears"
+          },
+          {
+            "var": "courtFindsSimilarNature"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (7)"
+    },
+    {
+      "id": "asic_12gc_overlap",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court must choose one overlapping period, whichever gives the person maximum benefit.",
+      "boolean_inputs": [
+        "subsection7WouldApply",
+        "overlappingTwoYearPeriods"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection7WouldApply"
+          },
+          {
+            "var": "overlappingTwoYearPeriods"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (8)"
+    },
+    {
+      "id": "asic_12gc_vary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may vary or revoke a subsection (7) order for the purposes of subsection (8).",
+      "boolean_inputs": [
+        "purposeOfSubsection8",
+        "priorSubsection7Order"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purposeOfSubsection8"
+          },
+          {
+            "var": "priorSubsection7Order"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (9)"
+    },
+    {
+      "id": "asic_12gc_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs 15A(1)(b), (c) and (d) of the Crimes Act do not apply to the covered fines.",
+      "boolean_inputs": [
+        "coveredFine",
+        "paragraph15A1bcd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredFine"
+          },
+          {
+            "var": "paragraph15A1bcd"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GC",
+      "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GC Enforcement and recovery of certain fines / subsection (10)"
+    },
+    {
+      "id": "asic_12gbd_prohibit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The first or related body must not indemnify an officer of the first body for the specified order liabilities or legal costs where liability is found. Direct and indirect indemnities are included.",
+      "boolean_inputs": [
+        "indemnifierRelatedBody",
+        "officerOfFirstBody",
+        "liability12GBBOr12GBCC",
+        "legalCostsProceedingsLiabilityFound"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indemnifierRelatedBody"
+          },
+          {
+            "var": "officerOfFirstBody"
+          },
+          {
+            "or": [
+              {
+                "var": "liability12GBBOr12GBCC"
+              },
+              {
+                "var": "legalCostsProceedingsLiabilityFound"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GBD",
+      "provision_key": "v3:3c3d22c532e32ec036d89faf2b49086b5fdf20e9bf0177508a19651451f5f9f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9e59da7586c3ea8ff09d974889b14c29672f12a33794f661170955e66d383a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBD Indemnification of officers / subsection (1)"
+    },
+    {
+      "id": "asic_12gbd_appeal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The relevant outcome includes the proceedings and any appeal.",
+      "boolean_inputs": [
+        "liabilityFoundOnProceedingsAndAnyAppeal"
+      ],
+      "formula": {
+        "var": "liabilityFoundOnProceedingsAndAnyAppeal"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GBD",
+      "provision_key": "v3:3c3d22c532e32ec036d89faf2b49086b5fdf20e9bf0177508a19651451f5f9f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9e59da7586c3ea8ff09d974889b14c29672f12a33794f661170955e66d383a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBD Indemnification of officers / subsection (2)"
+    },
+    {
+      "id": "asic_12gbd_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection (1) specifies 300 penalty units.",
+      "unit": "penalty_units",
+      "value": 300,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GBD",
+      "provision_key": "v3:3c3d22c532e32ec036d89faf2b49086b5fdf20e9bf0177508a19651451f5f9f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9e59da7586c3ea8ff09d974889b14c29672f12a33794f661170955e66d383a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBD Indemnification of officers / subsection (1)"
+    },
+    {
+      "id": "asic_12gbd_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An indemnity is void to the extent it contravenes subsection (1).",
+      "boolean_inputs": [
+        "purportsToIndemnify",
+        "contravenesSubsection1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportsToIndemnify"
+          },
+          {
+            "var": "contravenesSubsection1"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GBD",
+      "provision_key": "v3:3c3d22c532e32ec036d89faf2b49086b5fdf20e9bf0177508a19651451f5f9f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9e59da7586c3ea8ff09d974889b14c29672f12a33794f661170955e66d383a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBD Indemnification of officers / subsection (4)"
+    },
+    {
+      "id": "asic_12gbd_noncorporate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The special fine applies to the specified non-corporate convictions resulting from Part 2.4 of the Criminal Code.",
+      "boolean_inputs": [
+        "nonBodyCorporate",
+        "codePart24",
+        "convictionSubsection1",
+        "convictionCode114Related"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonBodyCorporate"
+          },
+          {
+            "var": "codePart24"
+          },
+          {
+            "or": [
+              {
+                "var": "convictionSubsection1"
+              },
+              {
+                "var": "convictionCode114Related"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GBD",
+      "provision_key": "v3:3c3d22c532e32ec036d89faf2b49086b5fdf20e9bf0177508a19651451f5f9f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9e59da7586c3ea8ff09d974889b14c29672f12a33794f661170955e66d383a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBD Indemnification of officers / subsection (5)"
+    },
+    {
+      "id": "asic_12gbd_noncorporate_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection (5) limits the fine to 30 penalty units.",
+      "unit": "penalty_units",
+      "value": 30,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GBD",
+      "provision_key": "v3:3c3d22c532e32ec036d89faf2b49086b5fdf20e9bf0177508a19651451f5f9f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9e59da7586c3ea8ff09d974889b14c29672f12a33794f661170955e66d383a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBD Indemnification of officers / subsection (5)"
+    },
+    {
+      "id": "asic_12gca_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies when the court considers one of the specified orders or a fine for the same conduct appropriate.",
+      "boolean_inputs": [
+        "appropriatePecuniary",
+        "appropriateRelinquishment",
+        "appropriateSameConductFine"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "appropriatePecuniary"
+          },
+          {
+            "var": "appropriateRelinquishment"
+          },
+          {
+            "var": "appropriateSameConductFine"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GCA",
+      "provision_key": "v3:71d00a4a6d24f0f18be7d6cfaf2c4270125f474069e0bd5c19e3844242f8a857",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b4485afeebfd4263b1c802a0e066d492674ab891234ddeff4de5f25f2fd7258",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GCA Preference must be given to compensate persons who suffer damage as a result of contravention / subsection (1)"
+    },
+    {
+      "id": "asic_12gca_consider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court must consider the effect on funds available for reasonably expected compensation claims.",
+      "boolean_inputs": [
+        "sectionApplies"
+      ],
+      "formula": {
+        "var": "sectionApplies"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GCA",
+      "provision_key": "v3:71d00a4a6d24f0f18be7d6cfaf2c4270125f474069e0bd5c19e3844242f8a857",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b4485afeebfd4263b1c802a0e066d492674ab891234ddeff4de5f25f2fd7258",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GCA Preference must be given to compensate persons who suffer damage as a result of contravention / subsection (2)"
+    },
+    {
+      "id": "asic_12gca_prefer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court must give preference to making an appropriate amount available for compensation.",
+      "boolean_inputs": [
+        "sectionApplies"
+      ],
+      "formula": {
+        "var": "sectionApplies"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GCA",
+      "provision_key": "v3:71d00a4a6d24f0f18be7d6cfaf2c4270125f474069e0bd5c19e3844242f8a857",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b4485afeebfd4263b1c802a0e066d492674ab891234ddeff4de5f25f2fd7258",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GCA Preference must be given to compensate persons who suffer damage as a result of contravention / subsection (2)"
+    },
+    {
+      "id": "asic_12gca_preserve",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If preference is given, the Court may make orders it thinks fit to keep the amount available.",
+      "boolean_inputs": [
+        "preferenceGiven"
+      ],
+      "formula": {
+        "var": "preferenceGiven"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GCA",
+      "provision_key": "v3:71d00a4a6d24f0f18be7d6cfaf2c4270125f474069e0bd5c19e3844242f8a857",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b4485afeebfd4263b1c802a0e066d492674ab891234ddeff4de5f25f2fd7258",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GCA Preference must be given to compensate persons who suffer damage as a result of contravention / subsection (3)"
     }
   ]
 }

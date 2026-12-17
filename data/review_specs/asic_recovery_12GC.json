@@ -1,0 +1,416 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GC",
+  "provision_key": "v3:590f498cc60e843cac38def2534cc5fde6126b18aca712b6b9afa5bf951fffc8",
+  "provision_sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GC": {
+      "start": 0,
+      "end": 3446,
+      "sha256": "5dea0666130832e537982af99f723be2eca7ff2d57f41bcbfa97945622616252"
+    },
+    "12GC(1)": {
+      "start": 47,
+      "end": 531,
+      "sha256": "c2aa5414134e1ac610664563aed78ce2c24e19e3f7f9f02922c68ea19914ba1b"
+    },
+    "12GC(2)": {
+      "start": 532,
+      "end": 726,
+      "sha256": "8748dad14bfca771121b3bcd9ad0960b3ba907659e287ff9c6fd527174756464"
+    },
+    "12GC(3)": {
+      "start": 727,
+      "end": 1382,
+      "sha256": "7788fce198c30f4911ca5faf987abb66619e72c5490b01a3cf72dd9eb802399d"
+    },
+    "12GC(4)": {
+      "start": 1383,
+      "end": 1581,
+      "sha256": "39f8ec66626069b0fb6c3595f4494ebe50fbcd78a7ccdce5f95b76d250a3eb65"
+    },
+    "12GC(5)": {
+      "start": 1582,
+      "end": 1877,
+      "sha256": "55a233cf6247025838fb72ea7d960e890ce55c315c438e2d1fc5ca62e3d491a8"
+    },
+    "12GC(6)": {
+      "start": 1878,
+      "end": 2102,
+      "sha256": "aa2c9f0198e85f193e0f6d4fc3a842585391d8771abe748d868e74f092e8f931"
+    },
+    "12GC(7)": {
+      "start": 2103,
+      "end": 2843,
+      "sha256": "7ee15ff4e33c68516e3e3f4a70114976c51c6d6236d6097e8dc57bf54ec98f3c"
+    },
+    "12GC(8)": {
+      "start": 2844,
+      "end": 3213,
+      "sha256": "244f3a61eceb227173aec23a89abd1d3d141b6501d5306ae000d99574308eb01"
+    },
+    "12GC(9)": {
+      "start": 3214,
+      "end": 3318,
+      "sha256": "6eb6d91b9d893e1cc6c3c75af50aeed9615582073cf229779241905260ba3cdd"
+    },
+    "12GC(10)": {
+      "start": 3319,
+      "end": 3446,
+      "sha256": "4b7160d427e6c37d640a017ffe4cb4125b1e6e44f52c2e19ed4bce9ad04083a4"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gc_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fine12GBOr12GN5",
+        "paymentDefault"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fine12GBOr12GN5"
+          },
+          {
+            "var": "paymentDefault"
+          }
+        ]
+      },
+      "review_note": "On default of a covered fine, the Court may exercise existing enforcement powers.",
+      "passage_ids": [
+        "12GC(1)"
+      ]
+    },
+    {
+      "id": "asic_12gc_judgment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fine12GBOr12GN5",
+        "paymentDefault",
+        "ministerOrASICApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fine12GBOr12GN5"
+          },
+          {
+            "var": "paymentDefault"
+          },
+          {
+            "var": "ministerOrASICApplication"
+          }
+        ]
+      },
+      "review_note": "The Court may on the specified application order enforcement as a judgment debt.",
+      "passage_ids": [
+        "12GC(1)"
+      ]
+    },
+    {
+      "id": "asic_12gc_security",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "orderUnder1",
+        "securityForFine"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnder1"
+          },
+          {
+            "var": "securityForFine"
+          }
+        ]
+      },
+      "review_note": "The Court must cancel the order if security for payment is given.",
+      "passage_ids": [
+        "12GC(2)"
+      ]
+    },
+    {
+      "id": "asic_12gc_arrangement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "orderUnder1",
+        "beforeExecution",
+        "courtAllowsTimeOrInstalments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnder1"
+          },
+          {
+            "var": "beforeExecution"
+          },
+          {
+            "var": "courtAllowsTimeOrInstalments"
+          }
+        ]
+      },
+      "review_note": "Before execution the Court may allow a specified time or instalments.",
+      "passage_ids": [
+        "12GC(3)"
+      ]
+    },
+    {
+      "id": "asic_12gc_execution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "arrangement",
+        "paymentDefaultUnderArrangement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "arrangement"
+          },
+          {
+            "var": "paymentDefaultUnderArrangement"
+          }
+        ]
+      },
+      "review_note": "An order subject to the arrangement must not be executed unless payment or an instalment is in default.",
+      "passage_ids": [
+        "12GC(3)"
+      ]
+    },
+    {
+      "id": "asic_12gc_discharge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "arrangement",
+        "paidInTimeOrAllInstalments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "arrangement"
+          },
+          {
+            "var": "paidInTimeOrAllInstalments"
+          }
+        ]
+      },
+      "review_note": "Timely payment or payment of all instalments discharges the order in respect of the fine.",
+      "passage_ids": [
+        "12GC(3)"
+      ]
+    },
+    {
+      "id": "asic_12gc_cease",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "orderUnder1",
+        "paid",
+        "fullComplianceIfUnpaid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnder1"
+          },
+          {
+            "or": [
+              {
+                "var": "paid"
+              },
+              {
+                "var": "fullComplianceIfUnpaid"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (7), the order ceases on payment or, if unpaid, full compliance.",
+      "passage_ids": [
+        "12GC(4)"
+      ]
+    },
+    {
+      "id": "asic_12gc_rate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "stateOrTerritoryOrderAppliedBy15A",
+        "inRespectOfCoveredFine"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateOrTerritoryOrderAppliedBy15A"
+          },
+          {
+            "var": "inRespectOfCoveredFine"
+          }
+        ]
+      },
+      "review_note": "The specified rate applies to the term of imprisonment imposed under the applied State or Territory law.",
+      "passage_ids": [
+        "12GC(5)"
+      ]
+    },
+    {
+      "id": "asic_12gc_rate_dollars",
+      "kind": "reviewed_natural_constant",
+      "subsection": "5",
+      "value": 25,
+      "unit": "dollars",
+      "review_note": "The rate is one day per $25 of the amount of the fine from time to time unpaid.",
+      "passage_ids": [
+        "12GC(5)"
+      ]
+    },
+    {
+      "id": "asic_12gc_rate_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "5",
+      "value": 1,
+      "unit": "days",
+      "review_note": "The rate is one day per $25 of the amount of the fine from time to time unpaid.",
+      "passage_ids": [
+        "12GC(5)"
+      ]
+    },
+    {
+      "id": "asic_12gc_consecutive",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "multipleFineImprisonment",
+        "subjectToSubsection7"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleFineImprisonment"
+          },
+          {
+            "not": {
+              "var": "subjectToSubsection7"
+            }
+          }
+        ]
+      },
+      "review_note": "Periods for two or more fines are consecutive subject to subsection (7).",
+      "passage_ids": [
+        "12GC(6)"
+      ]
+    },
+    {
+      "id": "asic_12gc_cap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "threeOrMoreFines",
+        "exceedsThreeYears",
+        "withinTwoYears",
+        "courtFindsSimilarNature"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "threeOrMoreFines"
+          },
+          {
+            "var": "exceedsThreeYears"
+          },
+          {
+            "var": "withinTwoYears"
+          },
+          {
+            "var": "courtFindsSimilarNature"
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (8), the Court must order cessation after three years for the qualifying group.",
+      "passage_ids": [
+        "12GC(7)"
+      ]
+    },
+    {
+      "id": "asic_12gc_overlap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "subsection7WouldApply",
+        "overlappingTwoYearPeriods"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection7WouldApply"
+          },
+          {
+            "var": "overlappingTwoYearPeriods"
+          }
+        ]
+      },
+      "review_note": "The Court must choose one overlapping period, whichever gives the person maximum benefit.",
+      "passage_ids": [
+        "12GC(8)"
+      ]
+    },
+    {
+      "id": "asic_12gc_vary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "purposeOfSubsection8",
+        "priorSubsection7Order"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purposeOfSubsection8"
+          },
+          {
+            "var": "priorSubsection7Order"
+          }
+        ]
+      },
+      "review_note": "The Court may vary or revoke a subsection (7) order for the purposes of subsection (8).",
+      "passage_ids": [
+        "12GC(9)"
+      ]
+    },
+    {
+      "id": "asic_12gc_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "coveredFine",
+        "paragraph15A1bcd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredFine"
+          },
+          {
+            "var": "paragraph15A1bcd"
+          }
+        ]
+      },
+      "review_note": "Paragraphs 15A(1)(b), (c) and (d) of the Crimes Act do not apply to the covered fines.",
+      "passage_ids": [
+        "12GC(10)"
+      ]
+    }
+  ]
+}

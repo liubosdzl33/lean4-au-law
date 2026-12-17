@@ -1,0 +1,106 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GCA",
+  "provision_key": "v3:71d00a4a6d24f0f18be7d6cfaf2c4270125f474069e0bd5c19e3844242f8a857",
+  "provision_sha256": "8b4485afeebfd4263b1c802a0e066d492674ab891234ddeff4de5f25f2fd7258",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GCA": {
+      "start": 0,
+      "end": 1320,
+      "sha256": "8b4485afeebfd4263b1c802a0e066d492674ab891234ddeff4de5f25f2fd7258"
+    },
+    "12GCA(1)": {
+      "start": 100,
+      "end": 593,
+      "sha256": "03ff821388636599b360d6705a19d0c1677d019c8424c980329b6540cd6ff59a"
+    },
+    "12GCA(2)": {
+      "start": 594,
+      "end": 1048,
+      "sha256": "d87fcbc55262db47b8678d966a3510d714149aa5c5cef3e39a5a734cc8e81bfb"
+    },
+    "12GCA(3)": {
+      "start": 1049,
+      "end": 1320,
+      "sha256": "93c92aaca4403c189460380e34bab6dcf93ca1925ef645b21a29c8982b8faffd"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gca_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "appropriatePecuniary",
+        "appropriateRelinquishment",
+        "appropriateSameConductFine"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "appropriatePecuniary"
+          },
+          {
+            "var": "appropriateRelinquishment"
+          },
+          {
+            "var": "appropriateSameConductFine"
+          }
+        ]
+      },
+      "review_note": "The section applies when the court considers one of the specified orders or a fine for the same conduct appropriate.",
+      "passage_ids": [
+        "12GCA(1)"
+      ]
+    },
+    {
+      "id": "asic_12gca_consider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies"
+      ],
+      "formula": {
+        "var": "sectionApplies"
+      },
+      "review_note": "The Court must consider the effect on funds available for reasonably expected compensation claims.",
+      "passage_ids": [
+        "12GCA(2)"
+      ]
+    },
+    {
+      "id": "asic_12gca_prefer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies"
+      ],
+      "formula": {
+        "var": "sectionApplies"
+      },
+      "review_note": "The Court must give preference to making an appropriate amount available for compensation.",
+      "passage_ids": [
+        "12GCA(2)"
+      ]
+    },
+    {
+      "id": "asic_12gca_preserve",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "preferenceGiven"
+      ],
+      "formula": {
+        "var": "preferenceGiven"
+      },
+      "review_note": "If preference is given, the Court may make orders it thinks fit to keep the amount available.",
+      "passage_ids": [
+        "12GCA(3)"
+      ]
+    }
+  ]
+}

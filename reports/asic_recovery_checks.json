@@ -1,0 +1,128 @@
+{
+  "model_sha256": "1cfcd6d65e83c6d9a4e23540609ef4e9311369aaa635cd1ae25caa2d7b93125a",
+  "spec_sha256": {
+    "12GBD": "e3b64ac5dba46a4d12e7e95c102cbc46e299d726e63338247afd70ec972a8274",
+    "12GC": "4a3e3892a732a027cd61b1f433b4d5a4788d98f09c4bea7cae264e1135cb237f",
+    "12GCA": "0bb410b5bd7580e37ed5c943aa7977762d0612103f9185a4eb79e0f8acc51ffb"
+  },
+  "draft_sha256": "f1001cc401990162695e44e5571a56a472e70a71b94ac9e6cdef76f7133ac163",
+  "checks": [
+    {
+      "scenario": "indemnity",
+      "assignments": 64
+    },
+    {
+      "scenario": "void-indemnity",
+      "assignments": 64
+    },
+    {
+      "scenario": "noncorporate-fine",
+      "assignments": 16
+    },
+    {
+      "scenario": "enforcementPower",
+      "assignments": 4
+    },
+    {
+      "scenario": "judgmentDebtOrder",
+      "assignments": 8
+    },
+    {
+      "scenario": "cancelOnSecurity",
+      "assignments": 4
+    },
+    {
+      "scenario": "arrangementAvailable",
+      "assignments": 8
+    },
+    {
+      "scenario": "executionNotBarredByArrangement",
+      "assignments": 8
+    },
+    {
+      "scenario": "dischargedByPayment",
+      "assignments": 4
+    },
+    {
+      "scenario": "orderCeases",
+      "assignments": 16
+    },
+    {
+      "scenario": "unrestrictedConsecutive",
+      "assignments": 4
+    },
+    {
+      "scenario": "overlapChoiceRequired",
+      "assignments": 4
+    },
+    {
+      "scenario": "mayVaryOrRevoke",
+      "assignments": 4
+    },
+    {
+      "scenario": "crimesActExclusion",
+      "assignments": 4
+    },
+    {
+      "scenario": "compensationPreference",
+      "assignments": 8
+    },
+    {
+      "scenario": "mustConsiderCompensationEffect",
+      "assignments": 2
+    },
+    {
+      "scenario": "mustPreferCompensation",
+      "assignments": 2
+    },
+    {
+      "scenario": "mayPreserveCompensation",
+      "assignments": 2
+    },
+    {
+      "scenario": "execution-restrictions",
+      "assignments": 256
+    },
+    {
+      "scenario": "rate-fraction",
+      "assignments": 20
+    },
+    {
+      "scenario": "aggregate-cap",
+      "assignments": 48
+    },
+    {
+      "scenario": "days-saved",
+      "assignments": 48
+    },
+    {
+      "scenario": "outside-period",
+      "assignments": 1
+    },
+    {
+      "scenario": "best-overlapping-period",
+      "assignments": 5
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "12GBD",
+      "note": "The draft omits the related-body scope, non-corporate fine and precise costs and appeal conditions."
+    },
+    {
+      "provision": "12GC",
+      "note": "The draft treats security as a condition for enforcement instead of requiring cancellation. It omits the payment arrangements, rate and qualified aggregate cap."
+    },
+    {
+      "provision": "12GCA",
+      "note": "The draft omits the mandatory consideration of compensation effects and the same-conduct condition for a fine."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2460,
+    "generated_tokens": 524,
+    "load_duration_ns": 399892627,
+    "total_duration_ns": 6015379078
+  },
+  "limits": "Court findings, legal periods and sentence calendar conversions are supplied. Checks test the encoding."
+}

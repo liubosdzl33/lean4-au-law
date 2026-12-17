@@ -30482,6 +30482,168 @@
       },
       "expect": "disjoint",
       "interpretation": "An eligible pecuniary order must also respect the applicable maximum."
+    },
+    {
+      "id": "asic-12gc-security-cancellation",
+      "variables": [
+        "fine",
+        "default",
+        "application",
+        "order",
+        "security"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gc_judgment",
+          "inputs": {
+            "fine12GBOr12GN5": {
+              "var": "fine"
+            },
+            "paymentDefault": {
+              "var": "default"
+            },
+            "ministerOrASICApplication": {
+              "var": "application"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12gc_security",
+          "inputs": {
+            "orderUnder1": {
+              "var": "order"
+            },
+            "securityForFine": {
+              "var": "security"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A default and application can coexist with security. Security requires cancellation of the order."
+    },
+    {
+      "id": "asic-12gc-arrangement-default",
+      "variables": [
+        "order",
+        "security",
+        "arrangement",
+        "default"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "var": "order"
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12gc_security",
+                "inputs": {
+                  "orderUnder1": {
+                    "var": "order"
+                  },
+                  "securityForFine": {
+                    "var": "security"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12gc_execution",
+              "inputs": {
+                "arrangement": {
+                  "var": "arrangement"
+                },
+                "paymentDefaultUnderArrangement": {
+                  "var": "default"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12gc_security",
+          "inputs": {
+            "orderUnder1": {
+              "var": "order"
+            },
+            "securityForFine": {
+              "var": "security"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Execution under an arrangement is screened for the required default and cancellation on security."
+    },
+    {
+      "id": "asic-12gbd-void-prohibition",
+      "variables": [
+        "related",
+        "officer",
+        "liability",
+        "costs",
+        "purports"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gbd_void",
+          "inputs": {
+            "purportsToIndemnify": {
+              "var": "purports"
+            },
+            "contravenesSubsection1": {
+              "rule": {
+                "id": "asic_12gbd_prohibit",
+                "inputs": {
+                  "indemnifierRelatedBody": {
+                    "var": "related"
+                  },
+                  "officerOfFirstBody": {
+                    "var": "officer"
+                  },
+                  "liability12GBBOr12GBCC": {
+                    "var": "liability"
+                  },
+                  "legalCostsProceedingsLiabilityFound": {
+                    "var": "costs"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "asic_12gbd_prohibit",
+            "inputs": {
+              "indemnifierRelatedBody": {
+                "var": "related"
+              },
+              "officerOfFirstBody": {
+                "var": "officer"
+              },
+              "liability12GBBOr12GBCC": {
+                "var": "liability"
+              },
+              "legalCostsProceedingsLiabilityFound": {
+                "var": "costs"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An indemnity is void under this provision only to the extent it contravenes subsection (1)."
     }
   ]
 }

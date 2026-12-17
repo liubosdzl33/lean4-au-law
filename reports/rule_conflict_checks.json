@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "50ed0d97e187fce2d1d58bb28798bb70942fae77c6dd9504f678d24cd0f9418f",
+  "scenarios_sha256": "5e502ce7ef6d7bf609708420aaaa2b87fe027adbfac38e4c944c2cab99faefe7",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -18236,6 +18236,89 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12GBC",
           "sha256": "9f8b81fbb44a7b503380403a45d24826cf0d570c7c4c26cca1b33ec3792e1d02"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gc-security-cancellation",
+      "interpretation": "A default and application can coexist with security. Security requires cancellation of the order.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "fine": true,
+          "default": true,
+          "application": true,
+          "order": true,
+          "security": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gc_judgment",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GC",
+          "sha256": "5cd9283cd15c382c8455caf07a3d1b79bb8896cf39ffb37b40cb38c8081a0d62"
+        },
+        {
+          "id": "asic_12gc_security",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GC",
+          "sha256": "18f12cfaa6cf6aff82be92babea1b4bb32c60553834c022e1c2becede3e46a17"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gc-arrangement-default",
+      "interpretation": "Execution under an arrangement is screened for the required default and cancellation on security.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gc_execution",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GC",
+          "sha256": "6eb0efa125b9517b23317b460f983fd29bf2e031d99faefa1d1c8d9898bc6e55"
+        },
+        {
+          "id": "asic_12gc_security",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GC",
+          "sha256": "18f12cfaa6cf6aff82be92babea1b4bb32c60553834c022e1c2becede3e46a17"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gbd-void-prohibition",
+      "interpretation": "An indemnity is void under this provision only to the extent it contravenes subsection (1).",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 26,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gbd_prohibit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GBD",
+          "sha256": "c7fb5eaad79a1f3532e8b56f87114809e254f201785b12c2e16579914fb5bba0"
+        },
+        {
+          "id": "asic_12gbd_void",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GBD",
+          "sha256": "3e93de93b722468d6f3624fa8854d5be80ecd1eb3532b6c46732aeba8a2e1efc"
         }
       ]
     }

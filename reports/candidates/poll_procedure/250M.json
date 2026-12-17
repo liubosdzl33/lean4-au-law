@@ -1,0 +1,157 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:24:20.113091+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250M",
+  "provision_key": "v3:5865b7744daede19df4423e385b2bf0420be1c63ab7f3495e52a01e4f088d617",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250M When and how polls must be taken (replaceable rule—see section 135)",
+  "extractor_version": 5,
+  "provision_sha256": "8d6e2ddd37d508fff16a292ecc9e9576079b649f41b3020f93c4b7639819190e",
+  "focus": "2",
+  "focus_span": {
+    "start": 230,
+    "end": 340,
+    "sha256": "50854405f689be06a1446fda58ce7e12be9fcc1086186c1583b5f7ab0e7da622"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name immediate. Model when a poll must be taken immediately under this rule. Inputs chair_election and adjournment. Either one suffices.",
+  "usage": {
+    "elapsed_ms": 2233.91,
+    "prompt_sha256": "e2b461a13feefa129b6773eba15289403043d808ad861d21f6e3baf0f0b14828",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 358,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 188,
+    "load_duration_ns": 131870260
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2233.91,
+        "prompt_sha256": "e2b461a13feefa129b6773eba15289403043d808ad861d21f6e3baf0f0b14828",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 358,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 188,
+        "load_duration_ns": 131870260
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "poll_immediate",
+    "meaning": "true means a poll must be taken immediately as required by the rule",
+    "inputs": [
+      "chair_election",
+      "adjournment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "chair_election",
+          "value": true
+        },
+        {
+          "input": "adjournment",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "chair_election",
+          "value": true
+        },
+        {
+          "input": "adjournment",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "chair_election",
+          "value": true
+        },
+        {
+          "input": "adjournment",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "chair_election",
+          "value": true
+        },
+        {
+          "input": "adjournment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The rule does not specify conditions under which a poll may be deferred, nor does it address exceptions or alternative procedures."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "chair_election"
+          },
+          {
+            "var": "adjournment"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "chair_election"
+          },
+          {
+            "var": "adjournment"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "chair_election"
+          },
+          {
+            "var": "adjournment"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "chair_election"
+          },
+          {
+            "var": "adjournment"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 230,
+    "end": 340,
+    "sha256": "50854405f689be06a1446fda58ce7e12be9fcc1086186c1583b5f7ab0e7da622"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

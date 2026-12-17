@@ -1,0 +1,126 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250L",
+  "provision_key": "v3:c8c300f081dccfefe57bf963a45aef363c8846e79a7cfc6b8275c0aaad3f0195",
+  "provision_sha256": "c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250L(1)": {
+      "start": 41,
+      "end": 352,
+      "sha256": "bb3ae4dabd9d1c059894f8cbac756214150057e3d6112547fea3e3621d465a90"
+    },
+    "250L(2)": {
+      "start": 353,
+      "end": 501,
+      "sha256": "8c9819966a2000f2dc5bba2bb05aaf4102879e4285a00f888ae39a11a74e8251"
+    },
+    "250L(3)": {
+      "start": 502,
+      "end": 702,
+      "sha256": "3dbfd0edc9ef819f070d580a0c74e143e62cd902c0be5d333824fa0a991a0aa9"
+    },
+    "250L(4)": {
+      "start": 703,
+      "end": 816,
+      "sha256": "1a1583d31f7d5b70162c1ef6e599a34770bb256de074cb71a56b7b5c57e8119c"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_poll_demanders",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fiveMembers",
+        "fivePercent",
+        "chair"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fiveMembers"
+          },
+          {
+            "var": "fivePercent"
+          },
+          {
+            "var": "chair"
+          }
+        ]
+      },
+      "review_note": "The chair or members satisfying either default threshold may demand a poll.",
+      "passage_ids": [
+        "250L(1)"
+      ]
+    },
+    {
+      "id": "corp_poll_lower_threshold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hasConstitution",
+        "lowerThresholdProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasConstitution"
+          },
+          {
+            "var": "lowerThresholdProvided"
+          }
+        ]
+      },
+      "review_note": "A constitution may provide lower member or percentage thresholds.",
+      "passage_ids": [
+        "250L(2)"
+      ]
+    },
+    {
+      "id": "corp_poll_timing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "beforeVote",
+        "beforeHandsDeclared",
+        "immediatelyAfterHandsDeclared"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "beforeVote"
+          },
+          {
+            "var": "beforeHandsDeclared"
+          },
+          {
+            "var": "immediatelyAfterHandsDeclared"
+          }
+        ]
+      },
+      "review_note": "A demand may be made before voting, before declaration on hands, or immediately after that declaration.",
+      "passage_ids": [
+        "250L(3)"
+      ]
+    },
+    {
+      "id": "corp_poll_midnight",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "measuredAtPriorMidnight"
+      ],
+      "formula": {
+        "var": "measuredAtPriorMidnight"
+      },
+      "review_note": "The percentage is measured at midnight before the demand.",
+      "passage_ids": [
+        "250L(4)"
+      ]
+    }
+  ]
+}

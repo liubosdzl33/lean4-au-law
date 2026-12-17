@@ -152,10 +152,13 @@ appointment, receipt, vote protection and representative rules.
 The [member voting model](docs/MEMBER_VOTING.md) covers selected vote counts,
 joint holdings, challenges and split voting.
 
+The [poll procedure model](docs/POLL_PROCEDURE.md) covers listed-company
+requirements, poll demands, thresholds and timing.
+
 ## Current scope
 
-The pinned-source audit currently matches **1,159 of 23,600 extracted
-heading candidates**, with **4,118** source-linked rule records. These
+The pinned-source audit currently matches **1,164 of 23,600 extracted
+heading candidates**, with **4,132** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
 conditions. National coverage is incomplete. A [provisional NSW interpretation model](docs/NSW_INTERPRETATION.md) is tracked separately pending source-byte verification. The [WA statutory powers pilot](docs/WESTERN_AUSTRALIA_STATUTORY_POWERS.md) is tracked separately. The [Victorian models](docs/VICTORIA_FORMALISATION.md) and [Queensland models](docs/QUEENSLAND_FORMALISATION.md) are tracked separately. See the

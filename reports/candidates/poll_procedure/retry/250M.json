@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:25:14.699939+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250M",
+  "provision_key": "v3:5865b7744daede19df4423e385b2bf0420be1c63ab7f3495e52a01e4f088d617",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250M When and how polls must be taken (replaceable rule—see section 135)",
+  "extractor_version": 5,
+  "provision_sha256": "8d6e2ddd37d508fff16a292ecc9e9576079b649f41b3020f93c4b7639819190e",
+  "focus": "2",
+  "focus_span": {
+    "start": 230,
+    "end": 340,
+    "sha256": "50854405f689be06a1446fda58ce7e12be9fcc1086186c1583b5f7ab0e7da622"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name immediate. Inputs chair_election and adjournment. Return true if at least one input is true. Return false only if both inputs are false.",
+  "usage": {
+    "elapsed_ms": 1529.83,
+    "prompt_sha256": "3412fb541d52bc4d2ca9a2d8a9bf75277417521e58bd1257ea0713368c46cafe",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 360,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 119,
+    "load_duration_ns": 132582482
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1529.83,
+        "prompt_sha256": "3412fb541d52bc4d2ca9a2d8a9bf75277417521e58bd1257ea0713368c46cafe",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 360,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 119,
+        "load_duration_ns": 132582482
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "poll_demanded",
+    "meaning": "true means a poll is required for the election of a chair or for the question of adjournment",
+    "inputs": [
+      "chair_election",
+      "adjournment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "chair_election",
+          "value": true
+        },
+        {
+          "input": "adjournment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not specify conditions under which a poll is not demanded despite the presence of either chair_election or adjournment"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "chair_election"
+      },
+      {
+        "var": "adjournment"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 230,
+    "end": 340,
+    "sha256": "50854405f689be06a1446fda58ce7e12be9fcc1086186c1583b5f7ab0e7da622"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

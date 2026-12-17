@@ -137975,6 +137975,414 @@
       "excerpt_sha256": "349524aad3e6ce859843e3a0b778ab2c75f90ffae53ab36083aca053305358c9",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250F Jointly held shares (replaceable rule—see section 135)"
+    },
+    {
+      "id": "corp_poll_hands",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A show of hands is available under subsection (1) absent a poll demand or overriding mandatory poll.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "resolutionPut",
+        "pollDemanded",
+        "mandatoryPoll"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "resolutionPut"
+          },
+          {
+            "not": {
+              "var": "pollDemanded"
+            }
+          },
+          {
+            "not": {
+              "var": "mandatoryPoll"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250J",
+      "provision_key": "v3:6e8a7b0eb35715840d1f9dfa91738e4cf876dd65cb5f4f5b3bb3b767dfba1281",
+      "extractor_version": 5,
+      "excerpt_sha256": "e25702836a3bc766ae75e45bec4506fb39d992576de6f55f967625121e3ad3ca",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250J How voting is carried out (replaceable rule—see section 135) / subsection (1)"
+    },
+    {
+      "id": "corp_poll_proxy_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before voting the chair informs the meeting whether proxy votes were received and how they are to be cast.",
+      "boolean_inputs": [
+        "beforeVote",
+        "informedWhetherReceived",
+        "informedHowCast"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeVote"
+          },
+          {
+            "var": "informedWhetherReceived"
+          },
+          {
+            "var": "informedHowCast"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250J",
+      "provision_key": "v3:6e8a7b0eb35715840d1f9dfa91738e4cf876dd65cb5f4f5b3bb3b767dfba1281",
+      "extractor_version": 5,
+      "excerpt_sha256": "e25702836a3bc766ae75e45bec4506fb39d992576de6f55f967625121e3ad3ca",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250J How voting is carried out (replaceable rule—see section 135) / subsection (1A)"
+    },
+    {
+      "id": "corp_poll_conclusive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A chair declaration reflecting the hands and received proxy votes is conclusive evidence on a show of hands.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "showOfHands",
+        "chairDeclared",
+        "reflectsHandsAndProxyVotes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "showOfHands"
+          },
+          {
+            "var": "chairDeclared"
+          },
+          {
+            "var": "reflectsHandsAndProxyVotes"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250J",
+      "provision_key": "v3:6e8a7b0eb35715840d1f9dfa91738e4cf876dd65cb5f4f5b3bb3b767dfba1281",
+      "extractor_version": 5,
+      "excerpt_sha256": "e25702836a3bc766ae75e45bec4506fb39d992576de6f55f967625121e3ad3ca",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250J How voting is carried out (replaceable rule—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_poll_listed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A listed company resolution put to members must be decided on a poll if any listed trigger holds.",
+      "boolean_inputs": [
+        "listed",
+        "resolutionPut",
+        "noticeIntentionAndText",
+        "noticeUnder249O",
+        "pollDemanded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "resolutionPut"
+          },
+          {
+            "or": [
+              {
+                "var": "noticeIntentionAndText"
+              },
+              {
+                "var": "noticeUnder249O"
+              },
+              {
+                "var": "pollDemanded"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250JA",
+      "provision_key": "v3:a20c7ec78388ffec7d2fafb855dea483c3fdff0ddfd9a9bd5cf4eac42362c54d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9823ae80367f2e82a27d867387a30ce781494ec79b3be4c91b98fafac7fdf2d0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250JA Certain resolutions must be decided on a poll—listed companies / subsection (1)"
+    },
+    {
+      "id": "corp_poll_override",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 250JA applies despite subsection 250J(1) and the constitution when its conditions hold.",
+      "boolean_inputs": [
+        "mandatoryUnder250JA"
+      ],
+      "formula": {
+        "var": "mandatoryUnder250JA"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250JA",
+      "provision_key": "v3:a20c7ec78388ffec7d2fafb855dea483c3fdff0ddfd9a9bd5cf4eac42362c54d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9823ae80367f2e82a27d867387a30ce781494ec79b3be4c91b98fafac7fdf2d0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250JA Certain resolutions must be decided on a poll—listed companies / subsection (2)"
+    },
+    {
+      "id": "corp_poll_demand_subject",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A poll may be demanded on a resolution subject to the permitted constitutional exception in subsection (2).",
+      "boolean_inputs": [
+        "resolution",
+        "constitutionProhibits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resolution"
+          },
+          {
+            "not": {
+              "var": "constitutionProhibits"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250K",
+      "provision_key": "v3:994996c2913966a5421a574eee55c9b254f0543f6d07b51cda0a24b568dd740e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7241f13bf187ae7c8257d40d2d29bc7da664dda7c1b8631956fb3568aecd5131",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250K Matters on which a poll may be demanded / subsection (1)"
+    },
+    {
+      "id": "corp_poll_constitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A constitution may prohibit demands for chair elections or adjournments.",
+      "boolean_inputs": [
+        "hasConstitution",
+        "chairElection",
+        "adjournment",
+        "constitutionalRestriction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasConstitution"
+          },
+          {
+            "or": [
+              {
+                "var": "chairElection"
+              },
+              {
+                "var": "adjournment"
+              }
+            ]
+          },
+          {
+            "var": "constitutionalRestriction"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250K",
+      "provision_key": "v3:994996c2913966a5421a574eee55c9b254f0543f6d07b51cda0a24b568dd740e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7241f13bf187ae7c8257d40d2d29bc7da664dda7c1b8631956fb3568aecd5131",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250K Matters on which a poll may be demanded / subsection (2)"
+    },
+    {
+      "id": "corp_poll_withdraw",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A demand for a poll may be withdrawn.",
+      "boolean_inputs": [
+        "demandExists"
+      ],
+      "formula": {
+        "var": "demandExists"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250K",
+      "provision_key": "v3:994996c2913966a5421a574eee55c9b254f0543f6d07b51cda0a24b568dd740e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7241f13bf187ae7c8257d40d2d29bc7da664dda7c1b8631956fb3568aecd5131",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250K Matters on which a poll may be demanded / subsection (3)"
+    },
+    {
+      "id": "corp_poll_demanders",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The chair or members satisfying either default threshold may demand a poll.",
+      "boolean_inputs": [
+        "fiveMembers",
+        "fivePercent",
+        "chair"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fiveMembers"
+          },
+          {
+            "var": "fivePercent"
+          },
+          {
+            "var": "chair"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250L",
+      "provision_key": "v3:c8c300f081dccfefe57bf963a45aef363c8846e79a7cfc6b8275c0aaad3f0195",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250L When a poll is effectively demanded / subsection (1)"
+    },
+    {
+      "id": "corp_poll_lower_threshold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A constitution may provide lower member or percentage thresholds.",
+      "boolean_inputs": [
+        "hasConstitution",
+        "lowerThresholdProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasConstitution"
+          },
+          {
+            "var": "lowerThresholdProvided"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250L",
+      "provision_key": "v3:c8c300f081dccfefe57bf963a45aef363c8846e79a7cfc6b8275c0aaad3f0195",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250L When a poll is effectively demanded / subsection (2)"
+    },
+    {
+      "id": "corp_poll_timing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A demand may be made before voting, before declaration on hands, or immediately after that declaration.",
+      "boolean_inputs": [
+        "beforeVote",
+        "beforeHandsDeclared",
+        "immediatelyAfterHandsDeclared"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "beforeVote"
+          },
+          {
+            "var": "beforeHandsDeclared"
+          },
+          {
+            "var": "immediatelyAfterHandsDeclared"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250L",
+      "provision_key": "v3:c8c300f081dccfefe57bf963a45aef363c8846e79a7cfc6b8275c0aaad3f0195",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250L When a poll is effectively demanded / subsection (3)"
+    },
+    {
+      "id": "corp_poll_midnight",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The percentage is measured at midnight before the demand.",
+      "boolean_inputs": [
+        "measuredAtPriorMidnight"
+      ],
+      "formula": {
+        "var": "measuredAtPriorMidnight"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250L",
+      "provision_key": "v3:c8c300f081dccfefe57bf963a45aef363c8846e79a7cfc6b8275c0aaad3f0195",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250L When a poll is effectively demanded / subsection (4)"
+    },
+    {
+      "id": "corp_poll_immediate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A poll on chair election or adjournment must be taken immediately under the replaceable rule.",
+      "boolean_inputs": [
+        "chairElection",
+        "adjournment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "chairElection"
+          },
+          {
+            "var": "adjournment"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250M",
+      "provision_key": "v3:5865b7744daede19df4423e385b2bf0420be1c63ab7f3495e52a01e4f088d617",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d6e2ddd37d508fff16a292ecc9e9576079b649f41b3020f93c4b7639819190e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250M When and how polls must be taken (replaceable rule—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_poll_chair_directions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other polls are taken at the time and in the manner directed by the chair under this rule.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "specialMatter",
+        "chairDirectsTimeAndManner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "not": {
+              "var": "specialMatter"
+            }
+          },
+          {
+            "var": "chairDirectsTimeAndManner"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250M",
+      "provision_key": "v3:5865b7744daede19df4423e385b2bf0420be1c63ab7f3495e52a01e4f088d617",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d6e2ddd37d508fff16a292ecc9e9576079b649f41b3020f93c4b7639819190e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250M When and how polls must be taken (replaceable rule—see section 135) / subsection (1)"
     }
   ]
 }

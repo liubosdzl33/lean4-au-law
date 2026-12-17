@@ -1,0 +1,104 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250K",
+  "provision_key": "v3:994996c2913966a5421a574eee55c9b254f0543f6d07b51cda0a24b568dd740e",
+  "provision_sha256": "7241f13bf187ae7c8257d40d2d29bc7da664dda7c1b8631956fb3568aecd5131",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250K(1)": {
+      "start": 45,
+      "end": 90,
+      "sha256": "e4b699658abefe49d668c101ee6b1e4fa466f8c9a6691669627944133b1b289e"
+    },
+    "250K(2)": {
+      "start": 91,
+      "end": 298,
+      "sha256": "4a488f4a3352bc06bf3c9da9293a0e27c7c5d1b1fd84615d6820db19605ec181"
+    },
+    "250K(3)": {
+      "start": 299,
+      "end": 340,
+      "sha256": "1c5e40663657677e4ceddd9076baa9fc45a0b9b0f515e9e273a27c63ac7b4ede"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_poll_demand_subject",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "resolution",
+        "constitutionProhibits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resolution"
+          },
+          {
+            "not": {
+              "var": "constitutionProhibits"
+            }
+          }
+        ]
+      },
+      "review_note": "A poll may be demanded on a resolution subject to the permitted constitutional exception in subsection (2).",
+      "passage_ids": [
+        "250K(1)"
+      ]
+    },
+    {
+      "id": "corp_poll_constitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hasConstitution",
+        "chairElection",
+        "adjournment",
+        "constitutionalRestriction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasConstitution"
+          },
+          {
+            "or": [
+              {
+                "var": "chairElection"
+              },
+              {
+                "var": "adjournment"
+              }
+            ]
+          },
+          {
+            "var": "constitutionalRestriction"
+          }
+        ]
+      },
+      "review_note": "A constitution may prohibit demands for chair elections or adjournments.",
+      "passage_ids": [
+        "250K(2)"
+      ]
+    },
+    {
+      "id": "corp_poll_withdraw",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "demandExists"
+      ],
+      "formula": {
+        "var": "demandExists"
+      },
+      "review_note": "A demand for a poll may be withdrawn.",
+      "passage_ids": [
+        "250K(3)"
+      ]
+    }
+  ]
+}

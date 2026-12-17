@@ -373,3 +373,5 @@ import LeanAuLaw.Commonwealth.MeetingProxies
 import LeanAuLaw.Commonwealth.ProxyAppointments
 
 import LeanAuLaw.Commonwealth.MemberVoting
+
+import LeanAuLaw.Commonwealth.PollProcedure

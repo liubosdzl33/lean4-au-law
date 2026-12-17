@@ -1,0 +1,252 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/poll_procedure/250J.json",
+      "reviewed_rule": "corp_poll_conclusive",
+      "variables": [
+        "applies",
+        "hands",
+        "declared",
+        "reflects"
+      ],
+      "candidate_bindings": {
+        "rule_applies": {
+          "var": "applies"
+        },
+        "on_hands": {
+          "var": "hands"
+        },
+        "chair_declared": {
+          "var": "declared"
+        },
+        "reflects_hands_and_proxies": {
+          "var": "reflects"
+        }
+      },
+      "reviewed_bindings": {
+        "ruleApplies": {
+          "var": "applies"
+        },
+        "showOfHands": {
+          "var": "hands"
+        },
+        "chairDeclared": {
+          "var": "declared"
+        },
+        "reflectsHandsAndProxyVotes": {
+          "var": "reflects"
+        }
+      },
+      "assumptions": "Conclusive evidence under the applicable replaceable rule only."
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/250JA.json",
+      "reviewed_rule": "corp_poll_listed",
+      "variables": [
+        "notice",
+        "membersNotice",
+        "demand"
+      ],
+      "candidate_bindings": {
+        "notice_intention_and_text": {
+          "var": "notice"
+        },
+        "notice_under_249o": {
+          "var": "membersNotice"
+        },
+        "poll_demanded": {
+          "var": "demand"
+        }
+      },
+      "reviewed_bindings": {
+        "listed": true,
+        "resolutionPut": true,
+        "noticeIntentionAndText": {
+          "var": "notice"
+        },
+        "noticeUnder249O": {
+          "var": "membersNotice"
+        },
+        "pollDemanded": {
+          "var": "demand"
+        }
+      },
+      "assumptions": "Assumes a listed company resolution has been put to the vote."
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/retry/250JA.json",
+      "reviewed_rule": "corp_poll_listed",
+      "variables": [
+        "notice",
+        "demand"
+      ],
+      "candidate_bindings": {
+        "notice_trigger": {
+          "var": "notice"
+        },
+        "poll_demanded": {
+          "var": "demand"
+        }
+      },
+      "reviewed_bindings": {
+        "listed": true,
+        "resolutionPut": true,
+        "noticeIntentionAndText": {
+          "var": "notice"
+        },
+        "noticeUnder249O": false,
+        "pollDemanded": {
+          "var": "demand"
+        }
+      },
+      "assumptions": "Notice represents either statutory notice trigger. Listed status and resolution put are assumed."
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/250K.json",
+      "reviewed_rule": "corp_poll_constitution",
+      "variables": [
+        "constitution",
+        "chair",
+        "adjourn",
+        "restrict"
+      ],
+      "candidate_bindings": {
+        "has_constitution": {
+          "var": "constitution"
+        },
+        "chair_election": {
+          "var": "chair"
+        },
+        "adjournment": {
+          "var": "adjourn"
+        },
+        "constitutional_restriction": {
+          "var": "restrict"
+        }
+      },
+      "reviewed_bindings": {
+        "hasConstitution": {
+          "var": "constitution"
+        },
+        "chairElection": {
+          "var": "chair"
+        },
+        "adjournment": {
+          "var": "adjourn"
+        },
+        "constitutionalRestriction": {
+          "var": "restrict"
+        }
+      },
+      "assumptions": "Restriction is supplied for the resolution in question."
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/250L.json",
+      "reviewed_rule": "corp_poll_timing",
+      "variables": [
+        "vote",
+        "hands",
+        "after"
+      ],
+      "candidate_bindings": {
+        "before_vote": {
+          "var": "vote"
+        },
+        "before_hands_declared": {
+          "var": "hands"
+        },
+        "immediately_after_hands_declared": {
+          "var": "after"
+        }
+      },
+      "reviewed_bindings": {
+        "beforeVote": {
+          "var": "vote"
+        },
+        "beforeHandsDeclared": {
+          "var": "hands"
+        },
+        "immediatelyAfterHandsDeclared": {
+          "var": "after"
+        }
+      },
+      "assumptions": "Each statutory timing alternative is sufficient."
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/retry/250L.json",
+      "reviewed_rule": "corp_poll_timing",
+      "variables": [
+        "early",
+        "after"
+      ],
+      "candidate_bindings": {
+        "early": {
+          "var": "early"
+        },
+        "immediately_after": {
+          "var": "after"
+        }
+      },
+      "reviewed_bindings": {
+        "beforeVote": {
+          "var": "early"
+        },
+        "beforeHandsDeclared": false,
+        "immediatelyAfterHandsDeclared": {
+          "var": "after"
+        }
+      },
+      "assumptions": "Early represents either pre-vote or pre-declaration timing."
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/250M.json",
+      "reviewed_rule": "corp_poll_immediate",
+      "variables": [
+        "chair",
+        "adjourn"
+      ],
+      "candidate_bindings": {
+        "chair_election": {
+          "var": "chair"
+        },
+        "adjournment": {
+          "var": "adjourn"
+        }
+      },
+      "reviewed_bindings": {
+        "chairElection": {
+          "var": "chair"
+        },
+        "adjournment": {
+          "var": "adjourn"
+        }
+      },
+      "assumptions": "Assumes the replaceable rule applies."
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/retry/250M.json",
+      "reviewed_rule": "corp_poll_immediate",
+      "variables": [
+        "chair",
+        "adjourn"
+      ],
+      "candidate_bindings": {
+        "chair_election": {
+          "var": "chair"
+        },
+        "adjournment": {
+          "var": "adjourn"
+        }
+      },
+      "reviewed_bindings": {
+        "chairElection": {
+          "var": "chair"
+        },
+        "adjournment": {
+          "var": "adjourn"
+        }
+      },
+      "assumptions": "Assumes the replaceable rule applies."
+    }
+  ]
+}

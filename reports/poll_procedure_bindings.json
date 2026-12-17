@@ -1,0 +1,425 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/poll_procedure/250J.json",
+      "candidate_sha256": "e2891d0aa1e80e79180b7dbdd63ec4c88ab97c67c29135577a987dc8bed916fc",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6e8a7b0eb35715840d1f9dfa91738e4cf876dd65cb5f4f5b3bb3b767dfba1281",
+      "reviewed_rule": "corp_poll_conclusive",
+      "reviewed_formula_sha256": "2f46c95cea5787d5b57c8ceaf5bf87d7d89de094b48cd231e469601bf6f26ee0",
+      "assumptions": "Conclusive evidence under the applicable replaceable rule only.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/250JA.json",
+      "candidate_sha256": "9318d01b63a628cc8a77daa524e9b84054c11e9cbbb7787a72f36a54fce41867",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:a20c7ec78388ffec7d2fafb855dea483c3fdff0ddfd9a9bd5cf4eac42362c54d",
+      "reviewed_rule": "corp_poll_listed",
+      "reviewed_formula_sha256": "9f19adf9fdc353d706294d5e577d7abac8a9d826f979f6badc01f52c10ad2234",
+      "assumptions": "Assumes a listed company resolution has been put to the vote.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "membersNotice": true,
+            "demand": false
+          },
+          "candidate_inputs": {
+            "notice_intention_and_text": false,
+            "notice_under_249o": true,
+            "poll_demanded": false
+          },
+          "reviewed_inputs": {
+            "listed": true,
+            "resolutionPut": true,
+            "noticeIntentionAndText": false,
+            "noticeUnder249O": true,
+            "pollDemanded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "membersNotice": false,
+            "demand": false
+          },
+          "candidate_inputs": {
+            "notice_intention_and_text": true,
+            "notice_under_249o": false,
+            "poll_demanded": false
+          },
+          "reviewed_inputs": {
+            "listed": true,
+            "resolutionPut": true,
+            "noticeIntentionAndText": true,
+            "noticeUnder249O": false,
+            "pollDemanded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/retry/250JA.json",
+      "candidate_sha256": "59251be8ed7472eb6f4bf9f73ebdc03b1ef567d0a8bd11a82344b11ab768f1a3",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:a20c7ec78388ffec7d2fafb855dea483c3fdff0ddfd9a9bd5cf4eac42362c54d",
+      "reviewed_rule": "corp_poll_listed",
+      "reviewed_formula_sha256": "9f19adf9fdc353d706294d5e577d7abac8a9d826f979f6badc01f52c10ad2234",
+      "assumptions": "Notice represents either statutory notice trigger. Listed status and resolution put are assumed.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "demand": true
+          },
+          "candidate_inputs": {
+            "notice_trigger": false,
+            "poll_demanded": true
+          },
+          "reviewed_inputs": {
+            "listed": true,
+            "resolutionPut": true,
+            "noticeIntentionAndText": false,
+            "noticeUnder249O": false,
+            "pollDemanded": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "demand": false
+          },
+          "candidate_inputs": {
+            "notice_trigger": true,
+            "poll_demanded": false
+          },
+          "reviewed_inputs": {
+            "listed": true,
+            "resolutionPut": true,
+            "noticeIntentionAndText": true,
+            "noticeUnder249O": false,
+            "pollDemanded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/250K.json",
+      "candidate_sha256": "acce2a8ae936c6dfb335fe4f75b1833472847d0df9a26611e6c98ef7623eaa61",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:994996c2913966a5421a574eee55c9b254f0543f6d07b51cda0a24b568dd740e",
+      "reviewed_rule": "corp_poll_constitution",
+      "reviewed_formula_sha256": "16a2b3cc9dbc99ac2a2c649ebc7a8b765b64ea7b45c482677aa2f3870d6309c1",
+      "assumptions": "Restriction is supplied for the resolution in question.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/250L.json",
+      "candidate_sha256": "07b82ceae3f543cd0876fd97f08d3d7a36d42908be73e444ea303664f18bcdaf",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:c8c300f081dccfefe57bf963a45aef363c8846e79a7cfc6b8275c0aaad3f0195",
+      "reviewed_rule": "corp_poll_timing",
+      "reviewed_formula_sha256": "27f72a23d7316a6a7956f286c1a1ee9965bc27d8fb58b0dd13cb5432184c843e",
+      "assumptions": "Each statutory timing alternative is sufficient.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "vote": false,
+            "hands": false,
+            "after": true
+          },
+          "candidate_inputs": {
+            "before_vote": false,
+            "before_hands_declared": false,
+            "immediately_after_hands_declared": true
+          },
+          "reviewed_inputs": {
+            "beforeVote": false,
+            "beforeHandsDeclared": false,
+            "immediatelyAfterHandsDeclared": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "vote": false,
+            "hands": true,
+            "after": false
+          },
+          "candidate_inputs": {
+            "before_vote": false,
+            "before_hands_declared": true,
+            "immediately_after_hands_declared": false
+          },
+          "reviewed_inputs": {
+            "beforeVote": false,
+            "beforeHandsDeclared": true,
+            "immediatelyAfterHandsDeclared": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "vote": false,
+            "hands": true,
+            "after": true
+          },
+          "candidate_inputs": {
+            "before_vote": false,
+            "before_hands_declared": true,
+            "immediately_after_hands_declared": true
+          },
+          "reviewed_inputs": {
+            "beforeVote": false,
+            "beforeHandsDeclared": true,
+            "immediatelyAfterHandsDeclared": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "vote": true,
+            "hands": false,
+            "after": false
+          },
+          "candidate_inputs": {
+            "before_vote": true,
+            "before_hands_declared": false,
+            "immediately_after_hands_declared": false
+          },
+          "reviewed_inputs": {
+            "beforeVote": true,
+            "beforeHandsDeclared": false,
+            "immediatelyAfterHandsDeclared": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "vote": true,
+            "hands": false,
+            "after": true
+          },
+          "candidate_inputs": {
+            "before_vote": true,
+            "before_hands_declared": false,
+            "immediately_after_hands_declared": true
+          },
+          "reviewed_inputs": {
+            "beforeVote": true,
+            "beforeHandsDeclared": false,
+            "immediatelyAfterHandsDeclared": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "vote": true,
+            "hands": true,
+            "after": false
+          },
+          "candidate_inputs": {
+            "before_vote": true,
+            "before_hands_declared": true,
+            "immediately_after_hands_declared": false
+          },
+          "reviewed_inputs": {
+            "beforeVote": true,
+            "beforeHandsDeclared": true,
+            "immediatelyAfterHandsDeclared": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/retry/250L.json",
+      "candidate_sha256": "7a55a2c891ef7cfd12c429e5e66437adab210f11f1edd7eae2c3097ad9cb976f",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:c8c300f081dccfefe57bf963a45aef363c8846e79a7cfc6b8275c0aaad3f0195",
+      "reviewed_rule": "corp_poll_timing",
+      "reviewed_formula_sha256": "27f72a23d7316a6a7956f286c1a1ee9965bc27d8fb58b0dd13cb5432184c843e",
+      "assumptions": "Early represents either pre-vote or pre-declaration timing.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "early": false,
+            "after": true
+          },
+          "candidate_inputs": {
+            "early": false,
+            "immediately_after": true
+          },
+          "reviewed_inputs": {
+            "beforeVote": false,
+            "beforeHandsDeclared": false,
+            "immediatelyAfterHandsDeclared": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "early": true,
+            "after": false
+          },
+          "candidate_inputs": {
+            "early": true,
+            "immediately_after": false
+          },
+          "reviewed_inputs": {
+            "beforeVote": true,
+            "beforeHandsDeclared": false,
+            "immediatelyAfterHandsDeclared": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/250M.json",
+      "candidate_sha256": "f77cdca3766d8437089762c790937a385e5567721af5ab62cb6dc3ca7c1f0ac9",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:5865b7744daede19df4423e385b2bf0420be1c63ab7f3495e52a01e4f088d617",
+      "reviewed_rule": "corp_poll_immediate",
+      "reviewed_formula_sha256": "d383ec3a0509e1497d003f7a3dc03b96e44a256c5e752ecf3818613f7674efd2",
+      "assumptions": "Assumes the replaceable rule applies.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "chair": false,
+            "adjourn": true
+          },
+          "candidate_inputs": {
+            "chair_election": false,
+            "adjournment": true
+          },
+          "reviewed_inputs": {
+            "chairElection": false,
+            "adjournment": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "chair": true,
+            "adjourn": false
+          },
+          "candidate_inputs": {
+            "chair_election": true,
+            "adjournment": false
+          },
+          "reviewed_inputs": {
+            "chairElection": true,
+            "adjournment": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/poll_procedure/retry/250M.json",
+      "candidate_sha256": "b7506e28163f2c1720a03160e40e5477140d5aabe235f1b2403d8a4bb07064b4",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:5865b7744daede19df4423e385b2bf0420be1c63ab7f3495e52a01e4f088d617",
+      "reviewed_rule": "corp_poll_immediate",
+      "reviewed_formula_sha256": "d383ec3a0509e1497d003f7a3dc03b96e44a256c5e752ecf3818613f7674efd2",
+      "assumptions": "Assumes the replaceable rule applies.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "chair": false,
+            "adjourn": true
+          },
+          "candidate_inputs": {
+            "chair_election": false,
+            "adjournment": true
+          },
+          "reviewed_inputs": {
+            "chairElection": false,
+            "adjournment": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "chair": true,
+            "adjourn": false
+          },
+          "candidate_inputs": {
+            "chair_election": true,
+            "adjournment": false
+          },
+          "reviewed_inputs": {
+            "chairElection": true,
+            "adjournment": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "3eb9d1e9704e79af4bf75d74820ae3c07fc6b282505e26560d827cfaa7760a57"
+}

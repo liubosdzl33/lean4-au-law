@@ -8889,6 +8889,288 @@ theorem corp_vote_joint_excluded_depends_on_firstInRegister :
 theorem corp_vote_joint_excluded_rejecting_assignment :
     corp_vote_joint_excluded false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. A show of hands is available under subsection (1) absent a poll demand or overriding mandatory poll.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250J How voting is carried out (replaceable rule—see section 135) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e25702836a3bc766ae75e45bec4506fb39d992576de6f55f967625121e3ad3ca. -/
+def corp_poll_hands (ruleApplies resolutionPut pollDemanded mandatoryPoll : Bool) : Bool :=
+  (ruleApplies && resolutionPut && (!pollDemanded) && (!mandatoryPoll))
+theorem corp_poll_hands_satisfying_assignment :
+    corp_poll_hands true true false false = true := rfl
+theorem corp_poll_hands_depends_on_ruleApplies :
+    (corp_poll_hands false true false false = false) ∧
+      corp_poll_hands true true false false = true := by constructor <;> rfl
+theorem corp_poll_hands_depends_on_resolutionPut :
+    (corp_poll_hands true false false false = false) ∧
+      corp_poll_hands true true false false = true := by constructor <;> rfl
+theorem corp_poll_hands_depends_on_pollDemanded :
+    (corp_poll_hands true true false false = true) ∧
+      corp_poll_hands true true true false = false := by constructor <;> rfl
+theorem corp_poll_hands_depends_on_mandatoryPoll :
+    (corp_poll_hands true true false false = true) ∧
+      corp_poll_hands true true false true = false := by constructor <;> rfl
+theorem corp_poll_hands_rejecting_assignment :
+    corp_poll_hands false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Before voting the chair informs the meeting whether proxy votes were received and how they are to be cast.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250J How voting is carried out (replaceable rule—see section 135) / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e25702836a3bc766ae75e45bec4506fb39d992576de6f55f967625121e3ad3ca. -/
+def corp_poll_proxy_notice (beforeVote informedWhetherReceived informedHowCast : Bool) : Bool :=
+  (beforeVote && informedWhetherReceived && informedHowCast)
+theorem corp_poll_proxy_notice_satisfying_assignment :
+    corp_poll_proxy_notice true true true = true := rfl
+theorem corp_poll_proxy_notice_depends_on_beforeVote :
+    (corp_poll_proxy_notice false true true = false) ∧
+      corp_poll_proxy_notice true true true = true := by constructor <;> rfl
+theorem corp_poll_proxy_notice_depends_on_informedWhetherReceived :
+    (corp_poll_proxy_notice true false true = false) ∧
+      corp_poll_proxy_notice true true true = true := by constructor <;> rfl
+theorem corp_poll_proxy_notice_depends_on_informedHowCast :
+    (corp_poll_proxy_notice true true false = false) ∧
+      corp_poll_proxy_notice true true true = true := by constructor <;> rfl
+theorem corp_poll_proxy_notice_rejecting_assignment :
+    corp_poll_proxy_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A chair declaration reflecting the hands and received proxy votes is conclusive evidence on a show of hands.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250J How voting is carried out (replaceable rule—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e25702836a3bc766ae75e45bec4506fb39d992576de6f55f967625121e3ad3ca. -/
+def corp_poll_conclusive (ruleApplies showOfHands chairDeclared reflectsHandsAndProxyVotes : Bool) : Bool :=
+  (ruleApplies && showOfHands && chairDeclared && reflectsHandsAndProxyVotes)
+theorem corp_poll_conclusive_satisfying_assignment :
+    corp_poll_conclusive true true true true = true := rfl
+theorem corp_poll_conclusive_depends_on_ruleApplies :
+    (corp_poll_conclusive false true true true = false) ∧
+      corp_poll_conclusive true true true true = true := by constructor <;> rfl
+theorem corp_poll_conclusive_depends_on_showOfHands :
+    (corp_poll_conclusive true false true true = false) ∧
+      corp_poll_conclusive true true true true = true := by constructor <;> rfl
+theorem corp_poll_conclusive_depends_on_chairDeclared :
+    (corp_poll_conclusive true true false true = false) ∧
+      corp_poll_conclusive true true true true = true := by constructor <;> rfl
+theorem corp_poll_conclusive_depends_on_reflectsHandsAndProxyVotes :
+    (corp_poll_conclusive true true true false = false) ∧
+      corp_poll_conclusive true true true true = true := by constructor <;> rfl
+theorem corp_poll_conclusive_rejecting_assignment :
+    corp_poll_conclusive false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A listed company resolution put to members must be decided on a poll if any listed trigger holds.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250JA Certain resolutions must be decided on a poll—listed companies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9823ae80367f2e82a27d867387a30ce781494ec79b3be4c91b98fafac7fdf2d0. -/
+def corp_poll_listed (listed resolutionPut noticeIntentionAndText noticeUnder249O pollDemanded : Bool) : Bool :=
+  (listed && resolutionPut && (noticeIntentionAndText || noticeUnder249O || pollDemanded))
+theorem corp_poll_listed_satisfying_assignment :
+    corp_poll_listed true true false false true = true := rfl
+theorem corp_poll_listed_depends_on_listed :
+    (corp_poll_listed false true false false true = false) ∧
+      corp_poll_listed true true false false true = true := by constructor <;> rfl
+theorem corp_poll_listed_depends_on_resolutionPut :
+    (corp_poll_listed true false false false true = false) ∧
+      corp_poll_listed true true false false true = true := by constructor <;> rfl
+theorem corp_poll_listed_depends_on_noticeIntentionAndText :
+    (corp_poll_listed true true false false false = false) ∧
+      corp_poll_listed true true true false false = true := by constructor <;> rfl
+theorem corp_poll_listed_depends_on_noticeUnder249O :
+    (corp_poll_listed true true false false false = false) ∧
+      corp_poll_listed true true false true false = true := by constructor <;> rfl
+theorem corp_poll_listed_depends_on_pollDemanded :
+    (corp_poll_listed true true false false false = false) ∧
+      corp_poll_listed true true false false true = true := by constructor <;> rfl
+theorem corp_poll_listed_rejecting_assignment :
+    corp_poll_listed false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 250JA applies despite subsection 250J(1) and the constitution when its conditions hold.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250JA Certain resolutions must be decided on a poll—listed companies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9823ae80367f2e82a27d867387a30ce781494ec79b3be4c91b98fafac7fdf2d0. -/
+def corp_poll_override (mandatoryUnder250JA : Bool) : Bool :=
+  mandatoryUnder250JA
+theorem corp_poll_override_satisfying_assignment :
+    corp_poll_override true = true := rfl
+theorem corp_poll_override_depends_on_mandatoryUnder250JA :
+    (corp_poll_override false = false) ∧
+      corp_poll_override true = true := by constructor <;> rfl
+theorem corp_poll_override_rejecting_assignment :
+    corp_poll_override false = false := rfl
+
+/- Reviewed on 2026-12-18. A poll may be demanded on a resolution subject to the permitted constitutional exception in subsection (2).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250K Matters on which a poll may be demanded / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7241f13bf187ae7c8257d40d2d29bc7da664dda7c1b8631956fb3568aecd5131. -/
+def corp_poll_demand_subject (resolution constitutionProhibits : Bool) : Bool :=
+  (resolution && (!constitutionProhibits))
+theorem corp_poll_demand_subject_satisfying_assignment :
+    corp_poll_demand_subject true false = true := rfl
+theorem corp_poll_demand_subject_depends_on_resolution :
+    (corp_poll_demand_subject false false = false) ∧
+      corp_poll_demand_subject true false = true := by constructor <;> rfl
+theorem corp_poll_demand_subject_depends_on_constitutionProhibits :
+    (corp_poll_demand_subject true false = true) ∧
+      corp_poll_demand_subject true true = false := by constructor <;> rfl
+theorem corp_poll_demand_subject_rejecting_assignment :
+    corp_poll_demand_subject false false = false := rfl
+
+/- Reviewed on 2026-12-18. A constitution may prohibit demands for chair elections or adjournments.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250K Matters on which a poll may be demanded / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7241f13bf187ae7c8257d40d2d29bc7da664dda7c1b8631956fb3568aecd5131. -/
+def corp_poll_constitution (hasConstitution chairElection adjournment constitutionalRestriction : Bool) : Bool :=
+  (hasConstitution && (chairElection || adjournment) && constitutionalRestriction)
+theorem corp_poll_constitution_satisfying_assignment :
+    corp_poll_constitution true false true true = true := rfl
+theorem corp_poll_constitution_depends_on_hasConstitution :
+    (corp_poll_constitution false false true true = false) ∧
+      corp_poll_constitution true false true true = true := by constructor <;> rfl
+theorem corp_poll_constitution_depends_on_chairElection :
+    (corp_poll_constitution true false false true = false) ∧
+      corp_poll_constitution true true false true = true := by constructor <;> rfl
+theorem corp_poll_constitution_depends_on_adjournment :
+    (corp_poll_constitution true false false true = false) ∧
+      corp_poll_constitution true false true true = true := by constructor <;> rfl
+theorem corp_poll_constitution_depends_on_constitutionalRestriction :
+    (corp_poll_constitution true false true false = false) ∧
+      corp_poll_constitution true false true true = true := by constructor <;> rfl
+theorem corp_poll_constitution_rejecting_assignment :
+    corp_poll_constitution false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A demand for a poll may be withdrawn.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250K Matters on which a poll may be demanded / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7241f13bf187ae7c8257d40d2d29bc7da664dda7c1b8631956fb3568aecd5131. -/
+def corp_poll_withdraw (demandExists : Bool) : Bool :=
+  demandExists
+theorem corp_poll_withdraw_satisfying_assignment :
+    corp_poll_withdraw true = true := rfl
+theorem corp_poll_withdraw_depends_on_demandExists :
+    (corp_poll_withdraw false = false) ∧
+      corp_poll_withdraw true = true := by constructor <;> rfl
+theorem corp_poll_withdraw_rejecting_assignment :
+    corp_poll_withdraw false = false := rfl
+
+/- Reviewed on 2026-12-18. The chair or members satisfying either default threshold may demand a poll.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250L When a poll is effectively demanded / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb. -/
+def corp_poll_demanders (fiveMembers fivePercent chair : Bool) : Bool :=
+  (fiveMembers || fivePercent || chair)
+theorem corp_poll_demanders_satisfying_assignment :
+    corp_poll_demanders false false true = true := rfl
+theorem corp_poll_demanders_depends_on_fiveMembers :
+    (corp_poll_demanders false false false = false) ∧
+      corp_poll_demanders true false false = true := by constructor <;> rfl
+theorem corp_poll_demanders_depends_on_fivePercent :
+    (corp_poll_demanders false false false = false) ∧
+      corp_poll_demanders false true false = true := by constructor <;> rfl
+theorem corp_poll_demanders_depends_on_chair :
+    (corp_poll_demanders false false false = false) ∧
+      corp_poll_demanders false false true = true := by constructor <;> rfl
+theorem corp_poll_demanders_rejecting_assignment :
+    corp_poll_demanders false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A constitution may provide lower member or percentage thresholds.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250L When a poll is effectively demanded / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb. -/
+def corp_poll_lower_threshold (hasConstitution lowerThresholdProvided : Bool) : Bool :=
+  (hasConstitution && lowerThresholdProvided)
+theorem corp_poll_lower_threshold_satisfying_assignment :
+    corp_poll_lower_threshold true true = true := rfl
+theorem corp_poll_lower_threshold_depends_on_hasConstitution :
+    (corp_poll_lower_threshold false true = false) ∧
+      corp_poll_lower_threshold true true = true := by constructor <;> rfl
+theorem corp_poll_lower_threshold_depends_on_lowerThresholdProvided :
+    (corp_poll_lower_threshold true false = false) ∧
+      corp_poll_lower_threshold true true = true := by constructor <;> rfl
+theorem corp_poll_lower_threshold_rejecting_assignment :
+    corp_poll_lower_threshold false false = false := rfl
+
+/- Reviewed on 2026-12-18. A demand may be made before voting, before declaration on hands, or immediately after that declaration.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250L When a poll is effectively demanded / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb. -/
+def corp_poll_timing (beforeVote beforeHandsDeclared immediatelyAfterHandsDeclared : Bool) : Bool :=
+  (beforeVote || beforeHandsDeclared || immediatelyAfterHandsDeclared)
+theorem corp_poll_timing_satisfying_assignment :
+    corp_poll_timing false false true = true := rfl
+theorem corp_poll_timing_depends_on_beforeVote :
+    (corp_poll_timing false false false = false) ∧
+      corp_poll_timing true false false = true := by constructor <;> rfl
+theorem corp_poll_timing_depends_on_beforeHandsDeclared :
+    (corp_poll_timing false false false = false) ∧
+      corp_poll_timing false true false = true := by constructor <;> rfl
+theorem corp_poll_timing_depends_on_immediatelyAfterHandsDeclared :
+    (corp_poll_timing false false false = false) ∧
+      corp_poll_timing false false true = true := by constructor <;> rfl
+theorem corp_poll_timing_rejecting_assignment :
+    corp_poll_timing false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The percentage is measured at midnight before the demand.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250L When a poll is effectively demanded / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb. -/
+def corp_poll_midnight (measuredAtPriorMidnight : Bool) : Bool :=
+  measuredAtPriorMidnight
+theorem corp_poll_midnight_satisfying_assignment :
+    corp_poll_midnight true = true := rfl
+theorem corp_poll_midnight_depends_on_measuredAtPriorMidnight :
+    (corp_poll_midnight false = false) ∧
+      corp_poll_midnight true = true := by constructor <;> rfl
+theorem corp_poll_midnight_rejecting_assignment :
+    corp_poll_midnight false = false := rfl
+
+/- Reviewed on 2026-12-18. A poll on chair election or adjournment must be taken immediately under the replaceable rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250M When and how polls must be taken (replaceable rule—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8d6e2ddd37d508fff16a292ecc9e9576079b649f41b3020f93c4b7639819190e. -/
+def corp_poll_immediate (chairElection adjournment : Bool) : Bool :=
+  (chairElection || adjournment)
+theorem corp_poll_immediate_satisfying_assignment :
+    corp_poll_immediate false true = true := rfl
+theorem corp_poll_immediate_depends_on_chairElection :
+    (corp_poll_immediate false false = false) ∧
+      corp_poll_immediate true false = true := by constructor <;> rfl
+theorem corp_poll_immediate_depends_on_adjournment :
+    (corp_poll_immediate false false = false) ∧
+      corp_poll_immediate false true = true := by constructor <;> rfl
+theorem corp_poll_immediate_rejecting_assignment :
+    corp_poll_immediate false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other polls are taken at the time and in the manner directed by the chair under this rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250M When and how polls must be taken (replaceable rule—see section 135) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8d6e2ddd37d508fff16a292ecc9e9576079b649f41b3020f93c4b7639819190e. -/
+def corp_poll_chair_directions (ruleApplies specialMatter chairDirectsTimeAndManner : Bool) : Bool :=
+  (ruleApplies && (!specialMatter) && chairDirectsTimeAndManner)
+theorem corp_poll_chair_directions_satisfying_assignment :
+    corp_poll_chair_directions true false true = true := rfl
+theorem corp_poll_chair_directions_depends_on_ruleApplies :
+    (corp_poll_chair_directions false false true = false) ∧
+      corp_poll_chair_directions true false true = true := by constructor <;> rfl
+theorem corp_poll_chair_directions_depends_on_specialMatter :
+    (corp_poll_chair_directions true false true = true) ∧
+      corp_poll_chair_directions true true true = false := by constructor <;> rfl
+theorem corp_poll_chair_directions_depends_on_chairDirectsTimeAndManner :
+    (corp_poll_chair_directions true false false = false) ∧
+      corp_poll_chair_directions true false true = true := by constructor <;> rfl
+theorem corp_poll_chair_directions_rejecting_assignment :
+    corp_poll_chair_directions false false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -14528,5 +14810,173 @@ theorem corp_vote_joint_excluded_input_assignments_are_distinct : (booleanAssign
 theorem corp_vote_joint_excluded_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem corp_vote_joint_excluded_truth_table_true_count : booleanTrueCount corp_vote_joint_excluded_truth_table = 1 := by decide
 theorem corp_vote_joint_excluded_truth_table_false_count : booleanFalseCount corp_vote_joint_excluded_truth_table = 15 := by decide
+
+def corp_poll_hands_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, resolutionPut, pollDemanded, mandatoryPoll] =>
+        corp_poll_hands ruleApplies resolutionPut pollDemanded mandatoryPoll
+    | _ => false)
+theorem corp_poll_hands_truth_table_row_count : corp_poll_hands_truth_table.length = 16 := by simp [corp_poll_hands_truth_table, booleanAssignments_length]
+theorem corp_poll_hands_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_poll_hands_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_poll_hands_truth_table_true_count : booleanTrueCount corp_poll_hands_truth_table = 1 := by decide
+theorem corp_poll_hands_truth_table_false_count : booleanFalseCount corp_poll_hands_truth_table = 15 := by decide
+
+def corp_poll_proxy_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [beforeVote, informedWhetherReceived, informedHowCast] =>
+        corp_poll_proxy_notice beforeVote informedWhetherReceived informedHowCast
+    | _ => false)
+theorem corp_poll_proxy_notice_truth_table_row_count : corp_poll_proxy_notice_truth_table.length = 8 := by simp [corp_poll_proxy_notice_truth_table, booleanAssignments_length]
+theorem corp_poll_proxy_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_poll_proxy_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_poll_proxy_notice_truth_table_true_count : booleanTrueCount corp_poll_proxy_notice_truth_table = 1 := by decide
+theorem corp_poll_proxy_notice_truth_table_false_count : booleanFalseCount corp_poll_proxy_notice_truth_table = 7 := by decide
+
+def corp_poll_conclusive_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, showOfHands, chairDeclared, reflectsHandsAndProxyVotes] =>
+        corp_poll_conclusive ruleApplies showOfHands chairDeclared reflectsHandsAndProxyVotes
+    | _ => false)
+theorem corp_poll_conclusive_truth_table_row_count : corp_poll_conclusive_truth_table.length = 16 := by simp [corp_poll_conclusive_truth_table, booleanAssignments_length]
+theorem corp_poll_conclusive_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_poll_conclusive_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_poll_conclusive_truth_table_true_count : booleanTrueCount corp_poll_conclusive_truth_table = 1 := by decide
+theorem corp_poll_conclusive_truth_table_false_count : booleanFalseCount corp_poll_conclusive_truth_table = 15 := by decide
+
+def corp_poll_listed_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [listed, resolutionPut, noticeIntentionAndText, noticeUnder249O, pollDemanded] =>
+        corp_poll_listed listed resolutionPut noticeIntentionAndText noticeUnder249O pollDemanded
+    | _ => false)
+theorem corp_poll_listed_truth_table_row_count : corp_poll_listed_truth_table.length = 32 := by simp [corp_poll_listed_truth_table, booleanAssignments_length]
+theorem corp_poll_listed_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_poll_listed_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_poll_listed_truth_table_true_count : booleanTrueCount corp_poll_listed_truth_table = 7 := by decide
+theorem corp_poll_listed_truth_table_false_count : booleanFalseCount corp_poll_listed_truth_table = 25 := by decide
+
+def corp_poll_override_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [mandatoryUnder250JA] =>
+        corp_poll_override mandatoryUnder250JA
+    | _ => false)
+theorem corp_poll_override_truth_table_row_count : corp_poll_override_truth_table.length = 2 := by simp [corp_poll_override_truth_table, booleanAssignments_length]
+theorem corp_poll_override_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_poll_override_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_poll_override_truth_table_true_count : booleanTrueCount corp_poll_override_truth_table = 1 := by decide
+theorem corp_poll_override_truth_table_false_count : booleanFalseCount corp_poll_override_truth_table = 1 := by decide
+
+def corp_poll_demand_subject_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [resolution, constitutionProhibits] =>
+        corp_poll_demand_subject resolution constitutionProhibits
+    | _ => false)
+theorem corp_poll_demand_subject_truth_table_row_count : corp_poll_demand_subject_truth_table.length = 4 := by simp [corp_poll_demand_subject_truth_table, booleanAssignments_length]
+theorem corp_poll_demand_subject_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_poll_demand_subject_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_poll_demand_subject_truth_table_true_count : booleanTrueCount corp_poll_demand_subject_truth_table = 1 := by decide
+theorem corp_poll_demand_subject_truth_table_false_count : booleanFalseCount corp_poll_demand_subject_truth_table = 3 := by decide
+
+def corp_poll_constitution_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [hasConstitution, chairElection, adjournment, constitutionalRestriction] =>
+        corp_poll_constitution hasConstitution chairElection adjournment constitutionalRestriction
+    | _ => false)
+theorem corp_poll_constitution_truth_table_row_count : corp_poll_constitution_truth_table.length = 16 := by simp [corp_poll_constitution_truth_table, booleanAssignments_length]
+theorem corp_poll_constitution_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_poll_constitution_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_poll_constitution_truth_table_true_count : booleanTrueCount corp_poll_constitution_truth_table = 3 := by decide
+theorem corp_poll_constitution_truth_table_false_count : booleanFalseCount corp_poll_constitution_truth_table = 13 := by decide
+
+def corp_poll_withdraw_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [demandExists] =>
+        corp_poll_withdraw demandExists
+    | _ => false)
+theorem corp_poll_withdraw_truth_table_row_count : corp_poll_withdraw_truth_table.length = 2 := by simp [corp_poll_withdraw_truth_table, booleanAssignments_length]
+theorem corp_poll_withdraw_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_poll_withdraw_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_poll_withdraw_truth_table_true_count : booleanTrueCount corp_poll_withdraw_truth_table = 1 := by decide
+theorem corp_poll_withdraw_truth_table_false_count : booleanFalseCount corp_poll_withdraw_truth_table = 1 := by decide
+
+def corp_poll_demanders_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [fiveMembers, fivePercent, chair] =>
+        corp_poll_demanders fiveMembers fivePercent chair
+    | _ => false)
+theorem corp_poll_demanders_truth_table_row_count : corp_poll_demanders_truth_table.length = 8 := by simp [corp_poll_demanders_truth_table, booleanAssignments_length]
+theorem corp_poll_demanders_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_poll_demanders_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_poll_demanders_truth_table_true_count : booleanTrueCount corp_poll_demanders_truth_table = 7 := by decide
+theorem corp_poll_demanders_truth_table_false_count : booleanFalseCount corp_poll_demanders_truth_table = 1 := by decide
+
+def corp_poll_lower_threshold_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hasConstitution, lowerThresholdProvided] =>
+        corp_poll_lower_threshold hasConstitution lowerThresholdProvided
+    | _ => false)
+theorem corp_poll_lower_threshold_truth_table_row_count : corp_poll_lower_threshold_truth_table.length = 4 := by simp [corp_poll_lower_threshold_truth_table, booleanAssignments_length]
+theorem corp_poll_lower_threshold_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_poll_lower_threshold_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_poll_lower_threshold_truth_table_true_count : booleanTrueCount corp_poll_lower_threshold_truth_table = 1 := by decide
+theorem corp_poll_lower_threshold_truth_table_false_count : booleanFalseCount corp_poll_lower_threshold_truth_table = 3 := by decide
+
+def corp_poll_timing_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [beforeVote, beforeHandsDeclared, immediatelyAfterHandsDeclared] =>
+        corp_poll_timing beforeVote beforeHandsDeclared immediatelyAfterHandsDeclared
+    | _ => false)
+theorem corp_poll_timing_truth_table_row_count : corp_poll_timing_truth_table.length = 8 := by simp [corp_poll_timing_truth_table, booleanAssignments_length]
+theorem corp_poll_timing_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_poll_timing_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_poll_timing_truth_table_true_count : booleanTrueCount corp_poll_timing_truth_table = 7 := by decide
+theorem corp_poll_timing_truth_table_false_count : booleanFalseCount corp_poll_timing_truth_table = 1 := by decide
+
+def corp_poll_midnight_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [measuredAtPriorMidnight] =>
+        corp_poll_midnight measuredAtPriorMidnight
+    | _ => false)
+theorem corp_poll_midnight_truth_table_row_count : corp_poll_midnight_truth_table.length = 2 := by simp [corp_poll_midnight_truth_table, booleanAssignments_length]
+theorem corp_poll_midnight_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_poll_midnight_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_poll_midnight_truth_table_true_count : booleanTrueCount corp_poll_midnight_truth_table = 1 := by decide
+theorem corp_poll_midnight_truth_table_false_count : booleanFalseCount corp_poll_midnight_truth_table = 1 := by decide
+
+def corp_poll_immediate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [chairElection, adjournment] =>
+        corp_poll_immediate chairElection adjournment
+    | _ => false)
+theorem corp_poll_immediate_truth_table_row_count : corp_poll_immediate_truth_table.length = 4 := by simp [corp_poll_immediate_truth_table, booleanAssignments_length]
+theorem corp_poll_immediate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_poll_immediate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_poll_immediate_truth_table_true_count : booleanTrueCount corp_poll_immediate_truth_table = 3 := by decide
+theorem corp_poll_immediate_truth_table_false_count : booleanFalseCount corp_poll_immediate_truth_table = 1 := by decide
+
+def corp_poll_chair_directions_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, specialMatter, chairDirectsTimeAndManner] =>
+        corp_poll_chair_directions ruleApplies specialMatter chairDirectsTimeAndManner
+    | _ => false)
+theorem corp_poll_chair_directions_truth_table_row_count : corp_poll_chair_directions_truth_table.length = 8 := by simp [corp_poll_chair_directions_truth_table, booleanAssignments_length]
+theorem corp_poll_chair_directions_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_poll_chair_directions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_poll_chair_directions_truth_table_true_count : booleanTrueCount corp_poll_chair_directions_truth_table = 1 := by decide
+theorem corp_poll_chair_directions_truth_table_false_count : booleanFalseCount corp_poll_chair_directions_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:23:59.988538+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250K",
+  "provision_key": "v3:994996c2913966a5421a574eee55c9b254f0543f6d07b51cda0a24b568dd740e",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250K Matters on which a poll may be demanded",
+  "extractor_version": 5,
+  "provision_sha256": "7241f13bf187ae7c8257d40d2d29bc7da664dda7c1b8631956fb3568aecd5131",
+  "focus": "2",
+  "focus_span": {
+    "start": 91,
+    "end": 299,
+    "sha256": "06c2928458dca7f12c00153eda339c8d4226337801fb73bd346316f009e4f6ff"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name restriction. Model when a constitutional poll demand prohibition is allowed. Inputs has_constitution, chair_election, adjournment, constitutional_restriction. Require constitution, restriction and either chair election or adjournment.",
+  "usage": {
+    "elapsed_ms": 2562.8,
+    "prompt_sha256": "5b1343ee0b49be49ea7bfbc2aa6f7bdba2251894e88b20e59875d8061ffc5bda",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 392,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 173,
+    "load_duration_ns": 132704747
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2562.8,
+        "prompt_sha256": "5b1343ee0b49be49ea7bfbc2aa6f7bdba2251894e88b20e59875d8061ffc5bda",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 392,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 132704747
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "name_restriction",
+    "meaning": "true means a constitutional poll demand prohibition is allowed",
+    "inputs": [
+      "has_constitution",
+      "chair_election",
+      "adjournment",
+      "constitutional_restriction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "has_constitution",
+          "value": true
+        },
+        {
+          "input": "constitutional_restriction",
+          "value": true
+        },
+        {
+          "input": "chair_election",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "has_constitution",
+          "value": true
+        },
+        {
+          "input": "constitutional_restriction",
+          "value": true
+        },
+        {
+          "input": "adjournment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the specific wording of the constitution",
+      "the absence of a constitution",
+      "other resolutions not covered by this subsection"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "has_constitution"
+          },
+          {
+            "var": "constitutional_restriction"
+          },
+          {
+            "var": "chair_election"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "has_constitution"
+          },
+          {
+            "var": "constitutional_restriction"
+          },
+          {
+            "var": "adjournment"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 91,
+    "end": 298,
+    "sha256": "4a488f4a3352bc06bf3c9da9293a0e27c7c5d1b1fd84615d6820db19605ec181"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

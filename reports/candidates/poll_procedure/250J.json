@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:23:02.312874+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250J",
+  "provision_key": "v3:6e8a7b0eb35715840d1f9dfa91738e4cf876dd65cb5f4f5b3bb3b767dfba1281",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250J How voting is carried out (replaceable rule—see section 135)",
+  "extractor_version": 5,
+  "provision_sha256": "e25702836a3bc766ae75e45bec4506fb39d992576de6f55f967625121e3ad3ca",
+  "focus": "2",
+  "focus_span": {
+    "start": 460,
+    "end": 906,
+    "sha256": "7dac1b97b9ac7ecd3e7e2090f85c8f64884108099accb4e4211a0f2b5b1191c3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name conclusive. Model when a chair declaration is conclusive evidence under this rule. Inputs rule_applies, on_hands, chair_declared, reflects_hands_and_proxies. All required.",
+  "usage": {
+    "elapsed_ms": 2299.71,
+    "prompt_sha256": "b9b8d42c2f503b34cd1286f6af859177b61763f522056b29b4177b03720f374d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 437,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 195,
+    "load_duration_ns": 133602686
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2299.71,
+        "prompt_sha256": "b9b8d42c2f503b34cd1286f6af859177b61763f522056b29b4177b03720f374d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 437,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 195,
+        "load_duration_ns": 133602686
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "name_conclusive",
+    "meaning": "true means the chair's declaration is conclusive evidence of the voting result under this rule",
+    "inputs": [
+      "rule_applies",
+      "on_hands",
+      "chair_declared",
+      "reflects_hands_and_proxies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "rule_applies",
+          "value": true
+        },
+        {
+          "input": "on_hands",
+          "value": true
+        },
+        {
+          "input": "chair_declared",
+          "value": true
+        },
+        {
+          "input": "reflects_hands_and_proxies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the chair's declaration is not conclusive if the members present demand a poll (see L2)",
+      "the rule is replaceable (see section 135)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "rule_applies"
+      },
+      {
+        "var": "on_hands"
+      },
+      {
+        "var": "chair_declared"
+      },
+      {
+        "var": "reflects_hands_and_proxies"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 460,
+    "end": 761,
+    "sha256": "d2664a6fb6e382ac1abeb868211da0ddd24a2526fdac42a70f294ae58117ce52"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

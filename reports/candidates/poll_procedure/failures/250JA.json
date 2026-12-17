@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "corporations-act-2001",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "extractor_version": 5,
+  "provision_key": "v3:a20c7ec78388ffec7d2fafb855dea483c3fdff0ddfd9a9bd5cf4eac42362c54d",
+  "focus": "1",
+  "focus_sha256": "5ca6e5c61726b914be555a7e958854a5c66d65e384c32621a4c54818eecaef5e",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2710.4,
+        "prompt_sha256": "43bf842d88c50979d21f14ba08208a7a9dc33d51ab0766f64a94ab947a938769",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 448,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 129646984
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['listed', 'resolution_put']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1763.25,
+        "prompt_sha256": "30776ea50f5a692970653017b8e98d936546b4118873a1f3e86dd116e779d13a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 630,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 126097600
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['listed', 'resolution_put']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2186.03,
+        "prompt_sha256": "30776ea50f5a692970653017b8e98d936546b4118873a1f3e86dd116e779d13a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 630,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 129775046
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['listed', 'resolution_put']"
+    }
+  ]
+}

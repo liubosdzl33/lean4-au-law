@@ -1,0 +1,19 @@
+{
+  "module": "LeanAuLaw.Commonwealth.PollProcedure",
+  "finite_comparisons": {
+    "listed": 32,
+    "hands": 16,
+    "declaration": 16,
+    "subject": 16,
+    "proxyInformation": 8,
+    "timing": 8,
+    "effective": 8,
+    "fractions": 162,
+    "thresholds": 1280,
+    "pollTiming": 6,
+    "withdrawal": 2,
+    "midnight": 2
+  },
+  "generated_lean_sha256": "aaca45d098f1c5b64d1e04ef7f2f95780e99f749772f0f386639f98c6fac76c1",
+  "limits": "Supplied legal findings, default and valid constitutional thresholds. Vote counts are measured at the prior midnight. Proxy rights require separate checks."
+}

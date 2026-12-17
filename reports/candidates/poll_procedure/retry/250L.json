@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:25:02.224663+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250L",
+  "provision_key": "v3:c8c300f081dccfefe57bf963a45aef363c8846e79a7cfc6b8275c0aaad3f0195",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250L When a poll is effectively demanded",
+  "extractor_version": 5,
+  "provision_sha256": "c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb",
+  "focus": "3",
+  "focus_span": {
+    "start": 502,
+    "end": 703,
+    "sha256": "4620cdb1663e8ac70c2a8e157aead6fac8d3dc52d415126f81b9a08b5c92236c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name timely. Input early means before the vote or before hands are declared. Input immediately_after means immediately after hands are declared. Return true if either input is true. False only if both are false.",
+  "usage": {
+    "elapsed_ms": 2571.32,
+    "prompt_sha256": "ee4b78c749672991a76875898e4d3057ded6390634256fc5d09f0ffad65fe59f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 393,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 156,
+    "load_duration_ns": 135021386
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2571.32,
+        "prompt_sha256": "ee4b78c749672991a76875898e4d3057ded6390634256fc5d09f0ffad65fe59f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 393,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 156,
+        "load_duration_ns": 135021386
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "timely",
+    "meaning": "true means the demand for a poll occurs before the vote is taken or before the voting results on a show of hands are declared",
+    "inputs": [
+      "early",
+      "immediately_after"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "early",
+          "value": true
+        },
+        {
+          "input": "immediately_after",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4",
+    "limitations": [
+      "does not model the exact timing of 'immediately after' relative to other events",
+      "does not model the conditions under which a poll may be demanded beyond the timing"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "early"
+      },
+      {
+        "var": "immediately_after"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 502,
+    "end": 702,
+    "sha256": "3dbfd0edc9ef819f070d580a0c74e143e62cd902c0be5d333824fa0a991a0aa9"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -4215,3 +4215,11 @@ initial and retry drafts differ from the non-exclusion gate in 14 of 16 and
 despite its non-exclusion description. The [exclusion-focused comparison](member_voting_bindings.json)
 agrees on four assignments. These discrepancies concern the drafts, and do
 not establish a conflict in the legislation.
+
+## Poll procedure
+
+The [poll model](../docs/POLL_PROCEDURE.md) checks 1,556 synthetic cases.
+The [local comparisons](poll_procedure_bindings.json) identify alternative
+trigger errors in the 250JA, 250L and 250M drafts, including retries.
+The discrepancies are in the proposed Boolean encodings. They do not establish
+a conflict in the Act.

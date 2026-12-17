@@ -38,6 +38,12 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check poll procedure
+        run: |
+          python3 tools/check_poll_procedure.py --check --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/poll_procedure --sections 250J 250JA 250K 250L 250M --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/poll_procedure/retry --sections 250JA 250L 250M --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/poll_procedure.json --output reports/poll_procedure_bindings.json --check
       - name: Check member voting
         run: |
           python3 tools/check_member_voting.py --check --verify-lean

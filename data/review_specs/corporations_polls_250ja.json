@@ -1,0 +1,78 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250JA",
+  "provision_key": "v3:a20c7ec78388ffec7d2fafb855dea483c3fdff0ddfd9a9bd5cf4eac42362c54d",
+  "provision_sha256": "9823ae80367f2e82a27d867387a30ce781494ec79b3be4c91b98fafac7fdf2d0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250JA(1)": {
+      "start": 69,
+      "end": 442,
+      "sha256": "5be4693b854b1a0ee696ab0162e4097884bda96761929b3c2e3f3b6f6dd94f6c"
+    },
+    "250JA(2)": {
+      "start": 443,
+      "end": 538,
+      "sha256": "029e6c012d47348a6a6b19f9c27ce0352a3dbe76e6b4a03cba9d58164a855618"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_poll_listed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listed",
+        "resolutionPut",
+        "noticeIntentionAndText",
+        "noticeUnder249O",
+        "pollDemanded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "resolutionPut"
+          },
+          {
+            "or": [
+              {
+                "var": "noticeIntentionAndText"
+              },
+              {
+                "var": "noticeUnder249O"
+              },
+              {
+                "var": "pollDemanded"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A listed company resolution put to members must be decided on a poll if any listed trigger holds.",
+      "passage_ids": [
+        "250JA(1)"
+      ]
+    },
+    {
+      "id": "corp_poll_override",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "mandatoryUnder250JA"
+      ],
+      "formula": {
+        "var": "mandatoryUnder250JA"
+      },
+      "review_note": "Section 250JA applies despite subsection 250J(1) and the constitution when its conditions hold.",
+      "passage_ids": [
+        "250JA(2)"
+      ]
+    }
+  ]
+}

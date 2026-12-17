@@ -1,0 +1,160 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:24:11.277136+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250L",
+  "provision_key": "v3:c8c300f081dccfefe57bf963a45aef363c8846e79a7cfc6b8275c0aaad3f0195",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 7 — Voting at meetings of members / section 250L When a poll is effectively demanded",
+  "extractor_version": 5,
+  "provision_sha256": "c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb",
+  "focus": "3",
+  "focus_span": {
+    "start": 502,
+    "end": 703,
+    "sha256": "4620cdb1663e8ac70c2a8e157aead6fac8d3dc52d415126f81b9a08b5c92236c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name timing. Model when a poll demand is timely. Inputs before_vote, before_hands_declared, immediately_after_hands_declared. Any one suffices.",
+  "usage": {
+    "elapsed_ms": 4130.64,
+    "prompt_sha256": "e4138e8e518f24d0feb95afee22347ecaefc775d2ec804a1710349c4376ccd9e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 386,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 238,
+    "load_duration_ns": 130822830
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4130.64,
+        "prompt_sha256": "e4138e8e518f24d0feb95afee22347ecaefc775d2ec804a1710349c4376ccd9e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 386,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 238,
+        "load_duration_ns": 130822830
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "timing",
+    "meaning": "true means the poll demand is timely according to subsection 3",
+    "inputs": [
+      "before_vote",
+      "before_hands_declared",
+      "immediately_after_hands_declared"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "before_vote",
+          "value": true
+        },
+        {
+          "input": "before_hands_declared",
+          "value": true
+        },
+        {
+          "input": "immediately_after_hands_declared",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "before_vote",
+          "value": true
+        },
+        {
+          "input": "before_hands_declared",
+          "value": true
+        },
+        {
+          "input": "immediately_after_hands_declared",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "before_vote",
+          "value": true
+        },
+        {
+          "input": "before_hands_declared",
+          "value": true
+        },
+        {
+          "input": "immediately_after_hands_declared",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the subsection does not address the duration or specific time frames for each condition",
+      "does not specify whether the demand must be made in a particular manner"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "before_vote"
+          },
+          {
+            "var": "before_hands_declared"
+          },
+          {
+            "var": "immediately_after_hands_declared"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "before_vote"
+          },
+          {
+            "var": "before_hands_declared"
+          },
+          {
+            "var": "immediately_after_hands_declared"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "before_vote"
+          },
+          {
+            "var": "before_hands_declared"
+          },
+          {
+            "var": "immediately_after_hands_declared"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 502,
+    "end": 702,
+    "sha256": "3dbfd0edc9ef819f070d580a0c74e143e62cd902c0be5d333824fa0a991a0aa9"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

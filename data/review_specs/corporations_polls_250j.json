@@ -1,0 +1,122 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250J",
+  "provision_key": "v3:6e8a7b0eb35715840d1f9dfa91738e4cf876dd65cb5f4f5b3bb3b767dfba1281",
+  "provision_sha256": "e25702836a3bc766ae75e45bec4506fb39d992576de6f55f967625121e3ad3ca",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250J(1)": {
+      "start": 66,
+      "end": 314,
+      "sha256": "9982d5a1714b3d4488c4fb238a59d052e1eb681eba3a18536eb7102037c4b8cd"
+    },
+    "250J(1A)": {
+      "start": 315,
+      "end": 459,
+      "sha256": "0f21ce9beeb31c9392677748e8857d7555a2cfecca5a85150f9c085cd3336b50"
+    },
+    "250J(2)": {
+      "start": 460,
+      "end": 906,
+      "sha256": "7dac1b97b9ac7ecd3e7e2090f85c8f64884108099accb4e4211a0f2b5b1191c3"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_poll_hands",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ruleApplies",
+        "resolutionPut",
+        "pollDemanded",
+        "mandatoryPoll"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "resolutionPut"
+          },
+          {
+            "not": {
+              "var": "pollDemanded"
+            }
+          },
+          {
+            "not": {
+              "var": "mandatoryPoll"
+            }
+          }
+        ]
+      },
+      "review_note": "A show of hands is available under subsection (1) absent a poll demand or overriding mandatory poll.",
+      "passage_ids": [
+        "250J(1)"
+      ]
+    },
+    {
+      "id": "corp_poll_proxy_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "beforeVote",
+        "informedWhetherReceived",
+        "informedHowCast"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeVote"
+          },
+          {
+            "var": "informedWhetherReceived"
+          },
+          {
+            "var": "informedHowCast"
+          }
+        ]
+      },
+      "review_note": "Before voting the chair informs the meeting whether proxy votes were received and how they are to be cast.",
+      "passage_ids": [
+        "250J(1A)"
+      ]
+    },
+    {
+      "id": "corp_poll_conclusive",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ruleApplies",
+        "showOfHands",
+        "chairDeclared",
+        "reflectsHandsAndProxyVotes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "showOfHands"
+          },
+          {
+            "var": "chairDeclared"
+          },
+          {
+            "var": "reflectsHandsAndProxyVotes"
+          }
+        ]
+      },
+      "review_note": "A chair declaration reflecting the hands and received proxy votes is conclusive evidence on a show of hands.",
+      "passage_ids": [
+        "250J(2)"
+      ]
+    }
+  ]
+}

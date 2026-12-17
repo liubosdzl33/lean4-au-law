@@ -1,0 +1,76 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250M",
+  "provision_key": "v3:5865b7744daede19df4423e385b2bf0420be1c63ab7f3495e52a01e4f088d617",
+  "provision_sha256": "8d6e2ddd37d508fff16a292ecc9e9576079b649f41b3020f93c4b7639819190e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250M(1)": {
+      "start": 73,
+      "end": 229,
+      "sha256": "470552572a6cfeabf04491412bc64727610a403cf5094c2628b704f2887a4cd6"
+    },
+    "250M(2)": {
+      "start": 230,
+      "end": 340,
+      "sha256": "50854405f689be06a1446fda58ce7e12be9fcc1086186c1583b5f7ab0e7da622"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_poll_immediate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "chairElection",
+        "adjournment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "chairElection"
+          },
+          {
+            "var": "adjournment"
+          }
+        ]
+      },
+      "review_note": "A poll on chair election or adjournment must be taken immediately under the replaceable rule.",
+      "passage_ids": [
+        "250M(2)"
+      ]
+    },
+    {
+      "id": "corp_poll_chair_directions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ruleApplies",
+        "specialMatter",
+        "chairDirectsTimeAndManner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "not": {
+              "var": "specialMatter"
+            }
+          },
+          {
+            "var": "chairDirectsTimeAndManner"
+          }
+        ]
+      },
+      "review_note": "Other polls are taken at the time and in the manner directed by the chair under this rule.",
+      "passage_ids": [
+        "250M(1)"
+      ]
+    }
+  ]
+}

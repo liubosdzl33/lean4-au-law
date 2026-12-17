@@ -170,6 +170,31 @@
       "text_sha256": "0dfc1952e8df185b0e6b49cc26fdbba4ee041b325a4f9d7d1d81f4ff3201c0bb",
       "old_provision_key": "v3:eea84a6c35628e043f74be177dc1ea798336044fc2cac40e0c87120f58dc20fe",
       "new_provision_key": "v3:9b9a5a21d10bf95c0e221644a29313a69322b413bb26a25a7a08087d0db03da1"
+    },
+    "250J": {
+      "text_sha256": "e25702836a3bc766ae75e45bec4506fb39d992576de6f55f967625121e3ad3ca",
+      "old_provision_key": "v3:6e8a7b0eb35715840d1f9dfa91738e4cf876dd65cb5f4f5b3bb3b767dfba1281",
+      "new_provision_key": "v3:c29b9e4ca19dea2aa041578c2d1e04745afbce1c549e1eadff06370f48e5f185"
+    },
+    "250JA": {
+      "text_sha256": "9823ae80367f2e82a27d867387a30ce781494ec79b3be4c91b98fafac7fdf2d0",
+      "old_provision_key": "v3:a20c7ec78388ffec7d2fafb855dea483c3fdff0ddfd9a9bd5cf4eac42362c54d",
+      "new_provision_key": "v3:79d63279513bb9402cabfff7f1c58e82e559da77b3735b0feccb17023f791dcc"
+    },
+    "250K": {
+      "text_sha256": "7241f13bf187ae7c8257d40d2d29bc7da664dda7c1b8631956fb3568aecd5131",
+      "old_provision_key": "v3:994996c2913966a5421a574eee55c9b254f0543f6d07b51cda0a24b568dd740e",
+      "new_provision_key": "v3:5c70a197b9e927d5009b4287b0fb15a0324e3ef71fd6e9d4ba2c167bb9c93259"
+    },
+    "250L": {
+      "text_sha256": "c7e54dba1813a987816248042cad713b7459685067168f6adff87f1d4f4084fb",
+      "old_provision_key": "v3:c8c300f081dccfefe57bf963a45aef363c8846e79a7cfc6b8275c0aaad3f0195",
+      "new_provision_key": "v3:8bb2da980a88e0f7b0df4650cce01fd6a693fd93210ddb46242a32654e4d5e52"
+    },
+    "250M": {
+      "text_sha256": "8d6e2ddd37d508fff16a292ecc9e9576079b649f41b3020f93c4b7639819190e",
+      "old_provision_key": "v3:5865b7744daede19df4423e385b2bf0420be1c63ab7f3495e52a01e4f088d617",
+      "new_provision_key": "v3:7e5b0e33b14c746679cbca8f7691df8d7639891a42794710d05ed2b8f8e13a6b"
     }
   },
   "limits": "Exact normalized extracted text for these provisions only. Other provisions and legal context may change."

@@ -1,0 +1,761 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "52": "When is a renter liable for metered water usage under section 52(c)?",
+      "53": "When is a provider liable for initial connection costs under section 53(1)(a)?",
+      "53A": "When is the provider liable for excess usage under section 53A(1) and (2)?",
+      "53B": "Who may apply to the Tribunal under section 53B(1)?",
+      "53AA": "When must an agreement under section 53AA(1) be consistent with the Solar Homes Program?",
+      "54": "When does section 54(1) make the provider liable despite section 52?",
+      "54A": "When may a provider charge for an additional key under section 54A(2)?",
+      "55": "When must a renter reimburse a provider under section 55(1) and (3)?",
+      "56": "When does section 56(1) prohibit seeking an amount above the supplier charge?"
+    }
+  },
+  "drafts": {
+    "52": {
+      "binding": {
+        "section": "52",
+        "text_sha256": "b39c767c1958aadeb4d4da3c64a0f1a3c70e7c0821649e2c2cf424edb66e1726"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2735.7,
+            "prompt_sha256": "35cb9f9f4c82025e7da71449e0ceb0aaa1a1f5ffa37ef75d532c354bb7bece1e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 826,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 241,
+            "load_duration_ns": 133531920
+          }
+        }
+      ],
+      "candidate": {
+        "name": "renter_liable_for_metered_water",
+        "meaning": "true means the renter is liable for the cost of all water supplied to the premises during the renter's occupancy if the cost is based solely on the amount of water supplied",
+        "inputs": [
+          "premises_separately_metered",
+          "cost_based_solely_on_water_amount"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_separately_metered",
+              "value": true
+            },
+            {
+              "input": "cost_based_solely_on_water_amount",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L22, L23, L24, L25",
+        "limitations": [
+          "does not model the exceptions for initial connection charges or installation costs",
+          "does not model the application of section 53AA",
+          "does not model the definition of 'separately metered' premises",
+          "does not model the conditions under which the renter's liability may be modified"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "premises_separately_metered"
+          },
+          {
+            "var": "cost_based_solely_on_water_amount"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1098,
+        "end": 1399,
+        "sha256": "d0b9c6516a630d3b2dcea73ad80fa2f85d2f4b63bc75cc8f1ae63feac6cb78d5",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L22",
+          "L23",
+          "L24",
+          "L25"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_renter_liable_for_metered_water (arg_premises_separately_metered arg_cost_based_solely_on_water_amount : Bool) : Bool :=\n  (arg_premises_separately_metered && arg_cost_based_solely_on_water_amount)\ntheorem candidate_renter_liable_for_metered_water_has_true_case : candidate_renter_liable_for_metered_water true true = true := by decide\ntheorem candidate_renter_liable_for_metered_water_has_false_case : candidate_renter_liable_for_metered_water false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "53": {
+      "binding": {
+        "section": "53",
+        "text_sha256": "2e40cd3e685d68688a598ab151f9f58fd6c66fa17b17ffe779eec3c477b81b80"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6370.57,
+            "prompt_sha256": "458346e835a3eca45efaf95ba1f4b054a4e224ac4aebe8c3b14bee288c0704de",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1340,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 451,
+            "load_duration_ns": 139422385
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2692.14,
+            "prompt_sha256": "225acbb67762786b2ce801db01990d62113fc9be375dafbb42b9008589606414",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1356,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 255,
+            "load_duration_ns": 138747735
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2876.72,
+            "prompt_sha256": "7343e6c690e6025cb2e88177092cc3e94c17b711f3daec3e23886e983b61e4dd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1357,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 223,
+            "load_duration_ns": 138214645
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provider_liability_initial_connection_costs",
+        "meaning": "The provider is liable for initial connection costs if the condition in section 53(1)(a) is met.",
+        "inputs": [
+          "renter_liability_initial_connection_costs",
+          "initial_connection_costs_exist"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_liability_initial_connection_costs",
+              "value": false
+            },
+            {
+              "input": "initial_connection_costs_exist",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "renter_liability_initial_connection_costs",
+              "value": true
+            },
+            {
+              "input": "initial_connection_costs_exist",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12, L13",
+        "limitations": [
+          "The text does not specify what constitutes 'initial connection costs' or 'electricity, water, gas, bottled gas or oil supply service' in detail.",
+          "The liability is subject to section 53AA, which is not modeled here.",
+          "The text does not clarify whether the renter's liability is determined by other sections or regulations."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "renter_liability_initial_connection_costs"
+                }
+              },
+              {
+                "var": "initial_connection_costs_exist"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "renter_liability_initial_connection_costs"
+              },
+              {
+                "not": {
+                  "var": "initial_connection_costs_exist"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 694,
+        "end": 929,
+        "sha256": "1f9bf2881a27488771c5efe6b3399e638757a5090d2a03e8b8e4389b61c14914",
+        "truth_table_rows": 4,
+        "true_rows": 2,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provider_liability_initial_connection_costs (arg_renter_liability_initial_connection_costs arg_initial_connection_costs_exist : Bool) : Bool :=\n  (((!arg_renter_liability_initial_connection_costs) && arg_initial_connection_costs_exist) || (arg_renter_liability_initial_connection_costs && (!arg_initial_connection_costs_exist)))\ntheorem candidate_provider_liability_initial_connection_costs_has_true_case : candidate_provider_liability_initial_connection_costs false true = true := by decide\ntheorem candidate_provider_liability_initial_connection_costs_has_false_case : candidate_provider_liability_initial_connection_costs false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "53A": {
+      "binding": {
+        "section": "53A",
+        "text_sha256": "4cfd8d05d445845d6ac3b6b07007452582eb5b5dc3f447e2eb4871dde68bf00e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3205.95,
+            "prompt_sha256": "8d863679bb9a7d153cf915ccf2648f061ceb36b2c7e9d47c4014f87d9dcbde0c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 833,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 273,
+            "load_duration_ns": 135122150
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provider_liability_for_excess_usage",
+        "meaning": "true means the residential rental provider is liable for the additional excessive charge caused by a fault in infrastructure or fixtures, and the renter notified the provider of the excessive usage and the fault, and the fault was not caused by the renter's action or omission",
+        "inputs": [
+          "notified_of_excessive_usage_charges",
+          "notified_of_fault",
+          "fault_not_caused_by_renter"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notified_of_excessive_usage_charges",
+              "value": true
+            },
+            {
+              "input": "notified_of_fault",
+              "value": true
+            },
+            {
+              "input": "fault_not_caused_by_renter",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15, L27, L28, L29, L30, L31, L32",
+        "limitations": [
+          "does not model the definition of 'excessive usage'",
+          "does not model the definition of 'fault'",
+          "does not model the definition of 'ordinary usage'",
+          "does not model the definition of 'service provider'",
+          "does not model the definition of 'reasonable costs'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notified_of_excessive_usage_charges"
+          },
+          {
+            "var": "notified_of_fault"
+          },
+          {
+            "var": "fault_not_caused_by_renter"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 720,
+        "end": 1692,
+        "sha256": "9359c39116393f9ee50b4a4257da719afc240f07b3ec33a7cfd9e6377e7ad1f8",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L15",
+          "L27",
+          "L28",
+          "L29",
+          "L30",
+          "L31",
+          "L32"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provider_liability_for_excess_usage (arg_notified_of_excessive_usage_charges arg_notified_of_fault arg_fault_not_caused_by_renter : Bool) : Bool :=\n  (arg_notified_of_excessive_usage_charges && arg_notified_of_fault && arg_fault_not_caused_by_renter)\ntheorem candidate_provider_liability_for_excess_usage_has_true_case : candidate_provider_liability_for_excess_usage true true true = true := by decide\ntheorem candidate_provider_liability_for_excess_usage_has_false_case : candidate_provider_liability_for_excess_usage false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "53B": {
+      "binding": {
+        "section": "53B",
+        "text_sha256": "f870b715be273b07a8cd727c03eebd5aaacec33c937f4c270bfe451b4de9799f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1983.19,
+            "prompt_sha256": "d04b7b9af41f5767acc8584d583a4edc9b647f229f4e18fdf276ad0ee9a38827",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 730,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 131364722
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply",
+        "meaning": "true means the applicant is a residential rental provider or a renter",
+        "inputs": [
+          "residential_rental_provider",
+          "renter"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "residential_rental_provider",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "renter",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model the conditions under which the application may be made",
+          "does not model the definition of 'excessive usage charges'",
+          "does not model the Tribunal's role in determining liability"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "residential_rental_provider"
+          },
+          {
+            "var": "renter"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 305,
+        "end": 381,
+        "sha256": "e1ba5d9485b85fa079bb89ca3c96c79feee44b51fd135770d1da3bc365c40b2d",
+        "truth_table_rows": 4,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply (arg_residential_rental_provider arg_renter : Bool) : Bool :=\n  (arg_residential_rental_provider || arg_renter)\ntheorem candidate_may_apply_has_true_case : candidate_may_apply false true = true := by decide\ntheorem candidate_may_apply_has_false_case : candidate_may_apply false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "53AA": {
+      "binding": {
+        "section": "53AA",
+        "text_sha256": "9790a3577b4df8edaf775b0d4bf329d4e4d984a8c5478e1d855e50c72c6fef7a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2336.1,
+            "prompt_sha256": "6098ca95d280b349ec618d593f4c4b5996bbf3248c67202c635ad15613147e66",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 547,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 132624136
+          }
+        }
+      ],
+      "candidate": {
+        "name": "agreement_consistent_with_solar_homes_program",
+        "meaning": "true means the agreement under subsection (1) must be consistent with the Solar Homes Program",
+        "inputs": [
+          "agreement_entered_under_53aa1",
+          "solar_homes_program_applicable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_entered_under_53aa1",
+              "value": true
+            },
+            {
+              "input": "solar_homes_program_applicable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13",
+        "limitations": [
+          "the exact nature of 'consistency' is not modeled",
+          "the conditions under which the Solar Homes Program applies are not modeled",
+          "the obligations of the renter under the agreement are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_entered_under_53aa1"
+          },
+          {
+            "var": "solar_homes_program_applicable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 523,
+        "end": 590,
+        "sha256": "69f54b2ca882bb8744d7d821ebef565d8040a928eebf5e009c137827fcba4be3",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_agreement_consistent_with_solar_homes_program (arg_agreement_entered_under_53aa1 arg_solar_homes_program_applicable : Bool) : Bool :=\n  (arg_agreement_entered_under_53aa1 && arg_solar_homes_program_applicable)\ntheorem candidate_agreement_consistent_with_solar_homes_program_has_true_case : candidate_agreement_consistent_with_solar_homes_program true true = true := by decide\ntheorem candidate_agreement_consistent_with_solar_homes_program_has_false_case : candidate_agreement_consistent_with_solar_homes_program false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "54": {
+      "binding": {
+        "section": "54",
+        "text_sha256": "308d101cebe104c7ff1d5fedc0690748b93606f93829e6c95a43016bba4b71ab"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2737.96,
+            "prompt_sha256": "f9089657f351ecd57acb46601370a8c10a9ae2ef0b2f2b7240fbbc95d62b87fd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 651,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 244,
+            "load_duration_ns": 135159554
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provider_liability_under_54_1",
+        "meaning": "true means the provider is liable to pay for the cost of water, electricity or gas supplied to or used at the rented premises",
+        "inputs": [
+          "breach_of_section_69",
+          "breach_of_any_law_requiring_use_of_appliance",
+          "rating_of_or_above_prescribed_level"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "breach_of_section_69",
+              "value": true
+            },
+            {
+              "input": "breach_of_any_law_requiring_use_of_appliance",
+              "value": true
+            },
+            {
+              "input": "rating_of_or_above_prescribed_level",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L11, L14, L17",
+        "limitations": [
+          "the duration of liability is not modeled",
+          "the connection to section 52 and Part 13 of the Water Act 1989 is not modeled",
+          "the definition of 'non-complying appliances' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "breach_of_section_69"
+          },
+          {
+            "var": "breach_of_any_law_requiring_use_of_appliance"
+          },
+          {
+            "var": "rating_of_or_above_prescribed_level"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 392,
+        "end": 1336,
+        "sha256": "467594e0a0592b001f9bff61dccfc7023eb05e9ec72597f75696e79a5ebcb727",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L11",
+          "L14",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provider_liability_under_54_1 (arg_breach_of_section_69 arg_breach_of_any_law_requiring_use_of_appliance arg_rating_of_or_above_prescribed_level : Bool) : Bool :=\n  (arg_breach_of_section_69 && arg_breach_of_any_law_requiring_use_of_appliance && arg_rating_of_or_above_prescribed_level)\ntheorem candidate_provider_liability_under_54_1_has_true_case : candidate_provider_liability_under_54_1 true true true = true := by decide\ntheorem candidate_provider_liability_under_54_1_has_false_case : candidate_provider_liability_under_54_1 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "54A": {
+      "binding": {
+        "section": "54A",
+        "text_sha256": "10d5085b3a13331fd6b77e54889bbc2acdcabe976b1be1f5ee6d19c271f51ee6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2356.71,
+            "prompt_sha256": "0b249a0ee2e467e1d18f9dede3ee2390ea4d979f9307b50b02781791cb8b848b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 570,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 132204798
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_charge_additional_key",
+        "meaning": "true means the provider may charge a reasonable fee for an additional key or security device as requested by a renter",
+        "inputs": [
+          "request_additional_key",
+          "reasonable_fee"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_additional_key",
+              "value": true
+            },
+            {
+              "input": "reasonable_fee",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L16",
+        "limitations": [
+          "unmodeled: 'reasonable fee' is not quantified",
+          "unmodeled: the context of 'reasonable' is not explicitly defined in the source",
+          "unmodeled: the condition of 'at the residential rental provider's expense' is not directly tied to the gate"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "request_additional_key"
+          },
+          {
+            "var": "reasonable_fee"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 810,
+        "end": 987,
+        "sha256": "bd6c6ce19810ef77734a8ebcbf25938068c00ae0b4682e2ded00755ccc18e8aa",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_charge_additional_key (arg_request_additional_key arg_reasonable_fee : Bool) : Bool :=\n  (arg_request_additional_key && arg_reasonable_fee)\ntheorem candidate_may_charge_additional_key_has_true_case : candidate_may_charge_additional_key true true = true := by decide\ntheorem candidate_may_charge_additional_key_has_false_case : candidate_may_charge_additional_key false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "55": {
+      "binding": {
+        "section": "55",
+        "text_sha256": "d9da81c8fc0c8f6f9c9a648097ca99ecfd642902fb79247415959d754b623dcb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2975.06,
+            "prompt_sha256": "80e3fa1e2aec9e3e74539b19031ea7915c79b5d605dbacdcbfded86765a8b92a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 561,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 262,
+            "load_duration_ns": 128756542
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reimbursement_required",
+        "meaning": "true means the renter must reimburse the provider as per the conditions in section 55(1) or (3)",
+        "inputs": [
+          "renter_liable_under_52",
+          "provider_liable_under_53_or_54",
+          "agreement_to_the_contra_under_53"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_liable_under_52",
+              "value": true
+            },
+            {
+              "input": "provider_liable_under_53_or_54",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "agreement_to_the_contra_under_53",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L10, L12, L18",
+        "limitations": [
+          "does_not_model_the_timeframe_of_28_days",
+          "does_not_model_the_requirement_of_written_request_with_evidence",
+          "does_not_model_the_specific_liabilities_under_52_53_54"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "renter_liable_under_52"
+              },
+              {
+                "var": "provider_liable_under_53_or_54"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "agreement_to_the_contra_under_53"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 17,
+        "end": 1104,
+        "sha256": "5246b117ea036db67ce09df9ed636974306f0cd0465ddc7c8ca0f983d4b7cde3",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L10",
+          "L12",
+          "L18"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reimbursement_required (arg_renter_liable_under_52 arg_provider_liable_under_53_or_54 arg_agreement_to_the_contra_under_53 : Bool) : Bool :=\n  ((arg_renter_liable_under_52 && arg_provider_liable_under_53_or_54) || (!arg_agreement_to_the_contra_under_53))\ntheorem candidate_reimbursement_required_has_true_case : candidate_reimbursement_required false false false = true := by decide\ntheorem candidate_reimbursement_required_has_false_case : candidate_reimbursement_required false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "56": {
+      "binding": {
+        "section": "56",
+        "text_sha256": "28ba746805713c2bc6754c1bab3bf64895a4098692e1f27f2f88056a2a4c34d2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2516.21,
+            "prompt_sha256": "deeed69e5af778d52ca6d27e2e26b86ecc39afdb242cab970c59193b34f3aeea",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 915,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 132792323
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibit_above_supplier_charge",
+        "meaning": "true means the residential rental provider seeks payment or reimbursement for a cost or charge under section 55 that is more than the amount the relevant supplier would have charged the renter",
+        "inputs": [
+          "seek_payment_reimbursement",
+          "amount_exceeds_supplier_charge"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "seek_payment_reimbursement",
+              "value": true
+            },
+            {
+              "input": "amount_exceeds_supplier_charge",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11",
+        "limitations": [
+          "does not model the definition of 'relevant supplier of the utility'",
+          "does not model the definition of 'cost or charge under section 55'",
+          "does not model the conditions under which subsection (2) applies or does not apply",
+          "does not model the penalty provision"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "seek_payment_reimbursement"
+          },
+          {
+            "var": "amount_exceeds_supplier_charge"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 392,
+        "end": 467,
+        "sha256": "009d7cd36391612d286a61741cd3597f5ee8c3f079a632d6eeb93403aad73063",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibit_above_supplier_charge (arg_seek_payment_reimbursement arg_amount_exceeds_supplier_charge : Bool) : Bool :=\n  (arg_seek_payment_reimbursement && arg_amount_exceeds_supplier_charge)\ntheorem candidate_prohibit_above_supplier_charge_has_true_case : candidate_prohibit_above_supplier_charge true true = true := by decide\ntheorem candidate_prohibit_above_supplier_charge_has_false_case : candidate_prohibit_above_supplier_charge false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

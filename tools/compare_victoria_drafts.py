@@ -18,6 +18,7 @@ MODELS = {
     "interpretation": ROOT / "reports/vic_interpretation_drafts.json",
     "tenancies": ROOT / "reports/vic_tenancies_drafts.json",
     "rent_orders": ROOT / "reports/vic_rent_orders_drafts.json",
+    "utilities": ROOT / "reports/vic_utilities_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -125,6 +126,65 @@ def cases():
                      f"{b(x['prescribed'])} {b(x['application'])}",
            "The fee must relate to an application or rent payment.")
 
+    yield ("utilities", "52", ["metered", "sole", "part"],
+           lambda x: {"premises_separately_metered": x["metered"],
+                      "cost_based_solely_on_water_amount": x["sole"]},
+           lambda x: x["metered"] and (x["sole"] or x["part"]),
+           lambda x: f"renterBase ({{ (default : Charge) with separatelyMetered := {b(x['metered'])}, "
+                     f"waterSuppliedDuringOccupation := true, waterUsageComponent := "
+                     f"({b(x['sole'])} || {b(x['part'])}) }})",
+           "Water is supplied during occupancy. The usage-based part is included when the cost is partly usage-based.")
+    yield ("utilities", "53", ["renter", "initial", "listed"],
+           lambda x: {"renter_liability_initial_connection_costs": x["renter"],
+                      "initial_connection_costs_exist": x["initial"]},
+           lambda x: x["initial"] and x["listed"],
+           lambda x: f"providerBase ({{ (default : Charge) with initialConnection := {b(x['initial'])}, "
+                     f"initialConnectionListedService := {b(x['listed'])} }})",
+           "Compare the provider's initial-connection liability for the listed services. The renter finding is independent.")
+    yield ("utilities", "53A", ["excess", "chargeNotice", "faultNotice", "renter", "service"],
+           lambda x: {"notified_of_excessive_usage_charges": x["chargeNotice"],
+                      "notified_of_fault": x["faultNotice"], "fault_not_caused_by_renter": not x["renter"]},
+           lambda x: x["excess"] and x["chargeNotice"] and x["faultNotice"] and not x["renter"] and not x["service"],
+           lambda x: f"providerExcessLiability (Fault.mk {b(x['excess'])} {b(x['chargeNotice'])} "
+                     f"{b(x['faultNotice'])} {b(x['renter'])} {b(x['service'])} false false)",
+           "Both notifications are as soon as practicable. The charge must arise from the qualifying fault and service-provider property is excluded.")
+    yield ("utilities", "53B", ["provider", "renter", "fault"],
+           lambda x: {"residential_rental_provider": x["provider"], "renter": x["renter"]},
+           lambda x: (x["provider"] or x["renter"]) and x["fault"],
+           lambda x: f"tribunalFaultApplication ({b(x['provider'])} || {b(x['renter'])}) {b(x['fault'])}",
+           "The application concerns excessive usage charges under section 53A.")
+    yield ("utilities", "53AA", ["agreement", "solar", "consistent"],
+           lambda x: {"agreement_entered_under_53aa1": x["agreement"],
+                      "solar_homes_program_applicable": x["solar"]},
+           lambda x: x["agreement"] and x["solar"] and x["consistent"],
+           lambda x: f"solarAgreementPermitted {b(x['solar'])} {b(x['agreement'])} {b(x['consistent'])}",
+           "The agreement concerns an installation under the Solar Homes Program and must be consistent with it.")
+    yield ("utilities", "54", ["section69", "law", "rating"],
+           lambda x: {"breach_of_section_69": x["section69"],
+                      "breach_of_any_law_requiring_use_of_appliance": x["law"],
+                      "rating_of_or_above_prescribed_level": x["rating"]},
+           lambda x: x["section69"] or (x["law"] and x["rating"]),
+           lambda x: f"nonComplyingApplianceLiability true {b(x['section69'])} "
+                     f"({b(x['law'])} && {b(x['rating'])})",
+           "The charge is for water, electricity or gas. The law finding is restricted to a prescribed efficiency-rating requirement.")
+    yield ("utilities", "54A", ["requested", "provided", "reasonable"],
+           lambda x: {"request_additional_key": x["requested"], "reasonable_fee": x["reasonable"]},
+           lambda x: x["requested"] and x["provided"] and x["reasonable"],
+           lambda x: f"additionalKeyFeePermitted {b(x['requested'])} {b(x['provided'])} {b(x['reasonable'])}",
+           "The fee is for supplying the additional key or device.")
+    yield ("utilities", "55", ["renter", "provider", "contrary"],
+           lambda x: {"renter_liable_under_52": x["renter"], "provider_liable_under_53_or_54": x["provider"],
+                      "agreement_to_the_contra_under_53": x["contrary"]},
+           lambda x: x["renter"] and not x["contrary"],
+           lambda x: f"renterReimbursement true {b(x['renter'])} {b(x['contrary'])} (Request.mk true true true true)",
+           "The provider paid and a complete written request was received. Compare subsection (1) and the subsection (3) exception.")
+    yield ("utilities", "56", ["metered", "seeking", "above"],
+           lambda x: {"seek_payment_reimbursement": x["seeking"], "amount_exceeds_supplier_charge": x["above"]},
+           lambda x: x["metered"] and x["seeking"] and x["above"],
+           lambda x: f"overpaymentRestricted {b(x['metered'])} {b(x['seeking'])} "
+                     f"{101 if x['above'] else 100} 100",
+           "The request is under section 55. The section 56(1) cap applies to separately metered premises.")
+
 
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
@@ -148,7 +208,8 @@ def compare(verify_lean: bool) -> dict:
             expected = reference(values)
             namespace = {"interpretation": "InterpretationOfLegislationAct1984",
                          "tenancies": "ResidentialTenanciesAct1997",
-                         "rent_orders": "ResidentialTenanciesRentOrders"}[source]
+                         "rent_orders": "ResidentialTenanciesRentOrders",
+                         "utilities": "ResidentialTenancyUtilities"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -161,7 +222,8 @@ def compare(verify_lean: bool) -> dict:
     if verify_lean:
         header = ("import LeanAuLaw.Victoria.InterpretationOfLegislationAct1984\n"
                   "import LeanAuLaw.Victoria.ResidentialTenanciesAct1997\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenanciesRentOrders\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenanciesRentOrders\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyUtilities\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -182,7 +244,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities")},
             "comparisons": rows}
 
 

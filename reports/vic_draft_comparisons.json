@@ -20,6 +20,13 @@
       "generated_tokens": 2871,
       "model_elapsed_ms": 38158.5,
       "missing_usage_attempts": 0
+    },
+    "utilities": {
+      "recorded_attempts": 11,
+      "prompt_tokens": 9686,
+      "generated_tokens": 2711,
+      "model_elapsed_ms": 32786.31,
+      "missing_usage_attempts": 0
     }
   },
   "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
@@ -27,12 +34,14 @@
   "draft_sha256": {
     "interpretation": "45b2c1d154bdfa80fef58bbd7fdc5548cb4633f16db4c25b551642cc5f3ddbc7",
     "tenancies": "83f82a65c5ea88aea9bc828295d4a5687e044437f1f7849a84a56eadd5b9a558",
-    "rent_orders": "bb40f0102513b720bf2363bcd9254efc6408c9323b96323ed896b19fc4cf317b"
+    "rent_orders": "bb40f0102513b720bf2363bcd9254efc6408c9323b96323ed896b19fc4cf317b",
+    "utilities": "ab8a4070652f66c0c68e413764b6030bf559b2bc694a8df70f02e58fa1f142c4"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
     "ResidentialTenanciesAct1997": "7b93a533b5db71b45ea5a5c3fc3e98fd66df46754d18bd47eddea9940fe3901e",
-    "ResidentialTenanciesRentOrders": "a874a213b9ae13a541c317b0befd077de8812ca564427f7aad8d259acd28554a"
+    "ResidentialTenanciesRentOrders": "a874a213b9ae13a541c317b0befd077de8812ca564427f7aad8d259acd28554a",
+    "ResidentialTenancyUtilities": "9f540c4e112c49bfe8fcb22305e23d801246803e727de882f4bb3e5fa34522e6"
   },
   "comparisons": [
     {
@@ -599,6 +608,282 @@
             "prescribed": true,
             "demand": true,
             "application": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "utilities",
+      "section": "52",
+      "assumptions": "Water is supplied during occupancy. The usage-based part is included when the cost is partly usage-based.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "metered": true,
+            "sole": false,
+            "part": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "utilities",
+      "section": "53",
+      "assumptions": "Compare the provider's initial-connection liability for the listed services. The renter finding is independent.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "renter": false,
+            "initial": true,
+            "listed": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "renter": true,
+            "initial": false,
+            "listed": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "renter": true,
+            "initial": false,
+            "listed": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "renter": true,
+            "initial": true,
+            "listed": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "utilities",
+      "section": "53A",
+      "assumptions": "Both notifications are as soon as practicable. The charge must arise from the qualifying fault and service-provider property is excluded.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "excess": false,
+            "chargeNotice": true,
+            "faultNotice": true,
+            "renter": false,
+            "service": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "excess": false,
+            "chargeNotice": true,
+            "faultNotice": true,
+            "renter": false,
+            "service": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "excess": true,
+            "chargeNotice": true,
+            "faultNotice": true,
+            "renter": false,
+            "service": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "utilities",
+      "section": "53B",
+      "assumptions": "The application concerns excessive usage charges under section 53A.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "provider": false,
+            "renter": true,
+            "fault": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "provider": true,
+            "renter": false,
+            "fault": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "provider": true,
+            "renter": true,
+            "fault": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "utilities",
+      "section": "53AA",
+      "assumptions": "The agreement concerns an installation under the Solar Homes Program and must be consistent with it.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "agreement": true,
+            "solar": true,
+            "consistent": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "utilities",
+      "section": "54",
+      "assumptions": "The charge is for water, electricity or gas. The law finding is restricted to a prescribed efficiency-rating requirement.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "section69": false,
+            "law": true,
+            "rating": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "section69": true,
+            "law": false,
+            "rating": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "section69": true,
+            "law": false,
+            "rating": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "section69": true,
+            "law": true,
+            "rating": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "utilities",
+      "section": "54A",
+      "assumptions": "The fee is for supplying the additional key or device.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "requested": true,
+            "provided": false,
+            "reasonable": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "utilities",
+      "section": "55",
+      "assumptions": "The provider paid and a complete written request was received. Compare subsection (1) and the subsection (3) exception.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "renter": false,
+            "provider": false,
+            "contrary": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "renter": false,
+            "provider": true,
+            "contrary": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "renter": true,
+            "provider": true,
+            "contrary": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "utilities",
+      "section": "56",
+      "assumptions": "The request is under section 55. The section 56(1) cap applies to separately metered premises.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "metered": false,
+            "seeking": true,
+            "above": true
           },
           "draft": true,
           "lean_reference": false

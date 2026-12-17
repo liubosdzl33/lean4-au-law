@@ -72,8 +72,10 @@ jobs:
           python3 -m tools.compare_queensland_tribunal_powers --check --verify-lean
           python3 -m tools.compare_queensland_enforcement --check --verify-lean
           python3 -m tools.compare_queensland_tenancy_information --check --verify-lean
-      - name: Check Victorian rent-order interactions
-        run: python3 tools/check_victoria_rent_orders.py --check --verify-lean
+      - name: Check Victorian rent-order and utility interactions
+        run: |
+          python3 tools/check_victoria_rent_orders.py --check --verify-lean
+          python3 tools/check_victoria_utilities.py --check --verify-lean
       - name: Check Victorian draft comparisons against Lean
         run: python3 -m tools.compare_victoria_drafts --check --verify-lean
       - name: Check subsection pilot evidence
@@ -145,6 +147,7 @@ jobs:
           python3 tools/draft_victoria.py --check
           python3 tools/draft_victoria.py --source tenancies --check
           python3 tools/draft_victoria.py --source rent-orders --check
+          python3 tools/draft_victoria.py --source utilities --check
       - name: Check recorded draft comparisons
         run: |
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/pay_service.json --output reports/pay_service_bindings.json --check

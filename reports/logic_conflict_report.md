@@ -5,6 +5,13 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Victorian utility charges
+
+The [Victorian utility checks](vic_utilities_checks.json) identify two
+potential classification overlaps for bottled gas and sewage services.
+The [Victorian logic report](victoria_logic_report.md) explains the
+assumptions. The checks do not establish a contradiction in legislation.
+
 ## Commissioner declarations
 
 The [section 26WQ model](../docs/DATA_BREACH_COMMISSIONER.md) adds eleven

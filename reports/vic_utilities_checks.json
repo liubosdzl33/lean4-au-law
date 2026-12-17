@@ -1,0 +1,139 @@
+{
+  "source_key": "vic-residential-tenancies-act-1997",
+  "version_id": "115",
+  "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+  "section_sha256": {
+    "52": "befa71ac4cd8750b14343b41f85020c4cc971901abdd01b4390ff4a0c433bce2",
+    "53": "2621b985d112da1cb69440926cf689630aeca21c8dbdad3372baf0be4bf8e304",
+    "53A": "6e6be4970ad199156ca0d9893f0d05e170263f1ad10cf4956383d9d99a1a6c3a",
+    "53B": "da256039cd5ff9b2cdd05975fe5262c9d23d6cc02fd8c8486b98ca4388b1c268",
+    "53AA": "dc222371d821615ceadc3015ef4573a8989ef56864d4ee648655c9e481787d34",
+    "54": "fbfb922e736073ebfa8f9cb1a4ac15b30f06ffceaa71ef884dfab42840880373",
+    "54A": "23e69152d9a79d96c7a6f6765fcbfbbe34c68680df37ce93a0a814781a87d032",
+    "55": "aa706c5cf7a0922bed69b725bf19da4f5a5e8c2d1c426830f8a9995944609e06",
+    "56": "93453147e762cd38e2753e6ed48473d968cb4c02926e4f7a634494ced962f84c"
+  },
+  "model_sha256": "9f540c4e112c49bfe8fcb22305e23d801246803e727de882f4bb3e5fa34522e6",
+  "checks": [
+    {
+      "id": "initial-energy-connection",
+      "assignments": 4,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "Initial connection costs are excluded from section 52(a)."
+    },
+    {
+      "id": "metered-water-components",
+      "assignments": 6,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "A single water component is classified as usage-based or non-usage-based."
+    },
+    {
+      "id": "bottled-gas-classification",
+      "assignments": 8,
+      "overlap": 1,
+      "expected": "overlap",
+      "witnesses": [
+        {
+          "occupation": true,
+          "use": true,
+          "supply": true
+        }
+      ],
+      "interpretation": "Sections 52(b) and 53(1)(g) can both describe a supplied bottle. Review the charge classification."
+    },
+    {
+      "id": "sewage-classification",
+      "assignments": 8,
+      "overlap": 1,
+      "expected": "overlap",
+      "witnesses": [
+        {
+          "metered": true,
+          "disposal": true,
+          "sewerage": true
+        }
+      ],
+      "interpretation": "Sewage disposal and sewerage service descriptions can overlap. Review the particular charge."
+    },
+    {
+      "id": "appliance-renter-override",
+      "assignments": 64,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "Section 54 overrides section 52 for the specified non-compliance period."
+    },
+    {
+      "id": "fault-excess-renter",
+      "assignments": 32,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "A component allocated to the provider under section 53A is excluded from renter liability."
+    },
+    {
+      "id": "diagnosis-without-notice",
+      "assignments": 128,
+      "overlap": 2,
+      "expected": "overlap",
+      "witnesses": [
+        {
+          "excess": true,
+          "noticeCharge": false,
+          "noticeFault": false,
+          "renter": false,
+          "service": false,
+          "cost": true,
+          "qualified": true
+        },
+        {
+          "excess": true,
+          "noticeCharge": false,
+          "noticeFault": false,
+          "renter": true,
+          "service": false,
+          "cost": true,
+          "qualified": true
+        }
+      ],
+      "interpretation": "Section 53A(3) does not repeat the notice condition in subsection (2)."
+    },
+    {
+      "id": "service-provider-fault",
+      "assignments": 128,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "The service-provider property exception excludes the provider's excess and diagnosis costs."
+    },
+    {
+      "id": "reimbursement-contrary-agreement",
+      "assignments": 128,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "A contrary agreement under section 53 excludes section 55(1)."
+    },
+    {
+      "id": "additional-key-fee",
+      "assignments": 8,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "The additional-key fee requires a request, provision and a reasonable fee."
+    },
+    {
+      "id": "overpayment-at-cap",
+      "assignments": 8,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "An amount equal to the supplier's charge does not exceed it."
+    }
+  ],
+  "limits": "Supplied classifications can overlap. Overlap does not establish a statutory conflict."
+}

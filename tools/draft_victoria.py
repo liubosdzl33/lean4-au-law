@@ -49,21 +49,35 @@ RENT_ORDER_JOBS = {
 }
 
 
+UTILITY_JOBS = {
+    "52": "When is a renter liable for metered water usage under section 52(c)?",
+    "53": "When is a provider liable for initial connection costs under section 53(1)(a)?",
+    "53A": "When is the provider liable for excess usage under section 53A(1) and (2)?",
+    "53B": "Who may apply to the Tribunal under section 53B(1)?",
+    "53AA": "When must an agreement under section 53AA(1) be consistent with the Solar Homes Program?",
+    "54": "When does section 54(1) make the provider liable despite section 52?",
+    "54A": "When may a provider charge for an additional key under section 54A(2)?",
+    "55": "When must a renter reimburse a provider under section 55(1) and (3)?",
+    "56": "When does section 56(1) prohibit seeking an amount above the supplier charge?",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders"), default="interpretation")
+    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities"), default="interpretation")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true", help="verify recorded candidates without model calls")
     args = parser.parse_args()
-    if args.source in ("tenancies", "rent-orders"):
+    if args.source in ("tenancies", "rent-orders", "utilities"):
         from tools.verify_victoria_tenancies import KEY, PINS as TENANCY_PINS, evidence, section_texts as tenancy_texts
         source, payload = read_source(key=KEY)
         if evidence(source, payload) != json.loads(TENANCY_PINS.read_text()):
             raise ValueError("tenancy section fingerprints differ")
         sections = tenancy_texts(payload)
-        jobs = TENANCY_JOBS if args.source == "tenancies" else RENT_ORDER_JOBS
-        default_report = "vic_tenancies_drafts.json" if args.source == "tenancies" else "vic_rent_orders_drafts.json"
+        jobs = {"tenancies": TENANCY_JOBS, "rent-orders": RENT_ORDER_JOBS, "utilities": UTILITY_JOBS}[args.source]
+        default_report = {"tenancies": "vic_tenancies_drafts.json", "rent-orders": "vic_rent_orders_drafts.json",
+                          "utilities": "vic_utilities_drafts.json"}[args.source]
         args.output = args.output or ROOT / "reports" / default_report
     else:
         source, payload = read_source()

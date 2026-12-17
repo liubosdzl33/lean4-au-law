@@ -22,9 +22,19 @@ HEADINGS = {
     "50": "Application and holding deposits", "51": "Certain charges prohibited",
     "51A": "Certain application and rent payment fees",
     "52": "Renter's liability for various utility charges",
+    "53": "Residential rental provider's liability for various",
+    "53A": "Residential rental provider's liability for excessive",
+    "53B": "Application to Tribunal about excessive usage",
+    "53AA": "Agreements relating to installation of solar energy",
+    "54": "Residential rental provider's liability for charges for",
+    "54A": "Residential rental provider to give key or security",
+    "55": "Reimbursement", "56": "Residential rental provider must not seek",
+    "57": "Homes Victoria or registered housing agency may",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
-    ("51", "51A"), ("51A", "52"),
+    ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
+    ("53A", "53B"), ("53B", "53AA"), ("53AA", "54"), ("54", "54A"),
+    ("54A", "55"), ("55", "56"), ("56", "57"),
 ]
 
 

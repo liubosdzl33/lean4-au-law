@@ -27,7 +27,8 @@ class VictorianInterpretationTests(unittest.TestCase):
         self.assertEqual(pins["source_key"], source["key"])
         self.assertEqual(pins["version_id"], source["version_id"])
         self.assertEqual(pins["source_sha256"], source["sha256"])
-        self.assertEqual(set(pins["section_sha256"]), {str(n) for n in range(39, 52)} | {"51A"})
+        self.assertEqual(set(pins["section_sha256"]), {str(n) for n in range(39, 57)} |
+                         {"51A", "53A", "53B", "53AA", "54A"})
         for field in ("version_id", "sha256", "url", "version_date"):
             self.assertIn(source[field], lean)
 

@@ -10,7 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "reports/privacy_source_links.json"
-PIN_FILES = ("data/privacy_protection_boundaries.json", "data/privacy_access_boundaries.json")
+PIN_FILES = ("data/privacy_transparency_boundaries.json", "data/privacy_protection_boundaries.json",
+             "data/privacy_access_boundaries.json")
 
 
 def read(path):

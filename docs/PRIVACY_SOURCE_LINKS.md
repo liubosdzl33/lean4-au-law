@@ -1,11 +1,12 @@
 # Privacy source links
 
 The [source-link report](../reports/privacy_source_links.json) connects
-Schedule 1 APPs 8–13 of the Privacy Act, compilation C2026C00555, to the shared
+Schedule 1 APPs 1–2 and 8–13 of the Privacy Act, compilation C2026C00555, to the shared
 reviewed-rule ledger. Each clause is bound to an extracted source span and
-fingerprint. The existing privacy models also cover APPs 1–7 separately.
+fingerprint. The existing privacy models also cover APPs 3–7 separately.
 
-[Protection source proofs](../LeanAuLaw/Commonwealth/PrivacyProtectionSource.lean)
+[Transparency source proofs](../LeanAuLaw/Commonwealth/PrivacyTransparencySource.lean),
+[protection source proofs](../LeanAuLaw/Commonwealth/PrivacyProtectionSource.lean)
 and [access source proofs](../LeanAuLaw/Commonwealth/PrivacyAccessSource.lean)
 establish agreement between selected ledger gates and the existing Lean
 functions for all Boolean inputs. The APP 12 response proof also relates the
@@ -17,6 +18,7 @@ organisations.
 ```sh
 lake build
 python3 tools/check_privacy_source_links.py --check
+python3 tools/verify_privacy_transparency_source.py
 python3 tools/verify_privacy_protection_source.py
 python3 tools/verify_privacy_access_source.py
 ```

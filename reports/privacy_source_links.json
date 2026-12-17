@@ -3,6 +3,14 @@
   "version_id": "C2026C00555",
   "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
   "sections": {
+    "1": {
+      "clauses": 9,
+      "rules": 13
+    },
+    "2": {
+      "clauses": 2,
+      "rules": 3
+    },
     "8": {
       "clauses": 3,
       "rules": 7

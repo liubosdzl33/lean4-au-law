@@ -1,0 +1,103 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "2",
+  "provision_key": "v3:a9ff69add87b2b7d65e2569dc2f3c617806867d3b3f2fbf9467ac120f380f9fd",
+  "provision_sha256": "92a2fda0dcd6d9e22a2ee939bb25bf1eab313b7fa51fb0aa11894e70d481d77e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "2.1": {
+      "start": 60,
+      "end": 220,
+      "sha256": "76ca07f97ba1489084d44433cba22e073bdcfb9813d4f0208cc64ba376b04307"
+    },
+    "2.2": {
+      "start": 221,
+      "end": 581,
+      "sha256": "f5960e191dec7b6b5bf8752f78fd2693c469eb1fab1b36a02e78691bbcca294e"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app2_option_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appEntity",
+        "identificationRequiredOrAuthorised",
+        "dealingImpracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appEntity"
+          },
+          {
+            "not": {
+              "var": "identificationRequiredOrAuthorised"
+            }
+          },
+          {
+            "not": {
+              "var": "dealingImpracticable"
+            }
+          }
+        ]
+      },
+      "review_note": "The anonymity or pseudonym option applies to an APP entity unless a matter-specific exception applies.",
+      "passage_ids": [
+        "2.1"
+      ]
+    },
+    {
+      "id": "privacy_app2_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "identificationRequiredOrAuthorised",
+        "dealingImpracticable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "identificationRequiredOrAuthorised"
+          },
+          {
+            "var": "dealingImpracticable"
+          }
+        ]
+      },
+      "review_note": "A qualifying legal requirement or authorisation, or impracticability, excludes the option for the matter.",
+      "passage_ids": [
+        "2.2"
+      ]
+    },
+    {
+      "id": "privacy_app2_option_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "required",
+        "optionAvailable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "var": "optionAvailable"
+          }
+        ]
+      },
+      "review_note": "The option must be available where the requirement applies.",
+      "passage_ids": [
+        "2.1"
+      ]
+    }
+  ]
+}

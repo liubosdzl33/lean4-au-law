@@ -1,0 +1,486 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "1",
+  "provision_key": "v3:44cb29979bacb4418742399aa283b6f580d183f60eab7e3e05b0c3dd474a9a76",
+  "provision_sha256": "02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "1.1": {
+      "start": 89,
+      "end": 267,
+      "sha256": "916a38323d0da76548d3ebcbbcf50eefe1a07fc11d2440163214fa23e2043be6"
+    },
+    "1.2": {
+      "start": 268,
+      "end": 774,
+      "sha256": "9e72855be93ab6f9300cdc20c782543fa2afb6236c8beaa8ebc37dc39580a024"
+    },
+    "1.3": {
+      "start": 775,
+      "end": 934,
+      "sha256": "5ddbda3447e6dd8c0e6d488b78d43e5758c5b6948880ba44d3fc141f43aca979"
+    },
+    "1.4": {
+      "start": 935,
+      "end": 1966,
+      "sha256": "8e5bc78c8b5df06355fca8e8840e6199b4824e6636faa112a5f2719383972b8e"
+    },
+    "1.5": {
+      "start": 1967,
+      "end": 2242,
+      "sha256": "8d6819217a496cf48227e4ffabfd4ffe3fdab81172c9b07bdc6348d70eb4976a"
+    },
+    "1.6": {
+      "start": 2243,
+      "end": 2486,
+      "sha256": "c09fce2789a6b5229663e737e0d0fbcf145d2d82612784cbf17f3fb0c353d3f2"
+    },
+    "1.7": {
+      "start": 2487,
+      "end": 3079,
+      "sha256": "03515c067f013ea7aff93d09df78e1846ac848c17a0ef5042f6e548d66e201f2"
+    },
+    "1.8": {
+      "start": 3080,
+      "end": 3482,
+      "sha256": "d82376be40bc063772679c93d25208312e5599593e5f606222ba636fa4b5dae1"
+    },
+    "1.9": {
+      "start": 3483,
+      "end": 4274,
+      "sha256": "2c341b4e041f8fbce1260036348d543370465299431c0b2437da8b484fb7ac6b"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_app1_object",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "openManagement",
+        "transparent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "openManagement"
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "review_note": "The stated object concerns open and transparent management; this is an interpretive target.",
+      "passage_ids": [
+        "1.1"
+      ]
+    },
+    {
+      "id": "privacy_app1_management",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appEntity",
+        "complianceSteps",
+        "complaintHandlingSteps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appEntity"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "complianceSteps"
+              },
+              {
+                "var": "complaintHandlingSteps"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Reasonable implementation steps address compliance and inquiries or complaints.",
+      "passage_ids": [
+        "1.2"
+      ]
+    },
+    {
+      "id": "privacy_app1_policy_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appEntity",
+        "hasPolicy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appEntity"
+            }
+          },
+          {
+            "var": "hasPolicy"
+          }
+        ]
+      },
+      "review_note": "An APP entity must have a privacy policy.",
+      "passage_ids": [
+        "1.3"
+      ]
+    },
+    {
+      "id": "privacy_app1_policy_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appEntity",
+        "clearlyExpressed",
+        "upToDate"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appEntity"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "clearlyExpressed"
+              },
+              {
+                "var": "upToDate"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The policy must be clearly expressed and up to date.",
+      "passage_ids": [
+        "1.3"
+      ]
+    },
+    {
+      "id": "privacy_app1_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appEntity",
+        "kinds",
+        "methods",
+        "purposes",
+        "access",
+        "complaints",
+        "statesLikelihood",
+        "overseasLikely",
+        "countriesPracticable",
+        "countriesSpecified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appEntity"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "kinds"
+              },
+              {
+                "var": "methods"
+              },
+              {
+                "var": "purposes"
+              },
+              {
+                "var": "access"
+              },
+              {
+                "var": "complaints"
+              },
+              {
+                "var": "statesLikelihood"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "and": [
+                        {
+                          "var": "overseasLikely"
+                        },
+                        {
+                          "var": "countriesPracticable"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "var": "countriesSpecified"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The policy lists ordinary matters and specifies likely overseas countries where practicable.",
+      "passage_ids": [
+        "1.4"
+      ]
+    },
+    {
+      "id": "privacy_app1_availability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appEntity",
+        "freeSteps",
+        "appropriateFormSteps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appEntity"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "freeSteps"
+              },
+              {
+                "var": "appropriateFormSteps"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Reasonable steps make the policy available free of charge in an appropriate form.",
+      "passage_ids": [
+        "1.5"
+      ]
+    },
+    {
+      "id": "privacy_app1_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appEntity",
+        "requestedParticularForm",
+        "reasonableSteps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "appEntity"
+                },
+                {
+                  "var": "requestedParticularForm"
+                }
+              ]
+            }
+          },
+          {
+            "var": "reasonableSteps"
+          }
+        ]
+      },
+      "review_note": "A request for a particular form triggers reasonable copy steps.",
+      "passage_ids": [
+        "1.6"
+      ]
+    },
+    {
+      "id": "privacy_app1_automated_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appEntity",
+        "arrangedForProgram",
+        "decisionOrRelatedThing",
+        "significantEffectReasonablyExpected",
+        "personalInformationUsed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appEntity"
+          },
+          {
+            "var": "arrangedForProgram"
+          },
+          {
+            "var": "decisionOrRelatedThing"
+          },
+          {
+            "var": "significantEffectReasonablyExpected"
+          },
+          {
+            "var": "personalInformationUsed"
+          }
+        ]
+      },
+      "review_note": "The automated policy disclosure trigger requires all supplied findings.",
+      "passage_ids": [
+        "1.7"
+      ]
+    },
+    {
+      "id": "privacy_app1_automated_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "required",
+        "kindsInformation",
+        "kindsSoleDecisions",
+        "kindsRelatedDecisions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "kindsInformation"
+              },
+              {
+                "var": "kindsSoleDecisions"
+              },
+              {
+                "var": "kindsRelatedDecisions"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Where required, the policy covers the three kinds of information and decisions.",
+      "passage_ids": [
+        "1.8"
+      ]
+    },
+    {
+      "id": "privacy_app1_decision_includes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "made",
+        "refused",
+        "failed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "made"
+          },
+          {
+            "var": "refused"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "review_note": "Making a decision includes refusal and failure for subclauses 1.7 and 1.8.",
+      "passage_ids": [
+        "1.9"
+      ]
+    },
+    {
+      "id": "privacy_app1_thing_includes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "done",
+        "refused",
+        "failed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "done"
+          },
+          {
+            "var": "refused"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "review_note": "Doing a thing includes refusal and failure for subclauses 1.7 and 1.8.",
+      "passage_ids": [
+        "1.9"
+      ]
+    },
+    {
+      "id": "privacy_app1_effect_includes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "adverse",
+        "beneficial"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "adverse"
+          },
+          {
+            "var": "beneficial"
+          }
+        ]
+      },
+      "review_note": "An effect on rights or interests may be adverse or beneficial.",
+      "passage_ids": [
+        "1.9"
+      ]
+    },
+    {
+      "id": "privacy_app1_examples",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "benefitUnderLegislation",
+        "contractRights",
+        "significantService"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "benefitUnderLegislation"
+          },
+          {
+            "var": "contractRights"
+          },
+          {
+            "var": "significantService"
+          }
+        ]
+      },
+      "review_note": "These are listed examples of decisions that may affect rights or interests, without establishing significance.",
+      "passage_ids": [
+        "1.9"
+      ]
+    }
+  ]
+}

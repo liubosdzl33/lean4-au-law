@@ -164,13 +164,13 @@ questions, remuneration voting and member discussion.
 The [spill meetings model](docs/SPILL_MEETINGS.md) covers two-strikes
 thresholds, deadlines and director selection.
 
-The [privacy source links](docs/PRIVACY_SOURCE_LINKS.md) connect APPs 8–13
+The [privacy source links](docs/PRIVACY_SOURCE_LINKS.md) connect APPs 1–2 and 8–13
 to the shared ledger and existing Lean models.
 
 ## Current scope
 
-The pinned-source audit currently matches **1,185 of 23,600 extracted
-heading candidates**, with **4,229** source-linked rule records. These
+The pinned-source audit currently matches **1,187 of 23,600 extracted
+heading candidates**, with **4,245** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
 conditions. National coverage is incomplete. A [provisional NSW interpretation model](docs/NSW_INTERPRETATION.md) is tracked separately pending source-byte verification. The [WA statutory powers pilot](docs/WESTERN_AUSTRALIA_STATUTORY_POWERS.md) is tracked separately. The [Victorian models](docs/VICTORIA_FORMALISATION.md) and [Queensland models](docs/QUEENSLAND_FORMALISATION.md) are tracked separately. See the

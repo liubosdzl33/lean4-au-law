@@ -1801,6 +1801,357 @@ theorem privacy_app13_charges_depends_on_statementCharged :
 theorem privacy_app13_charges_rejecting_assignment :
     privacy_app13_charges false false true = false := rfl
 
+/- Reviewed on 2026-12-18. The anonymity or pseudonym option applies to an APP entity unless a matter-specific exception applies.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 2 Australian Privacy Principle 2—anonymity and pseudonymity.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 92a2fda0dcd6d9e22a2ee939bb25bf1eab313b7fa51fb0aa11894e70d481d77e. -/
+def privacy_app2_option_required (appEntity identificationRequiredOrAuthorised dealingImpracticable : Bool) : Bool :=
+  (appEntity && (!identificationRequiredOrAuthorised) && (!dealingImpracticable))
+theorem privacy_app2_option_required_satisfying_assignment :
+    privacy_app2_option_required true false false = true := rfl
+theorem privacy_app2_option_required_depends_on_appEntity :
+    (privacy_app2_option_required false false false = false) ∧
+      privacy_app2_option_required true false false = true := by constructor <;> rfl
+theorem privacy_app2_option_required_depends_on_identificationRequiredOrAuthorised :
+    (privacy_app2_option_required true false false = true) ∧
+      privacy_app2_option_required true true false = false := by constructor <;> rfl
+theorem privacy_app2_option_required_depends_on_dealingImpracticable :
+    (privacy_app2_option_required true false false = true) ∧
+      privacy_app2_option_required true false true = false := by constructor <;> rfl
+theorem privacy_app2_option_required_rejecting_assignment :
+    privacy_app2_option_required false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A qualifying legal requirement or authorisation, or impracticability, excludes the option for the matter.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 2 Australian Privacy Principle 2—anonymity and pseudonymity.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 92a2fda0dcd6d9e22a2ee939bb25bf1eab313b7fa51fb0aa11894e70d481d77e. -/
+def privacy_app2_exception (identificationRequiredOrAuthorised dealingImpracticable : Bool) : Bool :=
+  (identificationRequiredOrAuthorised || dealingImpracticable)
+theorem privacy_app2_exception_satisfying_assignment :
+    privacy_app2_exception false true = true := rfl
+theorem privacy_app2_exception_depends_on_identificationRequiredOrAuthorised :
+    (privacy_app2_exception false false = false) ∧
+      privacy_app2_exception true false = true := by constructor <;> rfl
+theorem privacy_app2_exception_depends_on_dealingImpracticable :
+    (privacy_app2_exception false false = false) ∧
+      privacy_app2_exception false true = true := by constructor <;> rfl
+theorem privacy_app2_exception_rejecting_assignment :
+    privacy_app2_exception false false = false := rfl
+
+/- Reviewed on 2026-12-18. The option must be available where the requirement applies.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 2 Australian Privacy Principle 2—anonymity and pseudonymity.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 92a2fda0dcd6d9e22a2ee939bb25bf1eab313b7fa51fb0aa11894e70d481d77e. -/
+def privacy_app2_option_steps (required optionAvailable : Bool) : Bool :=
+  ((!required) || optionAvailable)
+theorem privacy_app2_option_steps_satisfying_assignment :
+    privacy_app2_option_steps false false = true := rfl
+theorem privacy_app2_option_steps_depends_on_required :
+    (privacy_app2_option_steps false false = true) ∧
+      privacy_app2_option_steps true false = false := by constructor <;> rfl
+theorem privacy_app2_option_steps_depends_on_optionAvailable :
+    (privacy_app2_option_steps true false = false) ∧
+      privacy_app2_option_steps true true = true := by constructor <;> rfl
+theorem privacy_app2_option_steps_rejecting_assignment :
+    privacy_app2_option_steps true false = false := rfl
+
+/- Reviewed on 2026-12-18. The stated object concerns open and transparent management; this is an interpretive target.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_object (openManagement transparent : Bool) : Bool :=
+  (openManagement && transparent)
+theorem privacy_app1_object_satisfying_assignment :
+    privacy_app1_object true true = true := rfl
+theorem privacy_app1_object_depends_on_openManagement :
+    (privacy_app1_object false true = false) ∧
+      privacy_app1_object true true = true := by constructor <;> rfl
+theorem privacy_app1_object_depends_on_transparent :
+    (privacy_app1_object true false = false) ∧
+      privacy_app1_object true true = true := by constructor <;> rfl
+theorem privacy_app1_object_rejecting_assignment :
+    privacy_app1_object false false = false := rfl
+
+/- Reviewed on 2026-12-18. Reasonable implementation steps address compliance and inquiries or complaints.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_management (appEntity complianceSteps complaintHandlingSteps : Bool) : Bool :=
+  ((!appEntity) || (complianceSteps && complaintHandlingSteps))
+theorem privacy_app1_management_satisfying_assignment :
+    privacy_app1_management false false false = true := rfl
+theorem privacy_app1_management_depends_on_appEntity :
+    (privacy_app1_management false false false = true) ∧
+      privacy_app1_management true false false = false := by constructor <;> rfl
+theorem privacy_app1_management_depends_on_complianceSteps :
+    (privacy_app1_management true false true = false) ∧
+      privacy_app1_management true true true = true := by constructor <;> rfl
+theorem privacy_app1_management_depends_on_complaintHandlingSteps :
+    (privacy_app1_management true true false = false) ∧
+      privacy_app1_management true true true = true := by constructor <;> rfl
+theorem privacy_app1_management_rejecting_assignment :
+    privacy_app1_management true false false = false := rfl
+
+/- Reviewed on 2026-12-18. An APP entity must have a privacy policy.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_policy_required (appEntity hasPolicy : Bool) : Bool :=
+  ((!appEntity) || hasPolicy)
+theorem privacy_app1_policy_required_satisfying_assignment :
+    privacy_app1_policy_required false false = true := rfl
+theorem privacy_app1_policy_required_depends_on_appEntity :
+    (privacy_app1_policy_required false false = true) ∧
+      privacy_app1_policy_required true false = false := by constructor <;> rfl
+theorem privacy_app1_policy_required_depends_on_hasPolicy :
+    (privacy_app1_policy_required true false = false) ∧
+      privacy_app1_policy_required true true = true := by constructor <;> rfl
+theorem privacy_app1_policy_required_rejecting_assignment :
+    privacy_app1_policy_required true false = false := rfl
+
+/- Reviewed on 2026-12-18. The policy must be clearly expressed and up to date.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_policy_form (appEntity clearlyExpressed upToDate : Bool) : Bool :=
+  ((!appEntity) || (clearlyExpressed && upToDate))
+theorem privacy_app1_policy_form_satisfying_assignment :
+    privacy_app1_policy_form false false false = true := rfl
+theorem privacy_app1_policy_form_depends_on_appEntity :
+    (privacy_app1_policy_form false false false = true) ∧
+      privacy_app1_policy_form true false false = false := by constructor <;> rfl
+theorem privacy_app1_policy_form_depends_on_clearlyExpressed :
+    (privacy_app1_policy_form true false true = false) ∧
+      privacy_app1_policy_form true true true = true := by constructor <;> rfl
+theorem privacy_app1_policy_form_depends_on_upToDate :
+    (privacy_app1_policy_form true true false = false) ∧
+      privacy_app1_policy_form true true true = true := by constructor <;> rfl
+theorem privacy_app1_policy_form_rejecting_assignment :
+    privacy_app1_policy_form true false false = false := rfl
+
+/- Reviewed on 2026-12-18. The policy lists ordinary matters and specifies likely overseas countries where practicable.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_content (appEntity kinds methods purposes access complaints statesLikelihood overseasLikely countriesPracticable countriesSpecified : Bool) : Bool :=
+  ((!appEntity) || (kinds && methods && purposes && access && complaints && statesLikelihood && ((!(overseasLikely && countriesPracticable)) || countriesSpecified)))
+theorem privacy_app1_content_satisfying_assignment :
+    privacy_app1_content false false false false false false false false false false = true := rfl
+theorem privacy_app1_content_depends_on_appEntity :
+    (privacy_app1_content false false false false false false false false false false = true) ∧
+      privacy_app1_content true false false false false false false false false false = false := by constructor <;> rfl
+theorem privacy_app1_content_depends_on_kinds :
+    (privacy_app1_content true false true true true true true false false false = false) ∧
+      privacy_app1_content true true true true true true true false false false = true := by constructor <;> rfl
+theorem privacy_app1_content_depends_on_methods :
+    (privacy_app1_content true true false true true true true false false false = false) ∧
+      privacy_app1_content true true true true true true true false false false = true := by constructor <;> rfl
+theorem privacy_app1_content_depends_on_purposes :
+    (privacy_app1_content true true true false true true true false false false = false) ∧
+      privacy_app1_content true true true true true true true false false false = true := by constructor <;> rfl
+theorem privacy_app1_content_depends_on_access :
+    (privacy_app1_content true true true true false true true false false false = false) ∧
+      privacy_app1_content true true true true true true true false false false = true := by constructor <;> rfl
+theorem privacy_app1_content_depends_on_complaints :
+    (privacy_app1_content true true true true true false true false false false = false) ∧
+      privacy_app1_content true true true true true true true false false false = true := by constructor <;> rfl
+theorem privacy_app1_content_depends_on_statesLikelihood :
+    (privacy_app1_content true true true true true true false false false false = false) ∧
+      privacy_app1_content true true true true true true true false false false = true := by constructor <;> rfl
+theorem privacy_app1_content_depends_on_overseasLikely :
+    (privacy_app1_content true true true true true true true false true false = true) ∧
+      privacy_app1_content true true true true true true true true true false = false := by constructor <;> rfl
+theorem privacy_app1_content_depends_on_countriesPracticable :
+    (privacy_app1_content true true true true true true true true false false = true) ∧
+      privacy_app1_content true true true true true true true true true false = false := by constructor <;> rfl
+theorem privacy_app1_content_depends_on_countriesSpecified :
+    (privacy_app1_content true true true true true true true true true false = false) ∧
+      privacy_app1_content true true true true true true true true true true = true := by constructor <;> rfl
+theorem privacy_app1_content_rejecting_assignment :
+    privacy_app1_content true false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Reasonable steps make the policy available free of charge in an appropriate form.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_availability (appEntity freeSteps appropriateFormSteps : Bool) : Bool :=
+  ((!appEntity) || (freeSteps && appropriateFormSteps))
+theorem privacy_app1_availability_satisfying_assignment :
+    privacy_app1_availability false false false = true := rfl
+theorem privacy_app1_availability_depends_on_appEntity :
+    (privacy_app1_availability false false false = true) ∧
+      privacy_app1_availability true false false = false := by constructor <;> rfl
+theorem privacy_app1_availability_depends_on_freeSteps :
+    (privacy_app1_availability true false true = false) ∧
+      privacy_app1_availability true true true = true := by constructor <;> rfl
+theorem privacy_app1_availability_depends_on_appropriateFormSteps :
+    (privacy_app1_availability true true false = false) ∧
+      privacy_app1_availability true true true = true := by constructor <;> rfl
+theorem privacy_app1_availability_rejecting_assignment :
+    privacy_app1_availability true false false = false := rfl
+
+/- Reviewed on 2026-12-18. A request for a particular form triggers reasonable copy steps.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_copy (appEntity requestedParticularForm reasonableSteps : Bool) : Bool :=
+  ((!(appEntity && requestedParticularForm)) || reasonableSteps)
+theorem privacy_app1_copy_satisfying_assignment :
+    privacy_app1_copy false false false = true := rfl
+theorem privacy_app1_copy_depends_on_appEntity :
+    (privacy_app1_copy false true false = true) ∧
+      privacy_app1_copy true true false = false := by constructor <;> rfl
+theorem privacy_app1_copy_depends_on_requestedParticularForm :
+    (privacy_app1_copy true false false = true) ∧
+      privacy_app1_copy true true false = false := by constructor <;> rfl
+theorem privacy_app1_copy_depends_on_reasonableSteps :
+    (privacy_app1_copy true true false = false) ∧
+      privacy_app1_copy true true true = true := by constructor <;> rfl
+theorem privacy_app1_copy_rejecting_assignment :
+    privacy_app1_copy true true false = false := rfl
+
+/- Reviewed on 2026-12-18. The automated policy disclosure trigger requires all supplied findings.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_automated_trigger (appEntity arrangedForProgram decisionOrRelatedThing significantEffectReasonablyExpected personalInformationUsed : Bool) : Bool :=
+  (appEntity && arrangedForProgram && decisionOrRelatedThing && significantEffectReasonablyExpected && personalInformationUsed)
+theorem privacy_app1_automated_trigger_satisfying_assignment :
+    privacy_app1_automated_trigger true true true true true = true := rfl
+theorem privacy_app1_automated_trigger_depends_on_appEntity :
+    (privacy_app1_automated_trigger false true true true true = false) ∧
+      privacy_app1_automated_trigger true true true true true = true := by constructor <;> rfl
+theorem privacy_app1_automated_trigger_depends_on_arrangedForProgram :
+    (privacy_app1_automated_trigger true false true true true = false) ∧
+      privacy_app1_automated_trigger true true true true true = true := by constructor <;> rfl
+theorem privacy_app1_automated_trigger_depends_on_decisionOrRelatedThing :
+    (privacy_app1_automated_trigger true true false true true = false) ∧
+      privacy_app1_automated_trigger true true true true true = true := by constructor <;> rfl
+theorem privacy_app1_automated_trigger_depends_on_significantEffectReasonablyExpected :
+    (privacy_app1_automated_trigger true true true false true = false) ∧
+      privacy_app1_automated_trigger true true true true true = true := by constructor <;> rfl
+theorem privacy_app1_automated_trigger_depends_on_personalInformationUsed :
+    (privacy_app1_automated_trigger true true true true false = false) ∧
+      privacy_app1_automated_trigger true true true true true = true := by constructor <;> rfl
+theorem privacy_app1_automated_trigger_rejecting_assignment :
+    privacy_app1_automated_trigger false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where required, the policy covers the three kinds of information and decisions.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_automated_content (required kindsInformation kindsSoleDecisions kindsRelatedDecisions : Bool) : Bool :=
+  ((!required) || (kindsInformation && kindsSoleDecisions && kindsRelatedDecisions))
+theorem privacy_app1_automated_content_satisfying_assignment :
+    privacy_app1_automated_content false false false false = true := rfl
+theorem privacy_app1_automated_content_depends_on_required :
+    (privacy_app1_automated_content false false false false = true) ∧
+      privacy_app1_automated_content true false false false = false := by constructor <;> rfl
+theorem privacy_app1_automated_content_depends_on_kindsInformation :
+    (privacy_app1_automated_content true false true true = false) ∧
+      privacy_app1_automated_content true true true true = true := by constructor <;> rfl
+theorem privacy_app1_automated_content_depends_on_kindsSoleDecisions :
+    (privacy_app1_automated_content true true false true = false) ∧
+      privacy_app1_automated_content true true true true = true := by constructor <;> rfl
+theorem privacy_app1_automated_content_depends_on_kindsRelatedDecisions :
+    (privacy_app1_automated_content true true true false = false) ∧
+      privacy_app1_automated_content true true true true = true := by constructor <;> rfl
+theorem privacy_app1_automated_content_rejecting_assignment :
+    privacy_app1_automated_content true false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Making a decision includes refusal and failure for subclauses 1.7 and 1.8.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_decision_includes (made refused failed : Bool) : Bool :=
+  (made || refused || failed)
+theorem privacy_app1_decision_includes_satisfying_assignment :
+    privacy_app1_decision_includes false false true = true := rfl
+theorem privacy_app1_decision_includes_depends_on_made :
+    (privacy_app1_decision_includes false false false = false) ∧
+      privacy_app1_decision_includes true false false = true := by constructor <;> rfl
+theorem privacy_app1_decision_includes_depends_on_refused :
+    (privacy_app1_decision_includes false false false = false) ∧
+      privacy_app1_decision_includes false true false = true := by constructor <;> rfl
+theorem privacy_app1_decision_includes_depends_on_failed :
+    (privacy_app1_decision_includes false false false = false) ∧
+      privacy_app1_decision_includes false false true = true := by constructor <;> rfl
+theorem privacy_app1_decision_includes_rejecting_assignment :
+    privacy_app1_decision_includes false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Doing a thing includes refusal and failure for subclauses 1.7 and 1.8.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_thing_includes (done refused failed : Bool) : Bool :=
+  (done || refused || failed)
+theorem privacy_app1_thing_includes_satisfying_assignment :
+    privacy_app1_thing_includes false false true = true := rfl
+theorem privacy_app1_thing_includes_depends_on_done :
+    (privacy_app1_thing_includes false false false = false) ∧
+      privacy_app1_thing_includes true false false = true := by constructor <;> rfl
+theorem privacy_app1_thing_includes_depends_on_refused :
+    (privacy_app1_thing_includes false false false = false) ∧
+      privacy_app1_thing_includes false true false = true := by constructor <;> rfl
+theorem privacy_app1_thing_includes_depends_on_failed :
+    (privacy_app1_thing_includes false false false = false) ∧
+      privacy_app1_thing_includes false false true = true := by constructor <;> rfl
+theorem privacy_app1_thing_includes_rejecting_assignment :
+    privacy_app1_thing_includes false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An effect on rights or interests may be adverse or beneficial.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_effect_includes (adverse beneficial : Bool) : Bool :=
+  (adverse || beneficial)
+theorem privacy_app1_effect_includes_satisfying_assignment :
+    privacy_app1_effect_includes false true = true := rfl
+theorem privacy_app1_effect_includes_depends_on_adverse :
+    (privacy_app1_effect_includes false false = false) ∧
+      privacy_app1_effect_includes true false = true := by constructor <;> rfl
+theorem privacy_app1_effect_includes_depends_on_beneficial :
+    (privacy_app1_effect_includes false false = false) ∧
+      privacy_app1_effect_includes false true = true := by constructor <;> rfl
+theorem privacy_app1_effect_includes_rejecting_assignment :
+    privacy_app1_effect_includes false false = false := rfl
+
+/- Reviewed on 2026-12-18. These are listed examples of decisions that may affect rights or interests, without establishing significance.
+   Source: Privacy Act 1988, C2026C00555, Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3. -/
+def privacy_app1_examples (benefitUnderLegislation contractRights significantService : Bool) : Bool :=
+  (benefitUnderLegislation || contractRights || significantService)
+theorem privacy_app1_examples_satisfying_assignment :
+    privacy_app1_examples false false true = true := rfl
+theorem privacy_app1_examples_depends_on_benefitUnderLegislation :
+    (privacy_app1_examples false false false = false) ∧
+      privacy_app1_examples true false false = true := by constructor <;> rfl
+theorem privacy_app1_examples_depends_on_contractRights :
+    (privacy_app1_examples false false false = false) ∧
+      privacy_app1_examples false true false = true := by constructor <;> rfl
+theorem privacy_app1_examples_depends_on_significantService :
+    (privacy_app1_examples false false false = false) ∧
+      privacy_app1_examples false false true = true := by constructor <;> rfl
+theorem privacy_app1_examples_rejecting_assignment :
+    privacy_app1_examples false false false = false := rfl
+
 def privacy_principle_contrary_s6a_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -2808,5 +3159,197 @@ theorem privacy_app13_charges_input_assignments_are_distinct : (booleanAssignmen
 theorem privacy_app13_charges_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem privacy_app13_charges_truth_table_true_count : booleanTrueCount privacy_app13_charges_truth_table = 1 := by decide
 theorem privacy_app13_charges_truth_table_false_count : booleanFalseCount privacy_app13_charges_truth_table = 7 := by decide
+
+def privacy_app2_option_required_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appEntity, identificationRequiredOrAuthorised, dealingImpracticable] =>
+        privacy_app2_option_required appEntity identificationRequiredOrAuthorised dealingImpracticable
+    | _ => false)
+theorem privacy_app2_option_required_truth_table_row_count : privacy_app2_option_required_truth_table.length = 8 := by simp [privacy_app2_option_required_truth_table, booleanAssignments_length]
+theorem privacy_app2_option_required_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app2_option_required_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app2_option_required_truth_table_true_count : booleanTrueCount privacy_app2_option_required_truth_table = 1 := by decide
+theorem privacy_app2_option_required_truth_table_false_count : booleanFalseCount privacy_app2_option_required_truth_table = 7 := by decide
+
+def privacy_app2_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [identificationRequiredOrAuthorised, dealingImpracticable] =>
+        privacy_app2_exception identificationRequiredOrAuthorised dealingImpracticable
+    | _ => false)
+theorem privacy_app2_exception_truth_table_row_count : privacy_app2_exception_truth_table.length = 4 := by simp [privacy_app2_exception_truth_table, booleanAssignments_length]
+theorem privacy_app2_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app2_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app2_exception_truth_table_true_count : booleanTrueCount privacy_app2_exception_truth_table = 3 := by decide
+theorem privacy_app2_exception_truth_table_false_count : booleanFalseCount privacy_app2_exception_truth_table = 1 := by decide
+
+def privacy_app2_option_steps_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [required, optionAvailable] =>
+        privacy_app2_option_steps required optionAvailable
+    | _ => false)
+theorem privacy_app2_option_steps_truth_table_row_count : privacy_app2_option_steps_truth_table.length = 4 := by simp [privacy_app2_option_steps_truth_table, booleanAssignments_length]
+theorem privacy_app2_option_steps_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app2_option_steps_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app2_option_steps_truth_table_true_count : booleanTrueCount privacy_app2_option_steps_truth_table = 3 := by decide
+theorem privacy_app2_option_steps_truth_table_false_count : booleanFalseCount privacy_app2_option_steps_truth_table = 1 := by decide
+
+def privacy_app1_object_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [openManagement, transparent] =>
+        privacy_app1_object openManagement transparent
+    | _ => false)
+theorem privacy_app1_object_truth_table_row_count : privacy_app1_object_truth_table.length = 4 := by simp [privacy_app1_object_truth_table, booleanAssignments_length]
+theorem privacy_app1_object_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app1_object_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app1_object_truth_table_true_count : booleanTrueCount privacy_app1_object_truth_table = 1 := by decide
+theorem privacy_app1_object_truth_table_false_count : booleanFalseCount privacy_app1_object_truth_table = 3 := by decide
+
+def privacy_app1_management_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appEntity, complianceSteps, complaintHandlingSteps] =>
+        privacy_app1_management appEntity complianceSteps complaintHandlingSteps
+    | _ => false)
+theorem privacy_app1_management_truth_table_row_count : privacy_app1_management_truth_table.length = 8 := by simp [privacy_app1_management_truth_table, booleanAssignments_length]
+theorem privacy_app1_management_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app1_management_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app1_management_truth_table_true_count : booleanTrueCount privacy_app1_management_truth_table = 5 := by decide
+theorem privacy_app1_management_truth_table_false_count : booleanFalseCount privacy_app1_management_truth_table = 3 := by decide
+
+def privacy_app1_policy_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appEntity, hasPolicy] =>
+        privacy_app1_policy_required appEntity hasPolicy
+    | _ => false)
+theorem privacy_app1_policy_required_truth_table_row_count : privacy_app1_policy_required_truth_table.length = 4 := by simp [privacy_app1_policy_required_truth_table, booleanAssignments_length]
+theorem privacy_app1_policy_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app1_policy_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app1_policy_required_truth_table_true_count : booleanTrueCount privacy_app1_policy_required_truth_table = 3 := by decide
+theorem privacy_app1_policy_required_truth_table_false_count : booleanFalseCount privacy_app1_policy_required_truth_table = 1 := by decide
+
+def privacy_app1_policy_form_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appEntity, clearlyExpressed, upToDate] =>
+        privacy_app1_policy_form appEntity clearlyExpressed upToDate
+    | _ => false)
+theorem privacy_app1_policy_form_truth_table_row_count : privacy_app1_policy_form_truth_table.length = 8 := by simp [privacy_app1_policy_form_truth_table, booleanAssignments_length]
+theorem privacy_app1_policy_form_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app1_policy_form_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app1_policy_form_truth_table_true_count : booleanTrueCount privacy_app1_policy_form_truth_table = 5 := by decide
+theorem privacy_app1_policy_form_truth_table_false_count : booleanFalseCount privacy_app1_policy_form_truth_table = 3 := by decide
+
+def privacy_app1_content_truth_table : List Bool :=
+  (booleanAssignments 10).map (fun inputs =>
+    match inputs with
+    | [appEntity, kinds, methods, purposes, access, complaints, statesLikelihood, overseasLikely, countriesPracticable, countriesSpecified] =>
+        privacy_app1_content appEntity kinds methods purposes access complaints statesLikelihood overseasLikely countriesPracticable countriesSpecified
+    | _ => false)
+theorem privacy_app1_content_truth_table_row_count : privacy_app1_content_truth_table.length = 1024 := by simp [privacy_app1_content_truth_table, booleanAssignments_length]
+theorem privacy_app1_content_input_assignments_are_distinct : (booleanAssignments 10).Nodup := booleanAssignments_nodup 10
+theorem privacy_app1_content_input_rows_have_expected_width : (booleanAssignments 10).all (fun row => row.length == 10) = true := booleanAssignments_width_all 10
+theorem privacy_app1_content_truth_table_true_count : booleanTrueCount privacy_app1_content_truth_table = 519 := by decide
+theorem privacy_app1_content_truth_table_false_count : booleanFalseCount privacy_app1_content_truth_table = 505 := by decide
+
+def privacy_app1_availability_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appEntity, freeSteps, appropriateFormSteps] =>
+        privacy_app1_availability appEntity freeSteps appropriateFormSteps
+    | _ => false)
+theorem privacy_app1_availability_truth_table_row_count : privacy_app1_availability_truth_table.length = 8 := by simp [privacy_app1_availability_truth_table, booleanAssignments_length]
+theorem privacy_app1_availability_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app1_availability_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app1_availability_truth_table_true_count : booleanTrueCount privacy_app1_availability_truth_table = 5 := by decide
+theorem privacy_app1_availability_truth_table_false_count : booleanFalseCount privacy_app1_availability_truth_table = 3 := by decide
+
+def privacy_app1_copy_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appEntity, requestedParticularForm, reasonableSteps] =>
+        privacy_app1_copy appEntity requestedParticularForm reasonableSteps
+    | _ => false)
+theorem privacy_app1_copy_truth_table_row_count : privacy_app1_copy_truth_table.length = 8 := by simp [privacy_app1_copy_truth_table, booleanAssignments_length]
+theorem privacy_app1_copy_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app1_copy_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app1_copy_truth_table_true_count : booleanTrueCount privacy_app1_copy_truth_table = 7 := by decide
+theorem privacy_app1_copy_truth_table_false_count : booleanFalseCount privacy_app1_copy_truth_table = 1 := by decide
+
+def privacy_app1_automated_trigger_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [appEntity, arrangedForProgram, decisionOrRelatedThing, significantEffectReasonablyExpected, personalInformationUsed] =>
+        privacy_app1_automated_trigger appEntity arrangedForProgram decisionOrRelatedThing significantEffectReasonablyExpected personalInformationUsed
+    | _ => false)
+theorem privacy_app1_automated_trigger_truth_table_row_count : privacy_app1_automated_trigger_truth_table.length = 32 := by simp [privacy_app1_automated_trigger_truth_table, booleanAssignments_length]
+theorem privacy_app1_automated_trigger_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem privacy_app1_automated_trigger_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem privacy_app1_automated_trigger_truth_table_true_count : booleanTrueCount privacy_app1_automated_trigger_truth_table = 1 := by decide
+theorem privacy_app1_automated_trigger_truth_table_false_count : booleanFalseCount privacy_app1_automated_trigger_truth_table = 31 := by decide
+
+def privacy_app1_automated_content_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [required, kindsInformation, kindsSoleDecisions, kindsRelatedDecisions] =>
+        privacy_app1_automated_content required kindsInformation kindsSoleDecisions kindsRelatedDecisions
+    | _ => false)
+theorem privacy_app1_automated_content_truth_table_row_count : privacy_app1_automated_content_truth_table.length = 16 := by simp [privacy_app1_automated_content_truth_table, booleanAssignments_length]
+theorem privacy_app1_automated_content_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_app1_automated_content_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_app1_automated_content_truth_table_true_count : booleanTrueCount privacy_app1_automated_content_truth_table = 9 := by decide
+theorem privacy_app1_automated_content_truth_table_false_count : booleanFalseCount privacy_app1_automated_content_truth_table = 7 := by decide
+
+def privacy_app1_decision_includes_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [made, refused, failed] =>
+        privacy_app1_decision_includes made refused failed
+    | _ => false)
+theorem privacy_app1_decision_includes_truth_table_row_count : privacy_app1_decision_includes_truth_table.length = 8 := by simp [privacy_app1_decision_includes_truth_table, booleanAssignments_length]
+theorem privacy_app1_decision_includes_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app1_decision_includes_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app1_decision_includes_truth_table_true_count : booleanTrueCount privacy_app1_decision_includes_truth_table = 7 := by decide
+theorem privacy_app1_decision_includes_truth_table_false_count : booleanFalseCount privacy_app1_decision_includes_truth_table = 1 := by decide
+
+def privacy_app1_thing_includes_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [done, refused, failed] =>
+        privacy_app1_thing_includes done refused failed
+    | _ => false)
+theorem privacy_app1_thing_includes_truth_table_row_count : privacy_app1_thing_includes_truth_table.length = 8 := by simp [privacy_app1_thing_includes_truth_table, booleanAssignments_length]
+theorem privacy_app1_thing_includes_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app1_thing_includes_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app1_thing_includes_truth_table_true_count : booleanTrueCount privacy_app1_thing_includes_truth_table = 7 := by decide
+theorem privacy_app1_thing_includes_truth_table_false_count : booleanFalseCount privacy_app1_thing_includes_truth_table = 1 := by decide
+
+def privacy_app1_effect_includes_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [adverse, beneficial] =>
+        privacy_app1_effect_includes adverse beneficial
+    | _ => false)
+theorem privacy_app1_effect_includes_truth_table_row_count : privacy_app1_effect_includes_truth_table.length = 4 := by simp [privacy_app1_effect_includes_truth_table, booleanAssignments_length]
+theorem privacy_app1_effect_includes_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_app1_effect_includes_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_app1_effect_includes_truth_table_true_count : booleanTrueCount privacy_app1_effect_includes_truth_table = 3 := by decide
+theorem privacy_app1_effect_includes_truth_table_false_count : booleanFalseCount privacy_app1_effect_includes_truth_table = 1 := by decide
+
+def privacy_app1_examples_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [benefitUnderLegislation, contractRights, significantService] =>
+        privacy_app1_examples benefitUnderLegislation contractRights significantService
+    | _ => false)
+theorem privacy_app1_examples_truth_table_row_count : privacy_app1_examples_truth_table.length = 8 := by simp [privacy_app1_examples_truth_table, booleanAssignments_length]
+theorem privacy_app1_examples_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_app1_examples_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_app1_examples_truth_table_true_count : booleanTrueCount privacy_app1_examples_truth_table = 7 := by decide
+theorem privacy_app1_examples_truth_table_false_count : booleanFalseCount privacy_app1_examples_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

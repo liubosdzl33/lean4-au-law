@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-17T17:02:06.603886+00:00",
+  "created_at_utc": "2026-12-17T17:07:55.836164+00:00",
   "manifest_sha256": "13ef6ef6959b8066fe021351d6e249bc95d8676806b8df004ec8528cfc9470e2",
-  "ledger_sha256": "34212a0fcacc0e101736d71267c8f7d856791fb43bd6096876534ba30acb760d",
+  "ledger_sha256": "aa234cbb6448bceb374aafa314f70f806664398d84fdb770bb964bb9f1996851",
   "extractor_version": 5,
   "source_count": 20,
   "summary": {

@@ -37,7 +37,7 @@
       "provision": "8-1",
       "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 8 — Deductions / section 8-1 General deductions",
       "provision_key": "v3:026a8264755800328a40371e9643888b68febf9d1f8f85dbcec6cb55d2932bef",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "91da35e0ade3903b5527adf96f41fd032892a55ff7ddf3512981c9321c4ed462",
       "reviewed_on": "2026-12-15",
       "boolean_inputs": [
@@ -705,7 +705,7 @@
       "provision": "8-10",
       "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 8 — Deductions / section 8-10 No double deductions",
       "provision_key": "v3:eeeb6254e3b89269e2c24cd3dc551e7c3b83f4349c48c1e659a6df4a90adf2f6",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "cb6308da28e55938ff545a50859f2f734d3ce72d38a25be229b18826c16f3a13",
       "reviewed_on": "2026-12-15",
       "boolean_inputs": [

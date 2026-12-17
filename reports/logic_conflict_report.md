@@ -4322,3 +4322,18 @@ exempt and non-assessable non-exempt amounts cannot both pass the assessable
 screen. It checks the outside-Division requirement for statutory exemptions
 and records at most one selected inclusion year. These are properties of the
 encoded rules on supplied findings.
+
+## Income tax deduction interactions
+
+The [deduction interaction model](../docs/TAX_DEDUCTION_INTERACTIONS.md)
+checks the general and specific deduction screens against the income
+classification model. For a supplied portion, exempt or non-assessable
+non-exempt nexus blocks the general screen. A separate specific permission
+requires its own assessment. Overlapping permissions require a most-appropriate
+finding under section 8-10. Conditional uniqueness is proved when the two
+priority findings cannot both hold.
+
+No contradiction was found in these encoded properties. The choice of the
+most appropriate provision, factual nexus and apportionment remain external
+findings. The local draft omitted conditions from section 8-1, illustrating
+why draft validity alone cannot establish a correct interpretation.

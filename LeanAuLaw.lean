@@ -402,3 +402,5 @@ import LeanAuLaw.Commonwealth.FairWorkBallotOrders
 import LeanAuLaw.Commonwealth.FairWorkBallotResults
 
 import LeanAuLaw.Commonwealth.TaxIncomeClassification
+
+import LeanAuLaw.Commonwealth.TaxDeductionInteractions

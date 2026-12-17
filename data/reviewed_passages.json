@@ -21023,6 +21023,43 @@
               "sha256": "3323d7cad59ecae18282b8a457842776947b01a418941bb2cd531bb86a1cf6b9"
             }
           }
+        },
+        "8-1": {
+          "provision_key": "v3:026a8264755800328a40371e9643888b68febf9d1f8f85dbcec6cb55d2932bef",
+          "text_sha256": "91da35e0ade3903b5527adf96f41fd032892a55ff7ddf3512981c9321c4ed462",
+          "passages": {
+            "8-1": {
+              "start": 0,
+              "end": 1319,
+              "sha256": "91da35e0ade3903b5527adf96f41fd032892a55ff7ddf3512981c9321c4ed462"
+            },
+            "8-1(1)": {
+              "start": 25,
+              "end": 461,
+              "sha256": "e0cfd9915ead2f26723271bba4193a6b136c36da62448811588efaca53ccd746"
+            },
+            "8-1(2)": {
+              "start": 462,
+              "end": 941,
+              "sha256": "5130167862134d1c3ea1efcd4e83193c499d77008ed5870b380e6f0beb7a0c2e"
+            },
+            "8-1(3)": {
+              "start": 942,
+              "end": 1319,
+              "sha256": "390932e163c7483e361cbddce2c79addf63f9ea8f7fa16741e03cb0c0cb1fc3d"
+            }
+          }
+        },
+        "8-10": {
+          "provision_key": "v3:eeeb6254e3b89269e2c24cd3dc551e7c3b83f4349c48c1e659a6df4a90adf2f6",
+          "text_sha256": "cb6308da28e55938ff545a50859f2f734d3ce72d38a25be229b18826c16f3a13",
+          "passages": {
+            "8-10": {
+              "start": 0,
+              "end": 242,
+              "sha256": "cb6308da28e55938ff545a50859f2f734d3ce72d38a25be229b18826c16f3a13"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -21976,6 +22013,13 @@
         ],
         "tax_s6_5_deemed_receipt": [
           "6-5(4)"
+        ],
+        "income_tax_assessment_act_1997_section_8_1_general_deduction": [
+          "8-1(1)",
+          "8-1(2)"
+        ],
+        "income_tax_assessment_act_1997_section_8_10_no_double_deduction_scope": [
+          "8-10"
         ]
       }
     },

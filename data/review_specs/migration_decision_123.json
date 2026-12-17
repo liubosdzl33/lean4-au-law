@@ -1,0 +1,49 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "123",
+  "provision_key": "v3:bd1e53479856a36ccdb3a580335e682f1cb194e8742c7455e8aa1f802fe5f6ed",
+  "provision_sha256": "e269a359668f65d0fc117a454c54afcc6c4b5423f210602c8ce0f8f3afb5e702",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "123": {
+      "start": 0,
+      "end": 362,
+      "sha256": "e269a359668f65d0fc117a454c54afcc6c4b5423f210602c8ce0f8f3afb5e702"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_no_further_action_s123",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "invitation119Or120",
+        "noResponseByDeadline",
+        "toldMinisterDeclined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "invitation119Or120"
+          },
+          {
+            "or": [
+              {
+                "var": "noResponseByDeadline"
+              },
+              {
+                "var": "toldMinisterDeclined"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "After nonresponse by the deadline or an express refusal to respond to a qualifying invitation, the Minister may decide without further action about the information. This does not itself authorise cancellation.",
+      "passage_ids": [
+        "123"
+      ]
+    }
+  ]
+}

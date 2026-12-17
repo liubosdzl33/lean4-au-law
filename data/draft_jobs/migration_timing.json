@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "migration-timing-123",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:bd1e53479856a36ccdb3a580335e682f1cb194e8742c7455e8aa1f802fe5f6ed",
+      "focus": "",
+      "task": "When may the Minister decide without further action after an invitation is not accepted? Name the rule draft_migration_timing_123."
+    },
+    {
+      "name": "migration-timing-124-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+      "focus": "1",
+      "task": "When may cancellation occur after notice under section 119? Name the rule draft_migration_timing_124_1."
+    },
+    {
+      "name": "migration-timing-124-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+      "focus": "2",
+      "task": "When does section 124(2) prevent cancellation after an invitation to comment? Name the rule draft_migration_timing_124_2."
+    },
+    {
+      "name": "migration-timing-125",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:bf7ece63bbc710535bcb124ffd8d472b55b8a0cd7c2ba900aa6406b60a99ff09",
+      "focus": "",
+      "task": "When must the response period end in immigration clearance? Name the rule draft_migration_timing_125."
+    },
+    {
+      "name": "migration-timing-126-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:02959be6ae66dd4ee16393bbb645eefab08f3031bf93db027fce95279fd72a0b",
+      "focus": "1",
+      "task": "What deadline applies to an invitation in questioning detention? Name the rule draft_migration_timing_126_1."
+    },
+    {
+      "name": "migration-timing-126-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:02959be6ae66dd4ee16393bbb645eefab08f3031bf93db027fce95279fd72a0b",
+      "focus": "2",
+      "task": "What deadline applies when an invitee is later taken into questioning detention? Name the rule draft_migration_timing_126_2."
+    }
+  ]
+}

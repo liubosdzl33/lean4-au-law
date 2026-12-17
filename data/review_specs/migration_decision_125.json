@@ -1,0 +1,49 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "125",
+  "provision_key": "v3:bf7ece63bbc710535bcb124ffd8d472b55b8a0cd7c2ba900aa6406b60a99ff09",
+  "provision_sha256": "47771692ce6d87a92708086c43436d79ada63cec07871e0bde1a9966bab0bfb6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "125": {
+      "start": 0,
+      "end": 363,
+      "sha256": "47771692ce6d87a92708086c43436d79ada63cec07871e0bde1a9966bab0bfb6"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_clearance_deadline_s125",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "inClearance",
+        "notTakenIntoQuestioningDetention",
+        "invitation119Or120",
+        "deadlineByClearanceEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inClearance"
+          },
+          {
+            "var": "notTakenIntoQuestioningDetention"
+          },
+          {
+            "var": "invitation119Or120"
+          },
+          {
+            "var": "deadlineByClearanceEnd"
+          }
+        ]
+      },
+      "review_note": "For a qualifying invitation in immigration clearance outside questioning detention, the response period ends no later than cessation of clearance.",
+      "passage_ids": [
+        "125"
+      ]
+    }
+  ]
+}

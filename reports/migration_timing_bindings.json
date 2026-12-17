@@ -1,0 +1,111 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_timing_retry/migration-timing-124-1-retry.json",
+      "candidate_sha256": "7f97ca56dbbfc985771275d00a8a94523b667e7de174f1f8520d51e9a43ccdcb",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+      "reviewed_rule": "migration_cancel_decision_time_s124",
+      "reviewed_formula_sha256": "b79d72620d08eabf9d10374bf7c70708969ddb6134e8ad5e8219875e6acc45f9",
+      "assumptions": "Section 124(2) permits cancellation on the supplied facts. This compares timing only, excluding substantive cancellation grounds.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_timing/migration-timing-125.json",
+      "candidate_sha256": "7813063e9026ae84962526ff16a06ba8628e742d5e73a52ccd330f26a87f6c09",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:bf7ece63bbc710535bcb124ffd8d472b55b8a0cd7c2ba900aa6406b60a99ff09",
+      "reviewed_rule": "migration_cancel_clearance_deadline_s125",
+      "reviewed_formula_sha256": "3e3c87ac83604e35948cd43a4c6d39381ff5e90f75e8abe1ec537e985fff76ff",
+      "assumptions": "The proposed deadline is by the end of clearance. Not in detention means the person is not subsequently taken into questioning detention. The comparison tests applicability on a timely deadline.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_timing/migration-timing-126-1.json",
+      "candidate_sha256": "ea578663d6b6ef7eaa16f93f4ce98b482b2382b8bfffb56582c1d0a19aa2c010",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:02959be6ae66dd4ee16393bbb645eefab08f3031bf93db027fce95279fd72a0b",
+      "reviewed_rule": "migration_cancel_detention_deadline_s126_1",
+      "reviewed_formula_sha256": "5bf47ad1d80c3f8b1307b4c82c9e4250ff66eeb08024c7a6f7f94b335d639422",
+      "assumptions": "Notice is assumed given, and the proposed deadline is timely. The duration field is interpreted as remaining in questioning detention until the four-hour endpoint.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "invitation": true,
+            "detained": false,
+            "notReleased": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "invitation_given": true,
+            "detention_duration_met": true
+          },
+          "reviewed_inputs": {
+            "invitation119Or120": true,
+            "inQuestioningDetention": false,
+            "notReleasedBeforeFourHoursEnd": true,
+            "deadlineByFourHoursEnd": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_timing/migration-timing-126-2.json",
+      "candidate_sha256": "da11e22b9a1b9e07bb6d2cc5920b166bfe43c9d9570a999f0d2e797618aa57b5",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:02959be6ae66dd4ee16393bbb645eefab08f3031bf93db027fce95279fd72a0b",
+      "reviewed_rule": "migration_cancel_later_detention_deadline_s126_2",
+      "reviewed_formula_sha256": "b92f8fe891748214d7695c16c78cfe8c26a1cdfc97c05fbaa30f59de2ea189a3",
+      "assumptions": "Notice means a qualifying invitation, detention start occurs after it, and the deadline is timely. The candidate additionally requires the duration field.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "invitation": true,
+            "taken": true,
+            "released": false,
+            "duration": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "detention_start": true,
+            "detention_duration": false,
+            "released_before_4_hours": false
+          },
+          "reviewed_inputs": {
+            "invitation119Or120": true,
+            "takenIntoQuestioningAfterInvitation": true,
+            "notReleasedBeforeFourHoursEnd": true,
+            "deadlineByFourHoursEnd": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "b9ce9ca48218f2a1cf9f73bd82c34513cc82b3c56591e78241799ced08f35fb2"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "migration-act-1958",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "extractor_version": 5,
+  "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+  "focus": "1",
+  "focus_sha256": "0adeb712c9203e446aed0ee58ea7e3676095d2e6ccd7f20b76a0d558534aaec8",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2524.67,
+        "prompt_sha256": "70bef66ae7d79350a95437a91e2309bb19c7e4dfa3af551b912e4952ca30174d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 427,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 134358693
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1953.45,
+        "prompt_sha256": "22b83002d9fc0c1b3ce29930ca9a0ba48280b50488256e461b9b7096142dd765",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 612,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 180,
+        "load_duration_ns": 132041432
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3243.21,
+        "prompt_sha256": "22b83002d9fc0c1b3ce29930ca9a0ba48280b50488256e461b9b7096142dd765",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 612,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 180,
+        "load_duration_ns": 127977035
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+    }
+  ]
+}

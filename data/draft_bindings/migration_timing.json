@@ -1,0 +1,154 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_timing_retry/migration-timing-124-1-retry.json",
+      "reviewed_rule": "migration_cancel_decision_time_s124",
+      "variables": [
+        "notice",
+        "satisfied",
+        "responded",
+        "refused",
+        "expired"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "section_120_satisfied": {
+          "var": "satisfied"
+        },
+        "response_received": {
+          "var": "responded"
+        },
+        "response_refused": {
+          "var": "refused"
+        },
+        "response_period_expired": {
+          "var": "expired"
+        }
+      },
+      "reviewed_bindings": {
+        "notice119Given": {
+          "var": "notice"
+        },
+        "section120Satisfied": {
+          "var": "satisfied"
+        },
+        "subsection2Allows": true,
+        "responded": {
+          "var": "responded"
+        },
+        "declinedResponse": {
+          "var": "refused"
+        },
+        "responseTimePassed": {
+          "var": "expired"
+        }
+      },
+      "assumptions": "Section 124(2) permits cancellation on the supplied facts. This compares timing only, excluding substantive cancellation grounds."
+    },
+    {
+      "candidate": "reports/candidates/migration_timing/migration-timing-125.json",
+      "reviewed_rule": "migration_cancel_clearance_deadline_s125",
+      "variables": [
+        "invitation",
+        "clearance",
+        "outsideDetention"
+      ],
+      "candidate_bindings": {
+        "invitation_given": {
+          "var": "invitation"
+        },
+        "in_clearance": {
+          "var": "clearance"
+        },
+        "not_in_detention": {
+          "var": "outsideDetention"
+        }
+      },
+      "reviewed_bindings": {
+        "invitation119Or120": {
+          "var": "invitation"
+        },
+        "inClearance": {
+          "var": "clearance"
+        },
+        "notTakenIntoQuestioningDetention": {
+          "var": "outsideDetention"
+        },
+        "deadlineByClearanceEnd": true
+      },
+      "assumptions": "The proposed deadline is by the end of clearance. Not in detention means the person is not subsequently taken into questioning detention. The comparison tests applicability on a timely deadline."
+    },
+    {
+      "candidate": "reports/candidates/migration_timing/migration-timing-126-1.json",
+      "reviewed_rule": "migration_cancel_detention_deadline_s126_1",
+      "variables": [
+        "invitation",
+        "detained",
+        "notReleased"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "invitation_given": {
+          "var": "invitation"
+        },
+        "detention_duration_met": {
+          "var": "notReleased"
+        }
+      },
+      "reviewed_bindings": {
+        "invitation119Or120": {
+          "var": "invitation"
+        },
+        "inQuestioningDetention": {
+          "var": "detained"
+        },
+        "notReleasedBeforeFourHoursEnd": {
+          "var": "notReleased"
+        },
+        "deadlineByFourHoursEnd": true
+      },
+      "assumptions": "Notice is assumed given, and the proposed deadline is timely. The duration field is interpreted as remaining in questioning detention until the four-hour endpoint."
+    },
+    {
+      "candidate": "reports/candidates/migration_timing/migration-timing-126-2.json",
+      "reviewed_rule": "migration_cancel_later_detention_deadline_s126_2",
+      "variables": [
+        "invitation",
+        "taken",
+        "released",
+        "duration"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "invitation"
+        },
+        "detention_start": {
+          "var": "taken"
+        },
+        "detention_duration": {
+          "var": "duration"
+        },
+        "released_before_4_hours": {
+          "var": "released"
+        }
+      },
+      "reviewed_bindings": {
+        "invitation119Or120": {
+          "var": "invitation"
+        },
+        "takenIntoQuestioningAfterInvitation": {
+          "var": "taken"
+        },
+        "notReleasedBeforeFourHoursEnd": {
+          "not": {
+            "var": "released"
+          }
+        },
+        "deadlineByFourHoursEnd": true
+      },
+      "assumptions": "Notice means a qualifying invitation, detention start occurs after it, and the deadline is timely. The candidate additionally requires the duration field."
+    }
+  ]
+}

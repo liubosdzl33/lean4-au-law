@@ -1,0 +1,39 @@
+{
+  "updated_at_utc": "2026-12-17T06:37:57.206442+00:00",
+  "jobs_sha256": "5021ee2e67b49817671538a5221ea45fb561ffd2657922be95bb24230974231b",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "migration-timing-123",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "687da0e2e18d372d3e3a087e5ba0140dc64147f535cc6c3e5cf0b7b93d66fd4c"
+    },
+    {
+      "name": "migration-timing-124-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: formula must reference every declared input; unused inputs: ['notice_given']\n",
+      "failure_report": "reports/candidates/migration_timing/migration-timing-124-1.migration_timing_checkpoint.5021ee2e67b4.failure.json",
+      "failure_report_sha256": "2a86a853fc4a5a4593a29add0137697a4e2f88c11cea3a56f5f2a30e9bde265b"
+    },
+    {
+      "name": "migration-timing-124-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8e8eb26bf885cec07bcd352b5003fb8c43475b9b40c5f6b5334e1b930dbb5fd1"
+    },
+    {
+      "name": "migration-timing-125",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7813063e9026ae84962526ff16a06ba8628e742d5e73a52ccd330f26a87f6c09"
+    },
+    {
+      "name": "migration-timing-126-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ea578663d6b6ef7eaa16f93f4ce98b482b2382b8bfffb56582c1d0a19aa2c010"
+    },
+    {
+      "name": "migration-timing-126-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "da11e22b9a1b9e07bb6d2cc5920b166bfe43c9d9570a999f0d2e797618aa57b5"
+    }
+  ]
+}

@@ -5,6 +5,10 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Migration decision timing
+
+The [timing increment](../docs/MIGRATION_DECISION_TIMING.md) adds three checks for comment waiting and detention deadlines. Two restricted draft comparisons differ.
+
 ## Migration cancellation
 
 The [new increment](../docs/MIGRATION_CANCELLATION.md) adds five checks for

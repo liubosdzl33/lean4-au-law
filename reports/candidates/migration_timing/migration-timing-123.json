@@ -1,0 +1,116 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:37:12.919926+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "123",
+  "provision_key": "v3:bd1e53479856a36ccdb3a580335e682f1cb194e8742c7455e8aa1f802fe5f6ed",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 123 Failure to accept invitation not require action",
+  "extractor_version": 5,
+  "provision_sha256": "e269a359668f65d0fc117a454c54afcc6c4b5423f210602c8ce0f8f3afb5e702",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 362,
+    "sha256": "e269a359668f65d0fc117a454c54afcc6c4b5423f210602c8ce0f8f3afb5e702"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the Minister decide without further action after an invitation is not accepted? Name the rule draft_migration_timing_123.",
+  "usage": {
+    "elapsed_ms": 2160.53,
+    "prompt_sha256": "3642fed54081ab883a4b320a9550d55430b6a08329ace1ad9628427652f27b0a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 411,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 136041326
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2160.53,
+        "prompt_sha256": "3642fed54081ab883a4b320a9550d55430b6a08329ace1ad9628427652f27b0a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 411,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 136041326
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_timing_123",
+    "meaning": "true means the Minister may decide without further action after an invitation is not accepted",
+    "inputs": [
+      "invitation_accepted",
+      "time_passed",
+      "response_given",
+      "wish_to_respond"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "invitation_accepted",
+          "value": false
+        },
+        {
+          "input": "time_passed",
+          "value": true
+        },
+        {
+          "input": "response_given",
+          "value": true
+        },
+        {
+          "input": "wish_to_respond",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the specific visa holder's identity",
+      "does not model the content of the invitation",
+      "does not model the nature of the visa",
+      "does not model the Minister's discretion beyond the stated condition"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "invitation_accepted"
+        }
+      },
+      {
+        "var": "time_passed"
+      },
+      {
+        "var": "response_given"
+      },
+      {
+        "not": {
+          "var": "wish_to_respond"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 362,
+    "sha256": "e269a359668f65d0fc117a454c54afcc6c4b5423f210602c8ce0f8f3afb5e702"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

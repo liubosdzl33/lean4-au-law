@@ -22166,6 +22166,155 @@
       },
       "expect": "disjoint",
       "interpretation": "A reasonable period cannot replace an applicable prescribed response period."
+    },
+    {
+      "id": "migration-124-comment-wait",
+      "variables": [
+        "notice",
+        "responded",
+        "declinedResponse",
+        "responseExpired",
+        "section120",
+        "invited",
+        "comments",
+        "declined",
+        "expired"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_decision_time_s124",
+          "inputs": {
+            "notice119Given": {
+              "var": "notice"
+            },
+            "responded": {
+              "var": "responded"
+            },
+            "declinedResponse": {
+              "var": "declinedResponse"
+            },
+            "responseTimePassed": {
+              "var": "responseExpired"
+            },
+            "section120Satisfied": {
+              "var": "section120"
+            },
+            "subsection2Allows": {
+              "rule": {
+                "id": "migration_cancel_comment_wait_s124",
+                "inputs": {
+                  "invitedComment": {
+                    "var": "invited"
+                  },
+                  "commentsGiven": {
+                    "var": "comments"
+                  },
+                  "declinedComment": {
+                    "var": "declined"
+                  },
+                  "commentTimePassed": {
+                    "var": "expired"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "invited"
+          },
+          {
+            "not": {
+              "var": "comments"
+            }
+          },
+          {
+            "not": {
+              "var": "declined"
+            }
+          },
+          {
+            "not": {
+              "var": "expired"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A response to section 119 does not remove the section 124(2) comment waiting bar."
+    },
+    {
+      "id": "migration-125-clearance-deadline",
+      "variables": [
+        "clearance",
+        "outsideDetention",
+        "invitation",
+        "byEnd"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_clearance_deadline_s125",
+          "inputs": {
+            "inClearance": {
+              "var": "clearance"
+            },
+            "notTakenIntoQuestioningDetention": {
+              "var": "outsideDetention"
+            },
+            "invitation119Or120": {
+              "var": "invitation"
+            },
+            "deadlineByClearanceEnd": {
+              "var": "byEnd"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "byEnd"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A compliant section 125 deadline cannot fall after clearance ends."
+    },
+    {
+      "id": "migration-126-later-detention-deadline",
+      "variables": [
+        "invitation",
+        "taken",
+        "notReleased",
+        "byEnd"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_later_detention_deadline_s126_2",
+          "inputs": {
+            "invitation119Or120": {
+              "var": "invitation"
+            },
+            "takenIntoQuestioningAfterInvitation": {
+              "var": "taken"
+            },
+            "notReleasedBeforeFourHoursEnd": {
+              "var": "notReleased"
+            },
+            "deadlineByFourHoursEnd": {
+              "var": "byEnd"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "byEnd"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The later detention route requires a deadline no later than the four-hour endpoint."
     }
   ]
 }

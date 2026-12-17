@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-17T06:38:46.312994+00:00",
+  "jobs_sha256": "d322f7cb4a20c584decb877aa6d5902456a3b68db15f86c9425108c23eba13c3",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "migration-timing-124-1-retry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7f97ca56dbbfc985771275d00a8a94523b667e7de174f1f8520d51e9a43ccdcb"
+    }
+  ]
+}

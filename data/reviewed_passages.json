@@ -7068,6 +7068,70 @@
               "sha256": "98db444930706931e683cf7124993db570193b014a6a85e050d71e8fe4eb2e94"
             }
           }
+        },
+        "123": {
+          "provision_key": "v3:bd1e53479856a36ccdb3a580335e682f1cb194e8742c7455e8aa1f802fe5f6ed",
+          "text_sha256": "e269a359668f65d0fc117a454c54afcc6c4b5423f210602c8ce0f8f3afb5e702",
+          "passages": {
+            "123": {
+              "start": 0,
+              "end": 362,
+              "sha256": "e269a359668f65d0fc117a454c54afcc6c4b5423f210602c8ce0f8f3afb5e702"
+            }
+          }
+        },
+        "124": {
+          "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+          "text_sha256": "caab1155f37aaa4854ca9d6c471dd9615fb1dd05c11d15db6f84d8a706fff82a",
+          "passages": {
+            "124": {
+              "start": 0,
+              "end": 747,
+              "sha256": "caab1155f37aaa4854ca9d6c471dd9615fb1dd05c11d15db6f84d8a706fff82a"
+            },
+            "124(1)": {
+              "start": 54,
+              "end": 453,
+              "sha256": "0adeb712c9203e446aed0ee58ea7e3676095d2e6ccd7f20b76a0d558534aaec8"
+            },
+            "124(2)": {
+              "start": 453,
+              "end": 747,
+              "sha256": "16ab11844a0e0b5ad3eda240c1aa2d4b325f791014188e18761a4d306813fcf4"
+            }
+          }
+        },
+        "125": {
+          "provision_key": "v3:bf7ece63bbc710535bcb124ffd8d472b55b8a0cd7c2ba900aa6406b60a99ff09",
+          "text_sha256": "47771692ce6d87a92708086c43436d79ada63cec07871e0bde1a9966bab0bfb6",
+          "passages": {
+            "125": {
+              "start": 0,
+              "end": 363,
+              "sha256": "47771692ce6d87a92708086c43436d79ada63cec07871e0bde1a9966bab0bfb6"
+            }
+          }
+        },
+        "126": {
+          "provision_key": "v3:02959be6ae66dd4ee16393bbb645eefab08f3031bf93db027fce95279fd72a0b",
+          "text_sha256": "ffaef1f5431f661543795e9b49cee741daa4a6bf51bfc7b937c4109d131b5289",
+          "passages": {
+            "126": {
+              "start": 0,
+              "end": 754,
+              "sha256": "ffaef1f5431f661543795e9b49cee741daa4a6bf51bfc7b937c4109d131b5289"
+            },
+            "126(1)": {
+              "start": 73,
+              "end": 380,
+              "sha256": "f5165d8e94d91817332ff6d79223edb07c4f131a83ea87d83e9cc142d1b4d834"
+            },
+            "126(2)": {
+              "start": 380,
+              "end": 754,
+              "sha256": "16ad666893b91ab7068fdacd2c7bd7890523f6f8b9f079471d75f065f427d02e"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -7852,6 +7916,24 @@
         ],
         "migration_cancel_interview_change_s121": [
           "121(5)"
+        ],
+        "migration_cancel_no_further_action_s123": [
+          "123"
+        ],
+        "migration_cancel_decision_time_s124": [
+          "124(1)"
+        ],
+        "migration_cancel_comment_wait_s124": [
+          "124(2)"
+        ],
+        "migration_cancel_detention_deadline_s126_1": [
+          "126(1)"
+        ],
+        "migration_cancel_later_detention_deadline_s126_2": [
+          "126(2)"
+        ],
+        "migration_cancel_clearance_deadline_s125": [
+          "125"
         ]
       }
     },

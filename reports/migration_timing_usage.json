@@ -1,0 +1,228 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/migration_timing_checkpoint.json",
+      "sha256": "145e62ad3d40e23c6d55ce9120b430a81904a154a091389e1a41d795f194edaa",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "migration-timing-123",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2160.53,
+                "prompt_sha256": "3642fed54081ab883a4b320a9550d55430b6a08329ace1ad9628427652f27b0a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 411,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 201,
+                "load_duration_ns": 136041326
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "migration-timing-124-1",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2524.67,
+                "prompt_sha256": "70bef66ae7d79350a95437a91e2309bb19c7e4dfa3af551b912e4952ca30174d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 427,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 189,
+                "load_duration_ns": 134358693
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1953.45,
+                "prompt_sha256": "22b83002d9fc0c1b3ce29930ca9a0ba48280b50488256e461b9b7096142dd765",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 612,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 180,
+                "load_duration_ns": 132041432
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3243.21,
+                "prompt_sha256": "22b83002d9fc0c1b3ce29930ca9a0ba48280b50488256e461b9b7096142dd765",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 612,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 180,
+                "load_duration_ns": 127977035
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "migration-timing-124-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2964.06,
+                "prompt_sha256": "3fdfcbdb8a1f2cdaa83641af9cac8589a55fc30ebb40ee42b6bdbb7f03f32a8f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 405,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 183,
+                "load_duration_ns": 128359381
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "migration-timing-125",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1704.86,
+                "prompt_sha256": "edee03d4b2b9b78905d32f9feb27a292ddd24094a29007867e5cd6ffd9221220",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 418,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 155,
+                "load_duration_ns": 133083478
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2111.5,
+                "prompt_sha256": "10cd4e02913edd7dcf5576df24098f9f4dc76648249605906fec543146d1916d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 571,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 176,
+                "load_duration_ns": 128863490
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "migration-timing-126-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1764.4,
+                "prompt_sha256": "d4a4d607f49fc081563e523ef519a1f7b54ecc22e19ba9e679ca73c4f8bae637",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 411,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 150,
+                "load_duration_ns": 129858474
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2445.73,
+                "prompt_sha256": "0ebf18bdbb04a1f208059bd8a107c1e0f432d568bd8e82ad8d8c21a87c7de2b0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 559,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 170,
+                "load_duration_ns": 129328146
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "migration-timing-126-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2200.89,
+                "prompt_sha256": "081e43818adeefd0b83ee52d7809e9625677d0e04e03c4e904094d207717c31a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 428,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 165,
+                "load_duration_ns": 134069474
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2703.2,
+                "prompt_sha256": "ddd7b7d4bb18c20c85c4004870379846383373b7bc0501e3e381817e7c249f10",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 591,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 194,
+                "load_duration_ns": 131158003
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/migration_timing_retry_checkpoint.json",
+      "sha256": "b9320967b18dd1a43fdafadfe1fa432e0462c39b4f95d4bb0c95e650cf048a15",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "migration-timing-124-1-retry",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4475.24,
+                "prompt_sha256": "2f26dbea91860f3b2b7ed7ef60b4a4356b74a5dfc3b9cfcd7b5957544fb7dcaa",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 447,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 334,
+                "load_duration_ns": 133846395
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 12,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 5892,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 2277,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 30251.739999999998,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:37:33.976161+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "124",
+  "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 124 When decision about visa cancellation may be made",
+  "extractor_version": 5,
+  "provision_sha256": "caab1155f37aaa4854ca9d6c471dd9615fb1dd05c11d15db6f84d8a706fff82a",
+  "focus": "2",
+  "focus_span": {
+    "start": 453,
+    "end": 747,
+    "sha256": "16ab11844a0e0b5ad3eda240c1aa2d4b325f791014188e18761a4d306813fcf4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 124(2) prevent cancellation after an invitation to comment? Name the rule draft_migration_timing_124_2.",
+  "usage": {
+    "elapsed_ms": 2964.06,
+    "prompt_sha256": "3fdfcbdb8a1f2cdaa83641af9cac8589a55fc30ebb40ee42b6bdbb7f03f32a8f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 405,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 128359381
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2964.06,
+        "prompt_sha256": "3fdfcbdb8a1f2cdaa83641af9cac8589a55fc30ebb40ee42b6bdbb7f03f32a8f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 405,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 128359381
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_timing_124_2",
+    "meaning": "true means the Minister is prohibited from cancelling a visa after inviting the visa holder to comment and before the earliest of the specified events occurs.",
+    "inputs": [
+      "comments_given",
+      "holder_opt_out",
+      "time_passed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "comments_given",
+          "value": false
+        },
+        {
+          "input": "holder_opt_out",
+          "value": false
+        },
+        {
+          "input": "time_passed",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "Does not model the content of the comments or the nature of the invitation.",
+      "Does not model the Minister's discretion beyond the timing constraint."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "comments_given"
+        }
+      },
+      {
+        "not": {
+          "var": "holder_opt_out"
+        }
+      },
+      {
+        "not": {
+          "var": "time_passed"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 453,
+    "end": 747,
+    "sha256": "16ab11844a0e0b5ad3eda240c1aa2d4b325f791014188e18761a4d306813fcf4"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:37:39.748008+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "125",
+  "provision_key": "v3:bf7ece63bbc710535bcb124ffd8d472b55b8a0cd7c2ba900aa6406b60a99ff09",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 125 Application of Subdivision to non ‑ citizen in immigration clearance",
+  "extractor_version": 5,
+  "provision_sha256": "47771692ce6d87a92708086c43436d79ada63cec07871e0bde1a9966bab0bfb6",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 363,
+    "sha256": "47771692ce6d87a92708086c43436d79ada63cec07871e0bde1a9966bab0bfb6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the response period end in immigration clearance? Name the rule draft_migration_timing_125.",
+  "usage": {
+    "elapsed_ms": 2111.5,
+    "prompt_sha256": "10cd4e02913edd7dcf5576df24098f9f4dc76648249605906fec543146d1916d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 571,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 128863490
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1704.86,
+        "prompt_sha256": "edee03d4b2b9b78905d32f9feb27a292ddd24094a29007867e5cd6ffd9221220",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 418,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 133083478
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2111.5,
+        "prompt_sha256": "10cd4e02913edd7dcf5576df24098f9f4dc76648249605906fec543146d1916d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 571,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 128863490
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_timing_125",
+    "meaning": "the response period ends when the non-citizen ceases to be in immigration clearance",
+    "inputs": [
+      "invitation_given",
+      "in_clearance",
+      "not_in_detention"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "invitation_given",
+          "value": true
+        },
+        {
+          "input": "in_clearance",
+          "value": true
+        },
+        {
+          "input": "not_in_detention",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the exact timing of cessation of immigration clearance",
+      "does not model the conditions under which the invitation is given",
+      "does not model the legal status of the non-citizen during the response period"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "invitation_given"
+      },
+      {
+        "var": "in_clearance"
+      },
+      {
+        "var": "not_in_detention"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 363,
+    "sha256": "47771692ce6d87a92708086c43436d79ada63cec07871e0bde1a9966bab0bfb6"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

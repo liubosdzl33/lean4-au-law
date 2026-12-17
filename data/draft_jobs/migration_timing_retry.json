@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "migration-timing-124-1-retry",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+      "focus": "1",
+      "task": "Express the section 124(1) timing gate after notice. Treat satisfaction of section 120 and subsection (2) as supplied conditions. Name the rule draft_migration_timing_124_1_retry."
+    }
+  ]
+}

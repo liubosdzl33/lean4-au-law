@@ -1,0 +1,163 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:38:46.295479+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "124",
+  "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 124 When decision about visa cancellation may be made",
+  "extractor_version": 5,
+  "provision_sha256": "caab1155f37aaa4854ca9d6c471dd9615fb1dd05c11d15db6f84d8a706fff82a",
+  "focus": "1",
+  "focus_span": {
+    "start": 54,
+    "end": 453,
+    "sha256": "0adeb712c9203e446aed0ee58ea7e3676095d2e6ccd7f20b76a0d558534aaec8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the section 124(1) timing gate after notice. Treat satisfaction of section 120 and subsection (2) as supplied conditions. Name the rule draft_migration_timing_124_1_retry.",
+  "usage": {
+    "elapsed_ms": 4475.24,
+    "prompt_sha256": "2f26dbea91860f3b2b7ed7ef60b4a4356b74a5dfc3b9cfcd7b5957544fb7dcaa",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 447,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 334,
+    "load_duration_ns": 133846395
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4475.24,
+        "prompt_sha256": "2f26dbea91860f3b2b7ed7ef60b4a4356b74a5dfc3b9cfcd7b5957544fb7dcaa",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 447,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 334,
+        "load_duration_ns": 133846395
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_timing_124_1_retry",
+    "meaning": "true means the Minister may cancel a visa after notice has been given and after the earliest of the holder's response, the holder's refusal to respond, or the expiry of the response period",
+    "inputs": [
+      "notice_given",
+      "section_120_satisfied",
+      "response_received",
+      "response_refused",
+      "response_period_expired"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "section_120_satisfied",
+          "value": true
+        },
+        {
+          "input": "response_received",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "section_120_satisfied",
+          "value": true
+        },
+        {
+          "input": "response_refused",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "section_120_satisfied",
+          "value": true
+        },
+        {
+          "input": "response_period_expired",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the Minister's discretion beyond the timing conditions",
+      "does not model the content of the notice under section 119",
+      "does not model the effect of section 120 on the Minister's ability to cancel"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "section_120_satisfied"
+          },
+          {
+            "var": "response_received"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "section_120_satisfied"
+          },
+          {
+            "var": "response_refused"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "section_120_satisfied"
+          },
+          {
+            "var": "response_period_expired"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 54,
+    "end": 452,
+    "sha256": "6e10794f76e16e1260ba09df37afc1741cfe474a6a2dacaf424345489c158ff5"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

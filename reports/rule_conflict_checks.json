@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "5ea1b0c1f582b6181420360fad23684fab223bb937e08741ffa0f43569141519",
+  "scenarios_sha256": "a7c6e70327e325b41834dddbff78a7f83edaef5c414808ac13451496d6d173d1",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -13469,6 +13469,69 @@
           "source_key": "migration-act-1958",
           "provision": "121",
           "sha256": "50f747ef5a32696f2e83674572084642ea13931a7f7fbe9a212cb6ef5b75dd2d"
+        }
+      ]
+    },
+    {
+      "id": "migration-124-comment-wait",
+      "interpretation": "A response to section 119 does not remove the section 124(2) comment waiting bar.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 105,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_comment_wait_s124",
+          "source_key": "migration-act-1958",
+          "provision": "124",
+          "sha256": "4c1a9a993a638ab2e5f608222acba5fb8053d341f6ec363b0322f231579537a4"
+        },
+        {
+          "id": "migration_cancel_decision_time_s124",
+          "source_key": "migration-act-1958",
+          "provision": "124",
+          "sha256": "cb44c991568c3801784e792db7d5f40e0033fe39c14546fefc37aab037f264be"
+        }
+      ]
+    },
+    {
+      "id": "migration-125-clearance-deadline",
+      "interpretation": "A compliant section 125 deadline cannot fall after clearance ends.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_clearance_deadline_s125",
+          "source_key": "migration-act-1958",
+          "provision": "125",
+          "sha256": "85c5c6f078a0056ec9122ef5f8b6d8cf58baa499ed40f753329f359f3223ae1e"
+        }
+      ]
+    },
+    {
+      "id": "migration-126-later-detention-deadline",
+      "interpretation": "The later detention route requires a deadline no later than the four-hour endpoint.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_later_detention_deadline_s126_2",
+          "source_key": "migration-act-1958",
+          "provision": "126",
+          "sha256": "94c8b6c86356ae9708b541f57df3a583b01b606a7ce3f55d1033241a99504e84"
         }
       ]
     }

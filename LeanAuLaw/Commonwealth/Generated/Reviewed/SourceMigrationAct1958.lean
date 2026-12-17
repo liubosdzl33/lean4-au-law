@@ -5006,6 +5006,153 @@ theorem migration_cancel_interview_change_s121_depends_on_withinPeriodExtendedFo
 theorem migration_cancel_interview_change_s121_rejecting_assignment :
     migration_cancel_interview_change_s121 false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. After nonresponse by the deadline or an express refusal to respond to a qualifying invitation, the Minister may decide without further action about the information. This does not itself authorise cancellation.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 123 Failure to accept invitation not require action.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e269a359668f65d0fc117a454c54afcc6c4b5423f210602c8ce0f8f3afb5e702. -/
+def migration_cancel_no_further_action_s123 (invitation119Or120 noResponseByDeadline toldMinisterDeclined : Bool) : Bool :=
+  (invitation119Or120 && (noResponseByDeadline || toldMinisterDeclined))
+theorem migration_cancel_no_further_action_s123_satisfying_assignment :
+    migration_cancel_no_further_action_s123 true false true = true := rfl
+theorem migration_cancel_no_further_action_s123_depends_on_invitation119Or120 :
+    (migration_cancel_no_further_action_s123 false false true = false) ∧
+      migration_cancel_no_further_action_s123 true false true = true := by constructor <;> rfl
+theorem migration_cancel_no_further_action_s123_depends_on_noResponseByDeadline :
+    (migration_cancel_no_further_action_s123 true false false = false) ∧
+      migration_cancel_no_further_action_s123 true true false = true := by constructor <;> rfl
+theorem migration_cancel_no_further_action_s123_depends_on_toldMinisterDeclined :
+    (migration_cancel_no_further_action_s123 true false false = false) ∧
+      migration_cancel_no_further_action_s123 true false true = true := by constructor <;> rfl
+theorem migration_cancel_no_further_action_s123_rejecting_assignment :
+    migration_cancel_no_further_action_s123 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Cancellation may occur after notice under 119 and the first of response, refusal or expiry, subject to section 120 and subsection (2). Other cancellation grounds and limits remain separate.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 124 When decision about visa cancellation may be made / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: caab1155f37aaa4854ca9d6c471dd9615fb1dd05c11d15db6f84d8a706fff82a. -/
+def migration_cancel_decision_time_s124 (notice119Given responded declinedResponse responseTimePassed section120Satisfied subsection2Allows : Bool) : Bool :=
+  (notice119Given && (responded || declinedResponse || responseTimePassed) && section120Satisfied && subsection2Allows)
+theorem migration_cancel_decision_time_s124_satisfying_assignment :
+    migration_cancel_decision_time_s124 true false false true true true = true := rfl
+theorem migration_cancel_decision_time_s124_depends_on_notice119Given :
+    (migration_cancel_decision_time_s124 false false false true true true = false) ∧
+      migration_cancel_decision_time_s124 true false false true true true = true := by constructor <;> rfl
+theorem migration_cancel_decision_time_s124_depends_on_responded :
+    (migration_cancel_decision_time_s124 true false false false true true = false) ∧
+      migration_cancel_decision_time_s124 true true false false true true = true := by constructor <;> rfl
+theorem migration_cancel_decision_time_s124_depends_on_declinedResponse :
+    (migration_cancel_decision_time_s124 true false false false true true = false) ∧
+      migration_cancel_decision_time_s124 true false true false true true = true := by constructor <;> rfl
+theorem migration_cancel_decision_time_s124_depends_on_responseTimePassed :
+    (migration_cancel_decision_time_s124 true false false false true true = false) ∧
+      migration_cancel_decision_time_s124 true false false true true true = true := by constructor <;> rfl
+theorem migration_cancel_decision_time_s124_depends_on_section120Satisfied :
+    (migration_cancel_decision_time_s124 true false false true false true = false) ∧
+      migration_cancel_decision_time_s124 true false false true true true = true := by constructor <;> rfl
+theorem migration_cancel_decision_time_s124_depends_on_subsection2Allows :
+    (migration_cancel_decision_time_s124 true false false true true false = false) ∧
+      migration_cancel_decision_time_s124 true false false true true true = true := by constructor <;> rfl
+theorem migration_cancel_decision_time_s124_rejecting_assignment :
+    migration_cancel_decision_time_s124 false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. After inviting comment, cancellation is barred until comments are given, declined or the commenting time passes. Without an invitation this subsection imposes no waiting bar.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 124 When decision about visa cancellation may be made / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: caab1155f37aaa4854ca9d6c471dd9615fb1dd05c11d15db6f84d8a706fff82a. -/
+def migration_cancel_comment_wait_s124 (invitedComment commentsGiven declinedComment commentTimePassed : Bool) : Bool :=
+  ((!invitedComment) || commentsGiven || declinedComment || commentTimePassed)
+theorem migration_cancel_comment_wait_s124_satisfying_assignment :
+    migration_cancel_comment_wait_s124 false false false false = true := rfl
+theorem migration_cancel_comment_wait_s124_depends_on_invitedComment :
+    (migration_cancel_comment_wait_s124 false false false false = true) ∧
+      migration_cancel_comment_wait_s124 true false false false = false := by constructor <;> rfl
+theorem migration_cancel_comment_wait_s124_depends_on_commentsGiven :
+    (migration_cancel_comment_wait_s124 true false false false = false) ∧
+      migration_cancel_comment_wait_s124 true true false false = true := by constructor <;> rfl
+theorem migration_cancel_comment_wait_s124_depends_on_declinedComment :
+    (migration_cancel_comment_wait_s124 true false false false = false) ∧
+      migration_cancel_comment_wait_s124 true false true false = true := by constructor <;> rfl
+theorem migration_cancel_comment_wait_s124_depends_on_commentTimePassed :
+    (migration_cancel_comment_wait_s124 true false false false = false) ∧
+      migration_cancel_comment_wait_s124 true false false true = true := by constructor <;> rfl
+theorem migration_cancel_comment_wait_s124_rejecting_assignment :
+    migration_cancel_comment_wait_s124 true false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For an invitation given in questioning detention, if not released before the four-hour period ends, the response deadline must be no later than that end.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 126 Application of Subdivision to non ‑ citizen in questioning detention / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: ffaef1f5431f661543795e9b49cee741daa4a6bf51bfc7b937c4109d131b5289. -/
+def migration_cancel_detention_deadline_s126_1 (inQuestioningDetention notReleasedBeforeFourHoursEnd invitation119Or120 deadlineByFourHoursEnd : Bool) : Bool :=
+  (inQuestioningDetention && notReleasedBeforeFourHoursEnd && invitation119Or120 && deadlineByFourHoursEnd)
+theorem migration_cancel_detention_deadline_s126_1_satisfying_assignment :
+    migration_cancel_detention_deadline_s126_1 true true true true = true := rfl
+theorem migration_cancel_detention_deadline_s126_1_depends_on_inQuestioningDetention :
+    (migration_cancel_detention_deadline_s126_1 false true true true = false) ∧
+      migration_cancel_detention_deadline_s126_1 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_detention_deadline_s126_1_depends_on_notReleasedBeforeFourHoursEnd :
+    (migration_cancel_detention_deadline_s126_1 true false true true = false) ∧
+      migration_cancel_detention_deadline_s126_1 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_detention_deadline_s126_1_depends_on_invitation119Or120 :
+    (migration_cancel_detention_deadline_s126_1 true true false true = false) ∧
+      migration_cancel_detention_deadline_s126_1 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_detention_deadline_s126_1_depends_on_deadlineByFourHoursEnd :
+    (migration_cancel_detention_deadline_s126_1 true true true false = false) ∧
+      migration_cancel_detention_deadline_s126_1 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_detention_deadline_s126_1_rejecting_assignment :
+    migration_cancel_detention_deadline_s126_1 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A qualifying invitee later taken into questioning detention and not released before the four-hour period ends must have a response deadline no later than that end.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 126 Application of Subdivision to non ‑ citizen in questioning detention / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: ffaef1f5431f661543795e9b49cee741daa4a6bf51bfc7b937c4109d131b5289. -/
+def migration_cancel_later_detention_deadline_s126_2 (invitation119Or120 takenIntoQuestioningAfterInvitation notReleasedBeforeFourHoursEnd deadlineByFourHoursEnd : Bool) : Bool :=
+  (invitation119Or120 && takenIntoQuestioningAfterInvitation && notReleasedBeforeFourHoursEnd && deadlineByFourHoursEnd)
+theorem migration_cancel_later_detention_deadline_s126_2_satisfying_assignment :
+    migration_cancel_later_detention_deadline_s126_2 true true true true = true := rfl
+theorem migration_cancel_later_detention_deadline_s126_2_depends_on_invitation119Or120 :
+    (migration_cancel_later_detention_deadline_s126_2 false true true true = false) ∧
+      migration_cancel_later_detention_deadline_s126_2 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_later_detention_deadline_s126_2_depends_on_takenIntoQuestioningAfterInvitation :
+    (migration_cancel_later_detention_deadline_s126_2 true false true true = false) ∧
+      migration_cancel_later_detention_deadline_s126_2 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_later_detention_deadline_s126_2_depends_on_notReleasedBeforeFourHoursEnd :
+    (migration_cancel_later_detention_deadline_s126_2 true true false true = false) ∧
+      migration_cancel_later_detention_deadline_s126_2 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_later_detention_deadline_s126_2_depends_on_deadlineByFourHoursEnd :
+    (migration_cancel_later_detention_deadline_s126_2 true true true false = false) ∧
+      migration_cancel_later_detention_deadline_s126_2 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_later_detention_deadline_s126_2_rejecting_assignment :
+    migration_cancel_later_detention_deadline_s126_2 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a qualifying invitation in immigration clearance outside questioning detention, the response period ends no later than cessation of clearance.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 125 Application of Subdivision to non ‑ citizen in immigration clearance.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 47771692ce6d87a92708086c43436d79ada63cec07871e0bde1a9966bab0bfb6. -/
+def migration_cancel_clearance_deadline_s125 (inClearance notTakenIntoQuestioningDetention invitation119Or120 deadlineByClearanceEnd : Bool) : Bool :=
+  (inClearance && notTakenIntoQuestioningDetention && invitation119Or120 && deadlineByClearanceEnd)
+theorem migration_cancel_clearance_deadline_s125_satisfying_assignment :
+    migration_cancel_clearance_deadline_s125 true true true true = true := rfl
+theorem migration_cancel_clearance_deadline_s125_depends_on_inClearance :
+    (migration_cancel_clearance_deadline_s125 false true true true = false) ∧
+      migration_cancel_clearance_deadline_s125 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_clearance_deadline_s125_depends_on_notTakenIntoQuestioningDetention :
+    (migration_cancel_clearance_deadline_s125 true false true true = false) ∧
+      migration_cancel_clearance_deadline_s125 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_clearance_deadline_s125_depends_on_invitation119Or120 :
+    (migration_cancel_clearance_deadline_s125 true true false true = false) ∧
+      migration_cancel_clearance_deadline_s125 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_clearance_deadline_s125_depends_on_deadlineByClearanceEnd :
+    (migration_cancel_clearance_deadline_s125 true true true false = false) ∧
+      migration_cancel_clearance_deadline_s125 true true true true = true := by constructor <;> rfl
+theorem migration_cancel_clearance_deadline_s125_rejecting_assignment :
+    migration_cancel_clearance_deadline_s125 false false false false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -8273,5 +8420,77 @@ theorem migration_cancel_interview_change_s121_input_assignments_are_distinct : 
 theorem migration_cancel_interview_change_s121_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem migration_cancel_interview_change_s121_truth_table_true_count : booleanTrueCount migration_cancel_interview_change_s121_truth_table = 3 := by decide
 theorem migration_cancel_interview_change_s121_truth_table_false_count : booleanFalseCount migration_cancel_interview_change_s121_truth_table = 13 := by decide
+
+def migration_cancel_no_further_action_s123_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [invitation119Or120, noResponseByDeadline, toldMinisterDeclined] =>
+        migration_cancel_no_further_action_s123 invitation119Or120 noResponseByDeadline toldMinisterDeclined
+    | _ => false)
+theorem migration_cancel_no_further_action_s123_truth_table_row_count : migration_cancel_no_further_action_s123_truth_table.length = 8 := by simp [migration_cancel_no_further_action_s123_truth_table, booleanAssignments_length]
+theorem migration_cancel_no_further_action_s123_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_cancel_no_further_action_s123_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_cancel_no_further_action_s123_truth_table_true_count : booleanTrueCount migration_cancel_no_further_action_s123_truth_table = 3 := by decide
+theorem migration_cancel_no_further_action_s123_truth_table_false_count : booleanFalseCount migration_cancel_no_further_action_s123_truth_table = 5 := by decide
+
+def migration_cancel_decision_time_s124_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [notice119Given, responded, declinedResponse, responseTimePassed, section120Satisfied, subsection2Allows] =>
+        migration_cancel_decision_time_s124 notice119Given responded declinedResponse responseTimePassed section120Satisfied subsection2Allows
+    | _ => false)
+theorem migration_cancel_decision_time_s124_truth_table_row_count : migration_cancel_decision_time_s124_truth_table.length = 64 := by simp [migration_cancel_decision_time_s124_truth_table, booleanAssignments_length]
+theorem migration_cancel_decision_time_s124_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem migration_cancel_decision_time_s124_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem migration_cancel_decision_time_s124_truth_table_true_count : booleanTrueCount migration_cancel_decision_time_s124_truth_table = 7 := by decide
+theorem migration_cancel_decision_time_s124_truth_table_false_count : booleanFalseCount migration_cancel_decision_time_s124_truth_table = 57 := by decide
+
+def migration_cancel_comment_wait_s124_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [invitedComment, commentsGiven, declinedComment, commentTimePassed] =>
+        migration_cancel_comment_wait_s124 invitedComment commentsGiven declinedComment commentTimePassed
+    | _ => false)
+theorem migration_cancel_comment_wait_s124_truth_table_row_count : migration_cancel_comment_wait_s124_truth_table.length = 16 := by simp [migration_cancel_comment_wait_s124_truth_table, booleanAssignments_length]
+theorem migration_cancel_comment_wait_s124_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_cancel_comment_wait_s124_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_cancel_comment_wait_s124_truth_table_true_count : booleanTrueCount migration_cancel_comment_wait_s124_truth_table = 15 := by decide
+theorem migration_cancel_comment_wait_s124_truth_table_false_count : booleanFalseCount migration_cancel_comment_wait_s124_truth_table = 1 := by decide
+
+def migration_cancel_detention_deadline_s126_1_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [inQuestioningDetention, notReleasedBeforeFourHoursEnd, invitation119Or120, deadlineByFourHoursEnd] =>
+        migration_cancel_detention_deadline_s126_1 inQuestioningDetention notReleasedBeforeFourHoursEnd invitation119Or120 deadlineByFourHoursEnd
+    | _ => false)
+theorem migration_cancel_detention_deadline_s126_1_truth_table_row_count : migration_cancel_detention_deadline_s126_1_truth_table.length = 16 := by simp [migration_cancel_detention_deadline_s126_1_truth_table, booleanAssignments_length]
+theorem migration_cancel_detention_deadline_s126_1_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_cancel_detention_deadline_s126_1_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_cancel_detention_deadline_s126_1_truth_table_true_count : booleanTrueCount migration_cancel_detention_deadline_s126_1_truth_table = 1 := by decide
+theorem migration_cancel_detention_deadline_s126_1_truth_table_false_count : booleanFalseCount migration_cancel_detention_deadline_s126_1_truth_table = 15 := by decide
+
+def migration_cancel_later_detention_deadline_s126_2_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [invitation119Or120, takenIntoQuestioningAfterInvitation, notReleasedBeforeFourHoursEnd, deadlineByFourHoursEnd] =>
+        migration_cancel_later_detention_deadline_s126_2 invitation119Or120 takenIntoQuestioningAfterInvitation notReleasedBeforeFourHoursEnd deadlineByFourHoursEnd
+    | _ => false)
+theorem migration_cancel_later_detention_deadline_s126_2_truth_table_row_count : migration_cancel_later_detention_deadline_s126_2_truth_table.length = 16 := by simp [migration_cancel_later_detention_deadline_s126_2_truth_table, booleanAssignments_length]
+theorem migration_cancel_later_detention_deadline_s126_2_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_cancel_later_detention_deadline_s126_2_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_cancel_later_detention_deadline_s126_2_truth_table_true_count : booleanTrueCount migration_cancel_later_detention_deadline_s126_2_truth_table = 1 := by decide
+theorem migration_cancel_later_detention_deadline_s126_2_truth_table_false_count : booleanFalseCount migration_cancel_later_detention_deadline_s126_2_truth_table = 15 := by decide
+
+def migration_cancel_clearance_deadline_s125_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [inClearance, notTakenIntoQuestioningDetention, invitation119Or120, deadlineByClearanceEnd] =>
+        migration_cancel_clearance_deadline_s125 inClearance notTakenIntoQuestioningDetention invitation119Or120 deadlineByClearanceEnd
+    | _ => false)
+theorem migration_cancel_clearance_deadline_s125_truth_table_row_count : migration_cancel_clearance_deadline_s125_truth_table.length = 16 := by simp [migration_cancel_clearance_deadline_s125_truth_table, booleanAssignments_length]
+theorem migration_cancel_clearance_deadline_s125_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_cancel_clearance_deadline_s125_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_cancel_clearance_deadline_s125_truth_table_true_count : booleanTrueCount migration_cancel_clearance_deadline_s125_truth_table = 1 := by decide
+theorem migration_cancel_clearance_deadline_s125_truth_table_false_count : booleanFalseCount migration_cancel_clearance_deadline_s125_truth_table = 15 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

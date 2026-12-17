@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:37:46.610479+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "126",
+  "provision_key": "v3:02959be6ae66dd4ee16393bbb645eefab08f3031bf93db027fce95279fd72a0b",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 126 Application of Subdivision to non ‑ citizen in questioning detention",
+  "extractor_version": 5,
+  "provision_sha256": "ffaef1f5431f661543795e9b49cee741daa4a6bf51bfc7b937c4109d131b5289",
+  "focus": "1",
+  "focus_span": {
+    "start": 73,
+    "end": 380,
+    "sha256": "f5165d8e94d91817332ff6d79223edb07c4f131a83ea87d83e9cc142d1b4d834"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What deadline applies to an invitation in questioning detention? Name the rule draft_migration_timing_126_1.",
+  "usage": {
+    "elapsed_ms": 2445.73,
+    "prompt_sha256": "0ebf18bdbb04a1f208059bd8a107c1e0f432d568bd8e82ad8d8c21a87c7de2b0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 559,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 170,
+    "load_duration_ns": 129328146
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1764.4,
+        "prompt_sha256": "d4a4d607f49fc081563e523ef519a1f7b54ecc22e19ba9e679ca73c4f8bae637",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 411,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 129858474
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2445.73,
+        "prompt_sha256": "0ebf18bdbb04a1f208059bd8a107c1e0f432d568bd8e82ad8d8c21a87c7de2b0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 559,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 129328146
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_timing_126_1",
+    "meaning": "the deadline for responding to an invitation is when or before the 4 hours of questioning detention end",
+    "inputs": [
+      "notice_given",
+      "detention_duration_met",
+      "invitation_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "detention_duration_met",
+          "value": true
+        },
+        {
+          "input": "invitation_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exact timing of the 4 hours",
+      "does not model the conditions under which the invitation is given",
+      "does not model the consequences of failing to respond"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "detention_duration_met"
+      },
+      {
+        "var": "invitation_given"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 73,
+    "end": 379,
+    "sha256": "25a6353fc769a8c658a3ed31d16b4cbd625a75f212977562dca43b90b8ba9978"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

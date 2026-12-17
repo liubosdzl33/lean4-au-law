@@ -130293,6 +130293,224 @@
       "excerpt_sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (5)"
+    },
+    {
+      "id": "migration_cancel_no_further_action_s123",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After nonresponse by the deadline or an express refusal to respond to a qualifying invitation, the Minister may decide without further action about the information. This does not itself authorise cancellation.",
+      "boolean_inputs": [
+        "invitation119Or120",
+        "noResponseByDeadline",
+        "toldMinisterDeclined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "invitation119Or120"
+          },
+          {
+            "or": [
+              {
+                "var": "noResponseByDeadline"
+              },
+              {
+                "var": "toldMinisterDeclined"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "123",
+      "provision_key": "v3:bd1e53479856a36ccdb3a580335e682f1cb194e8742c7455e8aa1f802fe5f6ed",
+      "extractor_version": 5,
+      "excerpt_sha256": "e269a359668f65d0fc117a454c54afcc6c4b5423f210602c8ce0f8f3afb5e702",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 123 Failure to accept invitation not require action"
+    },
+    {
+      "id": "migration_cancel_decision_time_s124",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Cancellation may occur after notice under 119 and the first of response, refusal or expiry, subject to section 120 and subsection (2). Other cancellation grounds and limits remain separate.",
+      "boolean_inputs": [
+        "notice119Given",
+        "responded",
+        "declinedResponse",
+        "responseTimePassed",
+        "section120Satisfied",
+        "subsection2Allows"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice119Given"
+          },
+          {
+            "or": [
+              {
+                "var": "responded"
+              },
+              {
+                "var": "declinedResponse"
+              },
+              {
+                "var": "responseTimePassed"
+              }
+            ]
+          },
+          {
+            "var": "section120Satisfied"
+          },
+          {
+            "var": "subsection2Allows"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "124",
+      "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+      "extractor_version": 5,
+      "excerpt_sha256": "caab1155f37aaa4854ca9d6c471dd9615fb1dd05c11d15db6f84d8a706fff82a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 124 When decision about visa cancellation may be made / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_comment_wait_s124",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After inviting comment, cancellation is barred until comments are given, declined or the commenting time passes. Without an invitation this subsection imposes no waiting bar.",
+      "boolean_inputs": [
+        "invitedComment",
+        "commentsGiven",
+        "declinedComment",
+        "commentTimePassed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "invitedComment"
+            }
+          },
+          {
+            "var": "commentsGiven"
+          },
+          {
+            "var": "declinedComment"
+          },
+          {
+            "var": "commentTimePassed"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "124",
+      "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+      "extractor_version": 5,
+      "excerpt_sha256": "caab1155f37aaa4854ca9d6c471dd9615fb1dd05c11d15db6f84d8a706fff82a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 124 When decision about visa cancellation may be made / subsection (2)"
+    },
+    {
+      "id": "migration_cancel_detention_deadline_s126_1",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an invitation given in questioning detention, if not released before the four-hour period ends, the response deadline must be no later than that end.",
+      "boolean_inputs": [
+        "inQuestioningDetention",
+        "notReleasedBeforeFourHoursEnd",
+        "invitation119Or120",
+        "deadlineByFourHoursEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inQuestioningDetention"
+          },
+          {
+            "var": "notReleasedBeforeFourHoursEnd"
+          },
+          {
+            "var": "invitation119Or120"
+          },
+          {
+            "var": "deadlineByFourHoursEnd"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "126",
+      "provision_key": "v3:02959be6ae66dd4ee16393bbb645eefab08f3031bf93db027fce95279fd72a0b",
+      "extractor_version": 5,
+      "excerpt_sha256": "ffaef1f5431f661543795e9b49cee741daa4a6bf51bfc7b937c4109d131b5289",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 126 Application of Subdivision to non ‑ citizen in questioning detention / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_later_detention_deadline_s126_2",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying invitee later taken into questioning detention and not released before the four-hour period ends must have a response deadline no later than that end.",
+      "boolean_inputs": [
+        "invitation119Or120",
+        "takenIntoQuestioningAfterInvitation",
+        "notReleasedBeforeFourHoursEnd",
+        "deadlineByFourHoursEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "invitation119Or120"
+          },
+          {
+            "var": "takenIntoQuestioningAfterInvitation"
+          },
+          {
+            "var": "notReleasedBeforeFourHoursEnd"
+          },
+          {
+            "var": "deadlineByFourHoursEnd"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "126",
+      "provision_key": "v3:02959be6ae66dd4ee16393bbb645eefab08f3031bf93db027fce95279fd72a0b",
+      "extractor_version": 5,
+      "excerpt_sha256": "ffaef1f5431f661543795e9b49cee741daa4a6bf51bfc7b937c4109d131b5289",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 126 Application of Subdivision to non ‑ citizen in questioning detention / subsection (2)"
+    },
+    {
+      "id": "migration_cancel_clearance_deadline_s125",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a qualifying invitation in immigration clearance outside questioning detention, the response period ends no later than cessation of clearance.",
+      "boolean_inputs": [
+        "inClearance",
+        "notTakenIntoQuestioningDetention",
+        "invitation119Or120",
+        "deadlineByClearanceEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inClearance"
+          },
+          {
+            "var": "notTakenIntoQuestioningDetention"
+          },
+          {
+            "var": "invitation119Or120"
+          },
+          {
+            "var": "deadlineByClearanceEnd"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "125",
+      "provision_key": "v3:bf7ece63bbc710535bcb124ffd8d472b55b8a0cd7c2ba900aa6406b60a99ff09",
+      "extractor_version": 5,
+      "excerpt_sha256": "47771692ce6d87a92708086c43436d79ada63cec07871e0bde1a9966bab0bfb6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 125 Application of Subdivision to non ‑ citizen in immigration clearance"
     }
   ]
 }

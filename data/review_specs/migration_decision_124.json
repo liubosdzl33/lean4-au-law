@@ -1,0 +1,104 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "124",
+  "provision_key": "v3:dc9269e57d653b9ef4218d2c78d0f8faed33161862e4a673da352b797b1e1fd0",
+  "provision_sha256": "caab1155f37aaa4854ca9d6c471dd9615fb1dd05c11d15db6f84d8a706fff82a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "124": {
+      "start": 0,
+      "end": 747,
+      "sha256": "caab1155f37aaa4854ca9d6c471dd9615fb1dd05c11d15db6f84d8a706fff82a"
+    },
+    "124(1)": {
+      "start": 54,
+      "end": 453,
+      "sha256": "0adeb712c9203e446aed0ee58ea7e3676095d2e6ccd7f20b76a0d558534aaec8"
+    },
+    "124(2)": {
+      "start": 453,
+      "end": 747,
+      "sha256": "16ab11844a0e0b5ad3eda240c1aa2d4b325f791014188e18761a4d306813fcf4"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_decision_time_s124",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "notice119Given",
+        "responded",
+        "declinedResponse",
+        "responseTimePassed",
+        "section120Satisfied",
+        "subsection2Allows"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice119Given"
+          },
+          {
+            "or": [
+              {
+                "var": "responded"
+              },
+              {
+                "var": "declinedResponse"
+              },
+              {
+                "var": "responseTimePassed"
+              }
+            ]
+          },
+          {
+            "var": "section120Satisfied"
+          },
+          {
+            "var": "subsection2Allows"
+          }
+        ]
+      },
+      "review_note": "Cancellation may occur after notice under 119 and the first of response, refusal or expiry, subject to section 120 and subsection (2). Other cancellation grounds and limits remain separate.",
+      "passage_ids": [
+        "124(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_comment_wait_s124",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "invitedComment",
+        "commentsGiven",
+        "declinedComment",
+        "commentTimePassed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "invitedComment"
+            }
+          },
+          {
+            "var": "commentsGiven"
+          },
+          {
+            "var": "declinedComment"
+          },
+          {
+            "var": "commentTimePassed"
+          }
+        ]
+      },
+      "review_note": "After inviting comment, cancellation is barred until comments are given, declined or the commenting time passes. Without an invitation this subsection imposes no waiting bar.",
+      "passage_ids": [
+        "124(2)"
+      ]
+    }
+  ]
+}

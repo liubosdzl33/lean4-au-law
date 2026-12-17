@@ -514,3 +514,24 @@ draft's notice-content inputs cannot establish. Section 324A differs on three
 assignments. Sections 326 and 327 are compared under the stated form and
 ground assumptions. Section 328 is compared for four- and five-day periods
 and long moveable tenancies.
+
+
+## Termination orders and withdrawal
+
+[TerminationOrders.lean](../LeanAuLaw/Queensland/TerminationOrders.lean)
+covers selected rules in sections 333–340 and 342–343. It separates withdrawal,
+permission to apply without prior notice, entitlement to apply and the
+tribunal's discretion. It connects withdrawal to the notice-based ending route
+and checks that a withdrawn notice cannot support the section 337 route.
+
+Run `python3 tools/draft_queensland.py --source tenancies --termination-orders`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_termination_orders --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_termination_orders_comparisons.json).
+
+Qwen3 8B recorded 16 attempts, 10,525 prompt tokens, 4,198 generated tokens
+and 57.38 seconds of model-call time, including retries. Ten candidates passed
+validation. Section 335 differs on 254 of 256 assignments for the lessor
+ground flags. The tenant list is modeled in Lean and is outside that draft's
+comparison. Section 339 differs on six of 16 assignments. The other drafts
+agree under the stated assumptions.

@@ -1,0 +1,268 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "0a3bd46e8e76031f8c01ce3ebe68f68f7b56f60755c5a9579339c1fa12175ffb",
+  "lean_sha256": "d6628315f3dc9d170b75364742f9a3bab8ce612f5d5eb01935f320a249d0a550",
+  "usage": {
+    "attempts": 16,
+    "missing_usage": 0,
+    "prompt_tokens": 10525,
+    "generated_tokens": 4198,
+    "model_elapsed_ms": 57381.72
+  },
+  "comparisons": [
+    {
+      "section": "333",
+      "status": "unreviewed",
+      "assumptions": "The lessor gave a notice for unremedied breach; written withdrawal is given to the tenant.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "334",
+      "status": "unreviewed",
+      "assumptions": "The tenant gave the notice; the written agreement is the lessor's.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "335",
+      "status": "unreviewed",
+      "assumptions": "The applicant is the lessor. This draft does not cover the separate tenant list in subsection (2).",
+      "assignments": 256,
+      "differences": 254,
+      "counterexamples": [
+        {
+          "findings": {
+            "failure_to_leave_as_intended": false,
+            "excessive_hardship": false,
+            "damage": false,
+            "injury": false,
+            "objectionable_behaviour": false,
+            "incompatibility": false,
+            "repeated_breaches": false,
+            "serious_breach": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "failure_to_leave_as_intended": false,
+            "excessive_hardship": false,
+            "damage": false,
+            "injury": false,
+            "objectionable_behaviour": false,
+            "incompatibility": false,
+            "repeated_breaches": true,
+            "serious_breach": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "failure_to_leave_as_intended": false,
+            "excessive_hardship": false,
+            "damage": false,
+            "injury": false,
+            "objectionable_behaviour": false,
+            "incompatibility": false,
+            "repeated_breaches": true,
+            "serious_breach": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "failure_to_leave_as_intended": false,
+            "excessive_hardship": false,
+            "damage": false,
+            "injury": false,
+            "objectionable_behaviour": false,
+            "incompatibility": true,
+            "repeated_breaches": false,
+            "serious_breach": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "failure_to_leave_as_intended": false,
+            "excessive_hardship": false,
+            "damage": false,
+            "injury": false,
+            "objectionable_behaviour": false,
+            "incompatibility": true,
+            "repeated_breaches": false,
+            "serious_breach": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "failure_to_leave_as_intended": false,
+            "excessive_hardship": false,
+            "damage": false,
+            "injury": false,
+            "objectionable_behaviour": false,
+            "incompatibility": true,
+            "repeated_breaches": true,
+            "serious_breach": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "failure_to_leave_as_intended": false,
+            "excessive_hardship": false,
+            "damage": false,
+            "injury": false,
+            "objectionable_behaviour": false,
+            "incompatibility": true,
+            "repeated_breaches": true,
+            "serious_breach": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "failure_to_leave_as_intended": false,
+            "excessive_hardship": false,
+            "damage": false,
+            "injury": false,
+            "objectionable_behaviour": true,
+            "incompatibility": false,
+            "repeated_breaches": false,
+            "serious_breach": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "336",
+      "status": "unreviewed",
+      "assumptions": "The application is under division 2 or 3, and the tribunal is satisfied when flagged.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "337",
+      "status": "unreviewed",
+      "assumptions": "The application is for failure to leave, the notice concerns unremedied breach and the grounds are established.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "338",
+      "status": "unreviewed",
+      "assumptions": "The application concerns failure to leave and the noncompliance is with a tribunal order.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "339",
+      "status": "unreviewed",
+      "assumptions": "The application concerns failure to leave. The established-ground flag covers the application and both notices.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "application_made_to_tribunal_for_termin_35af4f64": false,
+            "notice_to_leave_given_due_to_noncomplia_6f2576c5": false,
+            "tribunal_satisfied_ground_established_7d8e9f01": true,
+            "tribunal_considers_appropriate_2c3d4e56": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "application_made_to_tribunal_for_termin_35af4f64": false,
+            "notice_to_leave_given_due_to_noncomplia_6f2576c5": true,
+            "tribunal_satisfied_ground_established_7d8e9f01": true,
+            "tribunal_considers_appropriate_2c3d4e56": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "application_made_to_tribunal_for_termin_35af4f64": true,
+            "notice_to_leave_given_due_to_noncomplia_6f2576c5": false,
+            "tribunal_satisfied_ground_established_7d8e9f01": true,
+            "tribunal_considers_appropriate_2c3d4e56": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "application_made_to_tribunal_for_termin_35af4f64": true,
+            "notice_to_leave_given_due_to_noncomplia_6f2576c5": true,
+            "tribunal_satisfied_ground_established_7d8e9f01": false,
+            "tribunal_considers_appropriate_2c3d4e56": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "application_made_to_tribunal_for_termin_35af4f64": true,
+            "notice_to_leave_given_due_to_noncomplia_6f2576c5": true,
+            "tribunal_satisfied_ground_established_7d8e9f01": false,
+            "tribunal_considers_appropriate_2c3d4e56": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "application_made_to_tribunal_for_termin_35af4f64": true,
+            "notice_to_leave_given_due_to_noncomplia_6f2576c5": true,
+            "tribunal_satisfied_ground_established_7d8e9f01": true,
+            "tribunal_considers_appropriate_2c3d4e56": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "340",
+      "status": "unreviewed",
+      "assumptions": "The application is for failure to leave. The listed flag identifies a section 340 ground and notice.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "342",
+      "status": "unreviewed",
+      "assumptions": "The ground is failure to leave as intended under the relevant application.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "343",
+      "status": "unreviewed",
+      "assumptions": "The tribunal is satisfied the applicant has established the hardship ground.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

@@ -1,0 +1,1236 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "333": "When may a lessor withdraw a notice to leave for unremedied breach?",
+      "334": "When may a tenant withdraw a notice of intention to leave?",
+      "335": "When may a lessor or tenant apply without prior notice under section 335?",
+      "336": "When may the tribunal consider an application under division 2 or 3?",
+      "337": "When may the tribunal make an order for failure to leave for unremedied breach?",
+      "338": "When may the tribunal make an order for failure to leave after tribunal noncompliance?",
+      "339": "When may the tribunal make an order for failure to leave after relocation noncompliance?",
+      "340": "When may the tribunal make an order for failure to leave for other listed grounds?",
+      "342": "When may the tribunal make an order for failure to leave as intended?",
+      "343": "When may the tribunal make an order for excessive hardship?"
+    }
+  },
+  "drafts": {
+    "333": {
+      "binding": {
+        "section": "333",
+        "text_sha256": "072572ec7b468d0ba2d47c00c890a5f351b8f5a432b15f37b6ae40ac53629aaa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2391.88,
+            "prompt_sha256": "7edb5ea05a46de6f4b8be76863f139d9ac6f0d0b3eca17a147e75f50e4de7207",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 511,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 129494582
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_withdraw_notice",
+        "meaning": "the lessor is allowed to withdraw the notice to leave",
+        "inputs": [
+          "breach_remied",
+          "withdraw_before_handover_day",
+          "written_notice_given",
+          "tenant_agrees_in_writing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "breach_remied",
+              "value": true
+            },
+            {
+              "input": "withdraw_before_handover_day",
+              "value": true
+            },
+            {
+              "input": "written_notice_given",
+              "value": true
+            },
+            {
+              "input": "tenant_agrees_in_writing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L5, L6, L7",
+        "limitations": [
+          "the tenant must have remedied the breach",
+          "the withdrawal must be made before the handover day",
+          "the withdrawal must be by written notice",
+          "the withdrawal must have the tenant’s written agreement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "breach_remied"
+          },
+          {
+            "var": "withdraw_before_handover_day"
+          },
+          {
+            "var": "written_notice_given"
+          },
+          {
+            "var": "tenant_agrees_in_writing"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 135,
+        "end": 455,
+        "sha256": "6aecce30fc4582debf236b9a0973e050574bbb0bf33321fc0342e9c73d245245",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_withdraw_notice (arg_breach_remied arg_withdraw_before_handover_day arg_written_notice_given arg_tenant_agrees_in_writing : Bool) : Bool :=\n  (arg_breach_remied && arg_withdraw_before_handover_day && arg_written_notice_given && arg_tenant_agrees_in_writing)\ntheorem candidate_can_withdraw_notice_has_true_case : candidate_can_withdraw_notice true true true true = true := by decide\ntheorem candidate_can_withdraw_notice_has_false_case : candidate_can_withdraw_notice false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "334": {
+      "binding": {
+        "section": "334",
+        "text_sha256": "2d70eebebebecbfea7dac3818b373e5d2e187599804dbd598ce02186e3323e59"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1409.85,
+            "prompt_sha256": "902f2db0ee3e9e0998508873844554fbda2a21e8e718a46d192be8435d9aa62d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 359,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 121,
+            "load_duration_ns": 130397438
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_withdraw_notice",
+        "meaning": "the tenant is allowed to withdraw the notice of intention to leave",
+        "inputs": [
+          "before_handover_day",
+          "written_agreement_obtained"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "before_handover_day",
+              "value": true
+            },
+            {
+              "input": "written_agreement_obtained",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L5, L6",
+        "limitations": [
+          "the tenant must have given notice initially",
+          "the lessor's agreement is required for withdrawal"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "before_handover_day"
+          },
+          {
+            "var": "written_agreement_obtained"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 50,
+        "end": 351,
+        "sha256": "22744d23ab157d3a1b5ad4a95f20b6bfbf16b243efd945cc37ce30f58ec40c0c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_withdraw_notice (arg_before_handover_day arg_written_agreement_obtained : Bool) : Bool :=\n  (arg_before_handover_day && arg_written_agreement_obtained)\ntheorem candidate_may_withdraw_notice_has_true_case : candidate_may_withdraw_notice true true = true := by decide\ntheorem candidate_may_withdraw_notice_has_false_case : candidate_may_withdraw_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "335": {
+      "binding": {
+        "section": "335",
+        "text_sha256": "632dffea3952b4b07381aad4b11e1b16a3acb6af15e1bfd350988284d42f88cb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6052.26,
+            "prompt_sha256": "a8c90dec6f323ee4ad666ca72b76b60be4c505870af621f1818ff3ce40e4ff67",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 681,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 388,
+            "load_duration_ns": 131831416
+          },
+          "candidate": {
+            "name": "can_apply_without_notice",
+            "meaning": "true means the application may be made without prior notice",
+            "inputs": [
+              "failure_to_leave_as_intended",
+              "excessive_hardship",
+              "damage",
+              "injury",
+              "objectionable_behaviour",
+              "incompatibility",
+              "repeated_breaches",
+              "serious_breach"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "failure_to_leave_as_intended",
+                  "value": true
+                },
+                {
+                  "input": "excessive_hardship",
+                  "value": true
+                },
+                {
+                  "input": "damage",
+                  "value": true
+                },
+                {
+                  "input": "injury",
+                  "value": true
+                },
+                {
+                  "input": "objectionable_behaviour",
+                  "value": true
+                },
+                {
+                  "input": "incompatibility",
+                  "value": true
+                },
+                {
+                  "input": "repeated_breaches",
+                  "value": true
+                },
+                {
+                  "input": "serious_breach",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30",
+            "limitations": [
+              "the condition must be expressly stated in the subsection",
+              "the application must be made to a tribunal",
+              "the application must be for a termination order",
+              "the application must be made without giving notice to the other party"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 6227.68,
+            "prompt_sha256": "6c9bec3a1abeaaaaf2622c693ebcd5c0cc9af5e63848956f8213ed376351504c",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1075,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 388,
+            "load_duration_ns": 135009003
+          },
+          "candidate": {
+            "name": "can_apply_without_notice",
+            "meaning": "true means the application may be made without prior notice",
+            "inputs": [
+              "failure_to_leave_as_intended",
+              "excessive_hardship",
+              "damage",
+              "injury",
+              "objectionable_behaviour",
+              "incompatibility",
+              "repeated_breaches",
+              "serious_breach"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "failure_to_leave_as_intended",
+                  "value": true
+                },
+                {
+                  "input": "excessive_hardship",
+                  "value": true
+                },
+                {
+                  "input": "damage",
+                  "value": true
+                },
+                {
+                  "input": "injury",
+                  "value": true
+                },
+                {
+                  "input": "objectionable_behaviour",
+                  "value": true
+                },
+                {
+                  "input": "incompatibility",
+                  "value": true
+                },
+                {
+                  "input": "repeated_breaches",
+                  "value": true
+                },
+                {
+                  "input": "serious_breach",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30",
+            "limitations": [
+              "the condition must be expressly stated in the subsection",
+              "the application must be made to a tribunal",
+              "the application must be for a termination order",
+              "the application must be made without giving notice to the other party"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5236.09,
+            "prompt_sha256": "6c9bec3a1abeaaaaf2622c693ebcd5c0cc9af5e63848956f8213ed376351504c",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1075,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 388,
+            "load_duration_ns": 132092134
+          },
+          "candidate": {
+            "name": "can_apply_without_notice",
+            "meaning": "true means the application may be made without prior notice",
+            "inputs": [
+              "failure_to_leave_as_intended",
+              "excessive_hardship",
+              "damage",
+              "injury",
+              "objectionable_behaviour",
+              "incompatibility",
+              "repeated_breaches",
+              "serious_breach"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "failure_to_leave_as_intended",
+                  "value": true
+                },
+                {
+                  "input": "excessive_hardship",
+                  "value": true
+                },
+                {
+                  "input": "damage",
+                  "value": true
+                },
+                {
+                  "input": "injury",
+                  "value": true
+                },
+                {
+                  "input": "objectionable_behaviour",
+                  "value": true
+                },
+                {
+                  "input": "incompatibility",
+                  "value": true
+                },
+                {
+                  "input": "repeated_breaches",
+                  "value": true
+                },
+                {
+                  "input": "serious_breach",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30",
+            "limitations": [
+              "the condition must be expressly stated in the subsection",
+              "the application must be made to a tribunal",
+              "the application must be for a termination order",
+              "the application must be made without giving notice to the other party"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2741.47,
+            "prompt_sha256": "0aa9ed538171f2b58c5748c5f1a71fd36c08871b41931057119018b52e9e1c2d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1099,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 250,
+            "load_duration_ns": 136529765
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_without_notice",
+        "meaning": "true means the application may be made without prior notice",
+        "inputs": [
+          "failure_to_leave_as_intended",
+          "excessive_hardship",
+          "damage",
+          "injury",
+          "objectionable_behaviour",
+          "incompatibility",
+          "repeated_breaches",
+          "serious_breach"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "failure_to_leave_as_intended",
+              "value": true
+            },
+            {
+              "input": "excessive_hardship",
+              "value": true
+            },
+            {
+              "input": "damage",
+              "value": true
+            },
+            {
+              "input": "injury",
+              "value": true
+            },
+            {
+              "input": "objectionable_behaviour",
+              "value": true
+            },
+            {
+              "input": "incompatibility",
+              "value": true
+            },
+            {
+              "input": "repeated_breaches",
+              "value": true
+            },
+            {
+              "input": "serious_breach",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7, L8",
+        "limitations": [
+          "the condition must be expressly stated in the subsection",
+          "the application must be made to a tribunal",
+          "the application must be for a termination order",
+          "the application must be made without giving notice to the other party"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "failure_to_leave_as_intended"
+          },
+          {
+            "var": "excessive_hardship"
+          },
+          {
+            "var": "damage"
+          },
+          {
+            "var": "injury"
+          },
+          {
+            "var": "objectionable_behaviour"
+          },
+          {
+            "var": "incompatibility"
+          },
+          {
+            "var": "repeated_breaches"
+          },
+          {
+            "var": "serious_breach"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 292,
+        "end": 412,
+        "sha256": "835020f0a77a398fdc5b3b729b26ace589af504a9523f03cca9021675151998c",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_without_notice (arg_failure_to_leave_as_intended arg_excessive_hardship arg_damage arg_injury arg_objectionable_behaviour arg_incompatibility arg_repeated_breaches arg_serious_breach : Bool) : Bool :=\n  (arg_failure_to_leave_as_intended && arg_excessive_hardship && arg_damage && arg_injury && arg_objectionable_behaviour && arg_incompatibility && arg_repeated_breaches && arg_serious_breach)\ntheorem candidate_can_apply_without_notice_has_true_case : candidate_can_apply_without_notice true true true true true true true true = true := by decide\ntheorem candidate_can_apply_without_notice_has_false_case : candidate_can_apply_without_notice false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "336": {
+      "binding": {
+        "section": "336",
+        "text_sha256": "bd79c89530c777c0c2b3fd0fbdf7a7e31b185ece03656422dddee445c0e72f04"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1074.94,
+            "prompt_sha256": "e2bc2762c2ed1467864017de0398e2ce8e02676d1d8889a16d08e16158e47563",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 328,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 78,
+            "load_duration_ns": 133212238
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_consider_application",
+        "meaning": "true means the tribunal is satisfied the applicant is entitled to make the application",
+        "inputs": [
+          "applicant_entitled"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applicant_entitled",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "entitlement criteria not specified in this subsection"
+        ]
+      },
+      "formula": {
+        "var": "applicant_entitled"
+      },
+      "evidence": {
+        "start": 107,
+        "end": 190,
+        "sha256": "349484e3bcbe169704a9fe530f95318246db3e67eccdbab85b52703c8b1ccaa7",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_consider_application (arg_applicant_entitled : Bool) : Bool :=\n  arg_applicant_entitled\ntheorem candidate_may_consider_application_has_true_case : candidate_may_consider_application true = true := by decide\ntheorem candidate_may_consider_application_has_false_case : candidate_may_consider_application false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "337": {
+      "binding": {
+        "section": "337",
+        "text_sha256": "1cef5c9043177c71d8b90c73504541a1372d67e60aaac2c2fb5b11f2d73c5a0e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3564.08,
+            "prompt_sha256": "9e63998815ee4cb341679198c9be44d94946854c451167d0675d02ffab929aa1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 766,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 248,
+            "load_duration_ns": 128787338
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tribunal_may_make_order_for_failure_to_leave",
+        "meaning": "true means the tribunal is satisfied that the lessor has established the ground of the application and notice to leave, the tenant committed the breach of the agreement stated in the notice to remedy breach about which the notice to leave was given, and the breach justifies terminating the agreement",
+        "inputs": [
+          "notice_to_leave_given",
+          "tenant_committed_breach",
+          "breach_justifies_termination"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_leave_given",
+              "value": true
+            },
+            {
+              "input": "tenant_committed_breach",
+              "value": true
+            },
+            {
+              "input": "breach_justifies_termination",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L10, L13",
+        "limitations": [
+          "seriousness_of_breach",
+          "steps_taken_to_remedy_breach",
+          "recurrent_breach_frequency",
+          "detriment_to_lessor",
+          "lessor_reasonableness",
+          "other_appropriate_issues"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_leave_given"
+          },
+          {
+            "var": "tenant_committed_breach"
+          },
+          {
+            "var": "breach_justifies_termination"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 398,
+        "end": 787,
+        "sha256": "73af57ab2471c06de7618aff98c4d9bc49fab84a5b89314e0ba02595e7123837",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L10",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tribunal_may_make_order_for_failure_to_leave (arg_notice_to_leave_given arg_tenant_committed_breach arg_breach_justifies_termination : Bool) : Bool :=\n  (arg_notice_to_leave_given && arg_tenant_committed_breach && arg_breach_justifies_termination)\ntheorem candidate_tribunal_may_make_order_for_failure_to_leave_has_true_case : candidate_tribunal_may_make_order_for_failure_to_leave true true true = true := by decide\ntheorem candidate_tribunal_may_make_order_for_failure_to_leave_has_false_case : candidate_tribunal_may_make_order_for_failure_to_leave false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "338": {
+      "binding": {
+        "section": "338",
+        "text_sha256": "dab49bc8b9d314728b5b226f2f002adf270238d03e0743fdfa0d7d6a9ba76d40"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3009.48,
+            "prompt_sha256": "8d9d37a16b6c0f5863f0e9476bbc6c30edbad3eee660721c0abdb5af5a7361ad",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 424,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 230,
+            "load_duration_ns": 129578067
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tribunal_order_for_failure_to_leave",
+        "meaning": "true means the tribunal may make an order for failure to leave after tribunal noncompliance",
+        "inputs": [
+          "application_for_termination_order",
+          "notice_to_leave_given_for_noncompliance",
+          "lessor_established_ground_and_notice",
+          "order_appropriate"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_for_termination_order",
+              "value": true
+            },
+            {
+              "input": "notice_to_leave_given_for_noncompliance",
+              "value": true
+            },
+            {
+              "input": "lessor_established_ground_and_notice",
+              "value": true
+            },
+            {
+              "input": "order_appropriate",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9, L10",
+        "limitations": [
+          "the specific ground of noncompliance is not modeled",
+          "the definition of 'appropriate' is not quantified",
+          "the process of 'establishing the ground' is not detailed"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_for_termination_order"
+          },
+          {
+            "var": "notice_to_leave_given_for_noncompliance"
+          },
+          {
+            "var": "lessor_established_ground_and_notice"
+          },
+          {
+            "var": "order_appropriate"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 351,
+        "end": 596,
+        "sha256": "fefa1da2a2e8b6e7bd3f650047a64b37b517334df0fca317b9126fab850b0a26",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tribunal_order_for_failure_to_leave (arg_application_for_termination_order arg_notice_to_leave_given_for_noncompliance arg_lessor_established_ground_and_notice arg_order_appropriate : Bool) : Bool :=\n  (arg_application_for_termination_order && arg_notice_to_leave_given_for_noncompliance && arg_lessor_established_ground_and_notice && arg_order_appropriate)\ntheorem candidate_tribunal_order_for_failure_to_leave_has_true_case : candidate_tribunal_order_for_failure_to_leave true true true true = true := by decide\ntheorem candidate_tribunal_order_for_failure_to_leave_has_false_case : candidate_tribunal_order_for_failure_to_leave false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "339": {
+      "binding": {
+        "section": "339",
+        "text_sha256": "8a5e071e2c6c5c2e85aa2c9f734e6972859b826b36feb039dd8fe08ef616238c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3661.21,
+            "prompt_sha256": "4ee8c112b8a4d8c2a5ee9652a8e9e01b7463a20afcb62e951157aa0fa3f7a488",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 437,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 278,
+            "load_duration_ns": 129636044
+          },
+          "original_name": "tribunal_may_make_order_for_failure_to_leave_after_relocation_noncompliance",
+          "name_normalized": true,
+          "input_renames": {
+            "application_made_to_tribunal_for_termination_order_due_to_failure_to_leave": "application_made_to_tribunal_for_termin_35af4f64",
+            "notice_to_leave_given_due_to_noncompliance_moveable_dwelling_relocation": "notice_to_leave_given_due_to_noncomplia_6f2576c5"
+          },
+          "candidate": {
+            "name": "qld_section_339",
+            "meaning": "true means the tribunal is satisfied the lessor has established the ground of the application, notice to leave and notice to relocate, and considers it appropriate to make the order",
+            "inputs": [
+              "application_made_to_tribunal_for_termin_35af4f64",
+              "notice_to_leave_given_due_to_noncomplia_6f2576c5"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "application_made_to_tribunal_for_termin_35af4f64",
+                  "value": true
+                },
+                {
+                  "input": "notice_to_leave_given_due_to_noncomplia_6f2576c5",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11",
+            "limitations": [
+              "the tribunal's discretion to consider appropriateness is not modeled",
+              "the exact nature of the 'ground of the application' is not modeled",
+              "the process of 'establishing the ground of the application' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5253.72,
+            "prompt_sha256": "1e157e01d6ede05f76cc2a9ee3883a9695267b2181604480359182cafb3d2a40",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 727,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 367,
+            "load_duration_ns": 136067281
+          },
+          "candidate": {
+            "name": "qld_section_339",
+            "meaning": "true means the tribunal is satisfied the lessor has established the ground of the application, notice to leave and notice to relocate, and considers it appropriate to make the order",
+            "inputs": [
+              "application_made_to_tribunal_for_termin_35af4f64",
+              "notice_to_leave_given_due_to_noncomplia_6f2576c5",
+              "tribunal_satisfied_ground_established_7d8e9f01",
+              "tribunal_considers_appropriate_2c3d4e56"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "application_made_to_tribunal_for_termin_35af4f64",
+                  "value": true
+                },
+                {
+                  "input": "notice_to_leave_given_due_to_noncomplia_6f2576c5",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tribunal_satisfied_ground_established_7d8e9f01",
+                  "value": true
+                },
+                {
+                  "input": "tribunal_considers_appropriate_2c3d4e56",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11",
+            "limitations": [
+              "the tribunal's discretion to consider appropriateness is not modeled",
+              "the exact nature of the 'ground of the application' is not modeled",
+              "the process of 'establishing the ground of the application' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4831.18,
+            "prompt_sha256": "90b2d13daf4c20d7a354073f8f38494de43add34ccfd7fdf118f16abbc11c6de",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 815,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 351,
+            "load_duration_ns": 128299921
+          },
+          "candidate": {
+            "name": "qld_section_339",
+            "meaning": "true means the tribunal may make an order for failure to leave after relocation noncompliance",
+            "inputs": [
+              "application_made_to_tribunal_for_termin_35af4f64",
+              "notice_to_leave_given_due_to_noncomplia_6f2576c5",
+              "tribunal_satisfied_ground_established_7d8e9f01",
+              "tribunal_considers_appropriate_2c3d4e56"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "application_made_to_tribunal_for_termin_35af4f64",
+                  "value": true
+                },
+                {
+                  "input": "notice_to_leave_given_due_to_noncomplia_6f2576c5",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tribunal_satisfied_ground_established_7d8e9f01",
+                  "value": true
+                },
+                {
+                  "input": "tribunal_considers_appropriate_2c3d4e56",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11",
+            "limitations": [
+              "the tribunal's discretion to consider appropriateness is not modeled",
+              "the exact nature of the 'ground of the application' is not modeled",
+              "the process of 'establishing the ground of the application' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4192.15,
+            "prompt_sha256": "6237b263bc50505e41ba0604ec0290fa0ccb6e2a225288133625f0cad8404cd2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 823,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 294,
+            "load_duration_ns": 129816842
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_339",
+        "meaning": "true means the tribunal may make an order for failure to leave after relocation noncompliance",
+        "inputs": [
+          "application_made_to_tribunal_for_termin_35af4f64",
+          "notice_to_leave_given_due_to_noncomplia_6f2576c5",
+          "tribunal_satisfied_ground_established_7d8e9f01",
+          "tribunal_considers_appropriate_2c3d4e56"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_to_tribunal_for_termin_35af4f64",
+              "value": true
+            },
+            {
+              "input": "notice_to_leave_given_due_to_noncomplia_6f2576c5",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tribunal_satisfied_ground_established_7d8e9f01",
+              "value": true
+            },
+            {
+              "input": "tribunal_considers_appropriate_2c3d4e56",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "the tribunal's discretion to consider appropriateness is not modeled",
+          "the exact nature of the 'ground of the application' is not modeled",
+          "the process of 'establishing the ground of the application' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "application_made_to_tribunal_for_termin_35af4f64"
+              },
+              {
+                "var": "notice_to_leave_given_due_to_noncomplia_6f2576c5"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "tribunal_satisfied_ground_established_7d8e9f01"
+              },
+              {
+                "var": "tribunal_considers_appropriate_2c3d4e56"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 121,
+        "end": 334,
+        "sha256": "ae3656a48a12e8db3e83e7317da77cc260249e2b6f1c064a66a5de9c7aa53543",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_339 (arg_application_made_to_tribunal_for_termin_35af4f64 arg_notice_to_leave_given_due_to_noncomplia_6f2576c5 arg_tribunal_satisfied_ground_established_7d8e9f01 arg_tribunal_considers_appropriate_2c3d4e56 : Bool) : Bool :=\n  ((arg_application_made_to_tribunal_for_termin_35af4f64 && arg_notice_to_leave_given_due_to_noncomplia_6f2576c5) || (arg_tribunal_satisfied_ground_established_7d8e9f01 && arg_tribunal_considers_appropriate_2c3d4e56))\ntheorem candidate_qld_section_339_has_true_case : candidate_qld_section_339 false false true true = true := by decide\ntheorem candidate_qld_section_339_has_false_case : candidate_qld_section_339 false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "340": {
+      "binding": {
+        "section": "340",
+        "text_sha256": "8e6929e34f781e2a646e6be57b7a84aa7781ef5a36b6de9bd9aa3c844b7e6793"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2630.3,
+            "prompt_sha256": "92a09bdf3aae6f947a4ad73120861e4267722b686b5d071730f625ee86f1575e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 670,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 240,
+            "load_duration_ns": 131832339
+          },
+          "original_name": "tribunal_may_make_order_for_failure_to_leave_other_grounds",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_340",
+        "meaning": "true means the tribunal is satisfied the lessor has established the ground of the application and notice to leave.",
+        "inputs": [
+          "application_made_for_termination_order",
+          "notice_to_leave_given_for_any_of",
+          "ground_of_application_established",
+          "notice_to_leave_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_for_termination_order",
+              "value": true
+            },
+            {
+              "input": "notice_to_leave_given_for_any_of",
+              "value": true
+            },
+            {
+              "input": "ground_of_application_established",
+              "value": true
+            },
+            {
+              "input": "notice_to_leave_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L28",
+        "limitations": [
+          "the specific grounds listed in L10-L27 are not modeled as separate conditions",
+          "the legal satisfaction of the tribunal is not explicitly modeled as a separate condition",
+          "the application process and its validity are not modeled as separate conditions"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made_for_termination_order"
+          },
+          {
+            "var": "notice_to_leave_given_for_any_of"
+          },
+          {
+            "var": "ground_of_application_established"
+          },
+          {
+            "var": "notice_to_leave_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1439,
+        "end": 1518,
+        "sha256": "a24a3e48586fdf211c5cb7fa9d2ee6674431033a981f20277824073c38a70574",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_340 (arg_application_made_for_termination_order arg_notice_to_leave_given_for_any_of arg_ground_of_application_established arg_notice_to_leave_given : Bool) : Bool :=\n  (arg_application_made_for_termination_order && arg_notice_to_leave_given_for_any_of && arg_ground_of_application_established && arg_notice_to_leave_given)\ntheorem candidate_qld_section_340_has_true_case : candidate_qld_section_340 true true true true = true := by decide\ntheorem candidate_qld_section_340_has_false_case : candidate_qld_section_340 false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "342": {
+      "binding": {
+        "section": "342",
+        "text_sha256": "f1d1b81c0b6329ef76c15b4480ca782af6a021ac505eccef5ab46c179058d78a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2807.13,
+            "prompt_sha256": "081894a3dd8de92e039dd93d9bec98e885defaa3f38a38a1d733d11b74d36a2d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 410,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 198,
+            "load_duration_ns": 128950095
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tribunal_may_make_order_failure_to_leave",
+        "meaning": "true means the tribunal may make an order for failure to leave as intended",
+        "inputs": [
+          "application_made_for_termination_order",
+          "failure_to_leave_as_intended",
+          "lessor_established_ground"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_for_termination_order",
+              "value": true
+            },
+            {
+              "input": "failure_to_leave_as_intended",
+              "value": true
+            },
+            {
+              "input": "lessor_established_ground",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L5",
+        "limitations": [
+          "the tribunal's satisfaction is not modeled",
+          "the process of establishing the ground is not modeled",
+          "the conditions for making the order are not fully specified"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made_for_termination_order"
+          },
+          {
+            "var": "failure_to_leave_as_intended"
+          },
+          {
+            "var": "lessor_established_ground"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 40,
+        "end": 315,
+        "sha256": "9fed89df05ed537d3053b67b5be8a609c7f9b4e7d04e1564d002e7b2adabb09a",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tribunal_may_make_order_failure_to_leave (arg_application_made_for_termination_order arg_failure_to_leave_as_intended arg_lessor_established_ground : Bool) : Bool :=\n  (arg_application_made_for_termination_order && arg_failure_to_leave_as_intended && arg_lessor_established_ground)\ntheorem candidate_tribunal_may_make_order_failure_to_leave_has_true_case : candidate_tribunal_may_make_order_failure_to_leave true true true = true := by decide\ntheorem candidate_tribunal_may_make_order_failure_to_leave_has_false_case : candidate_tribunal_may_make_order_failure_to_leave false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "343": {
+      "binding": {
+        "section": "343",
+        "text_sha256": "d6bac6c5584163be46b75c7f121d73b561fa9faccd0a8fa08fedb30623746746"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2298.3,
+            "prompt_sha256": "d4e89cd2e4e14f6d2f2fb88f0349f57d3203ac1100233f9efb9935c43270fa76",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 325,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 189,
+            "load_duration_ns": 132749620
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excessive_hardship_order",
+        "meaning": "true means the tribunal may make an order for excessive hardship",
+        "inputs": [
+          "application_made",
+          "reason_excessive_hardship",
+          "tribunal_satisfied"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made",
+              "value": true
+            },
+            {
+              "input": "reason_excessive_hardship",
+              "value": true
+            },
+            {
+              "input": "tribunal_satisfied",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4, L5",
+        "limitations": [
+          "the specific criteria for 'excessive hardship' are not modeled",
+          "the process by which the tribunal is satisfied is not modeled",
+          "the definition of 'applicant has established the ground' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made"
+          },
+          {
+            "var": "reason_excessive_hardship"
+          },
+          {
+            "var": "tribunal_satisfied"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 290,
+        "sha256": "d6bac6c5584163be46b75c7f121d73b561fa9faccd0a8fa08fedb30623746746",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excessive_hardship_order (arg_application_made arg_reason_excessive_hardship arg_tribunal_satisfied : Bool) : Bool :=\n  (arg_application_made && arg_reason_excessive_hardship && arg_tribunal_satisfied)\ntheorem candidate_excessive_hardship_order_has_true_case : candidate_excessive_hardship_order true true true = true := by decide\ntheorem candidate_excessive_hardship_order_has_false_case : candidate_excessive_hardship_order false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

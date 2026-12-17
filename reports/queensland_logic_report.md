@@ -420,3 +420,14 @@ differing assignments for the section 324A draft. Section 325 cannot be
 compared from the draft's notice-content inputs. The other three drafts agree
 on the restricted domains. These findings concern draft encodings and do not
 establish a conflict between statutory provisions.
+
+
+## Queensland termination orders
+
+The [order model](../LeanAuLaw/Queensland/TerminationOrders.lean) checks
+selected rules in sections 333–340 and 342–343. It distinguishes withdrawal,
+application rights and discretionary order conditions. Lean checks that a
+withdrawn notice cannot support the corresponding ending or section 337 route.
+The [restricted comparisons](qld_termination_orders_comparisons.json) find
+254 differing assignments for the section 335 lessor draft and six for section
+339. The draft differences do not establish statutory conflicts.

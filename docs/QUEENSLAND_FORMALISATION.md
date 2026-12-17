@@ -312,3 +312,31 @@ attempts. All eight records have checked candidates. Seven support restricted
 comparisons. Section 256B lacks factual inputs for a comparable gate.
 Sections 256A, 256E, 256F and 256G differ on some tested assignments.
 The retry path constrains citations to supplied source-line spans.
+
+## Entry to residents' rooms
+
+[RoomEntryRules.lean](../LeanAuLaw/Queensland/RoomEntryRules.lean) covers
+selected rules in sections 257–265. It separates agreement and service entry,
+inspection, notified entry and entry without notice. It also models the
+seven-day frequency limit, agent evidence, notice to the usual rent agent,
+postings, general conduct and tribunal changes. Calendar periods, reasonable
+times, urgency and other evaluative findings are supplied by the caller.
+
+Section 264(3) preserves the original route after a denial-based order.
+Section 264(4) requires the changed rules after a contravention or interference
+order. The model retains a literal section 265 screen alongside the
+section 264-sensitive interpretation so the potential tension can be examined.
+The literal screen can flag an entry permitted by section 264(3). This is an
+interpretation question for legal review.
+
+Run `python3 tools/draft_queensland.py --source tenancies --room-entry` to
+generate missing unreviewed local drafts. Run the same command with `--check`
+to verify stored candidates and source bindings against the cached PDF.
+
+The [room-entry comparisons](../reports/qld_room_entry_comparisons.json)
+check nine of ten local drafts on restricted findings. Section 262's draft
+uses an ambiguous rent-payer input and is not compared. Qwen3 8B recorded
+21 attempts, 13,388 prompt tokens, 4,179 generated tokens and 54.07 seconds
+of model-call time. The section 259A and 265 drafts differ on some assignments.
+Run `python3 -m tools.compare_queensland_room_entry --check --verify-lean`
+to reproduce the comparisons.

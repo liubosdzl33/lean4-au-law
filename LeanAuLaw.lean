@@ -239,3 +239,5 @@ import LeanAuLaw.NewSouthWales.InterpretationAct1987
 import LeanAuLaw.Queensland.RoomingObligationsAndFixtures
 
 import LeanAuLaw.Queensland.RoomingPetsAndTribunalOrders
+
+import LeanAuLaw.Queensland.RoomEntryRules

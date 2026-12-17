@@ -1,0 +1,181 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "fa2ceb6aa01735b5405e235c91978a8441981b7141a10a3d0e3ac5d4c93e477e",
+  "lean_sha256": "3ae5c24e674b9d39d53c44128844c7f63a2d69fcb6824c9264d3b7f87101c892",
+  "usage": {
+    "attempts": 21,
+    "missing_usage": 0,
+    "prompt_tokens": 13388,
+    "generated_tokens": 4179,
+    "model_elapsed_ms": 54074.33
+  },
+  "comparisons": [
+    {
+      "section": "257",
+      "status": "unreviewed",
+      "assumptions": "There is no separate agreement to entry. The flag refers to an agreed non-accommodation service.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "258",
+      "status": "unreviewed",
+      "assumptions": "Notice given means written notice at least 48 hours before entry.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "259",
+      "status": "unreviewed",
+      "assumptions": "The purpose is cleaning when permitted. Notice is written and timely for the purpose. No additional rent-agent notice is required.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "259A",
+      "status": "unreviewed",
+      "assumptions": "Compare the limit at a proposed third entry. Notice given means a qualifying notice to leave.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": false,
+            "notice_of_intention_to_leave_given": false,
+            "resident_agrees": true,
+            "entry_under_257_or_260": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_given": false,
+            "notice_of_intention_to_leave_given": true,
+            "resident_agrees": false,
+            "entry_under_257_or_260": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given": false,
+            "notice_of_intention_to_leave_given": true,
+            "resident_agrees": true,
+            "entry_under_257_or_260": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "notice_of_intention_to_leave_given": false,
+            "resident_agrees": false,
+            "entry_under_257_or_260": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "notice_of_intention_to_leave_given": false,
+            "resident_agrees": true,
+            "entry_under_257_or_260": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "notice_of_intention_to_leave_given": true,
+            "resident_agrees": false,
+            "entry_under_257_or_260": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "notice_of_intention_to_leave_given": true,
+            "resident_agrees": true,
+            "entry_under_257_or_260": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "notice_of_intention_to_leave_given": true,
+            "resident_agrees": true,
+            "entry_under_257_or_260": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "260",
+      "status": "unreviewed",
+      "assumptions": "Urgent repairs are to the rental premises or a facility in them.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "261",
+      "status": "unreviewed",
+      "assumptions": "The resident is in or near the room. Notice means being told immediately before entry.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "262",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "263",
+      "status": "unreviewed",
+      "assumptions": "A listed section is represented by section 257. The finding covers the whole statutory list.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "264",
+      "status": "unreviewed",
+      "assumptions": "The findings refer to the rules of entry and the statutory reasonable peace, comfort or privacy test.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "265",
+      "status": "unreviewed",
+      "assumptions": "Violation refers to the applicable rules, including any tribunal changes.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "rules_of_entry_violated": true,
+            "rules_changed_by_tribunal": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ]
+}

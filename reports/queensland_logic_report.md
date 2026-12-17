@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules within 234 pinned section boundaries across two Acts. The boundaries
+rules within 244 pinned section boundaries across two Acts. The boundaries
 do not establish complete formalisation of each section. These are separate
 from the Commonwealth heading totals.
 
@@ -332,3 +332,16 @@ section 256F on 14 of 16 and section 256G on 5 of 14. The comparison for
 section 256E assumes the specified damage threshold and reasonable permitted
 conditions. These differences concern draft encodings. No contradiction in
 the legislation is established by these comparisons.
+
+## Entry to residents' rooms
+
+The [room-entry comparisons](qld_room_entry_comparisons.json) cover nine
+drafts on restricted findings. Section 259A differs on 8 of 16 assignments
+at a proposed third entry. Section 265 differs on 1 of 4 assignments under
+the literal applicable-rules screen. Section 262 lacks an unambiguous
+rent-agent finding for comparison.
+
+The separate [conflict report](logic_conflict_report.md#queensland-room-entry)
+records a potential interpretive tension between sections 264(3) and 265.
+The model preserves the denial-order exception and the literal screen for
+review. It does not establish a contradiction in the Act.

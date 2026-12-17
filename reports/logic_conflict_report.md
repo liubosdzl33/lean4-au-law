@@ -3594,3 +3594,17 @@ The [draft comparisons](qld_rooming_pets_comparisons.json) record
 counterexamples on restricted supplied findings. These are disagreements
 between draft encodings and the reference model. They do not establish
 contradictions in the Act or resolve the merits of a tribunal order.
+
+## Queensland room entry
+
+The [room-entry model](../LeanAuLaw/Queensland/RoomEntryRules.lean) checks
+selected rules in sections 257–265. It distinguishes inspection frequency,
+notice, agent evidence, emergency routes and tribunal orders.
+
+A potential interpretation tension appears between sections 264(3) and 265.
+For a denial-based order, section 264(3) permits entry under the original or
+changed rules. A literal reading of section 265(b) could flag an entry that
+meets the original rules alone. Lean proves that the two screens can differ
+on that scenario. This is a question for legal review, not a finding that the
+Act is inconsistent. Section 264(4) is separately modelled for contravention
+and interference orders.

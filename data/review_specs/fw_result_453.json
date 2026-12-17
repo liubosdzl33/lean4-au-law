@@ -1,0 +1,54 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "453",
+  "provision_key": "v3:3e999f1796dfaab03eca639fed00c09c2da55fef12cf1145243157524f07ced8",
+  "provision_sha256": "cc7f7e789851eb1d8f88a12e71852a61fcc8a505324095ac33cabb4cccee4281",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "453": {
+      "start": 0,
+      "end": 580,
+      "sha256": "cc7f7e789851eb1d8f88a12e71852a61fcc8a505324095ac33cabb4cccee4281"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_result_eligibility",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "covered",
+        "groupMember",
+        "representedByApplicant",
+        "selfRepresentativeMemberApplicantOrganisation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "covered"
+          },
+          {
+            "var": "groupMember"
+          },
+          {
+            "or": [
+              {
+                "var": "representedByApplicant"
+              },
+              {
+                "var": "selfRepresentativeMemberApplicantOrganisation"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Roll eligibility requires coverage, membership of a specified group and the specified representative link. This is a necessary condition.",
+      "passage_ids": [
+        "453"
+      ]
+    }
+  ]
+}

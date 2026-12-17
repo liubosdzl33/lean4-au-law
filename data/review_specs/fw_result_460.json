@@ -1,0 +1,124 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "460",
+  "provision_key": "v3:45f882201efff544fe126bf6ce8c8fa605db78d8b99bdbe4804e69e1b80d1404",
+  "provision_sha256": "633245ad6e6ae32e275acdfe220bdeb7b5b590d6cd1f3e86da3c076a9cd213e9",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "460(1)": {
+      "start": 82,
+      "end": 693,
+      "sha256": "5a24303362dd498da78cbbdc9725055164f47be9144e0be6ea8ee20b0df6007f"
+    },
+    "460(2)": {
+      "start": 694,
+      "end": 1040,
+      "sha256": "991a2724b30eed2da7ad517f86377e01d35084b538fd07b18ac3cc9b43ab94c1"
+    },
+    "460(3)": {
+      "start": 1041,
+      "end": 1191,
+      "sha256": "6b697a7eefcb943e38bd5d08900d6a5866258813d32c034a834a1439c2f928ce"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_result_good_faith",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "declaredResultsPurportedToAuthorise",
+        "goodFaithOnResults",
+        "organisedOrEngaged",
+        "laterNotAuthorised",
+        "orderQuashedOrVariedOnAppealOrReviewAfter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaredResultsPurportedToAuthorise"
+          },
+          {
+            "var": "goodFaithOnResults"
+          },
+          {
+            "var": "organisedOrEngaged"
+          },
+          {
+            "or": [
+              {
+                "var": "laterNotAuthorised"
+              },
+              {
+                "var": "orderQuashedOrVariedOnAppealOrReviewAfter"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The section applies on good-faith reliance on declared results and later non-authorisation or subsequent quashing or variation on appeal or review.",
+      "passage_ids": [
+        "460(1)"
+      ]
+    },
+    {
+      "id": "fw_result_immunity",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "sectionApplies",
+        "stateTerritoryLaw",
+        "personalInjuryInvolved",
+        "intentionalOrRecklessDestructionOrDamage",
+        "unlawfulPropertyTakingKeepingUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "stateTerritoryLaw"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "personalInjuryInvolved"
+                },
+                {
+                  "var": "intentionalOrRecklessDestructionOrDamage"
+                },
+                {
+                  "var": "unlawfulPropertyTakingKeepingUse"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The State or Territory action bar is subject to the listed actual-involvement exclusions.",
+      "passage_ids": [
+        "460(2)"
+      ]
+    },
+    {
+      "id": "fw_result_defamation",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "defamationInCourseOfAction"
+      ],
+      "formula": {
+        "var": "defamationInCourseOfAction"
+      },
+      "review_note": "The section does not prevent a defamation action concerning conduct in the course of industrial action.",
+      "passage_ids": [
+        "460(3)"
+      ]
+    }
+  ]
+}

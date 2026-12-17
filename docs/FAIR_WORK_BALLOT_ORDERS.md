@@ -48,3 +48,6 @@ python3 -m unittest discover -s tests
 
 The metadata check runs offline. Source verification requires the pinned
 cache. Lean proves the encoded conditions on supplied facts.
+
+The [ballot-results model](FAIR_WORK_BALLOT_RESULTS.md) continues with
+sections 452–461.

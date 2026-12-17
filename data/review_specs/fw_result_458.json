@@ -1,0 +1,204 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "458",
+  "provision_key": "v3:83c684647ec015c42d7b4f66c1f9b081c04c8aed451fe85a16eba4daae99a2c7",
+  "provision_sha256": "fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "458(1)": {
+      "start": 125,
+      "end": 590,
+      "sha256": "22a1dec972f71c447cffc4177344e586fdc56a85c4bb34532ba9f0188dcbdfb3"
+    },
+    "458(2)": {
+      "start": 591,
+      "end": 1166,
+      "sha256": "fad840646e8e42c0fdb5d493f15348b9187f97fd7c330863965f0372bc420296"
+    },
+    "458(3)": {
+      "start": 1167,
+      "end": 1641,
+      "sha256": "eb554d89688381fafcde25d4ea7f6f4d5cdb73ada6ba630d534c3d0301a67687"
+    },
+    "458(4)": {
+      "start": 1642,
+      "end": 1783,
+      "sha256": "77712a7214c442cd797ba9f83bfdcbd7b6549bfe538e684eaaf4513bb2c360b3"
+    },
+    "458(5)": {
+      "start": 1784,
+      "end": 1991,
+      "sha256": "128415aa1db77cd69d189bc11cb11c4f5a2933d275ad46cc8cfec2aaa1ea3c85"
+    },
+    "458(6)": {
+      "start": 1992,
+      "end": 2300,
+      "sha256": "807b5a7e41e73d8cfdd7c5b697469c1a8481d3c54ad5d80af5cce80c13ea3a83"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_result_aec_report",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "complaintReceived",
+        "irregularityAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agentIsAEC"
+          },
+          {
+            "or": [
+              {
+                "var": "complaintReceived"
+              },
+              {
+                "var": "irregularityAware"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "AEC receipt of a complaint or awareness of an irregularity triggers a written report to the FWC.",
+      "passage_ids": [
+        "458(1)"
+      ]
+    },
+    {
+      "id": "fw_result_other_report",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "reporterComplaintReceived",
+        "reporterIrregularityAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "agentIsAEC"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "reporterComplaintReceived"
+              },
+              {
+                "var": "reporterIrregularityAware"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a non-AEC agent, a complaint or irregularity known to the agent or advisor triggers that person’s report to the FWC.",
+      "passage_ids": [
+        "458(2)"
+      ]
+    },
+    {
+      "id": "fw_result_fwc_direction",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "fwcComplaintReceived",
+        "fwcIrregularityAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "agentIsAEC"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "fwcComplaintReceived"
+              },
+              {
+                "var": "fwcIrregularityAware"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a non-AEC agent, FWC receipt of a complaint or awareness of an irregularity triggers a written direction to the agent or advisor or both.",
+      "passage_ids": [
+        "458(3)"
+      ]
+    },
+    {
+      "id": "fw_result_report_regulations",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "reportUnder2Or3",
+        "followsRegulations"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "reportUnder2Or3"
+            }
+          },
+          {
+            "var": "followsRegulations"
+          }
+        ]
+      },
+      "review_note": "A report under subsection 2 or 3 must follow the regulations.",
+      "passage_ids": [
+        "458(4)"
+      ]
+    },
+    {
+      "id": "fw_result_conduct_includes",
+      "subsection": "5",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "compilingRoll"
+      ],
+      "formula": {
+        "var": "compilingRoll"
+      },
+      "review_note": "Conduct includes compiling the roll and is not limited to it.",
+      "passage_ids": [
+        "458(5)"
+      ]
+    },
+    {
+      "id": "fw_result_irregularity_example",
+      "subsection": "6",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "actOrOmission",
+        "fullFreeRecordingHinderedOrAttempted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actOrOmission"
+          },
+          {
+            "var": "fullFreeRecordingHinderedOrAttempted"
+          }
+        ]
+      },
+      "review_note": "An act or omission preventing or hindering, or attempting to prevent or hinder, full and free recording by entitled voters only is an included irregularity.",
+      "passage_ids": [
+        "458(6)"
+      ]
+    }
+  ]
+}

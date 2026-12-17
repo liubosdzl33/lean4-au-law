@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "461",
+  "provision_key": "v3:d1a3838c545fb64c3ffaf0d641914da93187c573e146cd00ee798ae8ed4f9925",
+  "provision_sha256": "457510933ef52319b00b520d1ae8e4b1f97a4305df894946be4b17e8cc25185f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "461": {
+      "start": 0,
+      "end": 629,
+      "sha256": "457510933ef52319b00b520d1ae8e4b1f97a4305df894946be4b17e8cc25185f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_result_technical",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "technicalBreach",
+        "listedSubject"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "technicalBreach"
+          },
+          {
+            "var": "listedSubject"
+          }
+        ]
+      },
+      "review_note": "A technical breach of the Division does not affect validity of the specified orders, decisions, ballot, conduct or result declaration.",
+      "passage_ids": [
+        "461"
+      ]
+    }
+  ]
+}

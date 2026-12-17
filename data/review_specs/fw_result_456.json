@@ -1,0 +1,34 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "456",
+  "provision_key": "v3:4d3d14708899cdba726d396e4ba81ac00cd40dac0d304b8cfd8b737ab624dc59",
+  "provision_sha256": "ea65bdab4ab65541ec4ef85899b291ba54b9f9af31cca8106c999dfd894dc908",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "456": {
+      "start": 0,
+      "end": 164,
+      "sha256": "ea65bdab4ab65541ec4ef85899b291ba54b9f9af31cca8106c999dfd894dc908"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_result_vote_necessary",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "nameOnRoll"
+      ],
+      "formula": {
+        "var": "nameOnRoll"
+      },
+      "review_note": "An employee may vote only if named on the roll. This is a necessary condition.",
+      "passage_ids": [
+        "456"
+      ]
+    }
+  ]
+}

@@ -13520,6 +13520,633 @@ theorem fw_ballot_timetable_duty_depends_on_noShowOfHands :
 theorem fw_ballot_timetable_duty_rejecting_assignment :
     fw_ballot_timetable_duty false false false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. The section applies to an AEC agent or an agent directed to comply.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 452 Compilation of roll of voters / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cf27fd1427464fa2e4e8f0345b57d68f50669ef44d571b54a69754904ec924cc. -/
+def fw_result_roll_scope (agentIsAEC directedToComply : Bool) : Bool :=
+  (agentIsAEC || directedToComply)
+theorem fw_result_roll_scope_satisfying_assignment :
+    fw_result_roll_scope false true = true := rfl
+theorem fw_result_roll_scope_depends_on_agentIsAEC :
+    (fw_result_roll_scope false false = false) ∧
+      fw_result_roll_scope true false = true := by constructor <;> rfl
+theorem fw_result_roll_scope_depends_on_directedToComply :
+    (fw_result_roll_scope false false = false) ∧
+      fw_result_roll_scope false true = true := by constructor <;> rfl
+theorem fw_result_roll_scope_rejecting_assignment :
+    fw_result_roll_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. An in-scope agent compiles the roll as soon as practicable after receiving the order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 452 Compilation of roll of voters / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cf27fd1427464fa2e4e8f0345b57d68f50669ef44d571b54a69754904ec924cc. -/
+def fw_result_compile (scope asSoonAsPracticableAfterCopy rollCompiled : Bool) : Bool :=
+  ((!scope) || (asSoonAsPracticableAfterCopy && rollCompiled))
+theorem fw_result_compile_satisfying_assignment :
+    fw_result_compile false false false = true := rfl
+theorem fw_result_compile_depends_on_scope :
+    (fw_result_compile false false false = true) ∧
+      fw_result_compile true false false = false := by constructor <;> rfl
+theorem fw_result_compile_depends_on_asSoonAsPracticableAfterCopy :
+    (fw_result_compile true false true = false) ∧
+      fw_result_compile true true true = true := by constructor <;> rfl
+theorem fw_result_compile_depends_on_rollCompiled :
+    (fw_result_compile true true false = false) ∧
+      fw_result_compile true true true = true := by constructor <;> rfl
+theorem fw_result_compile_rejecting_assignment :
+    fw_result_compile true false false = false := rfl
+
+/- Reviewed on 2026-12-18. The agent may direct the employer, applicant or both in writing to provide group names and reasonably required roll information.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 452 Compilation of roll of voters / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cf27fd1427464fa2e4e8f0345b57d68f50669ef44d571b54a69754904ec924cc. -/
+def fw_result_roll_request (written employerOrApplicant namesOfGroup otherReasonablyRequired : Bool) : Bool :=
+  (written && employerOrApplicant && namesOfGroup && otherReasonablyRequired)
+theorem fw_result_roll_request_satisfying_assignment :
+    fw_result_roll_request true true true true = true := rfl
+theorem fw_result_roll_request_depends_on_written :
+    (fw_result_roll_request false true true true = false) ∧
+      fw_result_roll_request true true true true = true := by constructor <;> rfl
+theorem fw_result_roll_request_depends_on_employerOrApplicant :
+    (fw_result_roll_request true false true true = false) ∧
+      fw_result_roll_request true true true true = true := by constructor <;> rfl
+theorem fw_result_roll_request_depends_on_namesOfGroup :
+    (fw_result_roll_request true true false true = false) ∧
+      fw_result_roll_request true true true true = true := by constructor <;> rfl
+theorem fw_result_roll_request_depends_on_otherReasonablyRequired :
+    (fw_result_roll_request true true true false = false) ∧
+      fw_result_roll_request true true true true = true := by constructor <;> rfl
+theorem fw_result_roll_request_rejecting_assignment :
+    fw_result_roll_request false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Roll eligibility requires coverage, membership of a specified group and the specified representative link. This is a necessary condition.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 453 Who is eligible to be included on the roll of voters.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cc7f7e789851eb1d8f88a12e71852a61fcc8a505324095ac33cabb4cccee4281. -/
+def fw_result_eligibility (covered groupMember representedByApplicant selfRepresentativeMemberApplicantOrganisation : Bool) : Bool :=
+  (covered && groupMember && (representedByApplicant || selfRepresentativeMemberApplicantOrganisation))
+theorem fw_result_eligibility_satisfying_assignment :
+    fw_result_eligibility true true false true = true := rfl
+theorem fw_result_eligibility_depends_on_covered :
+    (fw_result_eligibility false true false true = false) ∧
+      fw_result_eligibility true true false true = true := by constructor <;> rfl
+theorem fw_result_eligibility_depends_on_groupMember :
+    (fw_result_eligibility true false false true = false) ∧
+      fw_result_eligibility true true false true = true := by constructor <;> rfl
+theorem fw_result_eligibility_depends_on_representedByApplicant :
+    (fw_result_eligibility true true false false = false) ∧
+      fw_result_eligibility true true true false = true := by constructor <;> rfl
+theorem fw_result_eligibility_depends_on_selfRepresentativeMemberApplicantOrganisation :
+    (fw_result_eligibility true true false false = false) ∧
+      fw_result_eligibility true true false true = true := by constructor <;> rfl
+theorem fw_result_eligibility_rejecting_assignment :
+    fw_result_eligibility false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 2–4 apply to the AEC or an agent directed to comply.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076. -/
+def fw_result_variation_scope (agentIsAEC directedToComply : Bool) : Bool :=
+  (agentIsAEC || directedToComply)
+theorem fw_result_variation_scope_satisfying_assignment :
+    fw_result_variation_scope false true = true := rfl
+theorem fw_result_variation_scope_depends_on_agentIsAEC :
+    (fw_result_variation_scope false false = false) ∧
+      fw_result_variation_scope true false = true := by constructor <;> rfl
+theorem fw_result_variation_scope_depends_on_directedToComply :
+    (fw_result_variation_scope false false = false) ∧
+      fw_result_variation_scope false true = true := by constructor <;> rfl
+theorem fw_result_variation_scope_rejecting_assignment :
+    fw_result_variation_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. An in-scope agent must add on a timely request by applicant, employee or employer if satisfied of eligibility.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076. -/
+def fw_result_add (scope authorisedRequester satisfiedEligible timelyRequest : Bool) : Bool :=
+  (scope && authorisedRequester && satisfiedEligible && timelyRequest)
+theorem fw_result_add_satisfying_assignment :
+    fw_result_add true true true true = true := rfl
+theorem fw_result_add_depends_on_scope :
+    (fw_result_add false true true true = false) ∧
+      fw_result_add true true true true = true := by constructor <;> rfl
+theorem fw_result_add_depends_on_authorisedRequester :
+    (fw_result_add true false true true = false) ∧
+      fw_result_add true true true true = true := by constructor <;> rfl
+theorem fw_result_add_depends_on_satisfiedEligible :
+    (fw_result_add true true false true = false) ∧
+      fw_result_add true true true true = true := by constructor <;> rfl
+theorem fw_result_add_depends_on_timelyRequest :
+    (fw_result_add true true true false = false) ∧
+      fw_result_add true true true true = true := by constructor <;> rfl
+theorem fw_result_add_rejecting_assignment :
+    fw_result_add false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An in-scope agent must remove on a timely request by applicant, employee or employer if satisfied of ineligibility.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076. -/
+def fw_result_remove (scope authorisedRequester satisfiedIneligible timelyRequest : Bool) : Bool :=
+  (scope && authorisedRequester && satisfiedIneligible && timelyRequest)
+theorem fw_result_remove_satisfying_assignment :
+    fw_result_remove true true true true = true := rfl
+theorem fw_result_remove_depends_on_scope :
+    (fw_result_remove false true true true = false) ∧
+      fw_result_remove true true true true = true := by constructor <;> rfl
+theorem fw_result_remove_depends_on_authorisedRequester :
+    (fw_result_remove true false true true = false) ∧
+      fw_result_remove true true true true = true := by constructor <;> rfl
+theorem fw_result_remove_depends_on_satisfiedIneligible :
+    (fw_result_remove true true false true = false) ∧
+      fw_result_remove true true true true = true := by constructor <;> rfl
+theorem fw_result_remove_depends_on_timelyRequest :
+    (fw_result_remove true true true false = false) ∧
+      fw_result_remove true true true true = true := by constructor <;> rfl
+theorem fw_result_remove_rejecting_assignment :
+    fw_result_remove false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An in-scope agent must remove a former employee on a timely request by the applicant, former employee or former employer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076. -/
+def fw_result_former (scope noLongerEmployed authorisedRequester timelyRequest : Bool) : Bool :=
+  (scope && noLongerEmployed && authorisedRequester && timelyRequest)
+theorem fw_result_former_satisfying_assignment :
+    fw_result_former true true true true = true := rfl
+theorem fw_result_former_depends_on_scope :
+    (fw_result_former false true true true = false) ∧
+      fw_result_former true true true true = true := by constructor <;> rfl
+theorem fw_result_former_depends_on_noLongerEmployed :
+    (fw_result_former true false true true = false) ∧
+      fw_result_former true true true true = true := by constructor <;> rfl
+theorem fw_result_former_depends_on_authorisedRequester :
+    (fw_result_former true true false true = false) ∧
+      fw_result_former true true true true = true := by constructor <;> rfl
+theorem fw_result_former_depends_on_timelyRequest :
+    (fw_result_former true true true false = false) ∧
+      fw_result_former true true true true = true := by constructor <;> rfl
+theorem fw_result_former_rejecting_assignment :
+    fw_result_former false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The AEC may add on its own initiative before the statutory deadline if satisfied of eligibility.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076. -/
+def fw_result_own_add (agentIsAEC timely satisfiedEligible : Bool) : Bool :=
+  (agentIsAEC && timely && satisfiedEligible)
+theorem fw_result_own_add_satisfying_assignment :
+    fw_result_own_add true true true = true := rfl
+theorem fw_result_own_add_depends_on_agentIsAEC :
+    (fw_result_own_add false true true = false) ∧
+      fw_result_own_add true true true = true := by constructor <;> rfl
+theorem fw_result_own_add_depends_on_timely :
+    (fw_result_own_add true false true = false) ∧
+      fw_result_own_add true true true = true := by constructor <;> rfl
+theorem fw_result_own_add_depends_on_satisfiedEligible :
+    (fw_result_own_add true true false = false) ∧
+      fw_result_own_add true true true = true := by constructor <;> rfl
+theorem fw_result_own_add_rejecting_assignment :
+    fw_result_own_add false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The AEC may remove on its own initiative by the deadline for ineligibility or cessation of employment.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076. -/
+def fw_result_own_remove (agentIsAEC timely satisfiedIneligible noLongerEmployed : Bool) : Bool :=
+  (agentIsAEC && timely && (satisfiedIneligible || noLongerEmployed))
+theorem fw_result_own_remove_satisfying_assignment :
+    fw_result_own_remove true true false true = true := rfl
+theorem fw_result_own_remove_depends_on_agentIsAEC :
+    (fw_result_own_remove false true false true = false) ∧
+      fw_result_own_remove true true false true = true := by constructor <;> rfl
+theorem fw_result_own_remove_depends_on_timely :
+    (fw_result_own_remove true false false true = false) ∧
+      fw_result_own_remove true true false true = true := by constructor <;> rfl
+theorem fw_result_own_remove_depends_on_satisfiedIneligible :
+    (fw_result_own_remove true true false false = false) ∧
+      fw_result_own_remove true true true false = true := by constructor <;> rfl
+theorem fw_result_own_remove_depends_on_noLongerEmployed :
+    (fw_result_own_remove true true false false = false) ∧
+      fw_result_own_remove true true false true = true := by constructor <;> rfl
+theorem fw_result_own_remove_rejecting_assignment :
+    fw_result_own_remove false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The ballot paper follows any prescribed form and includes prescribed information.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 455 Protected action ballot papers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f4ce2ade89509a4cd8ed81fe02224d0d2bba5963e58870b199be344b3cd7d0d4. -/
+def fw_result_paper_compliance (formPrescribed matchesForm prescribedInformationIncluded : Bool) : Bool :=
+  (((!formPrescribed) || matchesForm) && prescribedInformationIncluded)
+theorem fw_result_paper_compliance_satisfying_assignment :
+    fw_result_paper_compliance false false true = true := rfl
+theorem fw_result_paper_compliance_depends_on_formPrescribed :
+    (fw_result_paper_compliance false false true = true) ∧
+      fw_result_paper_compliance true false true = false := by constructor <;> rfl
+theorem fw_result_paper_compliance_depends_on_matchesForm :
+    (fw_result_paper_compliance true false true = false) ∧
+      fw_result_paper_compliance true true true = true := by constructor <;> rfl
+theorem fw_result_paper_compliance_depends_on_prescribedInformationIncluded :
+    (fw_result_paper_compliance false false false = false) ∧
+      fw_result_paper_compliance false false true = true := by constructor <;> rfl
+theorem fw_result_paper_compliance_rejecting_assignment :
+    fw_result_paper_compliance false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Electronic methods use electronic ballot papers; other methods use paper ballot papers.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 455 Protected action ballot papers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f4ce2ade89509a4cd8ed81fe02224d0d2bba5963e58870b199be344b3cd7d0d4. -/
+def fw_result_paper_kind (electronicMethod electronicPaper paperPaper : Bool) : Bool :=
+  ((electronicMethod && electronicPaper) || ((!electronicMethod) && paperPaper))
+theorem fw_result_paper_kind_satisfying_assignment :
+    fw_result_paper_kind false false true = true := rfl
+theorem fw_result_paper_kind_depends_on_electronicMethod :
+    (fw_result_paper_kind false false true = true) ∧
+      fw_result_paper_kind true false true = false := by constructor <;> rfl
+theorem fw_result_paper_kind_depends_on_electronicPaper :
+    (fw_result_paper_kind true false false = false) ∧
+      fw_result_paper_kind true true false = true := by constructor <;> rfl
+theorem fw_result_paper_kind_depends_on_paperPaper :
+    (fw_result_paper_kind false false false = false) ∧
+      fw_result_paper_kind false false true = true := by constructor <;> rfl
+theorem fw_result_paper_kind_rejecting_assignment :
+    fw_result_paper_kind false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An employee may vote only if named on the roll. This is a necessary condition.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 456 Who may vote in protected action ballot.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ea65bdab4ab65541ec4ef85899b291ba54b9f9af31cca8106c999dfd894dc908. -/
+def fw_result_vote_necessary (nameOnRoll : Bool) : Bool :=
+  nameOnRoll
+theorem fw_result_vote_necessary_satisfying_assignment :
+    fw_result_vote_necessary true = true := rfl
+theorem fw_result_vote_necessary_depends_on_nameOnRoll :
+    (fw_result_vote_necessary false = false) ∧
+      fw_result_vote_necessary true = true := by constructor <;> rfl
+theorem fw_result_vote_necessary_rejecting_assignment :
+    fw_result_vote_necessary false = false := rfl
+
+/- Reviewed on 2026-12-18. The agent promptly declares and communicates results in writing after voting closes.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 457 Results of protected action ballot / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 12ae34f17217c3cb886ceb34792245eba6960d20cf9a8421fbe775b3ace888ab. -/
+def fw_result_declare (asSoonAsPracticableAfterClose written declarationMade eachApplicantInformed employerInformed fwcInformed : Bool) : Bool :=
+  (asSoonAsPracticableAfterClose && written && declarationMade && eachApplicantInformed && employerInformed && fwcInformed)
+theorem fw_result_declare_satisfying_assignment :
+    fw_result_declare true true true true true true = true := rfl
+theorem fw_result_declare_depends_on_asSoonAsPracticableAfterClose :
+    (fw_result_declare false true true true true true = false) ∧
+      fw_result_declare true true true true true true = true := by constructor <;> rfl
+theorem fw_result_declare_depends_on_written :
+    (fw_result_declare true false true true true true = false) ∧
+      fw_result_declare true true true true true true = true := by constructor <;> rfl
+theorem fw_result_declare_depends_on_declarationMade :
+    (fw_result_declare true true false true true true = false) ∧
+      fw_result_declare true true true true true true = true := by constructor <;> rfl
+theorem fw_result_declare_depends_on_eachApplicantInformed :
+    (fw_result_declare true true true false true true = false) ∧
+      fw_result_declare true true true true true true = true := by constructor <;> rfl
+theorem fw_result_declare_depends_on_employerInformed :
+    (fw_result_declare true true true true false true = false) ∧
+      fw_result_declare true true true true true true = true := by constructor <;> rfl
+theorem fw_result_declare_depends_on_fwcInformed :
+    (fw_result_declare true true true true true false = false) ∧
+      fw_result_declare true true true true true true = true := by constructor <;> rfl
+theorem fw_result_declare_rejecting_assignment :
+    fw_result_declare false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The FWC publishes promptly after being informed, on its website or by other means it considers appropriate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 457 Results of protected action ballot / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 12ae34f17217c3cb886ceb34792245eba6960d20cf9a8421fbe775b3ace888ab. -/
+def fw_result_publish (asSoonAsPracticableAfterInformed website orOtherAppropriateMeans : Bool) : Bool :=
+  (asSoonAsPracticableAfterInformed && (website || orOtherAppropriateMeans))
+theorem fw_result_publish_satisfying_assignment :
+    fw_result_publish true false true = true := rfl
+theorem fw_result_publish_depends_on_asSoonAsPracticableAfterInformed :
+    (fw_result_publish false false true = false) ∧
+      fw_result_publish true false true = true := by constructor <;> rfl
+theorem fw_result_publish_depends_on_website :
+    (fw_result_publish true false false = false) ∧
+      fw_result_publish true true false = true := by constructor <;> rfl
+theorem fw_result_publish_depends_on_orOtherAppropriateMeans :
+    (fw_result_publish true false false = false) ∧
+      fw_result_publish true false true = true := by constructor <;> rfl
+theorem fw_result_publish_rejecting_assignment :
+    fw_result_publish false false false = false := rfl
+
+/- Reviewed on 2026-12-18. AEC receipt of a complaint or awareness of an irregularity triggers a written report to the FWC.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc. -/
+def fw_result_aec_report (agentIsAEC complaintReceived irregularityAware : Bool) : Bool :=
+  (agentIsAEC && (complaintReceived || irregularityAware))
+theorem fw_result_aec_report_satisfying_assignment :
+    fw_result_aec_report true false true = true := rfl
+theorem fw_result_aec_report_depends_on_agentIsAEC :
+    (fw_result_aec_report false false true = false) ∧
+      fw_result_aec_report true false true = true := by constructor <;> rfl
+theorem fw_result_aec_report_depends_on_complaintReceived :
+    (fw_result_aec_report true false false = false) ∧
+      fw_result_aec_report true true false = true := by constructor <;> rfl
+theorem fw_result_aec_report_depends_on_irregularityAware :
+    (fw_result_aec_report true false false = false) ∧
+      fw_result_aec_report true false true = true := by constructor <;> rfl
+theorem fw_result_aec_report_rejecting_assignment :
+    fw_result_aec_report false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a non-AEC agent, a complaint or irregularity known to the agent or advisor triggers that person’s report to the FWC.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc. -/
+def fw_result_other_report (agentIsAEC reporterComplaintReceived reporterIrregularityAware : Bool) : Bool :=
+  ((!agentIsAEC) && (reporterComplaintReceived || reporterIrregularityAware))
+theorem fw_result_other_report_satisfying_assignment :
+    fw_result_other_report false false true = true := rfl
+theorem fw_result_other_report_depends_on_agentIsAEC :
+    (fw_result_other_report false false true = true) ∧
+      fw_result_other_report true false true = false := by constructor <;> rfl
+theorem fw_result_other_report_depends_on_reporterComplaintReceived :
+    (fw_result_other_report false false false = false) ∧
+      fw_result_other_report false true false = true := by constructor <;> rfl
+theorem fw_result_other_report_depends_on_reporterIrregularityAware :
+    (fw_result_other_report false false false = false) ∧
+      fw_result_other_report false false true = true := by constructor <;> rfl
+theorem fw_result_other_report_rejecting_assignment :
+    fw_result_other_report false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a non-AEC agent, FWC receipt of a complaint or awareness of an irregularity triggers a written direction to the agent or advisor or both.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc. -/
+def fw_result_fwc_direction (agentIsAEC fwcComplaintReceived fwcIrregularityAware : Bool) : Bool :=
+  ((!agentIsAEC) && (fwcComplaintReceived || fwcIrregularityAware))
+theorem fw_result_fwc_direction_satisfying_assignment :
+    fw_result_fwc_direction false false true = true := rfl
+theorem fw_result_fwc_direction_depends_on_agentIsAEC :
+    (fw_result_fwc_direction false false true = true) ∧
+      fw_result_fwc_direction true false true = false := by constructor <;> rfl
+theorem fw_result_fwc_direction_depends_on_fwcComplaintReceived :
+    (fw_result_fwc_direction false false false = false) ∧
+      fw_result_fwc_direction false true false = true := by constructor <;> rfl
+theorem fw_result_fwc_direction_depends_on_fwcIrregularityAware :
+    (fw_result_fwc_direction false false false = false) ∧
+      fw_result_fwc_direction false false true = true := by constructor <;> rfl
+theorem fw_result_fwc_direction_rejecting_assignment :
+    fw_result_fwc_direction false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A report under subsection 2 or 3 must follow the regulations.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc. -/
+def fw_result_report_regulations (reportUnder2Or3 followsRegulations : Bool) : Bool :=
+  ((!reportUnder2Or3) || followsRegulations)
+theorem fw_result_report_regulations_satisfying_assignment :
+    fw_result_report_regulations false false = true := rfl
+theorem fw_result_report_regulations_depends_on_reportUnder2Or3 :
+    (fw_result_report_regulations false false = true) ∧
+      fw_result_report_regulations true false = false := by constructor <;> rfl
+theorem fw_result_report_regulations_depends_on_followsRegulations :
+    (fw_result_report_regulations true false = false) ∧
+      fw_result_report_regulations true true = true := by constructor <;> rfl
+theorem fw_result_report_regulations_rejecting_assignment :
+    fw_result_report_regulations true false = false := rfl
+
+/- Reviewed on 2026-12-18. Conduct includes compiling the roll and is not limited to it.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc. -/
+def fw_result_conduct_includes (compilingRoll : Bool) : Bool :=
+  compilingRoll
+theorem fw_result_conduct_includes_satisfying_assignment :
+    fw_result_conduct_includes true = true := rfl
+theorem fw_result_conduct_includes_depends_on_compilingRoll :
+    (fw_result_conduct_includes false = false) ∧
+      fw_result_conduct_includes true = true := by constructor <;> rfl
+theorem fw_result_conduct_includes_rejecting_assignment :
+    fw_result_conduct_includes false = false := rfl
+
+/- Reviewed on 2026-12-18. An act or omission preventing or hindering, or attempting to prevent or hinder, full and free recording by entitled voters only is an included irregularity.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc. -/
+def fw_result_irregularity_example (actOrOmission fullFreeRecordingHinderedOrAttempted : Bool) : Bool :=
+  (actOrOmission && fullFreeRecordingHinderedOrAttempted)
+theorem fw_result_irregularity_example_satisfying_assignment :
+    fw_result_irregularity_example true true = true := rfl
+theorem fw_result_irregularity_example_depends_on_actOrOmission :
+    (fw_result_irregularity_example false true = false) ∧
+      fw_result_irregularity_example true true = true := by constructor <;> rfl
+theorem fw_result_irregularity_example_depends_on_fullFreeRecordingHinderedOrAttempted :
+    (fw_result_irregularity_example true false = false) ∧
+      fw_result_irregularity_example true true = true := by constructor <;> rfl
+theorem fw_result_irregularity_example_rejecting_assignment :
+    fw_result_irregularity_example false false = false := rfl
+
+/- Reviewed on 2026-12-18. At least 50 percent of employees on the roll must vote.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 459 Circumstances in which industrial action is authorised by protected action ballot / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679. -/
+def fw_result_turnout (atLeastHalfOfRollVoted : Bool) : Bool :=
+  atLeastHalfOfRollVoted
+theorem fw_result_turnout_satisfying_assignment :
+    fw_result_turnout true = true := rfl
+theorem fw_result_turnout_depends_on_atLeastHalfOfRollVoted :
+    (fw_result_turnout false = false) ∧
+      fw_result_turnout true = true := by constructor <;> rfl
+theorem fw_result_turnout_rejecting_assignment :
+    fw_result_turnout false = false := rfl
+
+/- Reviewed on 2026-12-18. More than 50 percent of valid votes must approve.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 459 Circumstances in which industrial action is authorised by protected action ballot / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679. -/
+def fw_result_majority (moreThanHalfValidApprove : Bool) : Bool :=
+  moreThanHalfValidApprove
+theorem fw_result_majority_satisfying_assignment :
+    fw_result_majority true = true := rfl
+theorem fw_result_majority_depends_on_moreThanHalfValidApprove :
+    (fw_result_majority false = false) ∧
+      fw_result_majority true = true := by constructor <;> rfl
+theorem fw_result_majority_rejecting_assignment :
+    fw_result_majority false = false := rfl
+
+/- Reviewed on 2026-12-18. Action must be the subject of the ballot, meet turnout and valid-vote approval thresholds, and commence in the applicable period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 459 Circumstances in which industrial action is authorised by protected action ballot / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679. -/
+def fw_result_authorised (subjectOfBallot turnoutMet majorityMet commencedInPeriod : Bool) : Bool :=
+  (subjectOfBallot && turnoutMet && majorityMet && commencedInPeriod)
+theorem fw_result_authorised_satisfying_assignment :
+    fw_result_authorised true true true true = true := rfl
+theorem fw_result_authorised_depends_on_subjectOfBallot :
+    (fw_result_authorised false true true true = false) ∧
+      fw_result_authorised true true true true = true := by constructor <;> rfl
+theorem fw_result_authorised_depends_on_turnoutMet :
+    (fw_result_authorised true false true true = false) ∧
+      fw_result_authorised true true true true = true := by constructor <;> rfl
+theorem fw_result_authorised_depends_on_majorityMet :
+    (fw_result_authorised true true false true = false) ∧
+      fw_result_authorised true true true true = true := by constructor <;> rfl
+theorem fw_result_authorised_depends_on_commencedInPeriod :
+    (fw_result_authorised true true true false = false) ∧
+      fw_result_authorised true true true true = true := by constructor <;> rfl
+theorem fw_result_authorised_rejecting_assignment :
+    fw_result_authorised false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where a particular duration is specified without consecutive periods, only the first period in a series is covered.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 459 Circumstances in which industrial action is authorised by protected action ballot / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679. -/
+def fw_result_consecutive (particularDurationSpecified consecutiveSpecified firstOrSinglePeriod : Bool) : Bool :=
+  ((!particularDurationSpecified) || consecutiveSpecified || firstOrSinglePeriod)
+theorem fw_result_consecutive_satisfying_assignment :
+    fw_result_consecutive false false false = true := rfl
+theorem fw_result_consecutive_depends_on_particularDurationSpecified :
+    (fw_result_consecutive false false false = true) ∧
+      fw_result_consecutive true false false = false := by constructor <;> rfl
+theorem fw_result_consecutive_depends_on_consecutiveSpecified :
+    (fw_result_consecutive true false false = false) ∧
+      fw_result_consecutive true true false = true := by constructor <;> rfl
+theorem fw_result_consecutive_depends_on_firstOrSinglePeriod :
+    (fw_result_consecutive true false false = false) ∧
+      fw_result_consecutive true false true = true := by constructor <;> rfl
+theorem fw_result_consecutive_rejecting_assignment :
+    fw_result_consecutive true false false = false := rfl
+
+/- Reviewed on 2026-12-18. The FWC may extend once by up to 30 days on application by an applicant for the order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 459 Circumstances in which industrial action is authorised by protected action ballot / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679. -/
+def fw_result_extension (applicantApplied notPreviouslyExtended withinThirtyExtraDays : Bool) : Bool :=
+  (applicantApplied && notPreviouslyExtended && withinThirtyExtraDays)
+theorem fw_result_extension_satisfying_assignment :
+    fw_result_extension true true true = true := rfl
+theorem fw_result_extension_depends_on_applicantApplied :
+    (fw_result_extension false true true = false) ∧
+      fw_result_extension true true true = true := by constructor <;> rfl
+theorem fw_result_extension_depends_on_notPreviouslyExtended :
+    (fw_result_extension true false true = false) ∧
+      fw_result_extension true true true = true := by constructor <;> rfl
+theorem fw_result_extension_depends_on_withinThirtyExtraDays :
+    (fw_result_extension true true false = false) ∧
+      fw_result_extension true true true = true := by constructor <;> rfl
+theorem fw_result_extension_rejecting_assignment :
+    fw_result_extension false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section applies on good-faith reliance on declared results and later non-authorisation or subsequent quashing or variation on appeal or review.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 460 Immunity for persons who act in good faith on protected action ballot results / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 633245ad6e6ae32e275acdfe220bdeb7b5b590d6cd1f3e86da3c076a9cd213e9. -/
+def fw_result_good_faith (declaredResultsPurportedToAuthorise goodFaithOnResults organisedOrEngaged laterNotAuthorised orderQuashedOrVariedOnAppealOrReviewAfter : Bool) : Bool :=
+  (declaredResultsPurportedToAuthorise && goodFaithOnResults && organisedOrEngaged && (laterNotAuthorised || orderQuashedOrVariedOnAppealOrReviewAfter))
+theorem fw_result_good_faith_satisfying_assignment :
+    fw_result_good_faith true true true false true = true := rfl
+theorem fw_result_good_faith_depends_on_declaredResultsPurportedToAuthorise :
+    (fw_result_good_faith false true true false true = false) ∧
+      fw_result_good_faith true true true false true = true := by constructor <;> rfl
+theorem fw_result_good_faith_depends_on_goodFaithOnResults :
+    (fw_result_good_faith true false true false true = false) ∧
+      fw_result_good_faith true true true false true = true := by constructor <;> rfl
+theorem fw_result_good_faith_depends_on_organisedOrEngaged :
+    (fw_result_good_faith true true false false true = false) ∧
+      fw_result_good_faith true true true false true = true := by constructor <;> rfl
+theorem fw_result_good_faith_depends_on_laterNotAuthorised :
+    (fw_result_good_faith true true true false false = false) ∧
+      fw_result_good_faith true true true true false = true := by constructor <;> rfl
+theorem fw_result_good_faith_depends_on_orderQuashedOrVariedOnAppealOrReviewAfter :
+    (fw_result_good_faith true true true false false = false) ∧
+      fw_result_good_faith true true true false true = true := by constructor <;> rfl
+theorem fw_result_good_faith_rejecting_assignment :
+    fw_result_good_faith false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The State or Territory action bar is subject to the listed actual-involvement exclusions.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 460 Immunity for persons who act in good faith on protected action ballot results / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 633245ad6e6ae32e275acdfe220bdeb7b5b590d6cd1f3e86da3c076a9cd213e9. -/
+def fw_result_immunity (sectionApplies stateTerritoryLaw personalInjuryInvolved intentionalOrRecklessDestructionOrDamage unlawfulPropertyTakingKeepingUse : Bool) : Bool :=
+  (sectionApplies && stateTerritoryLaw && (!(personalInjuryInvolved || intentionalOrRecklessDestructionOrDamage || unlawfulPropertyTakingKeepingUse)))
+theorem fw_result_immunity_satisfying_assignment :
+    fw_result_immunity true true false false false = true := rfl
+theorem fw_result_immunity_depends_on_sectionApplies :
+    (fw_result_immunity false true false false false = false) ∧
+      fw_result_immunity true true false false false = true := by constructor <;> rfl
+theorem fw_result_immunity_depends_on_stateTerritoryLaw :
+    (fw_result_immunity true false false false false = false) ∧
+      fw_result_immunity true true false false false = true := by constructor <;> rfl
+theorem fw_result_immunity_depends_on_personalInjuryInvolved :
+    (fw_result_immunity true true false false false = true) ∧
+      fw_result_immunity true true true false false = false := by constructor <;> rfl
+theorem fw_result_immunity_depends_on_intentionalOrRecklessDestructionOrDamage :
+    (fw_result_immunity true true false false false = true) ∧
+      fw_result_immunity true true false true false = false := by constructor <;> rfl
+theorem fw_result_immunity_depends_on_unlawfulPropertyTakingKeepingUse :
+    (fw_result_immunity true true false false false = true) ∧
+      fw_result_immunity true true false false true = false := by constructor <;> rfl
+theorem fw_result_immunity_rejecting_assignment :
+    fw_result_immunity false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section does not prevent a defamation action concerning conduct in the course of industrial action.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 460 Immunity for persons who act in good faith on protected action ballot results / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 633245ad6e6ae32e275acdfe220bdeb7b5b590d6cd1f3e86da3c076a9cd213e9. -/
+def fw_result_defamation (defamationInCourseOfAction : Bool) : Bool :=
+  defamationInCourseOfAction
+theorem fw_result_defamation_satisfying_assignment :
+    fw_result_defamation true = true := rfl
+theorem fw_result_defamation_depends_on_defamationInCourseOfAction :
+    (fw_result_defamation false = false) ∧
+      fw_result_defamation true = true := by constructor <;> rfl
+theorem fw_result_defamation_rejecting_assignment :
+    fw_result_defamation false = false := rfl
+
+/- Reviewed on 2026-12-18. A technical breach of the Division does not affect validity of the specified orders, decisions, ballot, conduct or result declaration.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 461 Validity of protected action ballot etc. not affected by technical breaches.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 457510933ef52319b00b520d1ae8e4b1f97a4305df894946be4b17e8cc25185f. -/
+def fw_result_technical (technicalBreach listedSubject : Bool) : Bool :=
+  (technicalBreach && listedSubject)
+theorem fw_result_technical_satisfying_assignment :
+    fw_result_technical true true = true := rfl
+theorem fw_result_technical_depends_on_technicalBreach :
+    (fw_result_technical false true = false) ∧
+      fw_result_technical true true = true := by constructor <;> rfl
+theorem fw_result_technical_depends_on_listedSubject :
+    (fw_result_technical true false = false) ∧
+      fw_result_technical true true = true := by constructor <;> rfl
+theorem fw_result_technical_rejecting_assignment :
+    fw_result_technical false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -21271,5 +21898,365 @@ theorem fw_ballot_timetable_duty_input_assignments_are_distinct : (booleanAssign
 theorem fw_ballot_timetable_duty_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
 theorem fw_ballot_timetable_duty_truth_table_true_count : booleanTrueCount fw_ballot_timetable_duty_truth_table = 1 := by decide
 theorem fw_ballot_timetable_duty_truth_table_false_count : booleanFalseCount fw_ballot_timetable_duty_truth_table = 63 := by decide
+
+def fw_result_roll_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agentIsAEC, directedToComply] =>
+        fw_result_roll_scope agentIsAEC directedToComply
+    | _ => false)
+theorem fw_result_roll_scope_truth_table_row_count : fw_result_roll_scope_truth_table.length = 4 := by simp [fw_result_roll_scope_truth_table, booleanAssignments_length]
+theorem fw_result_roll_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_result_roll_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_result_roll_scope_truth_table_true_count : booleanTrueCount fw_result_roll_scope_truth_table = 3 := by decide
+theorem fw_result_roll_scope_truth_table_false_count : booleanFalseCount fw_result_roll_scope_truth_table = 1 := by decide
+
+def fw_result_compile_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [scope, asSoonAsPracticableAfterCopy, rollCompiled] =>
+        fw_result_compile scope asSoonAsPracticableAfterCopy rollCompiled
+    | _ => false)
+theorem fw_result_compile_truth_table_row_count : fw_result_compile_truth_table.length = 8 := by simp [fw_result_compile_truth_table, booleanAssignments_length]
+theorem fw_result_compile_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_result_compile_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_result_compile_truth_table_true_count : booleanTrueCount fw_result_compile_truth_table = 5 := by decide
+theorem fw_result_compile_truth_table_false_count : booleanFalseCount fw_result_compile_truth_table = 3 := by decide
+
+def fw_result_roll_request_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [written, employerOrApplicant, namesOfGroup, otherReasonablyRequired] =>
+        fw_result_roll_request written employerOrApplicant namesOfGroup otherReasonablyRequired
+    | _ => false)
+theorem fw_result_roll_request_truth_table_row_count : fw_result_roll_request_truth_table.length = 16 := by simp [fw_result_roll_request_truth_table, booleanAssignments_length]
+theorem fw_result_roll_request_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_result_roll_request_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_result_roll_request_truth_table_true_count : booleanTrueCount fw_result_roll_request_truth_table = 1 := by decide
+theorem fw_result_roll_request_truth_table_false_count : booleanFalseCount fw_result_roll_request_truth_table = 15 := by decide
+
+def fw_result_eligibility_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [covered, groupMember, representedByApplicant, selfRepresentativeMemberApplicantOrganisation] =>
+        fw_result_eligibility covered groupMember representedByApplicant selfRepresentativeMemberApplicantOrganisation
+    | _ => false)
+theorem fw_result_eligibility_truth_table_row_count : fw_result_eligibility_truth_table.length = 16 := by simp [fw_result_eligibility_truth_table, booleanAssignments_length]
+theorem fw_result_eligibility_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_result_eligibility_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_result_eligibility_truth_table_true_count : booleanTrueCount fw_result_eligibility_truth_table = 3 := by decide
+theorem fw_result_eligibility_truth_table_false_count : booleanFalseCount fw_result_eligibility_truth_table = 13 := by decide
+
+def fw_result_variation_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agentIsAEC, directedToComply] =>
+        fw_result_variation_scope agentIsAEC directedToComply
+    | _ => false)
+theorem fw_result_variation_scope_truth_table_row_count : fw_result_variation_scope_truth_table.length = 4 := by simp [fw_result_variation_scope_truth_table, booleanAssignments_length]
+theorem fw_result_variation_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_result_variation_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_result_variation_scope_truth_table_true_count : booleanTrueCount fw_result_variation_scope_truth_table = 3 := by decide
+theorem fw_result_variation_scope_truth_table_false_count : booleanFalseCount fw_result_variation_scope_truth_table = 1 := by decide
+
+def fw_result_add_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [scope, authorisedRequester, satisfiedEligible, timelyRequest] =>
+        fw_result_add scope authorisedRequester satisfiedEligible timelyRequest
+    | _ => false)
+theorem fw_result_add_truth_table_row_count : fw_result_add_truth_table.length = 16 := by simp [fw_result_add_truth_table, booleanAssignments_length]
+theorem fw_result_add_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_result_add_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_result_add_truth_table_true_count : booleanTrueCount fw_result_add_truth_table = 1 := by decide
+theorem fw_result_add_truth_table_false_count : booleanFalseCount fw_result_add_truth_table = 15 := by decide
+
+def fw_result_remove_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [scope, authorisedRequester, satisfiedIneligible, timelyRequest] =>
+        fw_result_remove scope authorisedRequester satisfiedIneligible timelyRequest
+    | _ => false)
+theorem fw_result_remove_truth_table_row_count : fw_result_remove_truth_table.length = 16 := by simp [fw_result_remove_truth_table, booleanAssignments_length]
+theorem fw_result_remove_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_result_remove_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_result_remove_truth_table_true_count : booleanTrueCount fw_result_remove_truth_table = 1 := by decide
+theorem fw_result_remove_truth_table_false_count : booleanFalseCount fw_result_remove_truth_table = 15 := by decide
+
+def fw_result_former_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [scope, noLongerEmployed, authorisedRequester, timelyRequest] =>
+        fw_result_former scope noLongerEmployed authorisedRequester timelyRequest
+    | _ => false)
+theorem fw_result_former_truth_table_row_count : fw_result_former_truth_table.length = 16 := by simp [fw_result_former_truth_table, booleanAssignments_length]
+theorem fw_result_former_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_result_former_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_result_former_truth_table_true_count : booleanTrueCount fw_result_former_truth_table = 1 := by decide
+theorem fw_result_former_truth_table_false_count : booleanFalseCount fw_result_former_truth_table = 15 := by decide
+
+def fw_result_own_add_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agentIsAEC, timely, satisfiedEligible] =>
+        fw_result_own_add agentIsAEC timely satisfiedEligible
+    | _ => false)
+theorem fw_result_own_add_truth_table_row_count : fw_result_own_add_truth_table.length = 8 := by simp [fw_result_own_add_truth_table, booleanAssignments_length]
+theorem fw_result_own_add_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_result_own_add_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_result_own_add_truth_table_true_count : booleanTrueCount fw_result_own_add_truth_table = 1 := by decide
+theorem fw_result_own_add_truth_table_false_count : booleanFalseCount fw_result_own_add_truth_table = 7 := by decide
+
+def fw_result_own_remove_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [agentIsAEC, timely, satisfiedIneligible, noLongerEmployed] =>
+        fw_result_own_remove agentIsAEC timely satisfiedIneligible noLongerEmployed
+    | _ => false)
+theorem fw_result_own_remove_truth_table_row_count : fw_result_own_remove_truth_table.length = 16 := by simp [fw_result_own_remove_truth_table, booleanAssignments_length]
+theorem fw_result_own_remove_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_result_own_remove_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_result_own_remove_truth_table_true_count : booleanTrueCount fw_result_own_remove_truth_table = 3 := by decide
+theorem fw_result_own_remove_truth_table_false_count : booleanFalseCount fw_result_own_remove_truth_table = 13 := by decide
+
+def fw_result_paper_compliance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [formPrescribed, matchesForm, prescribedInformationIncluded] =>
+        fw_result_paper_compliance formPrescribed matchesForm prescribedInformationIncluded
+    | _ => false)
+theorem fw_result_paper_compliance_truth_table_row_count : fw_result_paper_compliance_truth_table.length = 8 := by simp [fw_result_paper_compliance_truth_table, booleanAssignments_length]
+theorem fw_result_paper_compliance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_result_paper_compliance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_result_paper_compliance_truth_table_true_count : booleanTrueCount fw_result_paper_compliance_truth_table = 3 := by decide
+theorem fw_result_paper_compliance_truth_table_false_count : booleanFalseCount fw_result_paper_compliance_truth_table = 5 := by decide
+
+def fw_result_paper_kind_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [electronicMethod, electronicPaper, paperPaper] =>
+        fw_result_paper_kind electronicMethod electronicPaper paperPaper
+    | _ => false)
+theorem fw_result_paper_kind_truth_table_row_count : fw_result_paper_kind_truth_table.length = 8 := by simp [fw_result_paper_kind_truth_table, booleanAssignments_length]
+theorem fw_result_paper_kind_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_result_paper_kind_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_result_paper_kind_truth_table_true_count : booleanTrueCount fw_result_paper_kind_truth_table = 4 := by decide
+theorem fw_result_paper_kind_truth_table_false_count : booleanFalseCount fw_result_paper_kind_truth_table = 4 := by decide
+
+def fw_result_vote_necessary_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [nameOnRoll] =>
+        fw_result_vote_necessary nameOnRoll
+    | _ => false)
+theorem fw_result_vote_necessary_truth_table_row_count : fw_result_vote_necessary_truth_table.length = 2 := by simp [fw_result_vote_necessary_truth_table, booleanAssignments_length]
+theorem fw_result_vote_necessary_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_result_vote_necessary_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_result_vote_necessary_truth_table_true_count : booleanTrueCount fw_result_vote_necessary_truth_table = 1 := by decide
+theorem fw_result_vote_necessary_truth_table_false_count : booleanFalseCount fw_result_vote_necessary_truth_table = 1 := by decide
+
+def fw_result_declare_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [asSoonAsPracticableAfterClose, written, declarationMade, eachApplicantInformed, employerInformed, fwcInformed] =>
+        fw_result_declare asSoonAsPracticableAfterClose written declarationMade eachApplicantInformed employerInformed fwcInformed
+    | _ => false)
+theorem fw_result_declare_truth_table_row_count : fw_result_declare_truth_table.length = 64 := by simp [fw_result_declare_truth_table, booleanAssignments_length]
+theorem fw_result_declare_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_result_declare_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_result_declare_truth_table_true_count : booleanTrueCount fw_result_declare_truth_table = 1 := by decide
+theorem fw_result_declare_truth_table_false_count : booleanFalseCount fw_result_declare_truth_table = 63 := by decide
+
+def fw_result_publish_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [asSoonAsPracticableAfterInformed, website, orOtherAppropriateMeans] =>
+        fw_result_publish asSoonAsPracticableAfterInformed website orOtherAppropriateMeans
+    | _ => false)
+theorem fw_result_publish_truth_table_row_count : fw_result_publish_truth_table.length = 8 := by simp [fw_result_publish_truth_table, booleanAssignments_length]
+theorem fw_result_publish_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_result_publish_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_result_publish_truth_table_true_count : booleanTrueCount fw_result_publish_truth_table = 3 := by decide
+theorem fw_result_publish_truth_table_false_count : booleanFalseCount fw_result_publish_truth_table = 5 := by decide
+
+def fw_result_aec_report_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agentIsAEC, complaintReceived, irregularityAware] =>
+        fw_result_aec_report agentIsAEC complaintReceived irregularityAware
+    | _ => false)
+theorem fw_result_aec_report_truth_table_row_count : fw_result_aec_report_truth_table.length = 8 := by simp [fw_result_aec_report_truth_table, booleanAssignments_length]
+theorem fw_result_aec_report_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_result_aec_report_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_result_aec_report_truth_table_true_count : booleanTrueCount fw_result_aec_report_truth_table = 3 := by decide
+theorem fw_result_aec_report_truth_table_false_count : booleanFalseCount fw_result_aec_report_truth_table = 5 := by decide
+
+def fw_result_other_report_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agentIsAEC, reporterComplaintReceived, reporterIrregularityAware] =>
+        fw_result_other_report agentIsAEC reporterComplaintReceived reporterIrregularityAware
+    | _ => false)
+theorem fw_result_other_report_truth_table_row_count : fw_result_other_report_truth_table.length = 8 := by simp [fw_result_other_report_truth_table, booleanAssignments_length]
+theorem fw_result_other_report_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_result_other_report_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_result_other_report_truth_table_true_count : booleanTrueCount fw_result_other_report_truth_table = 3 := by decide
+theorem fw_result_other_report_truth_table_false_count : booleanFalseCount fw_result_other_report_truth_table = 5 := by decide
+
+def fw_result_fwc_direction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agentIsAEC, fwcComplaintReceived, fwcIrregularityAware] =>
+        fw_result_fwc_direction agentIsAEC fwcComplaintReceived fwcIrregularityAware
+    | _ => false)
+theorem fw_result_fwc_direction_truth_table_row_count : fw_result_fwc_direction_truth_table.length = 8 := by simp [fw_result_fwc_direction_truth_table, booleanAssignments_length]
+theorem fw_result_fwc_direction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_result_fwc_direction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_result_fwc_direction_truth_table_true_count : booleanTrueCount fw_result_fwc_direction_truth_table = 3 := by decide
+theorem fw_result_fwc_direction_truth_table_false_count : booleanFalseCount fw_result_fwc_direction_truth_table = 5 := by decide
+
+def fw_result_report_regulations_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reportUnder2Or3, followsRegulations] =>
+        fw_result_report_regulations reportUnder2Or3 followsRegulations
+    | _ => false)
+theorem fw_result_report_regulations_truth_table_row_count : fw_result_report_regulations_truth_table.length = 4 := by simp [fw_result_report_regulations_truth_table, booleanAssignments_length]
+theorem fw_result_report_regulations_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_result_report_regulations_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_result_report_regulations_truth_table_true_count : booleanTrueCount fw_result_report_regulations_truth_table = 3 := by decide
+theorem fw_result_report_regulations_truth_table_false_count : booleanFalseCount fw_result_report_regulations_truth_table = 1 := by decide
+
+def fw_result_conduct_includes_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [compilingRoll] =>
+        fw_result_conduct_includes compilingRoll
+    | _ => false)
+theorem fw_result_conduct_includes_truth_table_row_count : fw_result_conduct_includes_truth_table.length = 2 := by simp [fw_result_conduct_includes_truth_table, booleanAssignments_length]
+theorem fw_result_conduct_includes_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_result_conduct_includes_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_result_conduct_includes_truth_table_true_count : booleanTrueCount fw_result_conduct_includes_truth_table = 1 := by decide
+theorem fw_result_conduct_includes_truth_table_false_count : booleanFalseCount fw_result_conduct_includes_truth_table = 1 := by decide
+
+def fw_result_irregularity_example_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actOrOmission, fullFreeRecordingHinderedOrAttempted] =>
+        fw_result_irregularity_example actOrOmission fullFreeRecordingHinderedOrAttempted
+    | _ => false)
+theorem fw_result_irregularity_example_truth_table_row_count : fw_result_irregularity_example_truth_table.length = 4 := by simp [fw_result_irregularity_example_truth_table, booleanAssignments_length]
+theorem fw_result_irregularity_example_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_result_irregularity_example_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_result_irregularity_example_truth_table_true_count : booleanTrueCount fw_result_irregularity_example_truth_table = 1 := by decide
+theorem fw_result_irregularity_example_truth_table_false_count : booleanFalseCount fw_result_irregularity_example_truth_table = 3 := by decide
+
+def fw_result_turnout_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [atLeastHalfOfRollVoted] =>
+        fw_result_turnout atLeastHalfOfRollVoted
+    | _ => false)
+theorem fw_result_turnout_truth_table_row_count : fw_result_turnout_truth_table.length = 2 := by simp [fw_result_turnout_truth_table, booleanAssignments_length]
+theorem fw_result_turnout_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_result_turnout_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_result_turnout_truth_table_true_count : booleanTrueCount fw_result_turnout_truth_table = 1 := by decide
+theorem fw_result_turnout_truth_table_false_count : booleanFalseCount fw_result_turnout_truth_table = 1 := by decide
+
+def fw_result_majority_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [moreThanHalfValidApprove] =>
+        fw_result_majority moreThanHalfValidApprove
+    | _ => false)
+theorem fw_result_majority_truth_table_row_count : fw_result_majority_truth_table.length = 2 := by simp [fw_result_majority_truth_table, booleanAssignments_length]
+theorem fw_result_majority_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_result_majority_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_result_majority_truth_table_true_count : booleanTrueCount fw_result_majority_truth_table = 1 := by decide
+theorem fw_result_majority_truth_table_false_count : booleanFalseCount fw_result_majority_truth_table = 1 := by decide
+
+def fw_result_authorised_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [subjectOfBallot, turnoutMet, majorityMet, commencedInPeriod] =>
+        fw_result_authorised subjectOfBallot turnoutMet majorityMet commencedInPeriod
+    | _ => false)
+theorem fw_result_authorised_truth_table_row_count : fw_result_authorised_truth_table.length = 16 := by simp [fw_result_authorised_truth_table, booleanAssignments_length]
+theorem fw_result_authorised_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_result_authorised_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_result_authorised_truth_table_true_count : booleanTrueCount fw_result_authorised_truth_table = 1 := by decide
+theorem fw_result_authorised_truth_table_false_count : booleanFalseCount fw_result_authorised_truth_table = 15 := by decide
+
+def fw_result_consecutive_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [particularDurationSpecified, consecutiveSpecified, firstOrSinglePeriod] =>
+        fw_result_consecutive particularDurationSpecified consecutiveSpecified firstOrSinglePeriod
+    | _ => false)
+theorem fw_result_consecutive_truth_table_row_count : fw_result_consecutive_truth_table.length = 8 := by simp [fw_result_consecutive_truth_table, booleanAssignments_length]
+theorem fw_result_consecutive_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_result_consecutive_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_result_consecutive_truth_table_true_count : booleanTrueCount fw_result_consecutive_truth_table = 7 := by decide
+theorem fw_result_consecutive_truth_table_false_count : booleanFalseCount fw_result_consecutive_truth_table = 1 := by decide
+
+def fw_result_extension_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [applicantApplied, notPreviouslyExtended, withinThirtyExtraDays] =>
+        fw_result_extension applicantApplied notPreviouslyExtended withinThirtyExtraDays
+    | _ => false)
+theorem fw_result_extension_truth_table_row_count : fw_result_extension_truth_table.length = 8 := by simp [fw_result_extension_truth_table, booleanAssignments_length]
+theorem fw_result_extension_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_result_extension_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_result_extension_truth_table_true_count : booleanTrueCount fw_result_extension_truth_table = 1 := by decide
+theorem fw_result_extension_truth_table_false_count : booleanFalseCount fw_result_extension_truth_table = 7 := by decide
+
+def fw_result_good_faith_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [declaredResultsPurportedToAuthorise, goodFaithOnResults, organisedOrEngaged, laterNotAuthorised, orderQuashedOrVariedOnAppealOrReviewAfter] =>
+        fw_result_good_faith declaredResultsPurportedToAuthorise goodFaithOnResults organisedOrEngaged laterNotAuthorised orderQuashedOrVariedOnAppealOrReviewAfter
+    | _ => false)
+theorem fw_result_good_faith_truth_table_row_count : fw_result_good_faith_truth_table.length = 32 := by simp [fw_result_good_faith_truth_table, booleanAssignments_length]
+theorem fw_result_good_faith_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_result_good_faith_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_result_good_faith_truth_table_true_count : booleanTrueCount fw_result_good_faith_truth_table = 3 := by decide
+theorem fw_result_good_faith_truth_table_false_count : booleanFalseCount fw_result_good_faith_truth_table = 29 := by decide
+
+def fw_result_immunity_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, stateTerritoryLaw, personalInjuryInvolved, intentionalOrRecklessDestructionOrDamage, unlawfulPropertyTakingKeepingUse] =>
+        fw_result_immunity sectionApplies stateTerritoryLaw personalInjuryInvolved intentionalOrRecklessDestructionOrDamage unlawfulPropertyTakingKeepingUse
+    | _ => false)
+theorem fw_result_immunity_truth_table_row_count : fw_result_immunity_truth_table.length = 32 := by simp [fw_result_immunity_truth_table, booleanAssignments_length]
+theorem fw_result_immunity_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_result_immunity_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_result_immunity_truth_table_true_count : booleanTrueCount fw_result_immunity_truth_table = 1 := by decide
+theorem fw_result_immunity_truth_table_false_count : booleanFalseCount fw_result_immunity_truth_table = 31 := by decide
+
+def fw_result_defamation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [defamationInCourseOfAction] =>
+        fw_result_defamation defamationInCourseOfAction
+    | _ => false)
+theorem fw_result_defamation_truth_table_row_count : fw_result_defamation_truth_table.length = 2 := by simp [fw_result_defamation_truth_table, booleanAssignments_length]
+theorem fw_result_defamation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_result_defamation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_result_defamation_truth_table_true_count : booleanTrueCount fw_result_defamation_truth_table = 1 := by decide
+theorem fw_result_defamation_truth_table_false_count : booleanFalseCount fw_result_defamation_truth_table = 1 := by decide
+
+def fw_result_technical_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [technicalBreach, listedSubject] =>
+        fw_result_technical technicalBreach listedSubject
+    | _ => false)
+theorem fw_result_technical_truth_table_row_count : fw_result_technical_truth_table.length = 4 := by simp [fw_result_technical_truth_table, booleanAssignments_length]
+theorem fw_result_technical_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_result_technical_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_result_technical_truth_table_true_count : booleanTrueCount fw_result_technical_truth_table = 1 := by decide
+theorem fw_result_technical_truth_table_false_count : booleanFalseCount fw_result_technical_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -145738,6 +145738,949 @@
       "excerpt_sha256": "5490128e5b17a35e0c972b667c36d7a35033244871086ea33c748d4d71b1fce3",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 451 Timetable for protected action ballot / subsection (2)"
+    },
+    {
+      "id": "fw_result_roll_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to an AEC agent or an agent directed to comply.",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "directedToComply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "agentIsAEC"
+          },
+          {
+            "var": "directedToComply"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "452",
+      "provision_key": "v3:76dfe3821c8cb8943567abeb7c235044dc0c6cb24b872e5ac213d9ae8bae0c55",
+      "extractor_version": 5,
+      "excerpt_sha256": "cf27fd1427464fa2e4e8f0345b57d68f50669ef44d571b54a69754904ec924cc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 452 Compilation of roll of voters / subsection (1)"
+    },
+    {
+      "id": "fw_result_compile",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An in-scope agent compiles the roll as soon as practicable after receiving the order.",
+      "boolean_inputs": [
+        "scope",
+        "asSoonAsPracticableAfterCopy",
+        "rollCompiled"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "scope"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "asSoonAsPracticableAfterCopy"
+              },
+              {
+                "var": "rollCompiled"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "452",
+      "provision_key": "v3:76dfe3821c8cb8943567abeb7c235044dc0c6cb24b872e5ac213d9ae8bae0c55",
+      "extractor_version": 5,
+      "excerpt_sha256": "cf27fd1427464fa2e4e8f0345b57d68f50669ef44d571b54a69754904ec924cc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 452 Compilation of roll of voters / subsection (2)"
+    },
+    {
+      "id": "fw_result_roll_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The agent may direct the employer, applicant or both in writing to provide group names and reasonably required roll information.",
+      "boolean_inputs": [
+        "written",
+        "employerOrApplicant",
+        "namesOfGroup",
+        "otherReasonablyRequired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "employerOrApplicant"
+          },
+          {
+            "var": "namesOfGroup"
+          },
+          {
+            "var": "otherReasonablyRequired"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "452",
+      "provision_key": "v3:76dfe3821c8cb8943567abeb7c235044dc0c6cb24b872e5ac213d9ae8bae0c55",
+      "extractor_version": 5,
+      "excerpt_sha256": "cf27fd1427464fa2e4e8f0345b57d68f50669ef44d571b54a69754904ec924cc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 452 Compilation of roll of voters / subsection (3)"
+    },
+    {
+      "id": "fw_result_eligibility",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Roll eligibility requires coverage, membership of a specified group and the specified representative link. This is a necessary condition.",
+      "boolean_inputs": [
+        "covered",
+        "groupMember",
+        "representedByApplicant",
+        "selfRepresentativeMemberApplicantOrganisation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "covered"
+          },
+          {
+            "var": "groupMember"
+          },
+          {
+            "or": [
+              {
+                "var": "representedByApplicant"
+              },
+              {
+                "var": "selfRepresentativeMemberApplicantOrganisation"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "453",
+      "provision_key": "v3:3e999f1796dfaab03eca639fed00c09c2da55fef12cf1145243157524f07ced8",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc7f7e789851eb1d8f88a12e71852a61fcc8a505324095ac33cabb4cccee4281",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 453 Who is eligible to be included on the roll of voters"
+    },
+    {
+      "id": "fw_result_variation_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 2–4 apply to the AEC or an agent directed to comply.",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "directedToComply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "agentIsAEC"
+          },
+          {
+            "var": "directedToComply"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "454",
+      "provision_key": "v3:cdc51e69e80e60950c77abfe344e2f7a9e80de15de5c5b4132e0850cd07057d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (1)"
+    },
+    {
+      "id": "fw_result_add",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An in-scope agent must add on a timely request by applicant, employee or employer if satisfied of eligibility.",
+      "boolean_inputs": [
+        "scope",
+        "authorisedRequester",
+        "satisfiedEligible",
+        "timelyRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "authorisedRequester"
+          },
+          {
+            "var": "satisfiedEligible"
+          },
+          {
+            "var": "timelyRequest"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "454",
+      "provision_key": "v3:cdc51e69e80e60950c77abfe344e2f7a9e80de15de5c5b4132e0850cd07057d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (2)"
+    },
+    {
+      "id": "fw_result_remove",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An in-scope agent must remove on a timely request by applicant, employee or employer if satisfied of ineligibility.",
+      "boolean_inputs": [
+        "scope",
+        "authorisedRequester",
+        "satisfiedIneligible",
+        "timelyRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "authorisedRequester"
+          },
+          {
+            "var": "satisfiedIneligible"
+          },
+          {
+            "var": "timelyRequest"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "454",
+      "provision_key": "v3:cdc51e69e80e60950c77abfe344e2f7a9e80de15de5c5b4132e0850cd07057d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (3)"
+    },
+    {
+      "id": "fw_result_former",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An in-scope agent must remove a former employee on a timely request by the applicant, former employee or former employer.",
+      "boolean_inputs": [
+        "scope",
+        "noLongerEmployed",
+        "authorisedRequester",
+        "timelyRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "noLongerEmployed"
+          },
+          {
+            "var": "authorisedRequester"
+          },
+          {
+            "var": "timelyRequest"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "454",
+      "provision_key": "v3:cdc51e69e80e60950c77abfe344e2f7a9e80de15de5c5b4132e0850cd07057d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (4)"
+    },
+    {
+      "id": "fw_result_own_add",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The AEC may add on its own initiative before the statutory deadline if satisfied of eligibility.",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "timely",
+        "satisfiedEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agentIsAEC"
+          },
+          {
+            "var": "timely"
+          },
+          {
+            "var": "satisfiedEligible"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "454",
+      "provision_key": "v3:cdc51e69e80e60950c77abfe344e2f7a9e80de15de5c5b4132e0850cd07057d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (5)"
+    },
+    {
+      "id": "fw_result_own_remove",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The AEC may remove on its own initiative by the deadline for ineligibility or cessation of employment.",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "timely",
+        "satisfiedIneligible",
+        "noLongerEmployed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agentIsAEC"
+          },
+          {
+            "var": "timely"
+          },
+          {
+            "or": [
+              {
+                "var": "satisfiedIneligible"
+              },
+              {
+                "var": "noLongerEmployed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "454",
+      "provision_key": "v3:cdc51e69e80e60950c77abfe344e2f7a9e80de15de5c5b4132e0850cd07057d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "1788cfd067a3ab2df7b83ee847f721a5ba215c2bd6e77e4f2fb89ec6a3898076",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 454 Variation of roll of voters / subsection (5)"
+    },
+    {
+      "id": "fw_result_paper_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ballot paper follows any prescribed form and includes prescribed information.",
+      "boolean_inputs": [
+        "formPrescribed",
+        "matchesForm",
+        "prescribedInformationIncluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "formPrescribed"
+                }
+              },
+              {
+                "var": "matchesForm"
+              }
+            ]
+          },
+          {
+            "var": "prescribedInformationIncluded"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "455",
+      "provision_key": "v3:43a03d36d26135e2afd73b2b3e83f7dfbd56d706268da603db3fbb149c4ab1b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "f4ce2ade89509a4cd8ed81fe02224d0d2bba5963e58870b199be344b3cd7d0d4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 455 Protected action ballot papers / subsection (1)"
+    },
+    {
+      "id": "fw_result_paper_kind",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Electronic methods use electronic ballot papers; other methods use paper ballot papers.",
+      "boolean_inputs": [
+        "electronicMethod",
+        "electronicPaper",
+        "paperPaper"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "electronicMethod"
+              },
+              {
+                "var": "electronicPaper"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "electronicMethod"
+                }
+              },
+              {
+                "var": "paperPaper"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "455",
+      "provision_key": "v3:43a03d36d26135e2afd73b2b3e83f7dfbd56d706268da603db3fbb149c4ab1b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "f4ce2ade89509a4cd8ed81fe02224d0d2bba5963e58870b199be344b3cd7d0d4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 455 Protected action ballot papers / subsection (2)"
+    },
+    {
+      "id": "fw_result_vote_necessary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employee may vote only if named on the roll. This is a necessary condition.",
+      "boolean_inputs": [
+        "nameOnRoll"
+      ],
+      "formula": {
+        "var": "nameOnRoll"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "456",
+      "provision_key": "v3:4d3d14708899cdba726d396e4ba81ac00cd40dac0d304b8cfd8b737ab624dc59",
+      "extractor_version": 5,
+      "excerpt_sha256": "ea65bdab4ab65541ec4ef85899b291ba54b9f9af31cca8106c999dfd894dc908",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 456 Who may vote in protected action ballot"
+    },
+    {
+      "id": "fw_result_declare",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The agent promptly declares and communicates results in writing after voting closes.",
+      "boolean_inputs": [
+        "asSoonAsPracticableAfterClose",
+        "written",
+        "declarationMade",
+        "eachApplicantInformed",
+        "employerInformed",
+        "fwcInformed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asSoonAsPracticableAfterClose"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "declarationMade"
+          },
+          {
+            "var": "eachApplicantInformed"
+          },
+          {
+            "var": "employerInformed"
+          },
+          {
+            "var": "fwcInformed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "457",
+      "provision_key": "v3:588918f2238fd454298b7a013c67b5c6bec1326935d4c192a5180be4d265646d",
+      "extractor_version": 5,
+      "excerpt_sha256": "12ae34f17217c3cb886ceb34792245eba6960d20cf9a8421fbe775b3ace888ab",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 457 Results of protected action ballot / subsection (1)"
+    },
+    {
+      "id": "fw_result_publish",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC publishes promptly after being informed, on its website or by other means it considers appropriate.",
+      "boolean_inputs": [
+        "asSoonAsPracticableAfterInformed",
+        "website",
+        "orOtherAppropriateMeans"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asSoonAsPracticableAfterInformed"
+          },
+          {
+            "or": [
+              {
+                "var": "website"
+              },
+              {
+                "var": "orOtherAppropriateMeans"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "457",
+      "provision_key": "v3:588918f2238fd454298b7a013c67b5c6bec1326935d4c192a5180be4d265646d",
+      "extractor_version": 5,
+      "excerpt_sha256": "12ae34f17217c3cb886ceb34792245eba6960d20cf9a8421fbe775b3ace888ab",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 457 Results of protected action ballot / subsection (2)"
+    },
+    {
+      "id": "fw_result_aec_report",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "AEC receipt of a complaint or awareness of an irregularity triggers a written report to the FWC.",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "complaintReceived",
+        "irregularityAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agentIsAEC"
+          },
+          {
+            "or": [
+              {
+                "var": "complaintReceived"
+              },
+              {
+                "var": "irregularityAware"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "458",
+      "provision_key": "v3:83c684647ec015c42d7b4f66c1f9b081c04c8aed451fe85a16eba4daae99a2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (1)"
+    },
+    {
+      "id": "fw_result_other_report",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a non-AEC agent, a complaint or irregularity known to the agent or advisor triggers that person’s report to the FWC.",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "reporterComplaintReceived",
+        "reporterIrregularityAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "agentIsAEC"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "reporterComplaintReceived"
+              },
+              {
+                "var": "reporterIrregularityAware"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "458",
+      "provision_key": "v3:83c684647ec015c42d7b4f66c1f9b081c04c8aed451fe85a16eba4daae99a2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (2)"
+    },
+    {
+      "id": "fw_result_fwc_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a non-AEC agent, FWC receipt of a complaint or awareness of an irregularity triggers a written direction to the agent or advisor or both.",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "fwcComplaintReceived",
+        "fwcIrregularityAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "agentIsAEC"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "fwcComplaintReceived"
+              },
+              {
+                "var": "fwcIrregularityAware"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "458",
+      "provision_key": "v3:83c684647ec015c42d7b4f66c1f9b081c04c8aed451fe85a16eba4daae99a2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (3)"
+    },
+    {
+      "id": "fw_result_report_regulations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A report under subsection 2 or 3 must follow the regulations.",
+      "boolean_inputs": [
+        "reportUnder2Or3",
+        "followsRegulations"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "reportUnder2Or3"
+            }
+          },
+          {
+            "var": "followsRegulations"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "458",
+      "provision_key": "v3:83c684647ec015c42d7b4f66c1f9b081c04c8aed451fe85a16eba4daae99a2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (4)"
+    },
+    {
+      "id": "fw_result_conduct_includes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct includes compiling the roll and is not limited to it.",
+      "boolean_inputs": [
+        "compilingRoll"
+      ],
+      "formula": {
+        "var": "compilingRoll"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "458",
+      "provision_key": "v3:83c684647ec015c42d7b4f66c1f9b081c04c8aed451fe85a16eba4daae99a2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (5)"
+    },
+    {
+      "id": "fw_result_irregularity_example",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An act or omission preventing or hindering, or attempting to prevent or hinder, full and free recording by entitled voters only is an included irregularity.",
+      "boolean_inputs": [
+        "actOrOmission",
+        "fullFreeRecordingHinderedOrAttempted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actOrOmission"
+          },
+          {
+            "var": "fullFreeRecordingHinderedOrAttempted"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "458",
+      "provision_key": "v3:83c684647ec015c42d7b4f66c1f9b081c04c8aed451fe85a16eba4daae99a2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc6f1ea44e3717d633b65114c13dc476d29e7ca82252f2830b1f43f27aca88cc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision C — Conduct of protected action ballot / section 458 Report about conduct of protected action ballot / subsection (6)"
+    },
+    {
+      "id": "fw_result_turnout",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At least 50 percent of employees on the roll must vote.",
+      "boolean_inputs": [
+        "atLeastHalfOfRollVoted"
+      ],
+      "formula": {
+        "var": "atLeastHalfOfRollVoted"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "459",
+      "provision_key": "v3:2669867b98c8d6a998e95019e500165814a1c2337ad828f2c266551b7de92518",
+      "extractor_version": 5,
+      "excerpt_sha256": "b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 459 Circumstances in which industrial action is authorised by protected action ballot / subsection (1)"
+    },
+    {
+      "id": "fw_result_majority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "More than 50 percent of valid votes must approve.",
+      "boolean_inputs": [
+        "moreThanHalfValidApprove"
+      ],
+      "formula": {
+        "var": "moreThanHalfValidApprove"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "459",
+      "provision_key": "v3:2669867b98c8d6a998e95019e500165814a1c2337ad828f2c266551b7de92518",
+      "extractor_version": 5,
+      "excerpt_sha256": "b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 459 Circumstances in which industrial action is authorised by protected action ballot / subsection (1)"
+    },
+    {
+      "id": "fw_result_authorised",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Action must be the subject of the ballot, meet turnout and valid-vote approval thresholds, and commence in the applicable period.",
+      "boolean_inputs": [
+        "subjectOfBallot",
+        "turnoutMet",
+        "majorityMet",
+        "commencedInPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subjectOfBallot"
+          },
+          {
+            "var": "turnoutMet"
+          },
+          {
+            "var": "majorityMet"
+          },
+          {
+            "var": "commencedInPeriod"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "459",
+      "provision_key": "v3:2669867b98c8d6a998e95019e500165814a1c2337ad828f2c266551b7de92518",
+      "extractor_version": 5,
+      "excerpt_sha256": "b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 459 Circumstances in which industrial action is authorised by protected action ballot / subsection (1)"
+    },
+    {
+      "id": "fw_result_consecutive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where a particular duration is specified without consecutive periods, only the first period in a series is covered.",
+      "boolean_inputs": [
+        "particularDurationSpecified",
+        "consecutiveSpecified",
+        "firstOrSinglePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "particularDurationSpecified"
+            }
+          },
+          {
+            "var": "consecutiveSpecified"
+          },
+          {
+            "var": "firstOrSinglePeriod"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "459",
+      "provision_key": "v3:2669867b98c8d6a998e95019e500165814a1c2337ad828f2c266551b7de92518",
+      "extractor_version": 5,
+      "excerpt_sha256": "b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 459 Circumstances in which industrial action is authorised by protected action ballot / subsection (2)"
+    },
+    {
+      "id": "fw_result_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC may extend once by up to 30 days on application by an applicant for the order.",
+      "boolean_inputs": [
+        "applicantApplied",
+        "notPreviouslyExtended",
+        "withinThirtyExtraDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicantApplied"
+          },
+          {
+            "var": "notPreviouslyExtended"
+          },
+          {
+            "var": "withinThirtyExtraDays"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "459",
+      "provision_key": "v3:2669867b98c8d6a998e95019e500165814a1c2337ad828f2c266551b7de92518",
+      "extractor_version": 5,
+      "excerpt_sha256": "b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 459 Circumstances in which industrial action is authorised by protected action ballot / subsection (3)"
+    },
+    {
+      "id": "fw_result_good_faith",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies on good-faith reliance on declared results and later non-authorisation or subsequent quashing or variation on appeal or review.",
+      "boolean_inputs": [
+        "declaredResultsPurportedToAuthorise",
+        "goodFaithOnResults",
+        "organisedOrEngaged",
+        "laterNotAuthorised",
+        "orderQuashedOrVariedOnAppealOrReviewAfter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaredResultsPurportedToAuthorise"
+          },
+          {
+            "var": "goodFaithOnResults"
+          },
+          {
+            "var": "organisedOrEngaged"
+          },
+          {
+            "or": [
+              {
+                "var": "laterNotAuthorised"
+              },
+              {
+                "var": "orderQuashedOrVariedOnAppealOrReviewAfter"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "460",
+      "provision_key": "v3:45f882201efff544fe126bf6ce8c8fa605db78d8b99bdbe4804e69e1b80d1404",
+      "extractor_version": 5,
+      "excerpt_sha256": "633245ad6e6ae32e275acdfe220bdeb7b5b590d6cd1f3e86da3c076a9cd213e9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 460 Immunity for persons who act in good faith on protected action ballot results / subsection (1)"
+    },
+    {
+      "id": "fw_result_immunity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The State or Territory action bar is subject to the listed actual-involvement exclusions.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "stateTerritoryLaw",
+        "personalInjuryInvolved",
+        "intentionalOrRecklessDestructionOrDamage",
+        "unlawfulPropertyTakingKeepingUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "stateTerritoryLaw"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "personalInjuryInvolved"
+                },
+                {
+                  "var": "intentionalOrRecklessDestructionOrDamage"
+                },
+                {
+                  "var": "unlawfulPropertyTakingKeepingUse"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "460",
+      "provision_key": "v3:45f882201efff544fe126bf6ce8c8fa605db78d8b99bdbe4804e69e1b80d1404",
+      "extractor_version": 5,
+      "excerpt_sha256": "633245ad6e6ae32e275acdfe220bdeb7b5b590d6cd1f3e86da3c076a9cd213e9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 460 Immunity for persons who act in good faith on protected action ballot results / subsection (2)"
+    },
+    {
+      "id": "fw_result_defamation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not prevent a defamation action concerning conduct in the course of industrial action.",
+      "boolean_inputs": [
+        "defamationInCourseOfAction"
+      ],
+      "formula": {
+        "var": "defamationInCourseOfAction"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "460",
+      "provision_key": "v3:45f882201efff544fe126bf6ce8c8fa605db78d8b99bdbe4804e69e1b80d1404",
+      "extractor_version": 5,
+      "excerpt_sha256": "633245ad6e6ae32e275acdfe220bdeb7b5b590d6cd1f3e86da3c076a9cd213e9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 460 Immunity for persons who act in good faith on protected action ballot results / subsection (3)"
+    },
+    {
+      "id": "fw_result_technical",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A technical breach of the Division does not affect validity of the specified orders, decisions, ballot, conduct or result declaration.",
+      "boolean_inputs": [
+        "technicalBreach",
+        "listedSubject"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "technicalBreach"
+          },
+          {
+            "var": "listedSubject"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "461",
+      "provision_key": "v3:d1a3838c545fb64c3ffaf0d641914da93187c573e146cd00ee798ae8ed4f9925",
+      "extractor_version": 5,
+      "excerpt_sha256": "457510933ef52319b00b520d1ae8e4b1f97a4305df894946be4b17e8cc25185f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 461 Validity of protected action ballot etc. not affected by technical breaches"
     }
   ]
 }

@@ -1,0 +1,94 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "457",
+  "provision_key": "v3:588918f2238fd454298b7a013c67b5c6bec1326935d4c192a5180be4d265646d",
+  "provision_sha256": "12ae34f17217c3cb886ceb34792245eba6960d20cf9a8421fbe775b3ace888ab",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "457(1)": {
+      "start": 39,
+      "end": 402,
+      "sha256": "42041dd0005a669765193f407fbe14300101f1d6a685a94d2766850b8e8f1906"
+    },
+    "457(2)": {
+      "start": 403,
+      "end": 597,
+      "sha256": "24edf3e4c64bad71ee970176ce0afa2877bdd4f4fc04efec2e0a8358ed278092"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_result_declare",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "asSoonAsPracticableAfterClose",
+        "written",
+        "declarationMade",
+        "eachApplicantInformed",
+        "employerInformed",
+        "fwcInformed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asSoonAsPracticableAfterClose"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "declarationMade"
+          },
+          {
+            "var": "eachApplicantInformed"
+          },
+          {
+            "var": "employerInformed"
+          },
+          {
+            "var": "fwcInformed"
+          }
+        ]
+      },
+      "review_note": "The agent promptly declares and communicates results in writing after voting closes.",
+      "passage_ids": [
+        "457(1)"
+      ]
+    },
+    {
+      "id": "fw_result_publish",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "asSoonAsPracticableAfterInformed",
+        "website",
+        "orOtherAppropriateMeans"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asSoonAsPracticableAfterInformed"
+          },
+          {
+            "or": [
+              {
+                "var": "website"
+              },
+              {
+                "var": "orOtherAppropriateMeans"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The FWC publishes promptly after being informed, on its website or by other means it considers appropriate.",
+      "passage_ids": [
+        "457(2)"
+      ]
+    }
+  ]
+}

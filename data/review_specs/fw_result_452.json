@@ -1,0 +1,116 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "452",
+  "provision_key": "v3:76dfe3821c8cb8943567abeb7c235044dc0c6cb24b872e5ac213d9ae8bae0c55",
+  "provision_sha256": "cf27fd1427464fa2e4e8f0345b57d68f50669ef44d571b54a69754904ec924cc",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "452(1)": {
+      "start": 34,
+      "end": 421,
+      "sha256": "5ea32efda4517e0b0e078a646bdf97a332cd70cf557183aaa1669de11aabf9bb"
+    },
+    "452(2)": {
+      "start": 422,
+      "end": 608,
+      "sha256": "b198fb4087e36c9dedfebb2485654003e0b72f4d51ab2138374c062c22bb8072"
+    },
+    "452(3)": {
+      "start": 609,
+      "end": 1112,
+      "sha256": "d7ef6836975caefa3fdc0328007ec0ac86d5fffdeb9957b87b8cfc650c7c81d8"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_result_roll_scope",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "agentIsAEC",
+        "directedToComply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "agentIsAEC"
+          },
+          {
+            "var": "directedToComply"
+          }
+        ]
+      },
+      "review_note": "The section applies to an AEC agent or an agent directed to comply.",
+      "passage_ids": [
+        "452(1)"
+      ]
+    },
+    {
+      "id": "fw_result_compile",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "scope",
+        "asSoonAsPracticableAfterCopy",
+        "rollCompiled"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "scope"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "asSoonAsPracticableAfterCopy"
+              },
+              {
+                "var": "rollCompiled"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An in-scope agent compiles the roll as soon as practicable after receiving the order.",
+      "passage_ids": [
+        "452(2)"
+      ]
+    },
+    {
+      "id": "fw_result_roll_request",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "written",
+        "employerOrApplicant",
+        "namesOfGroup",
+        "otherReasonablyRequired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "employerOrApplicant"
+          },
+          {
+            "var": "namesOfGroup"
+          },
+          {
+            "var": "otherReasonablyRequired"
+          }
+        ]
+      },
+      "review_note": "The agent may direct the employer, applicant or both in writing to provide group names and reasonably required roll information.",
+      "passage_ids": [
+        "452(3)"
+      ]
+    }
+  ]
+}

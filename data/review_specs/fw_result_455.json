@@ -1,0 +1,97 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "455",
+  "provision_key": "v3:43a03d36d26135e2afd73b2b3e83f7dfbd56d706268da603db3fbb149c4ab1b9",
+  "provision_sha256": "f4ce2ade89509a4cd8ed81fe02224d0d2bba5963e58870b199be344b3cd7d0d4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "455(1)": {
+      "start": 35,
+      "end": 220,
+      "sha256": "61a268bcdce3f606cf3970ee35e026fcc4e89259bccd23a985b7c71392ec72e0"
+    },
+    "455(2)": {
+      "start": 221,
+      "end": 398,
+      "sha256": "527e936f2f9f8584b9e38e2fc87878f76c67bfeb4d2939ab655a4575a9f7577d"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_result_paper_compliance",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "formPrescribed",
+        "matchesForm",
+        "prescribedInformationIncluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "formPrescribed"
+                }
+              },
+              {
+                "var": "matchesForm"
+              }
+            ]
+          },
+          {
+            "var": "prescribedInformationIncluded"
+          }
+        ]
+      },
+      "review_note": "The ballot paper follows any prescribed form and includes prescribed information.",
+      "passage_ids": [
+        "455(1)"
+      ]
+    },
+    {
+      "id": "fw_result_paper_kind",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "electronicMethod",
+        "electronicPaper",
+        "paperPaper"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "electronicMethod"
+              },
+              {
+                "var": "electronicPaper"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "electronicMethod"
+                }
+              },
+              {
+                "var": "paperPaper"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Electronic methods use electronic ballot papers; other methods use paper ballot papers.",
+      "passage_ids": [
+        "455(2)"
+      ]
+    }
+  ]
+}

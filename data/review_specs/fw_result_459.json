@@ -1,0 +1,146 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "459",
+  "provision_key": "v3:2669867b98c8d6a998e95019e500165814a1c2337ad828f2c266551b7de92518",
+  "provision_sha256": "b89bb3ce7516cecf78c6d9b4ab166e26a0864ad19162ce576556d672761de679",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "459(1)": {
+      "start": 86,
+      "end": 842,
+      "sha256": "377d15b0336e911db822faf52fccff694cc3af6655711f8c0aae61484cd90008"
+    },
+    "459(2)": {
+      "start": 843,
+      "end": 1342,
+      "sha256": "059eef04b26925f72dedabab956b1756edc71aec29fd97c35eed5f39a3a49f8f"
+    },
+    "459(3)": {
+      "start": 1343,
+      "end": 1602,
+      "sha256": "442c1d34034cc8150c3fea52cfbc7ab2eb961b56d7a2255e1c46045ba1f41467"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_result_turnout",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "atLeastHalfOfRollVoted"
+      ],
+      "formula": {
+        "var": "atLeastHalfOfRollVoted"
+      },
+      "review_note": "At least 50 percent of employees on the roll must vote.",
+      "passage_ids": [
+        "459(1)"
+      ]
+    },
+    {
+      "id": "fw_result_majority",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "moreThanHalfValidApprove"
+      ],
+      "formula": {
+        "var": "moreThanHalfValidApprove"
+      },
+      "review_note": "More than 50 percent of valid votes must approve.",
+      "passage_ids": [
+        "459(1)"
+      ]
+    },
+    {
+      "id": "fw_result_authorised",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "subjectOfBallot",
+        "turnoutMet",
+        "majorityMet",
+        "commencedInPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subjectOfBallot"
+          },
+          {
+            "var": "turnoutMet"
+          },
+          {
+            "var": "majorityMet"
+          },
+          {
+            "var": "commencedInPeriod"
+          }
+        ]
+      },
+      "review_note": "Action must be the subject of the ballot, meet turnout and valid-vote approval thresholds, and commence in the applicable period.",
+      "passage_ids": [
+        "459(1)"
+      ]
+    },
+    {
+      "id": "fw_result_consecutive",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "particularDurationSpecified",
+        "consecutiveSpecified",
+        "firstOrSinglePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "particularDurationSpecified"
+            }
+          },
+          {
+            "var": "consecutiveSpecified"
+          },
+          {
+            "var": "firstOrSinglePeriod"
+          }
+        ]
+      },
+      "review_note": "Where a particular duration is specified without consecutive periods, only the first period in a series is covered.",
+      "passage_ids": [
+        "459(2)"
+      ]
+    },
+    {
+      "id": "fw_result_extension",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "applicantApplied",
+        "notPreviouslyExtended",
+        "withinThirtyExtraDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicantApplied"
+          },
+          {
+            "var": "notPreviouslyExtended"
+          },
+          {
+            "var": "withinThirtyExtraDays"
+          }
+        ]
+      },
+      "review_note": "The FWC may extend once by up to 30 days on application by an applicant for the order.",
+      "passage_ids": [
+        "459(3)"
+      ]
+    }
+  ]
+}

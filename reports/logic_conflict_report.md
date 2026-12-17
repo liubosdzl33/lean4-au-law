@@ -4306,3 +4306,11 @@ seven-working-day cap, conference closing-date boundary and variation routes.
 The local section 443 draft confused a notice period with the ballot period.
 The section 448A draft omitted the inclusive closing date. These are draft
 interpretation differences and do not establish a statutory conflict.
+
+## Fair Work ballot results
+
+The [results model](../docs/FAIR_WORK_BALLOT_RESULTS.md) checks inclusive
+turnout and strict valid-vote approval thresholds, the declaration-date
+window and the extension limit. A tie defeats the ordinary claim-action
+screen. The section 459 draft omitted the period and valid-vote distinction.
+These checks concern the encoded conditions on supplied counts.

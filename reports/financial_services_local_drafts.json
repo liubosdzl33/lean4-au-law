@@ -43,6 +43,26 @@
       "review_note": "The draft describes misleading as a default unless proven otherwise. The presumption applies to testimonial categories in proceedings and subsection (1B) rejects an onus of proving non-misleading conduct. The reviewed screen also distinguishes the listed categories and document exceptions."
     },
     {
+      "provision": "12DC",
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "version_id": "C2026C00504",
+      "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+      "provision_key": "v3:c820361359d86978ecec9eb7101751ec89ea89680dac52e1ec1d9b2175284717",
+      "excerpt_sha256": "8eb1256b866787ac62439249356f1d52d614d1c1745de319578be9a71d4d07f8",
+      "excerpt_truncated": false,
+      "excerpt_chars": 2786,
+      "source_section_chars": 2786,
+      "prompt_tokens": 963,
+      "prompt_cached_tokens": null,
+      "generated_tokens": 193,
+      "elapsed_ms": 2386.81,
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Australian Securities and Investments Commission Act 2001, C2026C00504, section 12DC\"],\n  \"conditions\": [\"representation about sponsorship, approval, or affiliation\", \"false or misleading info on land interest, price, location, etc.\"],\n  \"consequence\": [\"offence under section 12GB\", \"strict liability for subsection (1A)\"],\n  \"exceptions_or_limits\": [\"applies whether or not representation is made before or after land interest exists\", \"does not preclude other provisions in Subdivision D\"],\n  \"unresolved_terms\": [\"'undue harassment or coercion' not defined\"],\n  \"lean_model_sketch\": \"Section 12DC prohibits false or misleading representations about financial products involving land interests. It defines 'interest' broadly and outlines strict liability for non-compliance, but does not specify enforcement mechanisms or sanctions.\"\n}",
+      "provision_sha256": "8eb1256b866787ac62439249356f1d52d614d1c1745de319578be9a71d4d07f8",
+      "spec_sha256": "f012e63cf3e91e61129d67d4d32727ef61f8e06c5c0bb17252029966b7629127",
+      "review_note": "The draft identifies land-related representations and timing. The reviewed model also separates the subsection (2A) conduct and the three forms of land interest."
+    },
+    {
       "provision": "12DD",
       "source_key": "australian-securities-and-investments-commission-act-2001",
       "version_id": "C2026C00504",
@@ -61,6 +81,26 @@
       "provision_sha256": "c0ca7c358b563937ef1e79728219a029db601deb303b1ca7e3ec548dd1fb8951",
       "spec_sha256": "c1f3ea853415a252a38ea71c526dee8ebd71cb3206dfebf3113300bbe9c2c30d",
       "review_note": "The draft identifies the cash-price requirement and securities exclusion. The reviewed screen retains the trade and financial-services context."
+    },
+    {
+      "provision": "12DE",
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "version_id": "C2026C00504",
+      "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+      "provision_key": "v3:ebb8f1f0c0cf1b59d0ce895643a9386068c779978363ae57e0f20fb9013262c8",
+      "excerpt_sha256": "14e5593b94bba58183114498ffeb70137a33424c9e17b37958589289b1c40bfd",
+      "excerpt_truncated": true,
+      "excerpt_chars": 3000,
+      "source_section_chars": 3308,
+      "prompt_tokens": 1048,
+      "prompt_cached_tokens": null,
+      "generated_tokens": 179,
+      "elapsed_ms": 2090.99,
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Australian Securities and Investments Commission Act 2001, section 12DE\"],\n  \"conditions\": [\"offers rebate, gift, prize or other free item in trade or commerce\", \"intends not to provide it, or fails to provide it within a reasonable time\"],\n  \"consequence\": [\"failure to comply is an offence under section 12GB\"],\n  \"exceptions_or_limits\": [\"failure due to another person's act or beyond control with due diligence\", \"replacement offer accepted by recipient\"],\n  \"unresolved_terms\": [\"'reasonable time' not defined\", \"'due diligence' not defined\"],\n  \"lean_model_sketch\": \"The section criminalizes deceptive offers of rebates, gifts, etc., in financial services or land-related products, where intent to not deliver or failure to deliver within time occurs, with strict liability.\"\n}",
+      "provision_sha256": "0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f",
+      "spec_sha256": "ee4a5c66250e54100faf1e431363a58242161efa2bc822cbc6b5b954cd59bda1",
+      "review_note": "The draft compresses intent and failure into one condition. The reviewed model separates the time-of-offer intent, specified or reasonable deadline, and the two exceptions. The draft saw a truncated prefix."
     },
     {
       "provision": "12DF",

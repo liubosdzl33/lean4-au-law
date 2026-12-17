@@ -4950,3 +4950,11 @@ misleading conduct. The document exception excludes the effective screen.
 The [local draft](financial_services_local_drafts.json) overstates the
 presumption and received a truncated source prefix. The reviewed model uses
 the full pinned provision.
+
+Sections 12DC and 12DE extend the [financial-services checks](financial_services_conduct_checks.json).
+Section 12DC separates land-related representations from the subsection (2A)
+conduct screen. Section 12DE separates intent when offering an item from
+failure to provide it within the applicable time. The three new interaction
+checks show raw overlap with the subsection (2A) exceptions, disjointness
+after applying them, and possible overlap with the independent intent screen.
+These are properties of the supplied classifications.

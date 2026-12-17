@@ -1,0 +1,144 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DC",
+  "provision_key": "v3:c820361359d86978ecec9eb7101751ec89ea89680dac52e1ec1d9b2175284717",
+  "provision_sha256": "8eb1256b866787ac62439249356f1d52d614d1c1745de319578be9a71d4d07f8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DC": {
+      "start": 0,
+      "end": 2786,
+      "sha256": "8eb1256b866787ac62439249356f1d52d614d1c1745de319578be9a71d4d07f8"
+    },
+    "12DC(1)": {
+      "start": 106,
+      "end": 924,
+      "sha256": "fdc3a922dc0622568c97eb89a9dbcc4ea29280132c6a67e85b7078765ccdaf3b"
+    },
+    "12DC(1AA)": {
+      "start": 925,
+      "end": 1078,
+      "sha256": "996cc1b4cdd1bbc024327753cfe97f2aaf58e17cd1d6d4ec6bb46bed3640f0af"
+    },
+    "12DC(1A)": {
+      "start": 1079,
+      "end": 1265,
+      "sha256": "a92b167c0d44569e2df2fec0106805627f86d84a86ec3969fcfcc2b16b72fd01"
+    },
+    "12DC(2A)": {
+      "start": 1266,
+      "end": 1667,
+      "sha256": "638724f3deefb3ed82e25c0d1c03fe7434dfa2da271fec2e03a37013364c40a0"
+    },
+    "12DC(2B)": {
+      "start": 1668,
+      "end": 1855,
+      "sha256": "1e1fd438b0fea9541378b68566ab17850e2979f23a4209f702387dfc3c9beb9a"
+    },
+    "12DC(2C)": {
+      "start": 1856,
+      "end": 2100,
+      "sha256": "597e31ea6db061c3ac23545d4680c936e236ce677712314ae54bb4d68f39c9f9"
+    },
+    "12DC(2D)": {
+      "start": 2101,
+      "end": 2344,
+      "sha256": "9fddf8627bc3d8dc62b7ca3c99dad9eb5bf07b3803418e8c1e5d3158e84d771f"
+    },
+    "12DC(3)": {
+      "start": 2345,
+      "end": 2786,
+      "sha256": "75e7a963d93b57807a50ccb7f24f9dc6b56b090b084432025618a1e3b610b1e1"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dc_representation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "productConnection",
+        "falseAffiliation",
+        "falseListedLandRepresentation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "productConnection"
+          },
+          {
+            "or": [
+              {
+                "var": "falseAffiliation"
+              },
+              {
+                "var": "falseListedLandRepresentation"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers a claimed sponsorship, approval or affiliation not held, or a false or misleading representation about the listed land matters, in the specified financial-product context.",
+      "passage_ids": [
+        "12DC(1)"
+      ]
+    },
+    {
+      "id": "asic_12dc_force",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "forceHarassmentOrCoercion",
+        "supplyOrPaymentConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "forceHarassmentOrCoercion"
+          },
+          {
+            "var": "supplyOrPaymentConnection"
+          }
+        ]
+      },
+      "review_note": "Subsection (2A) concerns physical force or undue harassment or coercion connected with supply, possible supply or payment for the specified land-interest financial product.",
+      "passage_ids": [
+        "12DC(2A)"
+      ]
+    },
+    {
+      "id": "asic_12dc_interest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "legalEquitableInterest",
+        "shareBasedOccupancy",
+        "landRightPowerPrivilege"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "legalEquitableInterest"
+          },
+          {
+            "var": "shareBasedOccupancy"
+          },
+          {
+            "var": "landRightPowerPrivilege"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) includes legal or equitable estates or interests, specified share-based occupancy rights, and rights, powers or privileges over or connected with land.",
+      "passage_ids": [
+        "12DC(3)"
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 # Financial services conduct
 
 The [Lean model](../LeanAuLaw/Commonwealth/FinancialServicesConduct.lean)
-covers selected conduct screens in sections 12DA, 12DB, 12DD, 12DF and 12DG of the
+covers selected conduct screens in sections 12DA–12DG of the
 [Australian Securities and Investments Commission Act 2001](https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub).
 The [review specifications](../data/review_specs/) and passage index bind
-thirteen Boolean rules to compilation C2026C00504.
+twenty Boolean rules to compilation C2026C00504.
 
 ## Scope
 
@@ -30,9 +30,27 @@ paragraphs (a)–(j). The caller classifies the representation. The
 contractual-right inputs establish equivalence and the written-law right.
 The `other` kind remains outside the listed categories.
 
+Section 12DC covers claims of unheld sponsorship, approval or affiliation,
+and false or misleading representations about listed land matters.
+The financial product must consist of or include an interest in land.
+The caller classifies legal or equitable interests, qualifying share-based
+occupancy rights, and rights, powers or privileges connected with land.
+The separate subsection (2A) screen covers force, undue harassment or
+coercion in the specified supply or payment connection. Timing before or
+after the product includes the interest does not exclude these provisions.
+
 Section 12DD screens part-price representations where the cash price is
 omitted. Supply or promotion means the financial-services context in
 subsection (1). Chapter 6 securities dealings are excluded.
+
+Section 12DE separates intent at the time of an offer from failure to
+provide the item as offered. Failure is assessed against the specified
+time or, when none is specified, a reasonable time after the offer.
+The subsection (2B) exception requires an act or omission of another
+person or another cause beyond control, reasonable precautions and due
+diligence. Subsection (2C) requires an offered
+replacement and agreement to receive it. These exceptions apply to
+subsection (2A). The model leaves the separate subsection (1) screen intact.
 
 Section 12DF requires a listed aspect of financial services and conduct
 liable to mislead the public. The supplied classification covers nature,
@@ -53,10 +71,10 @@ Strict-liability notes and external offence provisions require separate
 assessment.
 
 The [local draft snapshot](../reports/financial_services_local_drafts.json)
-records five Qwen proposals, their source hashes, token counts and elapsed
-times. The section 12DB draft received a 3,000-character prefix of the
-3,334-character provision. Its source hash and prefix hash are recorded
-separately. Review notes identify omissions and compressed conditions. The
+records seven Qwen proposals, their source hashes, token counts and elapsed
+times. The section 12DB and 12DE drafts received 3,000-character prefixes
+of longer provisions. Source and prefix hashes are recorded separately.
+Review notes identify omissions and compressed conditions. The
 proposals were compared with the source before the rules were imported.
 
 ## Checks
@@ -70,7 +88,7 @@ python3 tools/check_rule_conflicts.py --check
 ```
 
 The [finite checks](../reports/financial_services_conduct_checks.json)
-exercise 1,248 assignments. Seven configured interactions in the
+exercise 2,112 assignments. Ten configured interactions in the
 [conflict report](../reports/rule_conflict_checks.json) distinguish raw
 overlap, effective exclusions and a prosecution defence. These checks
 establish properties of the supplied encodings.

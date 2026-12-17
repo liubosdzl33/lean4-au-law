@@ -1,9 +1,11 @@
 {
-  "model_sha256": "a6df0cf6c411aa7e632762c858992e5f025c33b77502b12f9a3ce0123ed3a22d",
+  "model_sha256": "62d5f6be457bd0cb155a493798bd62dcda97ba5a46ef0ee88064e0578c9ea893",
   "spec_sha256": {
     "12DA": "5c7750edf61d67f4ede55980de92f6e1e14aa4854be090efdaf12d5a275a00e1",
     "12DB": "b0a5f2c544a78ab65458ab8d9fa3a65e205bceb35e1b26fb5117c441181b38cb",
+    "12DC": "f012e63cf3e91e61129d67d4d32727ef61f8e06c5c0bb17252029966b7629127",
     "12DD": "c1f3ea853415a252a38ea71c526dee8ebd71cb3206dfebf3113300bbe9c2c30d",
+    "12DE": "ee4a5c66250e54100faf1e431363a58242161efa2bc822cbc6b5b954cd59bda1",
     "12DF": "87203ef63d8528c7e8bbac7ce858a7a815ec5108e4ec4adbaeac24031b56c449",
     "12DG": "d16546c4243f09c7fe84a307beaec8b770f52c599873a3547afc814234971a25"
   },
@@ -44,6 +46,34 @@
     {
       "scenario": "representation-screen",
       "assignments": 768
+    },
+    {
+      "scenario": "land-representation",
+      "assignments": 512
+    },
+    {
+      "scenario": "land-force",
+      "assignments": 16
+    },
+    {
+      "scenario": "land-interest",
+      "assignments": 8
+    },
+    {
+      "scenario": "offer-intent",
+      "assignments": 40
+    },
+    {
+      "scenario": "offer-failure-time",
+      "assignments": 160
+    },
+    {
+      "scenario": "offer-exceptions",
+      "assignments": 64
+    },
+    {
+      "scenario": "intent-survives-exceptions",
+      "assignments": 64
     }
   ]
 }

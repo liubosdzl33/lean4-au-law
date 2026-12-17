@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "eeb5fc4b240805dd429bdc9c5ff590c729099b09eb6c4b416b8787ea3e0cc09f",
+  "scenarios_sha256": "7bf9b99f6e8ecc45039a97e7fa586b5dd7c5b2998203fa67678f4206b4073211",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -17271,6 +17271,231 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12DB",
           "sha256": "6bd746077d7053c28bf72c0c931ba1f3f63053f7624701d6d20ec425bbab51ac"
+        }
+      ]
+    },
+    {
+      "id": "asic-12de-raw-failure-exception",
+      "interpretation": "A failure to provide as offered may meet an exception before the exception is applied.",
+      "expect": "overlap",
+      "assignments": 2048,
+      "enabled": 128,
+      "barred": 800,
+      "overlap": 50,
+      "witnesses": [
+        {
+          "free": true,
+          "trade": true,
+          "context": true,
+          "failure": true,
+          "other": false,
+          "beyond": false,
+          "precautions": false,
+          "diligence": false,
+          "replacement": true,
+          "agreed": true,
+          "intent": false
+        },
+        {
+          "free": true,
+          "trade": true,
+          "context": true,
+          "failure": true,
+          "other": false,
+          "beyond": false,
+          "precautions": false,
+          "diligence": false,
+          "replacement": true,
+          "agreed": true,
+          "intent": true
+        },
+        {
+          "free": true,
+          "trade": true,
+          "context": true,
+          "failure": true,
+          "other": false,
+          "beyond": false,
+          "precautions": false,
+          "diligence": true,
+          "replacement": true,
+          "agreed": true,
+          "intent": false
+        },
+        {
+          "free": true,
+          "trade": true,
+          "context": true,
+          "failure": true,
+          "other": false,
+          "beyond": false,
+          "precautions": false,
+          "diligence": true,
+          "replacement": true,
+          "agreed": true,
+          "intent": true
+        },
+        {
+          "free": true,
+          "trade": true,
+          "context": true,
+          "failure": true,
+          "other": false,
+          "beyond": false,
+          "precautions": true,
+          "diligence": false,
+          "replacement": true,
+          "agreed": true,
+          "intent": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12de_external_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DE",
+          "sha256": "0b7161f8bedb8bb061ed2d255f2ba69a6ad5f70b59a9ff1cd401d4aab0a38b7e"
+        },
+        {
+          "id": "asic_12de_failure",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DE",
+          "sha256": "e19fa5c4adfddcb436db7ae90cf30996ad5fd503e2e9c11ec72b75511bcf5499"
+        },
+        {
+          "id": "asic_12de_replacement_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DE",
+          "sha256": "7c691a10fd94f1a3b0dac0d1a5465f8437be15332ccd551dc5191209befd3711"
+        }
+      ]
+    },
+    {
+      "id": "asic-12de-effective-failure-exception",
+      "interpretation": "Subsection (2A) is excluded when either subsection (2B) or (2C) applies.",
+      "expect": "disjoint",
+      "assignments": 2048,
+      "enabled": 78,
+      "barred": 800,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12de_external_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DE",
+          "sha256": "0b7161f8bedb8bb061ed2d255f2ba69a6ad5f70b59a9ff1cd401d4aab0a38b7e"
+        },
+        {
+          "id": "asic_12de_failure",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DE",
+          "sha256": "e19fa5c4adfddcb436db7ae90cf30996ad5fd503e2e9c11ec72b75511bcf5499"
+        },
+        {
+          "id": "asic_12de_replacement_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DE",
+          "sha256": "7c691a10fd94f1a3b0dac0d1a5465f8437be15332ccd551dc5191209befd3711"
+        }
+      ]
+    },
+    {
+      "id": "asic-12de-intent-independent",
+      "interpretation": "The exceptions in subsections (2B) and (2C) apply to (2A). They do not exclude the separate time-of-offer intent screen in subsection (1).",
+      "expect": "overlap",
+      "assignments": 2048,
+      "enabled": 128,
+      "barred": 800,
+      "overlap": 50,
+      "witnesses": [
+        {
+          "free": true,
+          "trade": true,
+          "context": true,
+          "failure": false,
+          "other": false,
+          "beyond": false,
+          "precautions": false,
+          "diligence": false,
+          "replacement": true,
+          "agreed": true,
+          "intent": true
+        },
+        {
+          "free": true,
+          "trade": true,
+          "context": true,
+          "failure": false,
+          "other": false,
+          "beyond": false,
+          "precautions": false,
+          "diligence": true,
+          "replacement": true,
+          "agreed": true,
+          "intent": true
+        },
+        {
+          "free": true,
+          "trade": true,
+          "context": true,
+          "failure": false,
+          "other": false,
+          "beyond": false,
+          "precautions": true,
+          "diligence": false,
+          "replacement": true,
+          "agreed": true,
+          "intent": true
+        },
+        {
+          "free": true,
+          "trade": true,
+          "context": true,
+          "failure": false,
+          "other": false,
+          "beyond": false,
+          "precautions": true,
+          "diligence": true,
+          "replacement": true,
+          "agreed": true,
+          "intent": true
+        },
+        {
+          "free": true,
+          "trade": true,
+          "context": true,
+          "failure": false,
+          "other": false,
+          "beyond": true,
+          "precautions": false,
+          "diligence": false,
+          "replacement": true,
+          "agreed": true,
+          "intent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12de_external_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DE",
+          "sha256": "0b7161f8bedb8bb061ed2d255f2ba69a6ad5f70b59a9ff1cd401d4aab0a38b7e"
+        },
+        {
+          "id": "asic_12de_offer_intent",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DE",
+          "sha256": "fe5c55c4ae0f226c32ecedf413d9c27e60867a616509c13c4efbf51011c4e61b"
+        },
+        {
+          "id": "asic_12de_replacement_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DE",
+          "sha256": "7c691a10fd94f1a3b0dac0d1a5465f8437be15332ccd551dc5191209befd3711"
         }
       ]
     }

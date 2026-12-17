@@ -28850,6 +28850,267 @@
       },
       "expect": "overlap",
       "interpretation": "An independent finding of misleading conduct can coexist with contrary evidence under subsection (1B)."
+    },
+    {
+      "id": "asic-12de-raw-failure-exception",
+      "variables": [
+        "free",
+        "trade",
+        "context",
+        "failure",
+        "other",
+        "beyond",
+        "precautions",
+        "diligence",
+        "replacement",
+        "agreed",
+        "intent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12de_failure",
+          "inputs": {
+            "freeItemOffer": {
+              "var": "free"
+            },
+            "tradeCommerce": {
+              "var": "trade"
+            },
+            "listedConnection": {
+              "var": "context"
+            },
+            "failsInTimeAsOffered": {
+              "var": "failure"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "rule": {
+              "id": "asic_12de_external_exception",
+              "inputs": {
+                "dueToOtherPerson": {
+                  "var": "other"
+                },
+                "dueToOtherBeyondControl": {
+                  "var": "beyond"
+                },
+                "reasonablePrecautions": {
+                  "var": "precautions"
+                },
+                "dueDiligence": {
+                  "var": "diligence"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12de_replacement_exception",
+              "inputs": {
+                "differentItemOffered": {
+                  "var": "replacement"
+                },
+                "otherPersonAgrees": {
+                  "var": "agreed"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "A failure to provide as offered may meet an exception before the exception is applied."
+    },
+    {
+      "id": "asic-12de-effective-failure-exception",
+      "variables": [
+        "free",
+        "trade",
+        "context",
+        "failure",
+        "other",
+        "beyond",
+        "precautions",
+        "diligence",
+        "replacement",
+        "agreed",
+        "intent"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12de_failure",
+              "inputs": {
+                "freeItemOffer": {
+                  "var": "free"
+                },
+                "tradeCommerce": {
+                  "var": "trade"
+                },
+                "listedConnection": {
+                  "var": "context"
+                },
+                "failsInTimeAsOffered": {
+                  "var": "failure"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "rule": {
+                    "id": "asic_12de_external_exception",
+                    "inputs": {
+                      "dueToOtherPerson": {
+                        "var": "other"
+                      },
+                      "dueToOtherBeyondControl": {
+                        "var": "beyond"
+                      },
+                      "reasonablePrecautions": {
+                        "var": "precautions"
+                      },
+                      "dueDiligence": {
+                        "var": "diligence"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "asic_12de_replacement_exception",
+                    "inputs": {
+                      "differentItemOffered": {
+                        "var": "replacement"
+                      },
+                      "otherPersonAgrees": {
+                        "var": "agreed"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "barred": {
+        "or": [
+          {
+            "rule": {
+              "id": "asic_12de_external_exception",
+              "inputs": {
+                "dueToOtherPerson": {
+                  "var": "other"
+                },
+                "dueToOtherBeyondControl": {
+                  "var": "beyond"
+                },
+                "reasonablePrecautions": {
+                  "var": "precautions"
+                },
+                "dueDiligence": {
+                  "var": "diligence"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12de_replacement_exception",
+              "inputs": {
+                "differentItemOffered": {
+                  "var": "replacement"
+                },
+                "otherPersonAgrees": {
+                  "var": "agreed"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection (2A) is excluded when either subsection (2B) or (2C) applies."
+    },
+    {
+      "id": "asic-12de-intent-independent",
+      "variables": [
+        "free",
+        "trade",
+        "context",
+        "failure",
+        "other",
+        "beyond",
+        "precautions",
+        "diligence",
+        "replacement",
+        "agreed",
+        "intent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12de_offer_intent",
+          "inputs": {
+            "freeItemOffer": {
+              "var": "free"
+            },
+            "tradeCommerce": {
+              "var": "trade"
+            },
+            "listedConnection": {
+              "var": "context"
+            },
+            "intendsNotAsOffered": {
+              "var": "intent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "rule": {
+              "id": "asic_12de_external_exception",
+              "inputs": {
+                "dueToOtherPerson": {
+                  "var": "other"
+                },
+                "dueToOtherBeyondControl": {
+                  "var": "beyond"
+                },
+                "reasonablePrecautions": {
+                  "var": "precautions"
+                },
+                "dueDiligence": {
+                  "var": "diligence"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12de_replacement_exception",
+              "inputs": {
+                "differentItemOffered": {
+                  "var": "replacement"
+                },
+                "otherPersonAgrees": {
+                  "var": "agreed"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "The exceptions in subsections (2B) and (2C) apply to (2A). They do not exclude the separate time-of-offer intent screen in subsection (1)."
     }
   ]
 }

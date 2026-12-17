@@ -9,11 +9,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "reports/financial_services_local_drafts.json"
-LABELS = ("12DA", "12DB", "12DD", "12DF", "12DG")
+LABELS = ("12DA", "12DB", "12DC", "12DD", "12DE", "12DF", "12DG")
 NOTES = {
     "12DA": "The draft identifies the general prohibition and document exception. The reviewed screen also records the hypothetical continuous-disclosure exceptions.",
     "12DB": "The draft describes misleading as a default unless proven otherwise. The presumption applies to testimonial categories in proceedings and subsection (1B) rejects an onus of proving non-misleading conduct. The reviewed screen also distinguishes the listed categories and document exceptions.",
+    "12DC": "The draft identifies land-related representations and timing. The reviewed model also separates the subsection (2A) conduct and the three forms of land interest.",
     "12DD": "The draft identifies the cash-price requirement and securities exclusion. The reviewed screen retains the trade and financial-services context.",
+    "12DE": "The draft compresses intent and failure into one condition. The reviewed model separates the time-of-offer intent, specified or reasonable deadline, and the two exceptions. The draft saw a truncated prefix.",
     "12DF": "The draft omits the listed subject matters of public misleading conduct. The reviewed screen requires one of those aspects.",
     "12DG": "The draft compresses the knowledge and availability test and the defence. The reviewed screen separates the advertising prohibition, supply duty and prosecution defence.",
 }

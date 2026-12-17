@@ -1,0 +1,184 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DE",
+  "provision_key": "v3:ebb8f1f0c0cf1b59d0ce895643a9386068c779978363ae57e0f20fb9013262c8",
+  "provision_sha256": "0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DE": {
+      "start": 0,
+      "end": 3308,
+      "sha256": "0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f"
+    },
+    "12DE(1)": {
+      "start": 42,
+      "end": 811,
+      "sha256": "ec1e5e71a6848a0b76a45939478ae64db806b4b842a927631b3743f1cef34575"
+    },
+    "12DE(2)": {
+      "start": 812,
+      "end": 1018,
+      "sha256": "596f2156e75a3af97ed32ec1373039c84f0e4f7106b35f1aecb859f879d77040"
+    },
+    "12DE(2A)": {
+      "start": 1019,
+      "end": 1912,
+      "sha256": "ff81f2ccfcf9ecbbb17587d4fd105632f036b2d1d63f1e349e029e263c8f7bd2"
+    },
+    "12DE(2B)": {
+      "start": 1913,
+      "end": 2259,
+      "sha256": "3adda1790082827f8a8d76566bf8a7491b23ab5c8707187cd25d6fbc221d7de3"
+    },
+    "12DE(2C)": {
+      "start": 2260,
+      "end": 2559,
+      "sha256": "148e2ad48d904319e43a5cc63f1296234e62ae5b90ebee0910c03a54922dbb58"
+    },
+    "12DE(2D)": {
+      "start": 2560,
+      "end": 2761,
+      "sha256": "873efa96ebc241718fed5efd5e11c7717f0d4c19620f26a338f730481e27c633"
+    },
+    "12DE(3)": {
+      "start": 2762,
+      "end": 3037,
+      "sha256": "d54a6281e30537bae7ae6215e1a68bc50006b2e58c4c9f9d545613002261af5e"
+    },
+    "12DE(3A)": {
+      "start": 3038,
+      "end": 3208,
+      "sha256": "3cf7b937f55415c20ff9f6b5088167251ae791a581448d737535a0e59efdbd7c"
+    },
+    "12DE(4)": {
+      "start": 3209,
+      "end": 3308,
+      "sha256": "b7314ad59dcacd198946be7297e812c541796ddd259702a2a3cc4cca734d1315"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12de_offer_intent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "freeItemOffer",
+        "tradeCommerce",
+        "listedConnection",
+        "intendsNotAsOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "freeItemOffer"
+          },
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "listedConnection"
+          },
+          {
+            "var": "intendsNotAsOffered"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) concerns an offer made with intent not to provide the item or not to provide it as offered, in the specified context. Intent is assessed when offered.",
+      "passage_ids": [
+        "12DE(1)"
+      ]
+    },
+    {
+      "id": "asic_12de_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "freeItemOffer",
+        "tradeCommerce",
+        "listedConnection",
+        "failsInTimeAsOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "freeItemOffer"
+          },
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "listedConnection"
+          },
+          {
+            "var": "failsInTimeAsOffered"
+          }
+        ]
+      },
+      "review_note": "Subsection (2A) concerns failure to provide as offered within the specified time or, if none is specified, a reasonable time after the offer.",
+      "passage_ids": [
+        "12DE(2A)"
+      ]
+    },
+    {
+      "id": "asic_12de_external_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "dueToOtherPerson",
+        "dueToOtherBeyondControl",
+        "reasonablePrecautions",
+        "dueDiligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "dueToOtherPerson"
+              },
+              {
+                "var": "dueToOtherBeyondControl"
+              }
+            ]
+          },
+          {
+            "var": "reasonablePrecautions"
+          },
+          {
+            "var": "dueDiligence"
+          }
+        ]
+      },
+      "review_note": "Subsection (2B) excludes (2A) where the failure was due to another person or another cause beyond control, and reasonable precautions and due diligence were exercised.",
+      "passage_ids": [
+        "12DE(2B)"
+      ]
+    },
+    {
+      "id": "asic_12de_replacement_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2C",
+      "boolean_inputs": [
+        "differentItemOffered",
+        "otherPersonAgrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "differentItemOffered"
+          },
+          {
+            "var": "otherPersonAgrees"
+          }
+        ]
+      },
+      "review_note": "Subsection (2C) excludes (2A) for the offer when a different item is offered as replacement and the other person agrees to receive it.",
+      "passage_ids": [
+        "12DE(2C)"
+      ]
+    }
+  ]
+}

@@ -292,6 +292,159 @@ theorem asic_12db_document_exception_depends_on_disclosure1022A :
 theorem asic_12db_document_exception_rejecting_assignment :
     asic_12db_document_exception false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection (1) covers a claimed sponsorship, approval or affiliation not held, or a false or misleading representation about the listed land matters, in the specified financial-product context.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DC False or misleading representations in relation to financial products that involve interests in land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8eb1256b866787ac62439249356f1d52d614d1c1745de319578be9a71d4d07f8. -/
+def asic_12dc_representation (tradeCommerce productConnection falseAffiliation falseListedLandRepresentation : Bool) : Bool :=
+  (tradeCommerce && productConnection && (falseAffiliation || falseListedLandRepresentation))
+theorem asic_12dc_representation_satisfying_assignment :
+    asic_12dc_representation true true false true = true := rfl
+theorem asic_12dc_representation_depends_on_tradeCommerce :
+    (asic_12dc_representation false true false true = false) ∧
+      asic_12dc_representation true true false true = true := by constructor <;> rfl
+theorem asic_12dc_representation_depends_on_productConnection :
+    (asic_12dc_representation true false false true = false) ∧
+      asic_12dc_representation true true false true = true := by constructor <;> rfl
+theorem asic_12dc_representation_depends_on_falseAffiliation :
+    (asic_12dc_representation true true false false = false) ∧
+      asic_12dc_representation true true true false = true := by constructor <;> rfl
+theorem asic_12dc_representation_depends_on_falseListedLandRepresentation :
+    (asic_12dc_representation true true false false = false) ∧
+      asic_12dc_representation true true false true = true := by constructor <;> rfl
+theorem asic_12dc_representation_rejecting_assignment :
+    asic_12dc_representation false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2A) concerns physical force or undue harassment or coercion connected with supply, possible supply or payment for the specified land-interest financial product.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DC False or misleading representations in relation to financial products that involve interests in land / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8eb1256b866787ac62439249356f1d52d614d1c1745de319578be9a71d4d07f8. -/
+def asic_12dc_force (forceHarassmentOrCoercion supplyOrPaymentConnection : Bool) : Bool :=
+  (forceHarassmentOrCoercion && supplyOrPaymentConnection)
+theorem asic_12dc_force_satisfying_assignment :
+    asic_12dc_force true true = true := rfl
+theorem asic_12dc_force_depends_on_forceHarassmentOrCoercion :
+    (asic_12dc_force false true = false) ∧
+      asic_12dc_force true true = true := by constructor <;> rfl
+theorem asic_12dc_force_depends_on_supplyOrPaymentConnection :
+    (asic_12dc_force true false = false) ∧
+      asic_12dc_force true true = true := by constructor <;> rfl
+theorem asic_12dc_force_rejecting_assignment :
+    asic_12dc_force false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) includes legal or equitable estates or interests, specified share-based occupancy rights, and rights, powers or privileges over or connected with land.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DC False or misleading representations in relation to financial products that involve interests in land / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8eb1256b866787ac62439249356f1d52d614d1c1745de319578be9a71d4d07f8. -/
+def asic_12dc_interest (legalEquitableInterest shareBasedOccupancy landRightPowerPrivilege : Bool) : Bool :=
+  (legalEquitableInterest || shareBasedOccupancy || landRightPowerPrivilege)
+theorem asic_12dc_interest_satisfying_assignment :
+    asic_12dc_interest false false true = true := rfl
+theorem asic_12dc_interest_depends_on_legalEquitableInterest :
+    (asic_12dc_interest false false false = false) ∧
+      asic_12dc_interest true false false = true := by constructor <;> rfl
+theorem asic_12dc_interest_depends_on_shareBasedOccupancy :
+    (asic_12dc_interest false false false = false) ∧
+      asic_12dc_interest false true false = true := by constructor <;> rfl
+theorem asic_12dc_interest_depends_on_landRightPowerPrivilege :
+    (asic_12dc_interest false false false = false) ∧
+      asic_12dc_interest false false true = true := by constructor <;> rfl
+theorem asic_12dc_interest_rejecting_assignment :
+    asic_12dc_interest false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) concerns an offer made with intent not to provide the item or not to provide it as offered, in the specified context. Intent is assessed when offered.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DE Offering rebates, gifts, prizes etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f. -/
+def asic_12de_offer_intent (freeItemOffer tradeCommerce listedConnection intendsNotAsOffered : Bool) : Bool :=
+  (freeItemOffer && tradeCommerce && listedConnection && intendsNotAsOffered)
+theorem asic_12de_offer_intent_satisfying_assignment :
+    asic_12de_offer_intent true true true true = true := rfl
+theorem asic_12de_offer_intent_depends_on_freeItemOffer :
+    (asic_12de_offer_intent false true true true = false) ∧
+      asic_12de_offer_intent true true true true = true := by constructor <;> rfl
+theorem asic_12de_offer_intent_depends_on_tradeCommerce :
+    (asic_12de_offer_intent true false true true = false) ∧
+      asic_12de_offer_intent true true true true = true := by constructor <;> rfl
+theorem asic_12de_offer_intent_depends_on_listedConnection :
+    (asic_12de_offer_intent true true false true = false) ∧
+      asic_12de_offer_intent true true true true = true := by constructor <;> rfl
+theorem asic_12de_offer_intent_depends_on_intendsNotAsOffered :
+    (asic_12de_offer_intent true true true false = false) ∧
+      asic_12de_offer_intent true true true true = true := by constructor <;> rfl
+theorem asic_12de_offer_intent_rejecting_assignment :
+    asic_12de_offer_intent false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2A) concerns failure to provide as offered within the specified time or, if none is specified, a reasonable time after the offer.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DE Offering rebates, gifts, prizes etc. / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f. -/
+def asic_12de_failure (freeItemOffer tradeCommerce listedConnection failsInTimeAsOffered : Bool) : Bool :=
+  (freeItemOffer && tradeCommerce && listedConnection && failsInTimeAsOffered)
+theorem asic_12de_failure_satisfying_assignment :
+    asic_12de_failure true true true true = true := rfl
+theorem asic_12de_failure_depends_on_freeItemOffer :
+    (asic_12de_failure false true true true = false) ∧
+      asic_12de_failure true true true true = true := by constructor <;> rfl
+theorem asic_12de_failure_depends_on_tradeCommerce :
+    (asic_12de_failure true false true true = false) ∧
+      asic_12de_failure true true true true = true := by constructor <;> rfl
+theorem asic_12de_failure_depends_on_listedConnection :
+    (asic_12de_failure true true false true = false) ∧
+      asic_12de_failure true true true true = true := by constructor <;> rfl
+theorem asic_12de_failure_depends_on_failsInTimeAsOffered :
+    (asic_12de_failure true true true false = false) ∧
+      asic_12de_failure true true true true = true := by constructor <;> rfl
+theorem asic_12de_failure_rejecting_assignment :
+    asic_12de_failure false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2B) excludes (2A) where the failure was due to another person or another cause beyond control, and reasonable precautions and due diligence were exercised.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DE Offering rebates, gifts, prizes etc. / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f. -/
+def asic_12de_external_exception (dueToOtherPerson dueToOtherBeyondControl reasonablePrecautions dueDiligence : Bool) : Bool :=
+  ((dueToOtherPerson || dueToOtherBeyondControl) && reasonablePrecautions && dueDiligence)
+theorem asic_12de_external_exception_satisfying_assignment :
+    asic_12de_external_exception false true true true = true := rfl
+theorem asic_12de_external_exception_depends_on_dueToOtherPerson :
+    (asic_12de_external_exception false false true true = false) ∧
+      asic_12de_external_exception true false true true = true := by constructor <;> rfl
+theorem asic_12de_external_exception_depends_on_dueToOtherBeyondControl :
+    (asic_12de_external_exception false false true true = false) ∧
+      asic_12de_external_exception false true true true = true := by constructor <;> rfl
+theorem asic_12de_external_exception_depends_on_reasonablePrecautions :
+    (asic_12de_external_exception false true false true = false) ∧
+      asic_12de_external_exception false true true true = true := by constructor <;> rfl
+theorem asic_12de_external_exception_depends_on_dueDiligence :
+    (asic_12de_external_exception false true true false = false) ∧
+      asic_12de_external_exception false true true true = true := by constructor <;> rfl
+theorem asic_12de_external_exception_rejecting_assignment :
+    asic_12de_external_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2C) excludes (2A) for the offer when a different item is offered as replacement and the other person agrees to receive it.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DE Offering rebates, gifts, prizes etc. / subsection (2C).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f. -/
+def asic_12de_replacement_exception (differentItemOffered otherPersonAgrees : Bool) : Bool :=
+  (differentItemOffered && otherPersonAgrees)
+theorem asic_12de_replacement_exception_satisfying_assignment :
+    asic_12de_replacement_exception true true = true := rfl
+theorem asic_12de_replacement_exception_depends_on_differentItemOffered :
+    (asic_12de_replacement_exception false true = false) ∧
+      asic_12de_replacement_exception true true = true := by constructor <;> rfl
+theorem asic_12de_replacement_exception_depends_on_otherPersonAgrees :
+    (asic_12de_replacement_exception true false = false) ∧
+      asic_12de_replacement_exception true true = true := by constructor <;> rfl
+theorem asic_12de_replacement_exception_rejecting_assignment :
+    asic_12de_replacement_exception false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -447,5 +600,89 @@ theorem asic_12db_document_exception_input_assignments_are_distinct : (booleanAs
 theorem asic_12db_document_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem asic_12db_document_exception_truth_table_true_count : booleanTrueCount asic_12db_document_exception_truth_table = 7 := by decide
 theorem asic_12db_document_exception_truth_table_false_count : booleanFalseCount asic_12db_document_exception_truth_table = 1 := by decide
+
+def asic_12dc_representation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [tradeCommerce, productConnection, falseAffiliation, falseListedLandRepresentation] =>
+        asic_12dc_representation tradeCommerce productConnection falseAffiliation falseListedLandRepresentation
+    | _ => false)
+theorem asic_12dc_representation_truth_table_row_count : asic_12dc_representation_truth_table.length = 16 := by simp [asic_12dc_representation_truth_table, booleanAssignments_length]
+theorem asic_12dc_representation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dc_representation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dc_representation_truth_table_true_count : booleanTrueCount asic_12dc_representation_truth_table = 3 := by decide
+theorem asic_12dc_representation_truth_table_false_count : booleanFalseCount asic_12dc_representation_truth_table = 13 := by decide
+
+def asic_12dc_force_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [forceHarassmentOrCoercion, supplyOrPaymentConnection] =>
+        asic_12dc_force forceHarassmentOrCoercion supplyOrPaymentConnection
+    | _ => false)
+theorem asic_12dc_force_truth_table_row_count : asic_12dc_force_truth_table.length = 4 := by simp [asic_12dc_force_truth_table, booleanAssignments_length]
+theorem asic_12dc_force_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dc_force_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dc_force_truth_table_true_count : booleanTrueCount asic_12dc_force_truth_table = 1 := by decide
+theorem asic_12dc_force_truth_table_false_count : booleanFalseCount asic_12dc_force_truth_table = 3 := by decide
+
+def asic_12dc_interest_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [legalEquitableInterest, shareBasedOccupancy, landRightPowerPrivilege] =>
+        asic_12dc_interest legalEquitableInterest shareBasedOccupancy landRightPowerPrivilege
+    | _ => false)
+theorem asic_12dc_interest_truth_table_row_count : asic_12dc_interest_truth_table.length = 8 := by simp [asic_12dc_interest_truth_table, booleanAssignments_length]
+theorem asic_12dc_interest_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dc_interest_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dc_interest_truth_table_true_count : booleanTrueCount asic_12dc_interest_truth_table = 7 := by decide
+theorem asic_12dc_interest_truth_table_false_count : booleanFalseCount asic_12dc_interest_truth_table = 1 := by decide
+
+def asic_12de_offer_intent_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [freeItemOffer, tradeCommerce, listedConnection, intendsNotAsOffered] =>
+        asic_12de_offer_intent freeItemOffer tradeCommerce listedConnection intendsNotAsOffered
+    | _ => false)
+theorem asic_12de_offer_intent_truth_table_row_count : asic_12de_offer_intent_truth_table.length = 16 := by simp [asic_12de_offer_intent_truth_table, booleanAssignments_length]
+theorem asic_12de_offer_intent_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12de_offer_intent_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12de_offer_intent_truth_table_true_count : booleanTrueCount asic_12de_offer_intent_truth_table = 1 := by decide
+theorem asic_12de_offer_intent_truth_table_false_count : booleanFalseCount asic_12de_offer_intent_truth_table = 15 := by decide
+
+def asic_12de_failure_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [freeItemOffer, tradeCommerce, listedConnection, failsInTimeAsOffered] =>
+        asic_12de_failure freeItemOffer tradeCommerce listedConnection failsInTimeAsOffered
+    | _ => false)
+theorem asic_12de_failure_truth_table_row_count : asic_12de_failure_truth_table.length = 16 := by simp [asic_12de_failure_truth_table, booleanAssignments_length]
+theorem asic_12de_failure_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12de_failure_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12de_failure_truth_table_true_count : booleanTrueCount asic_12de_failure_truth_table = 1 := by decide
+theorem asic_12de_failure_truth_table_false_count : booleanFalseCount asic_12de_failure_truth_table = 15 := by decide
+
+def asic_12de_external_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [dueToOtherPerson, dueToOtherBeyondControl, reasonablePrecautions, dueDiligence] =>
+        asic_12de_external_exception dueToOtherPerson dueToOtherBeyondControl reasonablePrecautions dueDiligence
+    | _ => false)
+theorem asic_12de_external_exception_truth_table_row_count : asic_12de_external_exception_truth_table.length = 16 := by simp [asic_12de_external_exception_truth_table, booleanAssignments_length]
+theorem asic_12de_external_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12de_external_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12de_external_exception_truth_table_true_count : booleanTrueCount asic_12de_external_exception_truth_table = 3 := by decide
+theorem asic_12de_external_exception_truth_table_false_count : booleanFalseCount asic_12de_external_exception_truth_table = 13 := by decide
+
+def asic_12de_replacement_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [differentItemOffered, otherPersonAgrees] =>
+        asic_12de_replacement_exception differentItemOffered otherPersonAgrees
+    | _ => false)
+theorem asic_12de_replacement_exception_truth_table_row_count : asic_12de_replacement_exception_truth_table.length = 4 := by simp [asic_12de_replacement_exception_truth_table, booleanAssignments_length]
+theorem asic_12de_replacement_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12de_replacement_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12de_replacement_exception_truth_table_true_count : booleanTrueCount asic_12de_replacement_exception_truth_table = 1 := by decide
+theorem asic_12de_replacement_exception_truth_table_false_count : booleanFalseCount asic_12de_replacement_exception_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

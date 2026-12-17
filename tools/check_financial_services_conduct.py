@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "LeanAuLaw/Commonwealth/FinancialServicesConduct.lean"
 OUT = ROOT / "reports/financial_services_conduct_checks.json"
-LABELS = ("12DA", "12DB", "12DD", "12DF", "12DG")
+LABELS = ("12DA", "12DB", "12DC", "12DD", "12DE", "12DF", "12DG")
 
 
 def main():
@@ -66,6 +66,36 @@ def main():
             presumed = kind == "testimonial" and proceeding and not contrary
             record("representation-screen", f"representationScreen {r}",
                    trade and connection and (actual or presumed) and not (listed or d953 or d1022))
+    for topic in ("natureOfInterest", "productPrice", "location", "characteristics",
+                  "capableUse", "lawfulUse", "facilities", "other"):
+        for xs in product((False, True), repeat=6):
+            trade, financial, interest, context, affiliation, false = xs
+            r = "⟨" + ", ".join(map(b, xs)) + ", ." + topic + "⟩"
+            record("land-representation", f"landProductRepresentationScreen {r}",
+                   trade and financial and interest and context and (affiliation or false and topic != "other"))
+    for xs in product((False, True), repeat=4):
+        record("land-force", "landProductForceScreen " + " ".join(map(b, xs)), all(xs))
+    for xs in product((False, True), repeat=3):
+        record("land-interest", f"landInterest {fields(xs)}", any(xs))
+    connections = ("financialServicesSupply", "financialServicesPromotion", "landProductSupply",
+                   "landProductPromotion", "other")
+    def offer(connection, values):
+        free, trade, *rest = values
+        return "⟨" + ", ".join([b(free), b(trade), "." + connection, *map(b, rest)]) + "⟩"
+    for connection in connections:
+        for free, trade, intent in product((False, True), repeat=3):
+            r = offer(connection, (free, trade, intent, *([False] * 9)))
+            record("offer-intent", f"offerIntentScreen {r}", free and trade and connection != "other" and intent)
+        for free, trade, specified, by_spec, by_reasonable in product((False, True), repeat=5):
+            r = offer(connection, (free, trade, False, specified, by_spec, by_reasonable, *([False] * 6)))
+            record("offer-failure-time", f"offerFailureScreen {r}",
+                   free and trade and connection != "other" and not (by_spec if specified else by_reasonable))
+    for xs in product((False, True), repeat=6):
+        other, beyond, precautions, diligence, replacement, agreed = xs
+        r = offer("financialServicesSupply", (True, True, True, True, False, False, *xs))
+        exempt = ((other or beyond) and precautions and diligence) or (replacement and agreed)
+        record("offer-exceptions", f"offerFailureScreen {r}", not exempt)
+        record("intent-survives-exceptions", f"offerIntentScreen {r}", True)
     if args.verify_lean:
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean") as f:
             f.write("import LeanAuLaw.Commonwealth.FinancialServicesConduct\n"

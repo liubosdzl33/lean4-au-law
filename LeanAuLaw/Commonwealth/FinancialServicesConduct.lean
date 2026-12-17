@@ -133,4 +133,100 @@ theorem document_exception_excludes_representation (r : Representation)
     (h : r.disclosure953A = true) : representationScreen r = false := by
   simp [representationScreen, asic_12db_document_exception, h]
 
+structure LandInterest where
+  legalEquitableEstateOrInterest : Bool
+  occupancyByQualifyingSharesOrContract : Bool
+  rightPowerOrPrivilege : Bool
+  deriving DecidableEq, Repr
+
+def landInterest (i : LandInterest) : Bool :=
+  asic_12dc_interest i.legalEquitableEstateOrInterest i.occupancyByQualifyingSharesOrContract
+    i.rightPowerOrPrivilege
+
+inductive LandRepresentationTopic where
+  | natureOfInterest | productPrice | location | characteristics | capableUse
+  | lawfulUse | facilities | other
+  deriving DecidableEq, Repr
+
+def listedLandTopic : LandRepresentationTopic → Bool
+  | .other => false
+  | _ => true
+
+structure LandProductRepresentation where
+  tradeCommerce : Bool
+  financialProduct : Bool
+  consistsOrIncludesLandInterest : Bool
+  supplyOrPromotion : Bool
+  claimsUnheldSponsorshipApprovalOrAffiliation : Bool
+  falseOrMisleading : Bool
+  topic : LandRepresentationTopic
+  deriving DecidableEq, Repr
+
+def landProductRepresentationScreen (r : LandProductRepresentation) : Bool :=
+  asic_12dc_representation r.tradeCommerce
+    (r.financialProduct && r.consistsOrIncludesLandInterest && r.supplyOrPromotion)
+    r.claimsUnheldSponsorshipApprovalOrAffiliation (r.falseOrMisleading && listedLandTopic r.topic)
+
+def landProductForceScreen (financialProduct includesInterest forceHarassmentOrCoercion
+    supplyOrPaymentConnection : Bool) : Bool :=
+  asic_12dc_force forceHarassmentOrCoercion
+    (financialProduct && includesInterest && supplyOrPaymentConnection)
+
+inductive OfferConnection where
+  | financialServicesSupply | financialServicesPromotion
+  | landProductSupply | landProductPromotion | other
+  deriving DecidableEq, Repr
+
+def listedOfferConnection : OfferConnection → Bool
+  | .other => false
+  | _ => true
+
+structure FreeItemOffer where
+  freeItemOffer : Bool
+  tradeCommerce : Bool
+  connection : OfferConnection
+  intendsNotToProvideAsOffered : Bool
+  timeSpecified : Bool
+  providedAsOfferedWithinSpecifiedTime : Bool
+  providedAsOfferedWithinReasonableTime : Bool
+  dueToOtherPerson : Bool
+  dueToOtherBeyondControl : Bool
+  reasonablePrecautions : Bool
+  dueDiligence : Bool
+  differentReplacementOffered : Bool
+  otherPersonAgreesToReceive : Bool
+  deriving DecidableEq, Repr
+
+def offerIntentScreen (o : FreeItemOffer) : Bool :=
+  asic_12de_offer_intent o.freeItemOffer o.tradeCommerce (listedOfferConnection o.connection)
+    o.intendsNotToProvideAsOffered
+
+def offerFailureInTime (o : FreeItemOffer) : Bool :=
+  if o.timeSpecified then !o.providedAsOfferedWithinSpecifiedTime
+  else !o.providedAsOfferedWithinReasonableTime
+
+def offerExternalException (o : FreeItemOffer) : Bool :=
+  asic_12de_external_exception o.dueToOtherPerson o.dueToOtherBeyondControl
+    o.reasonablePrecautions o.dueDiligence
+
+def offerReplacementException (o : FreeItemOffer) : Bool :=
+  asic_12de_replacement_exception o.differentReplacementOffered o.otherPersonAgreesToReceive
+
+def offerFailureScreen (o : FreeItemOffer) : Bool :=
+  asic_12de_failure o.freeItemOffer o.tradeCommerce (listedOfferConnection o.connection)
+    (offerFailureInTime o) && !(offerExternalException o || offerReplacementException o)
+
+theorem replacement_excludes_failure (o : FreeItemOffer)
+    (offered : o.differentReplacementOffered = true) (agreed : o.otherPersonAgreesToReceive = true) :
+    offerFailureScreen o = false := by
+  simp [offerFailureScreen, offerReplacementException, asic_12de_replacement_exception, offered, agreed]
+
+theorem replacement_does_not_exclude_intent (o : FreeItemOffer) :
+    offerIntentScreen { o with differentReplacementOffered := true, otherPersonAgreesToReceive := true } =
+      offerIntentScreen o := rfl
+
+theorem specified_time_controls (o : FreeItemOffer) (h : o.timeSpecified = true) :
+    offerFailureInTime o = !o.providedAsOfferedWithinSpecifiedTime := by
+  simp [offerFailureInTime, h]
+
 end LeanAuLaw.Commonwealth.FinancialServicesConduct

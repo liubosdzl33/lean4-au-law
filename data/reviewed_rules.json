@@ -159612,6 +159612,232 @@
       "excerpt_sha256": "f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DB False or misleading representations / subsection (2)"
+    },
+    {
+      "id": "asic_12dc_representation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers a claimed sponsorship, approval or affiliation not held, or a false or misleading representation about the listed land matters, in the specified financial-product context.",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "productConnection",
+        "falseAffiliation",
+        "falseListedLandRepresentation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "productConnection"
+          },
+          {
+            "or": [
+              {
+                "var": "falseAffiliation"
+              },
+              {
+                "var": "falseListedLandRepresentation"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DC",
+      "provision_key": "v3:c820361359d86978ecec9eb7101751ec89ea89680dac52e1ec1d9b2175284717",
+      "extractor_version": 5,
+      "excerpt_sha256": "8eb1256b866787ac62439249356f1d52d614d1c1745de319578be9a71d4d07f8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DC False or misleading representations in relation to financial products that involve interests in land / subsection (1)"
+    },
+    {
+      "id": "asic_12dc_force",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2A) concerns physical force or undue harassment or coercion connected with supply, possible supply or payment for the specified land-interest financial product.",
+      "boolean_inputs": [
+        "forceHarassmentOrCoercion",
+        "supplyOrPaymentConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "forceHarassmentOrCoercion"
+          },
+          {
+            "var": "supplyOrPaymentConnection"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DC",
+      "provision_key": "v3:c820361359d86978ecec9eb7101751ec89ea89680dac52e1ec1d9b2175284717",
+      "extractor_version": 5,
+      "excerpt_sha256": "8eb1256b866787ac62439249356f1d52d614d1c1745de319578be9a71d4d07f8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DC False or misleading representations in relation to financial products that involve interests in land / subsection (2A)"
+    },
+    {
+      "id": "asic_12dc_interest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) includes legal or equitable estates or interests, specified share-based occupancy rights, and rights, powers or privileges over or connected with land.",
+      "boolean_inputs": [
+        "legalEquitableInterest",
+        "shareBasedOccupancy",
+        "landRightPowerPrivilege"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "legalEquitableInterest"
+          },
+          {
+            "var": "shareBasedOccupancy"
+          },
+          {
+            "var": "landRightPowerPrivilege"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DC",
+      "provision_key": "v3:c820361359d86978ecec9eb7101751ec89ea89680dac52e1ec1d9b2175284717",
+      "extractor_version": 5,
+      "excerpt_sha256": "8eb1256b866787ac62439249356f1d52d614d1c1745de319578be9a71d4d07f8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DC False or misleading representations in relation to financial products that involve interests in land / subsection (3)"
+    },
+    {
+      "id": "asic_12de_offer_intent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) concerns an offer made with intent not to provide the item or not to provide it as offered, in the specified context. Intent is assessed when offered.",
+      "boolean_inputs": [
+        "freeItemOffer",
+        "tradeCommerce",
+        "listedConnection",
+        "intendsNotAsOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "freeItemOffer"
+          },
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "listedConnection"
+          },
+          {
+            "var": "intendsNotAsOffered"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DE",
+      "provision_key": "v3:ebb8f1f0c0cf1b59d0ce895643a9386068c779978363ae57e0f20fb9013262c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DE Offering rebates, gifts, prizes etc. / subsection (1)"
+    },
+    {
+      "id": "asic_12de_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2A) concerns failure to provide as offered within the specified time or, if none is specified, a reasonable time after the offer.",
+      "boolean_inputs": [
+        "freeItemOffer",
+        "tradeCommerce",
+        "listedConnection",
+        "failsInTimeAsOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "freeItemOffer"
+          },
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "listedConnection"
+          },
+          {
+            "var": "failsInTimeAsOffered"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DE",
+      "provision_key": "v3:ebb8f1f0c0cf1b59d0ce895643a9386068c779978363ae57e0f20fb9013262c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DE Offering rebates, gifts, prizes etc. / subsection (2A)"
+    },
+    {
+      "id": "asic_12de_external_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2B) excludes (2A) where the failure was due to another person or another cause beyond control, and reasonable precautions and due diligence were exercised.",
+      "boolean_inputs": [
+        "dueToOtherPerson",
+        "dueToOtherBeyondControl",
+        "reasonablePrecautions",
+        "dueDiligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "dueToOtherPerson"
+              },
+              {
+                "var": "dueToOtherBeyondControl"
+              }
+            ]
+          },
+          {
+            "var": "reasonablePrecautions"
+          },
+          {
+            "var": "dueDiligence"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DE",
+      "provision_key": "v3:ebb8f1f0c0cf1b59d0ce895643a9386068c779978363ae57e0f20fb9013262c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DE Offering rebates, gifts, prizes etc. / subsection (2B)"
+    },
+    {
+      "id": "asic_12de_replacement_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2C) excludes (2A) for the offer when a different item is offered as replacement and the other person agrees to receive it.",
+      "boolean_inputs": [
+        "differentItemOffered",
+        "otherPersonAgrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "differentItemOffered"
+          },
+          {
+            "var": "otherPersonAgrees"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DE",
+      "provision_key": "v3:ebb8f1f0c0cf1b59d0ce895643a9386068c779978363ae57e0f20fb9013262c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fb148a7654996b2b5b2296b97d1fc3e31d601415ab3a89822b7ae2e1cf7949f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DE Offering rebates, gifts, prizes etc. / subsection (2C)"
     }
   ]
 }

@@ -1,0 +1,156 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DQ",
+  "provision_key": "v3:e7ac4446e92d7798f0fbe6eb53950c93d85f359faca8e7855e9ffb3ae2740d47",
+  "provision_sha256": "b0cd2a392737ccaa6bb26e08184eb343033199b33da1c2d6f288a77a94e08faa",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DQ": {
+      "start": 0,
+      "end": 2731,
+      "sha256": "b0cd2a392737ccaa6bb26e08184eb343033199b33da1c2d6f288a77a94e08faa"
+    },
+    "12DQ(1)": {
+      "start": 169,
+      "end": 662,
+      "sha256": "c0f2599bd9232a7dd49f8c4a1d2cd39a66f0e2a68ddd0ad76ffbc7fcb6e3864b"
+    },
+    "12DQ(2)": {
+      "start": 663,
+      "end": 1180,
+      "sha256": "56ade190bad52a6ae0b0068e62b813ac61adaacc65f15dd66f63cfab3346b938"
+    },
+    "12DQ(3)": {
+      "start": 1181,
+      "end": 1685,
+      "sha256": "d52f9b25e85afcb5109182236a591d65c9cfa9c6a1ca157e8395411fc46173ac"
+    },
+    "12DQ(4)": {
+      "start": 1686,
+      "end": 2467,
+      "sha256": "322ba5ac50e18d8eac722541f46796b23952f2f2cf58dd96e601b661c19d4173"
+    },
+    "12DQ(5)": {
+      "start": 2468,
+      "end": 2731,
+      "sha256": "85051af40e04f08bb3ae53644ccb474eb1077fcc5a3f77c6ff63217934bf135b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dq_principal_sale",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "principalAcquiredOrCommitted",
+        "principalProviderSells",
+        "addonProduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommitted"
+          },
+          {
+            "var": "principalProviderSells"
+          },
+          {
+            "var": "addonProduct"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers the principal provider selling the related add-on product to the customer.",
+      "passage_ids": [
+        "12DQ(1)"
+      ]
+    },
+    {
+      "id": "asic_12dq_principal_third_sale",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "principalAcquiredOrCommitted",
+        "thirdPartySells",
+        "addonProduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommitted"
+          },
+          {
+            "var": "thirdPartySells"
+          },
+          {
+            "var": "addonProduct"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) covers acquisition or commitment from the first person and sale of the related add-on product by a third person.",
+      "passage_ids": [
+        "12DQ(2)"
+      ]
+    },
+    {
+      "id": "asic_12dq_late_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "deferralExists",
+        "saleAfterEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deferralExists"
+          },
+          {
+            "var": "saleAfterEnd"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) excludes (1) and (2) where a deferral period exists and sale occurs after its end.",
+      "passage_ids": [
+        "12DQ(3)"
+      ]
+    },
+    {
+      "id": "asic_12dq_third_sale",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "thirdPartySellsToConsumer",
+        "addonForOtherPrincipal",
+        "noDeferral",
+        "saleBeforeEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "thirdPartySellsToConsumer"
+          },
+          {
+            "var": "addonForOtherPrincipal"
+          },
+          {
+            "or": [
+              {
+                "var": "noDeferral"
+              },
+              {
+                "var": "saleBeforeEnd"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (4) covers third-party sale of the related product where no deferral exists or sale is before the end of the period.",
+      "passage_ids": [
+        "12DQ(4)"
+      ]
+    }
+  ]
+}

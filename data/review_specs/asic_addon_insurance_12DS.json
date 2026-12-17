@@ -1,0 +1,91 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DS",
+  "provision_key": "v3:f8e5e6c772b8b2fb35e6dab369693208e4d936774d20c035ba9307ef121c5577",
+  "provision_sha256": "ab9bdef5e609ca23fad02be3b0f17ece4709bc84a5c61285a263d58ef1f0257d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DS": {
+      "start": 0,
+      "end": 1818,
+      "sha256": "ab9bdef5e609ca23fad02be3b0f17ece4709bc84a5c61285a263d58ef1f0257d"
+    },
+    "12DS(1)": {
+      "start": 75,
+      "end": 848,
+      "sha256": "d69510692bfa687c1d64d57e2a7d6253d672723e105647d55237ffefcbae8767"
+    },
+    "12DS(2)": {
+      "start": 849,
+      "end": 1818,
+      "sha256": "59e1787a8fa9ddf0f1a10192309680275bd6903c30858ae5dc9cec5a163f1e31"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12ds_direct_optout",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "principalAcquiredOrCommitted",
+        "offersOrInvites",
+        "addonProduct",
+        "customerInformedFirstBefore"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommitted"
+          },
+          {
+            "var": "offersOrInvites"
+          },
+          {
+            "var": "addonProduct"
+          },
+          {
+            "var": "customerInformedFirstBefore"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers an offer, request or invitation after the customer informed the first person of the opt-out.",
+      "passage_ids": [
+        "12DS(1)"
+      ]
+    },
+    {
+      "id": "asic_12ds_indirect_optout",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "principalAcquiredOrCommitted",
+        "offersOrInvites",
+        "addonProduct",
+        "customerInformedQualifyingOtherBefore"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommitted"
+          },
+          {
+            "var": "offersOrInvites"
+          },
+          {
+            "var": "addonProduct"
+          },
+          {
+            "var": "customerInformedQualifyingOtherBefore"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) covers prior notice to the principal provider if different from the first person, or a qualifying other person in the specified arrangement.",
+      "passage_ids": [
+        "12DS(2)"
+      ]
+    }
+  ]
+}

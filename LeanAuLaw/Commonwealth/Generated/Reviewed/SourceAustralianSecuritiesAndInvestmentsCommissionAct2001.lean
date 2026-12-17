@@ -916,6 +916,300 @@ theorem asic_12dn_land_exception_depends_on_onBehalfOrArrangementRelated :
 theorem asic_12dn_land_exception_rejecting_assignment :
     asic_12dn_land_exception false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection (1) requires a financial product offered or sold in connection with the customer acquiring or committing to the principal product, by the provider or under its arrangement, managing related financial risk and constituting insurance or a benefit under the specified insurance contract.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DO Meaning of add ‑ on insurance product / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2112d672634405c260cb2fbe2f488601fc77267e72260fb90ac82f4bfd514a83. -/
+def asic_12do_product (financialProduct customerConnection providerOrArrangement managesRelatedRisk insuranceOrBenefit : Bool) : Bool :=
+  (financialProduct && customerConnection && providerOrArrangement && managesRelatedRisk && insuranceOrBenefit)
+theorem asic_12do_product_satisfying_assignment :
+    asic_12do_product true true true true true = true := rfl
+theorem asic_12do_product_depends_on_financialProduct :
+    (asic_12do_product false true true true true = false) ∧
+      asic_12do_product true true true true true = true := by constructor <;> rfl
+theorem asic_12do_product_depends_on_customerConnection :
+    (asic_12do_product true false true true true = false) ∧
+      asic_12do_product true true true true true = true := by constructor <;> rfl
+theorem asic_12do_product_depends_on_providerOrArrangement :
+    (asic_12do_product true true false true true = false) ∧
+      asic_12do_product true true true true true = true := by constructor <;> rfl
+theorem asic_12do_product_depends_on_managesRelatedRisk :
+    (asic_12do_product true true true false true = false) ∧
+      asic_12do_product true true true true true = true := by constructor <;> rfl
+theorem asic_12do_product_depends_on_insuranceOrBenefit :
+    (asic_12do_product true true true true false = false) ∧
+      asic_12do_product true true true true true = true := by constructor <;> rfl
+theorem asic_12do_product_rejecting_assignment :
+    asic_12do_product false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) includes ordinary insurance despite other provisions and a contract to the extent of its insurance provisions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DO Meaning of add ‑ on insurance product / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2112d672634405c260cb2fbe2f488601fc77267e72260fb90ac82f4bfd514a83. -/
+def asic_12do_insurance (ordinaryInsurance includesInsuranceProvisions : Bool) : Bool :=
+  (ordinaryInsurance || includesInsuranceProvisions)
+theorem asic_12do_insurance_satisfying_assignment :
+    asic_12do_insurance false true = true := rfl
+theorem asic_12do_insurance_depends_on_ordinaryInsurance :
+    (asic_12do_insurance false false = false) ∧
+      asic_12do_insurance true false = true := by constructor <;> rfl
+theorem asic_12do_insurance_depends_on_includesInsuranceProvisions :
+    (asic_12do_insurance false false = false) ∧
+      asic_12do_insurance false true = true := by constructor <;> rfl
+theorem asic_12do_insurance_rejecting_assignment :
+    asic_12do_insurance false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (1) and (2) require the determined information in the determined form and manner in connection with the acquisition or proposed acquisition.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DP Meaning of add ‑ on insurance deferral period and add ‑ on insurance pre ‑ deferral period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 51d87df699fa450e6eabf893e45b473496cd68e0eeb7ce6c5cecdc1ee434db16. -/
+def asic_12dp_deferral (acquiresOrCommits informationAsDetermined correctFormAndManner connectionToAcquisition : Bool) : Bool :=
+  (acquiresOrCommits && informationAsDetermined && correctFormAndManner && connectionToAcquisition)
+theorem asic_12dp_deferral_satisfying_assignment :
+    asic_12dp_deferral true true true true = true := rfl
+theorem asic_12dp_deferral_depends_on_acquiresOrCommits :
+    (asic_12dp_deferral false true true true = false) ∧
+      asic_12dp_deferral true true true true = true := by constructor <;> rfl
+theorem asic_12dp_deferral_depends_on_informationAsDetermined :
+    (asic_12dp_deferral true false true true = false) ∧
+      asic_12dp_deferral true true true true = true := by constructor <;> rfl
+theorem asic_12dp_deferral_depends_on_correctFormAndManner :
+    (asic_12dp_deferral true true false true = false) ∧
+      asic_12dp_deferral true true true true = true := by constructor <;> rfl
+theorem asic_12dp_deferral_depends_on_connectionToAcquisition :
+    (asic_12dp_deferral true true true false = false) ∧
+      asic_12dp_deferral true true true true = true := by constructor <;> rfl
+theorem asic_12dp_deferral_rejecting_assignment :
+    asic_12dp_deferral false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) covers the principal provider selling the related add-on product to the customer.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DQ Prohibition on selling add ‑ on insurance products before end of add ‑ on insurance deferral period etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b0cd2a392737ccaa6bb26e08184eb343033199b33da1c2d6f288a77a94e08faa. -/
+def asic_12dq_principal_sale (principalAcquiredOrCommitted principalProviderSells addonProduct : Bool) : Bool :=
+  (principalAcquiredOrCommitted && principalProviderSells && addonProduct)
+theorem asic_12dq_principal_sale_satisfying_assignment :
+    asic_12dq_principal_sale true true true = true := rfl
+theorem asic_12dq_principal_sale_depends_on_principalAcquiredOrCommitted :
+    (asic_12dq_principal_sale false true true = false) ∧
+      asic_12dq_principal_sale true true true = true := by constructor <;> rfl
+theorem asic_12dq_principal_sale_depends_on_principalProviderSells :
+    (asic_12dq_principal_sale true false true = false) ∧
+      asic_12dq_principal_sale true true true = true := by constructor <;> rfl
+theorem asic_12dq_principal_sale_depends_on_addonProduct :
+    (asic_12dq_principal_sale true true false = false) ∧
+      asic_12dq_principal_sale true true true = true := by constructor <;> rfl
+theorem asic_12dq_principal_sale_rejecting_assignment :
+    asic_12dq_principal_sale false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) covers acquisition or commitment from the first person and sale of the related add-on product by a third person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DQ Prohibition on selling add ‑ on insurance products before end of add ‑ on insurance deferral period etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b0cd2a392737ccaa6bb26e08184eb343033199b33da1c2d6f288a77a94e08faa. -/
+def asic_12dq_principal_third_sale (principalAcquiredOrCommitted thirdPartySells addonProduct : Bool) : Bool :=
+  (principalAcquiredOrCommitted && thirdPartySells && addonProduct)
+theorem asic_12dq_principal_third_sale_satisfying_assignment :
+    asic_12dq_principal_third_sale true true true = true := rfl
+theorem asic_12dq_principal_third_sale_depends_on_principalAcquiredOrCommitted :
+    (asic_12dq_principal_third_sale false true true = false) ∧
+      asic_12dq_principal_third_sale true true true = true := by constructor <;> rfl
+theorem asic_12dq_principal_third_sale_depends_on_thirdPartySells :
+    (asic_12dq_principal_third_sale true false true = false) ∧
+      asic_12dq_principal_third_sale true true true = true := by constructor <;> rfl
+theorem asic_12dq_principal_third_sale_depends_on_addonProduct :
+    (asic_12dq_principal_third_sale true true false = false) ∧
+      asic_12dq_principal_third_sale true true true = true := by constructor <;> rfl
+theorem asic_12dq_principal_third_sale_rejecting_assignment :
+    asic_12dq_principal_third_sale false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) excludes (1) and (2) where a deferral period exists and sale occurs after its end.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DQ Prohibition on selling add ‑ on insurance products before end of add ‑ on insurance deferral period etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b0cd2a392737ccaa6bb26e08184eb343033199b33da1c2d6f288a77a94e08faa. -/
+def asic_12dq_late_exception (deferralExists saleAfterEnd : Bool) : Bool :=
+  (deferralExists && saleAfterEnd)
+theorem asic_12dq_late_exception_satisfying_assignment :
+    asic_12dq_late_exception true true = true := rfl
+theorem asic_12dq_late_exception_depends_on_deferralExists :
+    (asic_12dq_late_exception false true = false) ∧
+      asic_12dq_late_exception true true = true := by constructor <;> rfl
+theorem asic_12dq_late_exception_depends_on_saleAfterEnd :
+    (asic_12dq_late_exception true false = false) ∧
+      asic_12dq_late_exception true true = true := by constructor <;> rfl
+theorem asic_12dq_late_exception_rejecting_assignment :
+    asic_12dq_late_exception false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (4) covers third-party sale of the related product where no deferral exists or sale is before the end of the period.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DQ Prohibition on selling add ‑ on insurance products before end of add ‑ on insurance deferral period etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b0cd2a392737ccaa6bb26e08184eb343033199b33da1c2d6f288a77a94e08faa. -/
+def asic_12dq_third_sale (thirdPartySellsToConsumer addonForOtherPrincipal noDeferral saleBeforeEnd : Bool) : Bool :=
+  (thirdPartySellsToConsumer && addonForOtherPrincipal && (noDeferral || saleBeforeEnd))
+theorem asic_12dq_third_sale_satisfying_assignment :
+    asic_12dq_third_sale true true false true = true := rfl
+theorem asic_12dq_third_sale_depends_on_thirdPartySellsToConsumer :
+    (asic_12dq_third_sale false true false true = false) ∧
+      asic_12dq_third_sale true true false true = true := by constructor <;> rfl
+theorem asic_12dq_third_sale_depends_on_addonForOtherPrincipal :
+    (asic_12dq_third_sale true false false true = false) ∧
+      asic_12dq_third_sale true true false true = true := by constructor <;> rfl
+theorem asic_12dq_third_sale_depends_on_noDeferral :
+    (asic_12dq_third_sale true true false false = false) ∧
+      asic_12dq_third_sale true true true false = true := by constructor <;> rfl
+theorem asic_12dq_third_sale_depends_on_saleBeforeEnd :
+    (asic_12dq_third_sale true true false false = false) ∧
+      asic_12dq_third_sale true true false true = true := by constructor <;> rfl
+theorem asic_12dq_third_sale_rejecting_assignment :
+    asic_12dq_third_sale false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) covers the principal provider’s non-written offer, request or invitation of the related add-on product.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DR Prohibition on offering add ‑ on insurance product during add ‑ on insurance deferral period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3fedbc9726d8f325c2b2e68f2a3931c23917daebe423d9cf4676905f78689104. -/
+def asic_12dr_principal_offer (principalAcquiredOrCommittedFromProvider offersOrInvites addonProduct notWritten : Bool) : Bool :=
+  (principalAcquiredOrCommittedFromProvider && offersOrInvites && addonProduct && notWritten)
+theorem asic_12dr_principal_offer_satisfying_assignment :
+    asic_12dr_principal_offer true true true true = true := rfl
+theorem asic_12dr_principal_offer_depends_on_principalAcquiredOrCommittedFromProvider :
+    (asic_12dr_principal_offer false true true true = false) ∧
+      asic_12dr_principal_offer true true true true = true := by constructor <;> rfl
+theorem asic_12dr_principal_offer_depends_on_offersOrInvites :
+    (asic_12dr_principal_offer true false true true = false) ∧
+      asic_12dr_principal_offer true true true true = true := by constructor <;> rfl
+theorem asic_12dr_principal_offer_depends_on_addonProduct :
+    (asic_12dr_principal_offer true true false true = false) ∧
+      asic_12dr_principal_offer true true true true = true := by constructor <;> rfl
+theorem asic_12dr_principal_offer_depends_on_notWritten :
+    (asic_12dr_principal_offer true true true false = false) ∧
+      asic_12dr_principal_offer true true true true = true := by constructor <;> rfl
+theorem asic_12dr_principal_offer_rejecting_assignment :
+    asic_12dr_principal_offer false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) excludes (1) during pre-deferral or after the end of six weeks beginning on the first day of an existing deferral period.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DR Prohibition on offering add ‑ on insurance product during add ‑ on insurance deferral period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3fedbc9726d8f325c2b2e68f2a3931c23917daebe423d9cf4676905f78689104. -/
+def asic_12dr_timing_exception (duringPreDeferral afterSixWeeksWithDeferral : Bool) : Bool :=
+  (duringPreDeferral || afterSixWeeksWithDeferral)
+theorem asic_12dr_timing_exception_satisfying_assignment :
+    asic_12dr_timing_exception false true = true := rfl
+theorem asic_12dr_timing_exception_depends_on_duringPreDeferral :
+    (asic_12dr_timing_exception false false = false) ∧
+      asic_12dr_timing_exception true false = true := by constructor <;> rfl
+theorem asic_12dr_timing_exception_depends_on_afterSixWeeksWithDeferral :
+    (asic_12dr_timing_exception false false = false) ∧
+      asic_12dr_timing_exception false true = true := by constructor <;> rfl
+theorem asic_12dr_timing_exception_rejecting_assignment :
+    asic_12dr_timing_exception false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) covers a third party’s non-written offer, request or invitation during the six-week period where a deferral exists.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DR Prohibition on offering add ‑ on insurance product during add ‑ on insurance deferral period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3fedbc9726d8f325c2b2e68f2a3931c23917daebe423d9cf4676905f78689104. -/
+def asic_12dr_third_offer (principalAcquiredOrCommitted thirdPartyOffersOrInvites addonProduct notWritten deferralExists duringSixWeeks : Bool) : Bool :=
+  (principalAcquiredOrCommitted && thirdPartyOffersOrInvites && addonProduct && notWritten && deferralExists && duringSixWeeks)
+theorem asic_12dr_third_offer_satisfying_assignment :
+    asic_12dr_third_offer true true true true true true = true := rfl
+theorem asic_12dr_third_offer_depends_on_principalAcquiredOrCommitted :
+    (asic_12dr_third_offer false true true true true true = false) ∧
+      asic_12dr_third_offer true true true true true true = true := by constructor <;> rfl
+theorem asic_12dr_third_offer_depends_on_thirdPartyOffersOrInvites :
+    (asic_12dr_third_offer true false true true true true = false) ∧
+      asic_12dr_third_offer true true true true true true = true := by constructor <;> rfl
+theorem asic_12dr_third_offer_depends_on_addonProduct :
+    (asic_12dr_third_offer true true false true true true = false) ∧
+      asic_12dr_third_offer true true true true true true = true := by constructor <;> rfl
+theorem asic_12dr_third_offer_depends_on_notWritten :
+    (asic_12dr_third_offer true true true false true true = false) ∧
+      asic_12dr_third_offer true true true true true true = true := by constructor <;> rfl
+theorem asic_12dr_third_offer_depends_on_deferralExists :
+    (asic_12dr_third_offer true true true true false true = false) ∧
+      asic_12dr_third_offer true true true true true true = true := by constructor <;> rfl
+theorem asic_12dr_third_offer_depends_on_duringSixWeeks :
+    (asic_12dr_third_offer true true true true true false = false) ∧
+      asic_12dr_third_offer true true true true true true = true := by constructor <;> rfl
+theorem asic_12dr_third_offer_rejecting_assignment :
+    asic_12dr_third_offer false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (4) excludes (1) and (3) for a response to customer-initiated contact after deferral or limited to the purpose of that contact.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DR Prohibition on offering add ‑ on insurance product during add ‑ on insurance deferral period / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3fedbc9726d8f325c2b2e68f2a3931c23917daebe423d9cf4676905f78689104. -/
+def asic_12dr_contact_exception (customerInitiated afterDeferralEnd onlyInitiatedPurpose : Bool) : Bool :=
+  (customerInitiated && (afterDeferralEnd || onlyInitiatedPurpose))
+theorem asic_12dr_contact_exception_satisfying_assignment :
+    asic_12dr_contact_exception true false true = true := rfl
+theorem asic_12dr_contact_exception_depends_on_customerInitiated :
+    (asic_12dr_contact_exception false false true = false) ∧
+      asic_12dr_contact_exception true false true = true := by constructor <;> rfl
+theorem asic_12dr_contact_exception_depends_on_afterDeferralEnd :
+    (asic_12dr_contact_exception true false false = false) ∧
+      asic_12dr_contact_exception true true false = true := by constructor <;> rfl
+theorem asic_12dr_contact_exception_depends_on_onlyInitiatedPurpose :
+    (asic_12dr_contact_exception true false false = false) ∧
+      asic_12dr_contact_exception true false true = true := by constructor <;> rfl
+theorem asic_12dr_contact_exception_rejecting_assignment :
+    asic_12dr_contact_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) covers an offer, request or invitation after the customer informed the first person of the opt-out.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DS Prohibition on offering add ‑ on insurance product—customer opt ‑ out / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ab9bdef5e609ca23fad02be3b0f17ece4709bc84a5c61285a263d58ef1f0257d. -/
+def asic_12ds_direct_optout (principalAcquiredOrCommitted offersOrInvites addonProduct customerInformedFirstBefore : Bool) : Bool :=
+  (principalAcquiredOrCommitted && offersOrInvites && addonProduct && customerInformedFirstBefore)
+theorem asic_12ds_direct_optout_satisfying_assignment :
+    asic_12ds_direct_optout true true true true = true := rfl
+theorem asic_12ds_direct_optout_depends_on_principalAcquiredOrCommitted :
+    (asic_12ds_direct_optout false true true true = false) ∧
+      asic_12ds_direct_optout true true true true = true := by constructor <;> rfl
+theorem asic_12ds_direct_optout_depends_on_offersOrInvites :
+    (asic_12ds_direct_optout true false true true = false) ∧
+      asic_12ds_direct_optout true true true true = true := by constructor <;> rfl
+theorem asic_12ds_direct_optout_depends_on_addonProduct :
+    (asic_12ds_direct_optout true true false true = false) ∧
+      asic_12ds_direct_optout true true true true = true := by constructor <;> rfl
+theorem asic_12ds_direct_optout_depends_on_customerInformedFirstBefore :
+    (asic_12ds_direct_optout true true true false = false) ∧
+      asic_12ds_direct_optout true true true true = true := by constructor <;> rfl
+theorem asic_12ds_direct_optout_rejecting_assignment :
+    asic_12ds_direct_optout false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) covers prior notice to the principal provider if different from the first person, or a qualifying other person in the specified arrangement.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DS Prohibition on offering add ‑ on insurance product—customer opt ‑ out / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ab9bdef5e609ca23fad02be3b0f17ece4709bc84a5c61285a263d58ef1f0257d. -/
+def asic_12ds_indirect_optout (principalAcquiredOrCommitted offersOrInvites addonProduct customerInformedQualifyingOtherBefore : Bool) : Bool :=
+  (principalAcquiredOrCommitted && offersOrInvites && addonProduct && customerInformedQualifyingOtherBefore)
+theorem asic_12ds_indirect_optout_satisfying_assignment :
+    asic_12ds_indirect_optout true true true true = true := rfl
+theorem asic_12ds_indirect_optout_depends_on_principalAcquiredOrCommitted :
+    (asic_12ds_indirect_optout false true true true = false) ∧
+      asic_12ds_indirect_optout true true true true = true := by constructor <;> rfl
+theorem asic_12ds_indirect_optout_depends_on_offersOrInvites :
+    (asic_12ds_indirect_optout true false true true = false) ∧
+      asic_12ds_indirect_optout true true true true = true := by constructor <;> rfl
+theorem asic_12ds_indirect_optout_depends_on_addonProduct :
+    (asic_12ds_indirect_optout true true false true = false) ∧
+      asic_12ds_indirect_optout true true true true = true := by constructor <;> rfl
+theorem asic_12ds_indirect_optout_depends_on_customerInformedQualifyingOtherBefore :
+    (asic_12ds_indirect_optout true true true false = false) ∧
+      asic_12ds_indirect_optout true true true true = true := by constructor <;> rfl
+theorem asic_12ds_indirect_optout_rejecting_assignment :
+    asic_12ds_indirect_optout false false false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -1407,5 +1701,161 @@ theorem asic_12dn_land_exception_input_assignments_are_distinct : (booleanAssign
 theorem asic_12dn_land_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem asic_12dn_land_exception_truth_table_true_count : booleanTrueCount asic_12dn_land_exception_truth_table = 7 := by decide
 theorem asic_12dn_land_exception_truth_table_false_count : booleanFalseCount asic_12dn_land_exception_truth_table = 9 := by decide
+
+def asic_12do_product_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [financialProduct, customerConnection, providerOrArrangement, managesRelatedRisk, insuranceOrBenefit] =>
+        asic_12do_product financialProduct customerConnection providerOrArrangement managesRelatedRisk insuranceOrBenefit
+    | _ => false)
+theorem asic_12do_product_truth_table_row_count : asic_12do_product_truth_table.length = 32 := by simp [asic_12do_product_truth_table, booleanAssignments_length]
+theorem asic_12do_product_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12do_product_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12do_product_truth_table_true_count : booleanTrueCount asic_12do_product_truth_table = 1 := by decide
+theorem asic_12do_product_truth_table_false_count : booleanFalseCount asic_12do_product_truth_table = 31 := by decide
+
+def asic_12do_insurance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ordinaryInsurance, includesInsuranceProvisions] =>
+        asic_12do_insurance ordinaryInsurance includesInsuranceProvisions
+    | _ => false)
+theorem asic_12do_insurance_truth_table_row_count : asic_12do_insurance_truth_table.length = 4 := by simp [asic_12do_insurance_truth_table, booleanAssignments_length]
+theorem asic_12do_insurance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12do_insurance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12do_insurance_truth_table_true_count : booleanTrueCount asic_12do_insurance_truth_table = 3 := by decide
+theorem asic_12do_insurance_truth_table_false_count : booleanFalseCount asic_12do_insurance_truth_table = 1 := by decide
+
+def asic_12dp_deferral_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [acquiresOrCommits, informationAsDetermined, correctFormAndManner, connectionToAcquisition] =>
+        asic_12dp_deferral acquiresOrCommits informationAsDetermined correctFormAndManner connectionToAcquisition
+    | _ => false)
+theorem asic_12dp_deferral_truth_table_row_count : asic_12dp_deferral_truth_table.length = 16 := by simp [asic_12dp_deferral_truth_table, booleanAssignments_length]
+theorem asic_12dp_deferral_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dp_deferral_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dp_deferral_truth_table_true_count : booleanTrueCount asic_12dp_deferral_truth_table = 1 := by decide
+theorem asic_12dp_deferral_truth_table_false_count : booleanFalseCount asic_12dp_deferral_truth_table = 15 := by decide
+
+def asic_12dq_principal_sale_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [principalAcquiredOrCommitted, principalProviderSells, addonProduct] =>
+        asic_12dq_principal_sale principalAcquiredOrCommitted principalProviderSells addonProduct
+    | _ => false)
+theorem asic_12dq_principal_sale_truth_table_row_count : asic_12dq_principal_sale_truth_table.length = 8 := by simp [asic_12dq_principal_sale_truth_table, booleanAssignments_length]
+theorem asic_12dq_principal_sale_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dq_principal_sale_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dq_principal_sale_truth_table_true_count : booleanTrueCount asic_12dq_principal_sale_truth_table = 1 := by decide
+theorem asic_12dq_principal_sale_truth_table_false_count : booleanFalseCount asic_12dq_principal_sale_truth_table = 7 := by decide
+
+def asic_12dq_principal_third_sale_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [principalAcquiredOrCommitted, thirdPartySells, addonProduct] =>
+        asic_12dq_principal_third_sale principalAcquiredOrCommitted thirdPartySells addonProduct
+    | _ => false)
+theorem asic_12dq_principal_third_sale_truth_table_row_count : asic_12dq_principal_third_sale_truth_table.length = 8 := by simp [asic_12dq_principal_third_sale_truth_table, booleanAssignments_length]
+theorem asic_12dq_principal_third_sale_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dq_principal_third_sale_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dq_principal_third_sale_truth_table_true_count : booleanTrueCount asic_12dq_principal_third_sale_truth_table = 1 := by decide
+theorem asic_12dq_principal_third_sale_truth_table_false_count : booleanFalseCount asic_12dq_principal_third_sale_truth_table = 7 := by decide
+
+def asic_12dq_late_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [deferralExists, saleAfterEnd] =>
+        asic_12dq_late_exception deferralExists saleAfterEnd
+    | _ => false)
+theorem asic_12dq_late_exception_truth_table_row_count : asic_12dq_late_exception_truth_table.length = 4 := by simp [asic_12dq_late_exception_truth_table, booleanAssignments_length]
+theorem asic_12dq_late_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dq_late_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dq_late_exception_truth_table_true_count : booleanTrueCount asic_12dq_late_exception_truth_table = 1 := by decide
+theorem asic_12dq_late_exception_truth_table_false_count : booleanFalseCount asic_12dq_late_exception_truth_table = 3 := by decide
+
+def asic_12dq_third_sale_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [thirdPartySellsToConsumer, addonForOtherPrincipal, noDeferral, saleBeforeEnd] =>
+        asic_12dq_third_sale thirdPartySellsToConsumer addonForOtherPrincipal noDeferral saleBeforeEnd
+    | _ => false)
+theorem asic_12dq_third_sale_truth_table_row_count : asic_12dq_third_sale_truth_table.length = 16 := by simp [asic_12dq_third_sale_truth_table, booleanAssignments_length]
+theorem asic_12dq_third_sale_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dq_third_sale_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dq_third_sale_truth_table_true_count : booleanTrueCount asic_12dq_third_sale_truth_table = 3 := by decide
+theorem asic_12dq_third_sale_truth_table_false_count : booleanFalseCount asic_12dq_third_sale_truth_table = 13 := by decide
+
+def asic_12dr_principal_offer_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [principalAcquiredOrCommittedFromProvider, offersOrInvites, addonProduct, notWritten] =>
+        asic_12dr_principal_offer principalAcquiredOrCommittedFromProvider offersOrInvites addonProduct notWritten
+    | _ => false)
+theorem asic_12dr_principal_offer_truth_table_row_count : asic_12dr_principal_offer_truth_table.length = 16 := by simp [asic_12dr_principal_offer_truth_table, booleanAssignments_length]
+theorem asic_12dr_principal_offer_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12dr_principal_offer_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12dr_principal_offer_truth_table_true_count : booleanTrueCount asic_12dr_principal_offer_truth_table = 1 := by decide
+theorem asic_12dr_principal_offer_truth_table_false_count : booleanFalseCount asic_12dr_principal_offer_truth_table = 15 := by decide
+
+def asic_12dr_timing_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [duringPreDeferral, afterSixWeeksWithDeferral] =>
+        asic_12dr_timing_exception duringPreDeferral afterSixWeeksWithDeferral
+    | _ => false)
+theorem asic_12dr_timing_exception_truth_table_row_count : asic_12dr_timing_exception_truth_table.length = 4 := by simp [asic_12dr_timing_exception_truth_table, booleanAssignments_length]
+theorem asic_12dr_timing_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dr_timing_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dr_timing_exception_truth_table_true_count : booleanTrueCount asic_12dr_timing_exception_truth_table = 3 := by decide
+theorem asic_12dr_timing_exception_truth_table_false_count : booleanFalseCount asic_12dr_timing_exception_truth_table = 1 := by decide
+
+def asic_12dr_third_offer_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [principalAcquiredOrCommitted, thirdPartyOffersOrInvites, addonProduct, notWritten, deferralExists, duringSixWeeks] =>
+        asic_12dr_third_offer principalAcquiredOrCommitted thirdPartyOffersOrInvites addonProduct notWritten deferralExists duringSixWeeks
+    | _ => false)
+theorem asic_12dr_third_offer_truth_table_row_count : asic_12dr_third_offer_truth_table.length = 64 := by simp [asic_12dr_third_offer_truth_table, booleanAssignments_length]
+theorem asic_12dr_third_offer_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12dr_third_offer_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12dr_third_offer_truth_table_true_count : booleanTrueCount asic_12dr_third_offer_truth_table = 1 := by decide
+theorem asic_12dr_third_offer_truth_table_false_count : booleanFalseCount asic_12dr_third_offer_truth_table = 63 := by decide
+
+def asic_12dr_contact_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [customerInitiated, afterDeferralEnd, onlyInitiatedPurpose] =>
+        asic_12dr_contact_exception customerInitiated afterDeferralEnd onlyInitiatedPurpose
+    | _ => false)
+theorem asic_12dr_contact_exception_truth_table_row_count : asic_12dr_contact_exception_truth_table.length = 8 := by simp [asic_12dr_contact_exception_truth_table, booleanAssignments_length]
+theorem asic_12dr_contact_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dr_contact_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dr_contact_exception_truth_table_true_count : booleanTrueCount asic_12dr_contact_exception_truth_table = 3 := by decide
+theorem asic_12dr_contact_exception_truth_table_false_count : booleanFalseCount asic_12dr_contact_exception_truth_table = 5 := by decide
+
+def asic_12ds_direct_optout_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [principalAcquiredOrCommitted, offersOrInvites, addonProduct, customerInformedFirstBefore] =>
+        asic_12ds_direct_optout principalAcquiredOrCommitted offersOrInvites addonProduct customerInformedFirstBefore
+    | _ => false)
+theorem asic_12ds_direct_optout_truth_table_row_count : asic_12ds_direct_optout_truth_table.length = 16 := by simp [asic_12ds_direct_optout_truth_table, booleanAssignments_length]
+theorem asic_12ds_direct_optout_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12ds_direct_optout_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12ds_direct_optout_truth_table_true_count : booleanTrueCount asic_12ds_direct_optout_truth_table = 1 := by decide
+theorem asic_12ds_direct_optout_truth_table_false_count : booleanFalseCount asic_12ds_direct_optout_truth_table = 15 := by decide
+
+def asic_12ds_indirect_optout_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [principalAcquiredOrCommitted, offersOrInvites, addonProduct, customerInformedQualifyingOtherBefore] =>
+        asic_12ds_indirect_optout principalAcquiredOrCommitted offersOrInvites addonProduct customerInformedQualifyingOtherBefore
+    | _ => false)
+theorem asic_12ds_indirect_optout_truth_table_row_count : asic_12ds_indirect_optout_truth_table.length = 16 := by simp [asic_12ds_indirect_optout_truth_table, booleanAssignments_length]
+theorem asic_12ds_indirect_optout_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12ds_indirect_optout_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12ds_indirect_optout_truth_table_true_count : booleanTrueCount asic_12ds_indirect_optout_truth_table = 1 := by decide
+theorem asic_12ds_indirect_optout_truth_table_false_count : booleanFalseCount asic_12ds_indirect_optout_truth_table = 15 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

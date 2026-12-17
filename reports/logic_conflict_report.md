@@ -4980,3 +4980,13 @@ cases and applies only to sections 12DA, 12DB, 12DC and 12DF.
 The checks use supplied findings about scheme participants, prospects,
 card types and publication connections. They do not determine criminal
 liability or establish a contradiction in the Act.
+
+## ASIC add-on insurance
+
+The [add-on insurance model](../docs/ADDON_INSURANCE.md) checks timing,
+sale, offer and opt-out screens for sections 12DO–12DS. Three new
+[interactions](rule_conflict_checks.json) check the principal sale exception,
+the offer exceptions and the possible overlap of direct and indirect notices.
+The [finite cases](addon_insurance_checks.json) include the local calendar
+boundaries and the sale-time limit. Sections 12DT–12DZ and applicable
+instruments require separate assessment before reaching a legal conclusion.

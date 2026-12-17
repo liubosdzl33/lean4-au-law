@@ -160540,6 +160540,432 @@
       "excerpt_sha256": "9f16e6540f493d2d3b3d5b93d19f14e0d6726c862bf92017b5ef891603d8d87a",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DN Application of provisions of this Division to information providers / subsection (4)"
+    },
+    {
+      "id": "asic_12do_product",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires a financial product offered or sold in connection with the customer acquiring or committing to the principal product, by the provider or under its arrangement, managing related financial risk and constituting insurance or a benefit under the specified insurance contract.",
+      "boolean_inputs": [
+        "financialProduct",
+        "customerConnection",
+        "providerOrArrangement",
+        "managesRelatedRisk",
+        "insuranceOrBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "financialProduct"
+          },
+          {
+            "var": "customerConnection"
+          },
+          {
+            "var": "providerOrArrangement"
+          },
+          {
+            "var": "managesRelatedRisk"
+          },
+          {
+            "var": "insuranceOrBenefit"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DO",
+      "provision_key": "v3:af450305d0277c7041b40fe92d3ba34f13e598f6e4cc4bd2535fe0b28209bde5",
+      "extractor_version": 5,
+      "excerpt_sha256": "2112d672634405c260cb2fbe2f488601fc77267e72260fb90ac82f4bfd514a83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DO Meaning of add ‑ on insurance product / subsection (1)"
+    },
+    {
+      "id": "asic_12do_insurance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) includes ordinary insurance despite other provisions and a contract to the extent of its insurance provisions.",
+      "boolean_inputs": [
+        "ordinaryInsurance",
+        "includesInsuranceProvisions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ordinaryInsurance"
+          },
+          {
+            "var": "includesInsuranceProvisions"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DO",
+      "provision_key": "v3:af450305d0277c7041b40fe92d3ba34f13e598f6e4cc4bd2535fe0b28209bde5",
+      "extractor_version": 5,
+      "excerpt_sha256": "2112d672634405c260cb2fbe2f488601fc77267e72260fb90ac82f4bfd514a83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DO Meaning of add ‑ on insurance product / subsection (2)"
+    },
+    {
+      "id": "asic_12dp_deferral",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1) and (2) require the determined information in the determined form and manner in connection with the acquisition or proposed acquisition.",
+      "boolean_inputs": [
+        "acquiresOrCommits",
+        "informationAsDetermined",
+        "correctFormAndManner",
+        "connectionToAcquisition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquiresOrCommits"
+          },
+          {
+            "var": "informationAsDetermined"
+          },
+          {
+            "var": "correctFormAndManner"
+          },
+          {
+            "var": "connectionToAcquisition"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DP",
+      "provision_key": "v3:843dd5908e21ae68ce604c7a0154656e704dfa351d8ab1cd5ef47fe12fc871ae",
+      "extractor_version": 5,
+      "excerpt_sha256": "51d87df699fa450e6eabf893e45b473496cd68e0eeb7ce6c5cecdc1ee434db16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DP Meaning of add ‑ on insurance deferral period and add ‑ on insurance pre ‑ deferral period / subsection (1)"
+    },
+    {
+      "id": "asic_12dq_principal_sale",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers the principal provider selling the related add-on product to the customer.",
+      "boolean_inputs": [
+        "principalAcquiredOrCommitted",
+        "principalProviderSells",
+        "addonProduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommitted"
+          },
+          {
+            "var": "principalProviderSells"
+          },
+          {
+            "var": "addonProduct"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DQ",
+      "provision_key": "v3:e7ac4446e92d7798f0fbe6eb53950c93d85f359faca8e7855e9ffb3ae2740d47",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0cd2a392737ccaa6bb26e08184eb343033199b33da1c2d6f288a77a94e08faa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DQ Prohibition on selling add ‑ on insurance products before end of add ‑ on insurance deferral period etc. / subsection (1)"
+    },
+    {
+      "id": "asic_12dq_principal_third_sale",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) covers acquisition or commitment from the first person and sale of the related add-on product by a third person.",
+      "boolean_inputs": [
+        "principalAcquiredOrCommitted",
+        "thirdPartySells",
+        "addonProduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommitted"
+          },
+          {
+            "var": "thirdPartySells"
+          },
+          {
+            "var": "addonProduct"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DQ",
+      "provision_key": "v3:e7ac4446e92d7798f0fbe6eb53950c93d85f359faca8e7855e9ffb3ae2740d47",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0cd2a392737ccaa6bb26e08184eb343033199b33da1c2d6f288a77a94e08faa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DQ Prohibition on selling add ‑ on insurance products before end of add ‑ on insurance deferral period etc. / subsection (2)"
+    },
+    {
+      "id": "asic_12dq_late_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) excludes (1) and (2) where a deferral period exists and sale occurs after its end.",
+      "boolean_inputs": [
+        "deferralExists",
+        "saleAfterEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deferralExists"
+          },
+          {
+            "var": "saleAfterEnd"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DQ",
+      "provision_key": "v3:e7ac4446e92d7798f0fbe6eb53950c93d85f359faca8e7855e9ffb3ae2740d47",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0cd2a392737ccaa6bb26e08184eb343033199b33da1c2d6f288a77a94e08faa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DQ Prohibition on selling add ‑ on insurance products before end of add ‑ on insurance deferral period etc. / subsection (3)"
+    },
+    {
+      "id": "asic_12dq_third_sale",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) covers third-party sale of the related product where no deferral exists or sale is before the end of the period.",
+      "boolean_inputs": [
+        "thirdPartySellsToConsumer",
+        "addonForOtherPrincipal",
+        "noDeferral",
+        "saleBeforeEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "thirdPartySellsToConsumer"
+          },
+          {
+            "var": "addonForOtherPrincipal"
+          },
+          {
+            "or": [
+              {
+                "var": "noDeferral"
+              },
+              {
+                "var": "saleBeforeEnd"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DQ",
+      "provision_key": "v3:e7ac4446e92d7798f0fbe6eb53950c93d85f359faca8e7855e9ffb3ae2740d47",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0cd2a392737ccaa6bb26e08184eb343033199b33da1c2d6f288a77a94e08faa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DQ Prohibition on selling add ‑ on insurance products before end of add ‑ on insurance deferral period etc. / subsection (4)"
+    },
+    {
+      "id": "asic_12dr_principal_offer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers the principal provider’s non-written offer, request or invitation of the related add-on product.",
+      "boolean_inputs": [
+        "principalAcquiredOrCommittedFromProvider",
+        "offersOrInvites",
+        "addonProduct",
+        "notWritten"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommittedFromProvider"
+          },
+          {
+            "var": "offersOrInvites"
+          },
+          {
+            "var": "addonProduct"
+          },
+          {
+            "var": "notWritten"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DR",
+      "provision_key": "v3:4ed7773814fb192721f57efdedba1bde8f37162eb13d987844c4614c87291385",
+      "extractor_version": 5,
+      "excerpt_sha256": "3fedbc9726d8f325c2b2e68f2a3931c23917daebe423d9cf4676905f78689104",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DR Prohibition on offering add ‑ on insurance product during add ‑ on insurance deferral period / subsection (1)"
+    },
+    {
+      "id": "asic_12dr_timing_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) excludes (1) during pre-deferral or after the end of six weeks beginning on the first day of an existing deferral period.",
+      "boolean_inputs": [
+        "duringPreDeferral",
+        "afterSixWeeksWithDeferral"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "duringPreDeferral"
+          },
+          {
+            "var": "afterSixWeeksWithDeferral"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DR",
+      "provision_key": "v3:4ed7773814fb192721f57efdedba1bde8f37162eb13d987844c4614c87291385",
+      "extractor_version": 5,
+      "excerpt_sha256": "3fedbc9726d8f325c2b2e68f2a3931c23917daebe423d9cf4676905f78689104",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DR Prohibition on offering add ‑ on insurance product during add ‑ on insurance deferral period / subsection (2)"
+    },
+    {
+      "id": "asic_12dr_third_offer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) covers a third party’s non-written offer, request or invitation during the six-week period where a deferral exists.",
+      "boolean_inputs": [
+        "principalAcquiredOrCommitted",
+        "thirdPartyOffersOrInvites",
+        "addonProduct",
+        "notWritten",
+        "deferralExists",
+        "duringSixWeeks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommitted"
+          },
+          {
+            "var": "thirdPartyOffersOrInvites"
+          },
+          {
+            "var": "addonProduct"
+          },
+          {
+            "var": "notWritten"
+          },
+          {
+            "var": "deferralExists"
+          },
+          {
+            "var": "duringSixWeeks"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DR",
+      "provision_key": "v3:4ed7773814fb192721f57efdedba1bde8f37162eb13d987844c4614c87291385",
+      "extractor_version": 5,
+      "excerpt_sha256": "3fedbc9726d8f325c2b2e68f2a3931c23917daebe423d9cf4676905f78689104",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DR Prohibition on offering add ‑ on insurance product during add ‑ on insurance deferral period / subsection (3)"
+    },
+    {
+      "id": "asic_12dr_contact_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) excludes (1) and (3) for a response to customer-initiated contact after deferral or limited to the purpose of that contact.",
+      "boolean_inputs": [
+        "customerInitiated",
+        "afterDeferralEnd",
+        "onlyInitiatedPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "customerInitiated"
+          },
+          {
+            "or": [
+              {
+                "var": "afterDeferralEnd"
+              },
+              {
+                "var": "onlyInitiatedPurpose"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DR",
+      "provision_key": "v3:4ed7773814fb192721f57efdedba1bde8f37162eb13d987844c4614c87291385",
+      "extractor_version": 5,
+      "excerpt_sha256": "3fedbc9726d8f325c2b2e68f2a3931c23917daebe423d9cf4676905f78689104",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DR Prohibition on offering add ‑ on insurance product during add ‑ on insurance deferral period / subsection (4)"
+    },
+    {
+      "id": "asic_12ds_direct_optout",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers an offer, request or invitation after the customer informed the first person of the opt-out.",
+      "boolean_inputs": [
+        "principalAcquiredOrCommitted",
+        "offersOrInvites",
+        "addonProduct",
+        "customerInformedFirstBefore"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommitted"
+          },
+          {
+            "var": "offersOrInvites"
+          },
+          {
+            "var": "addonProduct"
+          },
+          {
+            "var": "customerInformedFirstBefore"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DS",
+      "provision_key": "v3:f8e5e6c772b8b2fb35e6dab369693208e4d936774d20c035ba9307ef121c5577",
+      "extractor_version": 5,
+      "excerpt_sha256": "ab9bdef5e609ca23fad02be3b0f17ece4709bc84a5c61285a263d58ef1f0257d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DS Prohibition on offering add ‑ on insurance product—customer opt ‑ out / subsection (1)"
+    },
+    {
+      "id": "asic_12ds_indirect_optout",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) covers prior notice to the principal provider if different from the first person, or a qualifying other person in the specified arrangement.",
+      "boolean_inputs": [
+        "principalAcquiredOrCommitted",
+        "offersOrInvites",
+        "addonProduct",
+        "customerInformedQualifyingOtherBefore"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommitted"
+          },
+          {
+            "var": "offersOrInvites"
+          },
+          {
+            "var": "addonProduct"
+          },
+          {
+            "var": "customerInformedQualifyingOtherBefore"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DS",
+      "provision_key": "v3:f8e5e6c772b8b2fb35e6dab369693208e4d936774d20c035ba9307ef121c5577",
+      "extractor_version": 5,
+      "excerpt_sha256": "ab9bdef5e609ca23fad02be3b0f17ece4709bc84a5c61285a263d58ef1f0257d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision DA — Deferred sales for add ‑ on insurance products / section 12DS Prohibition on offering add ‑ on insurance product—customer opt ‑ out / subsection (2)"
     }
   ]
 }

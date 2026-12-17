@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "reports/financial_services_local_drafts.json"
 LABELS = ("12DA", "12DB", "12DC", "12DD", "12DE", "12DF", "12DG",
-          "12DH", "12DI", "12DJ", "12DK", "12DL", "12DM", "12DN")
+          "12DH", "12DI", "12DJ", "12DK", "12DL", "12DM", "12DN",
+          "12DO", "12DP", "12DQ", "12DR", "12DS")
 NOTES = {
     "12DA": "The draft identifies the general prohibition and document exception. The reviewed screen also records the hypothetical continuous-disclosure exceptions.",
     "12DB": "The draft describes misleading as a default unless proven otherwise. The presumption applies to testimonial categories in proceedings and subsection (1B) rejects an onus of proving non-misleading conduct. The reviewed screen also distinguishes the listed categories and document exceptions.",
@@ -26,7 +27,16 @@ NOTES = {
     "12DL": "The draft omits the intended-use alternative for a previous card and the separate card-conversion restriction. The reviewed model includes both and the statutory card definitions.",
     "12DM": "The draft combines the reasonable-cause exceptions. The reviewed screens distinguish payment from payment or charge, and the guide records the separate burdens.",
     "12DN": "The draft describes a continuous range of sections. The full text names only 12DA, 12DB, 12DC and 12DF. The reviewed model also distinguishes the provider and publication exceptions. The draft saw a truncated prefix.",
+    "12DO": "The draft identifies the product relationship. The reviewed definition also distinguishes provider arrangements, insurance provisions and benefits under the provider’s insurance contract.",
+    "12DP": "The draft incorrectly requires information before acquisition or commitment. The period begins at the later of the relevant commitment or acquisition and the information time, and ends at the end of the fourth following day. The draft saw a truncated prefix.",
+    "12DQ": "The draft compresses the sale rules. The reviewed screens distinguish principal and third-party sales, absence of a deferral period, and the statutory sale-time limit.",
+    "12DR": "The draft compresses the timing and customer-contact exceptions. The reviewed screens distinguish pre-deferral, the six-week window and contact limited to its initiated purpose. The draft saw a truncated prefix.",
+    "12DS": "The draft captures direct notice. The reviewed screens also cover notice to a qualifying other person before the offer, request or invitation.",
 }
+
+def spec_path(label):
+    prefix = "asic_addon_insurance" if label in ("12DO", "12DP", "12DQ", "12DR", "12DS") else "asic_financial_conduct"
+    return ROOT / f"data/review_specs/{prefix}_{label}.json"
 
 
 def digest(data):
@@ -46,8 +56,8 @@ def build(path):
         if len(matches) != 1:
             raise ValueError(f"expected one draft for {label}")
         p = matches[0]
-        spec_path = ROOT / f"data/review_specs/asic_financial_conduct_{label}.json"
-        spec = read(spec_path)
+        path = spec_path(label)
+        spec = read(path)
         if (p["source_key"], p["version_id"], p["source_sha256"], p["provision_key"]) != (
                 spec["source_key"], spec["version_id"], spec["source_sha256"], spec["provision_key"]):
             raise ValueError(f"draft source binding differs for {label}")
@@ -65,7 +75,7 @@ def build(path):
         rows.append({k: p[k] for k in ("provision", "source_key", "version_id", "source_sha256",
                     "provision_key", "excerpt_sha256", "excerpt_truncated", "excerpt_chars", "source_section_chars", "prompt_tokens",
                     "prompt_cached_tokens", "generated_tokens", "elapsed_ms", "response_json_valid", "response")}
-                    | {"provision_sha256": spec["provision_sha256"], "spec_sha256": digest(spec_path.read_bytes()), "review_note": NOTES[label]})
+                    | {"provision_sha256": spec["provision_sha256"], "spec_sha256": digest(path.read_bytes()), "review_note": NOTES[label]})
     return {"source_report_sha256": digest(raw), "model": source["model"], "rows": rows,
             "limits": "Selected single local proposals. Review notes compare the proposals to the source. Usage is per recorded attempt and does not include all campaign costs."}
 
@@ -75,7 +85,7 @@ def check(report):
         raise ValueError("unexpected selected provisions")
     for row in report["rows"]:
         label = row["provision"]
-        path = ROOT / f"data/review_specs/asic_financial_conduct_{label}.json"
+        path = spec_path(label)
         spec = read(path)
         if (row["source_key"], row["version_id"], row["source_sha256"], row["provision_key"],
                 row["provision_sha256"], row["spec_sha256"]) != (

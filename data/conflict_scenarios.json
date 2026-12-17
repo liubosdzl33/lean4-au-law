@@ -29661,6 +29661,221 @@
       },
       "expect": "disjoint",
       "interpretation": "The effective publication exclusion does not apply to advertisements or the specified connected publications."
+    },
+    {
+      "id": "asic-12dq-sale-exception",
+      "variables": [
+        "principal",
+        "seller",
+        "addon",
+        "exists",
+        "late"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12dq_principal_sale",
+              "inputs": {
+                "principalAcquiredOrCommitted": {
+                  "var": "principal"
+                },
+                "principalProviderSells": {
+                  "var": "seller"
+                },
+                "addonProduct": {
+                  "var": "addon"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12dq_late_exception",
+                "inputs": {
+                  "deferralExists": {
+                    "var": "exists"
+                  },
+                  "saleAfterEnd": {
+                    "var": "late"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12dq_late_exception",
+          "inputs": {
+            "deferralExists": {
+              "var": "exists"
+            },
+            "saleAfterEnd": {
+              "var": "late"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The principal sale screen excludes sales after an existing deferral period."
+    },
+    {
+      "id": "asic-12dr-offer-exceptions",
+      "variables": [
+        "principal",
+        "offer",
+        "addon",
+        "nonwritten",
+        "pre",
+        "afterSix",
+        "response",
+        "afterEnd",
+        "purpose"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12dr_principal_offer",
+              "inputs": {
+                "principalAcquiredOrCommittedFromProvider": {
+                  "var": "principal"
+                },
+                "offersOrInvites": {
+                  "var": "offer"
+                },
+                "addonProduct": {
+                  "var": "addon"
+                },
+                "notWritten": {
+                  "var": "nonwritten"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12dr_timing_exception",
+                "inputs": {
+                  "duringPreDeferral": {
+                    "var": "pre"
+                  },
+                  "afterSixWeeksWithDeferral": {
+                    "var": "afterSix"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12dr_contact_exception",
+                "inputs": {
+                  "customerInitiated": {
+                    "var": "response"
+                  },
+                  "afterDeferralEnd": {
+                    "var": "afterEnd"
+                  },
+                  "onlyInitiatedPurpose": {
+                    "var": "purpose"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "or": [
+          {
+            "rule": {
+              "id": "asic_12dr_timing_exception",
+              "inputs": {
+                "duringPreDeferral": {
+                  "var": "pre"
+                },
+                "afterSixWeeksWithDeferral": {
+                  "var": "afterSix"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12dr_contact_exception",
+              "inputs": {
+                "customerInitiated": {
+                  "var": "response"
+                },
+                "afterDeferralEnd": {
+                  "var": "afterEnd"
+                },
+                "onlyInitiatedPurpose": {
+                  "var": "purpose"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The principal non-written offer screen excludes timing and qualifying customer-contact exceptions."
+    },
+    {
+      "id": "asic-12ds-notice-routes",
+      "variables": [
+        "principal",
+        "offer",
+        "addon",
+        "direct",
+        "indirect"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12ds_direct_optout",
+          "inputs": {
+            "principalAcquiredOrCommitted": {
+              "var": "principal"
+            },
+            "offersOrInvites": {
+              "var": "offer"
+            },
+            "addonProduct": {
+              "var": "addon"
+            },
+            "customerInformedFirstBefore": {
+              "var": "direct"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12ds_indirect_optout",
+          "inputs": {
+            "principalAcquiredOrCommitted": {
+              "var": "principal"
+            },
+            "offersOrInvites": {
+              "var": "offer"
+            },
+            "addonProduct": {
+              "var": "addon"
+            },
+            "customerInformedQualifyingOtherBefore": {
+              "var": "indirect"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Direct and qualifying indirect opt-out notices may both precede an offer. The two screens can overlap."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a66e451e701b76281bc828a59026c46faf8b267a3e6b4240e25640453e4bdc4f",
+  "scenarios_sha256": "9d7100e4a7aec9eebd67b76d818a8b6f748b49886585f8e2e297ab78bc8ca4cf",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -17803,6 +17803,95 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12DN",
           "sha256": "6ec4b90849b7806f25211da32508e79e5d96a3e92b2f152e00368857a055f184"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dq-sale-exception",
+      "interpretation": "The principal sale screen excludes sales after an existing deferral period.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dq_late_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DQ",
+          "sha256": "ac9b27ef14e8889b49ca15137e1fa1d3436b16c36c906aebb368bb2b47f833ad"
+        },
+        {
+          "id": "asic_12dq_principal_sale",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DQ",
+          "sha256": "2dc6074af6ad48c924f5d4fcf6dd9c3102dab8650ebbfe25c61a35400caa1685"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dr-offer-exceptions",
+      "interpretation": "The principal non-written offer screen excludes timing and qualifying customer-contact exceptions.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 5,
+      "barred": 432,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dr_contact_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DR",
+          "sha256": "b61861dff79cfdef9dc27e4d47986e78cea98e920e8430fd8adddfa0b40a176b"
+        },
+        {
+          "id": "asic_12dr_principal_offer",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DR",
+          "sha256": "8cc9ab8af7bce08f6197b17b6adf973154c3d2a16e04650862e404dbd7c01b26"
+        },
+        {
+          "id": "asic_12dr_timing_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DR",
+          "sha256": "b0d3ef5c64a316b1838f8405cd66ea9f0dc4a9607b6b2ff96212ed462dbdddfe"
+        }
+      ]
+    },
+    {
+      "id": "asic-12ds-notice-routes",
+      "interpretation": "Direct and qualifying indirect opt-out notices may both precede an offer. The two screens can overlap.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "principal": true,
+          "offer": true,
+          "addon": true,
+          "direct": true,
+          "indirect": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12ds_direct_optout",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DS",
+          "sha256": "917db30a74a02b1fb9020dafded778639f365a13315e463106e4280ac8e103a9"
+        },
+        {
+          "id": "asic_12ds_indirect_optout",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DS",
+          "sha256": "5f44e074aa58173866bacc9aee096f6d7ed4e38d00885939b7bc1b826e7c7511"
         }
       ]
     }

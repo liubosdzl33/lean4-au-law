@@ -1,0 +1,92 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DO",
+  "provision_key": "v3:af450305d0277c7041b40fe92d3ba34f13e598f6e4cc4bd2535fe0b28209bde5",
+  "provision_sha256": "2112d672634405c260cb2fbe2f488601fc77267e72260fb90ac82f4bfd514a83",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DO": {
+      "start": 0,
+      "end": 1482,
+      "sha256": "2112d672634405c260cb2fbe2f488601fc77267e72260fb90ac82f4bfd514a83"
+    },
+    "12DO(1)": {
+      "start": 43,
+      "end": 867,
+      "sha256": "b62cb7196b2744e081e6682c74ed6c18a813f531cb7f6854248add8e5add9d42"
+    },
+    "12DO(2)": {
+      "start": 868,
+      "end": 1259,
+      "sha256": "41ee6c767a5742f863279f6757cdd715670cea916adff959eac2299f8957fe70"
+    },
+    "12DO(3)": {
+      "start": 1260,
+      "end": 1482,
+      "sha256": "ffff45a8d28f0b634050e266101379756601cd9bb4bab54263393acac69c4408"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12do_product",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "financialProduct",
+        "customerConnection",
+        "providerOrArrangement",
+        "managesRelatedRisk",
+        "insuranceOrBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "financialProduct"
+          },
+          {
+            "var": "customerConnection"
+          },
+          {
+            "var": "providerOrArrangement"
+          },
+          {
+            "var": "managesRelatedRisk"
+          },
+          {
+            "var": "insuranceOrBenefit"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires a financial product offered or sold in connection with the customer acquiring or committing to the principal product, by the provider or under its arrangement, managing related financial risk and constituting insurance or a benefit under the specified insurance contract.",
+      "passage_ids": [
+        "12DO(1)"
+      ]
+    },
+    {
+      "id": "asic_12do_insurance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ordinaryInsurance",
+        "includesInsuranceProvisions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ordinaryInsurance"
+          },
+          {
+            "var": "includesInsuranceProvisions"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) includes ordinary insurance despite other provisions and a contract to the extent of its insurance provisions.",
+      "passage_ids": [
+        "12DO(2)"
+      ]
+    }
+  ]
+}

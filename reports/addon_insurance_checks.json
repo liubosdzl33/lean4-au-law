@@ -1,0 +1,81 @@
+{
+  "model_sha256": "5093740b8c6babce4eb4e9a3f4f687c504a8b6bb53154f9815589583ea36ad82",
+  "spec_sha256": {
+    "12DO": "9a7db05bde8dac500e789276b2c55af166b34c96f4d9d6c53877b74013dbb52e",
+    "12DP": "225e4c71a1fa897dcc70ba1fa0068b3507db2d39ac752ea049170ae9b3f6d451",
+    "12DQ": "66e57c7c558407660e20128fd163b9e69225db01057fe392753ca5e8ee3eed81",
+    "12DR": "719f077f2b483a8358cfc46bd3329f65d2157b82e06e46a8e2e36b3c6ecbb8b1",
+    "12DS": "5bd9c85c1debd1149328bce586478f65e5406f12dea86dbf1b49bf32dd7708d2"
+  },
+  "scope": "Selected ASIC add-on insurance screens before sections 12DU\u201312DZ and instrument exceptions. Calendar and legal classifications are supplied.",
+  "checks": [
+    {
+      "scenario": "addon-product",
+      "assignments": 512
+    },
+    {
+      "scenario": "inDeferral",
+      "assignments": 161
+    },
+    {
+      "scenario": "afterDeferral",
+      "assignments": 161
+    },
+    {
+      "scenario": "beforeDeferralEnd",
+      "assignments": 161
+    },
+    {
+      "scenario": "inPreDeferral",
+      "assignments": 161
+    },
+    {
+      "scenario": "inSixWeeks",
+      "assignments": 161
+    },
+    {
+      "scenario": "afterSixWeeks",
+      "assignments": 161
+    },
+    {
+      "scenario": "sale-timing",
+      "assignments": 161
+    },
+    {
+      "scenario": "principal-sale",
+      "assignments": 161
+    },
+    {
+      "scenario": "third-sale",
+      "assignments": 161
+    },
+    {
+      "scenario": "principal-offer",
+      "assignments": 224
+    },
+    {
+      "scenario": "third-offer",
+      "assignments": 224
+    },
+    {
+      "scenario": "principal-offer-conditions",
+      "assignments": 1792
+    },
+    {
+      "scenario": "third-offer-conditions",
+      "assignments": 1792
+    },
+    {
+      "scenario": "principal-sale-conditions",
+      "assignments": 112
+    },
+    {
+      "scenario": "direct-opt-out",
+      "assignments": 16
+    },
+    {
+      "scenario": "indirect-opt-out",
+      "assignments": 16
+    }
+  ]
+}

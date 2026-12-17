@@ -1,0 +1,163 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DR",
+  "provision_key": "v3:4ed7773814fb192721f57efdedba1bde8f37162eb13d987844c4614c87291385",
+  "provision_sha256": "3fedbc9726d8f325c2b2e68f2a3931c23917daebe423d9cf4676905f78689104",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DR": {
+      "start": 0,
+      "end": 3160,
+      "sha256": "3fedbc9726d8f325c2b2e68f2a3931c23917daebe423d9cf4676905f78689104"
+    },
+    "12DR(1)": {
+      "start": 148,
+      "end": 945,
+      "sha256": "15f783572a40a45828f98f7e0055b718bfca54d1eedc44a54773f4159f4c7cc3"
+    },
+    "12DR(2)": {
+      "start": 946,
+      "end": 1575,
+      "sha256": "dc802ad50479a9a636cdaccc9454f6a5e1ae3f1552c593a97c663e9ef380b672"
+    },
+    "12DR(3)": {
+      "start": 1576,
+      "end": 2651,
+      "sha256": "43596c6d9787c0bf97f5afef863cf0840cda78b638926cf10699459801c46cd4"
+    },
+    "12DR(4)": {
+      "start": 2652,
+      "end": 3160,
+      "sha256": "488edb0aa216e11d370b47fce7f5d4bb6515f9d8929f607047cb81046f935e99"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dr_principal_offer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "principalAcquiredOrCommittedFromProvider",
+        "offersOrInvites",
+        "addonProduct",
+        "notWritten"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommittedFromProvider"
+          },
+          {
+            "var": "offersOrInvites"
+          },
+          {
+            "var": "addonProduct"
+          },
+          {
+            "var": "notWritten"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers the principal provider’s non-written offer, request or invitation of the related add-on product.",
+      "passage_ids": [
+        "12DR(1)"
+      ]
+    },
+    {
+      "id": "asic_12dr_timing_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "duringPreDeferral",
+        "afterSixWeeksWithDeferral"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "duringPreDeferral"
+          },
+          {
+            "var": "afterSixWeeksWithDeferral"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) excludes (1) during pre-deferral or after the end of six weeks beginning on the first day of an existing deferral period.",
+      "passage_ids": [
+        "12DR(2)"
+      ]
+    },
+    {
+      "id": "asic_12dr_third_offer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "principalAcquiredOrCommitted",
+        "thirdPartyOffersOrInvites",
+        "addonProduct",
+        "notWritten",
+        "deferralExists",
+        "duringSixWeeks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "principalAcquiredOrCommitted"
+          },
+          {
+            "var": "thirdPartyOffersOrInvites"
+          },
+          {
+            "var": "addonProduct"
+          },
+          {
+            "var": "notWritten"
+          },
+          {
+            "var": "deferralExists"
+          },
+          {
+            "var": "duringSixWeeks"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) covers a third party’s non-written offer, request or invitation during the six-week period where a deferral exists.",
+      "passage_ids": [
+        "12DR(3)"
+      ]
+    },
+    {
+      "id": "asic_12dr_contact_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "customerInitiated",
+        "afterDeferralEnd",
+        "onlyInitiatedPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "customerInitiated"
+          },
+          {
+            "or": [
+              {
+                "var": "afterDeferralEnd"
+              },
+              {
+                "var": "onlyInitiatedPurpose"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (4) excludes (1) and (3) for a response to customer-initiated contact after deferral or limited to the purpose of that contact.",
+      "passage_ids": [
+        "12DR(4)"
+      ]
+    }
+  ]
+}

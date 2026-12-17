@@ -62,22 +62,35 @@ UTILITY_JOBS = {
 }
 
 
+DUTY_JOBS = {
+    "57": "When may a housing provider impose a service charge under section 57(1), (2) and (2A)?",
+    "58": "When must a provider indemnify the renter under section 58(1) and (2)?",
+    "59": "When does section 59 prohibit use or permission of use for an illegal purpose?",
+    "60": "When does section 60(1) prohibit use or permission of use causing a nuisance?",
+    "61": "When does section 61 prohibit damage by a renter or visitor, excluding fair wear?",
+    "62": "When is a renter required to give written notice under section 62(1)?",
+    "63": "When does section 63(1) require the renter to keep premises reasonably clean?",
+    "63A": "When is interference with a prescribed safety device restricted under section 63A(1)?",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities"), default="interpretation")
+    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties"), default="interpretation")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true", help="verify recorded candidates without model calls")
     args = parser.parse_args()
-    if args.source in ("tenancies", "rent-orders", "utilities"):
+    if args.source in ("tenancies", "rent-orders", "utilities", "duties"):
         from tools.verify_victoria_tenancies import KEY, PINS as TENANCY_PINS, evidence, section_texts as tenancy_texts
         source, payload = read_source(key=KEY)
         if evidence(source, payload) != json.loads(TENANCY_PINS.read_text()):
             raise ValueError("tenancy section fingerprints differ")
         sections = tenancy_texts(payload)
-        jobs = {"tenancies": TENANCY_JOBS, "rent-orders": RENT_ORDER_JOBS, "utilities": UTILITY_JOBS}[args.source]
+        jobs = {"tenancies": TENANCY_JOBS, "rent-orders": RENT_ORDER_JOBS, "utilities": UTILITY_JOBS,
+                "duties": DUTY_JOBS}[args.source]
         default_report = {"tenancies": "vic_tenancies_drafts.json", "rent-orders": "vic_rent_orders_drafts.json",
-                          "utilities": "vic_utilities_drafts.json"}[args.source]
+                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json"}[args.source]
         args.output = args.output or ROOT / "reports" / default_report
     else:
         source, payload = read_source()

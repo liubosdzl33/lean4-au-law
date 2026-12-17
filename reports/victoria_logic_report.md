@@ -57,3 +57,21 @@ Nine local drafts were compared over restricted domains. For example,
 the section 53A draft omits the service-provider property exclusion, and
 the section 56 draft omits the separate-metering condition. The comparison
 report records assumptions and measured usage.
+
+
+## Housing service charges and renter duties
+
+The [duties model](../LeanAuLaw/Victoria/ResidentialTenancyDuties.lean)
+covers selected rules in sections 57–63A. The
+[15 interaction checks](vic_duties_checks.json) test supplied findings about
+charges, notices, damage, cleaning and safety-device duties against Lean.
+
+Seven local drafts were compared on finite domains. Section 57 failed draft
+validation after three attempts and remains uncompared. The batch recorded
+11 attempts, 9,556 prompt tokens, 2,513 generated tokens and 31.68 seconds
+of model-call time. Section 60's draft combines alternative routes with AND.
+Section 62's draft depends on notice delivery to trigger the notice duty.
+Section 63A's draft reverses the reasonableness exception. The section 63
+draft also introduces a separate responsibility finding. These differences
+concern the drafts under the recorded assumptions. They do not establish
+conflicts in the legislation.

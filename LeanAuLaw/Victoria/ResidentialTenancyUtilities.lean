@@ -157,6 +157,28 @@ def overpaymentRestricted (separatelyMetered seekingUnder55 : Bool)
 def adjustedRecovery (supplierAccountToProvider : Bool) (amount concessionOrRebate : Nat) : Int :=
   if supplierAccountToProvider then (amount : Int) - (concessionOrRebate : Int) else amount
 
+-- Section 56(3) excludes the subsection (2) adjustment for an unclaimed
+-- renter-only rebate after an opportunity, or a refund paid to the renter.
+def rebateAdjustmentApplies (supplierAccountToProvider renterMustClaim
+    opportunityGiven claimedBySupplierDate directRefund : Bool) : Bool :=
+  supplierAccountToProvider &&
+    !((renterMustClaim && opportunityGiven && !claimedBySupplierDate) || directRefund)
+
+def recoverableAfterRebate (supplierAccountToProvider renterMustClaim opportunityGiven
+    claimedBySupplierDate directRefund : Bool) (amount entitledRebate : Nat) : Int :=
+  if rebateAdjustmentApplies supplierAccountToProvider renterMustClaim opportunityGiven
+      claimedBySupplierDate directRefund then
+    (amount : Int) - (entitledRebate : Int)
+  else amount
+
+theorem directRefundExcludesAdjustment (account mustClaim opportunity claimed : Bool) :
+    rebateAdjustmentApplies account mustClaim opportunity claimed true = false := by
+  simp [rebateAdjustmentApplies]
+
+theorem unclaimedRebateExcludesAdjustment (account directRefund : Bool) :
+    rebateAdjustmentApplies account true true false directRefund = false := by
+  simp [rebateAdjustmentApplies]
+
 -- Only the amount above ordinary usage is attributable to the fault.
 def excessAmount (total ordinary : Nat) : Nat := total - ordinary
 

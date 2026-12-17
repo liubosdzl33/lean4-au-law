@@ -1,0 +1,580 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "57": "When may a housing provider impose a service charge under section 57(1), (2) and (2A)?",
+      "58": "When must a provider indemnify the renter under section 58(1) and (2)?",
+      "59": "When does section 59 prohibit use or permission of use for an illegal purpose?",
+      "60": "When does section 60(1) prohibit use or permission of use causing a nuisance?",
+      "61": "When does section 61 prohibit damage by a renter or visitor, excluding fair wear?",
+      "62": "When is a renter required to give written notice under section 62(1)?",
+      "63": "When does section 63(1) require the renter to keep premises reasonably clean?",
+      "63A": "When is interference with a prescribed safety device restricted under section 63A(1)?"
+    }
+  },
+  "drafts": {
+    "57": {
+      "binding": {
+        "section": "57",
+        "text_sha256": "3dc576be6042467f74cdef9d8a6642a8f76d93ce37e41d37125ffebc6bb81ba4"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4154.49,
+            "prompt_sha256": "5fbd27355680e6b418754480f4fb5d618c98b23ba32239624dc5dacb4900c14c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1725,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 312,
+            "load_duration_ns": 141639024
+          },
+          "error": "evidence span must contain 8–2000 characters"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5447.02,
+            "prompt_sha256": "c9f966516b9dac8b911f0adae6bf2c2019aa9f2916547c8c67acd5e7a3d2be86",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1747,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 404,
+            "load_duration_ns": 136669155
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3809.73,
+            "prompt_sha256": "5b68c7c495e2dd3d099842a109bf545782668b98065af53e40fb6e1d59dfc23c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1742,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 290,
+            "load_duration_ns": 137009735
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "58": {
+      "binding": {
+        "section": "58",
+        "text_sha256": "d54cb2303544c0b56054626953500d28af81360688756a8d2e0c4c93f8850bb5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2565.64,
+            "prompt_sha256": "68853e8806dc424d4828707d239d20a043585c3362d2ba4a9a26f9c51a9f4b94",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 568,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 133961144
+          }
+        }
+      ],
+      "candidate": {
+        "name": "indemnify_for_taxes",
+        "meaning": "true means the provider must indemnify the renter for any amount recoverable from the renter by a public statutory authority for rates or taxes payable under an Act for those rented premises",
+        "inputs": [
+          "rates_or_taxes_recoverable",
+          "public_statutory_authority",
+          "payable_under_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rates_or_taxes_recoverable",
+              "value": true
+            },
+            {
+              "input": "public_statutory_authority",
+              "value": true
+            },
+            {
+              "input": "payable_under_act",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L4, L5, L6, L7",
+        "limitations": [
+          "not_applicable_for_substance_service",
+          "not_applicable_for_fixed_term_over_one_year"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rates_or_taxes_recoverable"
+          },
+          {
+            "var": "public_statutory_authority"
+          },
+          {
+            "var": "payable_under_act"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 444,
+        "sha256": "641ba585ec5755b7e78ea977aa731fb67f5709d0b9830965bca26e15cedb7b97",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L4",
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_indemnify_for_taxes (arg_rates_or_taxes_recoverable arg_public_statutory_authority arg_payable_under_act : Bool) : Bool :=\n  (arg_rates_or_taxes_recoverable && arg_public_statutory_authority && arg_payable_under_act)\ntheorem candidate_indemnify_for_taxes_has_true_case : candidate_indemnify_for_taxes true true true = true := by decide\ntheorem candidate_indemnify_for_taxes_has_false_case : candidate_indemnify_for_taxes false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "59": {
+      "binding": {
+        "section": "59",
+        "text_sha256": "f9931572328393ef80d6b5fab2cf5a44c513dcfa854dbc373e64764c8067ae32"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1730.39,
+            "prompt_sha256": "d483c2fd97ba38ae3ee11b9b682a7a7ce4ea8274f80587577c667261e370fdca",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 458,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 130495054
+          }
+        }
+      ],
+      "candidate": {
+        "name": "illegal_use_prohibited",
+        "meaning": "true means the renter uses or permits use of premises for an illegal purpose",
+        "inputs": [
+          "purpose_illegal"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "purpose_illegal",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L5, L6",
+        "limitations": [
+          "does not model what constitutes an illegal purpose",
+          "does not model the legal definition of 'illegal at common law or under an Act'",
+          "does not model the relationship between the renter and the illegal purpose"
+        ]
+      },
+      "formula": {
+        "var": "purpose_illegal"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 440,
+        "sha256": "567a8c679b4eb88819cf6234b889618124ba7c9ebbc04751bd824a000afa82a5",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_illegal_use_prohibited (arg_purpose_illegal : Bool) : Bool :=\n  arg_purpose_illegal\ntheorem candidate_illegal_use_prohibited_has_true_case : candidate_illegal_use_prohibited true = true := by decide\ntheorem candidate_illegal_use_prohibited_has_false_case : candidate_illegal_use_prohibited false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "60": {
+      "binding": {
+        "section": "60",
+        "text_sha256": "ead52a54aac1cd5f701e3ef1082bbd88d73ca17d01271c30b3a2e3b0cb0bc7c2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2272.16,
+            "prompt_sha256": "7928571010f15d9f4c1161dfa93bebb167da2b513b7f7315dc048a3614ced580",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 674,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 132733932
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibit_use_causing_nuisance",
+        "meaning": "true means the use or permission of use causes a nuisance as defined in the section",
+        "inputs": [
+          "use_causing_nuisance",
+          "permission_causing_nuisance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "use_causing_nuisance",
+              "value": true
+            },
+            {
+              "input": "permission_causing_nuisance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L22",
+        "limitations": [
+          "does not model the definition of nuisance",
+          "does not model the definition of interference with reasonable peace, comfort or privacy",
+          "does not model the duty provision and breach of duty under Part 5"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "use_causing_nuisance"
+          },
+          {
+            "var": "permission_causing_nuisance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 266,
+        "end": 882,
+        "sha256": "e6e4b5108c55ec3626a27bc8010d19a08e175e77fdb40db6f6d5dff3c162bc2c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L22"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibit_use_causing_nuisance (arg_use_causing_nuisance arg_permission_causing_nuisance : Bool) : Bool :=\n  (arg_use_causing_nuisance && arg_permission_causing_nuisance)\ntheorem candidate_prohibit_use_causing_nuisance_has_true_case : candidate_prohibit_use_causing_nuisance true true = true := by decide\ntheorem candidate_prohibit_use_causing_nuisance_has_false_case : candidate_prohibit_use_causing_nuisance false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "61": {
+      "binding": {
+        "section": "61",
+        "text_sha256": "b1f387d22a40992275a73af201a22f24482f3be98f8d3ae0e1b3eb96f1d84be4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2812.29,
+            "prompt_sha256": "2076c7e29465b09d3aa9ccfd4482853ff46904f30967cd0a4dc7606b7c6956b4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 554,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 130136308
+          }
+        }
+      ],
+      "candidate": {
+        "name": "damage_prohibited_excluding_fair_wear",
+        "meaning": "true means damage is prohibited by section 61, excluding fair wear and tear",
+        "inputs": [
+          "renter_or_visitor",
+          "damage_intentional_or_negligent",
+          "not_fair_wear_and_tear"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_or_visitor",
+              "value": true
+            },
+            {
+              "input": "damage_intentional_or_negligent",
+              "value": true
+            },
+            {
+              "input": "not_fair_wear_and_tear",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L16, L17",
+        "limitations": [
+          "does not model the exact legal definition of 'fair wear and tear'",
+          "does not model the distinction between damage and wear in specific contexts",
+          "does not model the implications of a breach of duty under Part 5"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "renter_or_visitor"
+          },
+          {
+            "var": "damage_intentional_or_negligent"
+          },
+          {
+            "var": "not_fair_wear_and_tear"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 876,
+        "sha256": "753ab4a6e7356035375dab096fd02e467c27a42942d4646e0cb2f3e605812e8b",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_damage_prohibited_excluding_fair_wear (arg_renter_or_visitor arg_damage_intentional_or_negligent arg_not_fair_wear_and_tear : Bool) : Bool :=\n  (arg_renter_or_visitor && arg_damage_intentional_or_negligent && arg_not_fair_wear_and_tear)\ntheorem candidate_damage_prohibited_excluding_fair_wear_has_true_case : candidate_damage_prohibited_excluding_fair_wear true true true = true := by decide\ntheorem candidate_damage_prohibited_excluding_fair_wear_has_false_case : candidate_damage_prohibited_excluding_fair_wear false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "62": {
+      "binding": {
+        "section": "62",
+        "text_sha256": "4eb6d46e3326b4ef79c5977a6296eb012012c6b5abb7ab664ff9be5f5bbb5e14"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2536.19,
+            "prompt_sha256": "ab751d8b13253e342b2ce18a8d7f1aae39e6e1641182f1f08bce4b7b3f447615",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 478,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 129428676
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2572.07,
+            "prompt_sha256": "cc6145a91c14c4a4eba90bb936af7a5f57b802cf78e3bc021b27fcf9099f72e1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 494,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 128324550
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the renter has provided written notice as required by subsection (1) of section 62",
+        "inputs": [
+          "damage_occurred",
+          "notice_delivered"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "damage_occurred",
+              "value": true
+            },
+            {
+              "input": "notice_delivered",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7, L8, L9, L10",
+        "limitations": [
+          "does not model the exceptions in subsection (2)",
+          "does not model the definition of 'damage'",
+          "does not model the method of delivery (electronic communication)",
+          "does not model the requirement to give notice 'as soon as practicable'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "damage_occurred"
+          },
+          {
+            "var": "notice_delivered"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 336,
+        "end": 646,
+        "sha256": "45f7adb6cda052126482dd4f2c6eb6a81fb7cf4c78f3983eee44e0b72046999b",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7",
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_damage_occurred arg_notice_delivered : Bool) : Bool :=\n  (arg_damage_occurred && arg_notice_delivered)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "63": {
+      "binding": {
+        "section": "63",
+        "text_sha256": "a5067b82bca46a96a843e6fd5e4c90f746fe733a22ed95a5d5c388d4c566b25c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2048.1,
+            "prompt_sha256": "2170d7f59b2f01e6944add9565ab86bbcba322f58150769a166b48d2bbe1741d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 608,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 129118544
+          }
+        }
+      ],
+      "candidate": {
+        "name": "renter_must_keep_clean",
+        "meaning": "true means the renter is required to keep the premises reasonably clean under section 63(1) of the Residential Tenancies Act 1997",
+        "inputs": [
+          "renter_responsibility",
+          "provider_not_responsible"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_responsibility",
+              "value": true
+            },
+            {
+              "input": "provider_not_responsible",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7, L8, L9",
+        "limitations": [
+          "reasonably_clean_standard_unmodeled",
+          "exception_for_residential_rental_provider_responsibility_unmodeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "renter_responsibility"
+          },
+          {
+            "var": "provider_not_responsible"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 336,
+        "end": 583,
+        "sha256": "c51f91994420d70f65274a323183f00df90b45f253bd2369f91bc89dec49052e",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_renter_must_keep_clean (arg_renter_responsibility arg_provider_not_responsible : Bool) : Bool :=\n  (arg_renter_responsibility && arg_provider_not_responsible)\ntheorem candidate_renter_must_keep_clean_has_true_case : candidate_renter_must_keep_clean true true = true := by decide\ntheorem candidate_renter_must_keep_clean_has_false_case : candidate_renter_must_keep_clean false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "63A": {
+      "binding": {
+        "section": "63A",
+        "text_sha256": "a3000226abdf17de44e3ec63f218aa30b7d6399089e46e4c8d3d0e78beedbef4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1735.03,
+            "prompt_sha256": "0225a909b3645fe94465b7943f604cb649909fb9e60be3e7babe5bfe402e76c1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 508,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 148,
+            "load_duration_ns": 134729561
+          }
+        }
+      ],
+      "candidate": {
+        "name": "interference_restricted",
+        "meaning": "true means it is reasonable in the circumstances to interfere with the operation of a prescribed safety device",
+        "inputs": [
+          "reasonable_in_circumstances"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonable_in_circumstances",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8",
+        "limitations": [
+          "the reasonableness judgment is not modeled as a separate gate",
+          "the definition of 'prescribed safety device' is not modeled",
+          "the context of 'circumstances' is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "reasonable_in_circumstances"
+      },
+      "evidence": {
+        "start": 319,
+        "end": 373,
+        "sha256": "a3de8f73f7a5bf83ae77c0637d52d8b5c1f56d45b62682d3c63c46ee167c6ebe",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_interference_restricted (arg_reasonable_in_circumstances : Bool) : Bool :=\n  arg_reasonable_in_circumstances\ntheorem candidate_interference_restricted_has_true_case : candidate_interference_restricted true = true := by decide\ntheorem candidate_interference_restricted_has_false_case : candidate_interference_restricted false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

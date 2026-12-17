@@ -39,6 +39,11 @@ The caller supplies charge classifications and legal findings. A bill can
 contain several components. Overlapping descriptions of bottled gas or
 sewerage require review of the particular charge.
 
+The [renter duties model](../LeanAuLaw/Victoria/ResidentialTenancyDuties.lean)
+covers selected rules in sections 57–63A, including housing service charges,
+indemnities, nuisance, damage notices, cleaning and safety devices. Legal
+classifications, reasonable conduct and practicability are supplied findings.
+
 These are selected provision screens. Neither Act is completely formalised.
 The [Victorian logic report](../reports/victoria_logic_report.md) records
 the checks and the limits of the draft comparisons.
@@ -55,6 +60,8 @@ python3 tools/draft_victoria.py --check
 python3 tools/draft_victoria.py --source tenancies --check
 python3 tools/draft_victoria.py --source rent-orders --check
 python3 tools/draft_victoria.py --source utilities --check
+python3 tools/draft_victoria.py --source duties --check
+python3 tools/check_victoria_duties.py --check --verify-lean
 python3 tools/check_victoria_utilities.py --check --verify-lean
 python3 tools/check_victoria_rent_orders.py --check --verify-lean
 python3 -m tools.compare_victoria_drafts --check --verify-lean
@@ -68,7 +75,7 @@ The draft check revalidates saved candidates and does not call a model.
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
-`--source tenancies`, `--source rent-orders` or `--source utilities` to generate missing drafts with Qwen3 8B. Each call
+`--source tenancies`, `--source rent-orders`, `--source utilities` or `--source duties` to generate missing drafts with Qwen3 8B. Each call
 shares the local model workload lock. Existing records are reused. Use
 `--output` to keep a separate run. Candidates remain unapproved until reviewed.
 

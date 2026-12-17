@@ -19,6 +19,7 @@ MODELS = {
     "tenancies": ROOT / "reports/vic_tenancies_drafts.json",
     "rent_orders": ROOT / "reports/vic_rent_orders_drafts.json",
     "utilities": ROOT / "reports/vic_utilities_drafts.json",
+    "duties": ROOT / "reports/vic_duties_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -186,6 +187,43 @@ def cases():
            "The request is under section 55. The section 56(1) cap applies to separately metered premises.")
 
 
+    yield ("duties", "58", ["recoverable", "authority", "payable"],
+           lambda x: {"rates_or_taxes_recoverable": x["recoverable"],
+                      "public_statutory_authority": x["authority"], "payable_under_act": x["payable"]},
+           lambda x: x["recoverable"] and x["authority"] and x["payable"],
+           lambda x: f"indemnityRequired ({b(x['recoverable'])} && {b(x['authority'])}) "
+                     f"{b(x['payable'])} true false false",
+           "Assume rates or taxes concern the premises, with neither statutory exception.")
+    yield ("duties", "59", ["illegal"],
+           lambda x: {"purpose_illegal": x["illegal"]},
+           lambda x: x["illegal"], lambda x: f"illegalUseRestricted true {b(x['illegal'])} false",
+           "Assume use or permission of use, with illegality supplied as a finding.")
+    yield ("duties", "60", ["use", "permission"],
+           lambda x: {"use_causing_nuisance": x["use"], "permission_causing_nuisance": x["permission"]},
+           lambda x: x["use"] or x["permission"],
+           lambda x: f"({b(x['use'])} || {b(x['permission'])})",
+           "Compare alternative routes to nuisance under subsection 60(1).")
+    yield ("duties", "61", ["actor", "fault", "notWear"],
+           lambda x: {"renter_or_visitor": x["actor"], "damage_intentional_or_negligent": x["fault"],
+                      "not_fair_wear_and_tear": x["notWear"]},
+           lambda x: x["actor"] and x["fault"] and x["notWear"],
+           lambda x: f"damageRestricted {b(x['actor'])} {b(x['fault'])} true {b(not x['notWear'])}",
+           "Assume the damage concerns the premises or common area.")
+    yield ("duties", "62", ["aware", "delivered"],
+           lambda x: {"damage_occurred": x["aware"], "notice_delivered": x["delivered"]},
+           lambda x: x["aware"], lambda x: f"damageNoticeRequired {b(x['aware'])}",
+           "Treat damage_occurred as awareness of premises damage. Delivery does not trigger the duty.")
+    yield ("duties", "63", ["responsibility", "providerNot"],
+           lambda x: {"renter_responsibility": x["responsibility"], "provider_not_responsible": x["providerNot"]},
+           lambda x: x["providerNot"], lambda x: f"renterCleaningDuty {b(not x['providerNot'])}",
+           "For a particular part, provider responsibility excludes the renter duty.")
+    yield ("duties", "63A", ["reasonable"],
+           lambda x: {"reasonable_in_circumstances": x["reasonable"]},
+           lambda x: not x["reasonable"],
+           lambda x: f"safetyDeviceInterferenceRestricted true true {b(x['reasonable'])}",
+           "Assume a prescribed safety device and interference. Reasonableness is the exception.")
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -209,7 +247,8 @@ def compare(verify_lean: bool) -> dict:
             namespace = {"interpretation": "InterpretationOfLegislationAct1984",
                          "tenancies": "ResidentialTenanciesAct1997",
                          "rent_orders": "ResidentialTenanciesRentOrders",
-                         "utilities": "ResidentialTenancyUtilities"}[source]
+                         "utilities": "ResidentialTenancyUtilities",
+                         "duties": "ResidentialTenancyDuties"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -223,7 +262,8 @@ def compare(verify_lean: bool) -> dict:
         header = ("import LeanAuLaw.Victoria.InterpretationOfLegislationAct1984\n"
                   "import LeanAuLaw.Victoria.ResidentialTenanciesAct1997\n"
                   "import LeanAuLaw.Victoria.ResidentialTenanciesRentOrders\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyUtilities\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyUtilities\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyDuties\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -240,11 +280,13 @@ def compare(verify_lean: bool) -> dict:
                       "model_elapsed_ms": round(sum(a.get("elapsed_ms", 0) for a in attempts), 2),
                       "missing_usage_attempts": sum("usage" not in a for draft in report["drafts"].values()
                                                     for a in draft["attempts"])}
-    return {"usage": usage, "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
+    return {"usage": usage, "uncompared": [{"source": source, "section": section, "status": draft["status"]}
+            for source, report in reports.items() for section, draft in report["drafts"].items()
+            if draft["status"] != "unreviewed"], "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties")},
             "comparisons": rows}
 
 

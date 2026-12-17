@@ -1,0 +1,192 @@
+{
+  "source_key": "vic-residential-tenancies-act-1997",
+  "version_id": "115",
+  "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+  "section_sha256": {
+    "56": "93453147e762cd38e2753e6ed48473d968cb4c02926e4f7a634494ced962f84c",
+    "57": "9ee9be04b6298b341bdd0c7e7e6aa6b0ecce9db9f11d662a5302d5cb3f621464",
+    "58": "fb69f324e1f5de485a53de7b12e5e7d677300e4aff67f704abe77f195f7fb74a",
+    "59": "b3149da978b142dd64d0c2c12d7ebe4a43521dde6d5bec739f8ba0bf77a62334",
+    "60": "7c3737444bc6c51835d72c3548b8a0d3b5fe9485d9d8a8f9ff78964bcfd7e296",
+    "61": "75f3f558249e38da67c083c6548f0189295ea2068da5fcbbb47d0bcf2b9f2a9e",
+    "62": "050b382c79ec8d1d9da8d0a3a2737fd2962cb0991bd95efd62ff067ea8f39bcc",
+    "63": "57698f2eb5fd4c8d8edddcc7a2ca8f655c8a7d0b4d2de323586e37373b61400f",
+    "63A": "4be9da03b6b4d87574e0b8953618826e7b67673ce5915aeef37e045149c33221"
+  },
+  "model_sha256": {
+    "ResidentialTenancyDuties.lean": "5e17ca82f6cf6526d1d238ebb8ea62c4109ac64e2a5ea338cc87e7e70424e921",
+    "ResidentialTenancyUtilities.lean": "d1fc955377ad78fc669199e19b9d59c10cf5081aa83c056e3f2da964e1905857"
+  },
+  "checks": [
+    {
+      "id": "charge-cap",
+      "assignments": 32,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "A service charge cannot exceed the cost of provision."
+    },
+    {
+      "id": "metered-service",
+      "assignments": 16,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "Accurately measurable use excludes the section 57 service-charge route."
+    },
+    {
+      "id": "notice-variation",
+      "assignments": 16,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "A variation requires written notice with cost-change particulars."
+    },
+    {
+      "id": "charge-and-missing-notice",
+      "assignments": 16,
+      "overlap": 1,
+      "expected": "overlap",
+      "witnesses": [
+        {
+          "eligible": true,
+          "letBy": true,
+          "service": true,
+          "written": false
+        }
+      ],
+      "interpretation": "A charge may satisfy the charge conditions while the written-notice duty is unmet."
+    },
+    {
+      "id": "indemnity-quantity-exception",
+      "assignments": 32,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "The solely quantity-based exception excludes the section 58 indemnity."
+    },
+    {
+      "id": "indemnity-fixed-term-exception",
+      "assignments": 32,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "A fixed term exceeding one year excludes the section 58 indemnity."
+    },
+    {
+      "id": "illegal-under-act-only",
+      "assignments": 8,
+      "overlap": 1,
+      "expected": "overlap",
+      "witnesses": [
+        {
+          "use": true,
+          "common": false,
+          "act": true
+        }
+      ],
+      "interpretation": "Illegality under an Act can suffice without common-law illegality."
+    },
+    {
+      "id": "nuisance-and-interference",
+      "assignments": 32,
+      "overlap": 1,
+      "expected": "overlap",
+      "witnesses": [
+        {
+          "use": true,
+          "nuisance": true,
+          "visitor": true,
+          "interference": true,
+          "neighbour": true
+        }
+      ],
+      "interpretation": "Nuisance and interference with a neighbour can coexist."
+    },
+    {
+      "id": "fair-wear-damage",
+      "assignments": 16,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "Fair wear and tear is excluded from section 61 damage."
+    },
+    {
+      "id": "notice-missing-nature",
+      "assignments": 128,
+      "overlap": 8,
+      "expected": "overlap",
+      "witnesses": [
+        {
+          "aware": true,
+          "written": true,
+          "fact": true,
+          "nature": false,
+          "soon": false,
+          "electronic": false,
+          "compliant": false
+        },
+        {
+          "aware": true,
+          "written": true,
+          "fact": true,
+          "nature": false,
+          "soon": false,
+          "electronic": false,
+          "compliant": true
+        },
+        {
+          "aware": true,
+          "written": true,
+          "fact": true,
+          "nature": false,
+          "soon": false,
+          "electronic": true,
+          "compliant": false
+        }
+      ],
+      "interpretation": "A renter may owe notice even when an attempted notice omits the nature of damage."
+    },
+    {
+      "id": "electronic-notice",
+      "assignments": 64,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "Electronic notice must comply with the Electronic Transactions Act."
+    },
+    {
+      "id": "provider-cleaning",
+      "assignments": 2,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "The renter's cleaning duty excludes the part for which the provider is responsible."
+    },
+    {
+      "id": "qualified-safety-activity",
+      "assignments": 16,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "A required safety activity cannot be compliant if the person is unqualified."
+    },
+    {
+      "id": "reasonable-device-interference",
+      "assignments": 8,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "Reasonable interference is outside the section 63A(1) prohibition."
+    },
+    {
+      "id": "direct-refund-rebate",
+      "assignments": 32,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "A direct refund excludes the section 56(2) adjustment."
+    }
+  ],
+  "limits": "Finite checks of supplied findings. Overlap does not establish a statutory conflict."
+}

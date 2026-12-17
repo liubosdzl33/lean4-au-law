@@ -1,0 +1,91 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "extractor_version": 5,
+  "provisions": {
+    "6-10": {
+      "provision_key": "v3:bcfc6fee5318e1580fecda1292d3972d536884c6023f62fec72bfdc094f58e28",
+      "text_sha256": "8b4198e746b21dda3c26aea94e9cfafcca48f76dd4b6d4448ec9d830f57b89fc",
+      "passages": {
+        "6-10(1)": {
+          "start": 52,
+          "end": 261,
+          "sha256": "392473d055ae60679302090f460c7a0ac483e8509ab8c5d4e5bc1de688f20c4e"
+        },
+        "6-10(2)": {
+          "start": 262,
+          "end": 830,
+          "sha256": "809ad5d0c859c890042d73c94202709a63a2804c1a17a1669fb1cb0642bcf0f1"
+        },
+        "6-10(3)": {
+          "start": 831,
+          "end": 1037,
+          "sha256": "dc68d5535a252b36c8503f5a47320a50fb66fd70312ad22a0398dac66d570ea2"
+        },
+        "6-10(4)": {
+          "start": 1038,
+          "end": 1182,
+          "sha256": "571812206dc00668e4e332eae7d01f98f895457298d9bbd3580e9cf4514552ec"
+        },
+        "6-10(5)": {
+          "start": 1183,
+          "end": 1450,
+          "sha256": "61586d89989fa41f4384a56ee333ea1f8287df4d94cf7bc40a31bebaba4e96bc"
+        }
+      },
+      "rules": {
+        "income_tax_assessment_act_1997_section_6_10_statutory_income_definition": {
+          "rule_sha256": "c76c00fe3178e16bf0593e08979e0be634ae1cbbf87b4c8d0ab55d7e7a746341",
+          "passage_ids": [
+            "6-10(2)"
+          ]
+        },
+        "income_tax_assessment_act_1997_section_6_10_unreceived_amount_application_rule": {
+          "rule_sha256": "701ffe5f1bd60a5beac640cdb6d4382575d6811b64e7788493b4764d5ea8d5d7",
+          "passage_ids": [
+            "6-10(3)"
+          ]
+        },
+        "income_tax_assessment_act_1997_section_6_10_residency_source_inclusion_scope": {
+          "rule_sha256": "c0b0746a3d36edce70ff5f8a7d1451df5b252394c03acec40330ae817d1cd2ee",
+          "passage_ids": [
+            "6-10(4)",
+            "6-10(5)"
+          ]
+        }
+      }
+    },
+    "6-15": {
+      "provision_key": "v3:3c7f04c09d2e14605dabe8c3d7ee1739efb41f59293a679abdc70a3688699335",
+      "text_sha256": "44eb3d68062206bcab3154696d5c71442d2bb453fdddf5406c7bf23d861bd76c",
+      "passages": {
+        "6-15(1)": {
+          "start": 37,
+          "end": 184,
+          "sha256": "2c6c081527cef257732a4029afb161d87161e5e55a2de0cb229725fb63a16afd"
+        },
+        "6-15(2)": {
+          "start": 185,
+          "end": 371,
+          "sha256": "d0e5327f7ddcaf78fd3392d591502a5d6dab95f1367fc02076fc72b96a40f477"
+        },
+        "6-15(3)": {
+          "start": 372,
+          "end": 768,
+          "sha256": "542af016070575068ee499d79c0ce3ee4576e9f73d79592dc3dcccc6c428c319"
+        }
+      },
+      "rules": {
+        "income_tax_assessment_act_1997_section_6_15_explicit_nonassessable_grounds": {
+          "rule_sha256": "bf69ce29d849591246dbdefd6430793e09db4924a2937cf7dde41b8a720fdcb7",
+          "passage_ids": [
+            "6-15(1)",
+            "6-15(2)",
+            "6-15(3)"
+          ]
+        }
+      }
+    }
+  }
+}

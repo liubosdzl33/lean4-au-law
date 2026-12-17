@@ -7,7 +7,7 @@ requires the provision key.
 
 The current manifest contains 20 Commonwealth sources and 23,600 extracted
 heading candidates. **1,222** have at least one matching rule and **22,378**
-have none. All **4,406** ledger rules match a heading. These counts describe
+have none. All **4,409** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.

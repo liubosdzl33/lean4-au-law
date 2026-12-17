@@ -1,0 +1,129 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "6-5",
+  "provision_key": "v3:f371d31465c9034d38fd4931350f1a463407aa42b98ac65625d8e90ef9675b7a",
+  "provision_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "6-5(1)": {
+      "start": 64,
+      "end": 295,
+      "sha256": "41249e6906085763d88c08838b57222b70d22218fd791d0d26b51cafadf9979d"
+    },
+    "6-5(2)": {
+      "start": 296,
+      "end": 499,
+      "sha256": "3a4273ad1356ce180c8526ecd37269e08a244f2d60a18c0192bb8e1d4e78e017"
+    },
+    "6-5(3)": {
+      "start": 500,
+      "end": 844,
+      "sha256": "1b1708f6cbba0659548e1e437775d3791fe88568f316a84b84df72f2af079ad1"
+    },
+    "6-5(4)": {
+      "start": 845,
+      "end": 1078,
+      "sha256": "3323d7cad59ecae18282b8a457842776947b01a418941bb2cd531bb86a1cf6b9"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s6_5_resident",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "ordinary",
+        "resident",
+        "derivedDuringYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "var": "resident"
+          },
+          {
+            "var": "derivedDuringYear"
+          }
+        ]
+      },
+      "review_note": "An Australian resident includes ordinary income derived directly or indirectly from any source during the income year.",
+      "passage_ids": [
+        "6-5(1)",
+        "6-5(2)"
+      ]
+    },
+    {
+      "id": "tax_s6_5_foreign",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "ordinary",
+        "foreignResident",
+        "derivedAustralianSourceDuringYear",
+        "includedOtherBasis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "var": "foreignResident"
+          },
+          {
+            "or": [
+              {
+                "var": "derivedAustralianSourceDuringYear"
+              },
+              {
+                "var": "includedOtherBasis"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A foreign resident includes ordinary income derived from Australian sources during the year or included by a provision on another basis.",
+      "passage_ids": [
+        "6-5(1)",
+        "6-5(3)"
+      ]
+    },
+    {
+      "id": "tax_s6_5_deemed_receipt",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "ordinary",
+        "appliedOrDealtOnBehalf",
+        "appliedOrDealtAsDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "or": [
+              {
+                "var": "appliedOrDealtOnBehalf"
+              },
+              {
+                "var": "appliedOrDealtAsDirected"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For the derivation inquiry, ordinary income is taken to be received when applied or dealt with on the taxpayer’s behalf or as directed.",
+      "passage_ids": [
+        "6-5(4)"
+      ]
+    }
+  ]
+}

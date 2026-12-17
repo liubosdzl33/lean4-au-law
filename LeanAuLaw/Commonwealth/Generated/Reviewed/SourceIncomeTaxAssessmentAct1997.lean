@@ -6172,6 +6172,72 @@ theorem tax_offset_company_part_s65_40_depends_on_hypotheticalPartEntitled :
 theorem tax_offset_company_part_s65_40_rejecting_assignment :
     tax_offset_company_part_s65_40 false false false = false := rfl
 
+/- Reviewed on 2026-12-18. An Australian resident includes ordinary income derived directly or indirectly from any source during the income year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-5 Income according to ordinary concepts ( ordinary income ) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd. -/
+def tax_s6_5_resident (ordinary resident derivedDuringYear : Bool) : Bool :=
+  (ordinary && resident && derivedDuringYear)
+theorem tax_s6_5_resident_satisfying_assignment :
+    tax_s6_5_resident true true true = true := rfl
+theorem tax_s6_5_resident_depends_on_ordinary :
+    (tax_s6_5_resident false true true = false) ∧
+      tax_s6_5_resident true true true = true := by constructor <;> rfl
+theorem tax_s6_5_resident_depends_on_resident :
+    (tax_s6_5_resident true false true = false) ∧
+      tax_s6_5_resident true true true = true := by constructor <;> rfl
+theorem tax_s6_5_resident_depends_on_derivedDuringYear :
+    (tax_s6_5_resident true true false = false) ∧
+      tax_s6_5_resident true true true = true := by constructor <;> rfl
+theorem tax_s6_5_resident_rejecting_assignment :
+    tax_s6_5_resident false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A foreign resident includes ordinary income derived from Australian sources during the year or included by a provision on another basis.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-5 Income according to ordinary concepts ( ordinary income ) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd. -/
+def tax_s6_5_foreign (ordinary foreignResident derivedAustralianSourceDuringYear includedOtherBasis : Bool) : Bool :=
+  (ordinary && foreignResident && (derivedAustralianSourceDuringYear || includedOtherBasis))
+theorem tax_s6_5_foreign_satisfying_assignment :
+    tax_s6_5_foreign true true false true = true := rfl
+theorem tax_s6_5_foreign_depends_on_ordinary :
+    (tax_s6_5_foreign false true false true = false) ∧
+      tax_s6_5_foreign true true false true = true := by constructor <;> rfl
+theorem tax_s6_5_foreign_depends_on_foreignResident :
+    (tax_s6_5_foreign true false false true = false) ∧
+      tax_s6_5_foreign true true false true = true := by constructor <;> rfl
+theorem tax_s6_5_foreign_depends_on_derivedAustralianSourceDuringYear :
+    (tax_s6_5_foreign true true false false = false) ∧
+      tax_s6_5_foreign true true true false = true := by constructor <;> rfl
+theorem tax_s6_5_foreign_depends_on_includedOtherBasis :
+    (tax_s6_5_foreign true true false false = false) ∧
+      tax_s6_5_foreign true true false true = true := by constructor <;> rfl
+theorem tax_s6_5_foreign_rejecting_assignment :
+    tax_s6_5_foreign false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the derivation inquiry, ordinary income is taken to be received when applied or dealt with on the taxpayer’s behalf or as directed.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-5 Income according to ordinary concepts ( ordinary income ) / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd. -/
+def tax_s6_5_deemed_receipt (ordinary appliedOrDealtOnBehalf appliedOrDealtAsDirected : Bool) : Bool :=
+  (ordinary && (appliedOrDealtOnBehalf || appliedOrDealtAsDirected))
+theorem tax_s6_5_deemed_receipt_satisfying_assignment :
+    tax_s6_5_deemed_receipt true false true = true := rfl
+theorem tax_s6_5_deemed_receipt_depends_on_ordinary :
+    (tax_s6_5_deemed_receipt false false true = false) ∧
+      tax_s6_5_deemed_receipt true false true = true := by constructor <;> rfl
+theorem tax_s6_5_deemed_receipt_depends_on_appliedOrDealtOnBehalf :
+    (tax_s6_5_deemed_receipt true false false = false) ∧
+      tax_s6_5_deemed_receipt true true false = true := by constructor <;> rfl
+theorem tax_s6_5_deemed_receipt_depends_on_appliedOrDealtAsDirected :
+    (tax_s6_5_deemed_receipt true false false = false) ∧
+      tax_s6_5_deemed_receipt true false true = true := by constructor <;> rfl
+theorem tax_s6_5_deemed_receipt_rejecting_assignment :
+    tax_s6_5_deemed_receipt false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -9715,5 +9781,41 @@ theorem tax_offset_company_part_s65_40_input_assignments_are_distinct : (boolean
 theorem tax_offset_company_part_s65_40_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem tax_offset_company_part_s65_40_truth_table_true_count : booleanTrueCount tax_offset_company_part_s65_40_truth_table = 1 := by decide
 theorem tax_offset_company_part_s65_40_truth_table_false_count : booleanFalseCount tax_offset_company_part_s65_40_truth_table = 7 := by decide
+
+def tax_s6_5_resident_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ordinary, resident, derivedDuringYear] =>
+        tax_s6_5_resident ordinary resident derivedDuringYear
+    | _ => false)
+theorem tax_s6_5_resident_truth_table_row_count : tax_s6_5_resident_truth_table.length = 8 := by simp [tax_s6_5_resident_truth_table, booleanAssignments_length]
+theorem tax_s6_5_resident_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s6_5_resident_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s6_5_resident_truth_table_true_count : booleanTrueCount tax_s6_5_resident_truth_table = 1 := by decide
+theorem tax_s6_5_resident_truth_table_false_count : booleanFalseCount tax_s6_5_resident_truth_table = 7 := by decide
+
+def tax_s6_5_foreign_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ordinary, foreignResident, derivedAustralianSourceDuringYear, includedOtherBasis] =>
+        tax_s6_5_foreign ordinary foreignResident derivedAustralianSourceDuringYear includedOtherBasis
+    | _ => false)
+theorem tax_s6_5_foreign_truth_table_row_count : tax_s6_5_foreign_truth_table.length = 16 := by simp [tax_s6_5_foreign_truth_table, booleanAssignments_length]
+theorem tax_s6_5_foreign_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_s6_5_foreign_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_s6_5_foreign_truth_table_true_count : booleanTrueCount tax_s6_5_foreign_truth_table = 3 := by decide
+theorem tax_s6_5_foreign_truth_table_false_count : booleanFalseCount tax_s6_5_foreign_truth_table = 13 := by decide
+
+def tax_s6_5_deemed_receipt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ordinary, appliedOrDealtOnBehalf, appliedOrDealtAsDirected] =>
+        tax_s6_5_deemed_receipt ordinary appliedOrDealtOnBehalf appliedOrDealtAsDirected
+    | _ => false)
+theorem tax_s6_5_deemed_receipt_truth_table_row_count : tax_s6_5_deemed_receipt_truth_table.length = 8 := by simp [tax_s6_5_deemed_receipt_truth_table, booleanAssignments_length]
+theorem tax_s6_5_deemed_receipt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s6_5_deemed_receipt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s6_5_deemed_receipt_truth_table_true_count : booleanTrueCount tax_s6_5_deemed_receipt_truth_table = 3 := by decide
+theorem tax_s6_5_deemed_receipt_truth_table_false_count : booleanFalseCount tax_s6_5_deemed_receipt_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

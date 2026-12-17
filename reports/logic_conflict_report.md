@@ -4314,3 +4314,11 @@ turnout and strict valid-vote approval thresholds, the declaration-date
 window and the extension limit. A tie defeats the ordinary claim-action
 screen. The section 459 draft omitted the period and valid-vote distinction.
 These checks concern the encoded conditions on supplied counts.
+
+## Income tax classification
+
+The [classification model](../docs/TAX_INCOME_CLASSIFICATION.md) proves that
+exempt and non-assessable non-exempt amounts cannot both pass the assessable
+screen. It checks the outside-Division requirement for statutory exemptions
+and records at most one selected inclusion year. These are properties of the
+encoded rules on supplied findings.

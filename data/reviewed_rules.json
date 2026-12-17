@@ -741,7 +741,7 @@
       "provision": "6-10",
       "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-10 Other assessable income ( statutory income )",
       "provision_key": "v3:bcfc6fee5318e1580fecda1292d3972d536884c6023f62fec72bfdc094f58e28",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "8b4198e746b21dda3c26aea94e9cfafcca48f76dd4b6d4448ec9d830f57b89fc",
       "reviewed_on": "2026-12-15",
       "boolean_inputs": [
@@ -769,7 +769,7 @@
       "provision": "6-10",
       "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-10 Other assessable income ( statutory income )",
       "provision_key": "v3:bcfc6fee5318e1580fecda1292d3972d536884c6023f62fec72bfdc094f58e28",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "8b4198e746b21dda3c26aea94e9cfafcca48f76dd4b6d4448ec9d830f57b89fc",
       "reviewed_on": "2026-12-15",
       "boolean_inputs": [
@@ -795,7 +795,7 @@
       "provision": "6-10",
       "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-10 Other assessable income ( statutory income )",
       "provision_key": "v3:bcfc6fee5318e1580fecda1292d3972d536884c6023f62fec72bfdc094f58e28",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "8b4198e746b21dda3c26aea94e9cfafcca48f76dd4b6d4448ec9d830f57b89fc",
       "reviewed_on": "2026-12-15",
       "boolean_inputs": [
@@ -833,7 +833,7 @@
       "provision": "6-15",
       "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-15 What is not assessable income",
       "provision_key": "v3:3c7f04c09d2e14605dabe8c3d7ee1739efb41f59293a679abdc70a3688699335",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "44eb3d68062206bcab3154696d5c71442d2bb453fdddf5406c7bf23d861bd76c",
       "reviewed_on": "2026-12-15",
       "boolean_inputs": [
@@ -146681,6 +146681,108 @@
       "excerpt_sha256": "457510933ef52319b00b520d1ae8e4b1f97a4305df894946be4b17e8cc25185f",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 3 — Industrial action / Division 8 — Protected action ballots / Subdivision D — Effect of protected action ballot / section 461 Validity of protected action ballot etc. not affected by technical breaches"
+    },
+    {
+      "id": "tax_s6_5_resident",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An Australian resident includes ordinary income derived directly or indirectly from any source during the income year.",
+      "boolean_inputs": [
+        "ordinary",
+        "resident",
+        "derivedDuringYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "var": "resident"
+          },
+          {
+            "var": "derivedDuringYear"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "6-5",
+      "provision_key": "v3:f371d31465c9034d38fd4931350f1a463407aa42b98ac65625d8e90ef9675b7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-5 Income according to ordinary concepts ( ordinary income ) / subsection (2)"
+    },
+    {
+      "id": "tax_s6_5_foreign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A foreign resident includes ordinary income derived from Australian sources during the year or included by a provision on another basis.",
+      "boolean_inputs": [
+        "ordinary",
+        "foreignResident",
+        "derivedAustralianSourceDuringYear",
+        "includedOtherBasis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "var": "foreignResident"
+          },
+          {
+            "or": [
+              {
+                "var": "derivedAustralianSourceDuringYear"
+              },
+              {
+                "var": "includedOtherBasis"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "6-5",
+      "provision_key": "v3:f371d31465c9034d38fd4931350f1a463407aa42b98ac65625d8e90ef9675b7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-5 Income according to ordinary concepts ( ordinary income ) / subsection (3)"
+    },
+    {
+      "id": "tax_s6_5_deemed_receipt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the derivation inquiry, ordinary income is taken to be received when applied or dealt with on the taxpayer’s behalf or as directed.",
+      "boolean_inputs": [
+        "ordinary",
+        "appliedOrDealtOnBehalf",
+        "appliedOrDealtAsDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "or": [
+              {
+                "var": "appliedOrDealtOnBehalf"
+              },
+              {
+                "var": "appliedOrDealtAsDirected"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "6-5",
+      "provision_key": "v3:f371d31465c9034d38fd4931350f1a463407aa42b98ac65625d8e90ef9675b7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-5 Income according to ordinary concepts ( ordinary income ) / subsection (4)"
     }
   ]
 }

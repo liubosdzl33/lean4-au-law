@@ -447,3 +447,5 @@ import LeanAuLaw.Victoria.RoomingHouseTermsAndConsent
 import LeanAuLaw.Victoria.RoomingHouseDisclosureAndReports
 import LeanAuLaw.Commonwealth.FairWorkGuaranteedEarnings
 import LeanAuLaw.Commonwealth.FairWorkProtectionScope
+
+import LeanAuLaw.Commonwealth.FairWorkMisrepresentation

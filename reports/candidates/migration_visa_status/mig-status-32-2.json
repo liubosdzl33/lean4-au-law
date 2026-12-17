@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:37:10.073914+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "32",
+  "provision_key": "v3:69a3e8d1a2e02ab686240772745c1f29456d954fce2e95540d7643609ccf2e18",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas",
+  "extractor_version": 5,
+  "provision_sha256": "feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949",
+  "focus": "2",
+  "focus_span": {
+    "start": 105,
+    "end": 709,
+    "sha256": "1813125f2d36b4aaaaf3077e188ccdb9604a1a3b3dbafdc4af195533ef900557"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the alternative criteria for a special category visa.",
+  "usage": {
+    "elapsed_ms": 2492.2,
+    "prompt_sha256": "fd9d4819879097327289c92f745495a7a32f5465e9d63020118476078db3920d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 453,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 238,
+    "load_duration_ns": 127780275
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2492.2,
+        "prompt_sha256": "fd9d4819879097327289c92f745495a7a32f5465e9d63020118476078db3920d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 453,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 238,
+        "load_duration_ns": 127780275
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "special_category_visa_criteria",
+    "meaning": "true means the applicant meets one of the listed criteria for a special category visa",
+    "inputs": [
+      "new_zealand_citizen",
+      "passport_presented",
+      "not_behavior_concern",
+      "not_health_concern",
+      "declared_inappropriate",
+      "class_declared_inappropriate"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "new_zealand_citizen",
+          "value": true
+        },
+        {
+          "input": "passport_presented",
+          "value": true
+        },
+        {
+          "input": "not_behavior_concern",
+          "value": true
+        },
+        {
+          "input": "not_health_concern",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "declared_inappropriate",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "class_declared_inappropriate",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4, L5, L6",
+    "limitations": [
+      "the criteria are defined by the regulations and the Minister's satisfaction",
+      "the text does not specify what constitutes a behavior concern or health concern non-citizen",
+      "the text does not define what is meant by 'another class' of visa"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "new_zealand_citizen"
+          },
+          {
+            "var": "passport_presented"
+          },
+          {
+            "var": "not_behavior_concern"
+          },
+          {
+            "var": "not_health_concern"
+          }
+        ]
+      },
+      {
+        "var": "declared_inappropriate"
+      },
+      {
+        "var": "class_declared_inappropriate"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 105,
+    "end": 708,
+    "sha256": "d4b743bc07b4949f89fb0eed24b18b11930a8c1cad7650e3b4fd50c136fca3b1"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 49,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

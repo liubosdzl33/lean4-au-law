@@ -1,0 +1,87 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "30",
+  "provision_key": "v3:2f873034f0650cc71dc224e2bac3ae7e5736e5407ff7b924a4cd7b7989e1346f",
+  "provision_sha256": "c1ce79fa3c0d34e6e89ecfaa0a88cc558fca91c4a75ade6361d6460c4dfde74c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "30": {
+      "start": 0,
+      "end": 445,
+      "sha256": "c1ce79fa3c0d34e6e89ecfaa0a88cc558fca91c4a75ade6361d6460c4dfde74c"
+    },
+    "30(1)": {
+      "start": 18,
+      "end": 178,
+      "sha256": "738cac018436ee4bda9f6cb10d7ec6728d90d1daf7ccb15acfd779bd02e9c76c"
+    },
+    "30(2)": {
+      "start": 179,
+      "end": 445,
+      "sha256": "38fca4f08911909844b274e611fa3bdc4f0580a44e2ac22cf01dd601fd122228"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_status_permanent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "visaToRemain",
+        "indefinitely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaToRemain"
+          },
+          {
+            "var": "indefinitely"
+          }
+        ]
+      },
+      "review_note": "A visa to remain indefinitely may be a permanent visa.",
+      "passage_ids": [
+        "30(1)"
+      ]
+    },
+    {
+      "id": "mig_status_temporary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "visaToRemain",
+        "specifiedPeriod",
+        "untilSpecifiedEvent",
+        "whileSpecifiedStatus"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaToRemain"
+          },
+          {
+            "or": [
+              {
+                "var": "specifiedPeriod"
+              },
+              {
+                "var": "untilSpecifiedEvent"
+              },
+              {
+                "var": "whileSpecifiedStatus"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A visa to remain for a period, until an event, or while a status lasts may be temporary.",
+      "passage_ids": [
+        "30(2)"
+      ]
+    }
+  ]
+}

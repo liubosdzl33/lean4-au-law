@@ -1,0 +1,133 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "35",
+  "provision_key": "v3:21c1151ebef2d74ba7191f9697a7baee0248292ca49a88e83671c8a811422656",
+  "provision_sha256": "6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "35": {
+      "start": 0,
+      "end": 700,
+      "sha256": "6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657"
+    },
+    "35(1)": {
+      "start": 22,
+      "end": 141,
+      "sha256": "5c6aae51478af7bc66231524a7c2ea97d5ca78768fa1318c5cc96cca8cf9bdc9"
+    },
+    "35(2)": {
+      "start": 142,
+      "end": 401,
+      "sha256": "68a0212f7211b67b7879826699f1e319af5272c51b979ec09a91dab59a622dec"
+    },
+    "35(3)": {
+      "start": 402,
+      "end": 593,
+      "sha256": "e2f990a2d8953bd2431b4f11b5d8aa99bbd659af495bb6ab10f1aea5ab34e844"
+    },
+    "35(4)": {
+      "start": 594,
+      "end": 700,
+      "sha256": "dbc80bec3316f44de081e649202ebb3f7070c1b436f9a2d056378ea7fd5a4db6"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_status_ex_citizen_class_properties",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "permanentVisa",
+        "permitsRemain",
+        "permitsReentry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permanentVisa"
+          },
+          {
+            "var": "permitsRemain"
+          },
+          {
+            "not": {
+              "var": "permitsReentry"
+            }
+          }
+        ]
+      },
+      "review_note": "The ex-citizen class permits remaining, but not re-entry under that visa.",
+      "passage_ids": [
+        "35(1)"
+      ]
+    },
+    {
+      "id": "mig_status_ex_citizen_historical",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ceasedCitizenBeforeSeptember1994InZone",
+        "leftBeforeSeptember1994AfterCessation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ceasedCitizenBeforeSeptember1994InZone"
+          },
+          {
+            "not": {
+              "var": "leftBeforeSeptember1994AfterCessation"
+            }
+          }
+        ]
+      },
+      "review_note": "The historical ex-citizen visa is deemed granted on 1 September 1994.",
+      "passage_ids": [
+        "35(2)"
+      ]
+    },
+    {
+      "id": "mig_status_ex_citizen_later",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "ceasedCitizenOnOrAfterSeptember1994InZone"
+      ],
+      "formula": {
+        "var": "ceasedCitizenOnOrAfterSeptember1994InZone"
+      },
+      "review_note": "The later ex-citizen visa is deemed granted when citizenship ceases.",
+      "passage_ids": [
+        "35(3)"
+      ]
+    },
+    {
+      "id": "mig_status_ex_citizen_excluded_subdivision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "listedSubdivision",
+        "section68"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedSubdivision"
+          },
+          {
+            "not": {
+              "var": "section68"
+            }
+          }
+        ]
+      },
+      "review_note": "The listed subdivisions do not apply to ex-citizen visas, except section 68.",
+      "passage_ids": [
+        "35(4)"
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ snapshot](../data/inventory_snapshots/commonwealth_frl_current_in_force_versions
 It matches series IDs and registered version IDs. A matching start date without
 a register ID remains unconfirmed.
 
-Of 29 pins, 23 match registered versions, five differ, and one matches by date
+Of 30 pins, 23 match registered versions, five differ, and two match by date
 only. The Corporations Act 2001 compilation C2026C00553 was downloaded from the
 official register, hash-pinned, and added to the campaign. Its [segment
 plan](../reports/corporations_C2026C00553_segment_plan.json) contains 4,527

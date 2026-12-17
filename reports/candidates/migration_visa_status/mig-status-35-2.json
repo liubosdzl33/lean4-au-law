@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:37:34.498590+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "35",
+  "provision_key": "v3:21c1151ebef2d74ba7191f9697a7baee0248292ca49a88e83671c8a811422656",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas",
+  "extractor_version": 5,
+  "provision_sha256": "6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657",
+  "focus": "2",
+  "focus_span": {
+    "start": 142,
+    "end": 402,
+    "sha256": "0a5a153a8e15a701df415209e03ee89ab4b72d5da3bc68f02cc991a4f4e7c64f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the historical ex-citizen visa conditions.",
+  "usage": {
+    "elapsed_ms": 2618.61,
+    "prompt_sha256": "0bf0b2098c44c81bb06613986b88576388d05e6a447804b44721518cb0b04702",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 622,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 216,
+    "load_duration_ns": 125334672
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2728.83,
+        "prompt_sha256": "15278a64e0cf04e0fafc2f7b2579ad2316a0aaf5887a8b491d5415349eddf193",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 375,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 251,
+        "load_duration_ns": 125168258
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2618.61,
+        "prompt_sha256": "0bf0b2098c44c81bb06613986b88576388d05e6a447804b44721518cb0b04702",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 622,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 216,
+        "load_duration_ns": 125334672
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "ex_citizen_visa_eligibility",
+    "meaning": "true means the person is eligible for an ex-citizen visa under the stated conditions",
+    "inputs": [
+      "ceased_citizenship_before_1_september_1994",
+      "did_not_leave_after_ceasing_citizenship",
+      "date_before_1_september_1994"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "ceased_citizenship_before_1_september_1994",
+          "value": true
+        },
+        {
+          "input": "did_not_leave_after_ceasing_citizenship",
+          "value": true
+        },
+        {
+          "input": "date_before_1_september_1994",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does_not_model_the_actual_date_of_ceasing_citizenship",
+      "does_not_model_the_actual_date_of_departure",
+      "does_not_model_the_actual_status_of_being_in_migration_zone"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "ceased_citizenship_before_1_september_1994"
+      },
+      {
+        "var": "did_not_leave_after_ceasing_citizenship"
+      },
+      {
+        "var": "date_before_1_september_1994"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 142,
+    "end": 401,
+    "sha256": "68a0212f7211b67b7879826699f1e319af5272c51b979ec09a91dab59a622dec"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,57 @@
+{
+  "model_sha256": "8b3b7f23061dc3604c2af4a79ed6c77497903af79d4cc6da035b611364e3b21a",
+  "spec_sha256": {
+    "11": "ace7852623a38943bff4a879a1be69f7e94cf827553c9393107a4111d371e13a",
+    "13": "63791aba8e99fce4809b9ada073ea3de42fec2e2091806f019717d54b42d07f1",
+    "14": "0c992debc7f46bed434ced0b85b87db89744034a790ee8a7fd8fefd30896e566",
+    "15": "f045f28d25b84b3b54526f0ec6fdf10c1e6a0b5eeae83b04472354bfbd7eebf8",
+    "29": "3d6c48a4fa39c02fa4ca9f5209c3228b55528e1fdc97157914431e3cd9d91f89",
+    "30": "fe3349520d4271de3e8d5f9da782801f8e1c8a6307c30919e87a101fb1260b89",
+    "32": "9d9dd6a8f2f17ca09e63e2f300b290b10e41843418df8cac7b47f5629c6f978b",
+    "34": "9a00e69d8f93e74844396ccc1cc23edac1df3b60ac53c4978e332d09c14eb999",
+    "35": "48933477e637b326fe7adb64b743a5f25c9a12e93c92a5f8c79e38bdbcc43576"
+  },
+  "scope": "Selected sections 11, 13–15, 29–30, 32, 34–35. Status and historical facts are supplied.",
+  "checks": [
+    {
+      "scenario": "lawful",
+      "assignments": 128
+    },
+    {
+      "scenario": "unlawful",
+      "assignments": 128
+    },
+    {
+      "scenario": "exclusive",
+      "assignments": 128
+    },
+    {
+      "scenario": "cancellation",
+      "assignments": 128
+    },
+    {
+      "scenario": "nz-presentation",
+      "assignments": 1024
+    },
+    {
+      "scenario": "permission",
+      "assignments": 32
+    },
+    {
+      "scenario": "reentry",
+      "assignments": 16
+    },
+    {
+      "scenario": "historical-ex-citizen",
+      "assignments": 4
+    },
+    {
+      "scenario": "later-ex-citizen",
+      "assignments": 2
+    },
+    {
+      "scenario": "historical-class-properties",
+      "assignments": 16
+    }
+  ]
+}

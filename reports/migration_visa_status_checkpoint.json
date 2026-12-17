@@ -1,0 +1,87 @@
+{
+  "updated_at_utc": "2026-12-17T20:37:40.270253+00:00",
+  "jobs_sha256": "19094ff556d108a7b53040c4a4cd24ff77c364e28fbd78aa3995028d03a314ed",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "mig-status-11-whole",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "732416b75da9a6c238fe40f4377b8ff2967224e223e25552bfff8219e051d365"
+    },
+    {
+      "name": "mig-status-13-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a9c656bc3ae8f7679c065358dab750e2be9b2166a5f225c7e8181727a05cf1bb"
+    },
+    {
+      "name": "mig-status-13-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e885b13c78dedbfb8478ca2fd4ae6d8e7ba78624cb31312727454ce300afaecf"
+    },
+    {
+      "name": "mig-status-14-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ef6c26a8183d75303c9273cbdf7e92c50bcbf2706becc1c29b5ea855d8cdc027"
+    },
+    {
+      "name": "mig-status-14-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ab18e97a105b0e974b68b8a203a94fea3f310642a04a6f09e3c26d6a4969d94f"
+    },
+    {
+      "name": "mig-status-15-whole",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9cd98d9f981402bc2379293eb67df119a66a380d6468dab416ce0fe4dd21797c"
+    },
+    {
+      "name": "mig-status-29-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2dda58474bddfa0f5ba0c5f94de8c645c480080864872aea8a828b5c36e744c9"
+    },
+    {
+      "name": "mig-status-29-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ee2b0dae1bb0aa3fb5d21c7fb6df72b37d4f6038657aa236e109aaf08131d03c"
+    },
+    {
+      "name": "mig-status-29-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1a5a5766cdd5cdbfc6620281a9bf849b686be3f370ce3837549b703fe312a271"
+    },
+    {
+      "name": "mig-status-30-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7cb66f6b6f7d521cd1b5646a3090375e1bc1accff4ed098ede825192f3559621"
+    },
+    {
+      "name": "mig-status-30-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1e92a35cb86510011b056c7ffe07f3da0d221d438289e6ec67a749d6d3d31aa5"
+    },
+    {
+      "name": "mig-status-32-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "150caabb8c923a24e71af070a6c23503da1e84e4fe27eae8749497b561d9461b"
+    },
+    {
+      "name": "mig-status-32-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "79eccbd9a1d689ec5e18c6e9c6c7d6f3450a97654aaaf3d93df514a5f2f5ea36"
+    },
+    {
+      "name": "mig-status-34-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "20a70fac1f86d2be2b262474d7d5784c3765d9b0f4b724eeb6828d7745579c96"
+    },
+    {
+      "name": "mig-status-35-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "239fe9a18f4c98e84e9bd988d90cd25a7f45a903574960c8c6d10f7db81abdce"
+    },
+    {
+      "name": "mig-status-35-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3e3860729f088741151b8a743a2eb92d70473253c8e2013573cfbcb7280e845d"
+    }
+  ]
+}

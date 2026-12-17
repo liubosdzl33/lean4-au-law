@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:37:16.249740+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "32",
+  "provision_key": "v3:69a3e8d1a2e02ab686240772745c1f29456d954fce2e95540d7643609ccf2e18",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas",
+  "extractor_version": 5,
+  "provision_sha256": "feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949",
+  "focus": "3",
+  "focus_span": {
+    "start": 709,
+    "end": 1126,
+    "sha256": "2a1f7f238da1b3f7fcbe0731d0c23c694d5ca329bfdc441b55509b9628a4d4b9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when presentation to an authorised system is permitted.",
+  "usage": {
+    "elapsed_ms": 2031.48,
+    "prompt_sha256": "40f1f52a933b7de8f465d98c91e0ac8d8451bd98d319ef710c3f4a19bc8a31bd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 399,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 133412698
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2031.48,
+        "prompt_sha256": "40f1f52a933b7de8f465d98c91e0ac8d8451bd98d319ef710c3f4a19bc8a31bd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 399,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 133412698
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "presentation_permitted",
+    "meaning": "true means presentation to an authorised system is permitted",
+    "inputs": [
+      "new_zealand_passport_eligible",
+      "system_or_officer_not_requiring_present",
+      "visa_not_yet_granted"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "new_zealand_passport_eligible",
+          "value": true
+        },
+        {
+          "input": "system_or_officer_not_requiring_present",
+          "value": true
+        },
+        {
+          "input": "visa_not_yet_granted",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the determination process under section 175A",
+      "does not model the definition of 'authorised system'",
+      "does not model the definition of 'officer'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "new_zealand_passport_eligible"
+      },
+      {
+        "var": "system_or_officer_not_requiring_present"
+      },
+      {
+        "var": "visa_not_yet_granted"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 709,
+    "end": 1126,
+    "sha256": "2a1f7f238da1b3f7fcbe0731d0c23c694d5ca329bfdc441b55509b9628a4d4b9"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

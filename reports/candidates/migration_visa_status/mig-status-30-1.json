@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:36:57.444523+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "30",
+  "provision_key": "v3:2f873034f0650cc71dc224e2bac3ae7e5736e5407ff7b924a4cd7b7989e1346f",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 30 Kinds of visas",
+  "extractor_version": 5,
+  "provision_sha256": "c1ce79fa3c0d34e6e89ecfaa0a88cc558fca91c4a75ade6361d6460c4dfde74c",
+  "focus": "1",
+  "focus_span": {
+    "start": 18,
+    "end": 179,
+    "sha256": "61fc042838a20a3200b44c590a6618378a175b771e89a2451fdf5183619681e7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify a permanent visa to remain indefinitely.",
+  "usage": {
+    "elapsed_ms": 1570.74,
+    "prompt_sha256": "f8a60f8c56fe542a9643e306e44ad373ca623d0281822077f8b6e9f47e5409f0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 333,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 138238770
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1570.74,
+        "prompt_sha256": "f8a60f8c56fe542a9643e306e44ad373ca623d0281822077f8b6e9f47e5409f0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 333,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 138238770
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_permanent_visa",
+    "meaning": "true means the visa allows indefinite stay in Australia.",
+    "inputs": [
+      "is_visa_to_remain_in_australia",
+      "is_visa_to_travel_to_and_enter_australia"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_visa_to_remain_in_australia",
+          "value": true
+        },
+        {
+          "input": "is_visa_to_travel_to_and_enter_australia",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific criteria for granting a permanent visa",
+      "does not model the distinction between different types of permanent visas"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_visa_to_remain_in_australia"
+      },
+      {
+        "var": "is_visa_to_travel_to_and_enter_australia"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 18,
+    "end": 178,
+    "sha256": "738cac018436ee4bda9f6cb10d7ec6728d90d1daf7ccb15acfd779bd02e9c76c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

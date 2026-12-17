@@ -1,0 +1,42 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "11",
+  "provision_key": "v3:f69d463d06551f761c1cdb4176cdbd4e7ac96fe1b87f8adbc5ba45485b902ddc",
+  "provision_sha256": "aa708458a4d6ca76f2c4f9af03404b42924b9034679db01a5f5df7167074ec6e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "11": {
+      "start": 0,
+      "end": 365,
+      "sha256": "aa708458a4d6ca76f2c4f9af03404b42924b9034679db01a5f5df7167074ec6e"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_status_shared_visa_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "multipleHoldersSameVisaSameVesselTravel",
+        "oneHolderHasEvidenceOnEntry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleHoldersSameVisaSameVesselTravel"
+          },
+          {
+            "var": "oneHolderHasEvidenceOnEntry"
+          }
+        ]
+      },
+      "review_note": "Each holder travelling on the same vessel with another holder of the same visa is deemed to possess the evidence if one holder possesses it on entry.",
+      "passage_ids": [
+        "11"
+      ]
+    }
+  ]
+}

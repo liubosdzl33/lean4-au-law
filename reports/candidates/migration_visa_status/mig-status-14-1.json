@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:35:46.230389+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "14",
+  "provision_key": "v3:7cc72f0312b1494cebe569dcb665cfdb73d95d9c10cbeac7258d4d30eba5af50",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 14 Unlawful non ‑ citizens",
+  "extractor_version": 5,
+  "provision_sha256": "939aa4b0de95b2a56a94c421dbec22f31e495af46a4171c33dc11f7ab854645a",
+  "focus": "1",
+  "focus_span": {
+    "start": 27,
+    "end": 133,
+    "sha256": "ed965e22180520e00bc1bfcd4afd8193443221f00eb4052f95cd124fd7477129"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify unlawful non-citizen status from the statutory conditions.",
+  "usage": {
+    "elapsed_ms": 1318.83,
+    "prompt_sha256": "ad1dad40817fb430f8cb4b053ab2a59c18ce2d9677a043471e23cb127fcff2f9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 316,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 116,
+    "load_duration_ns": 130120846
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1318.83,
+        "prompt_sha256": "ad1dad40817fb430f8cb4b053ab2a59c18ce2d9677a043471e23cb127fcff2f9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 316,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 116,
+        "load_duration_ns": 130120846
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_unlawful_non_citizen",
+    "meaning": "true means the non-citizen is not a lawful non-citizen and is in the migration zone",
+    "inputs": [
+      "in_migration_zone",
+      "not_lawful_non_citizen"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "in_migration_zone",
+          "value": true
+        },
+        {
+          "input": "not_lawful_non_citizen",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "statutory definition does not model intent or circumstances beyond status and location"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "in_migration_zone"
+      },
+      {
+        "var": "not_lawful_non_citizen"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 27,
+    "end": 132,
+    "sha256": "dbc61d5f551e6d8696ab6fba00514401f9a5cb94f88ff00d6b7123b9b005d960"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

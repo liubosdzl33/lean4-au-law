@@ -6452,6 +6452,516 @@ theorem migration_regional_visa_definition_s137q_depends_on_prescribedKind :
 theorem migration_regional_visa_definition_s137q_rejecting_assignment :
     migration_regional_visa_definition_s137q false false = false := rfl
 
+/- Reviewed on 2026-12-18. Each holder travelling on the same vessel with another holder of the same visa is deemed to possess the evidence if one holder possesses it on entry.
+   Source: Migration Act 1958, C2026C00522, Part 1 — Preliminary / section 11 Visa applicable to 2 or more persons.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: aa708458a4d6ca76f2c4f9af03404b42924b9034679db01a5f5df7167074ec6e. -/
+def mig_status_shared_visa_evidence (multipleHoldersSameVisaSameVesselTravel oneHolderHasEvidenceOnEntry : Bool) : Bool :=
+  (multipleHoldersSameVisaSameVesselTravel && oneHolderHasEvidenceOnEntry)
+theorem mig_status_shared_visa_evidence_satisfying_assignment :
+    mig_status_shared_visa_evidence true true = true := rfl
+theorem mig_status_shared_visa_evidence_depends_on_multipleHoldersSameVisaSameVesselTravel :
+    (mig_status_shared_visa_evidence false true = false) ∧
+      mig_status_shared_visa_evidence true true = true := by constructor <;> rfl
+theorem mig_status_shared_visa_evidence_depends_on_oneHolderHasEvidenceOnEntry :
+    (mig_status_shared_visa_evidence true false = false) ∧
+      mig_status_shared_visa_evidence true true = true := by constructor <;> rfl
+theorem mig_status_shared_visa_evidence_rejecting_assignment :
+    mig_status_shared_visa_evidence false false = false := rfl
+
+/- Reviewed on 2026-12-18. A non-citizen in the migration zone holding a visa in effect is lawful.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 13 Lawful non ‑ citizens / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 6c4ad2ecbc1061a1ea096921f6f078b39e62d5381e1fa36d85acdd99d4f379d8. -/
+def mig_status_lawful_zone (nonCitizen inMigrationZone holdsVisa visaInEffect : Bool) : Bool :=
+  (nonCitizen && inMigrationZone && holdsVisa && visaInEffect)
+theorem mig_status_lawful_zone_satisfying_assignment :
+    mig_status_lawful_zone true true true true = true := rfl
+theorem mig_status_lawful_zone_depends_on_nonCitizen :
+    (mig_status_lawful_zone false true true true = false) ∧
+      mig_status_lawful_zone true true true true = true := by constructor <;> rfl
+theorem mig_status_lawful_zone_depends_on_inMigrationZone :
+    (mig_status_lawful_zone true false true true = false) ∧
+      mig_status_lawful_zone true true true true = true := by constructor <;> rfl
+theorem mig_status_lawful_zone_depends_on_holdsVisa :
+    (mig_status_lawful_zone true true false true = false) ∧
+      mig_status_lawful_zone true true true true = true := by constructor <;> rfl
+theorem mig_status_lawful_zone_depends_on_visaInEffect :
+    (mig_status_lawful_zone true true true false = false) ∧
+      mig_status_lawful_zone true true true true = true := by constructor <;> rfl
+theorem mig_status_lawful_zone_rejecting_assignment :
+    mig_status_lawful_zone false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An allowed inhabitant in a protected area in connection with traditional activities is lawful.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 13 Lawful non ‑ citizens / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 6c4ad2ecbc1061a1ea096921f6f078b39e62d5381e1fa36d85acdd99d4f379d8. -/
+def mig_status_lawful_traditional (allowedInhabitant inProtectedArea connectedTraditionalActivities : Bool) : Bool :=
+  (allowedInhabitant && inProtectedArea && connectedTraditionalActivities)
+theorem mig_status_lawful_traditional_satisfying_assignment :
+    mig_status_lawful_traditional true true true = true := rfl
+theorem mig_status_lawful_traditional_depends_on_allowedInhabitant :
+    (mig_status_lawful_traditional false true true = false) ∧
+      mig_status_lawful_traditional true true true = true := by constructor <;> rfl
+theorem mig_status_lawful_traditional_depends_on_inProtectedArea :
+    (mig_status_lawful_traditional true false true = false) ∧
+      mig_status_lawful_traditional true true true = true := by constructor <;> rfl
+theorem mig_status_lawful_traditional_depends_on_connectedTraditionalActivities :
+    (mig_status_lawful_traditional true true false = false) ∧
+      mig_status_lawful_traditional true true true = true := by constructor <;> rfl
+theorem mig_status_lawful_traditional_rejecting_assignment :
+    mig_status_lawful_traditional false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A non-citizen in the migration zone is unlawful if not lawful.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 14 Unlawful non ‑ citizens / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 939aa4b0de95b2a56a94c421dbec22f31e495af46a4171c33dc11f7ab854645a. -/
+def mig_status_unlawful_zone (nonCitizen inMigrationZone lawful : Bool) : Bool :=
+  (nonCitizen && inMigrationZone && (!lawful))
+theorem mig_status_unlawful_zone_satisfying_assignment :
+    mig_status_unlawful_zone true true false = true := rfl
+theorem mig_status_unlawful_zone_depends_on_nonCitizen :
+    (mig_status_unlawful_zone false true false = false) ∧
+      mig_status_unlawful_zone true true false = true := by constructor <;> rfl
+theorem mig_status_unlawful_zone_depends_on_inMigrationZone :
+    (mig_status_unlawful_zone true false false = false) ∧
+      mig_status_unlawful_zone true true false = true := by constructor <;> rfl
+theorem mig_status_unlawful_zone_depends_on_lawful :
+    (mig_status_unlawful_zone true true false = true) ∧
+      mig_status_unlawful_zone true true true = false := by constructor <;> rfl
+theorem mig_status_unlawful_zone_rejecting_assignment :
+    mig_status_unlawful_zone false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The historical rule records becoming unlawful on 1 September 1994, not a separate ongoing visa test.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 14 Unlawful non ‑ citizens / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 939aa4b0de95b2a56a94c421dbec22f31e495af46a4171c33dc11f7ab854645a. -/
+def mig_status_unlawful_transition (nonCitizen inMigrationZone illegalEntrantImmediatelyBeforeSeptember1994 : Bool) : Bool :=
+  (nonCitizen && inMigrationZone && illegalEntrantImmediatelyBeforeSeptember1994)
+theorem mig_status_unlawful_transition_satisfying_assignment :
+    mig_status_unlawful_transition true true true = true := rfl
+theorem mig_status_unlawful_transition_depends_on_nonCitizen :
+    (mig_status_unlawful_transition false true true = false) ∧
+      mig_status_unlawful_transition true true true = true := by constructor <;> rfl
+theorem mig_status_unlawful_transition_depends_on_inMigrationZone :
+    (mig_status_unlawful_transition true false true = false) ∧
+      mig_status_unlawful_transition true true true = true := by constructor <;> rfl
+theorem mig_status_unlawful_transition_depends_on_illegalEntrantImmediatelyBeforeSeptember1994 :
+    (mig_status_unlawful_transition true true false = false) ∧
+      mig_status_unlawful_transition true true true = true := by constructor <;> rfl
+theorem mig_status_unlawful_transition_rejecting_assignment :
+    mig_status_unlawful_transition false false false = false := rfl
+
+/- Reviewed on 2026-12-18. On cancellation the former holder in the zone becomes unlawful unless another visa is immediately in effect or subsection 13(2) applies.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 15 Effect of cancellation of visa on status.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 659ba4357c6a4e7179352e7275b254cd17a1c8876f474f78291ed2cbb6383bfa. -/
+def mig_status_cancelled_unlawful (visaCancelled formerHolderInMigrationZone otherVisaImmediatelyInEffect protectedTraditionalLawful : Bool) : Bool :=
+  (visaCancelled && formerHolderInMigrationZone && (!otherVisaImmediatelyInEffect) && (!protectedTraditionalLawful))
+theorem mig_status_cancelled_unlawful_satisfying_assignment :
+    mig_status_cancelled_unlawful true true false false = true := rfl
+theorem mig_status_cancelled_unlawful_depends_on_visaCancelled :
+    (mig_status_cancelled_unlawful false true false false = false) ∧
+      mig_status_cancelled_unlawful true true false false = true := by constructor <;> rfl
+theorem mig_status_cancelled_unlawful_depends_on_formerHolderInMigrationZone :
+    (mig_status_cancelled_unlawful true false false false = false) ∧
+      mig_status_cancelled_unlawful true true false false = true := by constructor <;> rfl
+theorem mig_status_cancelled_unlawful_depends_on_otherVisaImmediatelyInEffect :
+    (mig_status_cancelled_unlawful true true false false = true) ∧
+      mig_status_cancelled_unlawful true true true false = false := by constructor <;> rfl
+theorem mig_status_cancelled_unlawful_depends_on_protectedTraditionalLawful :
+    (mig_status_cancelled_unlawful true true false false = true) ∧
+      mig_status_cancelled_unlawful true true false true = false := by constructor <;> rfl
+theorem mig_status_cancelled_unlawful_rejecting_assignment :
+    mig_status_cancelled_unlawful false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A visa is permission granted by the Minister to a non-citizen for travel and entry, remaining, or both, subject to the Act.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d. -/
+def mig_status_grant_permission (subjectToAct ministerGrants nonCitizen travelAndEnter remain : Bool) : Bool :=
+  (subjectToAct && ministerGrants && nonCitizen && (travelAndEnter || remain))
+theorem mig_status_grant_permission_satisfying_assignment :
+    mig_status_grant_permission true true true false true = true := rfl
+theorem mig_status_grant_permission_depends_on_subjectToAct :
+    (mig_status_grant_permission false true true false true = false) ∧
+      mig_status_grant_permission true true true false true = true := by constructor <;> rfl
+theorem mig_status_grant_permission_depends_on_ministerGrants :
+    (mig_status_grant_permission true false true false true = false) ∧
+      mig_status_grant_permission true true true false true = true := by constructor <;> rfl
+theorem mig_status_grant_permission_depends_on_nonCitizen :
+    (mig_status_grant_permission true true false false true = false) ∧
+      mig_status_grant_permission true true true false true = true := by constructor <;> rfl
+theorem mig_status_grant_permission_depends_on_travelAndEnter :
+    (mig_status_grant_permission true true true false false = false) ∧
+      mig_status_grant_permission true true true true false = true := by constructor <;> rfl
+theorem mig_status_grant_permission_depends_on_remain :
+    (mig_status_grant_permission true true true false false = false) ∧
+      mig_status_grant_permission true true true false true = true := by constructor <;> rfl
+theorem mig_status_grant_permission_rejecting_assignment :
+    mig_status_grant_permission false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the described visa, entry in the travel period is necessary for the specified or indefinite permission to remain.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d. -/
+def mig_status_conditional_remain (visaOfSpecifiedKind travelledAndEnteredInPeriod withinRemainPeriodOrIndefinite : Bool) : Bool :=
+  (visaOfSpecifiedKind && travelledAndEnteredInPeriod && withinRemainPeriodOrIndefinite)
+theorem mig_status_conditional_remain_satisfying_assignment :
+    mig_status_conditional_remain true true true = true := rfl
+theorem mig_status_conditional_remain_depends_on_visaOfSpecifiedKind :
+    (mig_status_conditional_remain false true true = false) ∧
+      mig_status_conditional_remain true true true = true := by constructor <;> rfl
+theorem mig_status_conditional_remain_depends_on_travelledAndEnteredInPeriod :
+    (mig_status_conditional_remain true false true = false) ∧
+      mig_status_conditional_remain true true true = true := by constructor <;> rfl
+theorem mig_status_conditional_remain_depends_on_withinRemainPeriodOrIndefinite :
+    (mig_status_conditional_remain true true false = false) ∧
+      mig_status_conditional_remain true true true = true := by constructor <;> rfl
+theorem mig_status_conditional_remain_rejecting_assignment :
+    mig_status_conditional_remain false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the described visa, re-entry is conditional on initial entry and departure within the specified periods and re-entry within its period.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d. -/
+def mig_status_conditional_reentry (visaOfSpecifiedKind travelledAndEnteredInPeriod leftInDeparturePeriod withinReentryPeriod : Bool) : Bool :=
+  (visaOfSpecifiedKind && travelledAndEnteredInPeriod && leftInDeparturePeriod && withinReentryPeriod)
+theorem mig_status_conditional_reentry_satisfying_assignment :
+    mig_status_conditional_reentry true true true true = true := rfl
+theorem mig_status_conditional_reentry_depends_on_visaOfSpecifiedKind :
+    (mig_status_conditional_reentry false true true true = false) ∧
+      mig_status_conditional_reentry true true true true = true := by constructor <;> rfl
+theorem mig_status_conditional_reentry_depends_on_travelledAndEnteredInPeriod :
+    (mig_status_conditional_reentry true false true true = false) ∧
+      mig_status_conditional_reentry true true true true = true := by constructor <;> rfl
+theorem mig_status_conditional_reentry_depends_on_leftInDeparturePeriod :
+    (mig_status_conditional_reentry true true false true = false) ∧
+      mig_status_conditional_reentry true true true true = true := by constructor <;> rfl
+theorem mig_status_conditional_reentry_depends_on_withinReentryPeriod :
+    (mig_status_conditional_reentry true true true false = false) ∧
+      mig_status_conditional_reentry true true true true = true := by constructor <;> rfl
+theorem mig_status_conditional_reentry_rejecting_assignment :
+    mig_status_conditional_reentry false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The described visa with re-entry permission also permits remaining after timely initial entry.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d. -/
+def mig_status_conditional_remain_with_return (visaOfSpecifiedKind travelledAndEnteredInPeriod withinRemainPeriodOrIndefinite : Bool) : Bool :=
+  (visaOfSpecifiedKind && travelledAndEnteredInPeriod && withinRemainPeriodOrIndefinite)
+theorem mig_status_conditional_remain_with_return_satisfying_assignment :
+    mig_status_conditional_remain_with_return true true true = true := rfl
+theorem mig_status_conditional_remain_with_return_depends_on_visaOfSpecifiedKind :
+    (mig_status_conditional_remain_with_return false true true = false) ∧
+      mig_status_conditional_remain_with_return true true true = true := by constructor <;> rfl
+theorem mig_status_conditional_remain_with_return_depends_on_travelledAndEnteredInPeriod :
+    (mig_status_conditional_remain_with_return true false true = false) ∧
+      mig_status_conditional_remain_with_return true true true = true := by constructor <;> rfl
+theorem mig_status_conditional_remain_with_return_depends_on_withinRemainPeriodOrIndefinite :
+    (mig_status_conditional_remain_with_return true true false = false) ∧
+      mig_status_conditional_remain_with_return true true true = true := by constructor <;> rfl
+theorem mig_status_conditional_remain_with_return_rejecting_assignment :
+    mig_status_conditional_remain_with_return false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A visa to remain indefinitely may be a permanent visa.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 30 Kinds of visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: c1ce79fa3c0d34e6e89ecfaa0a88cc558fca91c4a75ade6361d6460c4dfde74c. -/
+def mig_status_permanent (visaToRemain indefinitely : Bool) : Bool :=
+  (visaToRemain && indefinitely)
+theorem mig_status_permanent_satisfying_assignment :
+    mig_status_permanent true true = true := rfl
+theorem mig_status_permanent_depends_on_visaToRemain :
+    (mig_status_permanent false true = false) ∧
+      mig_status_permanent true true = true := by constructor <;> rfl
+theorem mig_status_permanent_depends_on_indefinitely :
+    (mig_status_permanent true false = false) ∧
+      mig_status_permanent true true = true := by constructor <;> rfl
+theorem mig_status_permanent_rejecting_assignment :
+    mig_status_permanent false false = false := rfl
+
+/- Reviewed on 2026-12-18. A visa to remain for a period, until an event, or while a status lasts may be temporary.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 30 Kinds of visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: c1ce79fa3c0d34e6e89ecfaa0a88cc558fca91c4a75ade6361d6460c4dfde74c. -/
+def mig_status_temporary (visaToRemain specifiedPeriod untilSpecifiedEvent whileSpecifiedStatus : Bool) : Bool :=
+  (visaToRemain && (specifiedPeriod || untilSpecifiedEvent || whileSpecifiedStatus))
+theorem mig_status_temporary_satisfying_assignment :
+    mig_status_temporary true false false true = true := rfl
+theorem mig_status_temporary_depends_on_visaToRemain :
+    (mig_status_temporary false false false true = false) ∧
+      mig_status_temporary true false false true = true := by constructor <;> rfl
+theorem mig_status_temporary_depends_on_specifiedPeriod :
+    (mig_status_temporary true false false false = false) ∧
+      mig_status_temporary true true false false = true := by constructor <;> rfl
+theorem mig_status_temporary_depends_on_untilSpecifiedEvent :
+    (mig_status_temporary true false false false = false) ∧
+      mig_status_temporary true false true false = true := by constructor <;> rfl
+theorem mig_status_temporary_depends_on_whileSpecifiedStatus :
+    (mig_status_temporary true false false false = false) ∧
+      mig_status_temporary true false false true = true := by constructor <;> rfl
+theorem mig_status_temporary_rejecting_assignment :
+    mig_status_temporary false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The New Zealand route requires the Minister to be satisfied of citizenship, passport and concern conditions. System presentation is subject to subsection (3).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949. -/
+def mig_status_special_category_nz (nonCitizen newZealandCitizen holdsValidNZPassport presentedToOfficer presentedToAuthorisedSystem behaviourConcern healthConcern : Bool) : Bool :=
+  (nonCitizen && newZealandCitizen && holdsValidNZPassport && (presentedToOfficer || presentedToAuthorisedSystem) && (!behaviourConcern) && (!healthConcern))
+theorem mig_status_special_category_nz_satisfying_assignment :
+    mig_status_special_category_nz true true true false true false false = true := rfl
+theorem mig_status_special_category_nz_depends_on_nonCitizen :
+    (mig_status_special_category_nz false true true false true false false = false) ∧
+      mig_status_special_category_nz true true true false true false false = true := by constructor <;> rfl
+theorem mig_status_special_category_nz_depends_on_newZealandCitizen :
+    (mig_status_special_category_nz true false true false true false false = false) ∧
+      mig_status_special_category_nz true true true false true false false = true := by constructor <;> rfl
+theorem mig_status_special_category_nz_depends_on_holdsValidNZPassport :
+    (mig_status_special_category_nz true true false false true false false = false) ∧
+      mig_status_special_category_nz true true true false true false false = true := by constructor <;> rfl
+theorem mig_status_special_category_nz_depends_on_presentedToOfficer :
+    (mig_status_special_category_nz true true true false false false false = false) ∧
+      mig_status_special_category_nz true true true true false false false = true := by constructor <;> rfl
+theorem mig_status_special_category_nz_depends_on_presentedToAuthorisedSystem :
+    (mig_status_special_category_nz true true true false false false false = false) ∧
+      mig_status_special_category_nz true true true false true false false = true := by constructor <;> rfl
+theorem mig_status_special_category_nz_depends_on_behaviourConcern :
+    (mig_status_special_category_nz true true true false true false false = true) ∧
+      mig_status_special_category_nz true true true false true true false = false := by constructor <;> rfl
+theorem mig_status_special_category_nz_depends_on_healthConcern :
+    (mig_status_special_category_nz true true true false true false false = true) ∧
+      mig_status_special_category_nz true true true false true false true = false := by constructor <;> rfl
+theorem mig_status_special_category_nz_rejecting_assignment :
+    mig_status_special_category_nz false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person or class declared by regulations supplies an alternative criterion.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949. -/
+def mig_status_special_category_declared (declaredPerson memberDeclaredClass : Bool) : Bool :=
+  (declaredPerson || memberDeclaredClass)
+theorem mig_status_special_category_declared_satisfying_assignment :
+    mig_status_special_category_declared false true = true := rfl
+theorem mig_status_special_category_declared_depends_on_declaredPerson :
+    (mig_status_special_category_declared false false = false) ∧
+      mig_status_special_category_declared true false = true := by constructor <;> rfl
+theorem mig_status_special_category_declared_depends_on_memberDeclaredClass :
+    (mig_status_special_category_declared false false = false) ∧
+      mig_status_special_category_declared false true = true := by constructor <;> rfl
+theorem mig_status_special_category_declared_rejecting_assignment :
+    mig_status_special_category_declared false false = false := rfl
+
+/- Reviewed on 2026-12-18. Ministerial satisfaction of either statutory route is a criterion, not by itself a grant.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949. -/
+def mig_status_special_category_criterion (ministerSatisfiedNZRoute ministerSatisfiedDeclaredRoute : Bool) : Bool :=
+  (ministerSatisfiedNZRoute || ministerSatisfiedDeclaredRoute)
+theorem mig_status_special_category_criterion_satisfying_assignment :
+    mig_status_special_category_criterion false true = true := rfl
+theorem mig_status_special_category_criterion_depends_on_ministerSatisfiedNZRoute :
+    (mig_status_special_category_criterion false false = false) ∧
+      mig_status_special_category_criterion true false = true := by constructor <;> rfl
+theorem mig_status_special_category_criterion_depends_on_ministerSatisfiedDeclaredRoute :
+    (mig_status_special_category_criterion false false = false) ∧
+      mig_status_special_category_criterion false true = true := by constructor <;> rfl
+theorem mig_status_special_category_criterion_rejecting_assignment :
+    mig_status_special_category_criterion false false = false := rfl
+
+/- Reviewed on 2026-12-18. System presentation can satisfy the passport presentation route only for an eligible passport absent a prior requirement for officer presentation.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949. -/
+def mig_status_special_category_system (eligiblePassportKind systemRequiresOfficerPresentationBeforeGrant officerRequiresPresentationBeforeGrant : Bool) : Bool :=
+  (eligiblePassportKind && (!systemRequiresOfficerPresentationBeforeGrant) && (!officerRequiresPresentationBeforeGrant))
+theorem mig_status_special_category_system_satisfying_assignment :
+    mig_status_special_category_system true false false = true := rfl
+theorem mig_status_special_category_system_depends_on_eligiblePassportKind :
+    (mig_status_special_category_system false false false = false) ∧
+      mig_status_special_category_system true false false = true := by constructor <;> rfl
+theorem mig_status_special_category_system_depends_on_systemRequiresOfficerPresentationBeforeGrant :
+    (mig_status_special_category_system true false false = true) ∧
+      mig_status_special_category_system true true false = false := by constructor <;> rfl
+theorem mig_status_special_category_system_depends_on_officerRequiresPresentationBeforeGrant :
+    (mig_status_special_category_system true false false = true) ∧
+      mig_status_special_category_system true false true = false := by constructor <;> rfl
+theorem mig_status_special_category_system_rejecting_assignment :
+    mig_status_special_category_system false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The historical conditions deem an absorbed person visa granted on 1 September 1994.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 34 Absorbed person visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5b1c278d0e534879cccd65daed982894dea4a0661cf22ea1713c0b423475d1a3. -/
+def mig_status_absorbed_grant (nonCitizenInZone inAustraliaOn2April1984 ceasedImmigrantBeforeDate leftSinceUnderHistoricalMeaning section20AppliedImmediatelyBeforeSeptember1994 : Bool) : Bool :=
+  (nonCitizenInZone && inAustraliaOn2April1984 && ceasedImmigrantBeforeDate && (!leftSinceUnderHistoricalMeaning) && (!section20AppliedImmediatelyBeforeSeptember1994))
+theorem mig_status_absorbed_grant_satisfying_assignment :
+    mig_status_absorbed_grant true true true false false = true := rfl
+theorem mig_status_absorbed_grant_depends_on_nonCitizenInZone :
+    (mig_status_absorbed_grant false true true false false = false) ∧
+      mig_status_absorbed_grant true true true false false = true := by constructor <;> rfl
+theorem mig_status_absorbed_grant_depends_on_inAustraliaOn2April1984 :
+    (mig_status_absorbed_grant true false true false false = false) ∧
+      mig_status_absorbed_grant true true true false false = true := by constructor <;> rfl
+theorem mig_status_absorbed_grant_depends_on_ceasedImmigrantBeforeDate :
+    (mig_status_absorbed_grant true true false false false = false) ∧
+      mig_status_absorbed_grant true true true false false = true := by constructor <;> rfl
+theorem mig_status_absorbed_grant_depends_on_leftSinceUnderHistoricalMeaning :
+    (mig_status_absorbed_grant true true true false false = true) ∧
+      mig_status_absorbed_grant true true true true false = false := by constructor <;> rfl
+theorem mig_status_absorbed_grant_depends_on_section20AppliedImmediatelyBeforeSeptember1994 :
+    (mig_status_absorbed_grant true true true false false = true) ∧
+      mig_status_absorbed_grant true true true false true = false := by constructor <;> rfl
+theorem mig_status_absorbed_grant_rejecting_assignment :
+    mig_status_absorbed_grant false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed subdivisions do not apply to absorbed person visas, except section 68.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 34 Absorbed person visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5b1c278d0e534879cccd65daed982894dea4a0661cf22ea1713c0b423475d1a3. -/
+def mig_status_absorbed_excluded_subdivision (listedSubdivision section68 : Bool) : Bool :=
+  (listedSubdivision && (!section68))
+theorem mig_status_absorbed_excluded_subdivision_satisfying_assignment :
+    mig_status_absorbed_excluded_subdivision true false = true := rfl
+theorem mig_status_absorbed_excluded_subdivision_depends_on_listedSubdivision :
+    (mig_status_absorbed_excluded_subdivision false false = false) ∧
+      mig_status_absorbed_excluded_subdivision true false = true := by constructor <;> rfl
+theorem mig_status_absorbed_excluded_subdivision_depends_on_section68 :
+    (mig_status_absorbed_excluded_subdivision true false = true) ∧
+      mig_status_absorbed_excluded_subdivision true true = false := by constructor <;> rfl
+theorem mig_status_absorbed_excluded_subdivision_rejecting_assignment :
+    mig_status_absorbed_excluded_subdivision false false = false := rfl
+
+/- Reviewed on 2026-12-18. The historical ex-citizen visa is deemed granted on 1 September 1994.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657. -/
+def mig_status_ex_citizen_historical (ceasedCitizenBeforeSeptember1994InZone leftBeforeSeptember1994AfterCessation : Bool) : Bool :=
+  (ceasedCitizenBeforeSeptember1994InZone && (!leftBeforeSeptember1994AfterCessation))
+theorem mig_status_ex_citizen_historical_satisfying_assignment :
+    mig_status_ex_citizen_historical true false = true := rfl
+theorem mig_status_ex_citizen_historical_depends_on_ceasedCitizenBeforeSeptember1994InZone :
+    (mig_status_ex_citizen_historical false false = false) ∧
+      mig_status_ex_citizen_historical true false = true := by constructor <;> rfl
+theorem mig_status_ex_citizen_historical_depends_on_leftBeforeSeptember1994AfterCessation :
+    (mig_status_ex_citizen_historical true false = true) ∧
+      mig_status_ex_citizen_historical true true = false := by constructor <;> rfl
+theorem mig_status_ex_citizen_historical_rejecting_assignment :
+    mig_status_ex_citizen_historical false false = false := rfl
+
+/- Reviewed on 2026-12-18. The later ex-citizen visa is deemed granted when citizenship ceases.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657. -/
+def mig_status_ex_citizen_later (ceasedCitizenOnOrAfterSeptember1994InZone : Bool) : Bool :=
+  ceasedCitizenOnOrAfterSeptember1994InZone
+theorem mig_status_ex_citizen_later_satisfying_assignment :
+    mig_status_ex_citizen_later true = true := rfl
+theorem mig_status_ex_citizen_later_depends_on_ceasedCitizenOnOrAfterSeptember1994InZone :
+    (mig_status_ex_citizen_later false = false) ∧
+      mig_status_ex_citizen_later true = true := by constructor <;> rfl
+theorem mig_status_ex_citizen_later_rejecting_assignment :
+    mig_status_ex_citizen_later false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed subdivisions do not apply to ex-citizen visas, except section 68.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657. -/
+def mig_status_ex_citizen_excluded_subdivision (listedSubdivision section68 : Bool) : Bool :=
+  (listedSubdivision && (!section68))
+theorem mig_status_ex_citizen_excluded_subdivision_satisfying_assignment :
+    mig_status_ex_citizen_excluded_subdivision true false = true := rfl
+theorem mig_status_ex_citizen_excluded_subdivision_depends_on_listedSubdivision :
+    (mig_status_ex_citizen_excluded_subdivision false false = false) ∧
+      mig_status_ex_citizen_excluded_subdivision true false = true := by constructor <;> rfl
+theorem mig_status_ex_citizen_excluded_subdivision_depends_on_section68 :
+    (mig_status_ex_citizen_excluded_subdivision true false = true) ∧
+      mig_status_ex_citizen_excluded_subdivision true true = false := by constructor <;> rfl
+theorem mig_status_ex_citizen_excluded_subdivision_rejecting_assignment :
+    mig_status_ex_citizen_excluded_subdivision false false = false := rfl
+
+/- Reviewed on 2026-12-18. Special category visas are a class of temporary visas.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949. -/
+def mig_status_special_category_properties (temporaryVisa specialCategoryClass : Bool) : Bool :=
+  (temporaryVisa && specialCategoryClass)
+theorem mig_status_special_category_properties_satisfying_assignment :
+    mig_status_special_category_properties true true = true := rfl
+theorem mig_status_special_category_properties_depends_on_temporaryVisa :
+    (mig_status_special_category_properties false true = false) ∧
+      mig_status_special_category_properties true true = true := by constructor <;> rfl
+theorem mig_status_special_category_properties_depends_on_specialCategoryClass :
+    (mig_status_special_category_properties true false = false) ∧
+      mig_status_special_category_properties true true = true := by constructor <;> rfl
+theorem mig_status_special_category_properties_rejecting_assignment :
+    mig_status_special_category_properties false false = false := rfl
+
+/- Reviewed on 2026-12-18. The absorbed person class permits remaining, but not re-entry under that visa.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 34 Absorbed person visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5b1c278d0e534879cccd65daed982894dea4a0661cf22ea1713c0b423475d1a3. -/
+def mig_status_absorbed_class_properties (permanentVisa permitsRemain permitsReentry : Bool) : Bool :=
+  (permanentVisa && permitsRemain && (!permitsReentry))
+theorem mig_status_absorbed_class_properties_satisfying_assignment :
+    mig_status_absorbed_class_properties true true false = true := rfl
+theorem mig_status_absorbed_class_properties_depends_on_permanentVisa :
+    (mig_status_absorbed_class_properties false true false = false) ∧
+      mig_status_absorbed_class_properties true true false = true := by constructor <;> rfl
+theorem mig_status_absorbed_class_properties_depends_on_permitsRemain :
+    (mig_status_absorbed_class_properties true false false = false) ∧
+      mig_status_absorbed_class_properties true true false = true := by constructor <;> rfl
+theorem mig_status_absorbed_class_properties_depends_on_permitsReentry :
+    (mig_status_absorbed_class_properties true true false = true) ∧
+      mig_status_absorbed_class_properties true true true = false := by constructor <;> rfl
+theorem mig_status_absorbed_class_properties_rejecting_assignment :
+    mig_status_absorbed_class_properties false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The ex-citizen class permits remaining, but not re-entry under that visa.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657. -/
+def mig_status_ex_citizen_class_properties (permanentVisa permitsRemain permitsReentry : Bool) : Bool :=
+  (permanentVisa && permitsRemain && (!permitsReentry))
+theorem mig_status_ex_citizen_class_properties_satisfying_assignment :
+    mig_status_ex_citizen_class_properties true true false = true := rfl
+theorem mig_status_ex_citizen_class_properties_depends_on_permanentVisa :
+    (mig_status_ex_citizen_class_properties false true false = false) ∧
+      mig_status_ex_citizen_class_properties true true false = true := by constructor <;> rfl
+theorem mig_status_ex_citizen_class_properties_depends_on_permitsRemain :
+    (mig_status_ex_citizen_class_properties true false false = false) ∧
+      mig_status_ex_citizen_class_properties true true false = true := by constructor <;> rfl
+theorem mig_status_ex_citizen_class_properties_depends_on_permitsReentry :
+    (mig_status_ex_citizen_class_properties true true false = true) ∧
+      mig_status_ex_citizen_class_properties true true true = false := by constructor <;> rfl
+theorem mig_status_ex_citizen_class_properties_rejecting_assignment :
+    mig_status_ex_citizen_class_properties false false false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -10583,5 +11093,293 @@ theorem migration_regional_visa_definition_s137q_input_assignments_are_distinct 
 theorem migration_regional_visa_definition_s137q_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem migration_regional_visa_definition_s137q_truth_table_true_count : booleanTrueCount migration_regional_visa_definition_s137q_truth_table = 1 := by decide
 theorem migration_regional_visa_definition_s137q_truth_table_false_count : booleanFalseCount migration_regional_visa_definition_s137q_truth_table = 3 := by decide
+
+def mig_status_shared_visa_evidence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [multipleHoldersSameVisaSameVesselTravel, oneHolderHasEvidenceOnEntry] =>
+        mig_status_shared_visa_evidence multipleHoldersSameVisaSameVesselTravel oneHolderHasEvidenceOnEntry
+    | _ => false)
+theorem mig_status_shared_visa_evidence_truth_table_row_count : mig_status_shared_visa_evidence_truth_table.length = 4 := by simp [mig_status_shared_visa_evidence_truth_table, booleanAssignments_length]
+theorem mig_status_shared_visa_evidence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_status_shared_visa_evidence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_status_shared_visa_evidence_truth_table_true_count : booleanTrueCount mig_status_shared_visa_evidence_truth_table = 1 := by decide
+theorem mig_status_shared_visa_evidence_truth_table_false_count : booleanFalseCount mig_status_shared_visa_evidence_truth_table = 3 := by decide
+
+def mig_status_lawful_zone_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [nonCitizen, inMigrationZone, holdsVisa, visaInEffect] =>
+        mig_status_lawful_zone nonCitizen inMigrationZone holdsVisa visaInEffect
+    | _ => false)
+theorem mig_status_lawful_zone_truth_table_row_count : mig_status_lawful_zone_truth_table.length = 16 := by simp [mig_status_lawful_zone_truth_table, booleanAssignments_length]
+theorem mig_status_lawful_zone_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem mig_status_lawful_zone_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem mig_status_lawful_zone_truth_table_true_count : booleanTrueCount mig_status_lawful_zone_truth_table = 1 := by decide
+theorem mig_status_lawful_zone_truth_table_false_count : booleanFalseCount mig_status_lawful_zone_truth_table = 15 := by decide
+
+def mig_status_lawful_traditional_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [allowedInhabitant, inProtectedArea, connectedTraditionalActivities] =>
+        mig_status_lawful_traditional allowedInhabitant inProtectedArea connectedTraditionalActivities
+    | _ => false)
+theorem mig_status_lawful_traditional_truth_table_row_count : mig_status_lawful_traditional_truth_table.length = 8 := by simp [mig_status_lawful_traditional_truth_table, booleanAssignments_length]
+theorem mig_status_lawful_traditional_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_status_lawful_traditional_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_status_lawful_traditional_truth_table_true_count : booleanTrueCount mig_status_lawful_traditional_truth_table = 1 := by decide
+theorem mig_status_lawful_traditional_truth_table_false_count : booleanFalseCount mig_status_lawful_traditional_truth_table = 7 := by decide
+
+def mig_status_unlawful_zone_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nonCitizen, inMigrationZone, lawful] =>
+        mig_status_unlawful_zone nonCitizen inMigrationZone lawful
+    | _ => false)
+theorem mig_status_unlawful_zone_truth_table_row_count : mig_status_unlawful_zone_truth_table.length = 8 := by simp [mig_status_unlawful_zone_truth_table, booleanAssignments_length]
+theorem mig_status_unlawful_zone_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_status_unlawful_zone_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_status_unlawful_zone_truth_table_true_count : booleanTrueCount mig_status_unlawful_zone_truth_table = 1 := by decide
+theorem mig_status_unlawful_zone_truth_table_false_count : booleanFalseCount mig_status_unlawful_zone_truth_table = 7 := by decide
+
+def mig_status_unlawful_transition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nonCitizen, inMigrationZone, illegalEntrantImmediatelyBeforeSeptember1994] =>
+        mig_status_unlawful_transition nonCitizen inMigrationZone illegalEntrantImmediatelyBeforeSeptember1994
+    | _ => false)
+theorem mig_status_unlawful_transition_truth_table_row_count : mig_status_unlawful_transition_truth_table.length = 8 := by simp [mig_status_unlawful_transition_truth_table, booleanAssignments_length]
+theorem mig_status_unlawful_transition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_status_unlawful_transition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_status_unlawful_transition_truth_table_true_count : booleanTrueCount mig_status_unlawful_transition_truth_table = 1 := by decide
+theorem mig_status_unlawful_transition_truth_table_false_count : booleanFalseCount mig_status_unlawful_transition_truth_table = 7 := by decide
+
+def mig_status_cancelled_unlawful_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [visaCancelled, formerHolderInMigrationZone, otherVisaImmediatelyInEffect, protectedTraditionalLawful] =>
+        mig_status_cancelled_unlawful visaCancelled formerHolderInMigrationZone otherVisaImmediatelyInEffect protectedTraditionalLawful
+    | _ => false)
+theorem mig_status_cancelled_unlawful_truth_table_row_count : mig_status_cancelled_unlawful_truth_table.length = 16 := by simp [mig_status_cancelled_unlawful_truth_table, booleanAssignments_length]
+theorem mig_status_cancelled_unlawful_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem mig_status_cancelled_unlawful_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem mig_status_cancelled_unlawful_truth_table_true_count : booleanTrueCount mig_status_cancelled_unlawful_truth_table = 1 := by decide
+theorem mig_status_cancelled_unlawful_truth_table_false_count : booleanFalseCount mig_status_cancelled_unlawful_truth_table = 15 := by decide
+
+def mig_status_grant_permission_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [subjectToAct, ministerGrants, nonCitizen, travelAndEnter, remain] =>
+        mig_status_grant_permission subjectToAct ministerGrants nonCitizen travelAndEnter remain
+    | _ => false)
+theorem mig_status_grant_permission_truth_table_row_count : mig_status_grant_permission_truth_table.length = 32 := by simp [mig_status_grant_permission_truth_table, booleanAssignments_length]
+theorem mig_status_grant_permission_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem mig_status_grant_permission_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem mig_status_grant_permission_truth_table_true_count : booleanTrueCount mig_status_grant_permission_truth_table = 3 := by decide
+theorem mig_status_grant_permission_truth_table_false_count : booleanFalseCount mig_status_grant_permission_truth_table = 29 := by decide
+
+def mig_status_conditional_remain_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [visaOfSpecifiedKind, travelledAndEnteredInPeriod, withinRemainPeriodOrIndefinite] =>
+        mig_status_conditional_remain visaOfSpecifiedKind travelledAndEnteredInPeriod withinRemainPeriodOrIndefinite
+    | _ => false)
+theorem mig_status_conditional_remain_truth_table_row_count : mig_status_conditional_remain_truth_table.length = 8 := by simp [mig_status_conditional_remain_truth_table, booleanAssignments_length]
+theorem mig_status_conditional_remain_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_status_conditional_remain_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_status_conditional_remain_truth_table_true_count : booleanTrueCount mig_status_conditional_remain_truth_table = 1 := by decide
+theorem mig_status_conditional_remain_truth_table_false_count : booleanFalseCount mig_status_conditional_remain_truth_table = 7 := by decide
+
+def mig_status_conditional_reentry_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [visaOfSpecifiedKind, travelledAndEnteredInPeriod, leftInDeparturePeriod, withinReentryPeriod] =>
+        mig_status_conditional_reentry visaOfSpecifiedKind travelledAndEnteredInPeriod leftInDeparturePeriod withinReentryPeriod
+    | _ => false)
+theorem mig_status_conditional_reentry_truth_table_row_count : mig_status_conditional_reentry_truth_table.length = 16 := by simp [mig_status_conditional_reentry_truth_table, booleanAssignments_length]
+theorem mig_status_conditional_reentry_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem mig_status_conditional_reentry_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem mig_status_conditional_reentry_truth_table_true_count : booleanTrueCount mig_status_conditional_reentry_truth_table = 1 := by decide
+theorem mig_status_conditional_reentry_truth_table_false_count : booleanFalseCount mig_status_conditional_reentry_truth_table = 15 := by decide
+
+def mig_status_conditional_remain_with_return_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [visaOfSpecifiedKind, travelledAndEnteredInPeriod, withinRemainPeriodOrIndefinite] =>
+        mig_status_conditional_remain_with_return visaOfSpecifiedKind travelledAndEnteredInPeriod withinRemainPeriodOrIndefinite
+    | _ => false)
+theorem mig_status_conditional_remain_with_return_truth_table_row_count : mig_status_conditional_remain_with_return_truth_table.length = 8 := by simp [mig_status_conditional_remain_with_return_truth_table, booleanAssignments_length]
+theorem mig_status_conditional_remain_with_return_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_status_conditional_remain_with_return_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_status_conditional_remain_with_return_truth_table_true_count : booleanTrueCount mig_status_conditional_remain_with_return_truth_table = 1 := by decide
+theorem mig_status_conditional_remain_with_return_truth_table_false_count : booleanFalseCount mig_status_conditional_remain_with_return_truth_table = 7 := by decide
+
+def mig_status_permanent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [visaToRemain, indefinitely] =>
+        mig_status_permanent visaToRemain indefinitely
+    | _ => false)
+theorem mig_status_permanent_truth_table_row_count : mig_status_permanent_truth_table.length = 4 := by simp [mig_status_permanent_truth_table, booleanAssignments_length]
+theorem mig_status_permanent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_status_permanent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_status_permanent_truth_table_true_count : booleanTrueCount mig_status_permanent_truth_table = 1 := by decide
+theorem mig_status_permanent_truth_table_false_count : booleanFalseCount mig_status_permanent_truth_table = 3 := by decide
+
+def mig_status_temporary_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [visaToRemain, specifiedPeriod, untilSpecifiedEvent, whileSpecifiedStatus] =>
+        mig_status_temporary visaToRemain specifiedPeriod untilSpecifiedEvent whileSpecifiedStatus
+    | _ => false)
+theorem mig_status_temporary_truth_table_row_count : mig_status_temporary_truth_table.length = 16 := by simp [mig_status_temporary_truth_table, booleanAssignments_length]
+theorem mig_status_temporary_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem mig_status_temporary_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem mig_status_temporary_truth_table_true_count : booleanTrueCount mig_status_temporary_truth_table = 7 := by decide
+theorem mig_status_temporary_truth_table_false_count : booleanFalseCount mig_status_temporary_truth_table = 9 := by decide
+
+def mig_status_special_category_nz_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [nonCitizen, newZealandCitizen, holdsValidNZPassport, presentedToOfficer, presentedToAuthorisedSystem, behaviourConcern, healthConcern] =>
+        mig_status_special_category_nz nonCitizen newZealandCitizen holdsValidNZPassport presentedToOfficer presentedToAuthorisedSystem behaviourConcern healthConcern
+    | _ => false)
+theorem mig_status_special_category_nz_truth_table_row_count : mig_status_special_category_nz_truth_table.length = 128 := by simp [mig_status_special_category_nz_truth_table, booleanAssignments_length]
+theorem mig_status_special_category_nz_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem mig_status_special_category_nz_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem mig_status_special_category_nz_truth_table_true_count : booleanTrueCount mig_status_special_category_nz_truth_table = 3 := by decide
+theorem mig_status_special_category_nz_truth_table_false_count : booleanFalseCount mig_status_special_category_nz_truth_table = 125 := by decide
+
+def mig_status_special_category_declared_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [declaredPerson, memberDeclaredClass] =>
+        mig_status_special_category_declared declaredPerson memberDeclaredClass
+    | _ => false)
+theorem mig_status_special_category_declared_truth_table_row_count : mig_status_special_category_declared_truth_table.length = 4 := by simp [mig_status_special_category_declared_truth_table, booleanAssignments_length]
+theorem mig_status_special_category_declared_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_status_special_category_declared_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_status_special_category_declared_truth_table_true_count : booleanTrueCount mig_status_special_category_declared_truth_table = 3 := by decide
+theorem mig_status_special_category_declared_truth_table_false_count : booleanFalseCount mig_status_special_category_declared_truth_table = 1 := by decide
+
+def mig_status_special_category_criterion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ministerSatisfiedNZRoute, ministerSatisfiedDeclaredRoute] =>
+        mig_status_special_category_criterion ministerSatisfiedNZRoute ministerSatisfiedDeclaredRoute
+    | _ => false)
+theorem mig_status_special_category_criterion_truth_table_row_count : mig_status_special_category_criterion_truth_table.length = 4 := by simp [mig_status_special_category_criterion_truth_table, booleanAssignments_length]
+theorem mig_status_special_category_criterion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_status_special_category_criterion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_status_special_category_criterion_truth_table_true_count : booleanTrueCount mig_status_special_category_criterion_truth_table = 3 := by decide
+theorem mig_status_special_category_criterion_truth_table_false_count : booleanFalseCount mig_status_special_category_criterion_truth_table = 1 := by decide
+
+def mig_status_special_category_system_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [eligiblePassportKind, systemRequiresOfficerPresentationBeforeGrant, officerRequiresPresentationBeforeGrant] =>
+        mig_status_special_category_system eligiblePassportKind systemRequiresOfficerPresentationBeforeGrant officerRequiresPresentationBeforeGrant
+    | _ => false)
+theorem mig_status_special_category_system_truth_table_row_count : mig_status_special_category_system_truth_table.length = 8 := by simp [mig_status_special_category_system_truth_table, booleanAssignments_length]
+theorem mig_status_special_category_system_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_status_special_category_system_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_status_special_category_system_truth_table_true_count : booleanTrueCount mig_status_special_category_system_truth_table = 1 := by decide
+theorem mig_status_special_category_system_truth_table_false_count : booleanFalseCount mig_status_special_category_system_truth_table = 7 := by decide
+
+def mig_status_absorbed_grant_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [nonCitizenInZone, inAustraliaOn2April1984, ceasedImmigrantBeforeDate, leftSinceUnderHistoricalMeaning, section20AppliedImmediatelyBeforeSeptember1994] =>
+        mig_status_absorbed_grant nonCitizenInZone inAustraliaOn2April1984 ceasedImmigrantBeforeDate leftSinceUnderHistoricalMeaning section20AppliedImmediatelyBeforeSeptember1994
+    | _ => false)
+theorem mig_status_absorbed_grant_truth_table_row_count : mig_status_absorbed_grant_truth_table.length = 32 := by simp [mig_status_absorbed_grant_truth_table, booleanAssignments_length]
+theorem mig_status_absorbed_grant_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem mig_status_absorbed_grant_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem mig_status_absorbed_grant_truth_table_true_count : booleanTrueCount mig_status_absorbed_grant_truth_table = 1 := by decide
+theorem mig_status_absorbed_grant_truth_table_false_count : booleanFalseCount mig_status_absorbed_grant_truth_table = 31 := by decide
+
+def mig_status_absorbed_excluded_subdivision_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedSubdivision, section68] =>
+        mig_status_absorbed_excluded_subdivision listedSubdivision section68
+    | _ => false)
+theorem mig_status_absorbed_excluded_subdivision_truth_table_row_count : mig_status_absorbed_excluded_subdivision_truth_table.length = 4 := by simp [mig_status_absorbed_excluded_subdivision_truth_table, booleanAssignments_length]
+theorem mig_status_absorbed_excluded_subdivision_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_status_absorbed_excluded_subdivision_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_status_absorbed_excluded_subdivision_truth_table_true_count : booleanTrueCount mig_status_absorbed_excluded_subdivision_truth_table = 1 := by decide
+theorem mig_status_absorbed_excluded_subdivision_truth_table_false_count : booleanFalseCount mig_status_absorbed_excluded_subdivision_truth_table = 3 := by decide
+
+def mig_status_ex_citizen_historical_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ceasedCitizenBeforeSeptember1994InZone, leftBeforeSeptember1994AfterCessation] =>
+        mig_status_ex_citizen_historical ceasedCitizenBeforeSeptember1994InZone leftBeforeSeptember1994AfterCessation
+    | _ => false)
+theorem mig_status_ex_citizen_historical_truth_table_row_count : mig_status_ex_citizen_historical_truth_table.length = 4 := by simp [mig_status_ex_citizen_historical_truth_table, booleanAssignments_length]
+theorem mig_status_ex_citizen_historical_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_status_ex_citizen_historical_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_status_ex_citizen_historical_truth_table_true_count : booleanTrueCount mig_status_ex_citizen_historical_truth_table = 1 := by decide
+theorem mig_status_ex_citizen_historical_truth_table_false_count : booleanFalseCount mig_status_ex_citizen_historical_truth_table = 3 := by decide
+
+def mig_status_ex_citizen_later_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ceasedCitizenOnOrAfterSeptember1994InZone] =>
+        mig_status_ex_citizen_later ceasedCitizenOnOrAfterSeptember1994InZone
+    | _ => false)
+theorem mig_status_ex_citizen_later_truth_table_row_count : mig_status_ex_citizen_later_truth_table.length = 2 := by simp [mig_status_ex_citizen_later_truth_table, booleanAssignments_length]
+theorem mig_status_ex_citizen_later_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem mig_status_ex_citizen_later_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem mig_status_ex_citizen_later_truth_table_true_count : booleanTrueCount mig_status_ex_citizen_later_truth_table = 1 := by decide
+theorem mig_status_ex_citizen_later_truth_table_false_count : booleanFalseCount mig_status_ex_citizen_later_truth_table = 1 := by decide
+
+def mig_status_ex_citizen_excluded_subdivision_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedSubdivision, section68] =>
+        mig_status_ex_citizen_excluded_subdivision listedSubdivision section68
+    | _ => false)
+theorem mig_status_ex_citizen_excluded_subdivision_truth_table_row_count : mig_status_ex_citizen_excluded_subdivision_truth_table.length = 4 := by simp [mig_status_ex_citizen_excluded_subdivision_truth_table, booleanAssignments_length]
+theorem mig_status_ex_citizen_excluded_subdivision_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_status_ex_citizen_excluded_subdivision_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_status_ex_citizen_excluded_subdivision_truth_table_true_count : booleanTrueCount mig_status_ex_citizen_excluded_subdivision_truth_table = 1 := by decide
+theorem mig_status_ex_citizen_excluded_subdivision_truth_table_false_count : booleanFalseCount mig_status_ex_citizen_excluded_subdivision_truth_table = 3 := by decide
+
+def mig_status_special_category_properties_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [temporaryVisa, specialCategoryClass] =>
+        mig_status_special_category_properties temporaryVisa specialCategoryClass
+    | _ => false)
+theorem mig_status_special_category_properties_truth_table_row_count : mig_status_special_category_properties_truth_table.length = 4 := by simp [mig_status_special_category_properties_truth_table, booleanAssignments_length]
+theorem mig_status_special_category_properties_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem mig_status_special_category_properties_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem mig_status_special_category_properties_truth_table_true_count : booleanTrueCount mig_status_special_category_properties_truth_table = 1 := by decide
+theorem mig_status_special_category_properties_truth_table_false_count : booleanFalseCount mig_status_special_category_properties_truth_table = 3 := by decide
+
+def mig_status_absorbed_class_properties_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [permanentVisa, permitsRemain, permitsReentry] =>
+        mig_status_absorbed_class_properties permanentVisa permitsRemain permitsReentry
+    | _ => false)
+theorem mig_status_absorbed_class_properties_truth_table_row_count : mig_status_absorbed_class_properties_truth_table.length = 8 := by simp [mig_status_absorbed_class_properties_truth_table, booleanAssignments_length]
+theorem mig_status_absorbed_class_properties_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_status_absorbed_class_properties_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_status_absorbed_class_properties_truth_table_true_count : booleanTrueCount mig_status_absorbed_class_properties_truth_table = 1 := by decide
+theorem mig_status_absorbed_class_properties_truth_table_false_count : booleanFalseCount mig_status_absorbed_class_properties_truth_table = 7 := by decide
+
+def mig_status_ex_citizen_class_properties_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [permanentVisa, permitsRemain, permitsReentry] =>
+        mig_status_ex_citizen_class_properties permanentVisa permitsRemain permitsReentry
+    | _ => false)
+theorem mig_status_ex_citizen_class_properties_truth_table_row_count : mig_status_ex_citizen_class_properties_truth_table.length = 8 := by simp [mig_status_ex_citizen_class_properties_truth_table, booleanAssignments_length]
+theorem mig_status_ex_citizen_class_properties_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem mig_status_ex_citizen_class_properties_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem mig_status_ex_citizen_class_properties_truth_table_true_count : booleanTrueCount mig_status_ex_citizen_class_properties_truth_table = 1 := by decide
+theorem mig_status_ex_citizen_class_properties_truth_table_false_count : booleanFalseCount mig_status_ex_citizen_class_properties_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

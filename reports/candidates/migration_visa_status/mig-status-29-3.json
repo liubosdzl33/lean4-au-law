@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:36:51.389976+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "29",
+  "provision_key": "v3:7ea717b5ecabe12b945497623f88ed17f40046b197b7c504535ce14ea5262d8d",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas",
+  "extractor_version": 5,
+  "provision_sha256": "a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d",
+  "focus": "3",
+  "focus_span": {
+    "start": 708,
+    "end": 1188,
+    "sha256": "f9c82b8180cb81c1cf78da446aa6bfcb275c64bd14da625168dd44e180293b0d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the re-entry permission after leaving during the specified period.",
+  "usage": {
+    "elapsed_ms": 2017.69,
+    "prompt_sha256": "c3aa8c3bbfcb5d15f0dad0ee747389b621a158d873119199835a237c62099e59",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 417,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 141,
+    "load_duration_ns": 288233149
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2017.69,
+        "prompt_sha256": "c3aa8c3bbfcb5d15f0dad0ee747389b621a158d873119199835a237c62099e59",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 417,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 141,
+        "load_duration_ns": 288233149
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "re_entry_permission",
+    "meaning": "true means the holder is allowed to re-enter Australia during a prescribed or specified period after leaving during a prescribed or specified period",
+    "inputs": [
+      "notice_given",
+      "period_specified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "period_specified",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "period_specified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "the holder must have entered during the initial specified period",
+      "the re-entry period is prescribed by law"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "period_specified"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "period_specified"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1042,
+    "end": 1187,
+    "sha256": "df36b3750b41e37f23848e6ca306fecd7f24d8412e5b638cfea6c37ca6df310c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

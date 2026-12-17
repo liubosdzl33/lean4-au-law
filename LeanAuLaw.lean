@@ -451,3 +451,5 @@ import LeanAuLaw.Commonwealth.FairWorkProtectionScope
 import LeanAuLaw.Commonwealth.FairWorkMisrepresentation
 
 import LeanAuLaw.Commonwealth.ActsCommencementAndService
+
+import LeanAuLaw.Commonwealth.MigrationVisaStatus

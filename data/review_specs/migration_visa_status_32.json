@@ -1,0 +1,185 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "32",
+  "provision_key": "v3:69a3e8d1a2e02ab686240772745c1f29456d954fce2e95540d7643609ccf2e18",
+  "provision_sha256": "feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "32": {
+      "start": 0,
+      "end": 1126,
+      "sha256": "feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949"
+    },
+    "32(1)": {
+      "start": 26,
+      "end": 104,
+      "sha256": "ae8091394f55a76e732d2bf876c97c00aecf674c098449462c2e316ca3fe23f3"
+    },
+    "32(2)": {
+      "start": 105,
+      "end": 708,
+      "sha256": "d4b743bc07b4949f89fb0eed24b18b11930a8c1cad7650e3b4fd50c136fca3b1"
+    },
+    "32(3)": {
+      "start": 709,
+      "end": 1126,
+      "sha256": "2a1f7f238da1b3f7fcbe0731d0c23c694d5ca329bfdc441b55509b9628a4d4b9"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_status_special_category_properties",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "temporaryVisa",
+        "specialCategoryClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "temporaryVisa"
+          },
+          {
+            "var": "specialCategoryClass"
+          }
+        ]
+      },
+      "review_note": "Special category visas are a class of temporary visas.",
+      "passage_ids": [
+        "32(1)"
+      ]
+    },
+    {
+      "id": "mig_status_special_category_nz",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "nonCitizen",
+        "newZealandCitizen",
+        "holdsValidNZPassport",
+        "presentedToOfficer",
+        "presentedToAuthorisedSystem",
+        "behaviourConcern",
+        "healthConcern"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "var": "newZealandCitizen"
+          },
+          {
+            "var": "holdsValidNZPassport"
+          },
+          {
+            "or": [
+              {
+                "var": "presentedToOfficer"
+              },
+              {
+                "var": "presentedToAuthorisedSystem"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "behaviourConcern"
+            }
+          },
+          {
+            "not": {
+              "var": "healthConcern"
+            }
+          }
+        ]
+      },
+      "review_note": "The New Zealand route requires the Minister to be satisfied of citizenship, passport and concern conditions. System presentation is subject to subsection (3).",
+      "passage_ids": [
+        "32(2)"
+      ]
+    },
+    {
+      "id": "mig_status_special_category_declared",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "declaredPerson",
+        "memberDeclaredClass"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "declaredPerson"
+          },
+          {
+            "var": "memberDeclaredClass"
+          }
+        ]
+      },
+      "review_note": "A person or class declared by regulations supplies an alternative criterion.",
+      "passage_ids": [
+        "32(2)"
+      ]
+    },
+    {
+      "id": "mig_status_special_category_criterion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ministerSatisfiedNZRoute",
+        "ministerSatisfiedDeclaredRoute"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ministerSatisfiedNZRoute"
+          },
+          {
+            "var": "ministerSatisfiedDeclaredRoute"
+          }
+        ]
+      },
+      "review_note": "Ministerial satisfaction of either statutory route is a criterion, not by itself a grant.",
+      "passage_ids": [
+        "32(2)"
+      ]
+    },
+    {
+      "id": "mig_status_special_category_system",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "eligiblePassportKind",
+        "systemRequiresOfficerPresentationBeforeGrant",
+        "officerRequiresPresentationBeforeGrant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligiblePassportKind"
+          },
+          {
+            "not": {
+              "var": "systemRequiresOfficerPresentationBeforeGrant"
+            }
+          },
+          {
+            "not": {
+              "var": "officerRequiresPresentationBeforeGrant"
+            }
+          }
+        ]
+      },
+      "review_note": "System presentation can satisfy the passport presentation route only for an eligible passport absent a prior requirement for officer presentation.",
+      "passage_ids": [
+        "32(3)"
+      ]
+    }
+  ]
+}

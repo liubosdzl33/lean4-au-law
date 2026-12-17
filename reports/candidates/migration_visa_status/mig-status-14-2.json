@@ -1,0 +1,122 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:35:52.556963+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "14",
+  "provision_key": "v3:7cc72f0312b1494cebe569dcb665cfdb73d95d9c10cbeac7258d4d30eba5af50",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 14 Unlawful non ‑ citizens",
+  "extractor_version": 5,
+  "provision_sha256": "939aa4b0de95b2a56a94c421dbec22f31e495af46a4171c33dc11f7ab854645a",
+  "focus": "2",
+  "focus_span": {
+    "start": 133,
+    "end": 361,
+    "sha256": "d1999a9425925ad5d3bfe38891d25d4ef86671eb516669258aac9d1f2c6d7300"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the historical transition for illegal entrants on 1 September 1994.",
+  "usage": {
+    "elapsed_ms": 1857.86,
+    "prompt_sha256": "3eaef8b3249ee770eae9e236ea9f8e46d389fc5d7a98da86e1ff4cb654675ee5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 352,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 164,
+    "load_duration_ns": 133025794
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1857.86,
+        "prompt_sha256": "3eaef8b3249ee770eae9e236ea9f8e46d389fc5d7a98da86e1ff4cb654675ee5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 352,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 133025794
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "illegal_entrant_transition",
+    "meaning": "true means the non-citizen was an illegal entrant under the Migration Act as in force before 1 September 1994",
+    "inputs": [
+      "notice_given",
+      "date_before_1_september_1994"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "date_before_1_september_1994",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "date_before_1_september_1994",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "legal_status_at_date",
+      "definition_of_illegal_entrant"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "notice_given"
+            }
+          },
+          {
+            "var": "date_before_1_september_1994"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "not": {
+              "var": "date_before_1_september_1994"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 133,
+    "end": 361,
+    "sha256": "d1999a9425925ad5d3bfe38891d25d4ef86671eb516669258aac9d1f2c6d7300"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 2,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

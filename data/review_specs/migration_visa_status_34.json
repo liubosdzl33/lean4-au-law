@@ -1,0 +1,127 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "34",
+  "provision_key": "v3:7728978c0632e8b8b38fcd76be29e0abce03533a3da30822929852385b52ae8c",
+  "provision_sha256": "5b1c278d0e534879cccd65daed982894dea4a0661cf22ea1713c0b423475d1a3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "34": {
+      "start": 0,
+      "end": 729,
+      "sha256": "5b1c278d0e534879cccd65daed982894dea4a0661cf22ea1713c0b423475d1a3"
+    },
+    "34(1)": {
+      "start": 25,
+      "end": 147,
+      "sha256": "fc19d146680a497ab8e3b2aee4059a0c2263f0cf254b0c1ed1354b444b5643d7"
+    },
+    "34(2)": {
+      "start": 148,
+      "end": 619,
+      "sha256": "0732fb76211ba67fb104702ad74c272ec52bdebf65c2238bde52ea5a26d46176"
+    },
+    "34(3)": {
+      "start": 620,
+      "end": 729,
+      "sha256": "de1e7684e36294d0e38e3d02f462784c6d502220d711eb67d828da513bc1ff1e"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_status_absorbed_class_properties",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "permanentVisa",
+        "permitsRemain",
+        "permitsReentry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permanentVisa"
+          },
+          {
+            "var": "permitsRemain"
+          },
+          {
+            "not": {
+              "var": "permitsReentry"
+            }
+          }
+        ]
+      },
+      "review_note": "The absorbed person class permits remaining, but not re-entry under that visa.",
+      "passage_ids": [
+        "34(1)"
+      ]
+    },
+    {
+      "id": "mig_status_absorbed_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "nonCitizenInZone",
+        "inAustraliaOn2April1984",
+        "ceasedImmigrantBeforeDate",
+        "leftSinceUnderHistoricalMeaning",
+        "section20AppliedImmediatelyBeforeSeptember1994"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizenInZone"
+          },
+          {
+            "var": "inAustraliaOn2April1984"
+          },
+          {
+            "var": "ceasedImmigrantBeforeDate"
+          },
+          {
+            "not": {
+              "var": "leftSinceUnderHistoricalMeaning"
+            }
+          },
+          {
+            "not": {
+              "var": "section20AppliedImmediatelyBeforeSeptember1994"
+            }
+          }
+        ]
+      },
+      "review_note": "The historical conditions deem an absorbed person visa granted on 1 September 1994.",
+      "passage_ids": [
+        "34(2)"
+      ]
+    },
+    {
+      "id": "mig_status_absorbed_excluded_subdivision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "listedSubdivision",
+        "section68"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedSubdivision"
+          },
+          {
+            "not": {
+              "var": "section68"
+            }
+          }
+        ]
+      },
+      "review_note": "The listed subdivisions do not apply to absorbed person visas, except section 68.",
+      "passage_ids": [
+        "34(3)"
+      ]
+    }
+  ]
+}

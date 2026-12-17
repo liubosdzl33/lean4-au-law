@@ -1,0 +1,146 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:36:08.253260+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "29",
+  "provision_key": "v3:7ea717b5ecabe12b945497623f88ed17f40046b197b7c504535ce14ea5262d8d",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas",
+  "extractor_version": 5,
+  "provision_sha256": "a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d",
+  "focus": "1",
+  "focus_span": {
+    "start": 9,
+    "end": 375,
+    "sha256": "3b3511e70282300e960636a5327a30883b64e392c8fe831624de3a8f6c5a0ef0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the Minister visa permission alternatives.",
+  "usage": {
+    "elapsed_ms": 2195.65,
+    "prompt_sha256": "2b33e71e8e8eb93efd4d10def0670ec3a57bf7353436441eeca5699bf0b9e637",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 389,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 206,
+    "load_duration_ns": 126970411
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2195.65,
+        "prompt_sha256": "2b33e71e8e8eb93efd4d10def0670ec3a57bf7353436441eeca5699bf0b9e637",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 389,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 206,
+        "load_duration_ns": 126970411
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "visa_permission_alternatives",
+    "meaning": "true means the Minister may grant permission for travel to and enter Australia, or remain in Australia, or both",
+    "inputs": [
+      "minister_may_grant_permission",
+      "travel_to_enter",
+      "remain_in"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_may_grant_permission",
+          "value": true
+        },
+        {
+          "input": "travel_to_enter",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "minister_may_grant_permission",
+          "value": true
+        },
+        {
+          "input": "remain_in",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "minister_may_grant_permission",
+          "value": true
+        },
+        {
+          "input": "travel_to_enter",
+          "value": true
+        },
+        {
+          "input": "remain_in",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "specific visa types like maritime crew visas are not modeled",
+      "the note about maritime crew visas is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "minister_may_grant_permission"
+          },
+          {
+            "var": "travel_to_enter"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "minister_may_grant_permission"
+          },
+          {
+            "var": "remain_in"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "minister_may_grant_permission"
+          },
+          {
+            "var": "travel_to_enter"
+          },
+          {
+            "var": "remain_in"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 9,
+    "end": 206,
+    "sha256": "42f2c2faaba2b19401e7b2555649f303a37cd24c1e31f596d791a1bf428dc71e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

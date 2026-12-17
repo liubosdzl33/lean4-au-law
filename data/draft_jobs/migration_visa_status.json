@@ -1,0 +1,116 @@
+{
+  "jobs": [
+    {
+      "name": "mig-status-11-whole",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:f69d463d06551f761c1cdb4176cdbd4e7ac96fe1b87f8adbc5ba45485b902ddc",
+      "focus": "",
+      "task": "Identify when co-holders on the same vessel are taken to possess visa evidence."
+    },
+    {
+      "name": "mig-status-13-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:16837e8f86e55e22a39146edb4b2d223372ff7f4b16f0f5195543ea4b91601ae",
+      "focus": "1",
+      "task": "Identify lawful non-citizen status in the migration zone."
+    },
+    {
+      "name": "mig-status-13-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:16837e8f86e55e22a39146edb4b2d223372ff7f4b16f0f5195543ea4b91601ae",
+      "focus": "2",
+      "task": "Identify the protected zone traditional activities route to lawful status."
+    },
+    {
+      "name": "mig-status-14-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7cc72f0312b1494cebe569dcb665cfdb73d95d9c10cbeac7258d4d30eba5af50",
+      "focus": "1",
+      "task": "Identify unlawful non-citizen status from the statutory conditions."
+    },
+    {
+      "name": "mig-status-14-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7cc72f0312b1494cebe569dcb665cfdb73d95d9c10cbeac7258d4d30eba5af50",
+      "focus": "2",
+      "task": "Identify the historical transition for illegal entrants on 1 September 1994."
+    },
+    {
+      "name": "mig-status-15-whole",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:6754a7c7b08a23aaae2aac6d559e1c3a08330b3875d618b04729509982868644",
+      "focus": "",
+      "task": "Identify status after cancellation and the exceptions."
+    },
+    {
+      "name": "mig-status-29-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7ea717b5ecabe12b945497623f88ed17f40046b197b7c504535ce14ea5262d8d",
+      "focus": "1",
+      "task": "Identify the Minister visa permission alternatives."
+    },
+    {
+      "name": "mig-status-29-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7ea717b5ecabe12b945497623f88ed17f40046b197b7c504535ce14ea5262d8d",
+      "focus": "2",
+      "task": "Identify the conditional permission to remain after entry during the specified period."
+    },
+    {
+      "name": "mig-status-29-3",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7ea717b5ecabe12b945497623f88ed17f40046b197b7c504535ce14ea5262d8d",
+      "focus": "3",
+      "task": "Identify the re-entry permission after leaving during the specified period."
+    },
+    {
+      "name": "mig-status-30-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:2f873034f0650cc71dc224e2bac3ae7e5736e5407ff7b924a4cd7b7989e1346f",
+      "focus": "1",
+      "task": "Identify a permanent visa to remain indefinitely."
+    },
+    {
+      "name": "mig-status-30-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:2f873034f0650cc71dc224e2bac3ae7e5736e5407ff7b924a4cd7b7989e1346f",
+      "focus": "2",
+      "task": "Identify alternative temporary visa durations."
+    },
+    {
+      "name": "mig-status-32-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:69a3e8d1a2e02ab686240772745c1f29456d954fce2e95540d7643609ccf2e18",
+      "focus": "2",
+      "task": "Identify the alternative criteria for a special category visa."
+    },
+    {
+      "name": "mig-status-32-3",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:69a3e8d1a2e02ab686240772745c1f29456d954fce2e95540d7643609ccf2e18",
+      "focus": "3",
+      "task": "Identify when presentation to an authorised system is permitted."
+    },
+    {
+      "name": "mig-status-34-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7728978c0632e8b8b38fcd76be29e0abce03533a3da30822929852385b52ae8c",
+      "focus": "2",
+      "task": "Identify the historical absorbed person visa conditions."
+    },
+    {
+      "name": "mig-status-35-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:21c1151ebef2d74ba7191f9697a7baee0248292ca49a88e83671c8a811422656",
+      "focus": "2",
+      "task": "Identify the historical ex-citizen visa conditions."
+    },
+    {
+      "name": "mig-status-35-3",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:21c1151ebef2d74ba7191f9697a7baee0248292ca49a88e83671c8a811422656",
+      "focus": "3",
+      "task": "Identify the later ex-citizen visa condition."
+    }
+  ]
+}

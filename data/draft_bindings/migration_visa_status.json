@@ -1,0 +1,462 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-11-whole.json",
+      "reviewed_rule": "mig_status_shared_visa_evidence",
+      "variables": [
+        "coholders",
+        "evidence"
+      ],
+      "candidate_bindings": {
+        "co_holders_on_same_vessel": {
+          "var": "coholders"
+        },
+        "evidence_in_possession": {
+          "var": "evidence"
+        }
+      },
+      "reviewed_bindings": {
+        "multipleHoldersSameVisaSameVesselTravel": {
+          "var": "coholders"
+        },
+        "oneHolderHasEvidenceOnEntry": {
+          "var": "evidence"
+        }
+      },
+      "assumptions": "Co-holders travel to Australia on the same vessel; evidence is held by one on entry."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-13-1.json",
+      "reviewed_rule": "mig_status_lawful_zone",
+      "variables": [
+        "noncitizen",
+        "zone",
+        "holds",
+        "effect"
+      ],
+      "candidate_bindings": {
+        "visa_in_effect": {
+          "var": "effect"
+        }
+      },
+      "reviewed_bindings": {
+        "nonCitizen": {
+          "var": "noncitizen"
+        },
+        "inMigrationZone": {
+          "var": "zone"
+        },
+        "holdsVisa": {
+          "var": "holds"
+        },
+        "visaInEffect": {
+          "var": "effect"
+        }
+      },
+      "assumptions": "The candidate states only effectiveness. Non-citizenship, location and holding are independent supplied facts."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-13-2.json",
+      "reviewed_rule": "mig_status_lawful_traditional",
+      "variables": [
+        "inhabitant",
+        "area",
+        "traditional"
+      ],
+      "candidate_bindings": {
+        "allowed_inhabitant_of_protected_zone": {
+          "var": "inhabitant"
+        },
+        "in_protected_area_for_traditional_activities": {
+          "and": [
+            {
+              "var": "area"
+            },
+            {
+              "var": "traditional"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "allowedInhabitant": {
+          "var": "inhabitant"
+        },
+        "inProtectedArea": {
+          "var": "area"
+        },
+        "connectedTraditionalActivities": {
+          "var": "traditional"
+        }
+      },
+      "assumptions": "The combined area predicate includes the traditional-activities connection."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-14-1.json",
+      "reviewed_rule": "mig_status_unlawful_zone",
+      "variables": [
+        "noncitizen",
+        "zone",
+        "lawful"
+      ],
+      "candidate_bindings": {
+        "in_migration_zone": {
+          "var": "zone"
+        },
+        "not_lawful_non_citizen": {
+          "not": {
+            "var": "lawful"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "nonCitizen": {
+          "var": "noncitizen"
+        },
+        "inMigrationZone": {
+          "var": "zone"
+        },
+        "lawful": {
+          "var": "lawful"
+        }
+      },
+      "assumptions": "The candidate omits an explicit non-citizenship condition; lawful is the section 13 finding."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-15-whole.json",
+      "reviewed_rule": "mig_status_cancelled_unlawful",
+      "variables": [
+        "cancelled",
+        "zone",
+        "other",
+        "protected"
+      ],
+      "candidate_bindings": {
+        "visa_cancelled": {
+          "var": "cancelled"
+        },
+        "in_migration_zone": {
+          "var": "zone"
+        },
+        "another_valid_visa_held": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "visaCancelled": {
+          "var": "cancelled"
+        },
+        "formerHolderInMigrationZone": {
+          "var": "zone"
+        },
+        "otherVisaImmediatelyInEffect": {
+          "var": "other"
+        },
+        "protectedTraditionalLawful": {
+          "var": "protected"
+        }
+      },
+      "assumptions": "Other means another visa in effect immediately after cancellation. The candidate omits the protected-zone exception."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-29-1.json",
+      "reviewed_rule": "mig_status_grant_permission",
+      "variables": [
+        "may",
+        "grant",
+        "subject",
+        "noncitizen",
+        "travel",
+        "remain"
+      ],
+      "candidate_bindings": {
+        "minister_may_grant_permission": {
+          "var": "may"
+        },
+        "travel_to_enter": {
+          "var": "travel"
+        },
+        "remain_in": {
+          "var": "remain"
+        }
+      },
+      "reviewed_bindings": {
+        "subjectToAct": {
+          "var": "subject"
+        },
+        "ministerGrants": {
+          "var": "grant"
+        },
+        "nonCitizen": {
+          "var": "noncitizen"
+        },
+        "travelAndEnter": {
+          "var": "travel"
+        },
+        "remain": {
+          "var": "remain"
+        }
+      },
+      "assumptions": "Permission to grant and actual grant are distinct. The candidate also omits the subject-to-Act and non-citizen findings."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-29-2.json",
+      "reviewed_rule": "mig_status_conditional_remain",
+      "variables": [
+        "kind",
+        "entered",
+        "prescribed",
+        "specified",
+        "remain"
+      ],
+      "candidate_bindings": {
+        "entry_during_period": {
+          "var": "entered"
+        },
+        "period_specified": {
+          "var": "specified"
+        }
+      },
+      "reviewed_bindings": {
+        "visaOfSpecifiedKind": {
+          "and": [
+            {
+              "var": "kind"
+            },
+            {
+              "or": [
+                {
+                  "var": "prescribed"
+                },
+                {
+                  "var": "specified"
+                }
+              ]
+            }
+          ]
+        },
+        "travelledAndEnteredInPeriod": {
+          "var": "entered"
+        },
+        "withinRemainPeriodOrIndefinite": {
+          "var": "remain"
+        }
+      },
+      "assumptions": "The reviewed kind includes a prescribed or specified travel period. The candidate does not identify the remaining period or visa kind."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-30-1.json",
+      "reviewed_rule": "mig_status_permanent",
+      "variables": [
+        "remain",
+        "travel",
+        "indefinite"
+      ],
+      "candidate_bindings": {
+        "is_visa_to_remain_in_australia": {
+          "var": "remain"
+        },
+        "is_visa_to_travel_to_and_enter_australia": {
+          "var": "travel"
+        }
+      },
+      "reviewed_bindings": {
+        "visaToRemain": {
+          "var": "remain"
+        },
+        "indefinitely": {
+          "var": "indefinite"
+        }
+      },
+      "assumptions": "The permanent route requires indefinite remaining, while travel and entry are optional."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-32-2.json",
+      "reviewed_rule": "mig_status_special_category_criterion",
+      "variables": [
+        "noncitizen",
+        "nz",
+        "presented",
+        "valid",
+        "behaviour",
+        "health",
+        "person",
+        "class"
+      ],
+      "candidate_bindings": {
+        "new_zealand_citizen": {
+          "var": "nz"
+        },
+        "passport_presented": {
+          "var": "presented"
+        },
+        "not_behavior_concern": {
+          "not": {
+            "var": "behaviour"
+          }
+        },
+        "not_health_concern": {
+          "not": {
+            "var": "health"
+          }
+        },
+        "declared_inappropriate": {
+          "var": "person"
+        },
+        "class_declared_inappropriate": {
+          "var": "class"
+        }
+      },
+      "reviewed_bindings": {
+        "ministerSatisfiedNZRoute": {
+          "and": [
+            {
+              "var": "noncitizen"
+            },
+            {
+              "var": "nz"
+            },
+            {
+              "var": "presented"
+            },
+            {
+              "var": "valid"
+            },
+            {
+              "not": {
+                "var": "behaviour"
+              }
+            },
+            {
+              "not": {
+                "var": "health"
+              }
+            }
+          ]
+        },
+        "ministerSatisfiedDeclaredRoute": {
+          "or": [
+            {
+              "var": "person"
+            },
+            {
+              "var": "class"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume ministerial satisfaction matches the supplied route findings and presentation is legally effective under subsection (3). Valid means held in force. The draft omits validity and non-citizenship."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-32-3.json",
+      "reviewed_rule": "mig_status_special_category_system",
+      "variables": [
+        "eligible",
+        "demand",
+        "before"
+      ],
+      "candidate_bindings": {
+        "new_zealand_passport_eligible": {
+          "var": "eligible"
+        },
+        "system_or_officer_not_requiring_present": {
+          "not": {
+            "var": "demand"
+          }
+        },
+        "visa_not_yet_granted": {
+          "var": "before"
+        }
+      },
+      "reviewed_bindings": {
+        "eligiblePassportKind": {
+          "var": "eligible"
+        },
+        "systemRequiresOfficerPresentationBeforeGrant": {
+          "var": "demand"
+        },
+        "officerRequiresPresentationBeforeGrant": false
+      },
+      "assumptions": "Demand represents either actor requiring officer presentation before grant. The candidate adds an assessment-time gate."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-34-2.json",
+      "reviewed_rule": "mig_status_absorbed_grant",
+      "variables": [
+        "notice",
+        "ceased",
+        "stayed",
+        "exempt",
+        "noncitizen",
+        "present"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "ceased_to_be_immigrant": {
+          "var": "ceased"
+        },
+        "not_left_australia": {
+          "var": "stayed"
+        },
+        "not_subject_to_section_20": {
+          "var": "exempt"
+        }
+      },
+      "reviewed_bindings": {
+        "nonCitizenInZone": {
+          "var": "noncitizen"
+        },
+        "inAustraliaOn2April1984": {
+          "var": "present"
+        },
+        "ceasedImmigrantBeforeDate": {
+          "var": "ceased"
+        },
+        "leftSinceUnderHistoricalMeaning": {
+          "not": {
+            "var": "stayed"
+          }
+        },
+        "section20AppliedImmediatelyBeforeSeptember1994": {
+          "not": {
+            "var": "exempt"
+          }
+        }
+      },
+      "assumptions": "Dates and historical meanings are assumed for ceased, stayed and exempt. The candidate adds notice and omits non-citizenship and presence on 2 April 1984."
+    },
+    {
+      "candidate": "reports/candidates/migration_visa_status/mig-status-35-2.json",
+      "reviewed_rule": "mig_status_ex_citizen_historical",
+      "variables": [
+        "ceased",
+        "stayed",
+        "assessmentBefore"
+      ],
+      "candidate_bindings": {
+        "ceased_citizenship_before_1_september_1994": {
+          "var": "ceased"
+        },
+        "did_not_leave_after_ceasing_citizenship": {
+          "var": "stayed"
+        },
+        "date_before_1_september_1994": {
+          "var": "assessmentBefore"
+        }
+      },
+      "reviewed_bindings": {
+        "ceasedCitizenBeforeSeptember1994InZone": {
+          "var": "ceased"
+        },
+        "leftBeforeSeptember1994AfterCessation": {
+          "not": {
+            "var": "stayed"
+          }
+        }
+      },
+      "assumptions": "Ceased includes presence in the migration zone. The statutory grant is on the specified date, independently of the assessment date."
+    }
+  ]
+}

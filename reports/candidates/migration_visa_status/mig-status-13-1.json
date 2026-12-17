@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:35:22.307918+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "13",
+  "provision_key": "v3:16837e8f86e55e22a39146edb4b2d223372ff7f4b16f0f5195543ea4b91601ae",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 13 Lawful non ‑ citizens",
+  "extractor_version": 5,
+  "provision_sha256": "6c4ad2ecbc1061a1ea096921f6f078b39e62d5381e1fa36d85acdd99d4f379d8",
+  "focus": "1",
+  "focus_span": {
+    "start": 25,
+    "end": 129,
+    "sha256": "68a38ce0353431a179e7b40fb71fe4bf33ee430359323b0a08747422675ee6be"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify lawful non-citizen status in the migration zone.",
+  "usage": {
+    "elapsed_ms": 1043.58,
+    "prompt_sha256": "d7ad1b9e514af206fcd1e82215189f8b08ce95ea9b6736f0dc3494c0e4594ed1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 314,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 88,
+    "load_duration_ns": 130951595
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1043.58,
+        "prompt_sha256": "d7ad1b9e514af206fcd1e82215189f8b08ce95ea9b6736f0dc3494c0e4594ed1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 314,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 88,
+        "load_duration_ns": 130951595
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "lawful_non_citizen",
+    "meaning": "true means the non-citizen holds a visa that is in effect",
+    "inputs": [
+      "visa_in_effect"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "visa_in_effect",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not account for visa type or duration",
+      "does not consider other lawful status categories"
+    ]
+  },
+  "formula": {
+    "var": "visa_in_effect"
+  },
+  "evidence_span": {
+    "start": 25,
+    "end": 128,
+    "sha256": "99c34a60ca895623a8e9f59dc2b3af11b6fe19e859f43107d51da00e8dfc40c0"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

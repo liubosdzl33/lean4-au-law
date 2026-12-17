@@ -4798,3 +4798,13 @@ The [draft comparisons](acts_interpretation_commencement_bindings.json)
 show omissions and alternative-versus-conjunctive readings under the
 stated mappings. Four drafts remain unbound. These results do not
 establish a conflict in the legislation.
+
+## Migration visa status
+
+The [visa-status model](../docs/MIGRATION_VISA_STATUS.md) connects sections
+13–15 with selected visa permission and historical deeming rules. Six new
+configured checks test lawful versus unlawful status, cancellation exceptions,
+conditional re-entry, passport presentation and the section 68 exception.
+The [local comparisons](migration_visa_status_bindings.json) show omissions
+and differences under the supplied mappings. Four drafts remain unbound.
+These checks do not establish a statutory contradiction.

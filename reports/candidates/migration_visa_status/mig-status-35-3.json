@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:37:40.257185+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "35",
+  "provision_key": "v3:21c1151ebef2d74ba7191f9697a7baee0248292ca49a88e83671c8a811422656",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas",
+  "extractor_version": 5,
+  "provision_sha256": "6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657",
+  "focus": "3",
+  "focus_span": {
+    "start": 402,
+    "end": 594,
+    "sha256": "83f0c0963ef29da7de23a85001dd5360d67ccc34daee93ea5246ff9606023334"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the later ex-citizen visa condition.",
+  "usage": {
+    "elapsed_ms": 1352.25,
+    "prompt_sha256": "df02b3a7c2be72728f77bd1c249d5b30500174679c1bc772915732ea25b0ce61",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 346,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 104,
+    "load_duration_ns": 132348176
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1352.25,
+        "prompt_sha256": "df02b3a7c2be72728f77bd1c249d5b30500174679c1bc772915732ea25b0ce61",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 346,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 104,
+        "load_duration_ns": 132348176
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "later_ex_citizen_visa_condition",
+    "meaning": "true means the person ceased to be an Australian citizen on or after 1 September 1994 while in the migration zone",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the date of cessation of citizenship is not modeled",
+      "the location (migration zone) is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 402,
+    "end": 593,
+    "sha256": "e2f990a2d8953bd2431b4f11b5d8aa99bbd659af495bb6ab10f1aea5ab34e844"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

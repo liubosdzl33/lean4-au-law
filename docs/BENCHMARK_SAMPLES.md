@@ -1,5 +1,7 @@
 # Three Commonwealth benchmark samples
 
+The earlier run did not include Luna. The later [Luna CLI benchmark](BENCHMARK.md#luna-cli-comparison) records per-turn usage for all ten samples.
+
 The 16 December 2026 increment reviews three complete provision excerpts from
 the ten-source benchmark. Each source is pinned to an official compilation.
 The proposals were generated with resident Qwen3 8B, temperature zero,

@@ -26270,6 +26270,319 @@
       },
       "expect": "disjoint",
       "interpretation": "Deemed presence and quorum require participation under subsection 33B(2) permission."
+    },
+    {
+      "id": "migration-lawful-unlawful",
+      "variables": [
+        "noncitizen",
+        "zone",
+        "holds",
+        "effect",
+        "inhabitant",
+        "protected",
+        "traditional"
+      ],
+      "enabled": {
+        "or": [
+          {
+            "rule": {
+              "id": "mig_status_lawful_zone",
+              "inputs": {
+                "nonCitizen": {
+                  "var": "noncitizen"
+                },
+                "inMigrationZone": {
+                  "var": "zone"
+                },
+                "holdsVisa": {
+                  "var": "holds"
+                },
+                "visaInEffect": {
+                  "var": "effect"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "mig_status_lawful_traditional",
+              "inputs": {
+                "allowedInhabitant": {
+                  "var": "inhabitant"
+                },
+                "inProtectedArea": {
+                  "var": "protected"
+                },
+                "connectedTraditionalActivities": {
+                  "var": "traditional"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "mig_status_unlawful_zone",
+          "inputs": {
+            "nonCitizen": {
+              "var": "noncitizen"
+            },
+            "inMigrationZone": {
+              "var": "zone"
+            },
+            "lawful": {
+              "or": [
+                {
+                  "rule": {
+                    "id": "mig_status_lawful_zone",
+                    "inputs": {
+                      "nonCitizen": {
+                        "var": "noncitizen"
+                      },
+                      "inMigrationZone": {
+                        "var": "zone"
+                      },
+                      "holdsVisa": {
+                        "var": "holds"
+                      },
+                      "visaInEffect": {
+                        "var": "effect"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "mig_status_lawful_traditional",
+                    "inputs": {
+                      "allowedInhabitant": {
+                        "var": "inhabitant"
+                      },
+                      "inProtectedArea": {
+                        "var": "protected"
+                      },
+                      "connectedTraditionalActivities": {
+                        "var": "traditional"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The lawful and unlawful classifications cannot both apply under sections 13 and 14(1)."
+    },
+    {
+      "id": "migration-cancelled-other-visa",
+      "variables": [
+        "cancelled",
+        "zone",
+        "other",
+        "protected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "mig_status_cancelled_unlawful",
+          "inputs": {
+            "visaCancelled": {
+              "var": "cancelled"
+            },
+            "formerHolderInMigrationZone": {
+              "var": "zone"
+            },
+            "otherVisaImmediatelyInEffect": {
+              "var": "other"
+            },
+            "protectedTraditionalLawful": {
+              "var": "protected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "other"
+      },
+      "expect": "disjoint",
+      "interpretation": "Another visa in effect immediately after cancellation excludes the section 15 transition."
+    },
+    {
+      "id": "migration-cancelled-traditional",
+      "variables": [
+        "cancelled",
+        "zone",
+        "other",
+        "protected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "mig_status_cancelled_unlawful",
+          "inputs": {
+            "visaCancelled": {
+              "var": "cancelled"
+            },
+            "formerHolderInMigrationZone": {
+              "var": "zone"
+            },
+            "otherVisaImmediatelyInEffect": {
+              "var": "other"
+            },
+            "protectedTraditionalLawful": {
+              "var": "protected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "protected"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 15 is subject to the lawful protected-zone traditional-activities route."
+    },
+    {
+      "id": "migration-reentry-no-initial-entry",
+      "variables": [
+        "kind",
+        "entered",
+        "left",
+        "reentry"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "mig_status_conditional_reentry",
+          "inputs": {
+            "visaOfSpecifiedKind": {
+              "var": "kind"
+            },
+            "travelledAndEnteredInPeriod": {
+              "var": "entered"
+            },
+            "leftInDeparturePeriod": {
+              "var": "left"
+            },
+            "withinReentryPeriod": {
+              "var": "reentry"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "entered"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 29(3) route requires initial travel and entry in the specified period."
+    },
+    {
+      "id": "migration-system-officer-demand",
+      "variables": [
+        "noncitizen",
+        "nz",
+        "valid",
+        "system",
+        "eligible",
+        "systemDemand",
+        "officerDemand",
+        "behaviour",
+        "health"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "mig_status_special_category_nz",
+              "inputs": {
+                "nonCitizen": {
+                  "var": "noncitizen"
+                },
+                "newZealandCitizen": {
+                  "var": "nz"
+                },
+                "holdsValidNZPassport": {
+                  "var": "valid"
+                },
+                "presentedToOfficer": false,
+                "presentedToAuthorisedSystem": {
+                  "var": "system"
+                },
+                "behaviourConcern": {
+                  "var": "behaviour"
+                },
+                "healthConcern": {
+                  "var": "health"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "mig_status_special_category_system",
+              "inputs": {
+                "eligiblePassportKind": {
+                  "var": "eligible"
+                },
+                "systemRequiresOfficerPresentationBeforeGrant": {
+                  "var": "systemDemand"
+                },
+                "officerRequiresPresentationBeforeGrant": {
+                  "var": "officerDemand"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "officerDemand"
+      },
+      "expect": "disjoint",
+      "interpretation": "A demand for officer presentation blocks reliance on the system-only route."
+    },
+    {
+      "id": "migration-section68-exclusion",
+      "variables": [
+        "listed",
+        "section68"
+      ],
+      "enabled": {
+        "or": [
+          {
+            "rule": {
+              "id": "mig_status_absorbed_excluded_subdivision",
+              "inputs": {
+                "listedSubdivision": {
+                  "var": "listed"
+                },
+                "section68": {
+                  "var": "section68"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "mig_status_ex_citizen_excluded_subdivision",
+              "inputs": {
+                "listedSubdivision": {
+                  "var": "listed"
+                },
+                "section68": {
+                  "var": "section68"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "section68"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 68 is excepted from the subdivision exclusions for both classes."
     }
   ]
 }

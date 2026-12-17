@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "6202f0a872ab72757daf564683988aa114358c177f1740f341c1395b5376c3de",
+  "scenarios_sha256": "c7b68cb077ed1ddedc689dcca1cf12faae30c250b14b762622de1c1e31e5630c",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -15594,6 +15594,144 @@
           "source_key": "acts-interpretation-act-1901",
           "provision": "33B",
           "sha256": "7df0449f03612e5e4f42bf3d3122b0f277b1db13874a831e4605eb9d2d786fa5"
+        }
+      ]
+    },
+    {
+      "id": "migration-lawful-unlawful",
+      "interpretation": "The lawful and unlawful classifications cannot both apply under sections 13 and 14(1).",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 23,
+      "barred": 21,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_status_lawful_traditional",
+          "source_key": "migration-act-1958",
+          "provision": "13",
+          "sha256": "0457dbe57d17ec6395daf688d76b15c1adfe714c59a3d12776b89f90d94a1637"
+        },
+        {
+          "id": "mig_status_lawful_zone",
+          "source_key": "migration-act-1958",
+          "provision": "13",
+          "sha256": "320050b4c7bf73dba34882dcbf17494d0a32bd1a5b89ddf0ffb17db9937f8271"
+        },
+        {
+          "id": "mig_status_unlawful_zone",
+          "source_key": "migration-act-1958",
+          "provision": "14",
+          "sha256": "3cb85cf7577f99a0c3327f970e3e4f5887b2d9ae6d12e96548da247e4a45051a"
+        }
+      ]
+    },
+    {
+      "id": "migration-cancelled-other-visa",
+      "interpretation": "Another visa in effect immediately after cancellation excludes the section 15 transition.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_status_cancelled_unlawful",
+          "source_key": "migration-act-1958",
+          "provision": "15",
+          "sha256": "3d0e4f47b8b7b8d4afe68fd0cee862d0dbf456fe0b107b3aa7aab159aeeb8ad3"
+        }
+      ]
+    },
+    {
+      "id": "migration-cancelled-traditional",
+      "interpretation": "Section 15 is subject to the lawful protected-zone traditional-activities route.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_status_cancelled_unlawful",
+          "source_key": "migration-act-1958",
+          "provision": "15",
+          "sha256": "3d0e4f47b8b7b8d4afe68fd0cee862d0dbf456fe0b107b3aa7aab159aeeb8ad3"
+        }
+      ]
+    },
+    {
+      "id": "migration-reentry-no-initial-entry",
+      "interpretation": "The section 29(3) route requires initial travel and entry in the specified period.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_status_conditional_reentry",
+          "source_key": "migration-act-1958",
+          "provision": "29",
+          "sha256": "4d6fe7e32b299f31c82b26d8d856d41520fde005c059e2d0ecce50ecdfd950ea"
+        }
+      ]
+    },
+    {
+      "id": "migration-system-officer-demand",
+      "interpretation": "A demand for officer presentation blocks reliance on the system-only route.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 1,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_status_special_category_nz",
+          "source_key": "migration-act-1958",
+          "provision": "32",
+          "sha256": "5e7485a1644d977e06a1ab67c55d55a30a4408550061939f515266acdd09ed91"
+        },
+        {
+          "id": "mig_status_special_category_system",
+          "source_key": "migration-act-1958",
+          "provision": "32",
+          "sha256": "cd9ca9d4d63f840c8b235d46559f74533ca5458d9a7688e374ea0744aa0be0a9"
+        }
+      ]
+    },
+    {
+      "id": "migration-section68-exclusion",
+      "interpretation": "Section 68 is excepted from the subdivision exclusions for both classes.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "mig_status_absorbed_excluded_subdivision",
+          "source_key": "migration-act-1958",
+          "provision": "34",
+          "sha256": "c8cda02b352665ae7caaa932f58124285b086196901be23a597cccd7d8b464ea"
+        },
+        {
+          "id": "mig_status_ex_citizen_excluded_subdivision",
+          "source_key": "migration-act-1958",
+          "provision": "35",
+          "sha256": "6d49571ffff9256160f10191ccaedc5e7e75a70d0dfc7e05d308f0d1c0fe2db0"
         }
       ]
     }

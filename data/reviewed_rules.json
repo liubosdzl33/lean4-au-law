@@ -152035,6 +152035,770 @@
       "excerpt_sha256": "6e2125216d1e178ac8d542cb6730a98e07f44934f90892da5537436046f241b9",
       "reviewed_on": "2026-12-18",
       "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 7 Effect of repeal or amendment of Act / subsection (2)"
+    },
+    {
+      "id": "mig_status_shared_visa_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each holder travelling on the same vessel with another holder of the same visa is deemed to possess the evidence if one holder possesses it on entry.",
+      "boolean_inputs": [
+        "multipleHoldersSameVisaSameVesselTravel",
+        "oneHolderHasEvidenceOnEntry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleHoldersSameVisaSameVesselTravel"
+          },
+          {
+            "var": "oneHolderHasEvidenceOnEntry"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "11",
+      "provision_key": "v3:f69d463d06551f761c1cdb4176cdbd4e7ac96fe1b87f8adbc5ba45485b902ddc",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa708458a4d6ca76f2c4f9af03404b42924b9034679db01a5f5df7167074ec6e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 1 — Preliminary / section 11 Visa applicable to 2 or more persons"
+    },
+    {
+      "id": "mig_status_lawful_zone",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-citizen in the migration zone holding a visa in effect is lawful.",
+      "boolean_inputs": [
+        "nonCitizen",
+        "inMigrationZone",
+        "holdsVisa",
+        "visaInEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "var": "holdsVisa"
+          },
+          {
+            "var": "visaInEffect"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "13",
+      "provision_key": "v3:16837e8f86e55e22a39146edb4b2d223372ff7f4b16f0f5195543ea4b91601ae",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c4ad2ecbc1061a1ea096921f6f078b39e62d5381e1fa36d85acdd99d4f379d8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 13 Lawful non ‑ citizens / subsection (1)"
+    },
+    {
+      "id": "mig_status_lawful_traditional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An allowed inhabitant in a protected area in connection with traditional activities is lawful.",
+      "boolean_inputs": [
+        "allowedInhabitant",
+        "inProtectedArea",
+        "connectedTraditionalActivities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allowedInhabitant"
+          },
+          {
+            "var": "inProtectedArea"
+          },
+          {
+            "var": "connectedTraditionalActivities"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "13",
+      "provision_key": "v3:16837e8f86e55e22a39146edb4b2d223372ff7f4b16f0f5195543ea4b91601ae",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c4ad2ecbc1061a1ea096921f6f078b39e62d5381e1fa36d85acdd99d4f379d8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 13 Lawful non ‑ citizens / subsection (2)"
+    },
+    {
+      "id": "mig_status_unlawful_zone",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-citizen in the migration zone is unlawful if not lawful.",
+      "boolean_inputs": [
+        "nonCitizen",
+        "inMigrationZone",
+        "lawful"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "not": {
+              "var": "lawful"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "14",
+      "provision_key": "v3:7cc72f0312b1494cebe569dcb665cfdb73d95d9c10cbeac7258d4d30eba5af50",
+      "extractor_version": 5,
+      "excerpt_sha256": "939aa4b0de95b2a56a94c421dbec22f31e495af46a4171c33dc11f7ab854645a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 14 Unlawful non ‑ citizens / subsection (1)"
+    },
+    {
+      "id": "mig_status_unlawful_transition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The historical rule records becoming unlawful on 1 September 1994, not a separate ongoing visa test.",
+      "boolean_inputs": [
+        "nonCitizen",
+        "inMigrationZone",
+        "illegalEntrantImmediatelyBeforeSeptember1994"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "var": "illegalEntrantImmediatelyBeforeSeptember1994"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "14",
+      "provision_key": "v3:7cc72f0312b1494cebe569dcb665cfdb73d95d9c10cbeac7258d4d30eba5af50",
+      "extractor_version": 5,
+      "excerpt_sha256": "939aa4b0de95b2a56a94c421dbec22f31e495af46a4171c33dc11f7ab854645a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 14 Unlawful non ‑ citizens / subsection (2)"
+    },
+    {
+      "id": "mig_status_cancelled_unlawful",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On cancellation the former holder in the zone becomes unlawful unless another visa is immediately in effect or subsection 13(2) applies.",
+      "boolean_inputs": [
+        "visaCancelled",
+        "formerHolderInMigrationZone",
+        "otherVisaImmediatelyInEffect",
+        "protectedTraditionalLawful"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaCancelled"
+          },
+          {
+            "var": "formerHolderInMigrationZone"
+          },
+          {
+            "not": {
+              "var": "otherVisaImmediatelyInEffect"
+            }
+          },
+          {
+            "not": {
+              "var": "protectedTraditionalLawful"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "15",
+      "provision_key": "v3:6754a7c7b08a23aaae2aac6d559e1c3a08330b3875d618b04729509982868644",
+      "extractor_version": 5,
+      "excerpt_sha256": "659ba4357c6a4e7179352e7275b254cd17a1c8876f474f78291ed2cbb6383bfa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 15 Effect of cancellation of visa on status"
+    },
+    {
+      "id": "mig_status_grant_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A visa is permission granted by the Minister to a non-citizen for travel and entry, remaining, or both, subject to the Act.",
+      "boolean_inputs": [
+        "subjectToAct",
+        "ministerGrants",
+        "nonCitizen",
+        "travelAndEnter",
+        "remain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subjectToAct"
+          },
+          {
+            "var": "ministerGrants"
+          },
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "or": [
+              {
+                "var": "travelAndEnter"
+              },
+              {
+                "var": "remain"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "29",
+      "provision_key": "v3:7ea717b5ecabe12b945497623f88ed17f40046b197b7c504535ce14ea5262d8d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas / subsection (1)"
+    },
+    {
+      "id": "mig_status_conditional_remain",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the described visa, entry in the travel period is necessary for the specified or indefinite permission to remain.",
+      "boolean_inputs": [
+        "visaOfSpecifiedKind",
+        "travelledAndEnteredInPeriod",
+        "withinRemainPeriodOrIndefinite"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaOfSpecifiedKind"
+          },
+          {
+            "var": "travelledAndEnteredInPeriod"
+          },
+          {
+            "var": "withinRemainPeriodOrIndefinite"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "29",
+      "provision_key": "v3:7ea717b5ecabe12b945497623f88ed17f40046b197b7c504535ce14ea5262d8d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas / subsection (2)"
+    },
+    {
+      "id": "mig_status_conditional_reentry",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the described visa, re-entry is conditional on initial entry and departure within the specified periods and re-entry within its period.",
+      "boolean_inputs": [
+        "visaOfSpecifiedKind",
+        "travelledAndEnteredInPeriod",
+        "leftInDeparturePeriod",
+        "withinReentryPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaOfSpecifiedKind"
+          },
+          {
+            "var": "travelledAndEnteredInPeriod"
+          },
+          {
+            "var": "leftInDeparturePeriod"
+          },
+          {
+            "var": "withinReentryPeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "29",
+      "provision_key": "v3:7ea717b5ecabe12b945497623f88ed17f40046b197b7c504535ce14ea5262d8d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas / subsection (3)"
+    },
+    {
+      "id": "mig_status_conditional_remain_with_return",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The described visa with re-entry permission also permits remaining after timely initial entry.",
+      "boolean_inputs": [
+        "visaOfSpecifiedKind",
+        "travelledAndEnteredInPeriod",
+        "withinRemainPeriodOrIndefinite"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaOfSpecifiedKind"
+          },
+          {
+            "var": "travelledAndEnteredInPeriod"
+          },
+          {
+            "var": "withinRemainPeriodOrIndefinite"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "29",
+      "provision_key": "v3:7ea717b5ecabe12b945497623f88ed17f40046b197b7c504535ce14ea5262d8d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas / subsection (3)"
+    },
+    {
+      "id": "mig_status_permanent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A visa to remain indefinitely may be a permanent visa.",
+      "boolean_inputs": [
+        "visaToRemain",
+        "indefinitely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaToRemain"
+          },
+          {
+            "var": "indefinitely"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "30",
+      "provision_key": "v3:2f873034f0650cc71dc224e2bac3ae7e5736e5407ff7b924a4cd7b7989e1346f",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1ce79fa3c0d34e6e89ecfaa0a88cc558fca91c4a75ade6361d6460c4dfde74c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 30 Kinds of visas / subsection (1)"
+    },
+    {
+      "id": "mig_status_temporary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A visa to remain for a period, until an event, or while a status lasts may be temporary.",
+      "boolean_inputs": [
+        "visaToRemain",
+        "specifiedPeriod",
+        "untilSpecifiedEvent",
+        "whileSpecifiedStatus"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaToRemain"
+          },
+          {
+            "or": [
+              {
+                "var": "specifiedPeriod"
+              },
+              {
+                "var": "untilSpecifiedEvent"
+              },
+              {
+                "var": "whileSpecifiedStatus"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "30",
+      "provision_key": "v3:2f873034f0650cc71dc224e2bac3ae7e5736e5407ff7b924a4cd7b7989e1346f",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1ce79fa3c0d34e6e89ecfaa0a88cc558fca91c4a75ade6361d6460c4dfde74c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 30 Kinds of visas / subsection (2)"
+    },
+    {
+      "id": "mig_status_special_category_nz",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The New Zealand route requires the Minister to be satisfied of citizenship, passport and concern conditions. System presentation is subject to subsection (3).",
+      "boolean_inputs": [
+        "nonCitizen",
+        "newZealandCitizen",
+        "holdsValidNZPassport",
+        "presentedToOfficer",
+        "presentedToAuthorisedSystem",
+        "behaviourConcern",
+        "healthConcern"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "var": "newZealandCitizen"
+          },
+          {
+            "var": "holdsValidNZPassport"
+          },
+          {
+            "or": [
+              {
+                "var": "presentedToOfficer"
+              },
+              {
+                "var": "presentedToAuthorisedSystem"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "behaviourConcern"
+            }
+          },
+          {
+            "not": {
+              "var": "healthConcern"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "32",
+      "provision_key": "v3:69a3e8d1a2e02ab686240772745c1f29456d954fce2e95540d7643609ccf2e18",
+      "extractor_version": 5,
+      "excerpt_sha256": "feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas / subsection (2)"
+    },
+    {
+      "id": "mig_status_special_category_declared",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person or class declared by regulations supplies an alternative criterion.",
+      "boolean_inputs": [
+        "declaredPerson",
+        "memberDeclaredClass"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "declaredPerson"
+          },
+          {
+            "var": "memberDeclaredClass"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "32",
+      "provision_key": "v3:69a3e8d1a2e02ab686240772745c1f29456d954fce2e95540d7643609ccf2e18",
+      "extractor_version": 5,
+      "excerpt_sha256": "feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas / subsection (2)"
+    },
+    {
+      "id": "mig_status_special_category_criterion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Ministerial satisfaction of either statutory route is a criterion, not by itself a grant.",
+      "boolean_inputs": [
+        "ministerSatisfiedNZRoute",
+        "ministerSatisfiedDeclaredRoute"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ministerSatisfiedNZRoute"
+          },
+          {
+            "var": "ministerSatisfiedDeclaredRoute"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "32",
+      "provision_key": "v3:69a3e8d1a2e02ab686240772745c1f29456d954fce2e95540d7643609ccf2e18",
+      "extractor_version": 5,
+      "excerpt_sha256": "feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas / subsection (2)"
+    },
+    {
+      "id": "mig_status_special_category_system",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "System presentation can satisfy the passport presentation route only for an eligible passport absent a prior requirement for officer presentation.",
+      "boolean_inputs": [
+        "eligiblePassportKind",
+        "systemRequiresOfficerPresentationBeforeGrant",
+        "officerRequiresPresentationBeforeGrant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligiblePassportKind"
+          },
+          {
+            "not": {
+              "var": "systemRequiresOfficerPresentationBeforeGrant"
+            }
+          },
+          {
+            "not": {
+              "var": "officerRequiresPresentationBeforeGrant"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "32",
+      "provision_key": "v3:69a3e8d1a2e02ab686240772745c1f29456d954fce2e95540d7643609ccf2e18",
+      "extractor_version": 5,
+      "excerpt_sha256": "feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas / subsection (3)"
+    },
+    {
+      "id": "mig_status_absorbed_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The historical conditions deem an absorbed person visa granted on 1 September 1994.",
+      "boolean_inputs": [
+        "nonCitizenInZone",
+        "inAustraliaOn2April1984",
+        "ceasedImmigrantBeforeDate",
+        "leftSinceUnderHistoricalMeaning",
+        "section20AppliedImmediatelyBeforeSeptember1994"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizenInZone"
+          },
+          {
+            "var": "inAustraliaOn2April1984"
+          },
+          {
+            "var": "ceasedImmigrantBeforeDate"
+          },
+          {
+            "not": {
+              "var": "leftSinceUnderHistoricalMeaning"
+            }
+          },
+          {
+            "not": {
+              "var": "section20AppliedImmediatelyBeforeSeptember1994"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "34",
+      "provision_key": "v3:7728978c0632e8b8b38fcd76be29e0abce03533a3da30822929852385b52ae8c",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b1c278d0e534879cccd65daed982894dea4a0661cf22ea1713c0b423475d1a3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 34 Absorbed person visas / subsection (2)"
+    },
+    {
+      "id": "mig_status_absorbed_excluded_subdivision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed subdivisions do not apply to absorbed person visas, except section 68.",
+      "boolean_inputs": [
+        "listedSubdivision",
+        "section68"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedSubdivision"
+          },
+          {
+            "not": {
+              "var": "section68"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "34",
+      "provision_key": "v3:7728978c0632e8b8b38fcd76be29e0abce03533a3da30822929852385b52ae8c",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b1c278d0e534879cccd65daed982894dea4a0661cf22ea1713c0b423475d1a3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 34 Absorbed person visas / subsection (3)"
+    },
+    {
+      "id": "mig_status_ex_citizen_historical",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The historical ex-citizen visa is deemed granted on 1 September 1994.",
+      "boolean_inputs": [
+        "ceasedCitizenBeforeSeptember1994InZone",
+        "leftBeforeSeptember1994AfterCessation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ceasedCitizenBeforeSeptember1994InZone"
+          },
+          {
+            "not": {
+              "var": "leftBeforeSeptember1994AfterCessation"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "35",
+      "provision_key": "v3:21c1151ebef2d74ba7191f9697a7baee0248292ca49a88e83671c8a811422656",
+      "extractor_version": 5,
+      "excerpt_sha256": "6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas / subsection (2)"
+    },
+    {
+      "id": "mig_status_ex_citizen_later",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The later ex-citizen visa is deemed granted when citizenship ceases.",
+      "boolean_inputs": [
+        "ceasedCitizenOnOrAfterSeptember1994InZone"
+      ],
+      "formula": {
+        "var": "ceasedCitizenOnOrAfterSeptember1994InZone"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "35",
+      "provision_key": "v3:21c1151ebef2d74ba7191f9697a7baee0248292ca49a88e83671c8a811422656",
+      "extractor_version": 5,
+      "excerpt_sha256": "6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas / subsection (3)"
+    },
+    {
+      "id": "mig_status_ex_citizen_excluded_subdivision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed subdivisions do not apply to ex-citizen visas, except section 68.",
+      "boolean_inputs": [
+        "listedSubdivision",
+        "section68"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedSubdivision"
+          },
+          {
+            "not": {
+              "var": "section68"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "35",
+      "provision_key": "v3:21c1151ebef2d74ba7191f9697a7baee0248292ca49a88e83671c8a811422656",
+      "extractor_version": 5,
+      "excerpt_sha256": "6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas / subsection (4)"
+    },
+    {
+      "id": "mig_status_special_category_properties",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Special category visas are a class of temporary visas.",
+      "boolean_inputs": [
+        "temporaryVisa",
+        "specialCategoryClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "temporaryVisa"
+          },
+          {
+            "var": "specialCategoryClass"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "32",
+      "provision_key": "v3:69a3e8d1a2e02ab686240772745c1f29456d954fce2e95540d7643609ccf2e18",
+      "extractor_version": 5,
+      "excerpt_sha256": "feb6db225ee056ae7d58cb7d6e35eb02ca21469d6522bf44c6b01a887f5bb949",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 32 Special category visas / subsection (1)"
+    },
+    {
+      "id": "mig_status_absorbed_class_properties",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The absorbed person class permits remaining, but not re-entry under that visa.",
+      "boolean_inputs": [
+        "permanentVisa",
+        "permitsRemain",
+        "permitsReentry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permanentVisa"
+          },
+          {
+            "var": "permitsRemain"
+          },
+          {
+            "not": {
+              "var": "permitsReentry"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "34",
+      "provision_key": "v3:7728978c0632e8b8b38fcd76be29e0abce03533a3da30822929852385b52ae8c",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b1c278d0e534879cccd65daed982894dea4a0661cf22ea1713c0b423475d1a3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 34 Absorbed person visas / subsection (1)"
+    },
+    {
+      "id": "mig_status_ex_citizen_class_properties",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ex-citizen class permits remaining, but not re-entry under that visa.",
+      "boolean_inputs": [
+        "permanentVisa",
+        "permitsRemain",
+        "permitsReentry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permanentVisa"
+          },
+          {
+            "var": "permitsRemain"
+          },
+          {
+            "not": {
+              "var": "permitsReentry"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "35",
+      "provision_key": "v3:21c1151ebef2d74ba7191f9697a7baee0248292ca49a88e83671c8a811422656",
+      "extractor_version": 5,
+      "excerpt_sha256": "6be46dc23432dba54a51d59818c753b0c31ab39aa05a130e24265c6d824d1657",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 35 Ex ‑ citizen visas / subsection (1)"
     }
   ]
 }

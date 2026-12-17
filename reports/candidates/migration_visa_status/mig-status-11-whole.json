@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:35:16.852739+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "11",
+  "provision_key": "v3:f69d463d06551f761c1cdb4176cdbd4e7ac96fe1b87f8adbc5ba45485b902ddc",
+  "locator": "Part 1 — Preliminary / section 11 Visa applicable to 2 or more persons",
+  "extractor_version": 5,
+  "provision_sha256": "aa708458a4d6ca76f2c4f9af03404b42924b9034679db01a5f5df7167074ec6e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 365,
+    "sha256": "aa708458a4d6ca76f2c4f9af03404b42924b9034679db01a5f5df7167074ec6e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when co-holders on the same vessel are taken to possess visa evidence.",
+  "usage": {
+    "elapsed_ms": 1798.44,
+    "prompt_sha256": "a55c0b8ead5a81eace9002ea5a4ea6618afdab81be84abace36979db2b4e1d96",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 379,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 168,
+    "load_duration_ns": 127981346
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1798.44,
+        "prompt_sha256": "a55c0b8ead5a81eace9002ea5a4ea6618afdab81be84abace36979db2b4e1d96",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 379,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 168,
+        "load_duration_ns": 127981346
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "co_holders_on_same_vessel_take_possession",
+    "meaning": "true means that 2 or more persons who are co-holders of the same visa travel to Australia on the same vessel and one of them is in possession of evidence of that visa upon entry",
+    "inputs": [
+      "co_holders_on_same_vessel",
+      "evidence_in_possession"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "co_holders_on_same_vessel",
+          "value": true
+        },
+        {
+          "input": "evidence_in_possession",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4",
+    "limitations": [
+      "the condition does not account for the specific identity of the co-holder in possession",
+      "does not model the legal effect of being 'taken to be in possession' beyond the Boolean condition"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "co_holders_on_same_vessel"
+      },
+      {
+        "var": "evidence_in_possession"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 47,
+    "end": 246,
+    "sha256": "a6dd9a6716a27bf91db38df61e386793af26b87d491097dd5eddb53202c68f3f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

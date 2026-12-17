@@ -23,6 +23,8 @@ jobs:
           use-mathlib-cache: false
       - name: Run README example
         run: lake env lean examples/ReadCivilHearsay.lean
+      - name: Check ten-source Luna comparison
+        run: python3 tools/summarize_luna_benchmark.py --check
       - name: Audit Lean axioms
         run: python3 tools/audit_lean_axioms.py
       - name: Reconcile campaign pins against federal inventory
@@ -46,6 +48,13 @@ jobs:
           python3 tools/check_fair_work_protection_scope.py --check --verify-lean
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/fair_work_protection_scope.json --output reports/fair_work_protection_scope_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/fair_work_protection_scope_checkpoint.json,reports/candidates/fair_work_protection_scope --batch reports/fair_work_protection_scope_retry_checkpoint.json,reports/candidates/fair_work_protection_scope_retry --output reports/fair_work_protection_scope_usage.json --check
+      - name: Check Migration visa status
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/migration_visa_status_*.json
+          python3 tools/check_migration_visa_status.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/migration_visa_status.json --output reports/migration_visa_status_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/migration_visa_status_checkpoint.json,reports/candidates/migration_visa_status --output reports/migration_visa_status_usage.json --check
+          for candidate in reports/candidates/migration_visa_status/*.lean; do lake env lean "$candidate"; done
       - name: Check Acts Interpretation commencement and service
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/aia_interpretation_*.json

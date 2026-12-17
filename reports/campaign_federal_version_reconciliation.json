@@ -2,9 +2,9 @@
   "snapshot_sha256": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c",
   "snapshot_date": "2026-12-17",
   "inventory_records": 51724,
-  "campaign_pins": 29,
+  "campaign_pins": 30,
   "status_counts": {
-    "date_only_match_unconfirmed": 1,
+    "date_only_match_unconfirmed": 2,
     "different_version": 5,
     "registered_version_match": 23
   },
@@ -249,6 +249,19 @@
         {
           "register_id": "C2026C00355",
           "start": "2026-07-07T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "fair-work-regulations-2009",
+      "series_id": "F2009L02356",
+      "pinned_version": "F2026C01347",
+      "pinned_date": "2026-12-11",
+      "status": "date_only_match_unconfirmed",
+      "inventory_versions": [
+        {
+          "register_id": null,
+          "start": "2026-12-11T00:00:00"
         }
       ]
     },

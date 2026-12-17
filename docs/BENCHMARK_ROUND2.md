@@ -1,5 +1,7 @@
 # Commonwealth benchmark follow-up
 
+The earlier run did not include Luna. The later [Luna CLI benchmark](BENCHMARK.md#luna-cli-comparison) records per-turn usage for all ten samples.
+
 This increment reviews three complete provisions from the ten-source cohort.
 It adds a reading-down model for Migration Act section 3A, the intended
 operation of NDIS Act section 4(17), and the overarching Fair Work Act section 3

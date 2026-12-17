@@ -1,0 +1,54 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "15",
+  "provision_key": "v3:6754a7c7b08a23aaae2aac6d559e1c3a08330b3875d618b04729509982868644",
+  "provision_sha256": "659ba4357c6a4e7179352e7275b254cd17a1c8876f474f78291ed2cbb6383bfa",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15": {
+      "start": 0,
+      "end": 352,
+      "sha256": "659ba4357c6a4e7179352e7275b254cd17a1c8876f474f78291ed2cbb6383bfa"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_status_cancelled_unlawful",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "visaCancelled",
+        "formerHolderInMigrationZone",
+        "otherVisaImmediatelyInEffect",
+        "protectedTraditionalLawful"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaCancelled"
+          },
+          {
+            "var": "formerHolderInMigrationZone"
+          },
+          {
+            "not": {
+              "var": "otherVisaImmediatelyInEffect"
+            }
+          },
+          {
+            "not": {
+              "var": "protectedTraditionalLawful"
+            }
+          }
+        ]
+      },
+      "review_note": "On cancellation the former holder in the zone becomes unlawful unless another visa is immediately in effect or subsection 13(2) applies.",
+      "passage_ids": [
+        "15"
+      ]
+    }
+  ]
+}

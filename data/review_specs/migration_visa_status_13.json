@@ -1,0 +1,87 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "13",
+  "provision_key": "v3:16837e8f86e55e22a39146edb4b2d223372ff7f4b16f0f5195543ea4b91601ae",
+  "provision_sha256": "6c4ad2ecbc1061a1ea096921f6f078b39e62d5381e1fa36d85acdd99d4f379d8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "13": {
+      "start": 0,
+      "end": 291,
+      "sha256": "6c4ad2ecbc1061a1ea096921f6f078b39e62d5381e1fa36d85acdd99d4f379d8"
+    },
+    "13(1)": {
+      "start": 25,
+      "end": 128,
+      "sha256": "99c34a60ca895623a8e9f59dc2b3af11b6fe19e859f43107d51da00e8dfc40c0"
+    },
+    "13(2)": {
+      "start": 129,
+      "end": 291,
+      "sha256": "afa9296d17ff7560e408d9d9b4bc2c3665b5a2917502e5b46a683edf2d006041"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_status_lawful_zone",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nonCitizen",
+        "inMigrationZone",
+        "holdsVisa",
+        "visaInEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "var": "holdsVisa"
+          },
+          {
+            "var": "visaInEffect"
+          }
+        ]
+      },
+      "review_note": "A non-citizen in the migration zone holding a visa in effect is lawful.",
+      "passage_ids": [
+        "13(1)"
+      ]
+    },
+    {
+      "id": "mig_status_lawful_traditional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "allowedInhabitant",
+        "inProtectedArea",
+        "connectedTraditionalActivities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allowedInhabitant"
+          },
+          {
+            "var": "inProtectedArea"
+          },
+          {
+            "var": "connectedTraditionalActivities"
+          }
+        ]
+      },
+      "review_note": "An allowed inhabitant in a protected area in connection with traditional activities is lawful.",
+      "passage_ids": [
+        "13(2)"
+      ]
+    }
+  ]
+}

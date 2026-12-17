@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 21 Commonwealth sources and 23,783 extracted
-heading candidates. **1,273** have at least one matching rule and **22,510**
-have none. All **4,584** ledger rules match a heading. These counts describe
+heading candidates. **1,282** have at least one matching rule and **22,501**
+have none. All **4,608** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -41,3 +41,13 @@ exercise 222 assignments and six configured interactions extend the
 [local comparisons](../reports/acts_interpretation_commencement_bindings.json)
 show five matching and six differing encodings under the supplied mappings.
 Four drafts remain unbound. These are not findings of statutory conflict.
+
+
+## Migration visa status
+
+The [visa-status model](MIGRATION_VISA_STATUS.md) adds 24 source-bound rules
+across nine headings. Its [finite checks](../reports/migration_visa_status_checks.json)
+exercise 1,606 assignments. Six configured interactions check status,
+cancellation, re-entry, passport presentation and subdivision exceptions.
+The [local comparisons](../reports/migration_visa_status_bindings.json)
+record differences in draft encodings. Four drafts remain unbound.

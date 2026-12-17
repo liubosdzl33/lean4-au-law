@@ -1,0 +1,85 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "14",
+  "provision_key": "v3:7cc72f0312b1494cebe569dcb665cfdb73d95d9c10cbeac7258d4d30eba5af50",
+  "provision_sha256": "939aa4b0de95b2a56a94c421dbec22f31e495af46a4171c33dc11f7ab854645a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "14": {
+      "start": 0,
+      "end": 361,
+      "sha256": "939aa4b0de95b2a56a94c421dbec22f31e495af46a4171c33dc11f7ab854645a"
+    },
+    "14(1)": {
+      "start": 27,
+      "end": 132,
+      "sha256": "dbc61d5f551e6d8696ab6fba00514401f9a5cb94f88ff00d6b7123b9b005d960"
+    },
+    "14(2)": {
+      "start": 133,
+      "end": 361,
+      "sha256": "d1999a9425925ad5d3bfe38891d25d4ef86671eb516669258aac9d1f2c6d7300"
+    }
+  },
+  "rules": [
+    {
+      "id": "mig_status_unlawful_zone",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nonCitizen",
+        "inMigrationZone",
+        "lawful"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "not": {
+              "var": "lawful"
+            }
+          }
+        ]
+      },
+      "review_note": "A non-citizen in the migration zone is unlawful if not lawful.",
+      "passage_ids": [
+        "14(1)"
+      ]
+    },
+    {
+      "id": "mig_status_unlawful_transition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "nonCitizen",
+        "inMigrationZone",
+        "illegalEntrantImmediatelyBeforeSeptember1994"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizen"
+          },
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "var": "illegalEntrantImmediatelyBeforeSeptember1994"
+          }
+        ]
+      },
+      "review_note": "The historical rule records becoming unlawful on 1 September 1994, not a separate ongoing visa test.",
+      "passage_ids": [
+        "14(2)"
+      ]
+    }
+  ]
+}

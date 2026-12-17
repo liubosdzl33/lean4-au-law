@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:37:25.011232+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "34",
+  "provision_key": "v3:7728978c0632e8b8b38fcd76be29e0abce03533a3da30822929852385b52ae8c",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 34 Absorbed person visas",
+  "extractor_version": 5,
+  "provision_sha256": "5b1c278d0e534879cccd65daed982894dea4a0661cf22ea1713c0b423475d1a3",
+  "focus": "2",
+  "focus_span": {
+    "start": 148,
+    "end": 620,
+    "sha256": "c3baef751491eeaceaf74795ff0082d178dc7e839ce871737c013ebe66e37a8f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the historical absorbed person visa conditions.",
+  "usage": {
+    "elapsed_ms": 2713.07,
+    "prompt_sha256": "accef7bc580473b6683db4c269d6b808fb2f2f49453da4853f662ba068d1ed27",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 449,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 259,
+    "load_duration_ns": 137144789
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2713.07,
+        "prompt_sha256": "accef7bc580473b6683db4c269d6b808fb2f2f49453da4853f662ba068d1ed27",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 449,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 259,
+        "load_duration_ns": 137144789
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "absorbed_person_visa_conditions",
+    "meaning": "true means the non-citizen meets all the specified conditions in subsection 2 of section 34",
+    "inputs": [
+      "notice_given",
+      "ceased_to_be_immigrant",
+      "not_left_australia",
+      "not_subject_to_section_20"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "ceased_to_be_immigrant",
+          "value": true
+        },
+        {
+          "input": "not_left_australia",
+          "value": true
+        },
+        {
+          "input": "not_subject_to_section_20",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "the meaning of 'left Australia' is defined in the Act and may vary",
+      "the reference to 'section 20' is dependent on its application at the time",
+      "the date of 1 September 1994 is a fixed point in time",
+      "the condition of being in the migration zone is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "ceased_to_be_immigrant"
+      },
+      {
+        "var": "not_left_australia"
+      },
+      {
+        "var": "not_subject_to_section_20"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 148,
+    "end": 544,
+    "sha256": "17de95faa6316dddb3c87e7e53779f984a33726a6365258cd5c5c7bd3dc9785d"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+Historical increment notes below describe measurements available for those individual runs. The [ten-source Luna CLI benchmark](BENCHMARK.md#luna-cli-comparison) separately records per-turn token usage for the requested model name. It does not attest a backend revision or attribute account-wide quota to the run.
+
 The [Fair Work protection scope increment](FAIR_WORK_PROTECTION_SCOPE.md) adds direct, referral and substitution routes.
 
 The [Fair Work guaranteed earnings increment](FAIR_WORK_GUARANTEED_EARNINGS.md) adds source-bound rules for sections 328–333 and checks their interaction.

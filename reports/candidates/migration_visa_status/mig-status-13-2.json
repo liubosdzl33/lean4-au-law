@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:35:35.695584+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "13",
+  "provision_key": "v3:16837e8f86e55e22a39146edb4b2d223372ff7f4b16f0f5195543ea4b91601ae",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 13 Lawful non ‑ citizens",
+  "extractor_version": 5,
+  "provision_sha256": "6c4ad2ecbc1061a1ea096921f6f078b39e62d5381e1fa36d85acdd99d4f379d8",
+  "focus": "2",
+  "focus_span": {
+    "start": 129,
+    "end": 291,
+    "sha256": "afa9296d17ff7560e408d9d9b4bc2c3665b5a2917502e5b46a683edf2d006041"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the protected zone traditional activities route to lawful status.",
+  "usage": {
+    "elapsed_ms": 2431.85,
+    "prompt_sha256": "dd439d241d361f74d0094b278797caaf4a7743fb371494637812eb3eef1e4fe1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 501,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 178,
+    "load_duration_ns": 127984113
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1767.48,
+        "prompt_sha256": "4c7883b14cb3d0b892c50ab3466496097539404ac32d710dbc17cb54a3b24f05",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 319,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 130065129
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2375.28,
+        "prompt_sha256": "f995bd762c7885caf2285a412a8b47461e7abd47ba064e298c8900ac2fd34501",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 488,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 126568519
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2431.85,
+        "prompt_sha256": "dd439d241d361f74d0094b278797caaf4a7743fb371494637812eb3eef1e4fe1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 501,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 127984113
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "protected_zone_traditional_activities_route",
+    "meaning": "true means the individual is a lawful non-citizen under section 13(2) of the Migration Act 1958 by being an allowed inhabitant of the Protected Zone and in a protected area for traditional activities",
+    "inputs": [
+      "allowed_inhabitant_of_protected_zone",
+      "in_protected_area_for_traditional_activities"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "allowed_inhabitant_of_protected_zone",
+          "value": true
+        },
+        {
+          "input": "in_protected_area_for_traditional_activities",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'allowed inhabitant of the Protected Zone' or 'protected area'",
+      "does not model the legal status of 'lawful non-citizen'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "allowed_inhabitant_of_protected_zone"
+      },
+      {
+        "var": "in_protected_area_for_traditional_activities"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 129,
+    "end": 291,
+    "sha256": "afa9296d17ff7560e408d9d9b4bc2c3665b5a2917502e5b46a683edf2d006041"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

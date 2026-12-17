@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:37:02.885613+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "30",
+  "provision_key": "v3:2f873034f0650cc71dc224e2bac3ae7e5736e5407ff7b924a4cd7b7989e1346f",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 30 Kinds of visas",
+  "extractor_version": 5,
+  "provision_sha256": "c1ce79fa3c0d34e6e89ecfaa0a88cc558fca91c4a75ade6361d6460c4dfde74c",
+  "focus": "2",
+  "focus_span": {
+    "start": 179,
+    "end": 445,
+    "sha256": "38fca4f08911909844b274e611fa3bdc4f0580a44e2ac22cf01dd601fd122228"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify alternative temporary visa durations.",
+  "usage": {
+    "elapsed_ms": 1134.89,
+    "prompt_sha256": "68d82fb34f49a4b813ff6f76a5a4e5eb46964682f7d72b0b93c9dd4974717b8c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 371,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 96,
+    "load_duration_ns": 130101044
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1134.89,
+        "prompt_sha256": "68d82fb34f49a4b813ff6f76a5a4e5eb46964682f7d72b0b93c9dd4974717b8c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 96,
+        "load_duration_ns": 130101044
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_temporary_visa_duration_specified_period",
+    "meaning": "true means the visa duration is specified by a fixed period.",
+    "inputs": [
+      "duration_type"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "duration_type",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "duration_type is not explicitly defined in the source text",
+      "the source text does not distinguish between 'specified period' and other duration types"
+    ]
+  },
+  "formula": {
+    "var": "duration_type"
+  },
+  "evidence_span": {
+    "start": 327,
+    "end": 360,
+    "sha256": "6a320e5401e83282daba1fe082914fb135e14b597d3b4daadf0bc9eea08892b0"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:35:59.592806+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "15",
+  "provision_key": "v3:6754a7c7b08a23aaae2aac6d559e1c3a08330b3875d618b04729509982868644",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 1 — Immigration status / section 15 Effect of cancellation of visa on status",
+  "extractor_version": 5,
+  "provision_sha256": "659ba4357c6a4e7179352e7275b254cd17a1c8876f474f78291ed2cbb6383bfa",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 352,
+    "sha256": "659ba4357c6a4e7179352e7275b254cd17a1c8876f474f78291ed2cbb6383bfa"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify status after cancellation and the exceptions.",
+  "usage": {
+    "elapsed_ms": 1562.41,
+    "prompt_sha256": "5a53fa723a50d7bb355c9531998aa6faa686bb00632ede5bfb80958234531eb2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 364,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 140,
+    "load_duration_ns": 134437117
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1562.41,
+        "prompt_sha256": "5a53fa723a50d7bb355c9531998aa6faa686bb00632ede5bfb80958234531eb2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 364,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 140,
+        "load_duration_ns": 134437117
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_unlawful_non_citizen_after_cancellation",
+    "meaning": "true means the former holder of a cancelled visa is in the migration zone and does not hold another valid visa immediately after cancellation",
+    "inputs": [
+      "visa_cancelled",
+      "in_migration_zone",
+      "another_valid_visa_held"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "visa_cancelled",
+          "value": true
+        },
+        {
+          "input": "in_migration_zone",
+          "value": true
+        },
+        {
+          "input": "another_valid_visa_held",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the exceptions in subsection 13(2)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "visa_cancelled"
+      },
+      {
+        "var": "in_migration_zone"
+      },
+      {
+        "not": {
+          "var": "another_valid_visa_held"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 44,
+    "end": 352,
+    "sha256": "5092e3304fbbf42eda0ccb6f018643a1a4ce42a5c9d892abe9fa17b2aa7dd0f7"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

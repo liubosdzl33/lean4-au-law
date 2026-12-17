@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:36:15.565771+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "29",
+  "provision_key": "v3:7ea717b5ecabe12b945497623f88ed17f40046b197b7c504535ce14ea5262d8d",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 29 Visas",
+  "extractor_version": 5,
+  "provision_sha256": "a6f045b37aac78e7510cb4e393c836030b8984fab7b72433ccf7537a9ffd213d",
+  "focus": "2",
+  "focus_span": {
+    "start": 375,
+    "end": 708,
+    "sha256": "0bebd845281b4a9f1e201a6c616de4b956dd6b98b67a0e8ca21d872f8d7f631a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditional permission to remain after entry during the specified period.",
+  "usage": {
+    "elapsed_ms": 2341.06,
+    "prompt_sha256": "85790d812feee126bd17fdfae9919250383756dccaa163c52a760283ae1f0e5d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 377,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 149,
+    "load_duration_ns": 126732036
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2341.06,
+        "prompt_sha256": "85790d812feee126bd17fdfae9919250383756dccaa163c52a760283ae1f0e5d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 377,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 149,
+        "load_duration_ns": 126732036
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "permission_to_remain_after_entry",
+    "meaning": "true means the holder is allowed to remain in Australia after entry during the specified period",
+    "inputs": [
+      "entry_during_period",
+      "period_specified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entry_during_period",
+          "value": true
+        },
+        {
+          "input": "period_specified",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "entry_during_period",
+          "value": true
+        },
+        {
+          "input": "period_specified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the condition is conditional on entry during the specified period",
+      "the visa must be one that permits remaining in Australia during a prescribed or specified period or indefinitely"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "entry_during_period"
+          },
+          {
+            "var": "period_specified"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "entry_during_period"
+          },
+          {
+            "var": "period_specified"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 557,
+    "end": 707,
+    "sha256": "93efb5e4c54945bf70c9b713550404c498c33488b21c54b4778b641a021f08f3"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

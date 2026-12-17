@@ -1,0 +1,87 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "20-35",
+  "provision_key": "v3:33e7a67497dc5b93c40bcb4ab370b3052c79f8cb6b7d065b15637be2bcdd825a",
+  "provision_sha256": "a7e4db4e20d77eabd17d248d980b93019e13de646c16e02f5cef76670dc71f4e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "20-35(1)": {
+      "start": 61,
+      "end": 809,
+      "sha256": "eafbf7b08bbc486a1cdaeb780a2eb658bbe27aabb6e9fd0282790e73e9acf0f3"
+    },
+    "20-35(2)": {
+      "start": 810,
+      "end": 1061,
+      "sha256": "3a81eac4affcb5bd01295ebdcc3a1ebfb82f07a4835ab75a2348abb1bca7a25b"
+    },
+    "20-35(3)": {
+      "start": 1062,
+      "end": 1435,
+      "sha256": "43d7c5e967c42a0b83ec81c85685c95e191b62d946a3fa38291309b66ee0f5c3"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_recoupment_single_year",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "assessableRecoupment",
+        "wholeDeductibleCurrent",
+        "wholeDeductedOrDeductibleEarlier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assessableRecoupment"
+          },
+          {
+            "or": [
+              {
+                "var": "wholeDeductibleCurrent"
+              },
+              {
+                "var": "wholeDeductedOrDeductibleEarlier"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The whole loss or outgoing must be deductible in the current year or deducted or deductible earlier.",
+      "passage_ids": [
+        "20-35(1)"
+      ]
+    },
+    {
+      "id": "tax_recoupment_received_early",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "wholeDeductibleCurrent",
+        "assessableRecoupmentReceivedEarlier",
+        "includedIfReceivedAtYearStart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wholeDeductibleCurrent"
+          },
+          {
+            "var": "assessableRecoupmentReceivedEarlier"
+          },
+          {
+            "var": "includedIfReceivedAtYearStart"
+          }
+        ]
+      },
+      "review_note": "For earlier receipts, include the portion that subsection (1) would include if received at the start of the current year. The hypothetical amount is supplied.",
+      "passage_ids": [
+        "20-35(3)"
+      ]
+    }
+  ]
+}

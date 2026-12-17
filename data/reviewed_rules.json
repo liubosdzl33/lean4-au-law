@@ -146783,6 +146783,368 @@
       "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-5 Income according to ordinary concepts ( ordinary income ) / subsection (4)"
+    },
+    {
+      "id": "tax_recoupment_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A portion that is ordinary income or statutory income outside this subdivision is excluded.",
+      "boolean_inputs": [
+        "ordinary",
+        "outsideStatutory"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "var": "outsideStatutory"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-20",
+      "provision_key": "v3:32122e4e3f6670b8f0b2fa2028bb2af346abec3d4ccf2842ca0a1938a0842c32",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e73ef90beedd922dea9b1851e084da99341ef58a78edc001959d2ff0527384b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-20 Assessable recoupments / subsection (1)"
+    },
+    {
+      "id": "tax_recoupment_insurance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Insurance or indemnity requires a current or earlier deduction basis under any provision, subject to subsection (1).",
+      "boolean_inputs": [
+        "received",
+        "insuranceOrIndemnity",
+        "deductibleCurrent",
+        "deductibleEarlier",
+        "ordinary",
+        "outsideStatutory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "insuranceOrIndemnity"
+          },
+          {
+            "or": [
+              {
+                "var": "deductibleCurrent"
+              },
+              {
+                "var": "deductibleEarlier"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "ordinary"
+                },
+                {
+                  "var": "outsideStatutory"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-20",
+      "provision_key": "v3:32122e4e3f6670b8f0b2fa2028bb2af346abec3d4ccf2842ca0a1938a0842c32",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e73ef90beedd922dea9b1851e084da99341ef58a78edc001959d2ff0527384b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-20 Assessable recoupments / subsection (2)"
+    },
+    {
+      "id": "tax_recoupment_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other recoupment requires a current or earlier deduction under a listed provision, subject to subsection (1).",
+      "boolean_inputs": [
+        "received",
+        "otherThanInsuranceOrIndemnity",
+        "deductibleCurrent",
+        "deductibleEarlier",
+        "listedProvision",
+        "ordinary",
+        "outsideStatutory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "otherThanInsuranceOrIndemnity"
+          },
+          {
+            "or": [
+              {
+                "var": "deductibleCurrent"
+              },
+              {
+                "var": "deductibleEarlier"
+              }
+            ]
+          },
+          {
+            "var": "listedProvision"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "ordinary"
+                },
+                {
+                  "var": "outsideStatutory"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-20",
+      "provision_key": "v3:32122e4e3f6670b8f0b2fa2028bb2af346abec3d4ccf2842ca0a1938a0842c32",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e73ef90beedd922dea9b1851e084da99341ef58a78edc001959d2ff0527384b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-20 Assessable recoupments / subsection (3)"
+    },
+    {
+      "id": "tax_recoupment_listed_kind",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These are included kinds. The inclusive definition may cover other kinds as well.",
+      "boolean_inputs": [
+        "reimbursementRefund",
+        "insuranceIndemnity",
+        "recovery",
+        "grantInRespect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reimbursementRefund"
+          },
+          {
+            "var": "insuranceIndemnity"
+          },
+          {
+            "var": "recovery"
+          },
+          {
+            "var": "grantInRespect"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-25",
+      "provision_key": "v3:ae620fd0a89a393c29dd15f6f4b89fa2ed9387878c5a7c4b868a94677259055c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (1)"
+    },
+    {
+      "id": "tax_recoupment_paid_for_you",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Payment by another entity for you in respect of your incurred loss or outgoing is deemed received.",
+      "boolean_inputs": [
+        "otherEntityPays",
+        "forYourLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherEntityPays"
+          },
+          {
+            "var": "forYourLoss"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-25",
+      "provision_key": "v3:ae620fd0a89a393c29dd15f6f4b89fa2ed9387878c5a7c4b868a94677259055c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (2)"
+    },
+    {
+      "id": "tax_recoupment_remission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Remission of incurred general or shortfall interest charge deems the remitted amount received.",
+      "boolean_inputs": [
+        "incurredCharge",
+        "commissionerRemits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incurredCharge"
+          },
+          {
+            "var": "commissionerRemits"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-25",
+      "provision_key": "v3:ae620fd0a89a393c29dd15f6f4b89fa2ed9387878c5a7c4b868a94677259055c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (2A)"
+    },
+    {
+      "id": "tax_recoupment_disposal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Amounts received for disposal of the right are deemed recoupments.",
+      "boolean_inputs": [
+        "disposesRecoupmentRight",
+        "receivesForDisposal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disposesRecoupmentRight"
+          },
+          {
+            "var": "receivesForDisposal"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-25",
+      "provision_key": "v3:ae620fd0a89a393c29dd15f6f4b89fa2ed9387878c5a7c4b868a94677259055c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (3)"
+    },
+    {
+      "id": "tax_recoupment_reasonable_extent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An amount partly recouping a loss to an unspecified extent is allocated to the reasonable extent.",
+      "boolean_inputs": [
+        "received",
+        "unspecifiedRecoupmentExtent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "unspecifiedRecoupmentExtent"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-25",
+      "provision_key": "v3:ae620fd0a89a393c29dd15f6f4b89fa2ed9387878c5a7c4b868a94677259055c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (4)"
+    },
+    {
+      "id": "tax_recoupment_termination_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "No part of the termination value is a recoupment of the loss on the property when a balancing adjustment is required.",
+      "boolean_inputs": [
+        "balancingAdjustmentRequired",
+        "terminationValue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "balancingAdjustmentRequired"
+          },
+          {
+            "var": "terminationValue"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-25",
+      "provision_key": "v3:ae620fd0a89a393c29dd15f6f4b89fa2ed9387878c5a7c4b868a94677259055c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (5)"
+    },
+    {
+      "id": "tax_recoupment_single_year",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The whole loss or outgoing must be deductible in the current year or deducted or deductible earlier.",
+      "boolean_inputs": [
+        "assessableRecoupment",
+        "wholeDeductibleCurrent",
+        "wholeDeductedOrDeductibleEarlier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assessableRecoupment"
+          },
+          {
+            "or": [
+              {
+                "var": "wholeDeductibleCurrent"
+              },
+              {
+                "var": "wholeDeductedOrDeductibleEarlier"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-35",
+      "provision_key": "v3:33e7a67497dc5b93c40bcb4ab370b3052c79f8cb6b7d065b15637be2bcdd825a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7e4db4e20d77eabd17d248d980b93019e13de646c16e02f5cef76670dc71f4e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-35 If the expense is deductible in a single income year / subsection (1)"
+    },
+    {
+      "id": "tax_recoupment_received_early",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For earlier receipts, include the portion that subsection (1) would include if received at the start of the current year. The hypothetical amount is supplied.",
+      "boolean_inputs": [
+        "wholeDeductibleCurrent",
+        "assessableRecoupmentReceivedEarlier",
+        "includedIfReceivedAtYearStart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wholeDeductibleCurrent"
+          },
+          {
+            "var": "assessableRecoupmentReceivedEarlier"
+          },
+          {
+            "var": "includedIfReceivedAtYearStart"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "20-35",
+      "provision_key": "v3:33e7a67497dc5b93c40bcb4ab370b3052c79f8cb6b7d065b15637be2bcdd825a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7e4db4e20d77eabd17d248d980b93019e13de646c16e02f5cef76670dc71f4e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-35 If the expense is deductible in a single income year / subsection (3)"
     }
   ]
 }

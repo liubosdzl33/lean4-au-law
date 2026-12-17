@@ -6238,6 +6238,243 @@ theorem tax_s6_5_deemed_receipt_depends_on_appliedOrDealtAsDirected :
 theorem tax_s6_5_deemed_receipt_rejecting_assignment :
     tax_s6_5_deemed_receipt false false false = false := rfl
 
+/- Reviewed on 2026-12-18. A portion that is ordinary income or statutory income outside this subdivision is excluded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-20 Assessable recoupments / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8e73ef90beedd922dea9b1851e084da99341ef58a78edc001959d2ff0527384b. -/
+def tax_recoupment_excluded (ordinary outsideStatutory : Bool) : Bool :=
+  (ordinary || outsideStatutory)
+theorem tax_recoupment_excluded_satisfying_assignment :
+    tax_recoupment_excluded false true = true := rfl
+theorem tax_recoupment_excluded_depends_on_ordinary :
+    (tax_recoupment_excluded false false = false) ∧
+      tax_recoupment_excluded true false = true := by constructor <;> rfl
+theorem tax_recoupment_excluded_depends_on_outsideStatutory :
+    (tax_recoupment_excluded false false = false) ∧
+      tax_recoupment_excluded false true = true := by constructor <;> rfl
+theorem tax_recoupment_excluded_rejecting_assignment :
+    tax_recoupment_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-18. Insurance or indemnity requires a current or earlier deduction basis under any provision, subject to subsection (1).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-20 Assessable recoupments / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8e73ef90beedd922dea9b1851e084da99341ef58a78edc001959d2ff0527384b. -/
+def tax_recoupment_insurance (received insuranceOrIndemnity deductibleCurrent deductibleEarlier ordinary outsideStatutory : Bool) : Bool :=
+  (received && insuranceOrIndemnity && (deductibleCurrent || deductibleEarlier) && (!(ordinary || outsideStatutory)))
+theorem tax_recoupment_insurance_satisfying_assignment :
+    tax_recoupment_insurance true true false true false false = true := rfl
+theorem tax_recoupment_insurance_depends_on_received :
+    (tax_recoupment_insurance false true false true false false = false) ∧
+      tax_recoupment_insurance true true false true false false = true := by constructor <;> rfl
+theorem tax_recoupment_insurance_depends_on_insuranceOrIndemnity :
+    (tax_recoupment_insurance true false false true false false = false) ∧
+      tax_recoupment_insurance true true false true false false = true := by constructor <;> rfl
+theorem tax_recoupment_insurance_depends_on_deductibleCurrent :
+    (tax_recoupment_insurance true true false false false false = false) ∧
+      tax_recoupment_insurance true true true false false false = true := by constructor <;> rfl
+theorem tax_recoupment_insurance_depends_on_deductibleEarlier :
+    (tax_recoupment_insurance true true false false false false = false) ∧
+      tax_recoupment_insurance true true false true false false = true := by constructor <;> rfl
+theorem tax_recoupment_insurance_depends_on_ordinary :
+    (tax_recoupment_insurance true true false true false false = true) ∧
+      tax_recoupment_insurance true true false true true false = false := by constructor <;> rfl
+theorem tax_recoupment_insurance_depends_on_outsideStatutory :
+    (tax_recoupment_insurance true true false true false false = true) ∧
+      tax_recoupment_insurance true true false true false true = false := by constructor <;> rfl
+theorem tax_recoupment_insurance_rejecting_assignment :
+    tax_recoupment_insurance false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other recoupment requires a current or earlier deduction under a listed provision, subject to subsection (1).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-20 Assessable recoupments / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8e73ef90beedd922dea9b1851e084da99341ef58a78edc001959d2ff0527384b. -/
+def tax_recoupment_other (received otherThanInsuranceOrIndemnity deductibleCurrent deductibleEarlier listedProvision ordinary outsideStatutory : Bool) : Bool :=
+  (received && otherThanInsuranceOrIndemnity && (deductibleCurrent || deductibleEarlier) && listedProvision && (!(ordinary || outsideStatutory)))
+theorem tax_recoupment_other_satisfying_assignment :
+    tax_recoupment_other true true false true true false false = true := rfl
+theorem tax_recoupment_other_depends_on_received :
+    (tax_recoupment_other false true false true true false false = false) ∧
+      tax_recoupment_other true true false true true false false = true := by constructor <;> rfl
+theorem tax_recoupment_other_depends_on_otherThanInsuranceOrIndemnity :
+    (tax_recoupment_other true false false true true false false = false) ∧
+      tax_recoupment_other true true false true true false false = true := by constructor <;> rfl
+theorem tax_recoupment_other_depends_on_deductibleCurrent :
+    (tax_recoupment_other true true false false true false false = false) ∧
+      tax_recoupment_other true true true false true false false = true := by constructor <;> rfl
+theorem tax_recoupment_other_depends_on_deductibleEarlier :
+    (tax_recoupment_other true true false false true false false = false) ∧
+      tax_recoupment_other true true false true true false false = true := by constructor <;> rfl
+theorem tax_recoupment_other_depends_on_listedProvision :
+    (tax_recoupment_other true true false true false false false = false) ∧
+      tax_recoupment_other true true false true true false false = true := by constructor <;> rfl
+theorem tax_recoupment_other_depends_on_ordinary :
+    (tax_recoupment_other true true false true true false false = true) ∧
+      tax_recoupment_other true true false true true true false = false := by constructor <;> rfl
+theorem tax_recoupment_other_depends_on_outsideStatutory :
+    (tax_recoupment_other true true false true true false false = true) ∧
+      tax_recoupment_other true true false true true false true = false := by constructor <;> rfl
+theorem tax_recoupment_other_rejecting_assignment :
+    tax_recoupment_other false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. These are included kinds. The inclusive definition may cover other kinds as well.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847. -/
+def tax_recoupment_listed_kind (reimbursementRefund insuranceIndemnity recovery grantInRespect : Bool) : Bool :=
+  (reimbursementRefund || insuranceIndemnity || recovery || grantInRespect)
+theorem tax_recoupment_listed_kind_satisfying_assignment :
+    tax_recoupment_listed_kind false false false true = true := rfl
+theorem tax_recoupment_listed_kind_depends_on_reimbursementRefund :
+    (tax_recoupment_listed_kind false false false false = false) ∧
+      tax_recoupment_listed_kind true false false false = true := by constructor <;> rfl
+theorem tax_recoupment_listed_kind_depends_on_insuranceIndemnity :
+    (tax_recoupment_listed_kind false false false false = false) ∧
+      tax_recoupment_listed_kind false true false false = true := by constructor <;> rfl
+theorem tax_recoupment_listed_kind_depends_on_recovery :
+    (tax_recoupment_listed_kind false false false false = false) ∧
+      tax_recoupment_listed_kind false false true false = true := by constructor <;> rfl
+theorem tax_recoupment_listed_kind_depends_on_grantInRespect :
+    (tax_recoupment_listed_kind false false false false = false) ∧
+      tax_recoupment_listed_kind false false false true = true := by constructor <;> rfl
+theorem tax_recoupment_listed_kind_rejecting_assignment :
+    tax_recoupment_listed_kind false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Payment by another entity for you in respect of your incurred loss or outgoing is deemed received.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847. -/
+def tax_recoupment_paid_for_you (otherEntityPays forYourLoss : Bool) : Bool :=
+  (otherEntityPays && forYourLoss)
+theorem tax_recoupment_paid_for_you_satisfying_assignment :
+    tax_recoupment_paid_for_you true true = true := rfl
+theorem tax_recoupment_paid_for_you_depends_on_otherEntityPays :
+    (tax_recoupment_paid_for_you false true = false) ∧
+      tax_recoupment_paid_for_you true true = true := by constructor <;> rfl
+theorem tax_recoupment_paid_for_you_depends_on_forYourLoss :
+    (tax_recoupment_paid_for_you true false = false) ∧
+      tax_recoupment_paid_for_you true true = true := by constructor <;> rfl
+theorem tax_recoupment_paid_for_you_rejecting_assignment :
+    tax_recoupment_paid_for_you false false = false := rfl
+
+/- Reviewed on 2026-12-18. Remission of incurred general or shortfall interest charge deems the remitted amount received.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847. -/
+def tax_recoupment_remission (incurredCharge commissionerRemits : Bool) : Bool :=
+  (incurredCharge && commissionerRemits)
+theorem tax_recoupment_remission_satisfying_assignment :
+    tax_recoupment_remission true true = true := rfl
+theorem tax_recoupment_remission_depends_on_incurredCharge :
+    (tax_recoupment_remission false true = false) ∧
+      tax_recoupment_remission true true = true := by constructor <;> rfl
+theorem tax_recoupment_remission_depends_on_commissionerRemits :
+    (tax_recoupment_remission true false = false) ∧
+      tax_recoupment_remission true true = true := by constructor <;> rfl
+theorem tax_recoupment_remission_rejecting_assignment :
+    tax_recoupment_remission false false = false := rfl
+
+/- Reviewed on 2026-12-18. Amounts received for disposal of the right are deemed recoupments.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847. -/
+def tax_recoupment_disposal (disposesRecoupmentRight receivesForDisposal : Bool) : Bool :=
+  (disposesRecoupmentRight && receivesForDisposal)
+theorem tax_recoupment_disposal_satisfying_assignment :
+    tax_recoupment_disposal true true = true := rfl
+theorem tax_recoupment_disposal_depends_on_disposesRecoupmentRight :
+    (tax_recoupment_disposal false true = false) ∧
+      tax_recoupment_disposal true true = true := by constructor <;> rfl
+theorem tax_recoupment_disposal_depends_on_receivesForDisposal :
+    (tax_recoupment_disposal true false = false) ∧
+      tax_recoupment_disposal true true = true := by constructor <;> rfl
+theorem tax_recoupment_disposal_rejecting_assignment :
+    tax_recoupment_disposal false false = false := rfl
+
+/- Reviewed on 2026-12-18. An amount partly recouping a loss to an unspecified extent is allocated to the reasonable extent.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847. -/
+def tax_recoupment_reasonable_extent (received unspecifiedRecoupmentExtent : Bool) : Bool :=
+  (received && unspecifiedRecoupmentExtent)
+theorem tax_recoupment_reasonable_extent_satisfying_assignment :
+    tax_recoupment_reasonable_extent true true = true := rfl
+theorem tax_recoupment_reasonable_extent_depends_on_received :
+    (tax_recoupment_reasonable_extent false true = false) ∧
+      tax_recoupment_reasonable_extent true true = true := by constructor <;> rfl
+theorem tax_recoupment_reasonable_extent_depends_on_unspecifiedRecoupmentExtent :
+    (tax_recoupment_reasonable_extent true false = false) ∧
+      tax_recoupment_reasonable_extent true true = true := by constructor <;> rfl
+theorem tax_recoupment_reasonable_extent_rejecting_assignment :
+    tax_recoupment_reasonable_extent false false = false := rfl
+
+/- Reviewed on 2026-12-18. No part of the termination value is a recoupment of the loss on the property when a balancing adjustment is required.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / What is an assessable recoupment? / section 20-25 What is recoupment ? / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847. -/
+def tax_recoupment_termination_excluded (balancingAdjustmentRequired terminationValue : Bool) : Bool :=
+  (balancingAdjustmentRequired && terminationValue)
+theorem tax_recoupment_termination_excluded_satisfying_assignment :
+    tax_recoupment_termination_excluded true true = true := rfl
+theorem tax_recoupment_termination_excluded_depends_on_balancingAdjustmentRequired :
+    (tax_recoupment_termination_excluded false true = false) ∧
+      tax_recoupment_termination_excluded true true = true := by constructor <;> rfl
+theorem tax_recoupment_termination_excluded_depends_on_terminationValue :
+    (tax_recoupment_termination_excluded true false = false) ∧
+      tax_recoupment_termination_excluded true true = true := by constructor <;> rfl
+theorem tax_recoupment_termination_excluded_rejecting_assignment :
+    tax_recoupment_termination_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-18. The whole loss or outgoing must be deductible in the current year or deducted or deductible earlier.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-35 If the expense is deductible in a single income year / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a7e4db4e20d77eabd17d248d980b93019e13de646c16e02f5cef76670dc71f4e. -/
+def tax_recoupment_single_year (assessableRecoupment wholeDeductibleCurrent wholeDeductedOrDeductibleEarlier : Bool) : Bool :=
+  (assessableRecoupment && (wholeDeductibleCurrent || wholeDeductedOrDeductibleEarlier))
+theorem tax_recoupment_single_year_satisfying_assignment :
+    tax_recoupment_single_year true false true = true := rfl
+theorem tax_recoupment_single_year_depends_on_assessableRecoupment :
+    (tax_recoupment_single_year false false true = false) ∧
+      tax_recoupment_single_year true false true = true := by constructor <;> rfl
+theorem tax_recoupment_single_year_depends_on_wholeDeductibleCurrent :
+    (tax_recoupment_single_year true false false = false) ∧
+      tax_recoupment_single_year true true false = true := by constructor <;> rfl
+theorem tax_recoupment_single_year_depends_on_wholeDeductedOrDeductibleEarlier :
+    (tax_recoupment_single_year true false false = false) ∧
+      tax_recoupment_single_year true false true = true := by constructor <;> rfl
+theorem tax_recoupment_single_year_rejecting_assignment :
+    tax_recoupment_single_year false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For earlier receipts, include the portion that subsection (1) would include if received at the start of the current year. The hypothetical amount is supplied.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 20 — Amounts included to reverse the effect of past deductions / How much is included in your assessable income? / section 20-35 If the expense is deductible in a single income year / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a7e4db4e20d77eabd17d248d980b93019e13de646c16e02f5cef76670dc71f4e. -/
+def tax_recoupment_received_early (wholeDeductibleCurrent assessableRecoupmentReceivedEarlier includedIfReceivedAtYearStart : Bool) : Bool :=
+  (wholeDeductibleCurrent && assessableRecoupmentReceivedEarlier && includedIfReceivedAtYearStart)
+theorem tax_recoupment_received_early_satisfying_assignment :
+    tax_recoupment_received_early true true true = true := rfl
+theorem tax_recoupment_received_early_depends_on_wholeDeductibleCurrent :
+    (tax_recoupment_received_early false true true = false) ∧
+      tax_recoupment_received_early true true true = true := by constructor <;> rfl
+theorem tax_recoupment_received_early_depends_on_assessableRecoupmentReceivedEarlier :
+    (tax_recoupment_received_early true false true = false) ∧
+      tax_recoupment_received_early true true true = true := by constructor <;> rfl
+theorem tax_recoupment_received_early_depends_on_includedIfReceivedAtYearStart :
+    (tax_recoupment_received_early true true false = false) ∧
+      tax_recoupment_received_early true true true = true := by constructor <;> rfl
+theorem tax_recoupment_received_early_rejecting_assignment :
+    tax_recoupment_received_early false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -9817,5 +10054,137 @@ theorem tax_s6_5_deemed_receipt_input_assignments_are_distinct : (booleanAssignm
 theorem tax_s6_5_deemed_receipt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem tax_s6_5_deemed_receipt_truth_table_true_count : booleanTrueCount tax_s6_5_deemed_receipt_truth_table = 3 := by decide
 theorem tax_s6_5_deemed_receipt_truth_table_false_count : booleanFalseCount tax_s6_5_deemed_receipt_truth_table = 5 := by decide
+
+def tax_recoupment_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ordinary, outsideStatutory] =>
+        tax_recoupment_excluded ordinary outsideStatutory
+    | _ => false)
+theorem tax_recoupment_excluded_truth_table_row_count : tax_recoupment_excluded_truth_table.length = 4 := by simp [tax_recoupment_excluded_truth_table, booleanAssignments_length]
+theorem tax_recoupment_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_recoupment_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_recoupment_excluded_truth_table_true_count : booleanTrueCount tax_recoupment_excluded_truth_table = 3 := by decide
+theorem tax_recoupment_excluded_truth_table_false_count : booleanFalseCount tax_recoupment_excluded_truth_table = 1 := by decide
+
+def tax_recoupment_insurance_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [received, insuranceOrIndemnity, deductibleCurrent, deductibleEarlier, ordinary, outsideStatutory] =>
+        tax_recoupment_insurance received insuranceOrIndemnity deductibleCurrent deductibleEarlier ordinary outsideStatutory
+    | _ => false)
+theorem tax_recoupment_insurance_truth_table_row_count : tax_recoupment_insurance_truth_table.length = 64 := by simp [tax_recoupment_insurance_truth_table, booleanAssignments_length]
+theorem tax_recoupment_insurance_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem tax_recoupment_insurance_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem tax_recoupment_insurance_truth_table_true_count : booleanTrueCount tax_recoupment_insurance_truth_table = 3 := by decide
+theorem tax_recoupment_insurance_truth_table_false_count : booleanFalseCount tax_recoupment_insurance_truth_table = 61 := by decide
+
+def tax_recoupment_other_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [received, otherThanInsuranceOrIndemnity, deductibleCurrent, deductibleEarlier, listedProvision, ordinary, outsideStatutory] =>
+        tax_recoupment_other received otherThanInsuranceOrIndemnity deductibleCurrent deductibleEarlier listedProvision ordinary outsideStatutory
+    | _ => false)
+theorem tax_recoupment_other_truth_table_row_count : tax_recoupment_other_truth_table.length = 128 := by simp [tax_recoupment_other_truth_table, booleanAssignments_length]
+theorem tax_recoupment_other_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem tax_recoupment_other_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem tax_recoupment_other_truth_table_true_count : booleanTrueCount tax_recoupment_other_truth_table = 3 := by decide
+theorem tax_recoupment_other_truth_table_false_count : booleanFalseCount tax_recoupment_other_truth_table = 125 := by decide
+
+def tax_recoupment_listed_kind_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reimbursementRefund, insuranceIndemnity, recovery, grantInRespect] =>
+        tax_recoupment_listed_kind reimbursementRefund insuranceIndemnity recovery grantInRespect
+    | _ => false)
+theorem tax_recoupment_listed_kind_truth_table_row_count : tax_recoupment_listed_kind_truth_table.length = 16 := by simp [tax_recoupment_listed_kind_truth_table, booleanAssignments_length]
+theorem tax_recoupment_listed_kind_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_recoupment_listed_kind_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_recoupment_listed_kind_truth_table_true_count : booleanTrueCount tax_recoupment_listed_kind_truth_table = 15 := by decide
+theorem tax_recoupment_listed_kind_truth_table_false_count : booleanFalseCount tax_recoupment_listed_kind_truth_table = 1 := by decide
+
+def tax_recoupment_paid_for_you_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherEntityPays, forYourLoss] =>
+        tax_recoupment_paid_for_you otherEntityPays forYourLoss
+    | _ => false)
+theorem tax_recoupment_paid_for_you_truth_table_row_count : tax_recoupment_paid_for_you_truth_table.length = 4 := by simp [tax_recoupment_paid_for_you_truth_table, booleanAssignments_length]
+theorem tax_recoupment_paid_for_you_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_recoupment_paid_for_you_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_recoupment_paid_for_you_truth_table_true_count : booleanTrueCount tax_recoupment_paid_for_you_truth_table = 1 := by decide
+theorem tax_recoupment_paid_for_you_truth_table_false_count : booleanFalseCount tax_recoupment_paid_for_you_truth_table = 3 := by decide
+
+def tax_recoupment_remission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [incurredCharge, commissionerRemits] =>
+        tax_recoupment_remission incurredCharge commissionerRemits
+    | _ => false)
+theorem tax_recoupment_remission_truth_table_row_count : tax_recoupment_remission_truth_table.length = 4 := by simp [tax_recoupment_remission_truth_table, booleanAssignments_length]
+theorem tax_recoupment_remission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_recoupment_remission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_recoupment_remission_truth_table_true_count : booleanTrueCount tax_recoupment_remission_truth_table = 1 := by decide
+theorem tax_recoupment_remission_truth_table_false_count : booleanFalseCount tax_recoupment_remission_truth_table = 3 := by decide
+
+def tax_recoupment_disposal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [disposesRecoupmentRight, receivesForDisposal] =>
+        tax_recoupment_disposal disposesRecoupmentRight receivesForDisposal
+    | _ => false)
+theorem tax_recoupment_disposal_truth_table_row_count : tax_recoupment_disposal_truth_table.length = 4 := by simp [tax_recoupment_disposal_truth_table, booleanAssignments_length]
+theorem tax_recoupment_disposal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_recoupment_disposal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_recoupment_disposal_truth_table_true_count : booleanTrueCount tax_recoupment_disposal_truth_table = 1 := by decide
+theorem tax_recoupment_disposal_truth_table_false_count : booleanFalseCount tax_recoupment_disposal_truth_table = 3 := by decide
+
+def tax_recoupment_reasonable_extent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [received, unspecifiedRecoupmentExtent] =>
+        tax_recoupment_reasonable_extent received unspecifiedRecoupmentExtent
+    | _ => false)
+theorem tax_recoupment_reasonable_extent_truth_table_row_count : tax_recoupment_reasonable_extent_truth_table.length = 4 := by simp [tax_recoupment_reasonable_extent_truth_table, booleanAssignments_length]
+theorem tax_recoupment_reasonable_extent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_recoupment_reasonable_extent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_recoupment_reasonable_extent_truth_table_true_count : booleanTrueCount tax_recoupment_reasonable_extent_truth_table = 1 := by decide
+theorem tax_recoupment_reasonable_extent_truth_table_false_count : booleanFalseCount tax_recoupment_reasonable_extent_truth_table = 3 := by decide
+
+def tax_recoupment_termination_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [balancingAdjustmentRequired, terminationValue] =>
+        tax_recoupment_termination_excluded balancingAdjustmentRequired terminationValue
+    | _ => false)
+theorem tax_recoupment_termination_excluded_truth_table_row_count : tax_recoupment_termination_excluded_truth_table.length = 4 := by simp [tax_recoupment_termination_excluded_truth_table, booleanAssignments_length]
+theorem tax_recoupment_termination_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_recoupment_termination_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_recoupment_termination_excluded_truth_table_true_count : booleanTrueCount tax_recoupment_termination_excluded_truth_table = 1 := by decide
+theorem tax_recoupment_termination_excluded_truth_table_false_count : booleanFalseCount tax_recoupment_termination_excluded_truth_table = 3 := by decide
+
+def tax_recoupment_single_year_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [assessableRecoupment, wholeDeductibleCurrent, wholeDeductedOrDeductibleEarlier] =>
+        tax_recoupment_single_year assessableRecoupment wholeDeductibleCurrent wholeDeductedOrDeductibleEarlier
+    | _ => false)
+theorem tax_recoupment_single_year_truth_table_row_count : tax_recoupment_single_year_truth_table.length = 8 := by simp [tax_recoupment_single_year_truth_table, booleanAssignments_length]
+theorem tax_recoupment_single_year_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_recoupment_single_year_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_recoupment_single_year_truth_table_true_count : booleanTrueCount tax_recoupment_single_year_truth_table = 3 := by decide
+theorem tax_recoupment_single_year_truth_table_false_count : booleanFalseCount tax_recoupment_single_year_truth_table = 5 := by decide
+
+def tax_recoupment_received_early_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [wholeDeductibleCurrent, assessableRecoupmentReceivedEarlier, includedIfReceivedAtYearStart] =>
+        tax_recoupment_received_early wholeDeductibleCurrent assessableRecoupmentReceivedEarlier includedIfReceivedAtYearStart
+    | _ => false)
+theorem tax_recoupment_received_early_truth_table_row_count : tax_recoupment_received_early_truth_table.length = 8 := by simp [tax_recoupment_received_early_truth_table, booleanAssignments_length]
+theorem tax_recoupment_received_early_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_recoupment_received_early_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_recoupment_received_early_truth_table_true_count : booleanTrueCount tax_recoupment_received_early_truth_table = 1 := by decide
+theorem tax_recoupment_received_early_truth_table_false_count : booleanFalseCount tax_recoupment_received_early_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -21060,6 +21060,84 @@
               "sha256": "cb6308da28e55938ff545a50859f2f734d3ce72d38a25be229b18826c16f3a13"
             }
           }
+        },
+        "20-20": {
+          "provision_key": "v3:32122e4e3f6670b8f0b2fa2028bb2af346abec3d4ccf2842ca0a1938a0842c32",
+          "text_sha256": "8e73ef90beedd922dea9b1851e084da99341ef58a78edc001959d2ff0527384b",
+          "passages": {
+            "20-20(1)": {
+              "start": 41,
+              "end": 230,
+              "sha256": "e9bcded61f2f1fb015ef88d97712c309e1e613544dc4da6cf0503560a1947b1b"
+            },
+            "20-20(2)": {
+              "start": 231,
+              "end": 606,
+              "sha256": "635ae6e9f99d1e684b7e5e45a69baa5abf15fdb09170c4e82ff7ab6e880b0c34"
+            },
+            "20-20(3)": {
+              "start": 607,
+              "end": 976,
+              "sha256": "d71612f623fc1ea2929a719f06e5187cf5bcede9277cf707a026b07e6df3b25f"
+            }
+          }
+        },
+        "20-25": {
+          "provision_key": "v3:ae620fd0a89a393c29dd15f6f4b89fa2ed9387878c5a7c4b868a94677259055c",
+          "text_sha256": "1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847",
+          "passages": {
+            "20-25(1)": {
+              "start": 37,
+              "end": 259,
+              "sha256": "b0df9dbe99b783de739e0a1fd3dfbc8ade8d705fc4b72da4ca07a5bd7585a698"
+            },
+            "20-25(2)": {
+              "start": 260,
+              "end": 497,
+              "sha256": "b48e2c7fb636c2ad1002a7a6c1929c61fa003a66252333cf3a1edd59f8622139"
+            },
+            "20-25(2A)": {
+              "start": 498,
+              "end": 796,
+              "sha256": "2f2e9ed8fea1dd51dbe53b463ad02a4d78b60aa27fe17432733f342949df5f98"
+            },
+            "20-25(3)": {
+              "start": 797,
+              "end": 1109,
+              "sha256": "cbc64e712e410f921b3b4fc227634be00a4386ce362a39313cad03dc9330e191"
+            },
+            "20-25(4)": {
+              "start": 1110,
+              "end": 1338,
+              "sha256": "640652abcf6511f82b2752744c4cc85209f2920164d5c6c851a5be26107492fb"
+            },
+            "20-25(5)": {
+              "start": 1339,
+              "end": 1670,
+              "sha256": "d7257855fd9df947c797bb1d78c2ba119fb36a03d8cda759e841e1e2b6c90c32"
+            }
+          }
+        },
+        "20-35": {
+          "provision_key": "v3:33e7a67497dc5b93c40bcb4ab370b3052c79f8cb6b7d065b15637be2bcdd825a",
+          "text_sha256": "a7e4db4e20d77eabd17d248d980b93019e13de646c16e02f5cef76670dc71f4e",
+          "passages": {
+            "20-35(1)": {
+              "start": 61,
+              "end": 809,
+              "sha256": "eafbf7b08bbc486a1cdaeb780a2eb658bbe27aabb6e9fd0282790e73e9acf0f3"
+            },
+            "20-35(2)": {
+              "start": 810,
+              "end": 1061,
+              "sha256": "3a81eac4affcb5bd01295ebdcc3a1ebfb82f07a4835ab75a2348abb1bca7a25b"
+            },
+            "20-35(3)": {
+              "start": 1062,
+              "end": 1435,
+              "sha256": "43d7c5e967c42a0b83ec81c85685c95e191b62d946a3fa38291309b66ee0f5c3"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -22020,6 +22098,41 @@
         ],
         "income_tax_assessment_act_1997_section_8_10_no_double_deduction_scope": [
           "8-10"
+        ],
+        "tax_recoupment_excluded": [
+          "20-20(1)"
+        ],
+        "tax_recoupment_insurance": [
+          "20-20(1)",
+          "20-20(2)"
+        ],
+        "tax_recoupment_other": [
+          "20-20(1)",
+          "20-20(3)"
+        ],
+        "tax_recoupment_listed_kind": [
+          "20-25(1)"
+        ],
+        "tax_recoupment_paid_for_you": [
+          "20-25(2)"
+        ],
+        "tax_recoupment_remission": [
+          "20-25(2A)"
+        ],
+        "tax_recoupment_disposal": [
+          "20-25(3)"
+        ],
+        "tax_recoupment_reasonable_extent": [
+          "20-25(4)"
+        ],
+        "tax_recoupment_termination_excluded": [
+          "20-25(5)"
+        ],
+        "tax_recoupment_single_year": [
+          "20-35(1)"
+        ],
+        "tax_recoupment_received_early": [
+          "20-35(3)"
         ]
       }
     },

@@ -43,6 +43,8 @@ jobs:
           python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/income_tax_6_10_6_15.json --check-metadata
           python3 tools/check_review_spec_links.py data/review_specs/tax_income_6_5.json
           python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/income_tax_8_1_8_10.json --check-metadata
+      - name: Check income tax recoupment passage links
+        run: python3 tools/check_review_spec_links.py data/review_specs/tax_recoupment_20_*.json
       - name: Check corporate duty passage links
         run: python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/corporations_duties_181_183.json --check-metadata
       - name: Check industrial action source links

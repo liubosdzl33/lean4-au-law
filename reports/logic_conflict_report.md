@@ -4337,3 +4337,16 @@ No contradiction was found in these encoded properties. The choice of the
 most appropriate provision, factual nexus and apportionment remain external
 findings. The local draft omitted conditions from section 8-1, illustrating
 why draft validity alone cannot establish a correct interpretation.
+
+## Income tax recoupments
+
+The [recoupment model](../docs/TAX_RECOUPMENTS.md) checks that ordinary
+income and outside-subdivision statutory income exclude a recoupment,
+that the insurance route does not require a listed deduction provision,
+and that the other route does. The ceiling proof bounds total inclusions
+by the loss when prior inclusions are within that loss.
+
+No conflict appears in these encoded conditions. The local draft incorrectly
+suggested insurance was an exclusion. The source provides an insurance route.
+The model leaves listing, factual classification, reasonable apportionment,
+balancing adjustments and other timing rules for further work.

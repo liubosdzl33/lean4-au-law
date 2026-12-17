@@ -1,0 +1,156 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "20-20",
+  "provision_key": "v3:32122e4e3f6670b8f0b2fa2028bb2af346abec3d4ccf2842ca0a1938a0842c32",
+  "provision_sha256": "8e73ef90beedd922dea9b1851e084da99341ef58a78edc001959d2ff0527384b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "20-20(1)": {
+      "start": 41,
+      "end": 230,
+      "sha256": "e9bcded61f2f1fb015ef88d97712c309e1e613544dc4da6cf0503560a1947b1b"
+    },
+    "20-20(2)": {
+      "start": 231,
+      "end": 606,
+      "sha256": "635ae6e9f99d1e684b7e5e45a69baa5abf15fdb09170c4e82ff7ab6e880b0c34"
+    },
+    "20-20(3)": {
+      "start": 607,
+      "end": 976,
+      "sha256": "d71612f623fc1ea2929a719f06e5187cf5bcede9277cf707a026b07e6df3b25f"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_recoupment_excluded",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "ordinary",
+        "outsideStatutory"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "var": "outsideStatutory"
+          }
+        ]
+      },
+      "review_note": "A portion that is ordinary income or statutory income outside this subdivision is excluded.",
+      "passage_ids": [
+        "20-20(1)"
+      ]
+    },
+    {
+      "id": "tax_recoupment_insurance",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "received",
+        "insuranceOrIndemnity",
+        "deductibleCurrent",
+        "deductibleEarlier",
+        "ordinary",
+        "outsideStatutory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "insuranceOrIndemnity"
+          },
+          {
+            "or": [
+              {
+                "var": "deductibleCurrent"
+              },
+              {
+                "var": "deductibleEarlier"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "ordinary"
+                },
+                {
+                  "var": "outsideStatutory"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Insurance or indemnity requires a current or earlier deduction basis under any provision, subject to subsection (1).",
+      "passage_ids": [
+        "20-20(1)",
+        "20-20(2)"
+      ]
+    },
+    {
+      "id": "tax_recoupment_other",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "received",
+        "otherThanInsuranceOrIndemnity",
+        "deductibleCurrent",
+        "deductibleEarlier",
+        "listedProvision",
+        "ordinary",
+        "outsideStatutory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "otherThanInsuranceOrIndemnity"
+          },
+          {
+            "or": [
+              {
+                "var": "deductibleCurrent"
+              },
+              {
+                "var": "deductibleEarlier"
+              }
+            ]
+          },
+          {
+            "var": "listedProvision"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "ordinary"
+                },
+                {
+                  "var": "outsideStatutory"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Other recoupment requires a current or earlier deduction under a listed provision, subject to subsection (1).",
+      "passage_ids": [
+        "20-20(1)",
+        "20-20(3)"
+      ]
+    }
+  ]
+}

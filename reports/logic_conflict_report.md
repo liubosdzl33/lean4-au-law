@@ -4866,3 +4866,15 @@ test acceptance, same-loss limits, distinct non-party binding routes,
 standard form requirements and the preventive-order duration limit.
 An affected person can be bound under section 243B without accepting redress
 under section 241. This is an intended interaction.
+
+## Income tax loss utilisation
+
+The [Division 36 model](../docs/TAX_DIVISION_36.md) connects selected loss
+allocation, bankruptcy, payment and franking rules. Eight configured checks
+exercise their interactions. A bankruptcy restriction and a later qualifying
+payment can coexist because the payment rules provide a separate deduction
+route. Corporate choice and non-corporate allocation use distinct scope gates.
+The checks do not establish a contradiction in the legislation.
+
+The [draft comparisons](tax_div36_bindings.json) identify eleven differing
+encodings under the supplied mappings. These require review before use.

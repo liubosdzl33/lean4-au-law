@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:37:36.751273+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-40",
+  "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy",
+  "extractor_version": 5,
+  "provision_sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13",
+  "focus": "2",
+  "focus_span": {
+    "start": 495,
+    "end": 1012,
+    "sha256": "37c6ed8eff140169de6727164575e60268f6fd69d09ffd4b1f928972408c253b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the film debt payment conditions.",
+  "usage": {
+    "elapsed_ms": 3845.15,
+    "prompt_sha256": "732b9614d909a0a41cee2b976aaa936716288bdfb26609ed9895fa4a9d76bdbc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 455,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 273,
+    "load_duration_ns": 134698049
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3845.15,
+        "prompt_sha256": "732b9614d909a0a41cee2b976aaa936716288bdfb26609ed9895fa4a9d76bdbc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 455,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 273,
+        "load_duration_ns": 134698049
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "film_debt_payment_eligibility",
+    "meaning": "true means the amount paid for the debt is eligible for deduction under the conditions stated.",
+    "inputs": [
+      "amount_paid",
+      "debt_incurred_earlier",
+      "debt_incurred_in_course_of_film_income",
+      "film_loss_incurred",
+      "debt_taken_into_account_in_film_loss"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "amount_paid",
+          "value": true
+        },
+        {
+          "input": "debt_incurred_earlier",
+          "value": true
+        },
+        {
+          "input": "debt_incurred_in_course_of_film_income",
+          "value": true
+        },
+        {
+          "input": "film_loss_incurred",
+          "value": true
+        },
+        {
+          "input": "debt_taken_into_account_in_film_loss",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "the Commissioner's satisfaction is not modeled",
+      "the extent of the deduction is not quantified in the gate",
+      "the definition of * assessable film income is not included",
+      "the definition of * exempt film income is not included"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "amount_paid"
+      },
+      {
+        "var": "debt_incurred_earlier"
+      },
+      {
+        "var": "debt_incurred_in_course_of_film_income"
+      },
+      {
+        "var": "film_loss_incurred"
+      },
+      {
+        "var": "debt_taken_into_account_in_film_loss"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 495,
+    "end": 1011,
+    "sha256": "8ee4e97e019310c89fb2692e3c1d203f4505ca8809927d8ab233eab9eafa0ad6"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

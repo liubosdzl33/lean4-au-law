@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:35:22.081340+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-17",
+  "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities",
+  "extractor_version": 5,
+  "provision_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+  "focus": "2",
+  "focus_span": {
+    "start": 530,
+    "end": 821,
+    "sha256": "8e9a855d7f8c5fafb96cf7029f5fb380e56f4d90719911cfa395ec94968f1e21"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the corporate choice from assessable surplus.",
+  "usage": {
+    "elapsed_ms": 2497.79,
+    "prompt_sha256": "82ddcaa27119f3f8f8b787951b62425c9404659e96e7263642a6271385f2e103",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 401,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 175,
+    "load_duration_ns": 130797044
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2497.79,
+        "prompt_sha256": "82ddcaa27119f3f8f8b787951b62425c9404659e96e7263642a6271385f2e103",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 401,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 130797044
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corporate_choice_from_assessable_surplus",
+    "meaning": "true means the entity may choose to deduct a portion of the tax loss from assessable surplus",
+    "inputs": [
+      "total_assessable_income_exceeds_deductions",
+      "net_exempt_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "total_assessable_income_exceeds_deductions",
+          "value": true
+        },
+        {
+          "input": "net_exempt_income",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the choice is not constrained by the presence of net exempt income",
+      "the entity may choose a nil amount",
+      "the condition does not account for other types of income or deductions"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "total_assessable_income_exceeds_deductions"
+      },
+      {
+        "not": {
+          "var": "net_exempt_income"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 530,
+    "end": 784,
+    "sha256": "6e8b810a8cd599f0170c39a22b187c3fe458f214aba92d6e7beb0c3926fed2bb"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

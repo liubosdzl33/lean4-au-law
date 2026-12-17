@@ -1,0 +1,75 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "36-45",
+  "provision_key": "v3:cf43fe822518f9eaf5029bee0b3cef94d8df6a6e3c2fab4d7a4cb92967455b7c",
+  "provision_sha256": "7f8a2defbf4f181232ab8581aeeb870b086324fe6f394a6f6332f7b586b46e7f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "36-45": {
+      "start": 0,
+      "end": 1213,
+      "sha256": "7f8a2defbf4f181232ab8581aeeb870b086324fe6f394a6f6332f7b586b46e7f"
+    },
+    "36-45(1)": {
+      "start": 66,
+      "end": 642,
+      "sha256": "f3cca0088290bfdabe31182858b9e1bdcc590829252250c01e3d534e2f979410"
+    },
+    "36-45(2)": {
+      "start": 643,
+      "end": 1213,
+      "sha256": "f18e37ccc20fd58e3b4f585c2086d3efdfda2a375b938ef45623a8cc339c1def"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_div36_36_45_general_cap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "paymentsUnder40_1",
+        "sameLossYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paymentsUnder40_1"
+          },
+          {
+            "var": "sameLossYear"
+          }
+        ]
+      },
+      "review_note": "Total deductions for the loss year are limited by the tax loss less prior payment deductions, prior utilisation and otherwise deductible net exempt income.",
+      "passage_ids": [
+        "36-45(1)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_45_film_cap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "paymentsUnder40_2",
+        "sameLossYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paymentsUnder40_2"
+          },
+          {
+            "var": "sameLossYear"
+          }
+        ]
+      },
+      "review_note": "The film cap subtracts prior payment deductions, prior film deductions and otherwise deductible net exempt film income.",
+      "passage_ids": [
+        "36-45(2)"
+      ]
+    }
+  ]
+}

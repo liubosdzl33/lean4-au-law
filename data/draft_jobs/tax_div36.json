@@ -1,0 +1,158 @@
+{
+  "jobs": [
+    {
+      "name": "tax-div36-15-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "focus": "2",
+      "task": "Identify the deduction from assessable surplus without net exempt income."
+    },
+    {
+      "name": "tax-div36-15-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "focus": "3",
+      "task": "Identify the order of deduction when there is net exempt income and assessable surplus."
+    },
+    {
+      "name": "tax-div36-15-4",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "focus": "4",
+      "task": "Identify the net exempt income adjustment for a deficit."
+    },
+    {
+      "name": "tax-div36-17-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "2",
+      "task": "Identify the corporate choice from assessable surplus."
+    },
+    {
+      "name": "tax-div36-17-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "3",
+      "task": "Identify mandatory exempt deduction and elective surplus deduction."
+    },
+    {
+      "name": "tax-div36-17-4",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "4",
+      "task": "Identify mandatory deduction after the assessable deficit."
+    },
+    {
+      "name": "tax-div36-17-5",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "5",
+      "task": "Identify the excess franking offset limits on the choice."
+    },
+    {
+      "name": "tax-div36-17-6",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "6",
+      "task": "Identify the return statement requirement."
+    },
+    {
+      "name": "tax-div36-17-10",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "10",
+      "task": "Identify the recalculation trigger after lodgment."
+    },
+    {
+      "name": "tax-div36-17-11",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "11",
+      "task": "Identify the newly available choice by written notice."
+    },
+    {
+      "name": "tax-div36-17-12",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "12",
+      "task": "Identify changing a previous choice by written notice."
+    },
+    {
+      "name": "tax-div36-20-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+      "focus": "1",
+      "task": "Identify the resident net exempt income calculation."
+    },
+    {
+      "name": "tax-div36-20-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+      "focus": "2",
+      "task": "Identify foreign resident net exempt income sources and deductions."
+    },
+    {
+      "name": "tax-div36-35-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:f9133c0973aa6fa09ca59534095b665908d7b34e3df07c53c8785b1ecc001043",
+      "focus": "1",
+      "task": "Identify the pre-bankruptcy and release loss bar."
+    },
+    {
+      "name": "tax-div36-35-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:f9133c0973aa6fa09ca59534095b665908d7b34e3df07c53c8785b1ecc001043",
+      "focus": "2",
+      "task": "Identify the annulled bankruptcy rule."
+    },
+    {
+      "name": "tax-div36-40-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+      "focus": "1",
+      "task": "Identify payment deduction conditions and the Commissioner limit."
+    },
+    {
+      "name": "tax-div36-40-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+      "focus": "2",
+      "task": "Identify the film debt payment conditions."
+    },
+    {
+      "name": "tax-div36-40-4",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+      "focus": "4",
+      "task": "Identify the film component calculation."
+    },
+    {
+      "name": "tax-div36-45-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:cf43fe822518f9eaf5029bee0b3cef94d8df6a6e3c2fab4d7a4cb92967455b7c",
+      "focus": "1",
+      "task": "Identify the aggregate limit on general payments."
+    },
+    {
+      "name": "tax-div36-45-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:cf43fe822518f9eaf5029bee0b3cef94d8df6a6e3c2fab4d7a4cb92967455b7c",
+      "focus": "2",
+      "task": "Identify the aggregate limit on film payments."
+    },
+    {
+      "name": "tax-div36-55-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:19f479ce403395a5dfe40b3b5ec848ead03bb6d9851614d27215be2fd4aced04",
+      "focus": "1",
+      "task": "Identify excess franking offsets using the counterfactual tax."
+    },
+    {
+      "name": "tax-div36-55-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:19f479ce403395a5dfe40b3b5ec848ead03bb6d9851614d27215be2fd4aced04",
+      "focus": "2",
+      "task": "Identify the conversion method and positive amount condition."
+    }
+  ]
+}

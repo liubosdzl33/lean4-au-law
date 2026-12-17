@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:41:37.061261+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-20",
+  "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-20 Net exempt income",
+  "extractor_version": 5,
+  "provision_sha256": "80d7e4439c155a05c2ebe9b39b92d23afda62743938a9fff36eed8cacdf02216",
+  "focus": "2",
+  "focus_span": {
+    "start": 356,
+    "end": 912,
+    "sha256": "31b57f555cca592e39df2659cad00742f351791217bf4bac7fc879f788fa741e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify which exempt income is included for a foreign resident.",
+  "usage": {
+    "elapsed_ms": 2171.83,
+    "prompt_sha256": "a89bb4b1bbc1bd2090eb393174d07656ac178524f9b74a7b3633d8d2c307e9cd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 482,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 191,
+    "load_duration_ns": 132353386
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2171.83,
+        "prompt_sha256": "a89bb4b1bbc1bd2090eb393174d07656ac178524f9b74a7b3633d8d2c307e9cd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 482,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 191,
+        "load_duration_ns": 132353386
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_foreign_resident_and_has_exempt_income",
+    "meaning": "true means the taxpayer is a foreign resident and has exempt income covered by subsection (a) or (b)",
+    "inputs": [
+      "is_foreign_resident",
+      "has_exempt_income_from_australia_sources",
+      "has_exempt_income_under_26ag"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_foreign_resident",
+          "value": true
+        },
+        {
+          "input": "has_exempt_income_from_australia_sources",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "is_foreign_resident",
+          "value": true
+        },
+        {
+          "input": "has_exempt_income_under_26ag",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "exempt_income_covered_by_a_or_b is not modeled",
+      "losses_and_outgoings_and_taxes_payable_are_not_part_of_this_gate"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "is_foreign_resident"
+          },
+          {
+            "var": "has_exempt_income_from_australia_sources"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "is_foreign_resident"
+          },
+          {
+            "var": "has_exempt_income_under_26ag"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 356,
+    "end": 671,
+    "sha256": "5f79cef03701e97c5e1fda6b6a3d551c9b3afb134bb8d33aacfdc5dfe8a05024"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

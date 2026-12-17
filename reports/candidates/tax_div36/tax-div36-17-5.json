@@ -1,0 +1,140 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:36:01.324417+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-17",
+  "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities",
+  "extractor_version": 5,
+  "provision_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+  "focus": "5",
+  "focus_span": {
+    "start": 2070,
+    "end": 5297,
+    "sha256": "800ec7f01b00d35f1cb961f9252afb1209b22663bb354663d512f62b69ea3d28"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the excess franking offset limits on the choice.",
+  "usage": {
+    "elapsed_ms": 3865.04,
+    "prompt_sha256": "054f361049206043da1bec6435f9c4233e60d28e9b5523e0fafa1bf9d67238da",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1229,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 268,
+    "load_duration_ns": 130216891
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3865.04,
+        "prompt_sha256": "054f361049206043da1bec6435f9c4233e60d28e9b5523e0fafa1bf9d67238da",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1229,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 268,
+        "load_duration_ns": 130216891
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excess_franking_offset_limit",
+    "meaning": "true means the entity must choose a nil amount if, disregarding the tax loss and other tax losses of the entity, the entity would have an amount of excess franking offsets for that year",
+    "inputs": [
+      "tax_loss_disregarded",
+      "excess_franking_offsets_exist",
+      "choice_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "tax_loss_disregarded",
+          "value": true
+        },
+        {
+          "input": "excess_franking_offsets_exist",
+          "value": true
+        },
+        {
+          "input": "choice_made",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "tax_loss_disregarded",
+          "value": false
+        },
+        {
+          "input": "excess_franking_offsets_exist",
+          "value": false
+        },
+        {
+          "input": "choice_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the exact calculation of excess franking offsets",
+      "does not model the interaction with other tax losses",
+      "does not model the specific conditions under which a choice is available or changed"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "tax_loss_disregarded"
+          },
+          {
+            "var": "excess_franking_offsets_exist"
+          },
+          {
+            "not": {
+              "var": "choice_made"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "tax_loss_disregarded"
+            }
+          },
+          {
+            "not": {
+              "var": "excess_franking_offsets_exist"
+            }
+          },
+          {
+            "var": "choice_made"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2070,
+    "end": 2654,
+    "sha256": "1be3939bebe485a55187aaceaa87f788762f6f2828df894fd9f2ab8b7a2f60ed"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 2,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

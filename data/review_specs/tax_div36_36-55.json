@@ -1,0 +1,104 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "36-55",
+  "provision_key": "v3:19f479ce403395a5dfe40b3b5ec848ead03bb6d9851614d27215be2fd4aced04",
+  "provision_sha256": "76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "36-55": {
+      "start": 0,
+      "end": 3263,
+      "sha256": "76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68"
+    },
+    "36-55(1)": {
+      "start": 81,
+      "end": 1549,
+      "sha256": "375a0230ad87ca0e4d6849d1353825b1e2b5791014a55e69d335ca17adfe9c0f"
+    },
+    "36-55(2)": {
+      "start": 1550,
+      "end": 3263,
+      "sha256": "1b4e7042dac1d06c17f634bd84b2e22d7ec644025ae62cba87d572fd2ed512a3"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_div36_36_55_excess",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "corporateAtAnyTime",
+        "eligibleOffsetsExceedCounterfactualTax"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateAtAnyTime"
+          },
+          {
+            "var": "eligibleOffsetsExceedCounterfactualTax"
+          }
+        ]
+      },
+      "review_note": "Excess franking offsets arise when the eligible offsets exceed the specified counterfactual income tax.",
+      "passage_ids": [
+        "36-55(1)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_55_conversion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hasExcessFranking",
+        "methodPositive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasExcessFranking"
+          },
+          {
+            "var": "methodPositive"
+          }
+        ]
+      },
+      "review_note": "A positive method result replaces the otherwise calculated tax loss and may create a loss year.",
+      "passage_ids": [
+        "36-55(2)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_55_loss_year",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hasExcessFranking",
+        "methodPositive",
+        "otherwiseLossYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasExcessFranking"
+          },
+          {
+            "var": "methodPositive"
+          },
+          {
+            "not": {
+              "var": "otherwiseLossYear"
+            }
+          }
+        ]
+      },
+      "review_note": "The positive conversion can make the year a loss year if it would not otherwise be one.",
+      "passage_ids": [
+        "36-55(2)"
+      ]
+    }
+  ]
+}

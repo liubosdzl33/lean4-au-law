@@ -1,0 +1,121 @@
+{
+  "updated_at_utc": "2026-12-17T21:38:34.561766+00:00",
+  "jobs_sha256": "90f302512fb7a202538681a6762e548fa05a9d23197b905e65d10afc3d7bff8f",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-div36-15-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1d944a271a7825ec9a9666bb26a38be5e002b39d56310d99d9836a24e2f1d445"
+    },
+    {
+      "name": "tax-div36-15-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "140ee0faad55e6aea7919f6c411467b29163d3c8e11349d95dd66ff77fe46639"
+    },
+    {
+      "name": "tax-div36-15-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "29b8d0a6dd802c548cf019de3b508a40fb98489a88a4672be9c98c20f5167ca4"
+    },
+    {
+      "name": "tax-div36-17-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "12d16469410616c078c0c736509955fca5d16cbd042448406fcd41b1db6f046d"
+    },
+    {
+      "name": "tax-div36-17-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/tax_div36/tax-div36-17-3.tax_div36_checkpoint.90f302512fb7.failure.json",
+      "failure_report_sha256": "53adc1a58e9ba7c683bd3119bc14b899cb5d26bab94168ca9522fdb72f82ed15"
+    },
+    {
+      "name": "tax-div36-17-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "46a0a02b1caf09249868fae6c9862ff4342eaec9398d31b7459484b5cb9a447d"
+    },
+    {
+      "name": "tax-div36-17-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4c600cc77eb59375582217de41ca8d93867e4dce10ef14983761846422844a52"
+    },
+    {
+      "name": "tax-div36-17-6",
+      "status": "failed",
+      "error": "draft generation failed: lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 354, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 107, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 74, in focused_span\n    raise ValueError(f\"subsection {focus} is not unique\")\nValueError: subsection 6 is not unique\n"
+    },
+    {
+      "name": "tax-div36-17-10",
+      "status": "failed",
+      "error": "draft generation failed: ean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 354, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 107, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 74, in focused_span\n    raise ValueError(f\"subsection {focus} is not unique\")\nValueError: subsection 10 is not unique\n"
+    },
+    {
+      "name": "tax-div36-17-11",
+      "status": "failed",
+      "error": "draft generation failed: ean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 354, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 107, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 74, in focused_span\n    raise ValueError(f\"subsection {focus} is not unique\")\nValueError: subsection 11 is not unique\n"
+    },
+    {
+      "name": "tax-div36-17-12",
+      "status": "failed",
+      "error": "draft generation failed: ean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 354, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 107, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 74, in focused_span\n    raise ValueError(f\"subsection {focus} is not unique\")\nValueError: subsection 12 is not unique\n"
+    },
+    {
+      "name": "tax-div36-20-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5b5973d42b7cdb8ffb77ff8fe1f94d4fde3d1e93e88927f73425f17b6d102535"
+    },
+    {
+      "name": "tax-div36-20-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: formula must reference every declared input; unused inputs: ['losses_and_outgoings_excluding_capital', 'taxes_paid_outside_australia_on_26ag_income']\n",
+      "failure_report": "reports/candidates/tax_div36/tax-div36-20-2.tax_div36_checkpoint.90f302512fb7.failure.json",
+      "failure_report_sha256": "0876997b6d8ab6659d293fa3ea42dbaafd69ed5b722b8ffb19d13dc5786fffd8"
+    },
+    {
+      "name": "tax-div36-35-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "79332f393b08cd822b63c02e60135905a321ec5b3df9b7814775ffa0ceedcd34"
+    },
+    {
+      "name": "tax-div36-35-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ec9591d2fabfcb086225d2a5549edfa8dda98059749ff7177e3748c93f809a0e"
+    },
+    {
+      "name": "tax-div36-40-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "269d2a5ea055578dde4cfb7134d9df0f660bb571a81d4fb6d892b430f0fcedfb"
+    },
+    {
+      "name": "tax-div36-40-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4f42a18c2d564ae16d0da1da806b115916908dfcdf7b68ff2b714c0f2d44ddff"
+    },
+    {
+      "name": "tax-div36-40-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a05cfbe78f72d852d6f2a8eb85a0503b7ec0f3e10f79afdde0d7681919d4b9b9"
+    },
+    {
+      "name": "tax-div36-45-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f4233bd2566caf81415a5bf91268617e29628f1665fc33ee16d5440ab38e9671"
+    },
+    {
+      "name": "tax-div36-45-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e7fcb1b62717010d2c97f4704f783ddfc34f6f84d893f64b7b04c30e44ebfa42"
+    },
+    {
+      "name": "tax-div36-55-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "882342e126c9b105e195cd24630e324bae9f4f11b9fea2f408fe4fded257356e"
+    },
+    {
+      "name": "tax-div36-55-2",
+      "status": "failed",
+      "error": "draft generation failed: lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 354, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 107, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 74, in focused_span\n    raise ValueError(f\"subsection {focus} is not unique\")\nValueError: subsection 2 is not unique\n"
+    }
+  ]
+}

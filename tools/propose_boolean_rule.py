@@ -70,11 +70,21 @@ def focused_span(text: str, focus: str) -> tuple[int, int]:
     headings = [m for m in re.finditer(r"^\(([0-9]+[A-Z]*)\) ", text, re.MULTILINE)
                 if examples is None or m.start() < examples.start()]
     matches = [i for i, m in enumerate(headings) if m.group(1) == match[1]]
+    # Examples can occur between operative subsections. Only use the later
+    # headings when the requested heading was absent before the example and
+    # occurs exactly once in the entire pinned provision.
+    late_heading = not matches and examples is not None
+    if late_heading:
+        headings = list(re.finditer(r"^\(([0-9]+[A-Z]*)\) ", text, re.MULTILINE))
+        matches = [i for i, m in enumerate(headings) if m.group(1) == match[1]]
     if len(matches) != 1:
         raise ValueError(f"subsection {focus} is not unique")
     i = matches[0]
     start = headings[i].start()
     end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
+    following_example = re.search(r"^Examples?:", text[start:end], re.MULTILINE) if late_heading else None
+    if following_example is not None:
+        end = start + following_example.start()
     if not match[2]:
         return start, end
     # Flattened extraction cannot distinguish these letters from single

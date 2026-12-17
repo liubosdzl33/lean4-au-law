@@ -1,0 +1,122 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:40:51.222253+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-17",
+  "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities",
+  "extractor_version": 5,
+  "provision_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+  "focus": "10",
+  "focus_span": {
+    "start": 3903,
+    "end": 4602,
+    "sha256": "22067748a327f8b3ea579e3fe89fddf2d9b8474ebee706c729d98f8f4979712e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify recalculation after lodgment of a return.",
+  "usage": {
+    "elapsed_ms": 2407.32,
+    "prompt_sha256": "836677e5bf0df145ae18cb178e6cd39e6dd8e4a5a8b05dc4d176f58ae896ce6c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 741,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 131495174
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2592.83,
+        "prompt_sha256": "1aebe241e3daad201ac8b7bef41a9be08d02491403b156d244751eba8ad3db09",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 513,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 205,
+        "load_duration_ns": 136044080
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2407.32,
+        "prompt_sha256": "836677e5bf0df145ae18cb178e6cd39e6dd8e4a5a8b05dc4d176f58ae896ce6c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 741,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 131495174
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_recalculation_after_lodgment",
+    "meaning": "true means the recalculation occurs after the entity has lodged its income tax return for an income year",
+    "inputs": [
+      "amount_recalculated",
+      "lodgment_occurred",
+      "amendment_of_assessment",
+      "nil_amount_before_or_after"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "amount_recalculated",
+          "value": true
+        },
+        {
+          "input": "lodgment_occurred",
+          "value": true
+        },
+        {
+          "input": "amendment_of_assessment",
+          "value": true
+        },
+        {
+          "input": "nil_amount_before_or_after",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L5",
+    "limitations": [
+      "the specific amount being recalculated",
+      "the nature of the recalculation (amendment of assessment)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "amount_recalculated"
+      },
+      {
+        "var": "lodgment_occurred"
+      },
+      {
+        "var": "amendment_of_assessment"
+      },
+      {
+        "var": "nil_amount_before_or_after"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3903,
+    "end": 4601,
+    "sha256": "03d598e5cbd255bcdf5434adac343497821d7ca172cfa1ec51f0ce014af3b783"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

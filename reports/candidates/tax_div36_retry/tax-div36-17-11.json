@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:41:06.088744+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-17",
+  "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities",
+  "extractor_version": 5,
+  "provision_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+  "focus": "11",
+  "focus_span": {
+    "start": 4602,
+    "end": 4925,
+    "sha256": "91deb28d93c6ad095dcb1b7daeccf406268b3509a07a12d916c374f746e1f61a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the written notice for a newly available choice.",
+  "usage": {
+    "elapsed_ms": 1619.57,
+    "prompt_sha256": "43aad679c19b33a6e67e2e4500769cbcf39b03f3cf3d6385f25e6e5ddc3952c7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 428,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 139,
+    "load_duration_ns": 129141084
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1619.57,
+        "prompt_sha256": "43aad679c19b33a6e67e2e4500769cbcf39b03f3cf3d6385f25e6e5ddc3952c7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 428,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 139,
+        "load_duration_ns": 129141084
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "written_notice_for_new_choice",
+    "meaning": "true means the entity has given written notice to the Commissioner as required by the law",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the availability of the choice is determined by subsection (2) or (3) and the recalculation",
+      "the notice must be given to the Commissioner",
+      "the choice must not be available under subsection (6)"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 4848,
+    "end": 4924,
+    "sha256": "d3187ad10a44df3ab23b3bd6c40d302eaf7d991ecd898271cd5dc81b00fb49a7"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

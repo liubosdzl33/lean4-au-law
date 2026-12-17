@@ -1,0 +1,59 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "36-20",
+  "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+  "provision_sha256": "80d7e4439c155a05c2ebe9b39b92d23afda62743938a9fff36eed8cacdf02216",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "36-20": {
+      "start": 0,
+      "end": 912,
+      "sha256": "80d7e4439c155a05c2ebe9b39b92d23afda62743938a9fff36eed8cacdf02216"
+    },
+    "36-20(1)": {
+      "start": 26,
+      "end": 355,
+      "sha256": "a9655f0585c4c396bb492500e487141b7eca7c8aedc0490b4aadef246700973a"
+    },
+    "36-20(2)": {
+      "start": 356,
+      "end": 912,
+      "sha256": "31b57f555cca592e39df2659cad00742f351791217bf4bac7fc879f788fa741e"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_div36_36_20_resident",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "resident"
+      ],
+      "formula": {
+        "var": "resident"
+      },
+      "review_note": "For an Australian resident use exempt income from all sources less non-capital deriving outgoings and foreign tax.",
+      "passage_ids": [
+        "36-20(1)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_20_foreign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "foreignResident"
+      ],
+      "formula": {
+        "var": "foreignResident"
+      },
+      "review_note": "For a foreign resident use Australian-source exempt income and section 26AG income with the specified deductions and foreign tax.",
+      "passage_ids": [
+        "36-20(2)"
+      ]
+    }
+  ]
+}

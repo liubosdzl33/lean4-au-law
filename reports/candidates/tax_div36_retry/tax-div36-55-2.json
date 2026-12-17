@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:41:57.199694+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-55",
+  "provision_key": "v3:19f479ce403395a5dfe40b3b5ec848ead03bb6d9851614d27215be2fd4aced04",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provision / section 36-55 Converting excess franking offsets into tax loss",
+  "extractor_version": 5,
+  "provision_sha256": "76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68",
+  "focus": "2",
+  "focus_span": {
+    "start": 1550,
+    "end": 2850,
+    "sha256": "1da5d09c37570a8a0d5124a1ffd26095f8e0b7118bd472a1245c338d28468e48"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the positive result condition for the franking conversion.",
+  "usage": {
+    "elapsed_ms": 3044.3,
+    "prompt_sha256": "6dec11d4933b27842801318a80bc7f2852255a4b9b321da61e2b9cc56892278f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 740,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 252,
+    "load_duration_ns": 136179175
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3044.3,
+        "prompt_sha256": "6dec11d4933b27842801318a80bc7f2852255a4b9b321da61e2b9cc56892278f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 740,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 252,
+        "load_duration_ns": 136179175
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "franking_conversion_positive_result",
+    "meaning": "true means the entity is taken to have a tax loss for the year as per subsection (c).",
+    "inputs": [
+      "excess_franking_offsets",
+      "method_result_positive",
+      "net_exempt_income_disregarded",
+      "corporate_tax_rate_defined",
+      "net_exempt_income_applied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "excess_franking_offsets",
+          "value": true
+        },
+        {
+          "input": "method_result_positive",
+          "value": true
+        },
+        {
+          "input": "net_exempt_income_disregarded",
+          "value": true
+        },
+        {
+          "input": "corporate_tax_rate_defined",
+          "value": true
+        },
+        {
+          "input": "net_exempt_income_applied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L5, L13",
+    "limitations": [
+      "the method steps are not fully modeled as a Boolean process",
+      "the definition of 'positive amount' is not explicitly modeled",
+      "the interaction between net exempt income and tax loss calculation is not fully captured"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "excess_franking_offsets"
+      },
+      {
+        "var": "method_result_positive"
+      },
+      {
+        "var": "net_exempt_income_disregarded"
+      },
+      {
+        "var": "corporate_tax_rate_defined"
+      },
+      {
+        "var": "net_exempt_income_applied"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1550,
+    "end": 2849,
+    "sha256": "bda954c6c84a3cc05fe97f64dccdf84eb1f966dfe17eac8c1e8bd7ea8c24cca0"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

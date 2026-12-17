@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:37:13.639748+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-35",
+  "provision_key": "v3:f9133c0973aa6fa09ca59534095b665908d7b34e3df07c53c8785b1ecc001043",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-35 No deduction for tax loss incurred before bankruptcy",
+  "extractor_version": 5,
+  "provision_sha256": "d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8",
+  "focus": "2",
+  "focus_span": {
+    "start": 324,
+    "end": 877,
+    "sha256": "a9bf490a5ac1aa24e57acf07fd485527f064e57bffa07c0aa73a3e4e3238f76e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the annulled bankruptcy rule.",
+  "usage": {
+    "elapsed_ms": 2696.45,
+    "prompt_sha256": "6a35be2088899cd557e0e887fa6f08a6bfb8f89fbbe71aa2450c249e54a5d85c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 452,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 226,
+    "load_duration_ns": 133869978
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2696.45,
+        "prompt_sha256": "6a35be2088899cd557e0e887fa6f08a6bfb8f89fbbe71aa2450c249e54a5d85c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 452,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 226,
+        "load_duration_ns": 133869978
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "annulled_bankruptcy_rule",
+    "meaning": "true means the bankruptcy is annulled under section 74 of the Bankruptcy Act 1966 due to creditors accepting a composition or scheme of arrangement",
+    "inputs": [
+      "bankrupt_before_income_year",
+      "bankruptcy_annulled_under_74",
+      "released_from_debts_under_composition"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "bankrupt_before_income_year",
+          "value": true
+        },
+        {
+          "input": "bankruptcy_annulled_under_74",
+          "value": true
+        },
+        {
+          "input": "released_from_debts_under_composition",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4",
+    "limitations": [
+      "does not model the specific tax loss incurred before bankruptcy",
+      "does not model the exact conditions of the composition or scheme of arrangement",
+      "does not model the effect of the annulment on the tax loss deduction"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "bankrupt_before_income_year"
+      },
+      {
+        "var": "bankruptcy_annulled_under_74"
+      },
+      {
+        "var": "released_from_debts_under_composition"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 332,
+    "end": 783,
+    "sha256": "8527a53fc8c51137276ef0dd68806637bf3e7da69436dd006e759bea1f43638c"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,109 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:37:22.623530+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-40",
+  "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy",
+  "extractor_version": 5,
+  "provision_sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13",
+  "focus": "1",
+  "focus_span": {
+    "start": 93,
+    "end": 495,
+    "sha256": "a78014c79371415004d1a16fcbfd947d97ecdffc66d007d4e8219977d3f6484b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify payment deduction conditions and the Commissioner limit.",
+  "usage": {
+    "elapsed_ms": 1928.85,
+    "prompt_sha256": "e64d133702533aab437a9b0ebbbf2ff97c757103e29be9aa774c6f84db7892a8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 432,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 135850151
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1928.85,
+        "prompt_sha256": "e64d133702533aab437a9b0ebbbf2ff97c757103e29be9aa774c6f84db7892a8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 432,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 135850151
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_deduct_payment",
+    "meaning": "true means the amount paid can be deducted under the conditions stated",
+    "inputs": [
+      "amount_paid",
+      "debt_incurred_earlier",
+      "tax_loss_covered",
+      "commissioner_satisfied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "amount_paid",
+          "value": true
+        },
+        {
+          "input": "debt_incurred_earlier",
+          "value": true
+        },
+        {
+          "input": "tax_loss_covered",
+          "value": true
+        },
+        {
+          "input": "commissioner_satisfied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "film_losses_unmodeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "amount_paid"
+      },
+      {
+        "var": "debt_incurred_earlier"
+      },
+      {
+        "var": "tax_loss_covered"
+      },
+      {
+        "var": "commissioner_satisfied"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 93,
+    "end": 482,
+    "sha256": "8131b91664b801a5a316bb83bd585ae6cc9b75e9a16657bdf5498c29ae97f68c"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,141 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:37:48.533031+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-40",
+  "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy",
+  "extractor_version": 5,
+  "provision_sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13",
+  "focus": "4",
+  "focus_span": {
+    "start": 1078,
+    "end": 1381,
+    "sha256": "17b827ce49886f65e01c85b165b5116a97b7b77785b43e11087ef7bbfbac8f75"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the film component calculation.",
+  "usage": {
+    "elapsed_ms": 2782.87,
+    "prompt_sha256": "a226d34096170ab93d7560314272e1d4fa8eadeeb66039bc6a3b26d06692fe51",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 401,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 207,
+    "load_duration_ns": 137178370
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2782.87,
+        "prompt_sha256": "a226d34096170ab93d7560314272e1d4fa8eadeeb66039bc6a3b26d06692fe51",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 401,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 207,
+        "load_duration_ns": 137178370
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "film_component_calculation",
+    "meaning": "true if film deductions exceed assessable and net exempt film income",
+    "inputs": [
+      "film_deductions_exceed",
+      "assessable_film_income",
+      "net_exempt_film_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "film_deductions_exceed",
+          "value": true
+        },
+        {
+          "input": "assessable_film_income",
+          "value": false
+        },
+        {
+          "input": "net_exempt_film_income",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "film_deductions_exceed",
+          "value": true
+        },
+        {
+          "input": "assessable_film_income",
+          "value": false
+        },
+        {
+          "input": "net_exempt_film_income",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "film_deductions_exceed is not explicitly defined in the source",
+      "assessable_film_income and net_exempt_film_income are not defined in the source"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "film_deductions_exceed"
+          },
+          {
+            "not": {
+              "var": "assessable_film_income"
+            }
+          },
+          {
+            "not": {
+              "var": "net_exempt_film_income"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "film_deductions_exceed"
+          },
+          {
+            "not": {
+              "var": "assessable_film_income"
+            }
+          },
+          {
+            "not": {
+              "var": "net_exempt_film_income"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1078,
+    "end": 1295,
+    "sha256": "bbb209415dec684f381907c53941808f4cc7759a4dcd211dddf3c80766527a8f"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

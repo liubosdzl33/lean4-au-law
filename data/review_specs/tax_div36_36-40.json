@@ -1,0 +1,132 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "36-40",
+  "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+  "provision_sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "36-40": {
+      "start": 0,
+      "end": 2189,
+      "sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13"
+    },
+    "36-40(1)": {
+      "start": 93,
+      "end": 494,
+      "sha256": "17a3681fddb6eae99d0a9ea482a623be6d136d59281331ef2917cfa2b2d6ed4b"
+    },
+    "36-40(2)": {
+      "start": 495,
+      "end": 1011,
+      "sha256": "8ee4e97e019310c89fb2692e3c1d203f4505ca8809927d8ab233eab9eafa0ad6"
+    },
+    "36-40(3)": {
+      "start": 1012,
+      "end": 1077,
+      "sha256": "92ef382801fbf07c214a12a9612fb9da0727e25f0c1d82084540484e0cccc659"
+    },
+    "36-40(4)": {
+      "start": 1078,
+      "end": 1380,
+      "sha256": "7b6aec9d293c09d3885f552c520d643afbdb40d2984633b3fb21cc552c0152d8"
+    },
+    "36-40(5)": {
+      "start": 1381,
+      "end": 2189,
+      "sha256": "70e21ecdab0d43f12edf29306efd463cdf625cd18abf6129bdb7f1e4370dc114"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_div36_36_40_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "paidThisYear",
+        "debtEarlierYear",
+        "lossCoveredBy36_35"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paidThisYear"
+          },
+          {
+            "var": "debtEarlierYear"
+          },
+          {
+            "var": "lossCoveredBy36_35"
+          }
+        ]
+      },
+      "review_note": "A payment of an earlier-year debt may be deducted if the earlier loss is covered by section 36-35, subject to the Commissioner\u2019s amount finding and section 36-45.",
+      "passage_ids": [
+        "36-40(1)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_40_film_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "paidThisYear",
+        "debtEarlierYear",
+        "debtForFilmIncome",
+        "filmLossCoveredBy36_35"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paidThisYear"
+          },
+          {
+            "var": "debtEarlierYear"
+          },
+          {
+            "var": "debtForFilmIncome"
+          },
+          {
+            "var": "filmLossCoveredBy36_35"
+          }
+        ]
+      },
+      "review_note": "A qualifying payment for a film-income debt may be deducted subject to the amount finding and section 36-45.",
+      "passage_ids": [
+        "36-40(2)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_40_film_component",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "filmDeductionsExceedFilmIncome"
+      ],
+      "formula": {
+        "var": "filmDeductionsExceedFilmIncome"
+      },
+      "review_note": "A tax loss has a film component where film deductions exceed assessable and net exempt film income.",
+      "passage_ids": [
+        "36-40(4)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_40_modified_component",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "lossUnderListedProvision"
+      ],
+      "formula": {
+        "var": "lossUnderListedProvision"
+      },
+      "review_note": "For the listed special calculations, use the hypothetical film-only calculation capped at the actual tax loss.",
+      "passage_ids": [
+        "36-40(5)"
+      ]
+    }
+  ]
+}

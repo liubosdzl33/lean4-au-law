@@ -27,6 +27,13 @@ def candidate():
 
 
 class BooleanCandidateTests(unittest.TestCase):
+    def test_subsections_after_interleaved_example(self):
+        text = "(1) First.\nExample:\nAn illustration.\n(2) Second.\n(3) Third.\n"
+        start, end = focused_span(text, "2")
+        self.assertEqual(text[start:end], "(2) Second.\n")
+        with self.assertRaises(ValueError):
+            focused_span(text + "(2) Duplicate.\n", "2")
+
     def test_vocabulary_restricts_inputs_and_literals_without_mutating_schema(self):
         names = ("provider", "reasonable_belief")
         schema = vocabulary_schema(SCHEMA, names)

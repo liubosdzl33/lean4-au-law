@@ -1,0 +1,71 @@
+{
+  "model_sha256": "4a483c5cd215e70cd1599a4e0a364895e9a6590597775c450b553ee54007c6b8",
+  "spec_sha256": {
+    "36-15": "64fe4ce34c1da8a4b01afae87f901885fb809394c48b291d93e9449cfb990049",
+    "36-17": "a49d7bc2c02751714d6ecac34769a7791ea26c180e71741664e6907aac652dd6",
+    "36-20": "b102fe085e1f326b0b19cfcacdb89b64a444f2132bf4fe330cfb1006be23091d",
+    "36-35": "cf1aa30963d2f2024e2386e4a1f9c1616dada1e468cdc31d03d4331a0c666246",
+    "36-40": "b232f75ce4b361523a40684d02e64fdb251e2092db59e91c955812cba48299a9",
+    "36-45": "a61872792b18190b5637f80084a6a80ccde60705fbb5d5935640ec82267047fb",
+    "36-55": "373b7d8d6319754eeffa06b1472ecd590d786179a7fe006f87b0486b0373b972"
+  },
+  "scope": "Selected Division 36 rules with supplied classifications and exact rational amounts.",
+  "checks": [
+    {
+      "scenario": "noncorporate",
+      "assignments": 162
+    },
+    {
+      "scenario": "corporate",
+      "assignments": 1944
+    },
+    {
+      "scenario": "bankruptcy",
+      "assignments": 64
+    },
+    {
+      "scenario": "new-choice",
+      "assignments": 128
+    },
+    {
+      "scenario": "changed-choice",
+      "assignments": 128
+    },
+    {
+      "scenario": "noncorporate-scope",
+      "assignments": 8
+    },
+    {
+      "scenario": "corporate-scope",
+      "assignments": 8
+    },
+    {
+      "scenario": "shipping",
+      "assignments": 20
+    },
+    {
+      "scenario": "resident-net-exempt",
+      "assignments": 27
+    },
+    {
+      "scenario": "foreign-net-exempt",
+      "assignments": 81
+    },
+    {
+      "scenario": "general-payment",
+      "assignments": 54
+    },
+    {
+      "scenario": "payment-cap",
+      "assignments": 81
+    },
+    {
+      "scenario": "film-component",
+      "assignments": 81
+    },
+    {
+      "scenario": "franking-conversion",
+      "assignments": 81
+    }
+  ]
+}

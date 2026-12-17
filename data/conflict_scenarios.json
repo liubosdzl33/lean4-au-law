@@ -28072,6 +28072,271 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 243(e) excludes a damages payment order under section 239."
+    },
+    {
+      "id": "tax-div36-corporate-scope",
+      "variables": [
+        "later",
+        "loss",
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_div36_36_15_scope",
+          "inputs": {
+            "laterYear": {
+              "var": "later"
+            },
+            "lossYear": {
+              "var": "loss"
+            },
+            "corporateAtAnyTime": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_div36_36_17_scope",
+          "inputs": {
+            "laterYear": {
+              "var": "later"
+            },
+            "lossYear": {
+              "var": "loss"
+            },
+            "corporateAtAnyTime": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The corporate and non-corporate routes use opposite status tests for the later year."
+    },
+    {
+      "id": "tax-div36-choice-with-excess",
+      "variables": [
+        "without",
+        "withChoice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_div36_36_17_choice_limit",
+          "inputs": {
+            "excessFrankingWithoutLosses": {
+              "var": "without"
+            },
+            "excessFrankingWithChoice": {
+              "var": "withChoice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "without"
+      },
+      "expect": "disjoint",
+      "interpretation": "The non-nil-choice limit route requires no excess franking offsets without losses."
+    },
+    {
+      "id": "tax-div36-choice-creates-excess",
+      "variables": [
+        "without",
+        "withChoice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_div36_36_17_choice_limit",
+          "inputs": {
+            "excessFrankingWithoutLosses": {
+              "var": "without"
+            },
+            "excessFrankingWithChoice": {
+              "var": "withChoice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "withChoice"
+      },
+      "expect": "disjoint",
+      "interpretation": "The chosen amount must not create excess franking offsets."
+    },
+    {
+      "id": "tax-div36-surplus-deficit",
+      "variables": [
+        "exempt",
+        "surplus"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_div36_36_17_exempt_surplus",
+          "inputs": {
+            "hasNetExempt": {
+              "var": "exempt"
+            },
+            "assessableExceedsDeductions": {
+              "var": "surplus"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_div36_36_17_exempt_deficit",
+          "inputs": {
+            "hasNetExempt": {
+              "var": "exempt"
+            },
+            "deductionsExceedAssessable": {
+              "not": {
+                "var": "surplus"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An assessable surplus and a deduction deficit cannot both apply. The deficit input here is restricted to the complement of surplus."
+    },
+    {
+      "id": "tax-div36-bankruptcy-payment",
+      "variables": [
+        "bankrupt",
+        "before",
+        "paid",
+        "earlier",
+        "covered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_div36_36_35_bankrupt",
+          "inputs": {
+            "bankruptBeforeYear": {
+              "var": "bankrupt"
+            },
+            "lossBeforeBankruptcy": {
+              "var": "before"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_div36_36_40_payment",
+          "inputs": {
+            "paidThisYear": {
+              "var": "paid"
+            },
+            "debtEarlierYear": {
+              "var": "earlier"
+            },
+            "lossCoveredBy36_35": {
+              "var": "covered"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A barred loss can coexist with a separate payment deduction route, subject to amount limits."
+    },
+    {
+      "id": "tax-div36-franking-conversion",
+      "variables": [
+        "excess",
+        "positive"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_div36_36_55_conversion",
+          "inputs": {
+            "hasExcessFranking": {
+              "var": "excess"
+            },
+            "methodPositive": {
+              "var": "positive"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "excess"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The conversion requires excess franking offsets and a positive method result."
+    },
+    {
+      "id": "tax-div36-new-choice",
+      "variables": [
+        "recalculation",
+        "previous",
+        "now",
+        "notice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_div36_36_17_new_choice",
+          "inputs": {
+            "recalculation": {
+              "var": "recalculation"
+            },
+            "previouslyAvailable": {
+              "var": "previous"
+            },
+            "nowAvailableApartFromReturn": {
+              "var": "now"
+            },
+            "writtenNotice": {
+              "var": "notice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "previous"
+      },
+      "expect": "disjoint",
+      "interpretation": "A newly available choice was not previously available."
+    },
+    {
+      "id": "tax-div36-change-choice",
+      "variables": [
+        "recalculation",
+        "previousChoice",
+        "wants",
+        "notice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_div36_36_17_change_choice",
+          "inputs": {
+            "recalculation": {
+              "var": "recalculation"
+            },
+            "previousChoice": {
+              "var": "previousChoice"
+            },
+            "wishesToChange": {
+              "var": "wants"
+            },
+            "writtenNotice": {
+              "var": "notice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notice"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Changing a choice after recalculation requires written notice."
     }
   ]
 }

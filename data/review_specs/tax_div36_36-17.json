@@ -1,0 +1,384 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "36-17",
+  "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+  "provision_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "36-17": {
+      "start": 0,
+      "end": 5297,
+      "sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343"
+    },
+    "36-17(1)": {
+      "start": 59,
+      "end": 529,
+      "sha256": "20b70765ff25619bb7bf7122906ed13187f7211bd60ad6693a3bcec00ff255b4"
+    },
+    "36-17(2)": {
+      "start": 530,
+      "end": 820,
+      "sha256": "b1994da3690e0f9e1b28f35b6fa613b8f5d2c8e5d578aa4245d6fbda1592641a"
+    },
+    "36-17(3)": {
+      "start": 821,
+      "end": 1412,
+      "sha256": "0271fea784644f640755515215cba4c5d9d0c6dc33028286ef7d0b62aa16adab"
+    },
+    "36-17(4)": {
+      "start": 1413,
+      "end": 1766,
+      "sha256": "f467680c109eca8dce379a5e35a8ab4b574f847c5d9882c3fde0a43f90569881"
+    },
+    "36-17(4A)": {
+      "start": 1767,
+      "end": 2069,
+      "sha256": "415100ae6b4ae2fa1dbe327ab73c7b17dcf46e4a08b1da1ad0318074b723c4e5"
+    },
+    "36-17(5)": {
+      "start": 2070,
+      "end": 3581,
+      "sha256": "fbd19a395d50b89561f5ef7ee804e182ecf0f64d82f57990efab30b6db2a13f8"
+    },
+    "36-17(6)": {
+      "start": 3582,
+      "end": 3708,
+      "sha256": "bd84ebe3e8cea23c969f3d9f3d03912e10e45ddf50db785bd5fe105db8262375"
+    },
+    "36-17(7)": {
+      "start": 3709,
+      "end": 3902,
+      "sha256": "af4d40c91abbcc371cc0c5d78d8aaf2733c7c0a01e0398c0efd89871f12246ef"
+    },
+    "36-17(10)": {
+      "start": 3903,
+      "end": 4601,
+      "sha256": "03d598e5cbd255bcdf5434adac343497821d7ca172cfa1ec51f0ce014af3b783"
+    },
+    "36-17(11)": {
+      "start": 4602,
+      "end": 4924,
+      "sha256": "a0f7daefe7efc63611523c823d13f9dc752767d9f4810948c38f2e7028cd6dd3"
+    },
+    "36-17(12)": {
+      "start": 4925,
+      "end": 5160,
+      "sha256": "01a4d635e4dcfbebb81a7b86c49bcf98af194b89af1ca234834dee307d91abbd"
+    },
+    "36-17(13)": {
+      "start": 5161,
+      "end": 5297,
+      "sha256": "ddbc70fe242094112bdc50547cee94e03ea26eb73a670353cc11a93dd5abd5d9"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_div36_36_17_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "laterYear",
+        "lossYear",
+        "corporateAtAnyTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "laterYear"
+          },
+          {
+            "var": "lossYear"
+          },
+          {
+            "var": "corporateAtAnyTime"
+          }
+        ]
+      },
+      "review_note": "The corporate route applies if the entity is corporate at any time in the later year.",
+      "passage_ids": [
+        "36-17(1)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_no_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noNetExempt",
+        "assessableExceedsDeductions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noNetExempt"
+          },
+          {
+            "var": "assessableExceedsDeductions"
+          }
+        ]
+      },
+      "review_note": "With no net exempt income and an assessable surplus, the entity chooses the deduction, including nil.",
+      "passage_ids": [
+        "36-17(2)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_exempt_surplus",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "hasNetExempt",
+        "assessableExceedsDeductions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasNetExempt"
+          },
+          {
+            "var": "assessableExceedsDeductions"
+          }
+        ]
+      },
+      "review_note": "Deduct from net exempt income first, then choose the amount from the assessable surplus.",
+      "passage_ids": [
+        "36-17(3)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_exempt_deficit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "hasNetExempt",
+        "deductionsExceedAssessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasNetExempt"
+          },
+          {
+            "var": "deductionsExceedAssessable"
+          }
+        ]
+      },
+      "review_note": "Reduce net exempt income by the deficit and deduct from the remainder without a choice.",
+      "passage_ids": [
+        "36-17(4)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_choice_nil",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "excessFrankingWithoutLosses"
+      ],
+      "formula": {
+        "var": "excessFrankingWithoutLosses"
+      },
+      "review_note": "A choice under subsection 2 or 3 must be nil if excess franking offsets arise without tax losses.",
+      "passage_ids": [
+        "36-17(5)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_choice_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "excessFrankingWithoutLosses",
+        "excessFrankingWithChoice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "excessFrankingWithoutLosses"
+            }
+          },
+          {
+            "not": {
+              "var": "excessFrankingWithChoice"
+            }
+          }
+        ]
+      },
+      "review_note": "Otherwise the choice must not create excess franking offsets.",
+      "passage_ids": [
+        "36-17(5)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_return",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "choiceUnder2or3",
+        "statedInReturn"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "choiceUnder2or3"
+          },
+          {
+            "var": "statedInReturn"
+          }
+        ]
+      },
+      "review_note": "The choice must be stated in the later year income tax return, subject to the recalculation provisions.",
+      "passage_ids": [
+        "36-17(6)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_oldest_first",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "multipleLosses"
+      ],
+      "formula": {
+        "var": "multipleLosses"
+      },
+      "review_note": "Deduct multiple tax losses in order of incurrence.",
+      "passage_ids": [
+        "36-17(7)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_recalculation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "afterLodgment",
+        "lossUtilisableRecalculated",
+        "surplusRecalculated",
+        "netExemptRecalculated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterLodgment"
+          },
+          {
+            "or": [
+              {
+                "var": "lossUtilisableRecalculated"
+              },
+              {
+                "var": "surplusRecalculated"
+              },
+              {
+                "var": "netExemptRecalculated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Recalculation after lodgment of any listed amount activates the choice provisions.",
+      "passage_ids": [
+        "36-17(10)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_new_choice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "11",
+      "boolean_inputs": [
+        "recalculation",
+        "previouslyAvailable",
+        "nowAvailableApartFromReturn",
+        "writtenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recalculation"
+          },
+          {
+            "not": {
+              "var": "previouslyAvailable"
+            }
+          },
+          {
+            "var": "nowAvailableApartFromReturn"
+          },
+          {
+            "var": "writtenNotice"
+          }
+        ]
+      },
+      "review_note": "A newly available choice may be made by written notice to the Commissioner.",
+      "passage_ids": [
+        "36-17(11)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_change_choice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "12",
+      "boolean_inputs": [
+        "recalculation",
+        "previousChoice",
+        "wishesToChange",
+        "writtenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recalculation"
+          },
+          {
+            "var": "previousChoice"
+          },
+          {
+            "var": "wishesToChange"
+          },
+          {
+            "var": "writtenNotice"
+          }
+        ]
+      },
+      "review_note": "A previous choice may be changed by written notice following recalculation.",
+      "passage_ids": [
+        "36-17(12)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_amendment_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "13",
+      "boolean_inputs": [
+        "withinSection170"
+      ],
+      "formula": {
+        "var": "withinSection170"
+      },
+      "review_note": "Subsections 10 to 12 have effect subject to section 170 of the 1936 Act.",
+      "passage_ids": [
+        "36-17(13)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_17_shipping",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4A",
+      "boolean_inputs": [
+        "hasShippingExemptIncome"
+      ],
+      "formula": {
+        "var": "hasShippingExemptIncome"
+      },
+      "review_note": "For subsections 3 and 4, disregard 90 percent of net exempt income directly related to section 51-100 shipping income.",
+      "passage_ids": [
+        "36-17(4A)"
+      ]
+    }
+  ]
+}

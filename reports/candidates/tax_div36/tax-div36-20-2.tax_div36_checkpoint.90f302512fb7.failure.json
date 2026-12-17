@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "income-tax-assessment-act-1997",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "extractor_version": 5,
+  "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+  "focus": "2",
+  "focus_sha256": "31b57f555cca592e39df2659cad00742f351791217bf4bac7fc879f788fa741e",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3326.19,
+        "prompt_sha256": "d3ee7265913ebb75b3518f9f7d0b8eede407223fc2b158d42b3b53115dd56647",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 481,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 234,
+        "load_duration_ns": 139938149
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['losses_and_outgoings_excluding_capital', 'taxes_paid_outside_australia_on_26ag_income']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2280.72,
+        "prompt_sha256": "d068040259e3a152fda8ddd39b5e31ab5829e12c241da03fb92a3150b2ace5c5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 736,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 222,
+        "load_duration_ns": 134825502
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['losses_and_outgoings_excluding_capital', 'taxes_paid_outside_australia_on_26ag_income']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2742.85,
+        "prompt_sha256": "d7fbc0aa4ffe7259b08575963cc905dbd1de1345ea89bc7d8dc5dc916fae1e4b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 755,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 222,
+        "load_duration_ns": 137041723
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['losses_and_outgoings_excluding_capital', 'taxes_paid_outside_australia_on_26ag_income']"
+    }
+  ]
+}

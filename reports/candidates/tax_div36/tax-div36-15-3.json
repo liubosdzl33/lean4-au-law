@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:34:51.039261+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-15",
+  "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities",
+  "extractor_version": 5,
+  "provision_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+  "focus": "3",
+  "focus_span": {
+    "start": 736,
+    "end": 1079,
+    "sha256": "e4118528c0a1284571ea8f64f607f0ccc2440591dded2e14370878b746ad112c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the order of deduction when there is net exempt income and assessable surplus.",
+  "usage": {
+    "elapsed_ms": 2405.27,
+    "prompt_sha256": "74524649a9a4fe72ef7185b7dd0bd318a71243264620bd3cf5cec45146cff8ea",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 430,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 178,
+    "load_duration_ns": 129739577
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2405.27,
+        "prompt_sha256": "74524649a9a4fe72ef7185b7dd0bd318a71243264620bd3cf5cec45146cff8ea",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 430,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 129739577
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "deduct_tax_loss_order",
+    "meaning": "true means the tax loss is deducted first from net exempt income, then from assessable income surplus",
+    "inputs": [
+      "net_exempt_income",
+      "total_assessable_income_exceeds_deductions"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "net_exempt_income",
+          "value": true
+        },
+        {
+          "input": "total_assessable_income_exceeds_deductions",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "net_exempt_income",
+          "value": true
+        },
+        {
+          "input": "total_assessable_income_exceeds_deductions",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the text does not specify how to handle cases where neither condition is met",
+      "does not model the exact calculation of assessable income surplus"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "net_exempt_income"
+          },
+          {
+            "var": "total_assessable_income_exceeds_deductions"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "net_exempt_income"
+          },
+          {
+            "var": "total_assessable_income_exceeds_deductions"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 736,
+    "end": 1078,
+    "sha256": "01e952549d587c50c1b2444f8490c5ca2cf280af39f1bc4fbe673e46ee78149c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

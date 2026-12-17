@@ -1,0 +1,96 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:34:41.616488+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-15",
+  "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities",
+  "extractor_version": 5,
+  "provision_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+  "focus": "2",
+  "focus_span": {
+    "start": 545,
+    "end": 736,
+    "sha256": "cd4b58e80270f0d86fd459a1fbbb2c39530be0d26de983125f66e5416a23ea19"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the deduction from assessable surplus without net exempt income.",
+  "usage": {
+    "elapsed_ms": 1553.2,
+    "prompt_sha256": "e7eeb24d37482d060e0e1b111c24059d899f63366d64145105e96ea53d9c6451",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 385,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 141,
+    "load_duration_ns": 127059235
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1553.2,
+        "prompt_sha256": "e7eeb24d37482d060e0e1b111c24059d899f63366d64145105e96ea53d9c6451",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 385,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 141,
+        "load_duration_ns": 127059235
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_deduct_tax_loss",
+    "meaning": "true means the tax loss can be deducted from the excess assessable income",
+    "inputs": [
+      "total_assessable_income_exceeds_deductions",
+      "net_exempt_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "total_assessable_income_exceeds_deductions",
+          "value": true
+        },
+        {
+          "input": "net_exempt_income",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the condition does not account for the presence of net exempt income as a disqualifying factor",
+      "the interaction with other subsections of section 36-15 is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "total_assessable_income_exceeds_deductions"
+      },
+      {
+        "not": {
+          "var": "net_exempt_income"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 545,
+    "end": 705,
+    "sha256": "34347825321a92542e93e118c26b6246b2d176b74cb2810d37e1c6562238befc"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

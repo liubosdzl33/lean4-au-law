@@ -1,0 +1,1434 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-15-2.json",
+      "candidate_sha256": "1d944a271a7825ec9a9666bb26a38be5e002b39d56310d99d9836a24e2f1d445",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "reviewed_rule": "tax_div36_36_15_no_exempt",
+      "reviewed_formula_sha256": "8442950e79077be4a0cc476e2c9037e707c858adae68ddb516143f56436f143d",
+      "assumptions": "The net exempt input denotes positive net exempt income. Scope is assessed separately.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-15-3.json",
+      "candidate_sha256": "140ee0faad55e6aea7919f6c411467b29163d3c8e11349d95dd66ff77fe46639",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "reviewed_rule": "tax_div36_36_15_exempt_surplus",
+      "reviewed_formula_sha256": "1bc9f349e254edcd09e6c58058f0348f706cbfd7f4fe59facb6bc62cdce55971",
+      "assumptions": "The comparison concerns the branch condition only, not the allocation order.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-15-4.json",
+      "candidate_sha256": "29b8d0a6dd802c548cf019de3b508a40fb98489a88a4672be9c98c20f5167ca4",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "reviewed_rule": "tax_div36_36_15_exempt_deficit",
+      "reviewed_formula_sha256": "597e90159559f57df7cc7b4288abe13dac5dcd26791db17073c51ba59f4e4028",
+      "assumptions": "Both inputs are interpreted as positive amounts or strict comparisons.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-17-2.json",
+      "candidate_sha256": "12d16469410616c078c0c736509955fca5d16cbd042448406fcd41b1db6f046d",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "reviewed_rule": "tax_div36_36_17_no_exempt",
+      "reviewed_formula_sha256": "8442950e79077be4a0cc476e2c9037e707c858adae68ddb516143f56436f143d",
+      "assumptions": "The branch condition is compared separately from the choice and its limits.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-17-4.json",
+      "candidate_sha256": "46a0a02b1caf09249868fae6c9862ff4342eaec9398d31b7459484b5cb9a447d",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "reviewed_rule": "tax_div36_36_17_exempt_deficit",
+      "reviewed_formula_sha256": "597e90159559f57df7cc7b4288abe13dac5dcd26791db17073c51ba59f4e4028",
+      "assumptions": "The source branch requires a strict deficit and positive net exempt income.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-20-1.json",
+      "candidate_sha256": "5b5973d42b7cdb8ffb77ff8fe1f94d4fde3d1e93e88927f73425f17b6d102535",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+      "reviewed_rule": "tax_div36_36_20_resident",
+      "reviewed_formula_sha256": "af6c3ed4bf1dd9dbfd5e967c2c12748d37f6bebaffa202c213a576e90b2e6ff2",
+      "assumptions": "The draft tests positive amounts instead of resident status. Non-capital outgoings and the arithmetic are separate.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "resident": false,
+            "income": true,
+            "outgoings": false,
+            "tax": false
+          },
+          "candidate_inputs": {
+            "exempt_income_total": true,
+            "losses_and_outgoings_total": false,
+            "taxes_payable_outside_australia": false
+          },
+          "reviewed_inputs": {
+            "resident": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "income": false,
+            "outgoings": false,
+            "tax": false
+          },
+          "candidate_inputs": {
+            "exempt_income_total": false,
+            "losses_and_outgoings_total": false,
+            "taxes_payable_outside_australia": false
+          },
+          "reviewed_inputs": {
+            "resident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "income": false,
+            "outgoings": false,
+            "tax": true
+          },
+          "candidate_inputs": {
+            "exempt_income_total": false,
+            "losses_and_outgoings_total": false,
+            "taxes_payable_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "resident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "income": false,
+            "outgoings": true,
+            "tax": false
+          },
+          "candidate_inputs": {
+            "exempt_income_total": false,
+            "losses_and_outgoings_total": true,
+            "taxes_payable_outside_australia": false
+          },
+          "reviewed_inputs": {
+            "resident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "income": false,
+            "outgoings": true,
+            "tax": true
+          },
+          "candidate_inputs": {
+            "exempt_income_total": false,
+            "losses_and_outgoings_total": true,
+            "taxes_payable_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "resident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "income": true,
+            "outgoings": false,
+            "tax": true
+          },
+          "candidate_inputs": {
+            "exempt_income_total": true,
+            "losses_and_outgoings_total": false,
+            "taxes_payable_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "resident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "income": true,
+            "outgoings": true,
+            "tax": false
+          },
+          "candidate_inputs": {
+            "exempt_income_total": true,
+            "losses_and_outgoings_total": true,
+            "taxes_payable_outside_australia": false
+          },
+          "reviewed_inputs": {
+            "resident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "income": true,
+            "outgoings": true,
+            "tax": true
+          },
+          "candidate_inputs": {
+            "exempt_income_total": true,
+            "losses_and_outgoings_total": true,
+            "taxes_payable_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "resident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-35-1.json",
+      "candidate_sha256": "79332f393b08cd822b63c02e60135905a321ec5b3df9b7814775ffa0ceedcd34",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:f9133c0973aa6fa09ca59534095b665908d7b34e3df07c53c8785b1ecc001043",
+      "reviewed_rule": "tax_div36_36_35_bankrupt",
+      "reviewed_formula_sha256": "be78092ed67379b32f9c5fbdf39c21ba25e501e3334661dbe1d9766f0c7bf3d5",
+      "assumptions": "Bankruptcy is assumed before the income year. The draft omits the loss timing and mixes the release route.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "bankrupt": true,
+            "before": false,
+            "released": true
+          },
+          "candidate_inputs": {
+            "bankruptcy_occurred": true,
+            "debt_released_by_bankruptcy_act": true
+          },
+          "reviewed_inputs": {
+            "bankruptBeforeYear": true,
+            "lossBeforeBankruptcy": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "bankrupt": true,
+            "before": true,
+            "released": false
+          },
+          "candidate_inputs": {
+            "bankruptcy_occurred": true,
+            "debt_released_by_bankruptcy_act": false
+          },
+          "reviewed_inputs": {
+            "bankruptBeforeYear": true,
+            "lossBeforeBankruptcy": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-35-2.json",
+      "candidate_sha256": "ec9591d2fabfcb086225d2a5549edfa8dda98059749ff7177e3748c93f809a0e",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:f9133c0973aa6fa09ca59534095b665908d7b34e3df07c53c8785b1ecc001043",
+      "reviewed_rule": "tax_div36_36_35_annulment",
+      "reviewed_formula_sha256": "cde38706763bac7a0f8d569cf5fb1e097a52307ef1fd86ac0f619b83169a948e",
+      "assumptions": "The composition release must meet the statutory test. The draft omits when the loss was incurred.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "bankrupt": true,
+            "annulled": true,
+            "composition": true,
+            "before": false
+          },
+          "candidate_inputs": {
+            "bankrupt_before_income_year": true,
+            "bankruptcy_annulled_under_74": true,
+            "released_from_debts_under_composition": true
+          },
+          "reviewed_inputs": {
+            "bankruptBeforeYear": true,
+            "annulledUnder74": true,
+            "qualifyingReleaseUnderComposition": true,
+            "lossBeforeBankruptcy": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-40-1.json",
+      "candidate_sha256": "269d2a5ea055578dde4cfb7134d9df0f660bb571a81d4fb6d892b430f0fcedfb",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+      "reviewed_rule": "tax_div36_36_40_payment",
+      "reviewed_formula_sha256": "4e5d50eca5d780387edaa56845a3e6073ccb920c6d36ac262f04600620939422",
+      "assumptions": "The source scope is separate from the Commissioner’s amount finding, which limits the deduction.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "paid": true,
+            "earlier": true,
+            "covered": true,
+            "commissioner": false
+          },
+          "candidate_inputs": {
+            "amount_paid": true,
+            "debt_incurred_earlier": true,
+            "tax_loss_covered": true,
+            "commissioner_satisfied": false
+          },
+          "reviewed_inputs": {
+            "paidThisYear": true,
+            "debtEarlierYear": true,
+            "lossCoveredBy36_35": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-40-2.json",
+      "candidate_sha256": "4f42a18c2d564ae16d0da1da806b115916908dfcdf7b68ff2b714c0f2d44ddff",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+      "reviewed_rule": "tax_div36_36_40_film_payment",
+      "reviewed_formula_sha256": "c6007dd202b298a0e4d19d7905bf54f1ad7c291d455ac160fad237d5b8cc3599",
+      "assumptions": "Film loss is assumed covered by section 36-35. The amount finding limits the deduction separately.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "paid": true,
+            "earlier": true,
+            "film": true,
+            "covered": true,
+            "included": false
+          },
+          "candidate_inputs": {
+            "amount_paid": true,
+            "debt_incurred_earlier": true,
+            "debt_incurred_in_course_of_film_income": true,
+            "film_loss_incurred": true,
+            "debt_taken_into_account_in_film_loss": false
+          },
+          "reviewed_inputs": {
+            "paidThisYear": true,
+            "debtEarlierYear": true,
+            "debtForFilmIncome": true,
+            "filmLossCoveredBy36_35": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-17-6.json",
+      "candidate_sha256": "fbc19a018a10a9c292e47e72d1c8f4376b3f8176748e002dd3faf8fd62603a89",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "reviewed_rule": "tax_div36_36_17_return",
+      "reviewed_formula_sha256": "9b668488aafaaaaf9e9f54b6f5230ac98d03f46b72f28ec69b3db6326a3514cc",
+      "assumptions": "The draft describes a choice under subsection (2) or (3); the return must concern the later year.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "choice": false,
+            "stated": true
+          },
+          "candidate_inputs": {
+            "choice_stated_in_return": true
+          },
+          "reviewed_inputs": {
+            "choiceUnder2or3": false,
+            "statedInReturn": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-17-10.json",
+      "candidate_sha256": "0bc256ca5cffd1b57c4a411f63eeb0655f34a8c996bc8551f2deab6ad4234b35",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "reviewed_rule": "tax_div36_36_17_recalculation",
+      "reviewed_formula_sha256": "6c02b1bc583395e5241fedf4b36307d3a702e34ff36f4b416dd6e73da1dcf791",
+      "assumptions": "Lodgment is interpreted as recalculation after lodgment. Amendment and nil status are independent findings for this comparison.",
+      "assignments": 64,
+      "differences": 21,
+      "counterexamples": [
+        {
+          "assignment": {
+            "after": true,
+            "loss": false,
+            "surplus": false,
+            "exempt": true,
+            "amendment": false,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": false,
+            "surplusRecalculated": false,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": false,
+            "surplus": false,
+            "exempt": true,
+            "amendment": false,
+            "nil": true
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": true
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": false,
+            "surplusRecalculated": false,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": false,
+            "surplus": false,
+            "exempt": true,
+            "amendment": true,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": true,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": false,
+            "surplusRecalculated": false,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": false,
+            "surplus": true,
+            "exempt": false,
+            "amendment": false,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": false,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": false,
+            "surplus": true,
+            "exempt": false,
+            "amendment": false,
+            "nil": true
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": true
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": false,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": false,
+            "surplus": true,
+            "exempt": false,
+            "amendment": true,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": true,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": false,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": false,
+            "surplus": true,
+            "exempt": true,
+            "amendment": false,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": false,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": false,
+            "surplus": true,
+            "exempt": true,
+            "amendment": false,
+            "nil": true
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": true
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": false,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": false,
+            "surplus": true,
+            "exempt": true,
+            "amendment": true,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": true,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": false,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": false,
+            "exempt": false,
+            "amendment": false,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": false,
+            "netExemptRecalculated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": false,
+            "exempt": false,
+            "amendment": false,
+            "nil": true
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": true
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": false,
+            "netExemptRecalculated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": false,
+            "exempt": false,
+            "amendment": true,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": true,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": false,
+            "netExemptRecalculated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": false,
+            "exempt": true,
+            "amendment": false,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": false,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": false,
+            "exempt": true,
+            "amendment": false,
+            "nil": true
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": true
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": false,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": false,
+            "exempt": true,
+            "amendment": true,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": true,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": false,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": true,
+            "exempt": false,
+            "amendment": false,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": true,
+            "exempt": false,
+            "amendment": false,
+            "nil": true
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": true
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": true,
+            "exempt": false,
+            "amendment": true,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": true,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": true,
+            "exempt": true,
+            "amendment": false,
+            "nil": false
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": false
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "after": true,
+            "loss": true,
+            "surplus": true,
+            "exempt": true,
+            "amendment": false,
+            "nil": true
+          },
+          "candidate_inputs": {
+            "amount_recalculated": true,
+            "lodgment_occurred": true,
+            "amendment_of_assessment": false,
+            "nil_amount_before_or_after": true
+          },
+          "reviewed_inputs": {
+            "afterLodgment": true,
+            "lossUtilisableRecalculated": true,
+            "surplusRecalculated": true,
+            "netExemptRecalculated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-17-11.json",
+      "candidate_sha256": "855a21c658f96e1920c5892f2f4ef305ea5d3a509e66615fa6e98aec03288332",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "reviewed_rule": "tax_div36_36_17_new_choice",
+      "reviewed_formula_sha256": "2d91acab5f183090137fdcb1a45071350732bb5a29495d5008e68ab25ee4cd47",
+      "assumptions": "The candidate addresses notice alone. The source also requires the recalculation and a newly available choice.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": false,
+            "previous": false,
+            "available": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": false,
+            "previouslyAvailable": false,
+            "nowAvailableApartFromReturn": false,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": false,
+            "previous": false,
+            "available": true
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": false,
+            "previouslyAvailable": false,
+            "nowAvailableApartFromReturn": true,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": false,
+            "previous": true,
+            "available": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": false,
+            "previouslyAvailable": true,
+            "nowAvailableApartFromReturn": false,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": false,
+            "previous": true,
+            "available": true
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": false,
+            "previouslyAvailable": true,
+            "nowAvailableApartFromReturn": true,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": true,
+            "previous": false,
+            "available": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": true,
+            "previouslyAvailable": false,
+            "nowAvailableApartFromReturn": false,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": true,
+            "previous": true,
+            "available": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": true,
+            "previouslyAvailable": true,
+            "nowAvailableApartFromReturn": false,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": true,
+            "previous": true,
+            "available": true
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": true,
+            "previouslyAvailable": true,
+            "nowAvailableApartFromReturn": true,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-17-12.json",
+      "candidate_sha256": "7e4041d9f4eaf10a1afc577e94c69fa0d63eb406a562dc3c19e97ba4163833b3",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "reviewed_rule": "tax_div36_36_17_change_choice",
+      "reviewed_formula_sha256": "a7b76f15f240e548abbe4915be69e05eb0d210eb8672e50038042797ad28f257",
+      "assumptions": "The candidate addresses notice alone. The source additionally requires a previous choice and a wish to change it after recalculation.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": false,
+            "previous": false,
+            "wishes": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": false,
+            "previousChoice": false,
+            "wishesToChange": false,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": false,
+            "previous": false,
+            "wishes": true
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": false,
+            "previousChoice": false,
+            "wishesToChange": true,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": false,
+            "previous": true,
+            "wishes": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": false,
+            "previousChoice": true,
+            "wishesToChange": false,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": false,
+            "previous": true,
+            "wishes": true
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": false,
+            "previousChoice": true,
+            "wishesToChange": true,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": true,
+            "previous": false,
+            "wishes": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": true,
+            "previousChoice": false,
+            "wishesToChange": false,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": true,
+            "previous": false,
+            "wishes": true
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": true,
+            "previousChoice": false,
+            "wishesToChange": true,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "recalculation": true,
+            "previous": true,
+            "wishes": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "recalculation": true,
+            "previousChoice": true,
+            "wishesToChange": false,
+            "writtenNotice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-20-2.json",
+      "candidate_sha256": "ec83c9bcc50eb9ef6696c04887cb041bba11aeffd19637c7c20275fb198f2825",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+      "reviewed_rule": "tax_div36_36_20_foreign",
+      "reviewed_formula_sha256": "31472d9c5537172f5f9d281ae6d3e393bee02df18e88680921778ebeb97b9ef5",
+      "assumptions": "The reviewed rule is the foreign-residency gate alone. The candidate combines it with exempt-income conditions.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "foreign": true,
+            "australian": false,
+            "film": false
+          },
+          "candidate_inputs": {
+            "is_foreign_resident": true,
+            "has_exempt_income_from_australia_sources": false,
+            "has_exempt_income_under_26ag": false
+          },
+          "reviewed_inputs": {
+            "foreignResident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-55-2.json",
+      "candidate_sha256": "ae3aa9606be00840216aab069fe37bc573ec47bb541500688ee09c0b667b6d1d",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:19f479ce403395a5dfe40b3b5ec848ead03bb6d9851614d27215be2fd4aced04",
+      "reviewed_rule": "tax_div36_36_55_conversion",
+      "reviewed_formula_sha256": "7746539e9c2b7150ace446a1546100eca9e5e4672feca3b669e555c0270e8e28",
+      "assumptions": "The source gate uses excess and a positive method result. Other method steps are assumed to be reflected in that result.",
+      "assignments": 32,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "excess": true,
+            "positive": true,
+            "disregarded": false,
+            "rate": false,
+            "applied": false
+          },
+          "candidate_inputs": {
+            "excess_franking_offsets": true,
+            "method_result_positive": true,
+            "net_exempt_income_disregarded": false,
+            "corporate_tax_rate_defined": false,
+            "net_exempt_income_applied": false
+          },
+          "reviewed_inputs": {
+            "hasExcessFranking": true,
+            "methodPositive": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "excess": true,
+            "positive": true,
+            "disregarded": false,
+            "rate": false,
+            "applied": true
+          },
+          "candidate_inputs": {
+            "excess_franking_offsets": true,
+            "method_result_positive": true,
+            "net_exempt_income_disregarded": false,
+            "corporate_tax_rate_defined": false,
+            "net_exempt_income_applied": true
+          },
+          "reviewed_inputs": {
+            "hasExcessFranking": true,
+            "methodPositive": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "excess": true,
+            "positive": true,
+            "disregarded": false,
+            "rate": true,
+            "applied": false
+          },
+          "candidate_inputs": {
+            "excess_franking_offsets": true,
+            "method_result_positive": true,
+            "net_exempt_income_disregarded": false,
+            "corporate_tax_rate_defined": true,
+            "net_exempt_income_applied": false
+          },
+          "reviewed_inputs": {
+            "hasExcessFranking": true,
+            "methodPositive": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "excess": true,
+            "positive": true,
+            "disregarded": false,
+            "rate": true,
+            "applied": true
+          },
+          "candidate_inputs": {
+            "excess_franking_offsets": true,
+            "method_result_positive": true,
+            "net_exempt_income_disregarded": false,
+            "corporate_tax_rate_defined": true,
+            "net_exempt_income_applied": true
+          },
+          "reviewed_inputs": {
+            "hasExcessFranking": true,
+            "methodPositive": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "excess": true,
+            "positive": true,
+            "disregarded": true,
+            "rate": false,
+            "applied": false
+          },
+          "candidate_inputs": {
+            "excess_franking_offsets": true,
+            "method_result_positive": true,
+            "net_exempt_income_disregarded": true,
+            "corporate_tax_rate_defined": false,
+            "net_exempt_income_applied": false
+          },
+          "reviewed_inputs": {
+            "hasExcessFranking": true,
+            "methodPositive": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "excess": true,
+            "positive": true,
+            "disregarded": true,
+            "rate": false,
+            "applied": true
+          },
+          "candidate_inputs": {
+            "excess_franking_offsets": true,
+            "method_result_positive": true,
+            "net_exempt_income_disregarded": true,
+            "corporate_tax_rate_defined": false,
+            "net_exempt_income_applied": true
+          },
+          "reviewed_inputs": {
+            "hasExcessFranking": true,
+            "methodPositive": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "excess": true,
+            "positive": true,
+            "disregarded": true,
+            "rate": true,
+            "applied": false
+          },
+          "candidate_inputs": {
+            "excess_franking_offsets": true,
+            "method_result_positive": true,
+            "net_exempt_income_disregarded": true,
+            "corporate_tax_rate_defined": true,
+            "net_exempt_income_applied": false
+          },
+          "reviewed_inputs": {
+            "hasExcessFranking": true,
+            "methodPositive": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "d85f21dae5c03e37e78d26adc561d264b89a20a14dbcbab2ae12510009f5cd23"
+}

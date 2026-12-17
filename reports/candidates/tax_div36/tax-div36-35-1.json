@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:37:00.964322+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-35",
+  "provision_key": "v3:f9133c0973aa6fa09ca59534095b665908d7b34e3df07c53c8785b1ecc001043",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-35 No deduction for tax loss incurred before bankruptcy",
+  "extractor_version": 5,
+  "provision_sha256": "d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8",
+  "focus": "1",
+  "focus_span": {
+    "start": 61,
+    "end": 324,
+    "sha256": "046f483cb7e2679675c1c9528ad2714bf1dc82e99d3d316250d53dab5f58268f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the pre-bankruptcy and release loss bar.",
+  "usage": {
+    "elapsed_ms": 2516.51,
+    "prompt_sha256": "9e5e42358b30e2441e13e5c879e502d199e2f9fb71fdda6c032e749a12dc615c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 391,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 175,
+    "load_duration_ns": 133555047
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2516.51,
+        "prompt_sha256": "9e5e42358b30e2441e13e5c879e502d199e2f9fb71fdda6c032e749a12dc615c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 391,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 133555047
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "pre_bankruptcy_and_release_loss_bar",
+    "meaning": "true means the taxpayer cannot deduct a tax loss incurred before bankruptcy or release from debt by bankruptcy-related legislation",
+    "inputs": [
+      "bankruptcy_occurred",
+      "debt_released_by_bankruptcy_act"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "bankruptcy_occurred",
+          "value": true
+        },
+        {
+          "input": "debt_released_by_bankruptcy_act",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "bankruptcy_occurred",
+          "value": true
+        },
+        {
+          "input": "debt_released_by_bankruptcy_act",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "tax loss must have been incurred before the day of bankruptcy or release",
+      "the loss must be of an earlier income year"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "bankruptcy_occurred"
+          },
+          {
+            "var": "debt_released_by_bankruptcy_act"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "bankruptcy_occurred"
+          },
+          {
+            "var": "debt_released_by_bankruptcy_act"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 61,
+    "end": 323,
+    "sha256": "b643e9ef4bddc89926826c33ad7159ff8cc9a94bb52fb1d40156cddc795d91a6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

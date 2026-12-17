@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:38:30.043176+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-55",
+  "provision_key": "v3:19f479ce403395a5dfe40b3b5ec848ead03bb6d9851614d27215be2fd4aced04",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provision / section 36-55 Converting excess franking offsets into tax loss",
+  "extractor_version": 5,
+  "provision_sha256": "76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68",
+  "focus": "1",
+  "focus_span": {
+    "start": 81,
+    "end": 3263,
+    "sha256": "b4e7a7d3584ffef0348ed9b5e04536d8ffc6ebb330ab3b8b50418f4557130762"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify excess franking offsets using the counterfactual tax.",
+  "usage": {
+    "elapsed_ms": 5084.59,
+    "prompt_sha256": "0ea0d56d2026436deb1418c174c942d90f959108df4e46fbd7e0c8d18a642d7f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1325,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 324,
+    "load_duration_ns": 136081374
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 5084.59,
+        "prompt_sha256": "0ea0d56d2026436deb1418c174c942d90f959108df4e46fbd7e0c8d18a642d7f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1325,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 324,
+        "load_duration_ns": 136081374
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excess_franking_offsets",
+    "meaning": "the entity has an amount of excess franking offsets for that year",
+    "inputs": [
+      "tax_offsets_entitled",
+      "tax_offsets_exceed",
+      "tax_income_without_offsets",
+      "tax_offsets_carry_forward_excluded",
+      "tax_offsets_refundable_excluded",
+      "tax_offset_205_70_excluded",
+      "other_tax_offsets_present"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "tax_offsets_entitled",
+          "value": true
+        },
+        {
+          "input": "tax_offsets_exceed",
+          "value": true
+        },
+        {
+          "input": "tax_income_without_offsets",
+          "value": true
+        },
+        {
+          "input": "tax_offsets_carry_forward_excluded",
+          "value": true
+        },
+        {
+          "input": "tax_offsets_refundable_excluded",
+          "value": true
+        },
+        {
+          "input": "tax_offset_205_70_excluded",
+          "value": true
+        },
+        {
+          "input": "other_tax_offsets_present",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "does not model the actual calculation of tax loss as per the method statement",
+      "does not model the interaction between excess franking offsets and other tax loss provisions",
+      "does not model the conditions under which a year is considered a loss year"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "tax_offsets_entitled"
+      },
+      {
+        "var": "tax_offsets_exceed"
+      },
+      {
+        "var": "tax_income_without_offsets"
+      },
+      {
+        "var": "tax_offsets_carry_forward_excluded"
+      },
+      {
+        "var": "tax_offsets_refundable_excluded"
+      },
+      {
+        "var": "tax_offset_205_70_excluded"
+      },
+      {
+        "var": "other_tax_offsets_present"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 81,
+    "end": 825,
+    "sha256": "6562fac52116b8041318e823d12ae4d169146a1356bd6e7d9295a0eeb0e88c70"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

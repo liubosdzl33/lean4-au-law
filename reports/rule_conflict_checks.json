@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "19a90e7b250f69a627037a330df2b94854088b575834eb52052a5540bee7bc90",
+  "scenarios_sha256": "b22d9457f57a6ff107917ec4771ef48bb4bc1d0651399221b855f7a1c98c9b9b",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -16711,6 +16711,184 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "243",
           "sha256": "fd11349560e5d6cd2c3ba9d3ff2823c46fd6a8dfdcd8ad248d548920c4961b54"
+        }
+      ]
+    },
+    {
+      "id": "tax-div36-corporate-scope",
+      "interpretation": "The corporate and non-corporate routes use opposite status tests for the later year.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_div36_36_15_scope",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-15",
+          "sha256": "adde6e9862d002d1c6ee428b1d868199e548bbf7e8d16741c6d0217b116d3eb3"
+        },
+        {
+          "id": "tax_div36_36_17_scope",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-17",
+          "sha256": "19f7a07bda092f8238a2297285142cd03014fa126468d07067ff9e7be7be9662"
+        }
+      ]
+    },
+    {
+      "id": "tax-div36-choice-with-excess",
+      "interpretation": "The non-nil-choice limit route requires no excess franking offsets without losses.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_div36_36_17_choice_limit",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-17",
+          "sha256": "631ab35c418e1003a4c4b195d61a58e4028d075ff8bd1de9d3ab1f41033cb99e"
+        }
+      ]
+    },
+    {
+      "id": "tax-div36-choice-creates-excess",
+      "interpretation": "The chosen amount must not create excess franking offsets.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_div36_36_17_choice_limit",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-17",
+          "sha256": "631ab35c418e1003a4c4b195d61a58e4028d075ff8bd1de9d3ab1f41033cb99e"
+        }
+      ]
+    },
+    {
+      "id": "tax-div36-surplus-deficit",
+      "interpretation": "An assessable surplus and a deduction deficit cannot both apply. The deficit input here is restricted to the complement of surplus.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_div36_36_17_exempt_deficit",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-17",
+          "sha256": "f3f479f49a948d1f57bed8637d7619c8cc2f1007c7d8c3ec522f584a296ae031"
+        },
+        {
+          "id": "tax_div36_36_17_exempt_surplus",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-17",
+          "sha256": "557e7ae6bb8e9b4f62b38d6a17d8b53c08c81034c71f9fef66305c23cc3807f9"
+        }
+      ]
+    },
+    {
+      "id": "tax-div36-bankruptcy-payment",
+      "interpretation": "A barred loss can coexist with a separate payment deduction route, subject to amount limits.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "bankrupt": true,
+          "before": true,
+          "paid": true,
+          "earlier": true,
+          "covered": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_div36_36_35_bankrupt",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-35",
+          "sha256": "87080985fd4367d33b4802b5d1ab47453210b605524791d9cd1e557dfcca2e4d"
+        },
+        {
+          "id": "tax_div36_36_40_payment",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-40",
+          "sha256": "4fab330c41564cab40484cc7ad4441d850067866b1e45e267fe17a333dfccc7d"
+        }
+      ]
+    },
+    {
+      "id": "tax-div36-franking-conversion",
+      "interpretation": "The conversion requires excess franking offsets and a positive method result.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_div36_36_55_conversion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-55",
+          "sha256": "93044215a7e444fd086fa628167a8b85458f5c2fa03ededfcba2912c64788913"
+        }
+      ]
+    },
+    {
+      "id": "tax-div36-new-choice",
+      "interpretation": "A newly available choice was not previously available.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_div36_36_17_new_choice",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-17",
+          "sha256": "a008c3d1789d5953b5cf2ffaec69f5fb88f361964eb34d92dcd72b37c1f5a58c"
+        }
+      ]
+    },
+    {
+      "id": "tax-div36-change-choice",
+      "interpretation": "Changing a choice after recalculation requires written notice.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_div36_36_17_change_choice",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-17",
+          "sha256": "0b13b214cd0bf1a454e3f1dae329b46a3128fae2acddf61e133802f7c75a8f18"
         }
       ]
     }

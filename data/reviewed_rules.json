@@ -157543,6 +157543,836 @@
       "excerpt_sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151",
       "reviewed_on": "2026-12-18",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts / subsection (5)"
+    },
+    {
+      "id": "tax_div36_36_15_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The non-corporate route requires a loss year and later year, with no corporate status during the later year.",
+      "boolean_inputs": [
+        "laterYear",
+        "lossYear",
+        "corporateAtAnyTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "laterYear"
+          },
+          {
+            "var": "lossYear"
+          },
+          {
+            "not": {
+              "var": "corporateAtAnyTime"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-15",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities / subsection (1)"
+    },
+    {
+      "id": "tax_div36_36_15_no_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "With no net exempt income, deduct from the excess of assessable income over non-loss deductions.",
+      "boolean_inputs": [
+        "noNetExempt",
+        "assessableExceedsDeductions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noNetExempt"
+          },
+          {
+            "var": "assessableExceedsDeductions"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-15",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities / subsection (2)"
+    },
+    {
+      "id": "tax_div36_36_15_exempt_surplus",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "With net exempt income and an assessable surplus, deduct from exempt income first, then the surplus.",
+      "boolean_inputs": [
+        "hasNetExempt",
+        "assessableExceedsDeductions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasNetExempt"
+          },
+          {
+            "var": "assessableExceedsDeductions"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-15",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities / subsection (3)"
+    },
+    {
+      "id": "tax_div36_36_15_exempt_deficit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "With an assessable deficit, reduce net exempt income by the deficit before deducting the loss.",
+      "boolean_inputs": [
+        "hasNetExempt",
+        "deductionsExceedAssessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasNetExempt"
+          },
+          {
+            "var": "deductionsExceedAssessable"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-15",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities / subsection (4)"
+    },
+    {
+      "id": "tax_div36_36_15_oldest_first",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where there are multiple tax losses, deduct them in order of incurrence.",
+      "boolean_inputs": [
+        "multipleLosses"
+      ],
+      "formula": {
+        "var": "multipleLosses"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-15",
+      "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities / subsection (5)"
+    },
+    {
+      "id": "tax_div36_36_17_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corporate route applies if the entity is corporate at any time in the later year.",
+      "boolean_inputs": [
+        "laterYear",
+        "lossYear",
+        "corporateAtAnyTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "laterYear"
+          },
+          {
+            "var": "lossYear"
+          },
+          {
+            "var": "corporateAtAnyTime"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (1)"
+    },
+    {
+      "id": "tax_div36_36_17_no_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "With no net exempt income and an assessable surplus, the entity chooses the deduction, including nil.",
+      "boolean_inputs": [
+        "noNetExempt",
+        "assessableExceedsDeductions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noNetExempt"
+          },
+          {
+            "var": "assessableExceedsDeductions"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (2)"
+    },
+    {
+      "id": "tax_div36_36_17_exempt_surplus",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Deduct from net exempt income first, then choose the amount from the assessable surplus.",
+      "boolean_inputs": [
+        "hasNetExempt",
+        "assessableExceedsDeductions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasNetExempt"
+          },
+          {
+            "var": "assessableExceedsDeductions"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (3)"
+    },
+    {
+      "id": "tax_div36_36_17_exempt_deficit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reduce net exempt income by the deficit and deduct from the remainder without a choice.",
+      "boolean_inputs": [
+        "hasNetExempt",
+        "deductionsExceedAssessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasNetExempt"
+          },
+          {
+            "var": "deductionsExceedAssessable"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (4)"
+    },
+    {
+      "id": "tax_div36_36_17_choice_nil",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A choice under subsection 2 or 3 must be nil if excess franking offsets arise without tax losses.",
+      "boolean_inputs": [
+        "excessFrankingWithoutLosses"
+      ],
+      "formula": {
+        "var": "excessFrankingWithoutLosses"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (5)"
+    },
+    {
+      "id": "tax_div36_36_17_choice_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Otherwise the choice must not create excess franking offsets.",
+      "boolean_inputs": [
+        "excessFrankingWithoutLosses",
+        "excessFrankingWithChoice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "excessFrankingWithoutLosses"
+            }
+          },
+          {
+            "not": {
+              "var": "excessFrankingWithChoice"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (5)"
+    },
+    {
+      "id": "tax_div36_36_17_return",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The choice must be stated in the later year income tax return, subject to the recalculation provisions.",
+      "boolean_inputs": [
+        "choiceUnder2or3",
+        "statedInReturn"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "choiceUnder2or3"
+          },
+          {
+            "var": "statedInReturn"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (6)"
+    },
+    {
+      "id": "tax_div36_36_17_oldest_first",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Deduct multiple tax losses in order of incurrence.",
+      "boolean_inputs": [
+        "multipleLosses"
+      ],
+      "formula": {
+        "var": "multipleLosses"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (7)"
+    },
+    {
+      "id": "tax_div36_36_17_recalculation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recalculation after lodgment of any listed amount activates the choice provisions.",
+      "boolean_inputs": [
+        "afterLodgment",
+        "lossUtilisableRecalculated",
+        "surplusRecalculated",
+        "netExemptRecalculated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterLodgment"
+          },
+          {
+            "or": [
+              {
+                "var": "lossUtilisableRecalculated"
+              },
+              {
+                "var": "surplusRecalculated"
+              },
+              {
+                "var": "netExemptRecalculated"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (10)"
+    },
+    {
+      "id": "tax_div36_36_17_new_choice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A newly available choice may be made by written notice to the Commissioner.",
+      "boolean_inputs": [
+        "recalculation",
+        "previouslyAvailable",
+        "nowAvailableApartFromReturn",
+        "writtenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recalculation"
+          },
+          {
+            "not": {
+              "var": "previouslyAvailable"
+            }
+          },
+          {
+            "var": "nowAvailableApartFromReturn"
+          },
+          {
+            "var": "writtenNotice"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (11)"
+    },
+    {
+      "id": "tax_div36_36_17_change_choice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A previous choice may be changed by written notice following recalculation.",
+      "boolean_inputs": [
+        "recalculation",
+        "previousChoice",
+        "wishesToChange",
+        "writtenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recalculation"
+          },
+          {
+            "var": "previousChoice"
+          },
+          {
+            "var": "wishesToChange"
+          },
+          {
+            "var": "writtenNotice"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (12)"
+    },
+    {
+      "id": "tax_div36_36_17_amendment_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 10 to 12 have effect subject to section 170 of the 1936 Act.",
+      "boolean_inputs": [
+        "withinSection170"
+      ],
+      "formula": {
+        "var": "withinSection170"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (13)"
+    },
+    {
+      "id": "tax_div36_36_20_resident",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an Australian resident use exempt income from all sources less non-capital deriving outgoings and foreign tax.",
+      "boolean_inputs": [
+        "resident"
+      ],
+      "formula": {
+        "var": "resident"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-20",
+      "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+      "extractor_version": 5,
+      "excerpt_sha256": "80d7e4439c155a05c2ebe9b39b92d23afda62743938a9fff36eed8cacdf02216",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-20 Net exempt income / subsection (1)"
+    },
+    {
+      "id": "tax_div36_36_20_foreign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a foreign resident use Australian-source exempt income and section 26AG income with the specified deductions and foreign tax.",
+      "boolean_inputs": [
+        "foreignResident"
+      ],
+      "formula": {
+        "var": "foreignResident"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-20",
+      "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+      "extractor_version": 5,
+      "excerpt_sha256": "80d7e4439c155a05c2ebe9b39b92d23afda62743938a9fff36eed8cacdf02216",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-20 Net exempt income / subsection (2)"
+    },
+    {
+      "id": "tax_div36_36_35_bankrupt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A loss incurred before bankruptcy is unavailable after bankruptcy before the income year.",
+      "boolean_inputs": [
+        "bankruptBeforeYear",
+        "lossBeforeBankruptcy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankruptBeforeYear"
+          },
+          {
+            "var": "lossBeforeBankruptcy"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-35",
+      "provision_key": "v3:f9133c0973aa6fa09ca59534095b665908d7b34e3df07c53c8785b1ecc001043",
+      "extractor_version": 5,
+      "excerpt_sha256": "d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-35 No deduction for tax loss incurred before bankruptcy / subsection (1)"
+    },
+    {
+      "id": "tax_div36_36_35_release",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A loss incurred before release under a bankruptcy law is unavailable after release before the income year.",
+      "boolean_inputs": [
+        "releasedBeforeYear",
+        "lossBeforeRelease"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "releasedBeforeYear"
+          },
+          {
+            "var": "lossBeforeRelease"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-35",
+      "provision_key": "v3:f9133c0973aa6fa09ca59534095b665908d7b34e3df07c53c8785b1ecc001043",
+      "extractor_version": 5,
+      "excerpt_sha256": "d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-35 No deduction for tax loss incurred before bankruptcy / subsection (1)"
+    },
+    {
+      "id": "tax_div36_36_35_annulment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prohibition also applies to the specified annulled bankruptcy and composition or arrangement.",
+      "boolean_inputs": [
+        "bankruptBeforeYear",
+        "annulledUnder74",
+        "qualifyingReleaseUnderComposition",
+        "lossBeforeBankruptcy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankruptBeforeYear"
+          },
+          {
+            "var": "annulledUnder74"
+          },
+          {
+            "var": "qualifyingReleaseUnderComposition"
+          },
+          {
+            "var": "lossBeforeBankruptcy"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-35",
+      "provision_key": "v3:f9133c0973aa6fa09ca59534095b665908d7b34e3df07c53c8785b1ecc001043",
+      "extractor_version": 5,
+      "excerpt_sha256": "d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-35 No deduction for tax loss incurred before bankruptcy / subsection (2)"
+    },
+    {
+      "id": "tax_div36_36_40_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A payment of an earlier-year debt may be deducted if the earlier loss is covered by section 36-35, subject to the Commissioner’s amount finding and section 36-45.",
+      "boolean_inputs": [
+        "paidThisYear",
+        "debtEarlierYear",
+        "lossCoveredBy36_35"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paidThisYear"
+          },
+          {
+            "var": "debtEarlierYear"
+          },
+          {
+            "var": "lossCoveredBy36_35"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-40",
+      "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+      "extractor_version": 5,
+      "excerpt_sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy / subsection (1)"
+    },
+    {
+      "id": "tax_div36_36_40_film_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying payment for a film-income debt may be deducted subject to the amount finding and section 36-45.",
+      "boolean_inputs": [
+        "paidThisYear",
+        "debtEarlierYear",
+        "debtForFilmIncome",
+        "filmLossCoveredBy36_35"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paidThisYear"
+          },
+          {
+            "var": "debtEarlierYear"
+          },
+          {
+            "var": "debtForFilmIncome"
+          },
+          {
+            "var": "filmLossCoveredBy36_35"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-40",
+      "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+      "extractor_version": 5,
+      "excerpt_sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy / subsection (2)"
+    },
+    {
+      "id": "tax_div36_36_40_film_component",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A tax loss has a film component where film deductions exceed assessable and net exempt film income.",
+      "boolean_inputs": [
+        "filmDeductionsExceedFilmIncome"
+      ],
+      "formula": {
+        "var": "filmDeductionsExceedFilmIncome"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-40",
+      "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+      "extractor_version": 5,
+      "excerpt_sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy / subsection (4)"
+    },
+    {
+      "id": "tax_div36_36_40_modified_component",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the listed special calculations, use the hypothetical film-only calculation capped at the actual tax loss.",
+      "boolean_inputs": [
+        "lossUnderListedProvision"
+      ],
+      "formula": {
+        "var": "lossUnderListedProvision"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-40",
+      "provision_key": "v3:d93a369f09445140cd9205e1d309955802f4e9721a6eb745c5b7d3192cd5fa0f",
+      "extractor_version": 5,
+      "excerpt_sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy / subsection (5)"
+    },
+    {
+      "id": "tax_div36_36_45_general_cap",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Total deductions for the loss year are limited by the tax loss less prior payment deductions, prior utilisation and otherwise deductible net exempt income.",
+      "boolean_inputs": [
+        "paymentsUnder40_1",
+        "sameLossYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paymentsUnder40_1"
+          },
+          {
+            "var": "sameLossYear"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-45",
+      "provision_key": "v3:cf43fe822518f9eaf5029bee0b3cef94d8df6a6e3c2fab4d7a4cb92967455b7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f8a2defbf4f181232ab8581aeeb870b086324fe6f394a6f6332f7b586b46e7f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-45 Limit on deductions for amounts paid / subsection (1)"
+    },
+    {
+      "id": "tax_div36_36_45_film_cap",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The film cap subtracts prior payment deductions, prior film deductions and otherwise deductible net exempt film income.",
+      "boolean_inputs": [
+        "paymentsUnder40_2",
+        "sameLossYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paymentsUnder40_2"
+          },
+          {
+            "var": "sameLossYear"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-45",
+      "provision_key": "v3:cf43fe822518f9eaf5029bee0b3cef94d8df6a6e3c2fab4d7a4cb92967455b7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f8a2defbf4f181232ab8581aeeb870b086324fe6f394a6f6332f7b586b46e7f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-45 Limit on deductions for amounts paid / subsection (2)"
+    },
+    {
+      "id": "tax_div36_36_55_excess",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Excess franking offsets arise when the eligible offsets exceed the specified counterfactual income tax.",
+      "boolean_inputs": [
+        "corporateAtAnyTime",
+        "eligibleOffsetsExceedCounterfactualTax"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateAtAnyTime"
+          },
+          {
+            "var": "eligibleOffsetsExceedCounterfactualTax"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-55",
+      "provision_key": "v3:19f479ce403395a5dfe40b3b5ec848ead03bb6d9851614d27215be2fd4aced04",
+      "extractor_version": 5,
+      "excerpt_sha256": "76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provision / section 36-55 Converting excess franking offsets into tax loss / subsection (1)"
+    },
+    {
+      "id": "tax_div36_36_55_conversion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A positive method result replaces the otherwise calculated tax loss and may create a loss year.",
+      "boolean_inputs": [
+        "hasExcessFranking",
+        "methodPositive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasExcessFranking"
+          },
+          {
+            "var": "methodPositive"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-55",
+      "provision_key": "v3:19f479ce403395a5dfe40b3b5ec848ead03bb6d9851614d27215be2fd4aced04",
+      "extractor_version": 5,
+      "excerpt_sha256": "76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provision / section 36-55 Converting excess franking offsets into tax loss / subsection (2)"
+    },
+    {
+      "id": "tax_div36_36_55_loss_year",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The positive conversion can make the year a loss year if it would not otherwise be one.",
+      "boolean_inputs": [
+        "hasExcessFranking",
+        "methodPositive",
+        "otherwiseLossYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasExcessFranking"
+          },
+          {
+            "var": "methodPositive"
+          },
+          {
+            "not": {
+              "var": "otherwiseLossYear"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-55",
+      "provision_key": "v3:19f479ce403395a5dfe40b3b5ec848ead03bb6d9851614d27215be2fd4aced04",
+      "extractor_version": 5,
+      "excerpt_sha256": "76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provision / section 36-55 Converting excess franking offsets into tax loss / subsection (2)"
+    },
+    {
+      "id": "tax_div36_36_17_shipping",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsections 3 and 4, disregard 90 percent of net exempt income directly related to section 51-100 shipping income.",
+      "boolean_inputs": [
+        "hasShippingExemptIncome"
+      ],
+      "formula": {
+        "var": "hasShippingExemptIncome"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-17",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (4A)"
     }
   ]
 }

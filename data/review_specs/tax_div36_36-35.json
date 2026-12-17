@@ -1,0 +1,106 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "36-35",
+  "provision_key": "v3:f9133c0973aa6fa09ca59534095b665908d7b34e3df07c53c8785b1ecc001043",
+  "provision_sha256": "d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "36-35": {
+      "start": 0,
+      "end": 877,
+      "sha256": "d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8"
+    },
+    "36-35(1)": {
+      "start": 61,
+      "end": 323,
+      "sha256": "b643e9ef4bddc89926826c33ad7159ff8cc9a94bb52fb1d40156cddc795d91a6"
+    },
+    "36-35(2)": {
+      "start": 324,
+      "end": 877,
+      "sha256": "a9bf490a5ac1aa24e57acf07fd485527f064e57bffa07c0aa73a3e4e3238f76e"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_div36_36_35_bankrupt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bankruptBeforeYear",
+        "lossBeforeBankruptcy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankruptBeforeYear"
+          },
+          {
+            "var": "lossBeforeBankruptcy"
+          }
+        ]
+      },
+      "review_note": "A loss incurred before bankruptcy is unavailable after bankruptcy before the income year.",
+      "passage_ids": [
+        "36-35(1)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_35_release",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "releasedBeforeYear",
+        "lossBeforeRelease"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "releasedBeforeYear"
+          },
+          {
+            "var": "lossBeforeRelease"
+          }
+        ]
+      },
+      "review_note": "A loss incurred before release under a bankruptcy law is unavailable after release before the income year.",
+      "passage_ids": [
+        "36-35(1)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_35_annulment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "bankruptBeforeYear",
+        "annulledUnder74",
+        "qualifyingReleaseUnderComposition",
+        "lossBeforeBankruptcy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankruptBeforeYear"
+          },
+          {
+            "var": "annulledUnder74"
+          },
+          {
+            "var": "qualifyingReleaseUnderComposition"
+          },
+          {
+            "var": "lossBeforeBankruptcy"
+          }
+        ]
+      },
+      "review_note": "The prohibition also applies to the specified annulled bankruptcy and composition or arrangement.",
+      "passage_ids": [
+        "36-35(2)"
+      ]
+    }
+  ]
+}

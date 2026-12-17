@@ -1,0 +1,53 @@
+{
+  "jobs": [
+    {
+      "name": "tax-div36-17-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "3",
+      "task": "Identify the priority of deduction from net exempt income."
+    },
+    {
+      "name": "tax-div36-17-6",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "6",
+      "task": "Identify the requirement to state the choice in the return."
+    },
+    {
+      "name": "tax-div36-17-10",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "10",
+      "task": "Identify recalculation after lodgment of a return."
+    },
+    {
+      "name": "tax-div36-17-11",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "11",
+      "task": "Identify the written notice for a newly available choice."
+    },
+    {
+      "name": "tax-div36-17-12",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+      "focus": "12",
+      "task": "Identify the written notice for changing a previous choice."
+    },
+    {
+      "name": "tax-div36-20-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+      "focus": "2",
+      "task": "Identify which exempt income is included for a foreign resident."
+    },
+    {
+      "name": "tax-div36-55-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:19f479ce403395a5dfe40b3b5ec848ead03bb6d9851614d27215be2fd4aced04",
+      "focus": "2",
+      "task": "Identify the positive result condition for the franking conversion."
+    }
+  ]
+}

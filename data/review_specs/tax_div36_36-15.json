@@ -1,0 +1,157 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "36-15",
+  "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+  "provision_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "36-15": {
+      "start": 0,
+      "end": 1498,
+      "sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f"
+    },
+    "36-15(1)": {
+      "start": 79,
+      "end": 544,
+      "sha256": "a762cf2ad4857fd67322672e8315129e5f61b6d653483eeabe57e2ae21f70886"
+    },
+    "36-15(2)": {
+      "start": 545,
+      "end": 735,
+      "sha256": "613f41423880d41a5743e4e424fdcb5b1280f3417e0d144ef5c6bef3e53254a3"
+    },
+    "36-15(3)": {
+      "start": 736,
+      "end": 1078,
+      "sha256": "01e952549d587c50c1b2444f8490c5ca2cf280af39f1bc4fbe673e46ee78149c"
+    },
+    "36-15(4)": {
+      "start": 1079,
+      "end": 1401,
+      "sha256": "6e3af2fe8a0931a4ea820a42f08d62d48d2420a16b826fa84b8872a0ab18dd5b"
+    },
+    "36-15(5)": {
+      "start": 1402,
+      "end": 1498,
+      "sha256": "859f7b13b30c42d32f26a0542a47615ea76e2ac2d21d6f24f2334dc0c51015e6"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_div36_36_15_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "laterYear",
+        "lossYear",
+        "corporateAtAnyTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "laterYear"
+          },
+          {
+            "var": "lossYear"
+          },
+          {
+            "not": {
+              "var": "corporateAtAnyTime"
+            }
+          }
+        ]
+      },
+      "review_note": "The non-corporate route requires a loss year and later year, with no corporate status during the later year.",
+      "passage_ids": [
+        "36-15(1)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_15_no_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noNetExempt",
+        "assessableExceedsDeductions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noNetExempt"
+          },
+          {
+            "var": "assessableExceedsDeductions"
+          }
+        ]
+      },
+      "review_note": "With no net exempt income, deduct from the excess of assessable income over non-loss deductions.",
+      "passage_ids": [
+        "36-15(2)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_15_exempt_surplus",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "hasNetExempt",
+        "assessableExceedsDeductions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasNetExempt"
+          },
+          {
+            "var": "assessableExceedsDeductions"
+          }
+        ]
+      },
+      "review_note": "With net exempt income and an assessable surplus, deduct from exempt income first, then the surplus.",
+      "passage_ids": [
+        "36-15(3)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_15_exempt_deficit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "hasNetExempt",
+        "deductionsExceedAssessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasNetExempt"
+          },
+          {
+            "var": "deductionsExceedAssessable"
+          }
+        ]
+      },
+      "review_note": "With an assessable deficit, reduce net exempt income by the deficit before deducting the loss.",
+      "passage_ids": [
+        "36-15(4)"
+      ]
+    },
+    {
+      "id": "tax_div36_36_15_oldest_first",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "multipleLosses"
+      ],
+      "formula": {
+        "var": "multipleLosses"
+      },
+      "review_note": "Where there are multiple tax losses, deduct them in order of incurrence.",
+      "passage_ids": [
+        "36-15(5)"
+      ]
+    }
+  ]
+}

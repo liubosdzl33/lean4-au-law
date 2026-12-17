@@ -1,0 +1,498 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-15-2.json",
+      "reviewed_rule": "tax_div36_36_15_no_exempt",
+      "variables": [
+        "surplus",
+        "exempt"
+      ],
+      "candidate_bindings": {
+        "total_assessable_income_exceeds_deductions": {
+          "var": "surplus"
+        },
+        "net_exempt_income": {
+          "var": "exempt"
+        }
+      },
+      "reviewed_bindings": {
+        "noNetExempt": {
+          "not": {
+            "var": "exempt"
+          }
+        },
+        "assessableExceedsDeductions": {
+          "var": "surplus"
+        }
+      },
+      "assumptions": "The net exempt input denotes positive net exempt income. Scope is assessed separately."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-15-3.json",
+      "reviewed_rule": "tax_div36_36_15_exempt_surplus",
+      "variables": [
+        "surplus",
+        "exempt"
+      ],
+      "candidate_bindings": {
+        "net_exempt_income": {
+          "var": "exempt"
+        },
+        "total_assessable_income_exceeds_deductions": {
+          "var": "surplus"
+        }
+      },
+      "reviewed_bindings": {
+        "hasNetExempt": {
+          "var": "exempt"
+        },
+        "assessableExceedsDeductions": {
+          "var": "surplus"
+        }
+      },
+      "assumptions": "The comparison concerns the branch condition only, not the allocation order."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-15-4.json",
+      "reviewed_rule": "tax_div36_36_15_exempt_deficit",
+      "variables": [
+        "deficit",
+        "exempt"
+      ],
+      "candidate_bindings": {
+        "net_exempt_income_for_later_year": {
+          "var": "exempt"
+        },
+        "deductions_exceed_total_assessable_income": {
+          "var": "deficit"
+        }
+      },
+      "reviewed_bindings": {
+        "hasNetExempt": {
+          "var": "exempt"
+        },
+        "deductionsExceedAssessable": {
+          "var": "deficit"
+        }
+      },
+      "assumptions": "Both inputs are interpreted as positive amounts or strict comparisons."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-17-2.json",
+      "reviewed_rule": "tax_div36_36_17_no_exempt",
+      "variables": [
+        "surplus",
+        "exempt"
+      ],
+      "candidate_bindings": {
+        "total_assessable_income_exceeds_deductions": {
+          "var": "surplus"
+        },
+        "net_exempt_income": {
+          "var": "exempt"
+        }
+      },
+      "reviewed_bindings": {
+        "noNetExempt": {
+          "not": {
+            "var": "exempt"
+          }
+        },
+        "assessableExceedsDeductions": {
+          "var": "surplus"
+        }
+      },
+      "assumptions": "The branch condition is compared separately from the choice and its limits."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-17-4.json",
+      "reviewed_rule": "tax_div36_36_17_exempt_deficit",
+      "variables": [
+        "exempt",
+        "deficit",
+        "surplus"
+      ],
+      "candidate_bindings": {
+        "net_exempt_income": {
+          "var": "exempt"
+        },
+        "deductions_exceed_total_assessable_income": {
+          "var": "deficit"
+        }
+      },
+      "reviewed_bindings": {
+        "hasNetExempt": {
+          "var": "exempt"
+        },
+        "deductionsExceedAssessable": {
+          "var": "deficit"
+        }
+      },
+      "assumptions": "The source branch requires a strict deficit and positive net exempt income."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-20-1.json",
+      "reviewed_rule": "tax_div36_36_20_resident",
+      "variables": [
+        "resident",
+        "income",
+        "outgoings",
+        "tax"
+      ],
+      "candidate_bindings": {
+        "exempt_income_total": {
+          "var": "income"
+        },
+        "losses_and_outgoings_total": {
+          "var": "outgoings"
+        },
+        "taxes_payable_outside_australia": {
+          "var": "tax"
+        }
+      },
+      "reviewed_bindings": {
+        "resident": {
+          "var": "resident"
+        }
+      },
+      "assumptions": "The draft tests positive amounts instead of resident status. Non-capital outgoings and the arithmetic are separate."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-35-1.json",
+      "reviewed_rule": "tax_div36_36_35_bankrupt",
+      "variables": [
+        "bankrupt",
+        "before",
+        "released"
+      ],
+      "candidate_bindings": {
+        "bankruptcy_occurred": {
+          "var": "bankrupt"
+        },
+        "debt_released_by_bankruptcy_act": {
+          "var": "released"
+        }
+      },
+      "reviewed_bindings": {
+        "bankruptBeforeYear": {
+          "var": "bankrupt"
+        },
+        "lossBeforeBankruptcy": {
+          "var": "before"
+        }
+      },
+      "assumptions": "Bankruptcy is assumed before the income year. The draft omits the loss timing and mixes the release route."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-35-2.json",
+      "reviewed_rule": "tax_div36_36_35_annulment",
+      "variables": [
+        "bankrupt",
+        "annulled",
+        "composition",
+        "before"
+      ],
+      "candidate_bindings": {
+        "bankrupt_before_income_year": {
+          "var": "bankrupt"
+        },
+        "bankruptcy_annulled_under_74": {
+          "var": "annulled"
+        },
+        "released_from_debts_under_composition": {
+          "var": "composition"
+        }
+      },
+      "reviewed_bindings": {
+        "bankruptBeforeYear": {
+          "var": "bankrupt"
+        },
+        "annulledUnder74": {
+          "var": "annulled"
+        },
+        "qualifyingReleaseUnderComposition": {
+          "var": "composition"
+        },
+        "lossBeforeBankruptcy": {
+          "var": "before"
+        }
+      },
+      "assumptions": "The composition release must meet the statutory test. The draft omits when the loss was incurred."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-40-1.json",
+      "reviewed_rule": "tax_div36_36_40_payment",
+      "variables": [
+        "paid",
+        "earlier",
+        "covered",
+        "commissioner"
+      ],
+      "candidate_bindings": {
+        "amount_paid": {
+          "var": "paid"
+        },
+        "debt_incurred_earlier": {
+          "var": "earlier"
+        },
+        "tax_loss_covered": {
+          "var": "covered"
+        },
+        "commissioner_satisfied": {
+          "var": "commissioner"
+        }
+      },
+      "reviewed_bindings": {
+        "paidThisYear": {
+          "var": "paid"
+        },
+        "debtEarlierYear": {
+          "var": "earlier"
+        },
+        "lossCoveredBy36_35": {
+          "var": "covered"
+        }
+      },
+      "assumptions": "The source scope is separate from the Commissioner\u2019s amount finding, which limits the deduction."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36/tax-div36-40-2.json",
+      "reviewed_rule": "tax_div36_36_40_film_payment",
+      "variables": [
+        "paid",
+        "earlier",
+        "film",
+        "covered",
+        "included"
+      ],
+      "candidate_bindings": {
+        "amount_paid": {
+          "var": "paid"
+        },
+        "debt_incurred_earlier": {
+          "var": "earlier"
+        },
+        "debt_incurred_in_course_of_film_income": {
+          "var": "film"
+        },
+        "film_loss_incurred": {
+          "var": "covered"
+        },
+        "debt_taken_into_account_in_film_loss": {
+          "var": "included"
+        }
+      },
+      "reviewed_bindings": {
+        "paidThisYear": {
+          "var": "paid"
+        },
+        "debtEarlierYear": {
+          "var": "earlier"
+        },
+        "debtForFilmIncome": {
+          "var": "film"
+        },
+        "filmLossCoveredBy36_35": {
+          "var": "covered"
+        }
+      },
+      "assumptions": "Film loss is assumed covered by section 36-35. The amount finding limits the deduction separately."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-17-6.json",
+      "reviewed_rule": "tax_div36_36_17_return",
+      "variables": [
+        "choice",
+        "stated"
+      ],
+      "candidate_bindings": {
+        "choice_stated_in_return": {
+          "var": "stated"
+        }
+      },
+      "reviewed_bindings": {
+        "choiceUnder2or3": {
+          "var": "choice"
+        },
+        "statedInReturn": {
+          "var": "stated"
+        }
+      },
+      "assumptions": "The draft describes a choice under subsection (2) or (3); the return must concern the later year."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-17-10.json",
+      "reviewed_rule": "tax_div36_36_17_recalculation",
+      "variables": [
+        "after",
+        "loss",
+        "surplus",
+        "exempt",
+        "amendment",
+        "nil"
+      ],
+      "candidate_bindings": {
+        "amount_recalculated": {
+          "or": [
+            {
+              "var": "loss"
+            },
+            {
+              "var": "surplus"
+            },
+            {
+              "var": "exempt"
+            }
+          ]
+        },
+        "lodgment_occurred": {
+          "var": "after"
+        },
+        "amendment_of_assessment": {
+          "var": "amendment"
+        },
+        "nil_amount_before_or_after": {
+          "var": "nil"
+        }
+      },
+      "reviewed_bindings": {
+        "afterLodgment": {
+          "var": "after"
+        },
+        "lossUtilisableRecalculated": {
+          "var": "loss"
+        },
+        "surplusRecalculated": {
+          "var": "surplus"
+        },
+        "netExemptRecalculated": {
+          "var": "exempt"
+        }
+      },
+      "assumptions": "Lodgment is interpreted as recalculation after lodgment. Amendment and nil status are independent findings for this comparison."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-17-11.json",
+      "reviewed_rule": "tax_div36_36_17_new_choice",
+      "variables": [
+        "notice",
+        "recalculation",
+        "previous",
+        "available"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        }
+      },
+      "reviewed_bindings": {
+        "recalculation": {
+          "var": "recalculation"
+        },
+        "previouslyAvailable": {
+          "var": "previous"
+        },
+        "nowAvailableApartFromReturn": {
+          "var": "available"
+        },
+        "writtenNotice": {
+          "var": "notice"
+        }
+      },
+      "assumptions": "The candidate addresses notice alone. The source also requires the recalculation and a newly available choice."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-17-12.json",
+      "reviewed_rule": "tax_div36_36_17_change_choice",
+      "variables": [
+        "notice",
+        "recalculation",
+        "previous",
+        "wishes"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        }
+      },
+      "reviewed_bindings": {
+        "recalculation": {
+          "var": "recalculation"
+        },
+        "previousChoice": {
+          "var": "previous"
+        },
+        "wishesToChange": {
+          "var": "wishes"
+        },
+        "writtenNotice": {
+          "var": "notice"
+        }
+      },
+      "assumptions": "The candidate addresses notice alone. The source additionally requires a previous choice and a wish to change it after recalculation."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-20-2.json",
+      "reviewed_rule": "tax_div36_36_20_foreign",
+      "variables": [
+        "foreign",
+        "australian",
+        "film"
+      ],
+      "candidate_bindings": {
+        "is_foreign_resident": {
+          "var": "foreign"
+        },
+        "has_exempt_income_from_australia_sources": {
+          "var": "australian"
+        },
+        "has_exempt_income_under_26ag": {
+          "var": "film"
+        }
+      },
+      "reviewed_bindings": {
+        "foreignResident": {
+          "var": "foreign"
+        }
+      },
+      "assumptions": "The reviewed rule is the foreign-residency gate alone. The candidate combines it with exempt-income conditions."
+    },
+    {
+      "candidate": "reports/candidates/tax_div36_retry/tax-div36-55-2.json",
+      "reviewed_rule": "tax_div36_36_55_conversion",
+      "variables": [
+        "excess",
+        "positive",
+        "disregarded",
+        "rate",
+        "applied"
+      ],
+      "candidate_bindings": {
+        "excess_franking_offsets": {
+          "var": "excess"
+        },
+        "method_result_positive": {
+          "var": "positive"
+        },
+        "net_exempt_income_disregarded": {
+          "var": "disregarded"
+        },
+        "corporate_tax_rate_defined": {
+          "var": "rate"
+        },
+        "net_exempt_income_applied": {
+          "var": "applied"
+        }
+      },
+      "reviewed_bindings": {
+        "hasExcessFranking": {
+          "var": "excess"
+        },
+        "methodPositive": {
+          "var": "positive"
+        }
+      },
+      "assumptions": "The source gate uses excess and a positive method result. Other method steps are assumed to be reflected in that result."
+    }
+  ]
+}

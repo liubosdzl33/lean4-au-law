@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 21 Commonwealth sources and 23,783 extracted
-heading candidates. **1,303** have at least one matching rule and **22,480**
-have none. All **4,763** ledger rules match a heading. These counts describe
+heading candidates. **1,310** have at least one matching rule and **22,473**
+have none. All **4,795** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -100,3 +100,11 @@ The [model](CONSUMER_REMEDY_ORDERS.md) adds 51 source-linked rules across
 sections 241, 243, 243A, 243B, 245, 246 and 250. The
 [finite checks](../reports/consumer_remedy_orders_checks.json) exercise
 6,824 assignments. Ten interactions extend the conflict checks.
+
+## Income tax loss utilisation
+
+The [Division 36 model](TAX_DIVISION_36.md) adds 32 source-bound rules across
+seven headings. Its [finite checks](../reports/tax_div36_checks.json) exercise
+2,867 assignments. Eight configured interactions extend the conflict checks.
+The [local comparisons](../reports/tax_div36_bindings.json) show five matching
+and eleven differing encodings under the supplied bindings.

@@ -6550,6 +6550,597 @@ theorem tax_recoupment_partial_application_depends_on_assessableRecoupmentReceiv
 theorem tax_recoupment_partial_application_rejecting_assignment :
     tax_recoupment_partial_application false false = false := rfl
 
+/- Reviewed on 2026-12-18. The non-corporate route requires a loss year and later year, with no corporate status during the later year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f. -/
+def tax_div36_36_15_scope (laterYear lossYear corporateAtAnyTime : Bool) : Bool :=
+  (laterYear && lossYear && (!corporateAtAnyTime))
+theorem tax_div36_36_15_scope_satisfying_assignment :
+    tax_div36_36_15_scope true true false = true := rfl
+theorem tax_div36_36_15_scope_depends_on_laterYear :
+    (tax_div36_36_15_scope false true false = false) ∧
+      tax_div36_36_15_scope true true false = true := by constructor <;> rfl
+theorem tax_div36_36_15_scope_depends_on_lossYear :
+    (tax_div36_36_15_scope true false false = false) ∧
+      tax_div36_36_15_scope true true false = true := by constructor <;> rfl
+theorem tax_div36_36_15_scope_depends_on_corporateAtAnyTime :
+    (tax_div36_36_15_scope true true false = true) ∧
+      tax_div36_36_15_scope true true true = false := by constructor <;> rfl
+theorem tax_div36_36_15_scope_rejecting_assignment :
+    tax_div36_36_15_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. With no net exempt income, deduct from the excess of assessable income over non-loss deductions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f. -/
+def tax_div36_36_15_no_exempt (noNetExempt assessableExceedsDeductions : Bool) : Bool :=
+  (noNetExempt && assessableExceedsDeductions)
+theorem tax_div36_36_15_no_exempt_satisfying_assignment :
+    tax_div36_36_15_no_exempt true true = true := rfl
+theorem tax_div36_36_15_no_exempt_depends_on_noNetExempt :
+    (tax_div36_36_15_no_exempt false true = false) ∧
+      tax_div36_36_15_no_exempt true true = true := by constructor <;> rfl
+theorem tax_div36_36_15_no_exempt_depends_on_assessableExceedsDeductions :
+    (tax_div36_36_15_no_exempt true false = false) ∧
+      tax_div36_36_15_no_exempt true true = true := by constructor <;> rfl
+theorem tax_div36_36_15_no_exempt_rejecting_assignment :
+    tax_div36_36_15_no_exempt false false = false := rfl
+
+/- Reviewed on 2026-12-18. With net exempt income and an assessable surplus, deduct from exempt income first, then the surplus.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f. -/
+def tax_div36_36_15_exempt_surplus (hasNetExempt assessableExceedsDeductions : Bool) : Bool :=
+  (hasNetExempt && assessableExceedsDeductions)
+theorem tax_div36_36_15_exempt_surplus_satisfying_assignment :
+    tax_div36_36_15_exempt_surplus true true = true := rfl
+theorem tax_div36_36_15_exempt_surplus_depends_on_hasNetExempt :
+    (tax_div36_36_15_exempt_surplus false true = false) ∧
+      tax_div36_36_15_exempt_surplus true true = true := by constructor <;> rfl
+theorem tax_div36_36_15_exempt_surplus_depends_on_assessableExceedsDeductions :
+    (tax_div36_36_15_exempt_surplus true false = false) ∧
+      tax_div36_36_15_exempt_surplus true true = true := by constructor <;> rfl
+theorem tax_div36_36_15_exempt_surplus_rejecting_assignment :
+    tax_div36_36_15_exempt_surplus false false = false := rfl
+
+/- Reviewed on 2026-12-18. With an assessable deficit, reduce net exempt income by the deficit before deducting the loss.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f. -/
+def tax_div36_36_15_exempt_deficit (hasNetExempt deductionsExceedAssessable : Bool) : Bool :=
+  (hasNetExempt && deductionsExceedAssessable)
+theorem tax_div36_36_15_exempt_deficit_satisfying_assignment :
+    tax_div36_36_15_exempt_deficit true true = true := rfl
+theorem tax_div36_36_15_exempt_deficit_depends_on_hasNetExempt :
+    (tax_div36_36_15_exempt_deficit false true = false) ∧
+      tax_div36_36_15_exempt_deficit true true = true := by constructor <;> rfl
+theorem tax_div36_36_15_exempt_deficit_depends_on_deductionsExceedAssessable :
+    (tax_div36_36_15_exempt_deficit true false = false) ∧
+      tax_div36_36_15_exempt_deficit true true = true := by constructor <;> rfl
+theorem tax_div36_36_15_exempt_deficit_rejecting_assignment :
+    tax_div36_36_15_exempt_deficit false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where there are multiple tax losses, deduct them in order of incurrence.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f. -/
+def tax_div36_36_15_oldest_first (multipleLosses : Bool) : Bool :=
+  multipleLosses
+theorem tax_div36_36_15_oldest_first_satisfying_assignment :
+    tax_div36_36_15_oldest_first true = true := rfl
+theorem tax_div36_36_15_oldest_first_depends_on_multipleLosses :
+    (tax_div36_36_15_oldest_first false = false) ∧
+      tax_div36_36_15_oldest_first true = true := by constructor <;> rfl
+theorem tax_div36_36_15_oldest_first_rejecting_assignment :
+    tax_div36_36_15_oldest_first false = false := rfl
+
+/- Reviewed on 2026-12-18. The corporate route applies if the entity is corporate at any time in the later year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_scope (laterYear lossYear corporateAtAnyTime : Bool) : Bool :=
+  (laterYear && lossYear && corporateAtAnyTime)
+theorem tax_div36_36_17_scope_satisfying_assignment :
+    tax_div36_36_17_scope true true true = true := rfl
+theorem tax_div36_36_17_scope_depends_on_laterYear :
+    (tax_div36_36_17_scope false true true = false) ∧
+      tax_div36_36_17_scope true true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_scope_depends_on_lossYear :
+    (tax_div36_36_17_scope true false true = false) ∧
+      tax_div36_36_17_scope true true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_scope_depends_on_corporateAtAnyTime :
+    (tax_div36_36_17_scope true true false = false) ∧
+      tax_div36_36_17_scope true true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_scope_rejecting_assignment :
+    tax_div36_36_17_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. With no net exempt income and an assessable surplus, the entity chooses the deduction, including nil.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_no_exempt (noNetExempt assessableExceedsDeductions : Bool) : Bool :=
+  (noNetExempt && assessableExceedsDeductions)
+theorem tax_div36_36_17_no_exempt_satisfying_assignment :
+    tax_div36_36_17_no_exempt true true = true := rfl
+theorem tax_div36_36_17_no_exempt_depends_on_noNetExempt :
+    (tax_div36_36_17_no_exempt false true = false) ∧
+      tax_div36_36_17_no_exempt true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_no_exempt_depends_on_assessableExceedsDeductions :
+    (tax_div36_36_17_no_exempt true false = false) ∧
+      tax_div36_36_17_no_exempt true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_no_exempt_rejecting_assignment :
+    tax_div36_36_17_no_exempt false false = false := rfl
+
+/- Reviewed on 2026-12-18. Deduct from net exempt income first, then choose the amount from the assessable surplus.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_exempt_surplus (hasNetExempt assessableExceedsDeductions : Bool) : Bool :=
+  (hasNetExempt && assessableExceedsDeductions)
+theorem tax_div36_36_17_exempt_surplus_satisfying_assignment :
+    tax_div36_36_17_exempt_surplus true true = true := rfl
+theorem tax_div36_36_17_exempt_surplus_depends_on_hasNetExempt :
+    (tax_div36_36_17_exempt_surplus false true = false) ∧
+      tax_div36_36_17_exempt_surplus true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_exempt_surplus_depends_on_assessableExceedsDeductions :
+    (tax_div36_36_17_exempt_surplus true false = false) ∧
+      tax_div36_36_17_exempt_surplus true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_exempt_surplus_rejecting_assignment :
+    tax_div36_36_17_exempt_surplus false false = false := rfl
+
+/- Reviewed on 2026-12-18. Reduce net exempt income by the deficit and deduct from the remainder without a choice.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_exempt_deficit (hasNetExempt deductionsExceedAssessable : Bool) : Bool :=
+  (hasNetExempt && deductionsExceedAssessable)
+theorem tax_div36_36_17_exempt_deficit_satisfying_assignment :
+    tax_div36_36_17_exempt_deficit true true = true := rfl
+theorem tax_div36_36_17_exempt_deficit_depends_on_hasNetExempt :
+    (tax_div36_36_17_exempt_deficit false true = false) ∧
+      tax_div36_36_17_exempt_deficit true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_exempt_deficit_depends_on_deductionsExceedAssessable :
+    (tax_div36_36_17_exempt_deficit true false = false) ∧
+      tax_div36_36_17_exempt_deficit true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_exempt_deficit_rejecting_assignment :
+    tax_div36_36_17_exempt_deficit false false = false := rfl
+
+/- Reviewed on 2026-12-18. A choice under subsection 2 or 3 must be nil if excess franking offsets arise without tax losses.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_choice_nil (excessFrankingWithoutLosses : Bool) : Bool :=
+  excessFrankingWithoutLosses
+theorem tax_div36_36_17_choice_nil_satisfying_assignment :
+    tax_div36_36_17_choice_nil true = true := rfl
+theorem tax_div36_36_17_choice_nil_depends_on_excessFrankingWithoutLosses :
+    (tax_div36_36_17_choice_nil false = false) ∧
+      tax_div36_36_17_choice_nil true = true := by constructor <;> rfl
+theorem tax_div36_36_17_choice_nil_rejecting_assignment :
+    tax_div36_36_17_choice_nil false = false := rfl
+
+/- Reviewed on 2026-12-18. Otherwise the choice must not create excess franking offsets.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_choice_limit (excessFrankingWithoutLosses excessFrankingWithChoice : Bool) : Bool :=
+  ((!excessFrankingWithoutLosses) && (!excessFrankingWithChoice))
+theorem tax_div36_36_17_choice_limit_satisfying_assignment :
+    tax_div36_36_17_choice_limit false false = true := rfl
+theorem tax_div36_36_17_choice_limit_depends_on_excessFrankingWithoutLosses :
+    (tax_div36_36_17_choice_limit false false = true) ∧
+      tax_div36_36_17_choice_limit true false = false := by constructor <;> rfl
+theorem tax_div36_36_17_choice_limit_depends_on_excessFrankingWithChoice :
+    (tax_div36_36_17_choice_limit false false = true) ∧
+      tax_div36_36_17_choice_limit false true = false := by constructor <;> rfl
+theorem tax_div36_36_17_choice_limit_rejecting_assignment :
+    tax_div36_36_17_choice_limit false true = false := rfl
+
+/- Reviewed on 2026-12-18. The choice must be stated in the later year income tax return, subject to the recalculation provisions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_return (choiceUnder2or3 statedInReturn : Bool) : Bool :=
+  (choiceUnder2or3 && statedInReturn)
+theorem tax_div36_36_17_return_satisfying_assignment :
+    tax_div36_36_17_return true true = true := rfl
+theorem tax_div36_36_17_return_depends_on_choiceUnder2or3 :
+    (tax_div36_36_17_return false true = false) ∧
+      tax_div36_36_17_return true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_return_depends_on_statedInReturn :
+    (tax_div36_36_17_return true false = false) ∧
+      tax_div36_36_17_return true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_return_rejecting_assignment :
+    tax_div36_36_17_return false false = false := rfl
+
+/- Reviewed on 2026-12-18. Deduct multiple tax losses in order of incurrence.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_oldest_first (multipleLosses : Bool) : Bool :=
+  multipleLosses
+theorem tax_div36_36_17_oldest_first_satisfying_assignment :
+    tax_div36_36_17_oldest_first true = true := rfl
+theorem tax_div36_36_17_oldest_first_depends_on_multipleLosses :
+    (tax_div36_36_17_oldest_first false = false) ∧
+      tax_div36_36_17_oldest_first true = true := by constructor <;> rfl
+theorem tax_div36_36_17_oldest_first_rejecting_assignment :
+    tax_div36_36_17_oldest_first false = false := rfl
+
+/- Reviewed on 2026-12-18. Recalculation after lodgment of any listed amount activates the choice provisions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_recalculation (afterLodgment lossUtilisableRecalculated surplusRecalculated netExemptRecalculated : Bool) : Bool :=
+  (afterLodgment && (lossUtilisableRecalculated || surplusRecalculated || netExemptRecalculated))
+theorem tax_div36_36_17_recalculation_satisfying_assignment :
+    tax_div36_36_17_recalculation true false false true = true := rfl
+theorem tax_div36_36_17_recalculation_depends_on_afterLodgment :
+    (tax_div36_36_17_recalculation false false false true = false) ∧
+      tax_div36_36_17_recalculation true false false true = true := by constructor <;> rfl
+theorem tax_div36_36_17_recalculation_depends_on_lossUtilisableRecalculated :
+    (tax_div36_36_17_recalculation true false false false = false) ∧
+      tax_div36_36_17_recalculation true true false false = true := by constructor <;> rfl
+theorem tax_div36_36_17_recalculation_depends_on_surplusRecalculated :
+    (tax_div36_36_17_recalculation true false false false = false) ∧
+      tax_div36_36_17_recalculation true false true false = true := by constructor <;> rfl
+theorem tax_div36_36_17_recalculation_depends_on_netExemptRecalculated :
+    (tax_div36_36_17_recalculation true false false false = false) ∧
+      tax_div36_36_17_recalculation true false false true = true := by constructor <;> rfl
+theorem tax_div36_36_17_recalculation_rejecting_assignment :
+    tax_div36_36_17_recalculation false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A newly available choice may be made by written notice to the Commissioner.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (11).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_new_choice (recalculation previouslyAvailable nowAvailableApartFromReturn writtenNotice : Bool) : Bool :=
+  (recalculation && (!previouslyAvailable) && nowAvailableApartFromReturn && writtenNotice)
+theorem tax_div36_36_17_new_choice_satisfying_assignment :
+    tax_div36_36_17_new_choice true false true true = true := rfl
+theorem tax_div36_36_17_new_choice_depends_on_recalculation :
+    (tax_div36_36_17_new_choice false false true true = false) ∧
+      tax_div36_36_17_new_choice true false true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_new_choice_depends_on_previouslyAvailable :
+    (tax_div36_36_17_new_choice true false true true = true) ∧
+      tax_div36_36_17_new_choice true true true true = false := by constructor <;> rfl
+theorem tax_div36_36_17_new_choice_depends_on_nowAvailableApartFromReturn :
+    (tax_div36_36_17_new_choice true false false true = false) ∧
+      tax_div36_36_17_new_choice true false true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_new_choice_depends_on_writtenNotice :
+    (tax_div36_36_17_new_choice true false true false = false) ∧
+      tax_div36_36_17_new_choice true false true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_new_choice_rejecting_assignment :
+    tax_div36_36_17_new_choice false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A previous choice may be changed by written notice following recalculation.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (12).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_change_choice (recalculation previousChoice wishesToChange writtenNotice : Bool) : Bool :=
+  (recalculation && previousChoice && wishesToChange && writtenNotice)
+theorem tax_div36_36_17_change_choice_satisfying_assignment :
+    tax_div36_36_17_change_choice true true true true = true := rfl
+theorem tax_div36_36_17_change_choice_depends_on_recalculation :
+    (tax_div36_36_17_change_choice false true true true = false) ∧
+      tax_div36_36_17_change_choice true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_change_choice_depends_on_previousChoice :
+    (tax_div36_36_17_change_choice true false true true = false) ∧
+      tax_div36_36_17_change_choice true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_change_choice_depends_on_wishesToChange :
+    (tax_div36_36_17_change_choice true true false true = false) ∧
+      tax_div36_36_17_change_choice true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_change_choice_depends_on_writtenNotice :
+    (tax_div36_36_17_change_choice true true true false = false) ∧
+      tax_div36_36_17_change_choice true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_17_change_choice_rejecting_assignment :
+    tax_div36_36_17_change_choice false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 10 to 12 have effect subject to section 170 of the 1936 Act.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (13).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_amendment_limit (withinSection170 : Bool) : Bool :=
+  withinSection170
+theorem tax_div36_36_17_amendment_limit_satisfying_assignment :
+    tax_div36_36_17_amendment_limit true = true := rfl
+theorem tax_div36_36_17_amendment_limit_depends_on_withinSection170 :
+    (tax_div36_36_17_amendment_limit false = false) ∧
+      tax_div36_36_17_amendment_limit true = true := by constructor <;> rfl
+theorem tax_div36_36_17_amendment_limit_rejecting_assignment :
+    tax_div36_36_17_amendment_limit false = false := rfl
+
+/- Reviewed on 2026-12-18. For an Australian resident use exempt income from all sources less non-capital deriving outgoings and foreign tax.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-20 Net exempt income / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 80d7e4439c155a05c2ebe9b39b92d23afda62743938a9fff36eed8cacdf02216. -/
+def tax_div36_36_20_resident (resident : Bool) : Bool :=
+  resident
+theorem tax_div36_36_20_resident_satisfying_assignment :
+    tax_div36_36_20_resident true = true := rfl
+theorem tax_div36_36_20_resident_depends_on_resident :
+    (tax_div36_36_20_resident false = false) ∧
+      tax_div36_36_20_resident true = true := by constructor <;> rfl
+theorem tax_div36_36_20_resident_rejecting_assignment :
+    tax_div36_36_20_resident false = false := rfl
+
+/- Reviewed on 2026-12-18. For a foreign resident use Australian-source exempt income and section 26AG income with the specified deductions and foreign tax.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-20 Net exempt income / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 80d7e4439c155a05c2ebe9b39b92d23afda62743938a9fff36eed8cacdf02216. -/
+def tax_div36_36_20_foreign (foreignResident : Bool) : Bool :=
+  foreignResident
+theorem tax_div36_36_20_foreign_satisfying_assignment :
+    tax_div36_36_20_foreign true = true := rfl
+theorem tax_div36_36_20_foreign_depends_on_foreignResident :
+    (tax_div36_36_20_foreign false = false) ∧
+      tax_div36_36_20_foreign true = true := by constructor <;> rfl
+theorem tax_div36_36_20_foreign_rejecting_assignment :
+    tax_div36_36_20_foreign false = false := rfl
+
+/- Reviewed on 2026-12-18. A loss incurred before bankruptcy is unavailable after bankruptcy before the income year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-35 No deduction for tax loss incurred before bankruptcy / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8. -/
+def tax_div36_36_35_bankrupt (bankruptBeforeYear lossBeforeBankruptcy : Bool) : Bool :=
+  (bankruptBeforeYear && lossBeforeBankruptcy)
+theorem tax_div36_36_35_bankrupt_satisfying_assignment :
+    tax_div36_36_35_bankrupt true true = true := rfl
+theorem tax_div36_36_35_bankrupt_depends_on_bankruptBeforeYear :
+    (tax_div36_36_35_bankrupt false true = false) ∧
+      tax_div36_36_35_bankrupt true true = true := by constructor <;> rfl
+theorem tax_div36_36_35_bankrupt_depends_on_lossBeforeBankruptcy :
+    (tax_div36_36_35_bankrupt true false = false) ∧
+      tax_div36_36_35_bankrupt true true = true := by constructor <;> rfl
+theorem tax_div36_36_35_bankrupt_rejecting_assignment :
+    tax_div36_36_35_bankrupt false false = false := rfl
+
+/- Reviewed on 2026-12-18. A loss incurred before release under a bankruptcy law is unavailable after release before the income year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-35 No deduction for tax loss incurred before bankruptcy / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8. -/
+def tax_div36_36_35_release (releasedBeforeYear lossBeforeRelease : Bool) : Bool :=
+  (releasedBeforeYear && lossBeforeRelease)
+theorem tax_div36_36_35_release_satisfying_assignment :
+    tax_div36_36_35_release true true = true := rfl
+theorem tax_div36_36_35_release_depends_on_releasedBeforeYear :
+    (tax_div36_36_35_release false true = false) ∧
+      tax_div36_36_35_release true true = true := by constructor <;> rfl
+theorem tax_div36_36_35_release_depends_on_lossBeforeRelease :
+    (tax_div36_36_35_release true false = false) ∧
+      tax_div36_36_35_release true true = true := by constructor <;> rfl
+theorem tax_div36_36_35_release_rejecting_assignment :
+    tax_div36_36_35_release false false = false := rfl
+
+/- Reviewed on 2026-12-18. The prohibition also applies to the specified annulled bankruptcy and composition or arrangement.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-35 No deduction for tax loss incurred before bankruptcy / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8. -/
+def tax_div36_36_35_annulment (bankruptBeforeYear annulledUnder74 qualifyingReleaseUnderComposition lossBeforeBankruptcy : Bool) : Bool :=
+  (bankruptBeforeYear && annulledUnder74 && qualifyingReleaseUnderComposition && lossBeforeBankruptcy)
+theorem tax_div36_36_35_annulment_satisfying_assignment :
+    tax_div36_36_35_annulment true true true true = true := rfl
+theorem tax_div36_36_35_annulment_depends_on_bankruptBeforeYear :
+    (tax_div36_36_35_annulment false true true true = false) ∧
+      tax_div36_36_35_annulment true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_35_annulment_depends_on_annulledUnder74 :
+    (tax_div36_36_35_annulment true false true true = false) ∧
+      tax_div36_36_35_annulment true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_35_annulment_depends_on_qualifyingReleaseUnderComposition :
+    (tax_div36_36_35_annulment true true false true = false) ∧
+      tax_div36_36_35_annulment true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_35_annulment_depends_on_lossBeforeBankruptcy :
+    (tax_div36_36_35_annulment true true true false = false) ∧
+      tax_div36_36_35_annulment true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_35_annulment_rejecting_assignment :
+    tax_div36_36_35_annulment false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A payment of an earlier-year debt may be deducted if the earlier loss is covered by section 36-35, subject to the Commissioner’s amount finding and section 36-45.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13. -/
+def tax_div36_36_40_payment (paidThisYear debtEarlierYear lossCoveredBy36_35 : Bool) : Bool :=
+  (paidThisYear && debtEarlierYear && lossCoveredBy36_35)
+theorem tax_div36_36_40_payment_satisfying_assignment :
+    tax_div36_36_40_payment true true true = true := rfl
+theorem tax_div36_36_40_payment_depends_on_paidThisYear :
+    (tax_div36_36_40_payment false true true = false) ∧
+      tax_div36_36_40_payment true true true = true := by constructor <;> rfl
+theorem tax_div36_36_40_payment_depends_on_debtEarlierYear :
+    (tax_div36_36_40_payment true false true = false) ∧
+      tax_div36_36_40_payment true true true = true := by constructor <;> rfl
+theorem tax_div36_36_40_payment_depends_on_lossCoveredBy36_35 :
+    (tax_div36_36_40_payment true true false = false) ∧
+      tax_div36_36_40_payment true true true = true := by constructor <;> rfl
+theorem tax_div36_36_40_payment_rejecting_assignment :
+    tax_div36_36_40_payment false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A qualifying payment for a film-income debt may be deducted subject to the amount finding and section 36-45.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13. -/
+def tax_div36_36_40_film_payment (paidThisYear debtEarlierYear debtForFilmIncome filmLossCoveredBy36_35 : Bool) : Bool :=
+  (paidThisYear && debtEarlierYear && debtForFilmIncome && filmLossCoveredBy36_35)
+theorem tax_div36_36_40_film_payment_satisfying_assignment :
+    tax_div36_36_40_film_payment true true true true = true := rfl
+theorem tax_div36_36_40_film_payment_depends_on_paidThisYear :
+    (tax_div36_36_40_film_payment false true true true = false) ∧
+      tax_div36_36_40_film_payment true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_40_film_payment_depends_on_debtEarlierYear :
+    (tax_div36_36_40_film_payment true false true true = false) ∧
+      tax_div36_36_40_film_payment true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_40_film_payment_depends_on_debtForFilmIncome :
+    (tax_div36_36_40_film_payment true true false true = false) ∧
+      tax_div36_36_40_film_payment true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_40_film_payment_depends_on_filmLossCoveredBy36_35 :
+    (tax_div36_36_40_film_payment true true true false = false) ∧
+      tax_div36_36_40_film_payment true true true true = true := by constructor <;> rfl
+theorem tax_div36_36_40_film_payment_rejecting_assignment :
+    tax_div36_36_40_film_payment false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A tax loss has a film component where film deductions exceed assessable and net exempt film income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13. -/
+def tax_div36_36_40_film_component (filmDeductionsExceedFilmIncome : Bool) : Bool :=
+  filmDeductionsExceedFilmIncome
+theorem tax_div36_36_40_film_component_satisfying_assignment :
+    tax_div36_36_40_film_component true = true := rfl
+theorem tax_div36_36_40_film_component_depends_on_filmDeductionsExceedFilmIncome :
+    (tax_div36_36_40_film_component false = false) ∧
+      tax_div36_36_40_film_component true = true := by constructor <;> rfl
+theorem tax_div36_36_40_film_component_rejecting_assignment :
+    tax_div36_36_40_film_component false = false := rfl
+
+/- Reviewed on 2026-12-18. For the listed special calculations, use the hypothetical film-only calculation capped at the actual tax loss.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-40 Deduction for amounts paid for debts incurred before bankruptcy / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13. -/
+def tax_div36_36_40_modified_component (lossUnderListedProvision : Bool) : Bool :=
+  lossUnderListedProvision
+theorem tax_div36_36_40_modified_component_satisfying_assignment :
+    tax_div36_36_40_modified_component true = true := rfl
+theorem tax_div36_36_40_modified_component_depends_on_lossUnderListedProvision :
+    (tax_div36_36_40_modified_component false = false) ∧
+      tax_div36_36_40_modified_component true = true := by constructor <;> rfl
+theorem tax_div36_36_40_modified_component_rejecting_assignment :
+    tax_div36_36_40_modified_component false = false := rfl
+
+/- Reviewed on 2026-12-18. Total deductions for the loss year are limited by the tax loss less prior payment deductions, prior utilisation and otherwise deductible net exempt income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-45 Limit on deductions for amounts paid / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 7f8a2defbf4f181232ab8581aeeb870b086324fe6f394a6f6332f7b586b46e7f. -/
+def tax_div36_36_45_general_cap (paymentsUnder40_1 sameLossYear : Bool) : Bool :=
+  (paymentsUnder40_1 && sameLossYear)
+theorem tax_div36_36_45_general_cap_satisfying_assignment :
+    tax_div36_36_45_general_cap true true = true := rfl
+theorem tax_div36_36_45_general_cap_depends_on_paymentsUnder40_1 :
+    (tax_div36_36_45_general_cap false true = false) ∧
+      tax_div36_36_45_general_cap true true = true := by constructor <;> rfl
+theorem tax_div36_36_45_general_cap_depends_on_sameLossYear :
+    (tax_div36_36_45_general_cap true false = false) ∧
+      tax_div36_36_45_general_cap true true = true := by constructor <;> rfl
+theorem tax_div36_36_45_general_cap_rejecting_assignment :
+    tax_div36_36_45_general_cap false false = false := rfl
+
+/- Reviewed on 2026-12-18. The film cap subtracts prior payment deductions, prior film deductions and otherwise deductible net exempt film income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-45 Limit on deductions for amounts paid / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 7f8a2defbf4f181232ab8581aeeb870b086324fe6f394a6f6332f7b586b46e7f. -/
+def tax_div36_36_45_film_cap (paymentsUnder40_2 sameLossYear : Bool) : Bool :=
+  (paymentsUnder40_2 && sameLossYear)
+theorem tax_div36_36_45_film_cap_satisfying_assignment :
+    tax_div36_36_45_film_cap true true = true := rfl
+theorem tax_div36_36_45_film_cap_depends_on_paymentsUnder40_2 :
+    (tax_div36_36_45_film_cap false true = false) ∧
+      tax_div36_36_45_film_cap true true = true := by constructor <;> rfl
+theorem tax_div36_36_45_film_cap_depends_on_sameLossYear :
+    (tax_div36_36_45_film_cap true false = false) ∧
+      tax_div36_36_45_film_cap true true = true := by constructor <;> rfl
+theorem tax_div36_36_45_film_cap_rejecting_assignment :
+    tax_div36_36_45_film_cap false false = false := rfl
+
+/- Reviewed on 2026-12-18. Excess franking offsets arise when the eligible offsets exceed the specified counterfactual income tax.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provision / section 36-55 Converting excess franking offsets into tax loss / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68. -/
+def tax_div36_36_55_excess (corporateAtAnyTime eligibleOffsetsExceedCounterfactualTax : Bool) : Bool :=
+  (corporateAtAnyTime && eligibleOffsetsExceedCounterfactualTax)
+theorem tax_div36_36_55_excess_satisfying_assignment :
+    tax_div36_36_55_excess true true = true := rfl
+theorem tax_div36_36_55_excess_depends_on_corporateAtAnyTime :
+    (tax_div36_36_55_excess false true = false) ∧
+      tax_div36_36_55_excess true true = true := by constructor <;> rfl
+theorem tax_div36_36_55_excess_depends_on_eligibleOffsetsExceedCounterfactualTax :
+    (tax_div36_36_55_excess true false = false) ∧
+      tax_div36_36_55_excess true true = true := by constructor <;> rfl
+theorem tax_div36_36_55_excess_rejecting_assignment :
+    tax_div36_36_55_excess false false = false := rfl
+
+/- Reviewed on 2026-12-18. A positive method result replaces the otherwise calculated tax loss and may create a loss year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provision / section 36-55 Converting excess franking offsets into tax loss / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68. -/
+def tax_div36_36_55_conversion (hasExcessFranking methodPositive : Bool) : Bool :=
+  (hasExcessFranking && methodPositive)
+theorem tax_div36_36_55_conversion_satisfying_assignment :
+    tax_div36_36_55_conversion true true = true := rfl
+theorem tax_div36_36_55_conversion_depends_on_hasExcessFranking :
+    (tax_div36_36_55_conversion false true = false) ∧
+      tax_div36_36_55_conversion true true = true := by constructor <;> rfl
+theorem tax_div36_36_55_conversion_depends_on_methodPositive :
+    (tax_div36_36_55_conversion true false = false) ∧
+      tax_div36_36_55_conversion true true = true := by constructor <;> rfl
+theorem tax_div36_36_55_conversion_rejecting_assignment :
+    tax_div36_36_55_conversion false false = false := rfl
+
+/- Reviewed on 2026-12-18. The positive conversion can make the year a loss year if it would not otherwise be one.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provision / section 36-55 Converting excess franking offsets into tax loss / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68. -/
+def tax_div36_36_55_loss_year (hasExcessFranking methodPositive otherwiseLossYear : Bool) : Bool :=
+  (hasExcessFranking && methodPositive && (!otherwiseLossYear))
+theorem tax_div36_36_55_loss_year_satisfying_assignment :
+    tax_div36_36_55_loss_year true true false = true := rfl
+theorem tax_div36_36_55_loss_year_depends_on_hasExcessFranking :
+    (tax_div36_36_55_loss_year false true false = false) ∧
+      tax_div36_36_55_loss_year true true false = true := by constructor <;> rfl
+theorem tax_div36_36_55_loss_year_depends_on_methodPositive :
+    (tax_div36_36_55_loss_year true false false = false) ∧
+      tax_div36_36_55_loss_year true true false = true := by constructor <;> rfl
+theorem tax_div36_36_55_loss_year_depends_on_otherwiseLossYear :
+    (tax_div36_36_55_loss_year true true false = true) ∧
+      tax_div36_36_55_loss_year true true true = false := by constructor <;> rfl
+theorem tax_div36_36_55_loss_year_rejecting_assignment :
+    tax_div36_36_55_loss_year false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For subsections 3 and 4, disregard 90 percent of net exempt income directly related to section 51-100 shipping income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (4A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343. -/
+def tax_div36_36_17_shipping (hasShippingExemptIncome : Bool) : Bool :=
+  hasShippingExemptIncome
+theorem tax_div36_36_17_shipping_satisfying_assignment :
+    tax_div36_36_17_shipping true = true := rfl
+theorem tax_div36_36_17_shipping_depends_on_hasShippingExemptIncome :
+    (tax_div36_36_17_shipping false = false) ∧
+      tax_div36_36_17_shipping true = true := by constructor <;> rfl
+theorem tax_div36_36_17_shipping_rejecting_assignment :
+    tax_div36_36_17_shipping false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -10309,5 +10900,389 @@ theorem tax_recoupment_partial_application_input_assignments_are_distinct : (boo
 theorem tax_recoupment_partial_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem tax_recoupment_partial_application_truth_table_true_count : booleanTrueCount tax_recoupment_partial_application_truth_table = 1 := by decide
 theorem tax_recoupment_partial_application_truth_table_false_count : booleanFalseCount tax_recoupment_partial_application_truth_table = 3 := by decide
+
+def tax_div36_36_15_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [laterYear, lossYear, corporateAtAnyTime] =>
+        tax_div36_36_15_scope laterYear lossYear corporateAtAnyTime
+    | _ => false)
+theorem tax_div36_36_15_scope_truth_table_row_count : tax_div36_36_15_scope_truth_table.length = 8 := by simp [tax_div36_36_15_scope_truth_table, booleanAssignments_length]
+theorem tax_div36_36_15_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_div36_36_15_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_div36_36_15_scope_truth_table_true_count : booleanTrueCount tax_div36_36_15_scope_truth_table = 1 := by decide
+theorem tax_div36_36_15_scope_truth_table_false_count : booleanFalseCount tax_div36_36_15_scope_truth_table = 7 := by decide
+
+def tax_div36_36_15_no_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noNetExempt, assessableExceedsDeductions] =>
+        tax_div36_36_15_no_exempt noNetExempt assessableExceedsDeductions
+    | _ => false)
+theorem tax_div36_36_15_no_exempt_truth_table_row_count : tax_div36_36_15_no_exempt_truth_table.length = 4 := by simp [tax_div36_36_15_no_exempt_truth_table, booleanAssignments_length]
+theorem tax_div36_36_15_no_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_15_no_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_15_no_exempt_truth_table_true_count : booleanTrueCount tax_div36_36_15_no_exempt_truth_table = 1 := by decide
+theorem tax_div36_36_15_no_exempt_truth_table_false_count : booleanFalseCount tax_div36_36_15_no_exempt_truth_table = 3 := by decide
+
+def tax_div36_36_15_exempt_surplus_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hasNetExempt, assessableExceedsDeductions] =>
+        tax_div36_36_15_exempt_surplus hasNetExempt assessableExceedsDeductions
+    | _ => false)
+theorem tax_div36_36_15_exempt_surplus_truth_table_row_count : tax_div36_36_15_exempt_surplus_truth_table.length = 4 := by simp [tax_div36_36_15_exempt_surplus_truth_table, booleanAssignments_length]
+theorem tax_div36_36_15_exempt_surplus_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_15_exempt_surplus_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_15_exempt_surplus_truth_table_true_count : booleanTrueCount tax_div36_36_15_exempt_surplus_truth_table = 1 := by decide
+theorem tax_div36_36_15_exempt_surplus_truth_table_false_count : booleanFalseCount tax_div36_36_15_exempt_surplus_truth_table = 3 := by decide
+
+def tax_div36_36_15_exempt_deficit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hasNetExempt, deductionsExceedAssessable] =>
+        tax_div36_36_15_exempt_deficit hasNetExempt deductionsExceedAssessable
+    | _ => false)
+theorem tax_div36_36_15_exempt_deficit_truth_table_row_count : tax_div36_36_15_exempt_deficit_truth_table.length = 4 := by simp [tax_div36_36_15_exempt_deficit_truth_table, booleanAssignments_length]
+theorem tax_div36_36_15_exempt_deficit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_15_exempt_deficit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_15_exempt_deficit_truth_table_true_count : booleanTrueCount tax_div36_36_15_exempt_deficit_truth_table = 1 := by decide
+theorem tax_div36_36_15_exempt_deficit_truth_table_false_count : booleanFalseCount tax_div36_36_15_exempt_deficit_truth_table = 3 := by decide
+
+def tax_div36_36_15_oldest_first_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [multipleLosses] =>
+        tax_div36_36_15_oldest_first multipleLosses
+    | _ => false)
+theorem tax_div36_36_15_oldest_first_truth_table_row_count : tax_div36_36_15_oldest_first_truth_table.length = 2 := by simp [tax_div36_36_15_oldest_first_truth_table, booleanAssignments_length]
+theorem tax_div36_36_15_oldest_first_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_div36_36_15_oldest_first_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_div36_36_15_oldest_first_truth_table_true_count : booleanTrueCount tax_div36_36_15_oldest_first_truth_table = 1 := by decide
+theorem tax_div36_36_15_oldest_first_truth_table_false_count : booleanFalseCount tax_div36_36_15_oldest_first_truth_table = 1 := by decide
+
+def tax_div36_36_17_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [laterYear, lossYear, corporateAtAnyTime] =>
+        tax_div36_36_17_scope laterYear lossYear corporateAtAnyTime
+    | _ => false)
+theorem tax_div36_36_17_scope_truth_table_row_count : tax_div36_36_17_scope_truth_table.length = 8 := by simp [tax_div36_36_17_scope_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_div36_36_17_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_div36_36_17_scope_truth_table_true_count : booleanTrueCount tax_div36_36_17_scope_truth_table = 1 := by decide
+theorem tax_div36_36_17_scope_truth_table_false_count : booleanFalseCount tax_div36_36_17_scope_truth_table = 7 := by decide
+
+def tax_div36_36_17_no_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noNetExempt, assessableExceedsDeductions] =>
+        tax_div36_36_17_no_exempt noNetExempt assessableExceedsDeductions
+    | _ => false)
+theorem tax_div36_36_17_no_exempt_truth_table_row_count : tax_div36_36_17_no_exempt_truth_table.length = 4 := by simp [tax_div36_36_17_no_exempt_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_no_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_17_no_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_17_no_exempt_truth_table_true_count : booleanTrueCount tax_div36_36_17_no_exempt_truth_table = 1 := by decide
+theorem tax_div36_36_17_no_exempt_truth_table_false_count : booleanFalseCount tax_div36_36_17_no_exempt_truth_table = 3 := by decide
+
+def tax_div36_36_17_exempt_surplus_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hasNetExempt, assessableExceedsDeductions] =>
+        tax_div36_36_17_exempt_surplus hasNetExempt assessableExceedsDeductions
+    | _ => false)
+theorem tax_div36_36_17_exempt_surplus_truth_table_row_count : tax_div36_36_17_exempt_surplus_truth_table.length = 4 := by simp [tax_div36_36_17_exempt_surplus_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_exempt_surplus_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_17_exempt_surplus_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_17_exempt_surplus_truth_table_true_count : booleanTrueCount tax_div36_36_17_exempt_surplus_truth_table = 1 := by decide
+theorem tax_div36_36_17_exempt_surplus_truth_table_false_count : booleanFalseCount tax_div36_36_17_exempt_surplus_truth_table = 3 := by decide
+
+def tax_div36_36_17_exempt_deficit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hasNetExempt, deductionsExceedAssessable] =>
+        tax_div36_36_17_exempt_deficit hasNetExempt deductionsExceedAssessable
+    | _ => false)
+theorem tax_div36_36_17_exempt_deficit_truth_table_row_count : tax_div36_36_17_exempt_deficit_truth_table.length = 4 := by simp [tax_div36_36_17_exempt_deficit_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_exempt_deficit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_17_exempt_deficit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_17_exempt_deficit_truth_table_true_count : booleanTrueCount tax_div36_36_17_exempt_deficit_truth_table = 1 := by decide
+theorem tax_div36_36_17_exempt_deficit_truth_table_false_count : booleanFalseCount tax_div36_36_17_exempt_deficit_truth_table = 3 := by decide
+
+def tax_div36_36_17_choice_nil_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [excessFrankingWithoutLosses] =>
+        tax_div36_36_17_choice_nil excessFrankingWithoutLosses
+    | _ => false)
+theorem tax_div36_36_17_choice_nil_truth_table_row_count : tax_div36_36_17_choice_nil_truth_table.length = 2 := by simp [tax_div36_36_17_choice_nil_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_choice_nil_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_div36_36_17_choice_nil_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_div36_36_17_choice_nil_truth_table_true_count : booleanTrueCount tax_div36_36_17_choice_nil_truth_table = 1 := by decide
+theorem tax_div36_36_17_choice_nil_truth_table_false_count : booleanFalseCount tax_div36_36_17_choice_nil_truth_table = 1 := by decide
+
+def tax_div36_36_17_choice_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [excessFrankingWithoutLosses, excessFrankingWithChoice] =>
+        tax_div36_36_17_choice_limit excessFrankingWithoutLosses excessFrankingWithChoice
+    | _ => false)
+theorem tax_div36_36_17_choice_limit_truth_table_row_count : tax_div36_36_17_choice_limit_truth_table.length = 4 := by simp [tax_div36_36_17_choice_limit_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_choice_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_17_choice_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_17_choice_limit_truth_table_true_count : booleanTrueCount tax_div36_36_17_choice_limit_truth_table = 1 := by decide
+theorem tax_div36_36_17_choice_limit_truth_table_false_count : booleanFalseCount tax_div36_36_17_choice_limit_truth_table = 3 := by decide
+
+def tax_div36_36_17_return_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [choiceUnder2or3, statedInReturn] =>
+        tax_div36_36_17_return choiceUnder2or3 statedInReturn
+    | _ => false)
+theorem tax_div36_36_17_return_truth_table_row_count : tax_div36_36_17_return_truth_table.length = 4 := by simp [tax_div36_36_17_return_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_return_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_17_return_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_17_return_truth_table_true_count : booleanTrueCount tax_div36_36_17_return_truth_table = 1 := by decide
+theorem tax_div36_36_17_return_truth_table_false_count : booleanFalseCount tax_div36_36_17_return_truth_table = 3 := by decide
+
+def tax_div36_36_17_oldest_first_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [multipleLosses] =>
+        tax_div36_36_17_oldest_first multipleLosses
+    | _ => false)
+theorem tax_div36_36_17_oldest_first_truth_table_row_count : tax_div36_36_17_oldest_first_truth_table.length = 2 := by simp [tax_div36_36_17_oldest_first_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_oldest_first_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_div36_36_17_oldest_first_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_div36_36_17_oldest_first_truth_table_true_count : booleanTrueCount tax_div36_36_17_oldest_first_truth_table = 1 := by decide
+theorem tax_div36_36_17_oldest_first_truth_table_false_count : booleanFalseCount tax_div36_36_17_oldest_first_truth_table = 1 := by decide
+
+def tax_div36_36_17_recalculation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [afterLodgment, lossUtilisableRecalculated, surplusRecalculated, netExemptRecalculated] =>
+        tax_div36_36_17_recalculation afterLodgment lossUtilisableRecalculated surplusRecalculated netExemptRecalculated
+    | _ => false)
+theorem tax_div36_36_17_recalculation_truth_table_row_count : tax_div36_36_17_recalculation_truth_table.length = 16 := by simp [tax_div36_36_17_recalculation_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_recalculation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_div36_36_17_recalculation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_div36_36_17_recalculation_truth_table_true_count : booleanTrueCount tax_div36_36_17_recalculation_truth_table = 7 := by decide
+theorem tax_div36_36_17_recalculation_truth_table_false_count : booleanFalseCount tax_div36_36_17_recalculation_truth_table = 9 := by decide
+
+def tax_div36_36_17_new_choice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [recalculation, previouslyAvailable, nowAvailableApartFromReturn, writtenNotice] =>
+        tax_div36_36_17_new_choice recalculation previouslyAvailable nowAvailableApartFromReturn writtenNotice
+    | _ => false)
+theorem tax_div36_36_17_new_choice_truth_table_row_count : tax_div36_36_17_new_choice_truth_table.length = 16 := by simp [tax_div36_36_17_new_choice_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_new_choice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_div36_36_17_new_choice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_div36_36_17_new_choice_truth_table_true_count : booleanTrueCount tax_div36_36_17_new_choice_truth_table = 1 := by decide
+theorem tax_div36_36_17_new_choice_truth_table_false_count : booleanFalseCount tax_div36_36_17_new_choice_truth_table = 15 := by decide
+
+def tax_div36_36_17_change_choice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [recalculation, previousChoice, wishesToChange, writtenNotice] =>
+        tax_div36_36_17_change_choice recalculation previousChoice wishesToChange writtenNotice
+    | _ => false)
+theorem tax_div36_36_17_change_choice_truth_table_row_count : tax_div36_36_17_change_choice_truth_table.length = 16 := by simp [tax_div36_36_17_change_choice_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_change_choice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_div36_36_17_change_choice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_div36_36_17_change_choice_truth_table_true_count : booleanTrueCount tax_div36_36_17_change_choice_truth_table = 1 := by decide
+theorem tax_div36_36_17_change_choice_truth_table_false_count : booleanFalseCount tax_div36_36_17_change_choice_truth_table = 15 := by decide
+
+def tax_div36_36_17_amendment_limit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [withinSection170] =>
+        tax_div36_36_17_amendment_limit withinSection170
+    | _ => false)
+theorem tax_div36_36_17_amendment_limit_truth_table_row_count : tax_div36_36_17_amendment_limit_truth_table.length = 2 := by simp [tax_div36_36_17_amendment_limit_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_amendment_limit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_div36_36_17_amendment_limit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_div36_36_17_amendment_limit_truth_table_true_count : booleanTrueCount tax_div36_36_17_amendment_limit_truth_table = 1 := by decide
+theorem tax_div36_36_17_amendment_limit_truth_table_false_count : booleanFalseCount tax_div36_36_17_amendment_limit_truth_table = 1 := by decide
+
+def tax_div36_36_20_resident_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [resident] =>
+        tax_div36_36_20_resident resident
+    | _ => false)
+theorem tax_div36_36_20_resident_truth_table_row_count : tax_div36_36_20_resident_truth_table.length = 2 := by simp [tax_div36_36_20_resident_truth_table, booleanAssignments_length]
+theorem tax_div36_36_20_resident_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_div36_36_20_resident_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_div36_36_20_resident_truth_table_true_count : booleanTrueCount tax_div36_36_20_resident_truth_table = 1 := by decide
+theorem tax_div36_36_20_resident_truth_table_false_count : booleanFalseCount tax_div36_36_20_resident_truth_table = 1 := by decide
+
+def tax_div36_36_20_foreign_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [foreignResident] =>
+        tax_div36_36_20_foreign foreignResident
+    | _ => false)
+theorem tax_div36_36_20_foreign_truth_table_row_count : tax_div36_36_20_foreign_truth_table.length = 2 := by simp [tax_div36_36_20_foreign_truth_table, booleanAssignments_length]
+theorem tax_div36_36_20_foreign_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_div36_36_20_foreign_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_div36_36_20_foreign_truth_table_true_count : booleanTrueCount tax_div36_36_20_foreign_truth_table = 1 := by decide
+theorem tax_div36_36_20_foreign_truth_table_false_count : booleanFalseCount tax_div36_36_20_foreign_truth_table = 1 := by decide
+
+def tax_div36_36_35_bankrupt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bankruptBeforeYear, lossBeforeBankruptcy] =>
+        tax_div36_36_35_bankrupt bankruptBeforeYear lossBeforeBankruptcy
+    | _ => false)
+theorem tax_div36_36_35_bankrupt_truth_table_row_count : tax_div36_36_35_bankrupt_truth_table.length = 4 := by simp [tax_div36_36_35_bankrupt_truth_table, booleanAssignments_length]
+theorem tax_div36_36_35_bankrupt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_35_bankrupt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_35_bankrupt_truth_table_true_count : booleanTrueCount tax_div36_36_35_bankrupt_truth_table = 1 := by decide
+theorem tax_div36_36_35_bankrupt_truth_table_false_count : booleanFalseCount tax_div36_36_35_bankrupt_truth_table = 3 := by decide
+
+def tax_div36_36_35_release_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [releasedBeforeYear, lossBeforeRelease] =>
+        tax_div36_36_35_release releasedBeforeYear lossBeforeRelease
+    | _ => false)
+theorem tax_div36_36_35_release_truth_table_row_count : tax_div36_36_35_release_truth_table.length = 4 := by simp [tax_div36_36_35_release_truth_table, booleanAssignments_length]
+theorem tax_div36_36_35_release_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_35_release_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_35_release_truth_table_true_count : booleanTrueCount tax_div36_36_35_release_truth_table = 1 := by decide
+theorem tax_div36_36_35_release_truth_table_false_count : booleanFalseCount tax_div36_36_35_release_truth_table = 3 := by decide
+
+def tax_div36_36_35_annulment_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [bankruptBeforeYear, annulledUnder74, qualifyingReleaseUnderComposition, lossBeforeBankruptcy] =>
+        tax_div36_36_35_annulment bankruptBeforeYear annulledUnder74 qualifyingReleaseUnderComposition lossBeforeBankruptcy
+    | _ => false)
+theorem tax_div36_36_35_annulment_truth_table_row_count : tax_div36_36_35_annulment_truth_table.length = 16 := by simp [tax_div36_36_35_annulment_truth_table, booleanAssignments_length]
+theorem tax_div36_36_35_annulment_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_div36_36_35_annulment_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_div36_36_35_annulment_truth_table_true_count : booleanTrueCount tax_div36_36_35_annulment_truth_table = 1 := by decide
+theorem tax_div36_36_35_annulment_truth_table_false_count : booleanFalseCount tax_div36_36_35_annulment_truth_table = 15 := by decide
+
+def tax_div36_36_40_payment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [paidThisYear, debtEarlierYear, lossCoveredBy36_35] =>
+        tax_div36_36_40_payment paidThisYear debtEarlierYear lossCoveredBy36_35
+    | _ => false)
+theorem tax_div36_36_40_payment_truth_table_row_count : tax_div36_36_40_payment_truth_table.length = 8 := by simp [tax_div36_36_40_payment_truth_table, booleanAssignments_length]
+theorem tax_div36_36_40_payment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_div36_36_40_payment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_div36_36_40_payment_truth_table_true_count : booleanTrueCount tax_div36_36_40_payment_truth_table = 1 := by decide
+theorem tax_div36_36_40_payment_truth_table_false_count : booleanFalseCount tax_div36_36_40_payment_truth_table = 7 := by decide
+
+def tax_div36_36_40_film_payment_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [paidThisYear, debtEarlierYear, debtForFilmIncome, filmLossCoveredBy36_35] =>
+        tax_div36_36_40_film_payment paidThisYear debtEarlierYear debtForFilmIncome filmLossCoveredBy36_35
+    | _ => false)
+theorem tax_div36_36_40_film_payment_truth_table_row_count : tax_div36_36_40_film_payment_truth_table.length = 16 := by simp [tax_div36_36_40_film_payment_truth_table, booleanAssignments_length]
+theorem tax_div36_36_40_film_payment_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_div36_36_40_film_payment_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_div36_36_40_film_payment_truth_table_true_count : booleanTrueCount tax_div36_36_40_film_payment_truth_table = 1 := by decide
+theorem tax_div36_36_40_film_payment_truth_table_false_count : booleanFalseCount tax_div36_36_40_film_payment_truth_table = 15 := by decide
+
+def tax_div36_36_40_film_component_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [filmDeductionsExceedFilmIncome] =>
+        tax_div36_36_40_film_component filmDeductionsExceedFilmIncome
+    | _ => false)
+theorem tax_div36_36_40_film_component_truth_table_row_count : tax_div36_36_40_film_component_truth_table.length = 2 := by simp [tax_div36_36_40_film_component_truth_table, booleanAssignments_length]
+theorem tax_div36_36_40_film_component_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_div36_36_40_film_component_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_div36_36_40_film_component_truth_table_true_count : booleanTrueCount tax_div36_36_40_film_component_truth_table = 1 := by decide
+theorem tax_div36_36_40_film_component_truth_table_false_count : booleanFalseCount tax_div36_36_40_film_component_truth_table = 1 := by decide
+
+def tax_div36_36_40_modified_component_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [lossUnderListedProvision] =>
+        tax_div36_36_40_modified_component lossUnderListedProvision
+    | _ => false)
+theorem tax_div36_36_40_modified_component_truth_table_row_count : tax_div36_36_40_modified_component_truth_table.length = 2 := by simp [tax_div36_36_40_modified_component_truth_table, booleanAssignments_length]
+theorem tax_div36_36_40_modified_component_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_div36_36_40_modified_component_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_div36_36_40_modified_component_truth_table_true_count : booleanTrueCount tax_div36_36_40_modified_component_truth_table = 1 := by decide
+theorem tax_div36_36_40_modified_component_truth_table_false_count : booleanFalseCount tax_div36_36_40_modified_component_truth_table = 1 := by decide
+
+def tax_div36_36_45_general_cap_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [paymentsUnder40_1, sameLossYear] =>
+        tax_div36_36_45_general_cap paymentsUnder40_1 sameLossYear
+    | _ => false)
+theorem tax_div36_36_45_general_cap_truth_table_row_count : tax_div36_36_45_general_cap_truth_table.length = 4 := by simp [tax_div36_36_45_general_cap_truth_table, booleanAssignments_length]
+theorem tax_div36_36_45_general_cap_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_45_general_cap_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_45_general_cap_truth_table_true_count : booleanTrueCount tax_div36_36_45_general_cap_truth_table = 1 := by decide
+theorem tax_div36_36_45_general_cap_truth_table_false_count : booleanFalseCount tax_div36_36_45_general_cap_truth_table = 3 := by decide
+
+def tax_div36_36_45_film_cap_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [paymentsUnder40_2, sameLossYear] =>
+        tax_div36_36_45_film_cap paymentsUnder40_2 sameLossYear
+    | _ => false)
+theorem tax_div36_36_45_film_cap_truth_table_row_count : tax_div36_36_45_film_cap_truth_table.length = 4 := by simp [tax_div36_36_45_film_cap_truth_table, booleanAssignments_length]
+theorem tax_div36_36_45_film_cap_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_45_film_cap_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_45_film_cap_truth_table_true_count : booleanTrueCount tax_div36_36_45_film_cap_truth_table = 1 := by decide
+theorem tax_div36_36_45_film_cap_truth_table_false_count : booleanFalseCount tax_div36_36_45_film_cap_truth_table = 3 := by decide
+
+def tax_div36_36_55_excess_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [corporateAtAnyTime, eligibleOffsetsExceedCounterfactualTax] =>
+        tax_div36_36_55_excess corporateAtAnyTime eligibleOffsetsExceedCounterfactualTax
+    | _ => false)
+theorem tax_div36_36_55_excess_truth_table_row_count : tax_div36_36_55_excess_truth_table.length = 4 := by simp [tax_div36_36_55_excess_truth_table, booleanAssignments_length]
+theorem tax_div36_36_55_excess_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_55_excess_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_55_excess_truth_table_true_count : booleanTrueCount tax_div36_36_55_excess_truth_table = 1 := by decide
+theorem tax_div36_36_55_excess_truth_table_false_count : booleanFalseCount tax_div36_36_55_excess_truth_table = 3 := by decide
+
+def tax_div36_36_55_conversion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hasExcessFranking, methodPositive] =>
+        tax_div36_36_55_conversion hasExcessFranking methodPositive
+    | _ => false)
+theorem tax_div36_36_55_conversion_truth_table_row_count : tax_div36_36_55_conversion_truth_table.length = 4 := by simp [tax_div36_36_55_conversion_truth_table, booleanAssignments_length]
+theorem tax_div36_36_55_conversion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_div36_36_55_conversion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_div36_36_55_conversion_truth_table_true_count : booleanTrueCount tax_div36_36_55_conversion_truth_table = 1 := by decide
+theorem tax_div36_36_55_conversion_truth_table_false_count : booleanFalseCount tax_div36_36_55_conversion_truth_table = 3 := by decide
+
+def tax_div36_36_55_loss_year_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [hasExcessFranking, methodPositive, otherwiseLossYear] =>
+        tax_div36_36_55_loss_year hasExcessFranking methodPositive otherwiseLossYear
+    | _ => false)
+theorem tax_div36_36_55_loss_year_truth_table_row_count : tax_div36_36_55_loss_year_truth_table.length = 8 := by simp [tax_div36_36_55_loss_year_truth_table, booleanAssignments_length]
+theorem tax_div36_36_55_loss_year_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_div36_36_55_loss_year_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_div36_36_55_loss_year_truth_table_true_count : booleanTrueCount tax_div36_36_55_loss_year_truth_table = 1 := by decide
+theorem tax_div36_36_55_loss_year_truth_table_false_count : booleanFalseCount tax_div36_36_55_loss_year_truth_table = 7 := by decide
+
+def tax_div36_36_17_shipping_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [hasShippingExemptIncome] =>
+        tax_div36_36_17_shipping hasShippingExemptIncome
+    | _ => false)
+theorem tax_div36_36_17_shipping_truth_table_row_count : tax_div36_36_17_shipping_truth_table.length = 2 := by simp [tax_div36_36_17_shipping_truth_table, booleanAssignments_length]
+theorem tax_div36_36_17_shipping_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_div36_36_17_shipping_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_div36_36_17_shipping_truth_table_true_count : booleanTrueCount tax_div36_36_17_shipping_truth_table = 1 := by decide
+theorem tax_div36_36_17_shipping_truth_table_false_count : booleanFalseCount tax_div36_36_17_shipping_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

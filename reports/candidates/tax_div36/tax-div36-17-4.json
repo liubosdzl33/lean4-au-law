@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:35:47.891073+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-17",
+  "provision_key": "v3:ee9316425b453730e1313b68af9c441f9a22aff87cd1db64833361d388fe21fb",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities",
+  "extractor_version": 5,
+  "provision_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+  "focus": "4",
+  "focus_span": {
+    "start": 1413,
+    "end": 1767,
+    "sha256": "bec16ff8d12a708f2d40918ef165118b7f7a6626c5e7a214295fc260b9db0ddf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify mandatory deduction after the assessable deficit.",
+  "usage": {
+    "elapsed_ms": 2353.84,
+    "prompt_sha256": "28bd0775921bdb095e19169b2e561c06f4d1a56a6c1ddd27ab670279624ab10c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 422,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 178,
+    "load_duration_ns": 135190888
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2353.84,
+        "prompt_sha256": "28bd0775921bdb095e19169b2e561c06f4d1a56a6c1ddd27ab670279624ab10c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 422,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 135190888
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "mandatory_deduction_after_assessable_deficit",
+    "meaning": "true means the entity must deduct the tax loss from remaining net exempt income after subtracting the excess",
+    "inputs": [
+      "net_exempt_income",
+      "deductions_exceed_total_assessable_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "net_exempt_income",
+          "value": true
+        },
+        {
+          "input": "deductions_exceed_total_assessable_income",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "net_exempt_income",
+          "value": true
+        },
+        {
+          "input": "deductions_exceed_total_assessable_income",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3",
+    "limitations": [
+      "the note indicates no choice is available, but the exact conditions for triggering the mandatory deduction are not modeled",
+      "the interaction with other subsections or sections is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "net_exempt_income"
+          },
+          {
+            "var": "deductions_exceed_total_assessable_income"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "net_exempt_income"
+          },
+          {
+            "var": "deductions_exceed_total_assessable_income"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1413,
+    "end": 1697,
+    "sha256": "7beb9865c702feef5445184dda6b993da6064715c85c7b8c1bd4996b1d3f8828"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

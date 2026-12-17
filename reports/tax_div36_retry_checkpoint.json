@@ -1,0 +1,44 @@
+{
+  "updated_at_utc": "2026-12-17T21:41:57.216255+00:00",
+  "jobs_sha256": "5a4fc120bf0e3d3b5137454859f9ae9aae0d861d23d194b788b8c3dfbcd5b6b9",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-div36-17-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 434, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 401, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/tax_div36_retry/tax-div36-17-3.tax_div36_retry_checkpoint.5a4fc120bf0e.failure.json",
+      "failure_report_sha256": "55a91f0ca64fe09a1f3d42f33cb4ad273919521acdd0e78bfb4eff72a11da9f0"
+    },
+    {
+      "name": "tax-div36-17-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fbc19a018a10a9c292e47e72d1c8f4376b3f8176748e002dd3faf8fd62603a89"
+    },
+    {
+      "name": "tax-div36-17-10",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0bc256ca5cffd1b57c4a411f63eeb0655f34a8c996bc8551f2deab6ad4234b35"
+    },
+    {
+      "name": "tax-div36-17-11",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "855a21c658f96e1920c5892f2f4ef305ea5d3a509e66615fa6e98aec03288332"
+    },
+    {
+      "name": "tax-div36-17-12",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7e4041d9f4eaf10a1afc577e94c69fa0d63eb406a562dc3c19e97ba4163833b3"
+    },
+    {
+      "name": "tax-div36-20-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ec83c9bcc50eb9ef6696c04887cb041bba11aeffd19637c7c20275fb198f2825"
+    },
+    {
+      "name": "tax-div36-55-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ae3aa9606be00840216aab069fe37bc573ec47bb541500688ee09c0b667b6d1d"
+    }
+  ]
+}

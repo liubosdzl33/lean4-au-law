@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:36:29.497460+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-20",
+  "provision_key": "v3:1a7e09337c7a068b4e249d70c99c755f58a4f91cd0d8534f5f11875d0f74c90c",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-20 Net exempt income",
+  "extractor_version": 5,
+  "provision_sha256": "80d7e4439c155a05c2ebe9b39b92d23afda62743938a9fff36eed8cacdf02216",
+  "focus": "1",
+  "focus_span": {
+    "start": 26,
+    "end": 356,
+    "sha256": "f83a44b3244f79b39b16059025e03d64fe7c4a19126bef630519ade671093207"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the resident net exempt income calculation.",
+  "usage": {
+    "elapsed_ms": 3170.37,
+    "prompt_sha256": "b093733d309a4df6ecb6806bb567e0e42eefecf8ef5999909192010c3ea0add1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 407,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 247,
+    "load_duration_ns": 139792186
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3170.37,
+        "prompt_sha256": "b093733d309a4df6ecb6806bb567e0e42eefecf8ef5999909192010c3ea0add1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 407,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 247,
+        "load_duration_ns": 139792186
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "resident_net_exempt_income_calculation",
+    "meaning": "true means the resident's total exempt income from all sources exceeds the total of losses and outgoings (except capital losses and outgoings) and any taxes payable outside Australia on that exempt income.",
+    "inputs": [
+      "exempt_income_total",
+      "losses_and_outgoings_total",
+      "taxes_payable_outside_australia"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "exempt_income_total",
+          "value": true
+        },
+        {
+          "input": "losses_and_outgoings_total",
+          "value": false
+        },
+        {
+          "input": "taxes_payable_outside_australia",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the definition of 'exempt income from all sources'",
+      "does not model the definition of 'losses and outgoings (except capital losses and outgoings)'",
+      "does not model the definition of 'taxes payable outside Australia on that exempt income'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "exempt_income_total"
+      },
+      {
+        "not": {
+          "var": "losses_and_outgoings_total"
+        }
+      },
+      {
+        "not": {
+          "var": "taxes_payable_outside_australia"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 26,
+    "end": 355,
+    "sha256": "a9655f0585c4c396bb492500e487141b7eca7c8aedc0490b4aadef246700973a"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

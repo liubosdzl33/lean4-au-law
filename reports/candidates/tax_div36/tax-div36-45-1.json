@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:37:59.230550+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-45",
+  "provision_key": "v3:cf43fe822518f9eaf5029bee0b3cef94d8df6a6e3c2fab4d7a4cb92967455b7c",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Operative provisions / section 36-45 Limit on deductions for amounts paid",
+  "extractor_version": 5,
+  "provision_sha256": "7f8a2defbf4f181232ab8581aeeb870b086324fe6f394a6f6332f7b586b46e7f",
+  "focus": "1",
+  "focus_span": {
+    "start": 66,
+    "end": 643,
+    "sha256": "2afbb1f99b97bb3ade102b16f7c33f64081d38c5686fcafd5e94ba6e023b14ba"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the aggregate limit on general payments.",
+  "usage": {
+    "elapsed_ms": 2590.84,
+    "prompt_sha256": "4f9705d1a0b8a67b9ac80a3092fe7f32393f13cc3acdbfacd72c0a220ece07c9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 468,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 209,
+    "load_duration_ns": 139699449
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2590.84,
+        "prompt_sha256": "4f9705d1a0b8a67b9ac80a3092fe7f32393f13cc3acdbfacd72c0a220ece07c9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 468,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 209,
+        "load_duration_ns": 139699449
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "aggregate_limit_on_general_payments",
+    "meaning": "true means the total deductions for amounts paid in the income year for debts incurred in the loss year does not exceed the tax loss reduced by specified amounts",
+    "inputs": [
+      "tax_loss",
+      "deductions_earlier_years",
+      "utilised_tax_loss",
+      "deductible_net_exempt_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "tax_loss",
+          "value": true
+        },
+        {
+          "input": "deductions_earlier_years",
+          "value": true
+        },
+        {
+          "input": "utilised_tax_loss",
+          "value": true
+        },
+        {
+          "input": "deductible_net_exempt_income",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "film_losses_not_modelled",
+      "specific_conditions_of_section_36_35_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "tax_loss"
+      },
+      {
+        "var": "deductions_earlier_years"
+      },
+      {
+        "var": "utilised_tax_loss"
+      },
+      {
+        "var": "deductible_net_exempt_income"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 66,
+    "end": 630,
+    "sha256": "8106877199e5c84df03f155e6249e39782a9c62c113b5d3d1263a3f0755386ed"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

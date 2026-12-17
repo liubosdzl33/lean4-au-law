@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:35:07.688628+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-15",
+  "provision_key": "v3:17e3ff31e34b69130c1acfbacd0d137d213b58dd08194147376552a33d950b8e",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-15 How to deduct tax losses of entities other than corporate tax entities",
+  "extractor_version": 5,
+  "provision_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+  "focus": "4",
+  "focus_span": {
+    "start": 1079,
+    "end": 1402,
+    "sha256": "b73ce0f605bb33ad6afdd0932c9aeb9771784ae9ab121c6a72607440dd7e8687"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the net exempt income adjustment for a deficit.",
+  "usage": {
+    "elapsed_ms": 2455.97,
+    "prompt_sha256": "aa601bf60cdf39ae83bd3f39ba704d7c2471ea8528f4bb58f8150b6569b7e5dd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 430,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 190,
+    "load_duration_ns": 127971019
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2455.97,
+        "prompt_sha256": "aa601bf60cdf39ae83bd3f39ba704d7c2471ea8528f4bb58f8150b6569b7e5dd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 430,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 190,
+        "load_duration_ns": 127971019
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "net_exempt_income_adjustment_for_deficit",
+    "meaning": "true means the net exempt income adjustment for a deficit is applicable when the excess deductions reduce the net exempt income.",
+    "inputs": [
+      "net_exempt_income_for_later_year",
+      "deductions_exceed_total_assessable_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "net_exempt_income_for_later_year",
+          "value": true
+        },
+        {
+          "input": "deductions_exceed_total_assessable_income",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact calculation of the adjustment is not modeled",
+      "the reference to section 36-20 is not included in the logic",
+      "the application to tax losses of entities other than corporate tax entities is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "net_exempt_income_for_later_year"
+      },
+      {
+        "var": "deductions_exceed_total_assessable_income"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1079,
+    "end": 1213,
+    "sha256": "a788ca255f98717943f3527847adca1a35e3f15b9e422e09d68c9bb09675617d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

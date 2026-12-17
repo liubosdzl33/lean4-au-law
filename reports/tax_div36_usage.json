@@ -1,0 +1,617 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/tax_div36_checkpoint.json",
+      "sha256": "4307d4618d813038ac5ba94753099c08f884b98f4b257ca3584ee728d5023ad9",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "tax-div36-15-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1553.2,
+                "prompt_sha256": "e7eeb24d37482d060e0e1b111c24059d899f63366d64145105e96ea53d9c6451",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 385,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 141,
+                "load_duration_ns": 127059235
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-15-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2405.27,
+                "prompt_sha256": "74524649a9a4fe72ef7185b7dd0bd318a71243264620bd3cf5cec45146cff8ea",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 430,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 178,
+                "load_duration_ns": 129739577
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-15-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2455.97,
+                "prompt_sha256": "aa601bf60cdf39ae83bd3f39ba704d7c2471ea8528f4bb58f8150b6569b7e5dd",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 430,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 190,
+                "load_duration_ns": 127971019
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-17-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2497.79,
+                "prompt_sha256": "82ddcaa27119f3f8f8b787951b62425c9404659e96e7263642a6271385f2e103",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 401,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 175,
+                "load_duration_ns": 130797044
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-17-3",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3221.25,
+                "prompt_sha256": "77a5a04ad472587448dbe1849e1a3638ef12357c0b11bf883931b9fb70e07817",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 490,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 221,
+                "load_duration_ns": 132383588
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1977.85,
+                "prompt_sha256": "9806ae69dc0a2c604a98b137b44abed2d98dbf28834a8138b991606c80c645a6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 703,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 192,
+                "load_duration_ns": 126851684
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2501.19,
+                "prompt_sha256": "9806ae69dc0a2c604a98b137b44abed2d98dbf28834a8138b991606c80c645a6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 703,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 192,
+                "load_duration_ns": 130046820
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-17-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2353.84,
+                "prompt_sha256": "28bd0775921bdb095e19169b2e561c06f4d1a56a6c1ddd27ab670279624ab10c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 422,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 178,
+                "load_duration_ns": 135190888
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-17-5",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3865.04,
+                "prompt_sha256": "054f361049206043da1bec6435f9c4233e60d28e9b5523e0fafa1bf9d67238da",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 1229,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 268,
+                "load_duration_ns": 130216891
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-17-6",
+          "status": "failed",
+          "attempts": [],
+          "unmeasured": true
+        },
+        {
+          "name": "tax-div36-17-10",
+          "status": "failed",
+          "attempts": [],
+          "unmeasured": true
+        },
+        {
+          "name": "tax-div36-17-11",
+          "status": "failed",
+          "attempts": [],
+          "unmeasured": true
+        },
+        {
+          "name": "tax-div36-17-12",
+          "status": "failed",
+          "attempts": [],
+          "unmeasured": true
+        },
+        {
+          "name": "tax-div36-20-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3170.37,
+                "prompt_sha256": "b093733d309a4df6ecb6806bb567e0e42eefecf8ef5999909192010c3ea0add1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 407,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 247,
+                "load_duration_ns": 139792186
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-20-2",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3326.19,
+                "prompt_sha256": "d3ee7265913ebb75b3518f9f7d0b8eede407223fc2b158d42b3b53115dd56647",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 481,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 234,
+                "load_duration_ns": 139938149
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['losses_and_outgoings_excluding_capital', 'taxes_paid_outside_australia_on_26ag_income']"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2280.72,
+                "prompt_sha256": "d068040259e3a152fda8ddd39b5e31ab5829e12c241da03fb92a3150b2ace5c5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 736,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 222,
+                "load_duration_ns": 134825502
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['losses_and_outgoings_excluding_capital', 'taxes_paid_outside_australia_on_26ag_income']"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2742.85,
+                "prompt_sha256": "d7fbc0aa4ffe7259b08575963cc905dbd1de1345ea89bc7d8dc5dc916fae1e4b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 755,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 222,
+                "load_duration_ns": 137041723
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['losses_and_outgoings_excluding_capital', 'taxes_paid_outside_australia_on_26ag_income']"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-35-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2516.51,
+                "prompt_sha256": "9e5e42358b30e2441e13e5c879e502d199e2f9fb71fdda6c032e749a12dc615c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 391,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 175,
+                "load_duration_ns": 133555047
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-35-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2696.45,
+                "prompt_sha256": "6a35be2088899cd557e0e887fa6f08a6bfb8f89fbbe71aa2450c249e54a5d85c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 452,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 226,
+                "load_duration_ns": 133869978
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-40-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1928.85,
+                "prompt_sha256": "e64d133702533aab437a9b0ebbbf2ff97c757103e29be9aa774c6f84db7892a8",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 432,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 145,
+                "load_duration_ns": 135850151
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-40-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3845.15,
+                "prompt_sha256": "732b9614d909a0a41cee2b976aaa936716288bdfb26609ed9895fa4a9d76bdbc",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 455,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 273,
+                "load_duration_ns": 134698049
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-40-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2782.87,
+                "prompt_sha256": "a226d34096170ab93d7560314272e1d4fa8eadeeb66039bc6a3b26d06692fe51",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 401,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 207,
+                "load_duration_ns": 137178370
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-45-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2590.84,
+                "prompt_sha256": "4f9705d1a0b8a67b9ac80a3092fe7f32393f13cc3acdbfacd72c0a220ece07c9",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 468,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 209,
+                "load_duration_ns": 139699449
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-45-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4660.37,
+                "prompt_sha256": "fca2cb95cd6173de04bd19b985ee5b891906687346f99a0a635906240bf7c824",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 461,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 315,
+                "load_duration_ns": 135031420
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-55-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 5084.59,
+                "prompt_sha256": "0ea0d56d2026436deb1418c174c942d90f959108df4e46fbd7e0c8d18a642d7f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 1325,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 324,
+                "load_duration_ns": 136081374
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-55-2",
+          "status": "failed",
+          "attempts": [],
+          "unmeasured": true
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/tax_div36_retry_checkpoint.json",
+      "sha256": "bf16ea9a512271fcf4a6a8d0ef9d86db936313b3e16457a8b51201dfff9b62f8",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "tax-div36-17-3",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2455.21,
+                "prompt_sha256": "c3e59ad15746541b416bab7fa4c5b5ffc027aeceda08aa040cf4f6270a7707d3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 491,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 212,
+                "load_duration_ns": 133644002
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2493.78,
+                "prompt_sha256": "cecf93f7b5049ddb6f49335d5c8347bc42391758be2ba73a536104c05c677847",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 696,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 211,
+                "load_duration_ns": 134193640
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3148.39,
+                "prompt_sha256": "6fcc368061aeb95415d085b09ee97b8910668caa03ca5755b7a9e309d364b5a0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 697,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 210,
+                "load_duration_ns": 132897319
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-17-6",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2081.34,
+                "prompt_sha256": "b7280d32d12caec5050f10131bd870cd6ba50d4474cf60e43ca4d1833fbe88e3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 372,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 132,
+                "load_duration_ns": 134687603
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1543.71,
+                "prompt_sha256": "4bb22325579eccfedcd917b797a6a757cc64fb05c4d0c3a3a7547d25c05c3caa",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 528,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 117,
+                "load_duration_ns": 132996958
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-17-10",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2592.83,
+                "prompt_sha256": "1aebe241e3daad201ac8b7bef41a9be08d02491403b156d244751eba8ad3db09",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 513,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 205,
+                "load_duration_ns": 136044080
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2407.32,
+                "prompt_sha256": "836677e5bf0df145ae18cb178e6cd39e6dd8e4a5a8b05dc4d176f58ae896ce6c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 741,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 169,
+                "load_duration_ns": 131495174
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-17-11",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1619.57,
+                "prompt_sha256": "43aad679c19b33a6e67e2e4500769cbcf39b03f3cf3d6385f25e6e5ddc3952c7",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 428,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 139,
+                "load_duration_ns": 129141084
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-17-12",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1359.65,
+                "prompt_sha256": "b4afd25e27ee340280645933c1bc1f1f5ee34a70938623ce01e407d0669b8807",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 409,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 102,
+                "load_duration_ns": 135158262
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-20-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2171.83,
+                "prompt_sha256": "a89bb4b1bbc1bd2090eb393174d07656ac178524f9b74a7b3633d8d2c307e9cd",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 482,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 191,
+                "load_duration_ns": 132353386
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-div36-55-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3044.3,
+                "prompt_sha256": "6dec11d4933b27842801318a80bc7f2852255a4b9b321da61e2b9cc56892278f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 740,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 252,
+                "load_duration_ns": 136179175
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 32,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 18054,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 6474,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 85375.09,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 5,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

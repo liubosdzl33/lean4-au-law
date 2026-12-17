@@ -139,6 +139,19 @@ used a reviewer-supplied input vocabulary after identifier validation
 failures. These comparisons use supplied bindings and do not approve any
 model output.
 
+The [repair model](../LeanAuLaw/Victoria/ResidentialTenancyRepairs.lean)
+covers selected rules in sections 72AA–76. It separates urgent self-repair,
+reimbursement, Director investigation and Tribunal applications. It includes
+hearing deadlines, required considerations, joinder and order content.
+Urgency, reasonable cost, prescribed amounts, valid notices and calendar
+findings are supplied. The model leaves the interaction between the
+reimbursement cap and the reasonable-cost wording for legal review.
+
+The [repair checks](../reports/vic_repair_checks.json) cover 252 assignments
+across 26 scenarios. The [draft comparisons](../reports/vic_draft_comparisons.json)
+identify errors involving alternative grounds, notice periods and joinder.
+The comparisons use stated assumptions and do not approve model output.
+
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
@@ -167,4 +180,11 @@ Use `--check` to validate saved drafts without inference.
 
 ```sh
 python3 tools/check_victoria_pets.py --check --verify-lean
+```
+
+For repair provisions, run `python3 -m tools.draft_victoria --source repairs`.
+Use `--check` to validate saved drafts without inference.
+
+```sh
+python3 tools/check_victoria_repairs.py --check --verify-lean
 ```

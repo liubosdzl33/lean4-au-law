@@ -425,3 +425,4 @@ import LeanAuLaw.Commonwealth.CriminalHearsay
 
 import LeanAuLaw.Victoria.ResidentialTenancyLocks
 import LeanAuLaw.Victoria.ResidentialTenancyPets
+import LeanAuLaw.Victoria.ResidentialTenancyRepairs

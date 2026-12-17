@@ -119,10 +119,21 @@ PET_JOBS = {
 }
 
 
+REPAIR_JOBS = {
+    "72AA": "When must the renter give written notice of damage or breakdown under section 72AA?",
+    "72": "When may the renter arrange urgent repairs under section 72(1), accounting for subsection (4)?",
+    "73": "When may a renter apply under section 73(1)? Treat the three grounds as alternatives.",
+    "74": "When may the renter apply under section 74(1) to investigate non-urgent repairs?",
+    "75": "When may the renter apply to the Tribunal for an order to comply with a Director report under section 75(1)(b) and (2)?",
+    "75A": "When may the provider join an owners corporation under section 75A(1)?",
+    "76": "When may the Tribunal make an order under section 76(1)? Focus on the breach finding.",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets"), default="interpretation")
+    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets", "repairs"), default="interpretation")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true", help="verify recorded candidates without model calls")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed drafts, retaining prior attempts")
@@ -130,16 +141,16 @@ def main() -> None:
     import shutil
     if not shutil.which("lean"):
         parser.error("lean is required on PATH; add ~/.elan/bin")
-    if args.source in ("tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets"):
+    if args.source in ("tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets", "repairs"):
         from tools.verify_victoria_tenancies import KEY, PINS as TENANCY_PINS, evidence, section_texts as tenancy_texts
         source, payload = read_source(key=KEY)
         if evidence(source, payload) != json.loads(TENANCY_PINS.read_text()):
             raise ValueError("tenancy section fingerprints differ")
         sections = tenancy_texts(payload)
         jobs = {"tenancies": TENANCY_JOBS, "rent-orders": RENT_ORDER_JOBS, "utilities": UTILITY_JOBS,
-                "duties": DUTY_JOBS, "provision": PROVISION_JOBS, "maintenance": MAINTENANCE_JOBS, "safety-records": SAFETY_RECORD_JOBS, "locks": LOCK_JOBS, "pets": PET_JOBS}[args.source]
+                "duties": DUTY_JOBS, "provision": PROVISION_JOBS, "maintenance": MAINTENANCE_JOBS, "safety-records": SAFETY_RECORD_JOBS, "locks": LOCK_JOBS, "pets": PET_JOBS, "repairs": REPAIR_JOBS}[args.source]
         default_report = {"tenancies": "vic_tenancies_drafts.json", "rent-orders": "vic_rent_orders_drafts.json",
-                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json", "provision": "vic_provision_drafts.json", "maintenance": "vic_maintenance_drafts.json", "safety-records": "vic_safety_records_drafts.json", "locks": "vic_locks_drafts.json", "pets": "vic_pets_drafts.json"}[args.source]
+                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json", "provision": "vic_provision_drafts.json", "maintenance": "vic_maintenance_drafts.json", "safety-records": "vic_safety_records_drafts.json", "locks": "vic_locks_drafts.json", "pets": "vic_pets_drafts.json", "repairs": "vic_repairs_drafts.json"}[args.source]
         args.output = args.output or ROOT / "reports" / default_report
     else:
         source, payload = read_source()
@@ -182,8 +193,8 @@ def main() -> None:
                 try:
                     candidate, usage = request_candidate(args.model, source,
                         {"label": section, "locator": f"{source['title']}, s {section}"},
-                        "", excerpt, task, feedback, refine=args.source in ("locks", "pets"),
-                        constrain_evidence=args.source == "pets" or (args.source == "locks" and section == "70A"),
+                        "", excerpt, task, feedback, refine=args.source in ("locks", "pets", "repairs"),
+                        constrain_evidence=args.source in ("pets", "repairs") or (args.source == "locks" and section == "70A"),
                         input_vocabulary=("provider", "reasonably_believes_without_consent")
                         if args.source == "pets" and section == "71D" else None)
                 except Exception as exc:

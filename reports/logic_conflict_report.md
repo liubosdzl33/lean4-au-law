@@ -4455,3 +4455,21 @@ The [local draft comparisons](vic_draft_comparisons.json) show discrepancies
 in sections 71A, 71C and 71E under the supplied bindings. The draft errors
 concern alternative consent routes, timing and discretionary factors.
 These findings concern the encodings and do not establish statutory conflicts.
+
+## Victorian repairs
+
+The [repair checks](vic_repair_checks.json) cover 252 assignments in 26
+scenarios. Urgent Tribunal grounds are alternatives. The non-urgent notice
+route requires the elapsed period, while the report route requires an issued
+report. Section 75(5) restricts a later section 212 application for the same
+duty after determination.
+
+Section 72(2)(b) limits reimbursement liability by reference to reasonable
+cost and a prescribed amount where applicable. Section 72(2)(c) separately
+refers to reimbursement of reasonable cost within seven days. The model
+keeps the amount and timing findings separate. Their interaction where
+cost exceeds an applicable cap needs legal interpretation.
+
+The [draft comparisons](vic_draft_comparisons.json) show differences for
+sections 72AA, 72, 73, 74, 75 and 75A under the supplied bindings.
+These are differences between draft encodings and the reviewed model.

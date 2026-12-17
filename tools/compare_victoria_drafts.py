@@ -25,6 +25,7 @@ MODELS = {
     "safety_records": ROOT / "reports/vic_safety_records_drafts.json",
     "locks": ROOT / "reports/vic_locks_drafts.json",
     "pets": ROOT / "reports/vic_pets_drafts.json",
+    "repairs": ROOT / "reports/vic_repairs_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -368,6 +369,54 @@ def cases():
            "Assume an application under section 71D. The listed factors are permissive and do not all need to hold.")
 
 
+    yield ("repairs", "72AA", ["damage", "breakdown", "notice"],
+           lambda x: {"notice_given": x["notice"]},
+           lambda x: (x["damage"] or x["breakdown"]) and not x["notice"],
+           lambda x: f"(damageNoticeRequired {b(x['damage'])} {b(x['breakdown'])} && !{b(x['notice'])})",
+           "Compare outstanding notice, treating notice given as written notice. The draft describes a duty but tests absence of notice.")
+    yield ("repairs", "72", ["steps", "unavailable", "notice", "paid", "timely", "urgent", "irreparable", "rating"],
+           lambda x: {"renter_take_reasonable_steps": x["steps"], "renter_unable_to_get_provider": x["unavailable"],
+                      "renter_give_7_days_notice": x["notice"], "provider_reimburse_renter": x["paid"],
+                      "provider_reimburse_within_7_days": x["timely"], "urgent_repairs_required": x["urgent"],
+                      "appliance_cannot_be_repaired": x["irreparable"], "renter_replace_with_higher_rating": x["rating"]},
+           lambda x: x["urgent"] and x["steps"] and x["unavailable"],
+           lambda x: f"urgentSelfRepairPermitted {b(x['urgent'])} false {b(x['steps'])} {b(x['unavailable'])}",
+           "Compare the section 72(1) permission, assuming no renter-supplied excluded item. Other subsection duties are separate.")
+    yield ("repairs", "73", ["cannot", "cost", "refused"],
+           lambda x: {"renter_cannot_meet_cost": x["cannot"], "repairs_cost_more_than_prescribed": x["cost"],
+                      "provider_refuses_to_pay": x["refused"]},
+           lambda x: any(x.values()),
+           lambda x: f"urgentTribunalApplicationPermitted true {b(x['cannot'])} {b(x['cost'])} {b(x['refused'])}",
+           "Assume urgent repairs. The three grounds are alternatives.")
+    yield ("repairs", "74", ["notice", "elapsed", "repaired"],
+           lambda x: {"notice_given": x["notice"], "repairs_not_carried_out": not x["repaired"]},
+           lambda x: x["notice"] and x["elapsed"] and not x["repaired"],
+           lambda x: f"investigationApplicationPermitted {b(x['notice'])} true {b(x['elapsed'])} {b(x['repaired'])}",
+           "Assume non-urgent repairs and valid written notice. The 14-day period must have expired.")
+    yield ("repairs", "75", ["notice", "elapsed", "repaired", "report"],
+           lambda x: {"notice_given": x["notice"], "repairs_not_carried_out": not x["repaired"],
+                      "report_issued": x["report"], "director_issued_report": x["report"]},
+           lambda x: (x["notice"] and x["elapsed"] and not x["repaired"]) or x["report"],
+           lambda x: f"nonUrgentTribunalApplicationPermitted "
+                     f"(nonUrgentNoticeRoute {b(x['notice'])} true {b(x['elapsed'])} {b(x['repaired'])}) "
+                     f"{b(x['report'])} true",
+           "Assume non-urgent repairs, valid written notice and an application seeking report compliance when a report exists.")
+    yield ("repairs", "75A", ["application", "damage", "adjoins", "responsible", "related"],
+           lambda x: {"application_for_breach_of_duty": x["application"],
+                      "damage_or_defects_to_common_property": x["damage"],
+                      "common_property_adjoins_premises": x["adjoins"],
+                      "determination_under_owners_corporations_act": x["related"]},
+           lambda x: x["application"] and x["damage"] and x["adjoins"] and x["responsible"],
+           lambda x: f"ownersCorporationJoinderPermitted {b(x['application'])} "
+                     f"{b(x['damage'] and x['adjoins'])} {b(x['responsible'])}",
+           "Compare joinder under subsection (1), with responsibility supplied. Concurrent determination is a separate power.")
+    yield ("repairs", "76", ["breach"],
+           lambda x: {"breach_findings": x["breach"]},
+           lambda x: x["breach"],
+           lambda x: f"repairOrdersPermitted {b(x['breach'])}",
+           "Compare the breach finding only, excluding the content of any order.")
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -396,7 +445,7 @@ def compare(verify_lean: bool) -> dict:
                          "provision": "ResidentialTenancyProvision",
                          "maintenance": "ResidentialTenancyMaintenance",
                          "safety_records": "ResidentialTenancySafetyRecords",
-                         "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets"}[source]
+                         "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -416,7 +465,8 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyMaintenance\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancySafetyRecords\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyLocks\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyPets\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyPets\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyRepairs\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -439,7 +489,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs")},
             "comparisons": rows}
 
 

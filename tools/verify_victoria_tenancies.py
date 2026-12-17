@@ -60,6 +60,11 @@ HEADINGS = {
     "71D": "Application to refuse consent to keep a pet on rented",
     "71E": "Tribunal orders—pets",
     "72AA": "Renter must report damage and breakdown of",
+    "72": "Urgent repairs", "73": "Application to Tribunal for urgent repairs",
+    "74": "Application to Director to investigate need for",
+    "75": "Application to Tribunal for non-urgent repairs",
+    "75A": "Residential rental provider may join owners",
+    "76": "What can the Tribunal order?", "77": "Payment of rent into Rent Special Account",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -72,7 +77,8 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("67", "68"), ("68", "68AA"), ("68AA", "68A"), ("68A", "68B"),
     ("68B", "68C"), ("68C", "69"), ("69", "70"), ("70", "70A"),
     ("70A", "70B"), ("70B", "71"), ("71", "71A"),
-    ("71A", "71B"), ("71B", "71C"), ("71C", "71D"), ("71D", "71E"), ("71E", "72AA"),
+    ("71A", "71B"), ("71B", "71C"), ("71C", "71D"), ("71D", "71E"), ("71E", "72AA"), ("72AA", "72"), ("72", "73"),
+    ("73", "74"), ("74", "75"), ("75", "75A"), ("75A", "76"), ("76", "77"),
 ]
 
 

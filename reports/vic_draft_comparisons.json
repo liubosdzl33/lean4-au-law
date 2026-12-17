@@ -69,6 +69,13 @@
       "generated_tokens": 2558,
       "model_elapsed_ms": 35273.72,
       "missing_usage_attempts": 0
+    },
+    "repairs": {
+      "recorded_attempts": 9,
+      "prompt_tokens": 7846,
+      "generated_tokens": 1919,
+      "model_elapsed_ms": 27754.96,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -105,7 +112,8 @@
     "maintenance": "0e2911d3b7f9a202b94ffe43291336cb22794571878097f4d630fa51fd13c446",
     "safety_records": "08ea23f68e77f03a636a2df98eac7cb8babaabc07432f3b91864d1de068affe0",
     "locks": "b2a6d8fb11ffdbef86fff9dfa1cdbc30abd13eae3fe026d14c86c42b5bb59581",
-    "pets": "2aab01e98cedafe25fb5831d886b9111952b258acf27e09ce53a37735bc828fa"
+    "pets": "2aab01e98cedafe25fb5831d886b9111952b258acf27e09ce53a37735bc828fa",
+    "repairs": "9e697cc251304f3c301c225fab09346e510aa03de7439a69708d2bfcd7024f08"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -117,7 +125,8 @@
     "ResidentialTenancyMaintenance": "20aa9036b2cab2a6791143b5c48318f110280648e829829715052ddba6f2ce56",
     "ResidentialTenancySafetyRecords": "17323b9f492d5e0073a1356721458a5443b1eff0bd2c40416746bc4fc0378544",
     "ResidentialTenancyLocks": "a01ae653c1d6dc3e48322c61b539995f89ab2339baa90a89b8f5aa347aadcaf9",
-    "ResidentialTenancyPets": "fc600c62c4e5ea6c31f92bc16e1ea2be5fc5d853f2d2034557b4256ebc5abb90"
+    "ResidentialTenancyPets": "fc600c62c4e5ea6c31f92bc16e1ea2be5fc5d853f2d2034557b4256ebc5abb90",
+    "ResidentialTenancyRepairs": "1391cf75aae60b8a827d8407439e92a51bfb085f7ed1090be3b0413568aedcc7"
   },
   "comparisons": [
     {
@@ -1650,6 +1659,350 @@
           "lean_reference": true
         }
       ]
+    },
+    {
+      "source": "repairs",
+      "section": "72AA",
+      "assumptions": "Compare outstanding notice, treating notice given as written notice. The draft describes a duty but tests absence of notice.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "damage": false,
+            "breakdown": false,
+            "notice": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "repairs",
+      "section": "72",
+      "assumptions": "Compare the section 72(1) permission, assuming no renter-supplied excluded item. Other subsection duties are separate.",
+      "assignments": 256,
+      "differences": 77,
+      "counterexamples": [
+        {
+          "findings": {
+            "steps": false,
+            "unavailable": false,
+            "notice": false,
+            "paid": false,
+            "timely": false,
+            "urgent": true,
+            "irreparable": true,
+            "rating": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "steps": false,
+            "unavailable": false,
+            "notice": false,
+            "paid": false,
+            "timely": true,
+            "urgent": true,
+            "irreparable": true,
+            "rating": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "steps": false,
+            "unavailable": false,
+            "notice": false,
+            "paid": true,
+            "timely": false,
+            "urgent": true,
+            "irreparable": true,
+            "rating": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "steps": false,
+            "unavailable": false,
+            "notice": false,
+            "paid": true,
+            "timely": true,
+            "urgent": true,
+            "irreparable": true,
+            "rating": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "steps": false,
+            "unavailable": false,
+            "notice": true,
+            "paid": false,
+            "timely": false,
+            "urgent": true,
+            "irreparable": true,
+            "rating": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "steps": false,
+            "unavailable": false,
+            "notice": true,
+            "paid": false,
+            "timely": true,
+            "urgent": true,
+            "irreparable": true,
+            "rating": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "steps": false,
+            "unavailable": false,
+            "notice": true,
+            "paid": true,
+            "timely": false,
+            "urgent": true,
+            "irreparable": true,
+            "rating": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "steps": false,
+            "unavailable": false,
+            "notice": true,
+            "paid": true,
+            "timely": true,
+            "urgent": false,
+            "irreparable": false,
+            "rating": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "repairs",
+      "section": "73",
+      "assumptions": "Assume urgent repairs. The three grounds are alternatives.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "cannot": false,
+            "cost": false,
+            "refused": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "cannot": false,
+            "cost": true,
+            "refused": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "cannot": false,
+            "cost": true,
+            "refused": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "cannot": true,
+            "cost": false,
+            "refused": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "cannot": true,
+            "cost": false,
+            "refused": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "cannot": true,
+            "cost": true,
+            "refused": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "repairs",
+      "section": "74",
+      "assumptions": "Assume non-urgent repairs and valid written notice. The 14-day period must have expired.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": true,
+            "elapsed": false,
+            "repaired": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "repairs",
+      "section": "75",
+      "assumptions": "Assume non-urgent repairs, valid written notice and an application seeking report compliance when a report exists.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": true,
+            "elapsed": true,
+            "repaired": false,
+            "report": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "repairs",
+      "section": "75A",
+      "assumptions": "Compare joinder under subsection (1), with responsibility supplied. Concurrent determination is a separate power.",
+      "assignments": 32,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "application": true,
+            "damage": false,
+            "adjoins": false,
+            "responsible": false,
+            "related": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "application": true,
+            "damage": false,
+            "adjoins": false,
+            "responsible": true,
+            "related": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "application": true,
+            "damage": false,
+            "adjoins": true,
+            "responsible": false,
+            "related": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "application": true,
+            "damage": false,
+            "adjoins": true,
+            "responsible": true,
+            "related": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "application": true,
+            "damage": true,
+            "adjoins": false,
+            "responsible": false,
+            "related": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "application": true,
+            "damage": true,
+            "adjoins": false,
+            "responsible": true,
+            "related": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "application": true,
+            "damage": true,
+            "adjoins": true,
+            "responsible": false,
+            "related": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "application": true,
+            "damage": true,
+            "adjoins": true,
+            "responsible": false,
+            "related": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "repairs",
+      "section": "76",
+      "assumptions": "Compare the breach finding only, excluding the content of any order.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
     }
   ]
 }

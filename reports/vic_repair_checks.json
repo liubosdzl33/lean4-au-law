@@ -1,0 +1,111 @@
+{
+  "model_sha256": "1391cf75aae60b8a827d8407439e92a51bfb085f7ed1090be3b0413568aedcc7",
+  "pins_sha256": "0c710b557d74310c97a15865e3006304165a88233d2ed0d7867abc1ea423dec0",
+  "scope": "Sections 72AA\u201376. Legal findings and calendar calculations are supplied.",
+  "checks": [
+    {
+      "scenario": "notice-trigger",
+      "assignments": 4
+    },
+    {
+      "scenario": "notice-duty",
+      "assignments": 8
+    },
+    {
+      "scenario": "self-repair",
+      "assignments": 16
+    },
+    {
+      "scenario": "repair-notice",
+      "assignments": 8
+    },
+    {
+      "scenario": "reimbursement",
+      "assignments": 16
+    },
+    {
+      "scenario": "replacement",
+      "assignments": 32
+    },
+    {
+      "scenario": "urgent-application",
+      "assignments": 16
+    },
+    {
+      "scenario": "guidelines",
+      "assignments": 2
+    },
+    {
+      "scenario": "nonUrgentNoticeRoute",
+      "assignments": 16
+    },
+    {
+      "scenario": "investigationApplicationPermitted",
+      "assignments": 16
+    },
+    {
+      "scenario": "negotiation",
+      "assignments": 4
+    },
+    {
+      "scenario": "report-content",
+      "assignments": 8
+    },
+    {
+      "scenario": "writing",
+      "assignments": 4
+    },
+    {
+      "scenario": "tribunal-routes",
+      "assignments": 8
+    },
+    {
+      "scenario": "report-application",
+      "assignments": 4
+    },
+    {
+      "scenario": "considerations",
+      "assignments": 16
+    },
+    {
+      "scenario": "section-212",
+      "assignments": 8
+    },
+    {
+      "scenario": "joinder",
+      "assignments": 8
+    },
+    {
+      "scenario": "concurrent",
+      "assignments": 4
+    },
+    {
+      "scenario": "orders",
+      "assignments": 2
+    },
+    {
+      "scenario": "order-content",
+      "assignments": 8
+    },
+    {
+      "scenario": "order-terms",
+      "assignments": 16
+    },
+    {
+      "scenario": "reimbursementTimely",
+      "assignments": 4
+    },
+    {
+      "scenario": "urgentHearingTimely",
+      "assignments": 4
+    },
+    {
+      "scenario": "nonUrgentHearingTimely",
+      "assignments": 4
+    },
+    {
+      "scenario": "liability-cap",
+      "assignments": 16
+    }
+  ]
+}

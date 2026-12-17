@@ -1,0 +1,661 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "72AA": "When must the renter give written notice of damage or breakdown under section 72AA?",
+      "72": "When may the renter arrange urgent repairs under section 72(1), accounting for subsection (4)?",
+      "73": "When may a renter apply under section 73(1)? Treat the three grounds as alternatives.",
+      "74": "When may the renter apply under section 74(1) to investigate non-urgent repairs?",
+      "75": "When may the renter apply to the Tribunal for an order to comply with a Director report under section 75(1)(b) and (2)?",
+      "75A": "When may the provider join an owners corporation under section 75A(1)?",
+      "76": "When may the Tribunal make an order under section 76(1)? Focus on the breach finding."
+    }
+  },
+  "drafts": {
+    "72AA": {
+      "binding": {
+        "section": "72AA",
+        "text_sha256": "37e7746c6694ed8fd72256c557ed0c4a93b597390431f246dfdfabb1d0fd37c8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1977.96,
+            "prompt_sha256": "f1e6e63d411ba5825f15da7864732452584099752a32ddb5e68635e39131ab45",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 494,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 148,
+            "load_duration_ns": 134688029
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_report_damage_or_breakdown",
+        "meaning": "true means the renter is required to give written notice as soon as practicable after becoming aware of damage or breakdown",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L6, L7, L8",
+        "limitations": [
+          "the requirement applies only to damage to the rented premises or breakdown of facilities, fixtures, furniture or equipment provided by the residential rental provider",
+          "the notice must be given as soon as practicable after becoming aware",
+          "the method of giving notice may include electronic communication as per section 506(1)(da)"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "notice_given"
+        }
+      },
+      "evidence": {
+        "start": 303,
+        "end": 497,
+        "sha256": "6530ae78d3b15e1760a49de9a391f204038e61e61df80a3087b33139c0174cc7",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_report_damage_or_breakdown (arg_notice_given : Bool) : Bool :=\n  (!arg_notice_given)\ntheorem candidate_must_report_damage_or_breakdown_has_true_case : candidate_must_report_damage_or_breakdown false = true := by decide\ntheorem candidate_must_report_damage_or_breakdown_has_false_case : candidate_must_report_damage_or_breakdown true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "72": {
+      "binding": {
+        "section": "72",
+        "text_sha256": "cbd6c5f23609e010dd1203057d55eb7eecfd850a97f270d27659e2e0641d497a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2765.34,
+            "prompt_sha256": "dce1572dad9593b17eca9c3bc7638aa6cb77f8437d52fdaa3857c89b818e71eb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1302,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 135945168
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5643.56,
+            "prompt_sha256": "1de6b76b3e3184703ba8f7c5fb9cdb7c53898e4e86e818f48a02b576a2f55d1b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1319,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 372,
+            "load_duration_ns": 131574779
+          }
+        }
+      ],
+      "candidate": {
+        "name": "renter_arrange_urgent_repairs",
+        "meaning": "the renter may arrange for urgent repairs to be carried out to the rented premises",
+        "inputs": [
+          "renter_take_reasonable_steps",
+          "renter_unable_to_get_provider",
+          "renter_give_7_days_notice",
+          "provider_reimburse_renter",
+          "provider_reimburse_within_7_days",
+          "urgent_repairs_required",
+          "appliance_cannot_be_repaired",
+          "renter_replace_with_higher_rating"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_take_reasonable_steps",
+              "value": true
+            },
+            {
+              "input": "renter_unable_to_get_provider",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "renter_give_7_days_notice",
+              "value": true
+            },
+            {
+              "input": "provider_reimburse_renter",
+              "value": true
+            },
+            {
+              "input": "provider_reimburse_within_7_days",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "urgent_repairs_required",
+              "value": true
+            },
+            {
+              "input": "appliance_cannot_be_repaired",
+              "value": true
+            },
+            {
+              "input": "renter_replace_with_higher_rating",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not account for the definition of 'urgent repairs'",
+          "does not model the conditions for reimbursement under subsection (2)(b) and (2)(c)",
+          "does not model the conditions for replacing appliances under subsection (3)",
+          "does not model the exceptions in subsection (4)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "renter_take_reasonable_steps"
+              },
+              {
+                "var": "renter_unable_to_get_provider"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "renter_give_7_days_notice"
+              },
+              {
+                "var": "provider_reimburse_renter"
+              },
+              {
+                "var": "provider_reimburse_within_7_days"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "urgent_repairs_required"
+              },
+              {
+                "var": "appliance_cannot_be_repaired"
+              },
+              {
+                "var": "renter_replace_with_higher_rating"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 104,
+        "sha256": "b74ef122fc93db41684a0fbec7df33fcd19c16a279c5477dc3ffea4bd8a252e7",
+        "truth_table_rows": 256,
+        "true_rows": 109,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_renter_arrange_urgent_repairs (arg_renter_take_reasonable_steps arg_renter_unable_to_get_provider arg_renter_give_7_days_notice arg_provider_reimburse_renter arg_provider_reimburse_within_7_days arg_urgent_repairs_required arg_appliance_cannot_be_repaired arg_renter_replace_with_higher_rating : Bool) : Bool :=\n  ((arg_renter_take_reasonable_steps && arg_renter_unable_to_get_provider) || (arg_renter_give_7_days_notice && arg_provider_reimburse_renter && arg_provider_reimburse_within_7_days) || (arg_urgent_repairs_required && arg_appliance_cannot_be_repaired && arg_renter_replace_with_higher_rating))\ntheorem candidate_renter_arrange_urgent_repairs_has_true_case : candidate_renter_arrange_urgent_repairs false false false false false true true true = true := by decide\ntheorem candidate_renter_arrange_urgent_repairs_has_false_case : candidate_renter_arrange_urgent_repairs false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "73": {
+      "binding": {
+        "section": "73",
+        "text_sha256": "f4011d492d6572a9b1e5482bd50731251d7a35d7a60eef7644f7dd6719996759"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3377.18,
+            "prompt_sha256": "e92f164afd29c1b477c873b6be2a7ec8070ff62ccdaf77016fa9f1666b19acd1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 841,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 226,
+            "load_duration_ns": 133076488
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_under_73_1",
+        "meaning": "true means the renter is eligible to apply under section 73(1) for an urgent repairs order",
+        "inputs": [
+          "renter_cannot_meet_cost",
+          "repairs_cost_more_than_prescribed",
+          "provider_refuses_to_pay"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_cannot_meet_cost",
+              "value": true
+            },
+            {
+              "input": "repairs_cost_more_than_prescribed",
+              "value": true
+            },
+            {
+              "input": "provider_refuses_to_pay",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "does not model the definition of 'urgent repairs'",
+          "does not model the definition of 'residential rental provider'",
+          "does not model the 'prescribed amount' or GST considerations",
+          "does not model the Tribunal's procedural obligations under subsection (2) or (3)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "renter_cannot_meet_cost"
+          },
+          {
+            "var": "repairs_cost_more_than_prescribed"
+          },
+          {
+            "var": "provider_refuses_to_pay"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 376,
+        "end": 605,
+        "sha256": "900e08372dbcd1768a3379ff5ab34be9b4ade17587bca257ce7441901ebef8a8",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_under_73_1 (arg_renter_cannot_meet_cost arg_repairs_cost_more_than_prescribed arg_provider_refuses_to_pay : Bool) : Bool :=\n  (arg_renter_cannot_meet_cost && arg_repairs_cost_more_than_prescribed && arg_provider_refuses_to_pay)\ntheorem candidate_may_apply_under_73_1_has_true_case : candidate_may_apply_under_73_1 true true true = true := by decide\ntheorem candidate_may_apply_under_73_1_has_false_case : candidate_may_apply_under_73_1 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "74": {
+      "binding": {
+        "section": "74",
+        "text_sha256": "63daa1907d41141cd2fd16d52754d03467d38b07811b0e2ac68bd17422196b46"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2654.86,
+            "prompt_sha256": "e9e41c0a547465a23fd3d2e7fcd1bc17c74c87fdb0a03ab2eb79d3fb84c9ca0b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1151,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 131591059
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_to_investigate",
+        "meaning": "true means the renter is entitled to apply to the Director to investigate non-urgent repairs under section 74(1) of the Residential Tenancies Act 1997",
+        "inputs": [
+          "notice_given",
+          "repairs_not_carried_out"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "repairs_not_carried_out",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "does not model the definition of 'non-urgent repairs'",
+          "does not model the definition of 'residential rental provider'",
+          "does not model the definition of 'breach of duty'",
+          "does not model the time frame for notice or repairs beyond 14 days"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "repairs_not_carried_out"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 91,
+        "end": 258,
+        "sha256": "ef21ab419bcada86bb78b980ad5b256ebb5aa6c04d966be78054730102b88134",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_to_investigate (arg_notice_given arg_repairs_not_carried_out : Bool) : Bool :=\n  (arg_notice_given && arg_repairs_not_carried_out)\ntheorem candidate_may_apply_to_investigate_has_true_case : candidate_may_apply_to_investigate true true = true := by decide\ntheorem candidate_may_apply_to_investigate_has_false_case : candidate_may_apply_to_investigate false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "75": {
+      "binding": {
+        "section": "75",
+        "text_sha256": "10abdceed2b6791e0f745235d0191db081660d2628d2ceac5a06aae7bbabe4cf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3291.85,
+            "prompt_sha256": "463c53b62deabca8123155d8f0cf34e2773e14f9be48e26f62d27b4645607905",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1105,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 228,
+            "load_duration_ns": 133524062
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_for_compliance_order",
+        "meaning": "true means the renter may apply to the Tribunal for an order to comply with a Director report",
+        "inputs": [
+          "notice_given",
+          "repairs_not_carried_out",
+          "report_issued",
+          "director_issued_report"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "repairs_not_carried_out",
+              "value": true
+            },
+            {
+              "input": "report_issued",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "director_issued_report",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the Tribunal's discretion under subsection (4)",
+          "does not model the requirement to provide documentary evidence under subsection (4)(c)",
+          "does not model the restriction under subsection (5) on applying for a compliance order under section 212"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "repairs_not_carried_out"
+              },
+              {
+                "var": "report_issued"
+              }
+            ]
+          },
+          {
+            "var": "director_issued_report"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 232,
+        "sha256": "3713434fcdb60acdc49d8218b103fbee29118ea3cf2c2f9d1018db2aa1904bba",
+        "truth_table_rows": 16,
+        "true_rows": 9,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_for_compliance_order (arg_notice_given arg_repairs_not_carried_out arg_report_issued arg_director_issued_report : Bool) : Bool :=\n  ((arg_notice_given && arg_repairs_not_carried_out && arg_report_issued) || arg_director_issued_report)\ntheorem candidate_can_apply_for_compliance_order_has_true_case : candidate_can_apply_for_compliance_order false false false true = true := by decide\ntheorem candidate_can_apply_for_compliance_order_has_false_case : candidate_can_apply_for_compliance_order false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "75A": {
+      "binding": {
+        "section": "75A",
+        "text_sha256": "e89fbd1fc0c38a3d912d125b8eb0bcf26c7f5eee6374fd7f496efba0e0eab038"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3493.56,
+            "prompt_sha256": "cd48d7e21cfe88362f6b4505a46bab9a94ed641a906ed1cee177677c4b136bc3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 508,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 233,
+            "load_duration_ns": 131803151
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_join_owners_corporation",
+        "meaning": "true means the provider may join the owners corporation as a party to the application",
+        "inputs": [
+          "application_for_breach_of_duty",
+          "damage_or_defects_to_common_property",
+          "common_property_adjoins_premises",
+          "determination_under_owners_corporations_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_for_breach_of_duty",
+              "value": true
+            },
+            {
+              "input": "damage_or_defects_to_common_property",
+              "value": true
+            },
+            {
+              "input": "common_property_adjoins_premises",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "application_for_breach_of_duty",
+              "value": true
+            },
+            {
+              "input": "determination_under_owners_corporations_act",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "join_only_in_application",
+          "not_all_applications_allow_join"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "application_for_breach_of_duty"
+              },
+              {
+                "var": "damage_or_defects_to_common_property"
+              },
+              {
+                "var": "common_property_adjoins_premises"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "application_for_breach_of_duty"
+              },
+              {
+                "var": "determination_under_owners_corporations_act"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 303,
+        "end": 478,
+        "sha256": "5ad1dacd5c56c4895568077669f445b609c06143f8f6243bb719e60682bc2abf",
+        "truth_table_rows": 16,
+        "true_rows": 5,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_join_owners_corporation (arg_application_for_breach_of_duty arg_damage_or_defects_to_common_property arg_common_property_adjoins_premises arg_determination_under_owners_corporations_act : Bool) : Bool :=\n  ((arg_application_for_breach_of_duty && arg_damage_or_defects_to_common_property && arg_common_property_adjoins_premises) || (arg_application_for_breach_of_duty && arg_determination_under_owners_corporations_act))\ntheorem candidate_may_join_owners_corporation_has_true_case : candidate_may_join_owners_corporation true false false true = true := by decide\ntheorem candidate_may_join_owners_corporation_has_false_case : candidate_may_join_owners_corporation false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "76": {
+      "binding": {
+        "section": "76",
+        "text_sha256": "70f56319460f702c63ac05de724ad14916ac55ec2f1e9d318c1b3195d45fe34b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2280.92,
+            "prompt_sha256": "c326b4124219a785903e5b5ef992e56ba5ff4822d7856fa1e9eb3f0a9e367799",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 553,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 129452641
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2269.73,
+            "prompt_sha256": "fc6111592e5b2605db3f31527e4e5aeeb284cb510cfd58f74a147fe4b8a571f4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 573,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 129719153
+          }
+        }
+      ],
+      "candidate": {
+        "name": "breach_findings",
+        "meaning": "the tribunal is satisfied that the residential rental provider is in breach of the duty to maintain the rented premises in good repair",
+        "inputs": [
+          "breach_findings"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "breach_findings",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "the specific repairs and timeframes are not modeled",
+          "the compensation section is not modeled",
+          "the amended and substituted provisions are not modeled"
+        ]
+      },
+      "formula": {
+        "var": "breach_findings"
+      },
+      "evidence": {
+        "start": 32,
+        "end": 265,
+        "sha256": "3fdf1ce3d3292b159775eb6c08fedab70dd08b55254425a205e4f62925e78718",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_breach_findings (arg_breach_findings : Bool) : Bool :=\n  arg_breach_findings\ntheorem candidate_breach_findings_has_true_case : candidate_breach_findings true = true := by decide\ntheorem candidate_breach_findings_has_false_case : candidate_breach_findings false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -160,6 +160,13 @@
       "generated_tokens": 3944,
       "model_elapsed_ms": 51579.83,
       "missing_usage_attempts": 0
+    },
+    "challenges": {
+      "recorded_attempts": 5,
+      "prompt_tokens": 2976,
+      "generated_tokens": 1129,
+      "model_elapsed_ms": 15049.53,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -182,6 +189,12 @@
       "source": "safety_records",
       "section": "68C",
       "status": "failed"
+    },
+    {
+      "source": "challenges",
+      "section": "91ZZR",
+      "status": "unbound",
+      "reason": "The draft uses the legal conclusion about preserved rights as its input."
     },
     {
       "source": "notice_procedure",
@@ -233,7 +246,8 @@
     "provider_notice": "10e9d45f0343dfb733d3c304e99ab4c7aabd241eb70408211bbbdd8146c675a0",
     "housing_notice": "1579e8741652421e46c840dad4f1c8440994a7407d29cf607966f540ad0165d7",
     "notice_limits": "8f0e1c531236d0eab70ef70d7bd6f95e60aebcf7e6662943a671b40ac2cb7de8",
-    "notice_procedure": "a08379af307576525b927635859c80863c7236d132e452f5d4c8c81648bf266c"
+    "notice_procedure": "a08379af307576525b927635859c80863c7236d132e452f5d4c8c81648bf266c",
+    "challenges": "814d6cfbd85ebeb3c3f266f821cbf4be5fbaf1b1f204826afd69218d41b89c7b"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -259,7 +273,8 @@
     "ResidentialTenancyProviderNotice": "f8b5382a75e7c6c332af832bfc6ef2075060b60e67847a385d80da3786d92b93",
     "ResidentialTenancyHousingNotice": "869aa9bd2a8cb34fac3fb52608029d1bd89f40d29bed1a14c2b94025ac679601",
     "ResidentialTenancyNoticeLimits": "4184a5adf7c0ea8a5cb763f63fa85e2a912fe3c0b34ec434f5e78d514d03a38a",
-    "ResidentialTenancyNoticeProcedure": "04ba977aed1eab8007babf4189a991649ca8975937eb3680b1041e7bf26fcf51"
+    "ResidentialTenancyNoticeProcedure": "04ba977aed1eab8007babf4189a991649ca8975937eb3680b1041e7bf26fcf51",
+    "ResidentialTenancyChallenges": "17bc5659cc00e65d199a5d6a7499fc44327a52770ba43382b9572aed7584f77c"
   },
   "comparisons": [
     {
@@ -5451,6 +5466,103 @@
           },
           "draft": true,
           "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "challenges",
+      "section": "91ZZS",
+      "assumptions": "Listed means one of the six sections in 91ZZS. Hearing means on or before the possession hearing.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "received": true,
+            "listed": true,
+            "timely": true,
+            "possession": false,
+            "hearing": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "received": true,
+            "listed": true,
+            "timely": true,
+            "possession": false,
+            "hearing": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "received": true,
+            "listed": true,
+            "timely": true,
+            "possession": true,
+            "hearing": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "challenges",
+      "section": "91ZZT",
+      "assumptions": "Assume the Tribunal previously determined validity. Exceptional circumstances must be found by the Tribunal.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "exceptional": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "challenges",
+      "section": "91ZZU",
+      "assumptions": "Listed uses 91ZI as a representative. The draft omits 91ZZEA and 91ZZEB as well as timing and grounds.",
+      "assignments": 64,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "received": true,
+            "listed": true,
+            "timely": true,
+            "possession": true,
+            "hearing": true,
+            "alleged": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "challenges",
+      "section": "91ZZV",
+      "assumptions": "Assume a section 91ZZU application and Tribunal findings. Causation means the relevant act was caused by the person who subjected the applicant to violence. Invalidity is not a prerequisite finding.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "invalid": false,
+            "violence": true,
+            "causal": true
+          },
+          "draft": false,
+          "lean_reference": true
         }
       ]
     }

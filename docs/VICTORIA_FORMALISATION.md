@@ -481,3 +481,27 @@ are supplied. The checks do not establish service or possession rights.
 python3 tools/check_victoria_notice_procedure.py --check --verify-lean
 python3 -m tools.draft_victoria --source notice-procedure --check
 ```
+
+## Notice challenges
+
+Sections 91ZZR–91ZZV are modeled in
+[ResidentialTenancyChallenges](../LeanAuLaw/Victoria/ResidentialTenancyChallenges.lean).
+Section 91ZZR preserves existing rights to challenge other notices. Sections
+91ZZS and 91ZZU have different lists of notices. Both require an application
+on or before the possession hearing and within 30 days of the notice being
+given. Section 91ZZU also requires the specified allegation of a causal link
+to family or personal violence.
+
+Under section 91ZZT the Tribunal may determine validity. A prior valid
+determination bars a further challenge unless the Tribunal is satisfied of
+exceptional circumstances. Section 479 remains unaffected. Section 91ZZV
+requires an invalidity order on a section 91ZZU application when the Tribunal
+is satisfied of both the violence and the specified causal link.
+
+Receipt, hearing order, allegations and Tribunal findings are supplied.
+The model does not decide those facts or independently establish other rights.
+
+```sh
+python3 tools/check_victoria_challenges.py --check --verify-lean
+python3 -m tools.draft_victoria --source challenges --check
+```

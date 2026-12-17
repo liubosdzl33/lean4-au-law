@@ -38,6 +38,7 @@ MODELS = {
     "housing_notice": ROOT / "reports/vic_housing_notice_drafts.json",
     "notice_limits": ROOT / "reports/vic_notice_limits_drafts.json",
     "notice_procedure": ROOT / "reports/vic_notice_procedure_drafts.json",
+    "challenges": ROOT / "reports/vic_challenge_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -943,7 +944,36 @@ def cases():
            lambda x: f"ordinaryWithdrawal {b(x['given'])} {b(x['written'])} {b(x['sender'])} {b(x['recipient'])}",
            "Compare ordinary withdrawal under section 91ZZQ. A written notice is required.")
 
+    yield ("challenges", "91ZZS", ["received", "listed", "timely", "possession", "hearing"],
+           lambda x: {"notice_to_vacate_given": x["received"],
+                      "notice_to_vacate_from_sections_91zx_to_91zzc": x["listed"],
+                      "application_made_within_30_days": x["timely"]},
+           lambda x: all(x.values()),
+           lambda x: f"sectionSApplication .{'zx' if x['listed'] else 'other'} {b(x['received'])} {b(x['possession'])} {b(x['hearing'])} 0 {30 if x['timely'] else 31}",
+           "Listed means one of the six sections in 91ZZS. Hearing means on or before the possession hearing.")
+    yield ("challenges", "91ZZT", ["exceptional"],
+           lambda x: {"notice_valid": True, "exceptional_circumstances": x["exceptional"]},
+           lambda x: x["exceptional"],
+           lambda x: f"!furtherChallengeBar true {b(x['exceptional'])}",
+           "Assume the Tribunal previously determined validity. Exceptional circumstances must be found by the Tribunal.")
+
+
+    yield ("challenges", "91ZZU", ["received", "listed", "timely", "possession", "hearing", "alleged"],
+           lambda x: {"notice_to_vacate_received": x["received"],
+                      "notice_to_vacate_from_91zi": x["listed"],
+                      **{f"notice_to_vacate_from_91{section}": False for section in ("zj", "zk", "zo", "zp", "zq", "zr")}},
+           lambda x: all(x.values()),
+           lambda x: f"sectionUApplication .{'zi' if x['listed'] else 'other'} {b(x['received'])} {b(x['possession'])} {b(x['hearing'])} {b(x['alleged'])} 0 {30 if x['timely'] else 31}",
+           "Listed uses 91ZI as a representative. The draft omits 91ZZEA and 91ZZEB as well as timing and grounds.")
+    yield ("challenges", "91ZZV", ["invalid", "violence", "causal"],
+           lambda x: {"notice_to_vacate_invalid": x["invalid"], "family_or_personal_violence": x["violence"],
+                      "act_caused_by_violence": x["causal"]},
+           lambda x: x["violence"] and x["causal"],
+           lambda x: f"mandatoryInvalidOrder true {b(x['violence'])} {b(x['causal'])}",
+           "Assume a section 91ZZU application and Tribunal findings. Causation means the relevant act was caused by the person who subjected the applicant to violence. Invalidity is not a prerequisite finding.")
+
 UNBOUND = {
+    ("challenges", "91ZZR"): "The draft uses the legal conclusion about preserved rights as its input.",
     ("notice_procedure", "91ZZP"): "The draft uses the legal conclusion about other notices as an input, rather than their validity.",
     ("notice_limits", "91ZZA"): "Draft inputs describe who gives notice rather than who will occupy the premises.",
     ("creation_protection", "91X"): "Draft inputs do not represent the making of a section 91W order, the statutory trigger.",
@@ -982,7 +1012,7 @@ def compare(verify_lean: bool) -> dict:
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
                          "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry",
                          "entry_remedies": "ResidentialTenancyEntryRemedies",
-                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda", "vacating": "ResidentialTenancyVacating", "provider_notice": "ResidentialTenancyProviderNotice", "housing_notice": "ResidentialTenancyHousingNotice", "notice_limits": "ResidentialTenancyNoticeLimits", "notice_procedure": "ResidentialTenancyNoticeProcedure"}[source]
+                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda", "vacating": "ResidentialTenancyVacating", "provider_notice": "ResidentialTenancyProviderNotice", "housing_notice": "ResidentialTenancyHousingNotice", "notice_limits": "ResidentialTenancyNoticeLimits", "notice_procedure": "ResidentialTenancyNoticeProcedure", "challenges": "ResidentialTenancyChallenges"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -1016,6 +1046,7 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyHousingNotice\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyNoticeLimits\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyNoticeProcedure\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyChallenges\n"
                   "open LeanAuLaw.Victoria.ResidentialTenancyCreation\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
@@ -1042,7 +1073,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda", "ResidentialTenancyVacating", "ResidentialTenancyProviderNotice", "ResidentialTenancyHousingNotice", "ResidentialTenancyNoticeLimits", "ResidentialTenancyNoticeProcedure")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda", "ResidentialTenancyVacating", "ResidentialTenancyProviderNotice", "ResidentialTenancyHousingNotice", "ResidentialTenancyNoticeLimits", "ResidentialTenancyNoticeProcedure", "ResidentialTenancyChallenges")},
             "comparisons": rows}
 
 

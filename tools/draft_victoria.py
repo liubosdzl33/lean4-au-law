@@ -266,10 +266,19 @@ NOTICE_PROCEDURE_JOBS = {
 }
 
 
+CHALLENGE_JOBS = {
+    "91ZZR": "Does this subdivision remove an existing right to challenge another notice?",
+    "91ZZS": "When may a renter apply under section 91ZZS?",
+    "91ZZT": "When may a renter further challenge a notice determined valid under section 91ZZT(2)?",
+    "91ZZU": "When may a renter apply under section 91ZZU?",
+    "91ZZV": "When must the Tribunal make an invalidity order under section 91ZZV?",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure"), default="interpretation")
+    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges"), default="interpretation")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true", help="verify recorded candidates without model calls")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed drafts, retaining prior attempts")
@@ -277,16 +286,16 @@ def main() -> None:
     import shutil
     if not shutil.which("lean"):
         parser.error("lean is required on PATH; add ~/.elan/bin")
-    if args.source in ("tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure"):
+    if args.source in ("tenancies", "rent-orders", "utilities", "duties", "provision", "maintenance", "safety-records", "locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges"):
         from tools.verify_victoria_tenancies import KEY, PINS as TENANCY_PINS, evidence, section_texts as tenancy_texts
         source, payload = read_source(key=KEY)
         if evidence(source, payload) != json.loads(TENANCY_PINS.read_text()):
             raise ValueError("tenancy section fingerprints differ")
         sections = tenancy_texts(payload)
         jobs = {"tenancies": TENANCY_JOBS, "rent-orders": RENT_ORDER_JOBS, "utilities": UTILITY_JOBS,
-                "duties": DUTY_JOBS, "provision": PROVISION_JOBS, "maintenance": MAINTENANCE_JOBS, "safety-records": SAFETY_RECORD_JOBS, "locks": LOCK_JOBS, "pets": PET_JOBS, "repairs": REPAIR_JOBS, "rent-account": RENT_ACCOUNT_JOBS, "assignment": ASSIGNMENT_JOBS, "entry": ENTRY_JOBS, "entry-remedies": ENTRY_REMEDY_JOBS, "termination": TERMINATION_JOBS, "creation-protection": CREATION_PROTECTION_JOBS, "sda": SDA_JOBS, "vacating": VACATING_JOBS, "provider-notice": PROVIDER_NOTICE_JOBS, "housing-notice": HOUSING_NOTICE_JOBS, "notice-limits": NOTICE_LIMIT_JOBS, "notice-procedure": NOTICE_PROCEDURE_JOBS}[args.source]
+                "duties": DUTY_JOBS, "provision": PROVISION_JOBS, "maintenance": MAINTENANCE_JOBS, "safety-records": SAFETY_RECORD_JOBS, "locks": LOCK_JOBS, "pets": PET_JOBS, "repairs": REPAIR_JOBS, "rent-account": RENT_ACCOUNT_JOBS, "assignment": ASSIGNMENT_JOBS, "entry": ENTRY_JOBS, "entry-remedies": ENTRY_REMEDY_JOBS, "termination": TERMINATION_JOBS, "creation-protection": CREATION_PROTECTION_JOBS, "sda": SDA_JOBS, "vacating": VACATING_JOBS, "provider-notice": PROVIDER_NOTICE_JOBS, "housing-notice": HOUSING_NOTICE_JOBS, "notice-limits": NOTICE_LIMIT_JOBS, "notice-procedure": NOTICE_PROCEDURE_JOBS, "challenges": CHALLENGE_JOBS}[args.source]
         default_report = {"tenancies": "vic_tenancies_drafts.json", "rent-orders": "vic_rent_orders_drafts.json",
-                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json", "provision": "vic_provision_drafts.json", "maintenance": "vic_maintenance_drafts.json", "safety-records": "vic_safety_records_drafts.json", "locks": "vic_locks_drafts.json", "pets": "vic_pets_drafts.json", "repairs": "vic_repairs_drafts.json", "rent-account": "vic_rent_account_drafts.json", "assignment": "vic_assignment_drafts.json", "entry": "vic_entry_drafts.json", "entry-remedies": "vic_entry_remedies_drafts.json", "termination": "vic_termination_drafts.json", "creation-protection": "vic_creation_protection_drafts.json", "sda": "vic_sda_drafts.json", "vacating": "vic_vacating_drafts.json", "provider-notice": "vic_provider_notice_drafts.json", "housing-notice": "vic_housing_notice_drafts.json", "notice-limits": "vic_notice_limits_drafts.json", "notice-procedure": "vic_notice_procedure_drafts.json"}[args.source]
+                          "utilities": "vic_utilities_drafts.json", "duties": "vic_duties_drafts.json", "provision": "vic_provision_drafts.json", "maintenance": "vic_maintenance_drafts.json", "safety-records": "vic_safety_records_drafts.json", "locks": "vic_locks_drafts.json", "pets": "vic_pets_drafts.json", "repairs": "vic_repairs_drafts.json", "rent-account": "vic_rent_account_drafts.json", "assignment": "vic_assignment_drafts.json", "entry": "vic_entry_drafts.json", "entry-remedies": "vic_entry_remedies_drafts.json", "termination": "vic_termination_drafts.json", "creation-protection": "vic_creation_protection_drafts.json", "sda": "vic_sda_drafts.json", "vacating": "vic_vacating_drafts.json", "provider-notice": "vic_provider_notice_drafts.json", "housing-notice": "vic_housing_notice_drafts.json", "notice-limits": "vic_notice_limits_drafts.json", "notice-procedure": "vic_notice_procedure_drafts.json", "challenges": "vic_challenge_drafts.json"}[args.source]
         args.output = args.output or ROOT / "reports" / default_report
     else:
         source, payload = read_source()
@@ -329,8 +338,8 @@ def main() -> None:
                 try:
                     candidate, usage = request_candidate(args.model, source,
                         {"label": section, "locator": f"{source['title']}, s {section}"},
-                        "", excerpt, task, feedback, refine=args.source in ("locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure"),
-                        constrain_evidence=args.source in ("pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure") or (args.source == "locks" and section == "70A"),
+                        "", excerpt, task, feedback, refine=args.source in ("locks", "pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges"),
+                        constrain_evidence=args.source in ("pets", "repairs", "rent-account", "assignment", "entry", "entry-remedies", "termination", "creation-protection", "sda", "vacating", "provider-notice", "housing-notice", "notice-limits", "notice-procedure", "challenges") or (args.source == "locks" and section == "70A"),
                         input_vocabulary=("provider", "reasonably_believes_without_consent")
                         if args.source == "pets" and section == "71D" else None)
                 except Exception as exc:

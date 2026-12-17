@@ -4683,3 +4683,21 @@ written withdrawal. Section 91ZZP remains unbound because the draft treats
 the legal conclusion as an input. Eleven local drafts used 11,464 prompt
 and 3,944 generated tokens across 18 recorded attempts, including retries.
 These are encoding differences under supplied findings.
+
+## Victorian notice challenges
+
+The [challenge checks](vic_challenge_checks.json) cover sections
+91ZZR–91ZZV across 3,896 finite assignments. The two application routes use
+different notice lists and require both the hearing boundary and the
+30-day deadline. An allegation permits the section 91ZZU route, while
+section 91ZZV requires Tribunal findings before an invalidity order.
+
+The [local draft comparisons](vic_draft_comparisons.json) found differences
+for sections 91ZZS, 91ZZT, 91ZZU and 91ZZV. The drafts omit the hearing
+boundary, combine prior validity and exceptional circumstances incorrectly,
+require every listed notice source simultaneously, or treat invalidity as
+a prerequisite. Section 91ZZR remains unbound because its draft uses the
+legal conclusion as an input. Five local drafts used 2,976 prompt tokens
+and 1,129 generated tokens across five recorded attempts. These differences
+concern draft encodings and supplied findings. They do not establish a
+conflict in the legislation.

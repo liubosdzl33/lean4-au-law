@@ -1,0 +1,430 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "91ZZR": "Does this subdivision remove an existing right to challenge another notice?",
+      "91ZZS": "When may a renter apply under section 91ZZS?",
+      "91ZZT": "When may a renter further challenge a notice determined valid under section 91ZZT(2)?",
+      "91ZZU": "When may a renter apply under section 91ZZU?",
+      "91ZZV": "When must the Tribunal make an invalidity order under section 91ZZV?"
+    }
+  },
+  "drafts": {
+    "91ZZR": {
+      "binding": {
+        "section": "91ZZR",
+        "text_sha256": "0af47044a2c20ac1d5d2c3f8f8c70cbfc0b2fe8d1de9d4a7564a9b6475094abb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1538.35,
+            "prompt_sha256": "a2be2be7e495646327021fdeb3b4cc7bf6fdf45712fc64936ab7ee3c95b586e7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 425,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 137,
+            "load_duration_ns": 137361232
+          }
+        }
+      ],
+      "candidate": {
+        "name": "does_subdivision_remove_right_to_challenge",
+        "meaning": "true means the subdivision does remove the right to challenge another notice",
+        "inputs": [
+          "nothing_in_subdivision_affects_right"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "nothing_in_subdivision_affects_right",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the text does not specify which rights are affected or how the subdivision interacts with other sections",
+          "the phrase 'challenge the validity of any other notice' is not explicitly modeled"
+        ]
+      },
+      "formula": {
+        "var": "nothing_in_subdivision_affects_right"
+      },
+      "evidence": {
+        "start": 155,
+        "end": 233,
+        "sha256": "332f749c2e3dc27e3b8faf410d28f316c45a81465f0497c5ce039eb4d4e8d50f",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_does_subdivision_remove_right_to_challenge (arg_nothing_in_subdivision_affects_right : Bool) : Bool :=\n  arg_nothing_in_subdivision_affects_right\ntheorem candidate_does_subdivision_remove_right_to_challenge_has_true_case : candidate_does_subdivision_remove_right_to_challenge true = true := by decide\ntheorem candidate_does_subdivision_remove_right_to_challenge_has_false_case : candidate_does_subdivision_remove_right_to_challenge false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZZS": {
+      "binding": {
+        "section": "91ZZS",
+        "text_sha256": "4876166c0a6a97138440eaa669b462e1e8cfcb68560b8a287432f68bd8136557"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2654.12,
+            "prompt_sha256": "5a6aa584dac4905dbe4f5400be77a1fb7240944795fc433e9a252bdf52b9af46",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 611,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 224,
+            "load_duration_ns": 136117883
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_under_91zzs",
+        "meaning": "true means the renter is allowed to apply to the Tribunal under section 91ZZS",
+        "inputs": [
+          "notice_to_vacate_given",
+          "notice_to_vacate_from_sections_91zx_to_91zzc",
+          "application_made_within_30_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_vacate_given",
+              "value": true
+            },
+            {
+              "input": "notice_to_vacate_from_sections_91zx_to_91zzc",
+              "value": true
+            },
+            {
+              "input": "application_made_within_30_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific hearing timeline",
+          "does not model the Tribunal's decision on the application",
+          "does not model the nature of the notice to vacate"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_vacate_given"
+          },
+          {
+            "var": "notice_to_vacate_from_sections_91zx_to_91zzc"
+          },
+          {
+            "var": "application_made_within_30_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 233,
+        "sha256": "f42d913a288a492e96e7520a59604920a16ccf714f260fb87b763b54eab57e8d",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_under_91zzs (arg_notice_to_vacate_given arg_notice_to_vacate_from_sections_91zx_to_91zzc arg_application_made_within_30_days : Bool) : Bool :=\n  (arg_notice_to_vacate_given && arg_notice_to_vacate_from_sections_91zx_to_91zzc && arg_application_made_within_30_days)\ntheorem candidate_may_apply_under_91zzs_has_true_case : candidate_may_apply_under_91zzs true true true = true := by decide\ntheorem candidate_may_apply_under_91zzs_has_false_case : candidate_may_apply_under_91zzs false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZZT": {
+      "binding": {
+        "section": "91ZZT",
+        "text_sha256": "abf74f111afb8305fd5a156810e5c15f37f92f2f753ea16c254bc6b0a8517d7c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2136.0,
+            "prompt_sha256": "07c8f808d044bb5ea88e392b7334aadcef4dd3e9b0d0472acbd8fe99eda04a03",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 563,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 138507593
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_renter_challenge",
+        "meaning": "true means the renter is entitled to further challenge the validity of the notice to vacate",
+        "inputs": [
+          "notice_valid",
+          "exceptional_circumstances"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_valid",
+              "value": false
+            },
+            {
+              "input": "exceptional_circumstances",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14",
+        "limitations": [
+          "does not model the Tribunal's discretion in determining exceptional circumstances",
+          "does not model the application process under section 91ZZS",
+          "does not model the operation of section 479"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "notice_valid"
+            }
+          },
+          {
+            "var": "exceptional_circumstances"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 410,
+        "end": 652,
+        "sha256": "e7b168564c183e21c1b7f34e42ed4939bf631fced3948b66a15375b4dfed9262",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_renter_challenge (arg_notice_valid arg_exceptional_circumstances : Bool) : Bool :=\n  ((!arg_notice_valid) && arg_exceptional_circumstances)\ntheorem candidate_may_renter_challenge_has_true_case : candidate_may_renter_challenge false true = true := by decide\ntheorem candidate_may_renter_challenge_has_false_case : candidate_may_renter_challenge false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZZU": {
+      "binding": {
+        "section": "91ZZU",
+        "text_sha256": "c05c2caf8272ced0496aca355fa99b434c7c96ed352de47087ec425238844951"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5746.91,
+            "prompt_sha256": "35b595f2c346a2a4dd735704ed8e107609b4951b3cbbf74bc510cb184e6d65be",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 737,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 388,
+            "load_duration_ns": 133714844
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_under_91zzu",
+        "meaning": "true means the renter is eligible to apply under section 91ZZU",
+        "inputs": [
+          "notice_to_vacate_received",
+          "notice_to_vacate_from_91zi",
+          "notice_to_vacate_from_91zj",
+          "notice_to_vacate_from_91zk",
+          "notice_to_vacate_from_91zo",
+          "notice_to_vacate_from_91zp",
+          "notice_to_vacate_from_91zq",
+          "notice_to_vacate_from_91zr"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_vacate_received",
+              "value": true
+            },
+            {
+              "input": "notice_to_vacate_from_91zi",
+              "value": true
+            },
+            {
+              "input": "notice_to_vacate_from_91zj",
+              "value": true
+            },
+            {
+              "input": "notice_to_vacate_from_91zk",
+              "value": true
+            },
+            {
+              "input": "notice_to_vacate_from_91zo",
+              "value": true
+            },
+            {
+              "input": "notice_to_vacate_from_91zp",
+              "value": true
+            },
+            {
+              "input": "notice_to_vacate_from_91zq",
+              "value": true
+            },
+            {
+              "input": "notice_to_vacate_from_91zr",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "application_must_be_within_30_days",
+          "grounds_must_be_family_or_personal_violence",
+          "must_be_before_hearing_of_possession_order"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_vacate_received"
+          },
+          {
+            "var": "notice_to_vacate_from_91zi"
+          },
+          {
+            "var": "notice_to_vacate_from_91zj"
+          },
+          {
+            "var": "notice_to_vacate_from_91zk"
+          },
+          {
+            "var": "notice_to_vacate_from_91zo"
+          },
+          {
+            "var": "notice_to_vacate_from_91zp"
+          },
+          {
+            "var": "notice_to_vacate_from_91zq"
+          },
+          {
+            "var": "notice_to_vacate_from_91zr"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 146,
+        "sha256": "622436d74ae60b4204c1d671d5769df33f2c909ab02967f3bd6573530c30db3d",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_under_91zzu (arg_notice_to_vacate_received arg_notice_to_vacate_from_91zi arg_notice_to_vacate_from_91zj arg_notice_to_vacate_from_91zk arg_notice_to_vacate_from_91zo arg_notice_to_vacate_from_91zp arg_notice_to_vacate_from_91zq arg_notice_to_vacate_from_91zr : Bool) : Bool :=\n  (arg_notice_to_vacate_received && arg_notice_to_vacate_from_91zi && arg_notice_to_vacate_from_91zj && arg_notice_to_vacate_from_91zk && arg_notice_to_vacate_from_91zo && arg_notice_to_vacate_from_91zp && arg_notice_to_vacate_from_91zq && arg_notice_to_vacate_from_91zr)\ntheorem candidate_may_apply_under_91zzu_has_true_case : candidate_may_apply_under_91zzu true true true true true true true true = true := by decide\ntheorem candidate_may_apply_under_91zzu_has_false_case : candidate_may_apply_under_91zzu false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZZV": {
+      "binding": {
+        "section": "91ZZV",
+        "text_sha256": "50ae8e90cbcc54cd8861052cc0a3c99d0afeff6e2c558ee4cabe2139d43a6ac6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2974.15,
+            "prompt_sha256": "e3f07e82782f6c14a155286341b28648b7dce2680122885ff7fccece324c9f3a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 640,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 129064145
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_make_invalidity_order",
+        "meaning": "true means the Tribunal must make an invalidity order under section 91ZZV",
+        "inputs": [
+          "notice_to_vacate_invalid",
+          "family_or_personal_violence",
+          "act_caused_by_violence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_vacate_invalid",
+              "value": true
+            },
+            {
+              "input": "family_or_personal_violence",
+              "value": true
+            },
+            {
+              "input": "act_caused_by_violence",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7, L8",
+        "limitations": [
+          "does not model the legal standard of 'satisfied that' in the Tribunal's decision-making process",
+          "does not model the application process under section 91ZZU",
+          "does not model the nature of the 'relevant act or breach'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_vacate_invalid"
+          },
+          {
+            "var": "family_or_personal_violence"
+          },
+          {
+            "var": "act_caused_by_violence"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 390,
+        "end": 628,
+        "sha256": "267c93552d4964f881340740f91909fe37ff91c7b95146829c3d3103d7168288",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_make_invalidity_order (arg_notice_to_vacate_invalid arg_family_or_personal_violence arg_act_caused_by_violence : Bool) : Bool :=\n  (arg_notice_to_vacate_invalid && arg_family_or_personal_violence && arg_act_caused_by_violence)\ntheorem candidate_must_make_invalidity_order_has_true_case : candidate_must_make_invalidity_order true true true = true := by decide\ntheorem candidate_must_make_invalidity_order_has_false_case : candidate_must_make_invalidity_order false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

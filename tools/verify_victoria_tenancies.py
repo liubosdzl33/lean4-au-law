@@ -147,6 +147,11 @@ HEADINGS = {
     "91ZZP": "What if 2 or more notices can be served?",
     "91ZZQ": "How can a notice be withdrawn?",
     "91ZZR": "Application of Subdivision",
+    "91ZZS": "Renter may apply to Tribunal",
+    "91ZZT": "What can the Tribunal order?",
+    "91ZZU": "Renter may challenge notice to vacate on grounds of",
+    "91ZZV": "What can the Tribunal order?",
+    "92": "Residency right",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -182,6 +187,8 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("91ZZI", "91ZZJ"), ("91ZZJ", "91ZZK"), ("91ZZK", "91ZZL"),
     ("91ZZL", "91ZZM"), ("91ZZM", "91ZZN"), ("91ZZN", "91ZZO"),
     ("91ZZO", "91ZZP"), ("91ZZP", "91ZZQ"), ("91ZZQ", "91ZZR"),
+    ("91ZZR", "91ZZS"), ("91ZZS", "91ZZT"), ("91ZZT", "91ZZU"),
+    ("91ZZU", "91ZZV"), ("91ZZV", "92"),
 ]
 
 

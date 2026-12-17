@@ -1,0 +1,31 @@
+{
+  "model_sha256": "17bc5659cc00e65d199a5d6a7499fc44327a52770ba43382b9572aed7584f77c",
+  "scope_pins_sha256": "e9fef5cf35bf34a3876f756816d0c40f2c9f6958f3c6d1738d16b8a53a5f987c",
+  "scope": "Sections 91ZZR\u201391ZZV. Receipt, hearing order and Tribunal findings are supplied.",
+  "checks": [
+    {
+      "scenario": "section-lists",
+      "assignments": 40
+    },
+    {
+      "scenario": "application-routes",
+      "assignments": 3840
+    },
+    {
+      "scenario": "tribunal-discretion",
+      "assignments": 2
+    },
+    {
+      "scenario": "further-challenge",
+      "assignments": 4
+    },
+    {
+      "scenario": "mandatory-invalid",
+      "assignments": 8
+    },
+    {
+      "scenario": "other-right",
+      "assignments": 2
+    }
+  ]
+}

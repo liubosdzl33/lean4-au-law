@@ -1,0 +1,34 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "source_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+  "extractor_version": 5,
+  "sections": {
+    "1": {
+      "provision_key": "v3:44cb29979bacb4418742399aa283b6f580d183f60eab7e3e05b0c3dd474a9a76",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 1 Australian Privacy Principle 1—open and transparent management of personal information",
+      "text_sha256": "02e5f51e3be4825518933cbf0373ca26efeca1ecacc0ab33dd796f6dd9f01ba3",
+      "clauses": {
+        "1.1": "916a38323d0da76548d3ebcbbcf50eefe1a07fc11d2440163214fa23e2043be6",
+        "1.2": "9e72855be93ab6f9300cdc20c782543fa2afb6236c8beaa8ebc37dc39580a024",
+        "1.3": "5ddbda3447e6dd8c0e6d488b78d43e5758c5b6948880ba44d3fc141f43aca979",
+        "1.4": "8e5bc78c8b5df06355fca8e8840e6199b4824e6636faa112a5f2719383972b8e",
+        "1.5": "8d6819217a496cf48227e4ffabfd4ffe3fdab81172c9b07bdc6348d70eb4976a",
+        "1.6": "c09fce2789a6b5229663e737e0d0fbcf145d2d82612784cbf17f3fb0c353d3f2",
+        "1.7": "03515c067f013ea7aff93d09df78e1846ac848c17a0ef5042f6e548d66e201f2",
+        "1.8": "d82376be40bc063772679c93d25208312e5599593e5f606222ba636fa4b5dae1",
+        "1.9": "2c341b4e041f8fbce1260036348d543370465299431c0b2437da8b484fb7ac6b"
+      }
+    },
+    "2": {
+      "provision_key": "v3:a9ff69add87b2b7d65e2569dc2f3c617806867d3b3f2fbf9467ac120f380f9fd",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 1 — Consideration of personal information privacy / section 2 Australian Privacy Principle 2—anonymity and pseudonymity",
+      "text_sha256": "92a2fda0dcd6d9e22a2ee939bb25bf1eab313b7fa51fb0aa11894e70d481d77e",
+      "clauses": {
+        "2.1": "76ca07f97ba1489084d44433cba22e073bdcfb9813d4f0208cc64ba376b04307",
+        "2.2": "f5960e191dec7b6b5bf8752f78fd2693c469eb1fab1b36a02e78691bbcca294e"
+      }
+    }
+  }
+}

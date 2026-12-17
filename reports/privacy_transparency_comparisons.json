@@ -1,0 +1,141 @@
+{
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "model_sha256": "6cb213139639336ddcbbeb6eb8085a48a812d1c05dd9ec761838f20d7e3f9255",
+  "pins_sha256": "0497702bed652914947bc9055271d4caa8afcfc7c058fa2c473527ddc6416cf6",
+  "drafts_sha256": "20bcae4662d78b4ab54abca2ac9d252112b78c29d839e328239a06565961f020",
+  "comparisons": [
+    {
+      "clause": "1.2",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Assume an APP entity. The single finding covers reasonable implementation steps for both compliance and complaints.",
+      "counterexamples": []
+    },
+    {
+      "clause": "1.3",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Policy expressed means clearly expressed.",
+      "counterexamples": []
+    },
+    {
+      "clause": "1.4",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "Assume all other required content is present and countries are practicable to specify. Interpret possible as likely for this projection.",
+      "counterexamples": [
+        {
+          "findings": {
+            "countries": false,
+            "likely": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "countries": true,
+            "likely": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "1.7",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "Assume an APP entity. Arrangement is for a decision or substantially and directly related thing; significance is reasonably expected.",
+      "counterexamples": []
+    },
+    {
+      "clause": "1.9",
+      "assignments": 8,
+      "differences": 4,
+      "assumptions": "Compare the inclusive definition of making a decision in 1.9(a) only.",
+      "counterexamples": [
+        {
+          "findings": {
+            "made": false,
+            "refused": false,
+            "failed": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "made": false,
+            "refused": true,
+            "failed": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "made": false,
+            "refused": true,
+            "failed": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "made": true,
+            "refused": false,
+            "failed": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "2.1",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Assume neither 2.2 exception applies. Entity and matter jointly express the scope.",
+      "counterexamples": []
+    },
+    {
+      "clause": "2.2",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "Assume an APP entity and particular matter. Law includes a court or tribunal order.",
+      "counterexamples": [
+        {
+          "findings": {
+            "law": false,
+            "impracticable": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "law": true,
+            "impracticable": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ],
+  "uncompared": {
+    "1.5": "Candidate inputs do not identify the statutory findings precisely.",
+    "1.6": "Candidate inputs do not identify the statutory findings precisely.",
+    "1.8": "Draft validation failed."
+  },
+  "usage": {
+    "attempts": 12,
+    "missing_usage": 0,
+    "prompt_tokens": 5318,
+    "generated_tokens": 2139,
+    "elapsed_ms": 26018.05
+  },
+  "limits": "Finite supplied bindings do not establish legal fidelity. Drafts remain unreviewed."
+}

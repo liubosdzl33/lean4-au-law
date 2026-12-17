@@ -25,6 +25,10 @@ jobs:
         run: lake env lean examples/ReadCivilHearsay.lean
       - name: Audit Lean axioms
         run: python3 tools/audit_lean_axioms.py
+      - name: Check privacy transparency and anonymity interactions
+        run: |
+          python3 -m tools.check_privacy_transparency --check --verify-lean
+          python3 -m tools.compare_privacy_transparency --check --verify-lean
       - name: Check privacy cross-border and protection interactions
         run: |
           python3 -m tools.check_privacy_protection --check --verify-lean
@@ -161,6 +165,8 @@ jobs:
       - name: Verify pinned privacy access sources on manual runs
         if: github.event_name == 'workflow_dispatch'
         run: |
+          python3 tools/verify_privacy_transparency_source.py
+          python3 tools/draft_privacy_transparency.py --check
           python3 tools/verify_privacy_protection_source.py
           python3 tools/draft_privacy_protection.py --check
           python3 tools/verify_privacy_marketing_source.py

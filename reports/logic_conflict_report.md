@@ -3974,3 +3974,12 @@ The [draft comparisons](privacy_protection_comparisons.json) find differences
 in 8.3, 9.1, 9.2 and 11.3 under the recorded bindings. Clause 8.2 failed
 draft validation. These differences concern candidate encodings and do not
 establish a conflict in the Act.
+
+## Privacy transparency and anonymity
+
+The [APP 1–2 model](../docs/PRIVACY_TRANSPARENCY.md) adds 14 check groups,
+including policy-content and automated-decision triggers. The
+[draft comparisons](privacy_transparency_comparisons.json) find differences
+in 1.4, 1.9 and 2.2 under the recorded bindings. Clauses 1.5 and 1.6 lack
+sufficiently precise candidate inputs, and 1.8 failed validation. These
+differences concern draft encodings and do not establish a conflict in the Act.

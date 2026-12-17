@@ -1,0 +1,64 @@
+{
+  "model_sha256": "6cb213139639336ddcbbeb6eb8085a48a812d1c05dd9ec761838f20d7e3f9255",
+  "pins_sha256": "0497702bed652914947bc9055271d4caa8afcfc7c058fa2c473527ddc6416cf6",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "checks": [
+    {
+      "name": "ordinary-policy-content",
+      "assignments": 1024
+    },
+    {
+      "name": "management-steps",
+      "assignments": 8
+    },
+    {
+      "name": "policy-required",
+      "assignments": 2
+    },
+    {
+      "name": "overseas-countries-required",
+      "assignments": 8
+    },
+    {
+      "name": "policy-form",
+      "assignments": 8
+    },
+    {
+      "name": "availability-steps",
+      "assignments": 8
+    },
+    {
+      "name": "copy-steps",
+      "assignments": 8
+    },
+    {
+      "name": "automated-disclosure",
+      "assignments": 32
+    },
+    {
+      "name": "automated-content",
+      "assignments": 16
+    },
+    {
+      "name": "decision-includes",
+      "assignments": 8
+    },
+    {
+      "name": "thing-includes",
+      "assignments": 8
+    },
+    {
+      "name": "decision-examples",
+      "assignments": 8
+    },
+    {
+      "name": "anonymous-option",
+      "assignments": 8
+    },
+    {
+      "name": "option-steps",
+      "assignments": 4
+    }
+  ],
+  "limits": "Supplied findings and selected conditions only; finite checks do not establish legal fidelity."
+}

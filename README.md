@@ -127,6 +127,8 @@ building and testing. To run drafting, see the
 
 The [privacy protection model](docs/PRIVACY_PROTECTION.md) covers selected APP 8–11 conditions and their draft comparisons.
 
+The [privacy transparency model](docs/PRIVACY_TRANSPARENCY.md) covers selected APP 1–2 conditions and draft comparisons.
+
 ## Current scope
 
 The pinned-source audit currently matches **1,072 of 23,248 extracted

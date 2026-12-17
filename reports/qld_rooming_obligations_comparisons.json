@@ -1,0 +1,235 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "9a7e44874b9fa8fe395453ec96da1d8f146ad4a9a86eec3cef874da5ac9c5af0",
+  "lean_sha256": "9a6db399bce4c5b2b1026b1d6410e72eebba4b6109540c01ed408f210e6b3244",
+  "usage": {
+    "attempts": 14,
+    "missing_usage": 0,
+    "prompt_tokens": 9500,
+    "generated_tokens": 2604,
+    "model_elapsed_ms": 35813.28
+  },
+  "comparisons": [
+    {
+      "section": "247",
+      "status": "unreviewed",
+      "assumptions": "The resident uses the common area. The counts represent a minority or non-minority.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "248",
+      "status": "unreviewed",
+      "assumptions": "The flag refers to a detail in the initial notice. Compare the duty trigger.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "249",
+      "status": "unreviewed",
+      "assumptions": "Assume reasonable steps are taken and the provider's interference affects reasonable peace, comfort or privacy.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "provider_interferes": true,
+            "peace_disrupted": false,
+            "comfort_disrupted": false,
+            "privacy_disrupted": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "provider_interferes": true,
+            "peace_disrupted": false,
+            "comfort_disrupted": true,
+            "privacy_disrupted": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "provider_interferes": true,
+            "peace_disrupted": false,
+            "comfort_disrupted": true,
+            "privacy_disrupted": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "provider_interferes": true,
+            "peace_disrupted": true,
+            "comfort_disrupted": false,
+            "privacy_disrupted": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "provider_interferes": true,
+            "peace_disrupted": true,
+            "comfort_disrupted": false,
+            "privacy_disrupted": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "provider_interferes": true,
+            "peace_disrupted": true,
+            "comfort_disrupted": true,
+            "privacy_disrupted": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "250",
+      "status": "unreviewed",
+      "assumptions": "The resident is named in the agreement. Compare provision of a required key.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "251",
+      "status": "unreviewed",
+      "assumptions": "The request is a section 251 request and the flag means it states the domestic violence protection purpose.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "252",
+      "status": "unreviewed",
+      "assumptions": "Compare availability of the listed considerations, independent of their weight or relevance in a case.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "order_type_a_or_c": true,
+            "security_factors_relevant": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "253",
+      "status": "unreviewed",
+      "assumptions": "Assume the experienced violence caused the relevant room or inclusion damage. Compare the repair exception only.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "253A",
+      "status": "unreviewed",
+      "assumptions": "A fixture or structural change is in scope. Either special-subdivision route excludes the ordinary subdivision.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "subdivision_2_applies_attachment_fitting": false,
+            "subdivision_2_applies_making_structural_change": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "subdivision_2_applies_attachment_fitting": true,
+            "subdivision_2_applies_making_structural_change": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "254",
+      "status": "unreviewed",
+      "assumptions": "A valid section 254 request is in scope. Approval presupposes receipt; compare the forwarding duty.",
+      "assignments": 3,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "255",
+      "status": "unreviewed",
+      "assumptions": "A section 255 request is valid. An agreed longer period changes the deadline, not the duty to decide.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "request_received": true,
+            "agreement_on_period": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "255A",
+      "status": "unreviewed",
+      "assumptions": "The flags cover writing, description and all conditions of the provider's agreement.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "256",
+      "status": "unreviewed",
+      "assumptions": "Compare the section 256 trigger, not the provider's discretionary response.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "256AA",
+      "status": "unreviewed",
+      "assumptions": "The compliance flag covers both prescribed circumstances and requirements. Any one of the three purposes suffices.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "safety_needed": false,
+            "security_needed": false,
+            "accessibility_needed": false,
+            "regulation_compliance": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "safety_needed": true,
+            "security_needed": true,
+            "accessibility_needed": true,
+            "regulation_compliance": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    }
+  ]
+}

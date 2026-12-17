@@ -259,3 +259,30 @@ Run `python3 tools/draft_queensland.py --source tenancies --replacement` to
 generate missing local drafts. Run
 `python3 -m tools.compare_queensland_replacement --check --verify-lean`
 to reproduce the restricted comparisons.
+
+## Rooming obligations and fixtures
+
+[RoomingObligationsAndFixtures.lean](../LeanAuLaw/Queensland/RoomingObligationsAndFixtures.lean)
+covers selected rules in sections 247–256AA. It separates provider and
+resident duties, notice timing, quiet enjoyment, lock requests and tribunal
+orders. The domestic violence exception is limited to repair or compensation
+for the specified damage. Fixture approval distinguishes body corporate,
+provider and prescribed safety or accessibility pathways. The caller supplies
+legal findings, reasonable-time assessments and prescribed requirements.
+Section 256AB and later tribunal procedures remain to be modelled.
+
+The [section fingerprints](../data/qld-residential-tenancies-rooming-accommodation-act-2008_boundaries.json)
+bind the new sections to the pinned reprint. Run
+`python3 tools/verify_queensland_sources.py --source qld-residential-tenancies-rooming-accommodation-act-2008`
+with the cached official PDF. Run
+`python3 tools/draft_queensland.py --source tenancies --rooming-obligations`
+to generate missing unreviewed local drafts.
+
+The [local draft comparison](../reports/qld_rooming_obligations_comparisons.json)
+checks 13 source-bound drafts on restricted domains. Qwen3 8B made 14 attempts,
+using 9,500 prompt tokens and 2,604 generated tokens in 35.8 seconds of
+model-call time. Five drafts differ from the model on the supplied findings.
+The [draft record](../reports/qld_tenancies_rooming_obligations_drafts.json)
+remains unreviewed. Run
+`python3 -m tools.compare_queensland_rooming_obligations --check --verify-lean`
+to reproduce the comparisons.

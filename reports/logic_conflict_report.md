@@ -3560,3 +3560,22 @@ routes, service-law limits and contractual exceptions. The
 [draft comparisons](acl_manufacturer_remedies_bindings.json) record
 discrepancies under explicit bindings. These checks do not establish the
 absence of other legal conflicts.
+
+## Provisional NSW interpretation checks
+
+The [NSW interpretation model](../docs/NSW_INTERPRETATION.md) proves selected
+properties of sections 31–36, including separate power boundaries, purpose
+preference, extrinsic material, heading status and holiday adjustment.
+These proofs use supplied legal findings. The official source bytes and
+current version remain unverified, so these checks are outside the pinned
+interaction ledger and cannot establish legal consistency.
+
+## Queensland rooming obligations and fixtures
+
+The [rooming model](../docs/QUEENSLAND_FORMALISATION.md#rooming-obligations-and-fixtures)
+checks selected interactions in sections 247–256AA. Lean proves that the
+specified domestic violence exception does not excuse unpaid rent or unrelated
+damage, that body corporate and provider pathways are separate, and that
+prescribed safety conditions remain necessary. These are properties of the
+encoded findings. The separate provisional NSW model is not included in the
+pinned-source interaction count.

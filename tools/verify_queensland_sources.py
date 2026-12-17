@@ -224,6 +224,26 @@ PROFILES = {
 }
 
 
+# Rooming accommodation obligations and fixture approval pathways.
+_rooming = PROFILES["qld-residential-tenancies-rooming-accommodation-act-2008"]
+_rooming["headings"].update({
+    "248": "Provider’s or agent’s name and other details",
+    "249": "Quiet enjoyment", "250": "Supply of locks and keys", "251": "Changing locks",
+    "252": "Application to tribunal about lock or key", "253": "Resident’s obligations generally",
+    "253A": "Application of subdivision",
+    "254": "Process for approval to attach fixtures or make structural",
+    "255": "Process for approval to attach fixtures and make",
+    "255A": "Agreement about fixtures and structural changes",
+    "256": "Attaching fixture or making structural change without",
+    "256AA": "Attaching fixtures or making structural changes for",
+    "256AB": "Tribunal order about attaching fixtures or making",
+})
+_rooming["pairs"].extend(zip(
+    ["247", "248", "249", "250", "251", "252", "253", "253A", "254", "255", "255A", "256", "256AA"],
+    ["248", "249", "250", "251", "252", "253", "253A", "254", "255", "255A", "256", "256AA", "256AB"],
+))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])
@@ -276,6 +296,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                    "207": "make structural", "208": "and make", "209A": "change without",
                    "209B": "changes for", "209C": "or making", "218": "made or",
                    "219A": "repairs to be", "220": "payment for"}
+        wrapped.update({"254": "structural", "255": "make", "256": "without",
+                        "256AA": "for", "256AB": "making"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

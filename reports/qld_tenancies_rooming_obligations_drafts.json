@@ -1,0 +1,1056 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "247": "When can an agreement allocate cleaning of common areas to a resident?",
+      "248": "When must a changed address or provider detail be notified?",
+      "249": "When is interference with a resident's quiet enjoyment prohibited?",
+      "250": "When must a resident receive a key to a lock?",
+      "251": "When must the provider change or repair a lock for domestic violence protection?",
+      "252": "When may the tribunal consider the listed security factors?",
+      "253": "When does the domestic violence exception limit a resident's obligations?",
+      "253A": "When is the ordinary fixture subdivision inapplicable?",
+      "254": "When must the provider forward an approved request to the body corporate?",
+      "255": "When must the provider decide a fixture request?",
+      "255A": "What form and contents must the provider's fixture agreement have?",
+      "256": "When may the provider waive a breach involving a fixture?",
+      "256AA": "When may a resident make a safety or accessibility fixture change?"
+    }
+  },
+  "drafts": {
+    "247": {
+      "binding": {
+        "section": "247",
+        "text_sha256": "eb50ed2495a396f52c9669a5e97ca13e2c3008f14b402e35d829bceaa7ac0a93"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2422.52,
+            "prompt_sha256": "be7a1cde7b84009a035e104d29900587ea66682499daebaf28bc2568ca2be09a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1143,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 130273755
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_agree_cleaning_common_areas",
+        "meaning": "true means the agreement is allowed under subsection (2) of section 247",
+        "inputs": [
+          "minority_of_other_residents"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "minority_of_other_residents",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L50, L51, L52, L54, L55, L56, L57",
+        "limitations": [
+          "the agreement must be for a common area used by the resident and a minority of other residents",
+          "the agreement must not unreasonably restrict the resident’s guests",
+          "the cleaning must be agreed upon in accordance with the obligations under section 247"
+        ]
+      },
+      "formula": {
+        "var": "minority_of_other_residents"
+      },
+      "evidence": {
+        "start": 3328,
+        "end": 3893,
+        "sha256": "54fedebc7bf7d31295a375b56f9b0c1d73916ce73194cc5b926398d5f092254e",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L50",
+          "L51",
+          "L52",
+          "L54",
+          "L55",
+          "L56",
+          "L57"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_agree_cleaning_common_areas (arg_minority_of_other_residents : Bool) : Bool :=\n  arg_minority_of_other_residents\ntheorem candidate_can_agree_cleaning_common_areas_has_true_case : candidate_can_agree_cleaning_common_areas true = true := by decide\ntheorem candidate_can_agree_cleaning_common_areas_has_false_case : candidate_can_agree_cleaning_common_areas false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "248": {
+      "binding": {
+        "section": "248",
+        "text_sha256": "f775d6238e3d04760be6c21f5db1e84ba40ed1252a20b2a9616713797dbd8978"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2021.78,
+            "prompt_sha256": "8045b15997e13576bc125a50a03104bda68d1b7ada6f562b9b749116bd6cb2dc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 814,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 127842043
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_of_change_must_be_given",
+        "meaning": "true means the provider or provider’s agent must give written notice of the change to the resident within 14 days after the change",
+        "inputs": [
+          "change_in_detail"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "change_in_detail",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11",
+        "limitations": [
+          "the nature of the change is not modeled",
+          "the definition of 'detail' is not explicitly modeled",
+          "the consequences of not providing notice are not modeled"
+        ]
+      },
+      "formula": {
+        "var": "change_in_detail"
+      },
+      "evidence": {
+        "start": 646,
+        "end": 720,
+        "sha256": "fdffcf102fafaf3deaa6f49bacc7177eee57aebf54dfa7cc014b4956757e0494",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_of_change_must_be_given (arg_change_in_detail : Bool) : Bool :=\n  arg_change_in_detail\ntheorem candidate_notice_of_change_must_be_given_has_true_case : candidate_notice_of_change_must_be_given true = true := by decide\ntheorem candidate_notice_of_change_must_be_given_has_false_case : candidate_notice_of_change_must_be_given false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "249": {
+      "binding": {
+        "section": "249",
+        "text_sha256": "9e74d3d6ae52da944b5ce2362aef34fda1f47b91f251be6cb146a24c71df6bc2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2282.41,
+            "prompt_sha256": "4530e98e0bfb4ab1be364ff932fc9916f32514989870438b12f195263a390235",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 382,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 134994401
+          }
+        }
+      ],
+      "candidate": {
+        "name": "interference_prohibited",
+        "meaning": "true means the provider or provider’s agent interferes with the resident's reasonable peace, comfort or privacy in using the resident’s room and common areas",
+        "inputs": [
+          "provider_interferes",
+          "peace_disrupted",
+          "comfort_disrupted",
+          "privacy_disrupted"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provider_interferes",
+              "value": true
+            },
+            {
+              "input": "peace_disrupted",
+              "value": true
+            },
+            {
+              "input": "comfort_disrupted",
+              "value": true
+            },
+            {
+              "input": "privacy_disrupted",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6",
+        "limitations": [
+          "reasonableness of interference not modeled",
+          "definition of 'reasonable peace, comfort or privacy' not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "provider_interferes"
+          },
+          {
+            "var": "peace_disrupted"
+          },
+          {
+            "var": "comfort_disrupted"
+          },
+          {
+            "var": "privacy_disrupted"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 185,
+        "end": 331,
+        "sha256": "ac31b8dbee01f9d8aa8d38cd1530e9192ade234929c0b5a077e3bb186d54e6b6",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_interference_prohibited (arg_provider_interferes arg_peace_disrupted arg_comfort_disrupted arg_privacy_disrupted : Bool) : Bool :=\n  (arg_provider_interferes && arg_peace_disrupted && arg_comfort_disrupted && arg_privacy_disrupted)\ntheorem candidate_interference_prohibited_has_true_case : candidate_interference_prohibited true true true true = true := by decide\ntheorem candidate_interference_prohibited_has_false_case : candidate_interference_prohibited false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "250": {
+      "binding": {
+        "section": "250",
+        "text_sha256": "a6c15451780972d132fc02881f7e7764cfb4c489e82c9e99caed1d462623dcf7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3069.11,
+            "prompt_sha256": "b5ace0fe7e516097861f120577ccf851b3eba601d44725cccb97262d9ac1ca86",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 550,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 233,
+            "load_duration_ns": 125867605
+          }
+        }
+      ],
+      "candidate": {
+        "name": "key_provided",
+        "meaning": "true means the provider has given the resident a key for each lock securing entry to the resident’s room or a building containing the room and common areas",
+        "inputs": [
+          "lock_secures_entry_to_room",
+          "lock_secures_entry_to_building",
+          "provider_gave_key"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lock_secures_entry_to_room",
+              "value": true
+            },
+            {
+              "input": "provider_gave_key",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "lock_secures_entry_to_building",
+              "value": true
+            },
+            {
+              "input": "provider_gave_key",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6, L7, L8",
+        "limitations": [
+          "does not model the timing of key provision",
+          "does not model the form of the key",
+          "does not model the process of key provision",
+          "does not model the consequences of non-provision"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "lock_secures_entry_to_room"
+              },
+              {
+                "var": "provider_gave_key"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "lock_secures_entry_to_building"
+              },
+              {
+                "var": "provider_gave_key"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 177,
+        "end": 470,
+        "sha256": "3f27785a8f393a4d5d5e0afbab582f3f2ed32576a6c56315ff02b453f31a669f",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_key_provided (arg_lock_secures_entry_to_room arg_lock_secures_entry_to_building arg_provider_gave_key : Bool) : Bool :=\n  ((arg_lock_secures_entry_to_room && arg_provider_gave_key) || (arg_lock_secures_entry_to_building && arg_provider_gave_key))\ntheorem candidate_key_provided_has_true_case : candidate_key_provided false true true = true := by decide\ntheorem candidate_key_provided_has_false_case : candidate_key_provided false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "251": {
+      "binding": {
+        "section": "251",
+        "text_sha256": "ee6f250cdf09efff540c9f61df1739a07e27b6a3f62dd9d16726c61c4775da57"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2973.64,
+            "prompt_sha256": "36dc4018667a7ff7203d4e734e89f1da9fc5dd650378691d2e3992727147ad5c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 514,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 131918668
+          },
+          "input_renames": {
+            "request_states_purpose_of_protection_from_domestic_violence": "request_states_purpose_of_protection_fr_0ff7c2fe"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "lock_change_required_for_domestic_violence",
+        "meaning": "true means the provider must change or repair the lock as requested for the purpose of protecting the resident from domestic violence",
+        "inputs": [
+          "request_states_purpose_of_protection_fr_0ff7c2fe"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_states_purpose_of_protection_fr_0ff7c2fe",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11",
+        "limitations": [
+          "the provider may not give a key to anyone other than the resident without agreement or a reasonable excuse",
+          "the resident must reasonably believe there is the likelihood of risk to safety or theft/damage",
+          "the provider must not act unreasonably in failing to agree to change or repair the lock"
+        ]
+      },
+      "formula": {
+        "var": "request_states_purpose_of_protection_fr_0ff7c2fe"
+      },
+      "evidence": {
+        "start": 554,
+        "end": 674,
+        "sha256": "ee0f57b47a735df0dd726c78da66c28b3d5b0e7f3da0fb2c9e4e937895ec95fc",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_lock_change_required_for_domestic_violence (arg_request_states_purpose_of_protection_fr_0ff7c2fe : Bool) : Bool :=\n  arg_request_states_purpose_of_protection_fr_0ff7c2fe\ntheorem candidate_lock_change_required_for_domestic_violence_has_true_case : candidate_lock_change_required_for_domestic_violence true = true := by decide\ntheorem candidate_lock_change_required_for_domestic_violence_has_false_case : candidate_lock_change_required_for_domestic_violence false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "252": {
+      "binding": {
+        "section": "252",
+        "text_sha256": "79142a9f754101ba17d8a25b9246bd0c7d68bb7e949cb246f73dc89c8d355452"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2187.09,
+            "prompt_sha256": "2d9ff2c65eef66716ac9fb0066bacd1f98cc02c772d5117571aef4e81e3358b9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 799,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 132966364
+          }
+        }
+      ],
+      "candidate": {
+        "name": "consider_security_factors",
+        "meaning": "true means the tribunal may have regard to the listed security factors when making an order under subsection (2)(a) or (c)",
+        "inputs": [
+          "order_type_a_or_c",
+          "security_factors_relevant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "order_type_a_or_c",
+              "value": true
+            },
+            {
+              "input": "security_factors_relevant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L20, L22",
+        "limitations": [
+          "the specific order type (a) or (c) must be referenced",
+          "the tribunal's discretion is not modeled",
+          "the exact nature of the security factors is not modeled",
+          "the context of the application is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "order_type_a_or_c"
+          },
+          {
+            "var": "security_factors_relevant"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1309,
+        "end": 1520,
+        "sha256": "b17f2d664c913428f9fc1098d7f1b72a2b227acabccb31f711828881f8f3f0cd",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L20",
+          "L22"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_consider_security_factors (arg_order_type_a_or_c arg_security_factors_relevant : Bool) : Bool :=\n  (arg_order_type_a_or_c && arg_security_factors_relevant)\ntheorem candidate_consider_security_factors_has_true_case : candidate_consider_security_factors true true = true := by decide\ntheorem candidate_consider_security_factors_has_false_case : candidate_consider_security_factors false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "253": {
+      "binding": {
+        "section": "253",
+        "text_sha256": "6b5b8153201fb450e4c5df7b7b83438621fc720339d77462b7f61530244e10c6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2435.71,
+            "prompt_sha256": "20765b61dbe3bcc06f11d596b545b0c859da1a3409dc6814921de90a5ee908ce",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1003,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 128672681
+          }
+        }
+      ],
+      "candidate": {
+        "name": "domestic_violence_exception_applies",
+        "meaning": "true means the resident's obligations are limited due to an act of domestic violence experienced by the resident",
+        "inputs": [
+          "domestic_violence_occurred",
+          "resident_experienced_violence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "domestic_violence_occurred",
+              "value": true
+            },
+            {
+              "input": "resident_experienced_violence",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L44",
+        "limitations": [
+          "the nature and severity of the domestic violence is not modeled",
+          "the legal determination of whether the act constitutes domestic violence is not modeled",
+          "the impact on the resident's obligations is not quantitatively modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "domestic_violence_occurred"
+          },
+          {
+            "var": "resident_experienced_violence"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2878,
+        "end": 2946,
+        "sha256": "814a2a376e9db7e1b964b24aafaebf3b7a6ae996854a376b891c849f9d304bc5",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_domestic_violence_exception_applies (arg_domestic_violence_occurred arg_resident_experienced_violence : Bool) : Bool :=\n  (arg_domestic_violence_occurred && arg_resident_experienced_violence)\ntheorem candidate_domestic_violence_exception_applies_has_true_case : candidate_domestic_violence_exception_applies true true = true := by decide\ntheorem candidate_domestic_violence_exception_applies_has_false_case : candidate_domestic_violence_exception_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "253A": {
+      "binding": {
+        "section": "253A",
+        "text_sha256": "97f5a789362a6ea5895887ac93009f8fdb06d97a0e7a32ae23bd756d80fe4388"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3004.15,
+            "prompt_sha256": "298b9b3304c255b76c04693523cc26c18df9613753b574624f9378a37b4ac998",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 430,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 135631688
+          }
+        }
+      ],
+      "candidate": {
+        "name": "ordinary_fixture_subdivision_inapplicable",
+        "meaning": "true means the subdivision does not apply because subdivision 2 applies in relation to the attachment of the fitting or the making of the structural change",
+        "inputs": [
+          "subdivision_2_applies_attachment_fitting",
+          "subdivision_2_applies_making_structural_change"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "subdivision_2_applies_attachment_fitting",
+              "value": true
+            },
+            {
+              "input": "subdivision_2_applies_making_structural_change",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10, L11",
+        "limitations": [
+          "the condition of subdivision 2 being applicable is not modeled",
+          "the exact nature of the fitting or structural change is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "subdivision_2_applies_attachment_fitting"
+          },
+          {
+            "var": "subdivision_2_applies_making_structural_change"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 604,
+        "end": 790,
+        "sha256": "bf4f5a55c010c0dbae1cf22882c8e3d4a5ace2fb6c7e576e8970512f5618a9a8",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_ordinary_fixture_subdivision_inapplicable (arg_subdivision_2_applies_attachment_fitting arg_subdivision_2_applies_making_structural_change : Bool) : Bool :=\n  (arg_subdivision_2_applies_attachment_fitting && arg_subdivision_2_applies_making_structural_change)\ntheorem candidate_ordinary_fixture_subdivision_inapplicable_has_true_case : candidate_ordinary_fixture_subdivision_inapplicable true true = true := by decide\ntheorem candidate_ordinary_fixture_subdivision_inapplicable_has_false_case : candidate_ordinary_fixture_subdivision_inapplicable false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "254": {
+      "binding": {
+        "section": "254",
+        "text_sha256": "82fbdd4eaf1cef8b9e8c95a12d9749264d7ab0ebb736836ad6189b0c0f315c44"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2675.44,
+            "prompt_sha256": "edcc4cffcfc8aa181784108640c03ca89c6f2c74054609ef03e03c2350bf54da",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 814,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 198,
+            "load_duration_ns": 130885297
+          }
+        }
+      ],
+      "candidate": {
+        "name": "forward_approved_request",
+        "meaning": "true means the provider must give the request to the body corporate within 28 days after receiving the request",
+        "inputs": [
+          "provider_approves_request",
+          "request_received"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provider_approves_request",
+              "value": true
+            },
+            {
+              "input": "request_received",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L19",
+        "limitations": [
+          "the requirement to forward the request is conditional on the provider's approval",
+          "the 28-day period starts from the date of receiving the request",
+          "the body corporate's decision is not modeled",
+          "the resident's ability to proceed is conditional on agreement",
+          "the note about section 255A is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "provider_approves_request"
+          },
+          {
+            "var": "request_received"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1111,
+        "end": 1177,
+        "sha256": "8caeb5767a994cf7237e9b6b4542b61429c1bcf553305561e1f6e3fa55c11265",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_forward_approved_request (arg_provider_approves_request arg_request_received : Bool) : Bool :=\n  (arg_provider_approves_request && arg_request_received)\ntheorem candidate_forward_approved_request_has_true_case : candidate_forward_approved_request true true = true := by decide\ntheorem candidate_forward_approved_request_has_false_case : candidate_forward_approved_request false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "255": {
+      "binding": {
+        "section": "255",
+        "text_sha256": "f2b83991502830aa654f6b676d7d3a31e49bd3c3c6a5f69722f8294d558287a2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2541.61,
+            "prompt_sha256": "13b08ee2767af2dbfa59ef86ae6f9ee5f98416f58f57faaa77c9d9fba56b2d11",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 797,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 133958909
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_decide_request",
+        "meaning": "true means the provider must decide the resident’s request within 28 days after receiving the request, or a longer period agreed to by the resident and provider",
+        "inputs": [
+          "request_received",
+          "agreement_on_period"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_received",
+              "value": true
+            },
+            {
+              "input": "agreement_on_period",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "does not model the definition of 'request' or 'approved form'",
+          "does not model the conditions that may be applied to the agreement",
+          "does not model the provider’s obligation not to act unreasonably"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "request_received"
+          },
+          {
+            "var": "agreement_on_period"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 520,
+        "end": 728,
+        "sha256": "9765473f6cdc1840f2a4206a59d40ebfc92406f78c1eb10c82c11faccabb1b05",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_decide_request (arg_request_received arg_agreement_on_period : Bool) : Bool :=\n  (arg_request_received && arg_agreement_on_period)\ntheorem candidate_must_decide_request_has_true_case : candidate_must_decide_request true true = true := by decide\ntheorem candidate_must_decide_request_has_false_case : candidate_must_decide_request false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "255A": {
+      "binding": {
+        "section": "255A",
+        "text_sha256": "bd868a9e17eec2b0560314afe40ab57148bb07929937bd4c3f4c658b3d613dfc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3054.19,
+            "prompt_sha256": "b1506a6a809666c193806cd1421ee9ad11cd37cf9855f4511c18c23e648a258f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 625,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 132470793
+          }
+        }
+      ],
+      "candidate": {
+        "name": "fixture_agreement_form_contents",
+        "meaning": "true means the agreement must be in writing, describe the nature of the fixture or structural change, and state any conditions of the agreement",
+        "inputs": [
+          "written_form",
+          "fixture_description",
+          "conditions_stated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_form",
+              "value": true
+            },
+            {
+              "input": "fixture_description",
+              "value": true
+            },
+            {
+              "input": "conditions_stated",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L5, L6, L7, L8",
+        "limitations": [
+          "does not model the specific content of conditions (e.g., maintenance obligations, removal terms, compensation clauses)",
+          "does not model the distinction between fixture and structural change",
+          "does not model the conditional nature of clauses (e.g., if removal is allowed or not)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "written_form"
+          },
+          {
+            "var": "fixture_description"
+          },
+          {
+            "var": "conditions_stated"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 440,
+        "sha256": "833dd182b7a828b7691d5f48aec5f995980022463222dd0a11fda739e721ebbe",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L5",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_fixture_agreement_form_contents (arg_written_form arg_fixture_description arg_conditions_stated : Bool) : Bool :=\n  (arg_written_form && arg_fixture_description && arg_conditions_stated)\ntheorem candidate_fixture_agreement_form_contents_has_true_case : candidate_fixture_agreement_form_contents true true true = true := by decide\ntheorem candidate_fixture_agreement_form_contents_has_false_case : candidate_fixture_agreement_form_contents false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "256": {
+      "binding": {
+        "section": "256",
+        "text_sha256": "c88e47a1f34bf7be6cf287da10364d3331801f861e71c6fd07e36e0d4f6bf02f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2821.72,
+            "prompt_sha256": "7b658b51fd3d627a756016f5e60f073b7de4aa7e6e1525c1fdfd4285a40374a5",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 640,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 128178680
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provider_can_waive_breach",
+        "meaning": "true means the provider may waive the breach as per the law",
+        "inputs": [
+          "resident_attaches_fixture_or_makes_change",
+          "provider_agreement_required",
+          "resident_does_not_follow_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resident_attaches_fixture_or_makes_change",
+              "value": true
+            },
+            {
+              "input": "provider_agreement_required",
+              "value": true
+            },
+            {
+              "input": "resident_does_not_follow_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L4, L6, L14, L17, L18",
+        "limitations": [
+          "does not model the specific conditions under which the provider may choose to waive the breach beyond the legal framework",
+          "does not model the provider’s discretion or the nature of the breach",
+          "does not model the consequences of waiving the breach"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "resident_attaches_fixture_or_makes_change"
+          },
+          {
+            "var": "provider_agreement_required"
+          },
+          {
+            "var": "resident_does_not_follow_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 1016,
+        "sha256": "2ccd15d9034cebea89520144f1cc7e0258d400db22d23a1ea7c49adf441aa6da",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L4",
+          "L6",
+          "L14",
+          "L17",
+          "L18"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provider_can_waive_breach (arg_resident_attaches_fixture_or_makes_change arg_provider_agreement_required arg_resident_does_not_follow_agreement : Bool) : Bool :=\n  (arg_resident_attaches_fixture_or_makes_change && arg_provider_agreement_required && arg_resident_does_not_follow_agreement)\ntheorem candidate_provider_can_waive_breach_has_true_case : candidate_provider_can_waive_breach true true true = true := by decide\ntheorem candidate_provider_can_waive_breach_has_false_case : candidate_provider_can_waive_breach false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "256AA": {
+      "binding": {
+        "section": "256AA",
+        "text_sha256": "403a8067431ffe84fb8626a9876868b3b93ab6e8b44270fa012791cc3875d12a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1791.66,
+            "prompt_sha256": "1e5806c10b57e145b39c1bce5cf3a4031437ad5f358a872bab8fc54fd2f648b7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 408,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 147,
+            "load_duration_ns": 128611495
+          },
+          "candidate": {
+            "name": "may_make_fixture_change",
+            "meaning": "true means the resident may make a safety or accessibility fixture change",
+            "inputs": [
+              "safety_needed",
+              "security_needed",
+              "accessibility_needed",
+              "regulation_compliance"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "safety_needed",
+                  "value": true
+                },
+                {
+                  "input": "security_needed",
+                  "value": true
+                },
+                {
+                  "input": "accessibility_needed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5",
+            "limitations": [
+              "regulation_compliance",
+              "fixture_attachment_circumstances"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['regulation_compliance']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2532.25,
+            "prompt_sha256": "4c60f3b6cd9f0818e0e8ede4f9644350b27b800b795b8b454e1447276c3e45ac",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 581,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 136,
+            "load_duration_ns": 130871273
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_make_fixture_change",
+        "meaning": "true means the resident may make a safety or accessibility fixture change",
+        "inputs": [
+          "safety_needed",
+          "security_needed",
+          "accessibility_needed",
+          "regulation_compliance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "safety_needed",
+              "value": true
+            },
+            {
+              "input": "security_needed",
+              "value": true
+            },
+            {
+              "input": "accessibility_needed",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "regulation_compliance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L8",
+        "limitations": [
+          "fixture_attachment_circumstances",
+          "regulation_compliance"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "safety_needed"
+              },
+              {
+                "var": "security_needed"
+              },
+              {
+                "var": "accessibility_needed"
+              }
+            ]
+          },
+          {
+            "var": "regulation_compliance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 247,
+        "end": 496,
+        "sha256": "a42be24e1a8bda13c8cf2e7caab833c1baaa5f8db29dbe9f6398463c275afe11",
+        "truth_table_rows": 16,
+        "true_rows": 9,
+        "line_ids": [
+          "L5",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_make_fixture_change (arg_safety_needed arg_security_needed arg_accessibility_needed arg_regulation_compliance : Bool) : Bool :=\n  ((arg_safety_needed && arg_security_needed && arg_accessibility_needed) || arg_regulation_compliance)\ntheorem candidate_may_make_fixture_change_has_true_case : candidate_may_make_fixture_change false false false true = true := by decide\ntheorem candidate_may_make_fixture_change_has_false_case : candidate_may_make_fixture_change false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

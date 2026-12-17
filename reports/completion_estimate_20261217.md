@@ -63,3 +63,9 @@ The [Fair Work State-law model](../docs/FAIR_WORK_STATE_INTERACTION.md) adds 13 
 The [consumer supplier remedies model](../docs/CONSUMER_SUPPLIER_REMEDIES.md) adds 17 interaction checks.
 
 The [manufacturer remedies model](../docs/CONSUMER_MANUFACTURER_REMEDIES.md) adds 16 interaction checks.
+
+The [Queensland rooming model](../docs/QUEENSLAND_FORMALISATION.md#rooming-obligations-and-fixtures)
+extends the separately tracked state work through section 256AA. The
+[NSW interpretation model](../docs/NSW_INTERPRETATION.md) remains provisional
+because official source bytes could not be obtained. Neither is included in
+the Commonwealth heading count above.

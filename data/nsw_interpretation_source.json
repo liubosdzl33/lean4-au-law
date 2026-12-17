@@ -1,0 +1,25 @@
+{
+  "title": "Interpretation Act 1987",
+  "jurisdiction": "New South Wales",
+  "act_id": "act-1987-015",
+  "reported_version_start": "2024-11-21",
+  "dated_official_pdf": "https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-09-15/act-1987-015",
+  "publisher": "NSW Parliamentary Counsel's Office",
+  "source_status": "indexed_official_text_unpinned",
+  "raw_pdf_sha256": null,
+  "access_note": "Local requests to the official site returned HTTP 403. Indexed official extracts were inspected. The source bytes and current version remain unverified.",
+  "sections": {
+    "31": "legislative power of Parliament",
+    "32": "powers conferred by the Acts",
+    "33": "purpose or object",
+    "34": "extrinsic material",
+    "35": "Headings etc",
+    "36": "Reckoning of time"
+  },
+  "indexed_evidence": [
+    "https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-09-15/act-1987-015#page=22",
+    "https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-02-07/act-1987-015#page=24",
+    "https://legislation.nsw.gov.au/view/pdf/inforce/current/act-1987-015%23sec.36.pdf"
+  ],
+  "verification_date": "2026-12-17"
+}

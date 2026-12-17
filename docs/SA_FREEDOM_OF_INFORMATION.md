@@ -30,3 +30,42 @@ The [local draft comparison](../reports/sa_foi_comparisons.json) covers 11 inter
 The [external-review draft comparison](../reports/sa_foi_review_comparisons.json) covers seven candidates, with differences in 40(2) and 40(8). Twelve of 13 requested drafts passed structural and Lean checks. The [draft records](../reports/sa_foi_review_targeted_drafts.json) and comparison retain usage and assumptions.
 
 Source attribution and reuse terms are available in the [South Australian copyright notice](https://www.legislation.sa.gov.au/copyright). The source PDF states publication under the Legislation Revision and Publication Act 2002. This project is independent of the South Australian Government and provides no legal advice.
+
+## Schedule 1 exemptions
+
+The [Schedule 1 model](../LeanAuLaw/SouthAustralia/FreedomOfInformationExemptions.lean)
+represents the exemption grounds and exceptions in clauses 1–19 and 6A.
+The [schedule fingerprints](../data/sa_foi_schedule1_boundaries.json)
+bind clause and subclause extracts to the same authorised PDF. The
+[checks](../reports/sa_foi_schedule_checks.json) cover 33 groups, including
+public-interest balances, time and contract exceptions, and interactions with
+edited access and Ombudsman directions.
+
+The complete `ScheduleFindings` record requires a result for every clause. Inputs carry legal findings. For example, a qualifying Cabinet document
+must meet the specific preparation or disclosure ground, and a finding about
+a public-interest balance must already have been made. The model does not
+decide those findings, interpret the underlying privilege or secrecy law, or
+make an access decision. References to Cabinet include its committees and
+subcommittees. Classifications for clauses 4, 8, 13–16 and 18 include the
+qualifications in the source. A clause exemption can coexist with another
+clause's exception. The edited-copy theorem concerns full refusal under
+section 20 and does not determine the precise extent of redaction.
+
+To verify and check the schedule after building Lean
+
+```sh
+python3 -m tools.verify_sa_foi_schedule --download
+python3 -m tools.check_sa_foi_schedule --check --verify-lean
+python3 -m tools.compare_sa_foi_schedule --check --verify-lean
+python3 tools/draft_sa_foi_schedule.py --check
+```
+
+The draft generator uses the shared Ollama workload lock and retains
+source-bound attempts. Drafts require review before adoption.
+
+The [schedule draft comparisons](../reports/sa_foi_schedule_comparisons.json)
+cover 28 of 37 requested drafts. Twelve comparable drafts differ from the
+encoded conditions under the recorded assumptions. Thirty-three drafts passed
+structural and Lean checks, and four failed. The comparison lists the nine
+uncompared drafts and records token usage. A difference can reflect an
+incomplete candidate or a binding assumption and requires review.

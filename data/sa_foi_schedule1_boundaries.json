@@ -1,0 +1,162 @@
+{
+  "source_key": "sa-freedom-of-information-act-1991",
+  "version_id": "21.10.2021",
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf",
+  "schedule": 1,
+  "extractor_version": 1,
+  "clauses": {
+    "1": {
+      "title": "Cabinet documents",
+      "text_sha256": "4fd5127e9fd5f8caefb0cbd8900ded3df4d1afabe584c3f14b2e9f30353a415b",
+      "subsections": {
+        "1": "568b53f15da0d1ca906715c41a2bd61e11077375202d19605da1755df71a8bfd",
+        "2": "9579c2d02ddc6bc3fed1bf4b672e2e33fa38405d323050f54e1d5a9328c1c929",
+        "2a": "d94a42b7e2cc4d9fb6a16834e926c6cfede130c17c963146a83615537c02ca69",
+        "3": "fdde856368a61b5423ed0ad20f091085eda6a5e0e0387f4cc1c9cfea944c2409"
+      }
+    },
+    "2": {
+      "title": "Executive Council documents",
+      "text_sha256": "fa1311a7a430c7577292fd269b2f8259f06e01e119529bd7299c7a3ef96b216a",
+      "subsections": {
+        "1": "573d197deb0e7457d5ae882668a37f2ec968e99c06972fbe58b2dfe05476b9b9",
+        "2": "a223320f089883311a6302ff82354b7955cdd06f9618fbe556bc71c8350005bf",
+        "3": "b60bac1661e81eaf17040c9a0016826b69137c2d9a24c18d1e3db194c569815e"
+      }
+    },
+    "3": {
+      "title": "Exempt documents communicated by another government",
+      "text_sha256": "86da6c4ee2230c0f05dd754d2c8d5e5dadd4708985512a90ae54dc8293f304d7",
+      "subsections": {}
+    },
+    "4": {
+      "title": "Documents affecting law enforcement and public safety",
+      "text_sha256": "7777c837c7cfc863ca576cf52f267639125163c41ccd5d394bc28d1b5ca17b24",
+      "subsections": {
+        "1": "24943b70b7927075954bdbeb6c26364763dfa062ffe9eaae1da61d49a3dea140",
+        "2": "c89e958d9dad2e2b75adc35441d0b5e14e4b7d8a73a98a91e092ec801d8a1f2f",
+        "3": "cff4a0c789c8f3c3078d9acd513c9ad556aa171e1e61a5bf9108e754c3ff1fe1",
+        "3a": "4ff58da50918a8a90d23f1c37689d19b033cc6ecf5642ff4625d91f110ee62ec",
+        "4": "16e5838f0c1b1fd812e8000e070e72c2932406106f94220fa26df0b3574e0069"
+      }
+    },
+    "5": {
+      "title": "Documents affecting inter-governmental or local governmental relations",
+      "text_sha256": "5946d1c446bb5f4fc2ced42909fec8557baf7b92ea21bf66c6148057ed9b1b22",
+      "subsections": {
+        "1": "10f613dd6f1ed70265e737084ccddd14adb6a80026615a67c7274fcf43543b60"
+      }
+    },
+    "6": {
+      "title": "Documents affecting personal affairs",
+      "text_sha256": "0d52f1d2c3c9e208d7d6fdd18bd771f589fb142f9880f9a5c72bc8ad977cd8be",
+      "subsections": {
+        "1": "9652cbbfbc945a725907a3593a020b3fea30eef48be982d7067d3992b77bba50",
+        "2": "5e711585754ae7148521c38d4f5ae50239b593502167478eeaa54f128b27986e",
+        "3": "497f7325fffa2eb6f4ce16e08de318a8c24cf53e60598241c6cf5ec354abbcf5",
+        "3a": "92cb298d34d0a08aca65d79198895e574e63dbf8359ffec152414c9dc8ad7fdf"
+      }
+    },
+    "6A": {
+      "title": "Exempt electoral records",
+      "text_sha256": "3180fc8888423e5f58ae03b7e209074da0873c1851ec93ec1c943d700db076cc",
+      "subsections": {}
+    },
+    "7": {
+      "title": "Documents affecting business affairs",
+      "text_sha256": "815c2c91b6854ceec6e01379d128f00f457c7ff9ed491b0ed4abc3d0a5d89100",
+      "subsections": {
+        "1": "e494de1ab40b0b215b247ab65bececda0dda107f9bcfbe70df2ceeb30ba53518",
+        "2": "958546c6067b5ad494efb897fbe6282d676f52b28e1256eccd294e3576ad1266",
+        "3": "5ecb2ecd57b0235d51438d5f0a3c6b70315658a0062b547a5bb2a1e0981dc08e"
+      }
+    },
+    "8": {
+      "title": "Documents affecting the conduct of research",
+      "text_sha256": "e907493e94a34f913d8067a789c97237ed0415c311c9da7e5d1d42e6876896e2",
+      "subsections": {
+        "1": "316e3d1cc87e028c91c4bd3c1c182e0e5a8908a547eccc7079ff3671e2521470",
+        "2": "0443c3f93910dfddc8138d76757265039a8ee16e70c7fd5c137033fe0d9103ac"
+      }
+    },
+    "9": {
+      "title": "Internal working documents",
+      "text_sha256": "f010fcea0d10fcce7a2e4b79e3bb4f50aa93ced1ec7b718f64099631c0a4f1fc",
+      "subsections": {
+        "1": "51989fe8519636bfd5d89615e7c6264f2d714ff9983c71c8b9a1526d444d5fb8",
+        "2": "938e0ed9c8c99cde3b8423d3655995e1e8b2d2cf683d58300187bffd09c06289"
+      }
+    },
+    "10": {
+      "title": "Documents subject to legal professional privilege",
+      "text_sha256": "a1d244176e9a14d194fff04744d939a1a285083bcc267bd73b801f06db612d8c",
+      "subsections": {
+        "1": "549ba217ac816e9bd23f504f6ad76bc725cc707dcc24409a2c862e7a89335d78",
+        "2": "bfc782648b911e0c7ae750800c87e6f4e0a86111629974088f2b2437c4fea05a"
+      }
+    },
+    "11": {
+      "title": "Documents relating to judicial functions etc",
+      "text_sha256": "004bc8c64eec725f6cf247e687c8d07315fdef751904b3cf5e427dd31918a22c",
+      "subsections": {}
+    },
+    "12": {
+      "title": "Documents the subject of secrecy provisions",
+      "text_sha256": "723d2323af34fdd4caf07cc3289c0418d7df49ba7b6e4c0c6c6340ea667878ed",
+      "subsections": {
+        "1": "f76f314db8f27360f47caaa7eb49781f854180faa32f7a112dd5492b841cdff8",
+        "2": "30902517c4e44faaaff732bc52f7b011365fef5646bf4683f9fa5f9ff63469ad"
+      }
+    },
+    "13": {
+      "title": "Documents containing confidential material",
+      "text_sha256": "573eee1fb4d04b0812f41d3c2f51784324794c72c9a0174b518c3a21fff9103d",
+      "subsections": {
+        "1": "ac709337c35e298d2371887e490745b3a6c26318357c38d69beb6f2d58ded871",
+        "2": "2d2ffde3a712e4524cff5b7193ad81fdd20dfafeb655e9b7dfd021d464180431",
+        "3": "030853342cfa28f514423a5f0b42fd1bda751eed3bd1035df2244ebb34d8198d",
+        "4": "ad95b4200d194affc0a2bceb6df07ff876f65eaccee47998ca09607a647e84a6",
+        "5": "9470b4ee3901f7fb4ccf19c35b6b05d54b79235b5850d40b92ba046f9b67d975",
+        "6": "1b4c35a589bbd6457ac07a077b8bfeabe7bcbe53f8cb702c1ee9c66e04ad9b16",
+        "7": "bde02bc7b0033f26d466a383a25242694eaffdf2318fd41e55075ca4c7b34e1f"
+      }
+    },
+    "14": {
+      "title": "Documents affecting the economy of the State",
+      "text_sha256": "c56aa08c52a0747bfb1f63046e8b08199d22b8ba6e00ea5faa008a588d41c07a",
+      "subsections": {}
+    },
+    "15": {
+      "title": "Documents affecting financial or property interests",
+      "text_sha256": "2a7ff501af3a90430397aeeb1bc928d327f69a04632d5df95ba433fe2eea3b92",
+      "subsections": {}
+    },
+    "16": {
+      "title": "Documents concerning operations of agencies",
+      "text_sha256": "18d7f600da9d4b1a17dab79617989a7614d5bb4757b6922d448e8885d6c18203",
+      "subsections": {
+        "1": "8e71a87ed71c9ca835092e97c525c158d559d1d66937d20a1362145409afdd9a",
+        "2": "4808ffd3a38af2fe25878fc090c2ecf934e1d2877ffa2d8562c99127c7edd673"
+      }
+    },
+    "17": {
+      "title": "Documents subject to contempt etc",
+      "text_sha256": "6e868b7a5e9da75201595d16c5673f336ff9de1f052291c875b438db8bc63d07",
+      "subsections": {}
+    },
+    "18": {
+      "title": "Documents arising out of companies and securities legislation",
+      "text_sha256": "f0e3adfa8b057a90b3b3bd4dbd12ffc787451201895d45cc2094e16b6ef420fe",
+      "subsections": {}
+    },
+    "19": {
+      "title": "Private documents in public library or archival collections",
+      "text_sha256": "b94c26d3041ec05858207fc2b485b527a6c598cfc2e01f16d54776fae9ef71b3",
+      "subsections": {
+        "1": "92407d2d55132da8af4184d8797b609a8142a3b086156921ed81d25ec2ba9352",
+        "2": "b3e7d177bff7c012ab2e2c851a8819ac572c659fd5e7599bb26206712a7108a5"
+      }
+    }
+  }
+}

@@ -1,0 +1,3047 @@
+{
+  "config": {
+    "source_key": "sa-freedom-of-information-act-1991",
+    "version_id": "21.10.2021",
+    "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+    "model": "qwen3:8b",
+    "jobs": {
+      "1(1)": "What are the Cabinet document grounds?",
+      "1(2)": "What exceptions remove exemption under clause 1?",
+      "1(2a)": "When does certified Cabinet approval remove this exemption?",
+      "2(1)": "What are the Executive Council document grounds?",
+      "2(2)": "What exceptions remove exemption under clause 2?",
+      "2(3)": "When does certified Executive Council approval remove this exemption?",
+      "3": "When does intergovernmental notice establish this exemption?",
+      "4(1)": "What qualifying safety or trial findings establish this exemption? Use abstract legal findings only.",
+      "4(2)": "What harm and public-interest findings are jointly required? Use abstract findings only.",
+      "4(3)": "What document provenance qualifies? Use abstract findings only.",
+      "4(3a)": "What provenance and classification are required? Use abstract findings only.",
+      "5(1)": "When do intergovernmental relations justify exemption?",
+      "6(1)": "When is personal affairs disclosure exempt?",
+      "6(2)": "When do unestablished allegations qualify?",
+      "6(3a)": "When does the welfare protection provision apply?",
+      "6A": "When is an electoral record exempt?",
+      "7(1)": "What are the business affairs exemption alternatives?",
+      "7(2)": "What does applicant identity alone not establish?",
+      "7(3)": "Which contracts are excluded from this clause?",
+      "8(1)": "When does research material qualify for exemption?",
+      "8(2)": "What does the identity of the research party alone not establish?",
+      "9(1)": "When are internal working documents exempt?",
+      "9(2)": "What material alone is excluded from this exemption?",
+      "10(1)": "When does legal professional privilege establish exemption?",
+      "10(2)": "What does appearance in a policy document alone not establish?",
+      "11": "What judicial document categories qualify?",
+      "12(1)": "When does an offence provision establish exemption?",
+      "12(2)": "What recipient-specific limitation applies?",
+      "13(1)": "What are the grounds for the confidence exemption?",
+      "13(2)": "What additional conditions apply to post-commencement contracts?",
+      "14": "When does the economy exemption apply?",
+      "15": "When does the financial interests exemption apply?",
+      "16(1)": "What harm and public-interest conditions apply to agency operations?",
+      "16(2)": "When does the commercial agency provision apply?",
+      "17": "What public disclosure findings establish exemption?",
+      "18": "What document categories qualify under this clause?",
+      "19(1)": "What conditions qualify private library or archival documents?"
+    }
+  },
+  "drafts": {
+    "1(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-1",
+        "clause_sha256": "568b53f15da0d1ca906715c41a2bd61e11077375202d19605da1755df71a8bfd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4319.86,
+            "prompt_sha256": "9f42721681374f1bbec3ea9cf906873111d5a7e536a75f3442a5da26b64473dc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 416,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 311,
+            "load_duration_ns": 129135350
+          }
+        }
+      ],
+      "candidate": {
+        "name": "cabinet_document_grounds",
+        "meaning": "true means the document is exempt under the Cabinet document grounds",
+        "inputs": [
+          "specifically_prepared_for_cabinet",
+          "preliminary_draft_of_cabinet_document",
+          "copy_or_part_of_cabinet_document",
+          "discloses_cabinet_deliberation_or_decision",
+          "briefing_paper_for_minister"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "specifically_prepared_for_cabinet",
+              "value": true
+            },
+            {
+              "input": "preliminary_draft_of_cabinet_document",
+              "value": true
+            },
+            {
+              "input": "copy_or_part_of_cabinet_document",
+              "value": true
+            },
+            {
+              "input": "discloses_cabinet_deliberation_or_decision",
+              "value": true
+            },
+            {
+              "input": "briefing_paper_for_minister",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the legal interpretation of 'specifically prepared for submission to Cabinet'",
+          "does not model the legal interpretation of 'preliminary draft'",
+          "does not model the legal interpretation of 'copy of or part of'",
+          "does not model the legal interpretation of 'contains matter the disclosure of which would disclose information concerning any deliberation or decision of Cabinet'",
+          "does not model the legal interpretation of 'briefing paper specifically prepared for the use of a Minister'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "specifically_prepared_for_cabinet"
+          },
+          {
+            "var": "preliminary_draft_of_cabinet_document"
+          },
+          {
+            "var": "copy_or_part_of_cabinet_document"
+          },
+          {
+            "var": "discloses_cabinet_deliberation_or_decision"
+          },
+          {
+            "var": "briefing_paper_for_minister"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 668,
+        "sha256": "568b53f15da0d1ca906715c41a2bd61e11077375202d19605da1755df71a8bfd",
+        "truth_table_rows": 32,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_cabinet_document_grounds (arg_specifically_prepared_for_cabinet arg_preliminary_draft_of_cabinet_document arg_copy_or_part_of_cabinet_document arg_discloses_cabinet_deliberation_or_decision arg_briefing_paper_for_minister : Bool) : Bool :=\n  (arg_specifically_prepared_for_cabinet && arg_preliminary_draft_of_cabinet_document && arg_copy_or_part_of_cabinet_document && arg_discloses_cabinet_deliberation_or_decision && arg_briefing_paper_for_minister)\ntheorem candidate_cabinet_document_grounds_has_true_case : candidate_cabinet_document_grounds true true true true true = true := by decide\ntheorem candidate_cabinet_document_grounds_has_false_case : candidate_cabinet_document_grounds false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "1(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-1",
+        "clause_sha256": "9579c2d02ddc6bc3fed1bf4b672e2e33fa38405d323050f54e1d5a9328c1c929"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2395.49,
+            "prompt_sha256": "58f920016497d6a463336c79cbd98cdc8e2661126c4da92e2fa9ecba6b3b0aeb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 383,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 223,
+            "load_duration_ns": 132745468
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2224.85,
+            "prompt_sha256": "81eac903c6adaf98bdbdaf92e03640a1cec6f7c57c448bd20b6196aa8299a9a7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 592,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 141391220
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_remove_exemption_clause_1",
+        "meaning": "true means the exception in clause 1 does not apply",
+        "inputs": [
+          "factual_material",
+          "no_cabinet_deliberation",
+          "no_negotiation",
+          "not_attached_to_1",
+          "twenty_years_passed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "factual_material",
+              "value": true
+            },
+            {
+              "input": "no_cabinet_deliberation",
+              "value": true
+            },
+            {
+              "input": "no_negotiation",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "not_attached_to_1",
+              "value": true
+            },
+            {
+              "input": "twenty_years_passed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the interaction between multiple exceptions",
+          "does not model the hierarchy of exemptions",
+          "does not model the definition of 'document' or 'Cabinet'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "factual_material"
+              },
+              {
+                "var": "no_cabinet_deliberation"
+              },
+              {
+                "var": "no_negotiation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "not_attached_to_1"
+              },
+              {
+                "var": "twenty_years_passed"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 546,
+        "sha256": "9579c2d02ddc6bc3fed1bf4b672e2e33fa38405d323050f54e1d5a9328c1c929",
+        "truth_table_rows": 32,
+        "true_rows": 11
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_remove_exemption_clause_1 (arg_factual_material arg_no_cabinet_deliberation arg_no_negotiation arg_not_attached_to_1 arg_twenty_years_passed : Bool) : Bool :=\n  ((arg_factual_material && arg_no_cabinet_deliberation && arg_no_negotiation) || (arg_not_attached_to_1 && arg_twenty_years_passed))\ntheorem candidate_gate_remove_exemption_clause_1_has_true_case : candidate_gate_remove_exemption_clause_1 false false false true true = true := by decide\ntheorem candidate_gate_remove_exemption_clause_1_has_false_case : candidate_gate_remove_exemption_clause_1 false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "1(2a)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-1",
+        "clause_sha256": "d94a42b7e2cc4d9fb6a16834e926c6cfede130c17c963146a83615537c02ca69"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1353.2,
+            "prompt_sha256": "15c0a5951eaeb7cbb1aa3c4aea82ef2fe164db570285f33fb4f3d324896643c5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 327,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 122,
+            "load_duration_ns": 126014627
+          }
+        }
+      ],
+      "candidate": {
+        "name": "cabinet_approval_removes_exemption",
+        "meaning": "true means Cabinet approval removes the exemption as defined in the clause",
+        "inputs": [
+          "minister_submitted_to_cabinet",
+          "minister_certified_cabinet_approved"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "minister_submitted_to_cabinet",
+              "value": true
+            },
+            {
+              "input": "minister_certified_cabinet_approved",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the clause does not address other potential exemptions",
+          "the certification process is not described in detail"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "minister_submitted_to_cabinet"
+          },
+          {
+            "var": "minister_certified_cabinet_approved"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 264,
+        "sha256": "d94a42b7e2cc4d9fb6a16834e926c6cfede130c17c963146a83615537c02ca69",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_cabinet_approval_removes_exemption (arg_minister_submitted_to_cabinet arg_minister_certified_cabinet_approved : Bool) : Bool :=\n  (arg_minister_submitted_to_cabinet && arg_minister_certified_cabinet_approved)\ntheorem candidate_cabinet_approval_removes_exemption_has_true_case : candidate_cabinet_approval_removes_exemption true true = true := by decide\ntheorem candidate_cabinet_approval_removes_exemption_has_false_case : candidate_cabinet_approval_removes_exemption false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "2(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-2",
+        "clause_sha256": "573d197deb0e7457d5ae882668a37f2ec968e99c06972fbe58b2dfe05476b9b9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2739.64,
+            "prompt_sha256": "a17bb77f4b161ae8670c5f00081f9ad44e339cf1f62a543ae7eea054e3bfc4f3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 382,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 247,
+            "load_duration_ns": 132864315
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exempt_document_grounds",
+        "meaning": "true means the document is exempt under the conditions stated in the source text",
+        "inputs": [
+          "specifically_prepared_for_executive_council",
+          "preliminary_draft_of_a",
+          "copy_or_part_of_a_or_b",
+          "contains_deliberation_or_advice"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "specifically_prepared_for_executive_council",
+              "value": true
+            },
+            {
+              "input": "preliminary_draft_of_a",
+              "value": true
+            },
+            {
+              "input": "copy_or_part_of_a_or_b",
+              "value": true
+            },
+            {
+              "input": "contains_deliberation_or_advice",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the source does not specify how to determine if a document is a 'preliminary draft' or 'contains an extract'",
+          "the source does not define 'deliberation or advice' of the Executive Council",
+          "the source does not clarify what constitutes 'specifically prepared for submission'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "specifically_prepared_for_executive_council"
+          },
+          {
+            "var": "preliminary_draft_of_a"
+          },
+          {
+            "var": "copy_or_part_of_a_or_b"
+          },
+          {
+            "var": "contains_deliberation_or_advice"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 487,
+        "sha256": "573d197deb0e7457d5ae882668a37f2ec968e99c06972fbe58b2dfe05476b9b9",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exempt_document_grounds (arg_specifically_prepared_for_executive_council arg_preliminary_draft_of_a arg_copy_or_part_of_a_or_b arg_contains_deliberation_or_advice : Bool) : Bool :=\n  (arg_specifically_prepared_for_executive_council && arg_preliminary_draft_of_a && arg_copy_or_part_of_a_or_b && arg_contains_deliberation_or_advice)\ntheorem candidate_exempt_document_grounds_has_true_case : candidate_exempt_document_grounds true true true true = true := by decide\ntheorem candidate_exempt_document_grounds_has_false_case : candidate_exempt_document_grounds false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "2(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-2",
+        "clause_sha256": "a223320f089883311a6302ff82354b7955cdd06f9618fbe556bc71c8350005bf"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1893.27,
+            "prompt_sha256": "f18b44cf69e3c98a5b3f544345b9ac8f7c18c7d3048f46e23ac97c5b3b7d193e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 394,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 156,
+            "load_duration_ns": 131735184
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2240.46,
+            "prompt_sha256": "60f219b65bfa900c1e08b7830a8ec10bfec083d925739d3222b591f036c2eced",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 571,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 156,
+            "load_duration_ns": 131379617
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2172.24,
+            "prompt_sha256": "60f219b65bfa900c1e08b7830a8ec10bfec083d925739d3222b591f036c2eced",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 571,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 156,
+            "load_duration_ns": 131882757
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "2(3)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-2",
+        "clause_sha256": "b60bac1661e81eaf17040c9a0016826b69137c2d9a24c18d1e3db194c569815e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1344.7,
+            "prompt_sha256": "3f2477c47a728027383dc02de1899378da421e3b98ee47ef8eda0770221740a9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 329,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 119,
+            "load_duration_ns": 130179288
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exemption_removed_by_approval",
+        "meaning": "true means Executive Council approval removes the exemption as per the condition stated",
+        "inputs": [
+          "minister_certified_approval",
+          "document_submitted_to_council"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "minister_certified_approval",
+              "value": true
+            },
+            {
+              "input": "document_submitted_to_council",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the nature of the document",
+          "does not model the legal definition of 'exempt document'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "minister_certified_approval"
+          },
+          {
+            "var": "document_submitted_to_council"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 283,
+        "sha256": "b60bac1661e81eaf17040c9a0016826b69137c2d9a24c18d1e3db194c569815e",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exemption_removed_by_approval (arg_minister_certified_approval arg_document_submitted_to_council : Bool) : Bool :=\n  (arg_minister_certified_approval && arg_document_submitted_to_council)\ntheorem candidate_exemption_removed_by_approval_has_true_case : candidate_exemption_removed_by_approval true true = true := by decide\ntheorem candidate_exemption_removed_by_approval_has_false_case : candidate_exemption_removed_by_approval false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "3": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-3",
+        "clause_sha256": "86da6c4ee2230c0f05dd754d2c8d5e5dadd4708985512a90ae54dc8293f304d7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1801.98,
+            "prompt_sha256": "6063fb3c7c19304cc6970fb675190c386950e5f6c0c089ddb0316324f415637d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 344,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 131403298
+          }
+        }
+      ],
+      "candidate": {
+        "name": "intergovernmental_notice_establishes_exemption",
+        "meaning": "true means that notice has been received from the relevant Government or council that the information would be protected from disclosure under a corresponding law",
+        "inputs": [
+          "notice_received",
+          "information_protected"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_received",
+              "value": true
+            },
+            {
+              "input": "information_protected",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the definition of 'intergovernmental communication'",
+          "does not model the requirement that the document contains information from such communication",
+          "does not model the identification of the 'relevant Government or council'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_received"
+          },
+          {
+            "var": "information_protected"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 402,
+        "sha256": "86da6c4ee2230c0f05dd754d2c8d5e5dadd4708985512a90ae54dc8293f304d7",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_intergovernmental_notice_establishes_exemption (arg_notice_received arg_information_protected : Bool) : Bool :=\n  (arg_notice_received && arg_information_protected)\ntheorem candidate_intergovernmental_notice_establishes_exemption_has_true_case : candidate_intergovernmental_notice_establishes_exemption true true = true := by decide\ntheorem candidate_intergovernmental_notice_establishes_exemption_has_false_case : candidate_intergovernmental_notice_establishes_exemption false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "4(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-4",
+        "clause_sha256": "24943b70b7927075954bdbeb6c26364763dfa062ffe9eaae1da61d49a3dea140"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3674.09,
+            "prompt_sha256": "9fb62e7256f8d46b91a603a43b15139b9c6e33098c8bd2daab92785e15f91b1e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 351,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 291,
+            "load_duration_ns": 125955469
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exemption_applies",
+        "meaning": "true means the disclosure of matter in the document could reasonably be expected to endanger life or physical safety, prejudice fair trial or impartial adjudication, or facilitate escape from lawful custody",
+        "inputs": [
+          "life_safety_threat",
+          "fair_trial_prejudice",
+          "escape_custody_facilitation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "life_safety_threat",
+              "value": true
+            },
+            {
+              "input": "fair_trial_prejudice",
+              "value": true
+            },
+            {
+              "input": "escape_custody_facilitation",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "life_safety_threat",
+              "value": true
+            },
+            {
+              "input": "fair_trial_prejudice",
+              "value": true
+            },
+            {
+              "input": "escape_custody_facilitation",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "life_safety_threat",
+              "value": true
+            },
+            {
+              "input": "fair_trial_prejudice",
+              "value": true
+            },
+            {
+              "input": "escape_custody_facilitation",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "life_safety_threat",
+              "value": true
+            },
+            {
+              "input": "fair_trial_prejudice",
+              "value": true
+            },
+            {
+              "input": "escape_custody_facilitation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "reasonableness of expectation not modeled",
+          "legal judgment not quantified"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "life_safety_threat"
+              },
+              {
+                "var": "fair_trial_prejudice"
+              },
+              {
+                "var": "escape_custody_facilitation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "life_safety_threat"
+              },
+              {
+                "var": "fair_trial_prejudice"
+              },
+              {
+                "var": "escape_custody_facilitation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "life_safety_threat"
+              },
+              {
+                "var": "fair_trial_prejudice"
+              },
+              {
+                "var": "escape_custody_facilitation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "life_safety_threat"
+              },
+              {
+                "var": "fair_trial_prejudice"
+              },
+              {
+                "var": "escape_custody_facilitation"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 330,
+        "sha256": "24943b70b7927075954bdbeb6c26364763dfa062ffe9eaae1da61d49a3dea140",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exemption_applies (arg_life_safety_threat arg_fair_trial_prejudice arg_escape_custody_facilitation : Bool) : Bool :=\n  ((arg_life_safety_threat && arg_fair_trial_prejudice && arg_escape_custody_facilitation) || (arg_life_safety_threat && arg_fair_trial_prejudice && arg_escape_custody_facilitation) || (arg_life_safety_threat && arg_fair_trial_prejudice && arg_escape_custody_facilitation) || (arg_life_safety_threat && arg_fair_trial_prejudice && arg_escape_custody_facilitation))\ntheorem candidate_exemption_applies_has_true_case : candidate_exemption_applies true true true = true := by decide\ntheorem candidate_exemption_applies_has_false_case : candidate_exemption_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "4(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-4",
+        "clause_sha256": "c89e958d9dad2e2b75adc35441d0b5e14e4b7d8a73a98a91e092ec801d8a1f2f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5776.57,
+            "prompt_sha256": "8a9a37a7e2b9e95a859061b69bf17f3a5c35050b41046967987c714034c27a5f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 484,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 412,
+            "load_duration_ns": 130092550
+          }
+        }
+      ],
+      "candidate": {
+        "name": "harm_and_public_interest",
+        "meaning": "true when both harm and public-interest findings are required",
+        "inputs": [
+          "harm_prejudice_investigation",
+          "harm_confidential_source",
+          "harm_effectiveness_procedure",
+          "harm_maintenance_enforcement",
+          "harm_endanger_security",
+          "harm_prejudice_protection",
+          "public_interest_against_disclosure"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "harm_prejudice_investigation",
+              "value": true
+            },
+            {
+              "input": "public_interest_against_disclosure",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "harm_confidential_source",
+              "value": true
+            },
+            {
+              "input": "public_interest_against_disclosure",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "harm_effectiveness_procedure",
+              "value": true
+            },
+            {
+              "input": "public_interest_against_disclosure",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "harm_maintenance_enforcement",
+              "value": true
+            },
+            {
+              "input": "public_interest_against_disclosure",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "harm_endanger_security",
+              "value": true
+            },
+            {
+              "input": "public_interest_against_disclosure",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "harm_prejudice_protection",
+              "value": true
+            },
+            {
+              "input": "public_interest_against_disclosure",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the legal threshold of 'reasonably be expected' for harm",
+          "does not model the balancing test in 'on balance, be contrary to the public interest'",
+          "does not model the specific context of law enforcement and public safety"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "harm_prejudice_investigation"
+              },
+              {
+                "var": "public_interest_against_disclosure"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "harm_confidential_source"
+              },
+              {
+                "var": "public_interest_against_disclosure"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "harm_effectiveness_procedure"
+              },
+              {
+                "var": "public_interest_against_disclosure"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "harm_maintenance_enforcement"
+              },
+              {
+                "var": "public_interest_against_disclosure"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "harm_endanger_security"
+              },
+              {
+                "var": "public_interest_against_disclosure"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "harm_prejudice_protection"
+              },
+              {
+                "var": "public_interest_against_disclosure"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 1001,
+        "sha256": "c89e958d9dad2e2b75adc35441d0b5e14e4b7d8a73a98a91e092ec801d8a1f2f",
+        "truth_table_rows": 128,
+        "true_rows": 63
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_harm_and_public_interest (arg_harm_prejudice_investigation arg_harm_confidential_source arg_harm_effectiveness_procedure arg_harm_maintenance_enforcement arg_harm_endanger_security arg_harm_prejudice_protection arg_public_interest_against_disclosure : Bool) : Bool :=\n  ((arg_harm_prejudice_investigation && arg_public_interest_against_disclosure) || (arg_harm_confidential_source && arg_public_interest_against_disclosure) || (arg_harm_effectiveness_procedure && arg_public_interest_against_disclosure) || (arg_harm_maintenance_enforcement && arg_public_interest_against_disclosure) || (arg_harm_endanger_security && arg_public_interest_against_disclosure) || (arg_harm_prejudice_protection && arg_public_interest_against_disclosure))\ntheorem candidate_harm_and_public_interest_has_true_case : candidate_harm_and_public_interest false false false false false true true = true := by decide\ntheorem candidate_harm_and_public_interest_has_false_case : candidate_harm_and_public_interest false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "4(3)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-4",
+        "clause_sha256": "cff4a0c789c8f3c3078d9acd513c9ad556aa171e1e61a5bf9108e754c3ff1fe1"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2042.35,
+            "prompt_sha256": "d3809f4f95642e0bace687f21c8d1a2c2790f5522e6d85762490db1ff6d7a620",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 322,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 132779521
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3123.07,
+            "prompt_sha256": "d69af5128190b835f5dcda720c446e6b1a4a7cba9cdd971a643af7fc87b7d97e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 538,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 129058978
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2241.79,
+            "prompt_sha256": "d69af5128190b835f5dcda720c446e6b1a4a7cba9cdd971a643af7fc87b7d97e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 538,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 127063026
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "4(3a)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-4",
+        "clause_sha256": "4ff58da50918a8a90d23f1c37689d19b033cc6ecf5642ff4625d91f110ee62ec"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1500.78,
+            "prompt_sha256": "3d7d82dc2c8986cf96034cfb8e500246558f6fc9706b89b34b452d81df7bd2d1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 320,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 136,
+            "load_duration_ns": 126737914
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provenance_and_classification",
+        "meaning": "true means the document is created by South Australia Police and contains information classified by the Commissioner of Police as criminal intelligence",
+        "inputs": [
+          "provenance_south_australia_police",
+          "classification_criminal_intelligence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provenance_south_australia_police",
+              "value": true
+            },
+            {
+              "input": "classification_criminal_intelligence",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific Act under which the classification occurs",
+          "does not model the legal effect of the exemption"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "provenance_south_australia_police"
+          },
+          {
+            "var": "classification_criminal_intelligence"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 231,
+        "sha256": "4ff58da50918a8a90d23f1c37689d19b033cc6ecf5642ff4625d91f110ee62ec",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provenance_and_classification (arg_provenance_south_australia_police arg_classification_criminal_intelligence : Bool) : Bool :=\n  (arg_provenance_south_australia_police && arg_classification_criminal_intelligence)\ntheorem candidate_provenance_and_classification_has_true_case : candidate_provenance_and_classification true true = true := by decide\ntheorem candidate_provenance_and_classification_has_false_case : candidate_provenance_and_classification false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "5(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-5",
+        "clause_sha256": "10f613dd6f1ed70265e737084ccddd14adb6a80026615a67c7274fcf43543b60"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2248.92,
+            "prompt_sha256": "83f468200ed90d303956eb07508355c352d2f0ee8a325c80ada82b3ae1db94af",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 348,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 126987317
+          }
+        }
+      ],
+      "candidate": {
+        "name": "intergovernmental_relations_justify_exemption",
+        "meaning": "true means disclosure would reasonably be expected to cause damage to intergovernmental relations",
+        "inputs": [
+          "damage_to_intergovernmental_relations",
+          "confidential_intergovernmental_communication",
+          "public_interest_against_disclosure"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "damage_to_intergovernmental_relations",
+              "value": true
+            },
+            {
+              "input": "confidential_intergovernmental_communication",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "public_interest_against_disclosure",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the balance test in subsection (b)",
+          "does not model the reasonableness of expectation in (a)(i)",
+          "does not model the public interest test in (b)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "damage_to_intergovernmental_relations"
+              },
+              {
+                "var": "confidential_intergovernmental_communication"
+              }
+            ]
+          },
+          {
+            "var": "public_interest_against_disclosure"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 343,
+        "sha256": "10f613dd6f1ed70265e737084ccddd14adb6a80026615a67c7274fcf43543b60",
+        "truth_table_rows": 8,
+        "true_rows": 5
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_intergovernmental_relations_justify_exemption (arg_damage_to_intergovernmental_relations arg_confidential_intergovernmental_communication arg_public_interest_against_disclosure : Bool) : Bool :=\n  ((arg_damage_to_intergovernmental_relations && arg_confidential_intergovernmental_communication) || arg_public_interest_against_disclosure)\ntheorem candidate_intergovernmental_relations_justify_exemption_has_true_case : candidate_intergovernmental_relations_justify_exemption false false true = true := by decide\ntheorem candidate_intergovernmental_relations_justify_exemption_has_false_case : candidate_intergovernmental_relations_justify_exemption false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-6",
+        "clause_sha256": "9652cbbfbc945a725907a3593a020b3fea30eef48be982d7067d3992b77bba50"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1357.19,
+            "prompt_sha256": "e1929641cfac1b3833c3958b882dc9c02198b3e83e6e84ec689b5e9e1ff84875",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 303,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 95,
+            "load_duration_ns": 127841827
+          }
+        }
+      ],
+      "candidate": {
+        "name": "personal_affairs_disclosure_exempt",
+        "meaning": "true means the disclosure of information concerning personal affairs would be unreasonable",
+        "inputs": [
+          "unreasonable_disclosure"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "unreasonable_disclosure",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "reasonableness is not explicitly defined in the text",
+          "the determination of what constitutes 'personal affairs' is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "unreasonable_disclosure"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 203,
+        "sha256": "9652cbbfbc945a725907a3593a020b3fea30eef48be982d7067d3992b77bba50",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_personal_affairs_disclosure_exempt (arg_unreasonable_disclosure : Bool) : Bool :=\n  arg_unreasonable_disclosure\ntheorem candidate_personal_affairs_disclosure_exempt_has_true_case : candidate_personal_affairs_disclosure_exempt true = true := by decide\ntheorem candidate_personal_affairs_disclosure_exempt_has_false_case : candidate_personal_affairs_disclosure_exempt false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-6",
+        "clause_sha256": "5e711585754ae7148521c38d4f5ae50239b593502167478eeaa54f128b27986e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1764.35,
+            "prompt_sha256": "97aebb60e6ab7baa72d9c7f5878510af3be332e3f5c7cacd756656f78275f61a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 320,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 138,
+            "load_duration_ns": 132492636
+          }
+        }
+      ],
+      "candidate": {
+        "name": "unestablished_allegations_qualify",
+        "meaning": "true means the allegations or suggestions of criminal or other improper conduct have not been established by judicial process and disclosure would be unreasonable",
+        "inputs": [
+          "truth_established_by_judicial_process",
+          "disclosure_reasonable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "truth_established_by_judicial_process",
+              "value": false
+            },
+            {
+              "input": "disclosure_reasonable",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the legal judgment of reasonableness is not modeled",
+          "the definition of 'improper conduct' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "truth_established_by_judicial_process"
+            }
+          },
+          {
+            "not": {
+              "var": "disclosure_reasonable"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 272,
+        "sha256": "5e711585754ae7148521c38d4f5ae50239b593502167478eeaa54f128b27986e",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_unestablished_allegations_qualify (arg_truth_established_by_judicial_process arg_disclosure_reasonable : Bool) : Bool :=\n  ((!arg_truth_established_by_judicial_process) && (!arg_disclosure_reasonable))\ntheorem candidate_unestablished_allegations_qualify_has_true_case : candidate_unestablished_allegations_qualify false false = true := by decide\ntheorem candidate_unestablished_allegations_qualify_has_false_case : candidate_unestablished_allegations_qualify false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6(3a)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-6",
+        "clause_sha256": "92cb298d34d0a08aca65d79198895e574e63dbf8359ffec152414c9dc8ad7fdf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1373.78,
+            "prompt_sha256": "21cfaea1d0bd6c5407ff1186cbc9bd7a7ec0f8deda343e46803196ff08132d4d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 379,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 124,
+            "load_duration_ns": 133948682
+          }
+        }
+      ],
+      "candidate": {
+        "name": "welfare_protection_applies",
+        "meaning": "true means the disclosure of the information would be unreasonable having regard to the need to protect the person's welfare",
+        "inputs": [
+          "information_concerns_minor_or_disabled",
+          "disclosure_unreasonable_for_welfare"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "information_concerns_minor_or_disabled",
+              "value": true
+            },
+            {
+              "input": "disclosure_unreasonable_for_welfare",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "legal judgment not modeled",
+          "reasonableness not quantified"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "information_concerns_minor_or_disabled"
+          },
+          {
+            "var": "disclosure_unreasonable_for_welfare"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 546,
+        "sha256": "92cb298d34d0a08aca65d79198895e574e63dbf8359ffec152414c9dc8ad7fdf",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_welfare_protection_applies (arg_information_concerns_minor_or_disabled arg_disclosure_unreasonable_for_welfare : Bool) : Bool :=\n  (arg_information_concerns_minor_or_disabled && arg_disclosure_unreasonable_for_welfare)\ntheorem candidate_welfare_protection_applies_has_true_case : candidate_welfare_protection_applies true true = true := by decide\ntheorem candidate_welfare_protection_applies_has_false_case : candidate_welfare_protection_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6A": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-6A",
+        "clause_sha256": "3180fc8888423e5f58ae03b7e209074da0873c1851ec93ec1c943d700db076cc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2773.65,
+            "prompt_sha256": "c3eb478f5ae5d71b5964f55bf863d7beff64f5d18182db2ab1cc34b1afb96830",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 338,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 259,
+            "load_duration_ns": 138009509
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_exempt_electoral_record",
+        "meaning": "true means the document is a record of information about an elector obtained in the course of the administration of the Electoral Act 1985 or the Local Government (Elections) Act 1999 and is not recorded on an electoral roll",
+        "inputs": [
+          "is_record_of_elector",
+          "is_obtained_in_administration",
+          "is_not_recorded_on_roll"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_record_of_elector",
+              "value": true
+            },
+            {
+              "input": "is_obtained_in_administration",
+              "value": true
+            },
+            {
+              "input": "is_not_recorded_on_roll",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "is_record_of_elector",
+              "value": true
+            },
+            {
+              "input": "is_obtained_in_administration",
+              "value": true
+            },
+            {
+              "input": "is_not_recorded_on_roll",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "exemption does not apply if the record is recorded on an electoral roll",
+          "the definition of 'electoral roll' is governed by the Electoral Act 1985 and the Local Government (Elections) Act 1999"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "is_record_of_elector"
+              },
+              {
+                "var": "is_obtained_in_administration"
+              },
+              {
+                "var": "is_not_recorded_on_roll"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "is_record_of_elector"
+              },
+              {
+                "var": "is_obtained_in_administration"
+              },
+              {
+                "var": "is_not_recorded_on_roll"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 291,
+        "sha256": "3180fc8888423e5f58ae03b7e209074da0873c1851ec93ec1c943d700db076cc",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_exempt_electoral_record (arg_is_record_of_elector arg_is_obtained_in_administration arg_is_not_recorded_on_roll : Bool) : Bool :=\n  ((arg_is_record_of_elector && arg_is_obtained_in_administration && arg_is_not_recorded_on_roll) || (arg_is_record_of_elector && arg_is_obtained_in_administration && arg_is_not_recorded_on_roll))\ntheorem candidate_is_exempt_electoral_record_has_true_case : candidate_is_exempt_electoral_record true true true = true := by decide\ntheorem candidate_is_exempt_electoral_record_has_false_case : candidate_is_exempt_electoral_record false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "7(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-7",
+        "clause_sha256": "e494de1ab40b0b215b247ab65bececda0dda107f9bcfbe70df2ceeb30ba53518"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3166.9,
+            "prompt_sha256": "6f7fb7d86ed01c147b5c77e277c0a6ce514b9f6da507aa507d7d95270971b857",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 482,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 253,
+            "load_duration_ns": 134036268
+          }
+        }
+      ],
+      "candidate": {
+        "name": "business_affairs_exemption",
+        "meaning": "true means the disclosure of information concerning business affairs would be contrary to the public interest and could reasonably be expected to prejudice the future supply of such information to the Government or an agency.",
+        "inputs": [
+          "information_concerning_business_affairs",
+          "adverse_effect_on_affairs",
+          "prejudice_future_supply",
+          "contrary_to_public_interest"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "information_concerning_business_affairs",
+              "value": true
+            },
+            {
+              "input": "adverse_effect_on_affairs",
+              "value": true
+            },
+            {
+              "input": "prejudice_future_supply",
+              "value": true
+            },
+            {
+              "input": "contrary_to_public_interest",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "information_concerning_business_affairs",
+              "value": true
+            },
+            {
+              "input": "adverse_effect_on_affairs",
+              "value": true
+            },
+            {
+              "input": "prejudice_future_supply",
+              "value": true
+            },
+            {
+              "input": "contrary_to_public_interest",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the specific nature of the information",
+          "the actual impact on public interest",
+          "the existence of alternative disclosures"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "information_concerning_business_affairs"
+              },
+              {
+                "var": "adverse_effect_on_affairs"
+              },
+              {
+                "var": "prejudice_future_supply"
+              },
+              {
+                "var": "contrary_to_public_interest"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "information_concerning_business_affairs"
+              },
+              {
+                "var": "adverse_effect_on_affairs"
+              },
+              {
+                "var": "prejudice_future_supply"
+              },
+              {
+                "var": "contrary_to_public_interest"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 994,
+        "sha256": "e494de1ab40b0b215b247ab65bececda0dda107f9bcfbe70df2ceeb30ba53518",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_business_affairs_exemption (arg_information_concerning_business_affairs arg_adverse_effect_on_affairs arg_prejudice_future_supply arg_contrary_to_public_interest : Bool) : Bool :=\n  ((arg_information_concerning_business_affairs && arg_adverse_effect_on_affairs && arg_prejudice_future_supply && arg_contrary_to_public_interest) || (arg_information_concerning_business_affairs && arg_adverse_effect_on_affairs && arg_prejudice_future_supply && arg_contrary_to_public_interest))\ntheorem candidate_business_affairs_exemption_has_true_case : candidate_business_affairs_exemption true true true true = true := by decide\ntheorem candidate_business_affairs_exemption_has_false_case : candidate_business_affairs_exemption false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "7(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-7",
+        "clause_sha256": "958546c6067b5ad494efb897fbe6282d676f52b28e1256eccd294e3576ad1266"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6267.55,
+            "prompt_sha256": "8a73d5db6ceafee586470dfc47c61db2a73236287eb33f50c39dff126609b2b2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 319,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 456,
+            "load_duration_ns": 134698284
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2504.35,
+            "prompt_sha256": "7fbc4bbe1832e2bba9d5e4eddc5805ef9fbaf6714fccaf1db7488333ab3ae459",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 794,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 138674072
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2558.23,
+            "prompt_sha256": "f9e2949fa21dd9656fe489d9a843699936dbf9c32e4864fec4137744f15f8eff",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 545,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 142845763
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "7(3)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-7",
+        "clause_sha256": "5ecb2ecd57b0235d51438d5f0a3c6b70315658a0062b547a5bb2a1e0981dc08e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1312.87,
+            "prompt_sha256": "adfce4a62312c30e3442b007c5d10040808c07452214528d05b827cefa6c3c86",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 304,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 114,
+            "load_duration_ns": 129797722
+          }
+        }
+      ],
+      "candidate": {
+        "name": "contract_excluded",
+        "meaning": "true means the contract is entered into by the Crown or an agency after the commencement of this subclause",
+        "inputs": [
+          "crown_or_agency",
+          "after_commencement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "crown_or_agency",
+              "value": true
+            },
+            {
+              "input": "after_commencement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "excludes contracts entered into before commencement",
+          "does not address non-contract documents"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "crown_or_agency"
+          },
+          {
+            "var": "after_commencement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 166,
+        "sha256": "5ecb2ecd57b0235d51438d5f0a3c6b70315658a0062b547a5bb2a1e0981dc08e",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_contract_excluded (arg_crown_or_agency arg_after_commencement : Bool) : Bool :=\n  (arg_crown_or_agency && arg_after_commencement)\ntheorem candidate_contract_excluded_has_true_case : candidate_contract_excluded true true = true := by decide\ntheorem candidate_contract_excluded_has_false_case : candidate_contract_excluded false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "8(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-8",
+        "clause_sha256": "316e3d1cc87e028c91c4bd3c1c182e0e5a8908a547eccc7079ff3671e2521470"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3151.76,
+            "prompt_sha256": "fcefcf2d715dfde3d57579a1a951d244ff4e0b05a46fb7fbb0d24cd5ecfb06ab",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 396,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 130628411
+          }
+        }
+      ],
+      "candidate": {
+        "name": "research_material_exempt",
+        "meaning": "true means the document contains research material that could reasonably be expected to have an adverse effect on the agency or other person, and would be contrary to the public interest.",
+        "inputs": [
+          "research_material_present",
+          "adverse_effect_expected",
+          "contrary_to_public_interest"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "research_material_present",
+              "value": true
+            },
+            {
+              "input": "adverse_effect_expected",
+              "value": true
+            },
+            {
+              "input": "contrary_to_public_interest",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the exclusion of public opinion polling not related to a contract or commercial transaction",
+          "does not model the distinction between research that is yet to be commenced or completed",
+          "does not model the specific agency or person involved"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "research_material_present"
+          },
+          {
+            "var": "adverse_effect_expected"
+          },
+          {
+            "var": "contrary_to_public_interest"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 595,
+        "sha256": "316e3d1cc87e028c91c4bd3c1c182e0e5a8908a547eccc7079ff3671e2521470",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_research_material_exempt (arg_research_material_present arg_adverse_effect_expected arg_contrary_to_public_interest : Bool) : Bool :=\n  (arg_research_material_present && arg_adverse_effect_expected && arg_contrary_to_public_interest)\ntheorem candidate_research_material_exempt_has_true_case : candidate_research_material_exempt true true true = true := by decide\ntheorem candidate_research_material_exempt_has_false_case : candidate_research_material_exempt false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "8(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-8",
+        "clause_sha256": "0443c3f93910dfddc8138d76757265039a8ee16e70c7fd5c137033fe0d9103ac"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1666.55,
+            "prompt_sha256": "3673ad77b2bf69e2539fc2cac9d5d65005be1569d9a41c3ae48af1e1bdb2a8b2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 329,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 126715535
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2471.18,
+            "prompt_sha256": "56b8dd86847c2750a7a20e3e576fb96b7ddc74ee6f2ba1076b99b2868413ccb5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 497,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 125629791
+          }
+        }
+      ],
+      "candidate": {
+        "name": "research_party_identity",
+        "meaning": "the identity of the research party alone does not establish that the document is exempt",
+        "inputs": [
+          "application_made_by_party",
+          "research_party_identity"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_by_party",
+              "value": true
+            },
+            {
+              "input": "research_party_identity",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "application_made_by_party",
+              "value": true
+            },
+            {
+              "input": "research_party_identity",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the condition of exemption is not solely based on the identity of the research party",
+          "the application for access must be considered alongside the nature of the research"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "application_made_by_party"
+              },
+              {
+                "var": "research_party_identity"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "application_made_by_party"
+              },
+              {
+                "var": "research_party_identity"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 271,
+        "sha256": "0443c3f93910dfddc8138d76757265039a8ee16e70c7fd5c137033fe0d9103ac",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_research_party_identity (arg_application_made_by_party arg_research_party_identity : Bool) : Bool :=\n  ((arg_application_made_by_party && arg_research_party_identity) || (arg_application_made_by_party && arg_research_party_identity))\ntheorem candidate_research_party_identity_has_true_case : candidate_research_party_identity true true = true := by decide\ntheorem candidate_research_party_identity_has_false_case : candidate_research_party_identity false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "9(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-9",
+        "clause_sha256": "51989fe8519636bfd5d89615e7c6264f2d714ff9983c71c8b9a1526d444d5fb8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2007.56,
+            "prompt_sha256": "ac98c0595196931a1eaf445bbd80dcac8a912d3a0a29f3ab3b350d2ca966cd47",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 364,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 132169054
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exempt_internal_working_documents",
+        "meaning": "true means the document contains internal working matter that is contrary to public interest",
+        "inputs": [
+          "opinion_advice_recorded",
+          "consultation_deliberation",
+          "public_interest_contra"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "opinion_advice_recorded",
+              "value": true
+            },
+            {
+              "input": "consultation_deliberation",
+              "value": true
+            },
+            {
+              "input": "public_interest_contra",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "opinion_advice_recorded",
+              "value": true
+            },
+            {
+              "input": "consultation_deliberation",
+              "value": true
+            },
+            {
+              "input": "public_interest_contra",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific context of the Government, Minister or agency",
+          "does not model the balancing test of public interest"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "opinion_advice_recorded"
+              },
+              {
+                "var": "consultation_deliberation"
+              },
+              {
+                "var": "public_interest_contra"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "opinion_advice_recorded"
+              },
+              {
+                "var": "consultation_deliberation"
+              },
+              {
+                "var": "public_interest_contra"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 433,
+        "sha256": "51989fe8519636bfd5d89615e7c6264f2d714ff9983c71c8b9a1526d444d5fb8",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exempt_internal_working_documents (arg_opinion_advice_recorded arg_consultation_deliberation arg_public_interest_contra : Bool) : Bool :=\n  ((arg_opinion_advice_recorded && arg_consultation_deliberation && arg_public_interest_contra) || (arg_opinion_advice_recorded && arg_consultation_deliberation && arg_public_interest_contra))\ntheorem candidate_exempt_internal_working_documents_has_true_case : candidate_exempt_internal_working_documents true true true = true := by decide\ntheorem candidate_exempt_internal_working_documents_has_false_case : candidate_exempt_internal_working_documents false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "9(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-9",
+        "clause_sha256": "938e0ed9c8c99cde3b8423d3655995e1e8b2d2cf683d58300187bffd09c06289"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1905.86,
+            "prompt_sha256": "0aa1e98f068c8596ef487d85602e0b5b0cec1a4fc1a1893d3ebc934db5f6955a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 311,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 171,
+            "load_duration_ns": 132974545
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excluded_from_exemption",
+        "meaning": "true means the document contains only factual or statistical material, or only matter that appears in an agency's policy document",
+        "inputs": [
+          "factual_or_statistical_material",
+          "policy_document_matter"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "factual_or_statistical_material",
+              "value": true
+            },
+            {
+              "input": "policy_document_matter",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the context of the agency's policy document",
+          "does not model the definition of 'document' or 'exempt document'",
+          "does not model the interaction with other exemptions in section 9"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "factual_or_statistical_material"
+          },
+          {
+            "var": "policy_document_matter"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 187,
+        "sha256": "938e0ed9c8c99cde3b8423d3655995e1e8b2d2cf683d58300187bffd09c06289",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excluded_from_exemption (arg_factual_or_statistical_material arg_policy_document_matter : Bool) : Bool :=\n  (arg_factual_or_statistical_material && arg_policy_document_matter)\ntheorem candidate_excluded_from_exemption_has_true_case : candidate_excluded_from_exemption true true = true := by decide\ntheorem candidate_excluded_from_exemption_has_false_case : candidate_excluded_from_exemption false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "10(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-10",
+        "clause_sha256": "549ba217ac816e9bd23f504f6ad76bc725cc707dcc24409a2c862e7a89335d78"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1098.89,
+            "prompt_sha256": "4d926999801f9cac7f2e8b0f42805305e3ba3b52a5d1e27db851a7207d9e5d52",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 303,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 88,
+            "load_duration_ns": 129829539
+          }
+        }
+      ],
+      "candidate": {
+        "name": "legal_professional_privilege_exempt",
+        "meaning": "true means the document contains matter that would be privileged from production in legal proceedings",
+        "inputs": [
+          "matter_privileged"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "matter_privileged",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the nature of the document not modeled",
+          "the context of legal proceedings not modeled"
+        ]
+      },
+      "formula": {
+        "var": "matter_privileged"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 167,
+        "sha256": "549ba217ac816e9bd23f504f6ad76bc725cc707dcc24409a2c862e7a89335d78",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_legal_professional_privilege_exempt (arg_matter_privileged : Bool) : Bool :=\n  arg_matter_privileged\ntheorem candidate_legal_professional_privilege_exempt_has_true_case : candidate_legal_professional_privilege_exempt true = true := by decide\ntheorem candidate_legal_professional_privilege_exempt_has_false_case : candidate_legal_professional_privilege_exempt false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "10(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-10",
+        "clause_sha256": "bfc782648b911e0c7ae750800c87e6f4e0a86111629974088f2b2437c4fea05a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 912.66,
+            "prompt_sha256": "de473d8f8d0baaf4a0d8508cbc7beeae9efa6b7a77fe592718fe578aa2d0095d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 305,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 73,
+            "load_duration_ns": 136916059
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exempt_document",
+        "meaning": "true means the document is exempt under this clause",
+        "inputs": [
+          "policy_matter_present"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "policy_matter_present",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "legal_privilege_status",
+          "document_type"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "policy_matter_present"
+        }
+      },
+      "evidence": {
+        "start": 0,
+        "end": 144,
+        "sha256": "bfc782648b911e0c7ae750800c87e6f4e0a86111629974088f2b2437c4fea05a",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exempt_document (arg_policy_matter_present : Bool) : Bool :=\n  (!arg_policy_matter_present)\ntheorem candidate_exempt_document_has_true_case : candidate_exempt_document false = true := by decide\ntheorem candidate_exempt_document_has_false_case : candidate_exempt_document true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "11": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-11",
+        "clause_sha256": "004bc8c64eec725f6cf247e687c8d07315fdef751904b3cf5e427dd31918a22c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3149.64,
+            "prompt_sha256": "2d0cf69d3d31f242b75c7717ad0f9239bf5e60b809fd5447d49a91b19aebde58",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 384,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 283,
+            "load_duration_ns": 130329506
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qualifies_as_exempt_judicial_document",
+        "meaning": "true means the document contains matter that meets any of the conditions in subsection 11(1) of the Freedom of Information Act 1991",
+        "inputs": [
+          "relating_to_judicial_functions",
+          "prepared_for_proceedings",
+          "prepared_by_or_on_behalf_of_court"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "relating_to_judicial_functions",
+              "value": true
+            },
+            {
+              "input": "prepared_for_proceedings",
+              "value": true
+            },
+            {
+              "input": "prepared_by_or_on_behalf_of_court",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "relating_to_judicial_functions",
+              "value": true
+            },
+            {
+              "input": "prepared_for_proceedings",
+              "value": true
+            },
+            {
+              "input": "prepared_by_or_on_behalf_of_court",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "relating_to_judicial_functions",
+              "value": true
+            },
+            {
+              "input": "prepared_for_proceedings",
+              "value": true
+            },
+            {
+              "input": "prepared_by_or_on_behalf_of_court",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific content of the matter",
+          "does not model the context of the proceedings",
+          "does not model the nature of the court or tribunal"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "relating_to_judicial_functions"
+              },
+              {
+                "var": "prepared_for_proceedings"
+              },
+              {
+                "var": "prepared_by_or_on_behalf_of_court"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "relating_to_judicial_functions"
+              },
+              {
+                "var": "prepared_for_proceedings"
+              },
+              {
+                "var": "prepared_by_or_on_behalf_of_court"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "relating_to_judicial_functions"
+              },
+              {
+                "var": "prepared_for_proceedings"
+              },
+              {
+                "var": "prepared_by_or_on_behalf_of_court"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 553,
+        "sha256": "004bc8c64eec725f6cf247e687c8d07315fdef751904b3cf5e427dd31918a22c",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qualifies_as_exempt_judicial_document (arg_relating_to_judicial_functions arg_prepared_for_proceedings arg_prepared_by_or_on_behalf_of_court : Bool) : Bool :=\n  ((arg_relating_to_judicial_functions && arg_prepared_for_proceedings && arg_prepared_by_or_on_behalf_of_court) || (arg_relating_to_judicial_functions && arg_prepared_for_proceedings && arg_prepared_by_or_on_behalf_of_court) || (arg_relating_to_judicial_functions && arg_prepared_for_proceedings && arg_prepared_by_or_on_behalf_of_court))\ntheorem candidate_qualifies_as_exempt_judicial_document_has_true_case : candidate_qualifies_as_exempt_judicial_document true true true = true := by decide\ntheorem candidate_qualifies_as_exempt_judicial_document_has_false_case : candidate_qualifies_as_exempt_judicial_document false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "12(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-12",
+        "clause_sha256": "f76f314db8f27360f47caaa7eb49781f854180faa32f7a112dd5492b841cdff8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1048.97,
+            "prompt_sha256": "7b88e234ef095eaa58f28c46b19d47e12a19f5e695ffd6be35d7f7e7abefa769",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 298,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 93,
+            "load_duration_ns": 132138786
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exempt_document",
+        "meaning": "true means the document contains matter the disclosure of which would constitute an offence against an Act",
+        "inputs": [
+          "matter_disclosure_offence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "matter_disclosure_offence",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the specific Act and offence must be identified",
+          "the matter must be contained within the document"
+        ]
+      },
+      "formula": {
+        "var": "matter_disclosure_offence"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 126,
+        "sha256": "f76f314db8f27360f47caaa7eb49781f854180faa32f7a112dd5492b841cdff8",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exempt_document (arg_matter_disclosure_offence : Bool) : Bool :=\n  arg_matter_disclosure_offence\ntheorem candidate_exempt_document_has_true_case : candidate_exempt_document true = true := by decide\ntheorem candidate_exempt_document_has_false_case : candidate_exempt_document false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "12(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-12",
+        "clause_sha256": "30902517c4e44faaaff732bc52f7b011365fef5646bf4683f9fa5f9ff63469ad"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1108.0,
+            "prompt_sha256": "b4fdfd593ba643b4174a3a5e7bfc7f0a9a19431a8ed79f10d522cb7f963fb4cd",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 320,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 96,
+            "load_duration_ns": 128693387
+          }
+        }
+      ],
+      "candidate": {
+        "name": "recipient_specific_limitation_applies",
+        "meaning": "true means disclosure to the recipient would constitute an offence",
+        "inputs": [
+          "disclosure_to_recipient_constitutes_offence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "disclosure_to_recipient_constitutes_offence",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "exemption_basis_not_stated",
+          "offence_not_specified"
+        ]
+      },
+      "formula": {
+        "var": "disclosure_to_recipient_constitutes_offence"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 245,
+        "sha256": "30902517c4e44faaaff732bc52f7b011365fef5646bf4683f9fa5f9ff63469ad",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_recipient_specific_limitation_applies (arg_disclosure_to_recipient_constitutes_offence : Bool) : Bool :=\n  arg_disclosure_to_recipient_constitutes_offence\ntheorem candidate_recipient_specific_limitation_applies_has_true_case : candidate_recipient_specific_limitation_applies true = true := by decide\ntheorem candidate_recipient_specific_limitation_applies_has_false_case : candidate_recipient_specific_limitation_applies false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "13(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-13",
+        "clause_sha256": "ac709337c35e298d2371887e490745b3a6c26318357c38d69beb6f2d58ded871"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2173.78,
+            "prompt_sha256": "950a8fe1228ee3061ad4778ef2478f5f741087240f7c09a696cdfc0d7a099c98",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 357,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 126823526
+          }
+        }
+      ],
+      "candidate": {
+        "name": "confidence_exemption_grounds",
+        "meaning": "true means the disclosure of the matter would found an action for breach of confidence or the matter obtained in confidence would, on balance, be contrary to the public interest and might reasonably be expected to prejudice the future supply of such information to the Government or to an agency",
+        "inputs": [
+          "matter_disclosure_found_action",
+          "matter_obtained_in_confidence",
+          "might_prejudice_future_supply",
+          "contrary_to_public_interest"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "matter_disclosure_found_action",
+              "value": true
+            },
+            {
+              "input": "matter_obtained_in_confidence",
+              "value": true
+            },
+            {
+              "input": "might_prejudice_future_supply",
+              "value": true
+            },
+            {
+              "input": "contrary_to_public_interest",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the legal judgment is not modeled",
+          "the reasonableness of prejudice and public interest is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "matter_disclosure_found_action"
+          },
+          {
+            "var": "matter_obtained_in_confidence"
+          },
+          {
+            "var": "might_prejudice_future_supply"
+          },
+          {
+            "var": "contrary_to_public_interest"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 395,
+        "sha256": "ac709337c35e298d2371887e490745b3a6c26318357c38d69beb6f2d58ded871",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_confidence_exemption_grounds (arg_matter_disclosure_found_action arg_matter_obtained_in_confidence arg_might_prejudice_future_supply arg_contrary_to_public_interest : Bool) : Bool :=\n  (arg_matter_disclosure_found_action && arg_matter_obtained_in_confidence && arg_might_prejudice_future_supply && arg_contrary_to_public_interest)\ntheorem candidate_confidence_exemption_grounds_has_true_case : candidate_confidence_exemption_grounds true true true true = true := by decide\ntheorem candidate_confidence_exemption_grounds_has_false_case : candidate_confidence_exemption_grounds false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "13(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-13",
+        "clause_sha256": "2d2ffde3a712e4524cff5b7193ad81fdd20dfafeb655e9b7dfd021d464180431"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3811.67,
+            "prompt_sha256": "d0efae59c579c487de6f8f2bafd3eb8a060b03357bb4868c37d977bf88857010",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 427,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 274,
+            "load_duration_ns": 134408703
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2357.27,
+            "prompt_sha256": "9c1e666f60e70ac85d32557485f36bad89147f15fcb9711d21fc99834aee020a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 680,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 129062501
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2860.51,
+            "prompt_sha256": "9c1e666f60e70ac85d32557485f36bad89147f15fcb9711d21fc99834aee020a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 680,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 130132204
+          },
+          "error": "name must be a short lowercase identifier"
+        }
+      ]
+    },
+    "14": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-14",
+        "clause_sha256": "c56aa08c52a0747bfb1f63046e8b08199d22b8ba6e00ea5faa008a588d41c07a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2436.31,
+            "prompt_sha256": "1b8ca144ca1dd3945b07eb741ac0fe5e331da8730023fd124258c1748f45d2da",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 416,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 127350547
+          }
+        }
+      ],
+      "candidate": {
+        "name": "economy_exemption_applies",
+        "meaning": "true means the disclosure of the document would be contrary to the public interest and could reasonably be expected to have a substantial adverse effect on the ability of the Government or an agency to manage the economy of the State, or expose any person to an unfair advantage or disadvantage.",
+        "inputs": [
+          "public_interest_violated",
+          "substantial_adverse_effect",
+          "unfair_advantage_or_disadvantage"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "public_interest_violated",
+              "value": true
+            },
+            {
+              "input": "substantial_adverse_effect",
+              "value": true
+            },
+            {
+              "input": "unfair_advantage_or_disadvantage",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the reasonableness of the expectation is not modeled",
+          "the balance test between public interest and other factors is not modeled",
+          "the definition of 'economy of the State' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "public_interest_violated"
+          },
+          {
+            "var": "substantial_adverse_effect"
+          },
+          {
+            "var": "unfair_advantage_or_disadvantage"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 687,
+        "sha256": "c56aa08c52a0747bfb1f63046e8b08199d22b8ba6e00ea5faa008a588d41c07a",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_economy_exemption_applies (arg_public_interest_violated arg_substantial_adverse_effect arg_unfair_advantage_or_disadvantage : Bool) : Bool :=\n  (arg_public_interest_violated && arg_substantial_adverse_effect && arg_unfair_advantage_or_disadvantage)\ntheorem candidate_economy_exemption_applies_has_true_case : candidate_economy_exemption_applies true true true = true := by decide\ntheorem candidate_economy_exemption_applies_has_false_case : candidate_economy_exemption_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "15": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-15",
+        "clause_sha256": "2a7ff501af3a90430397aeeb1bc928d327f69a04632d5df95ba433fe2eea3b92"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1599.36,
+            "prompt_sha256": "dae12d916640f2174cca71dc9193419f60f21c2c00a178850f9822dbeba68e3a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 338,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 132,
+            "load_duration_ns": 132166650
+          }
+        }
+      ],
+      "candidate": {
+        "name": "financial_interests_exemption_applies",
+        "meaning": "true means the disclosure of the document would have a substantial adverse effect on the financial or property interests of the State or an agency and would be contrary to the public interest on balance",
+        "inputs": [
+          "financial_adverse_effect",
+          "public_interest_contra"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "financial_adverse_effect",
+              "value": true
+            },
+            {
+              "input": "public_interest_contra",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "reasonableness of adverse effect is not modeled",
+          "public interest balance is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "financial_adverse_effect"
+          },
+          {
+            "var": "public_interest_contra"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 333,
+        "sha256": "2a7ff501af3a90430397aeeb1bc928d327f69a04632d5df95ba433fe2eea3b92",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_financial_interests_exemption_applies (arg_financial_adverse_effect arg_public_interest_contra : Bool) : Bool :=\n  (arg_financial_adverse_effect && arg_public_interest_contra)\ntheorem candidate_financial_interests_exemption_applies_has_true_case : candidate_financial_interests_exemption_applies true true = true := by decide\ntheorem candidate_financial_interests_exemption_applies_has_false_case : candidate_financial_interests_exemption_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "16(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-16",
+        "clause_sha256": "8e71a87ed71c9ca835092e97c525c158d559d1d66937d20a1362145409afdd9a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1180.13,
+            "prompt_sha256": "294dccd25f5033b5bea96816e81d9fe4223fd5ea470af7484609eb7451e1949e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 433,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 96,
+            "load_duration_ns": 132685386
+          }
+        }
+      ],
+      "candidate": {
+        "name": "harm_to_industrial_relations",
+        "meaning": "true means the disclosure would have a substantial adverse effect on the conduct of industrial relations by an agency",
+        "inputs": [
+          "harm_to_industrial_relations"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "harm_to_industrial_relations",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "public-interest-consideration",
+          "reasonableness-of-prejudice"
+        ]
+      },
+      "formula": {
+        "var": "harm_to_industrial_relations"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 746,
+        "sha256": "8e71a87ed71c9ca835092e97c525c158d559d1d66937d20a1362145409afdd9a",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_harm_to_industrial_relations (arg_harm_to_industrial_relations : Bool) : Bool :=\n  arg_harm_to_industrial_relations\ntheorem candidate_harm_to_industrial_relations_has_true_case : candidate_harm_to_industrial_relations true = true := by decide\ntheorem candidate_harm_to_industrial_relations_has_false_case : candidate_harm_to_industrial_relations false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "16(2)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-16",
+        "clause_sha256": "4808ffd3a38af2fe25878fc090c2ecf934e1d2877ffa2d8562c99127c7edd673"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1913.37,
+            "prompt_sha256": "d35e88d15199923deb41ec57179cd4317d9942c9205fa33a983874ac75d8302f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 321,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 132780987
+          }
+        }
+      ],
+      "candidate": {
+        "name": "commercial_agency_provision_applies",
+        "meaning": "true means the document is exempt under section 16(2) of the Freedom of Information Act 1991",
+        "inputs": [
+          "agency_engaged_in_commercial_activities",
+          "disclosure_prejudices_competitiveness"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agency_engaged_in_commercial_activities",
+              "value": true
+            },
+            {
+              "input": "disclosure_prejudices_competitiveness",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the definition of 'agency' and 'commercial activities' are not modeled",
+          "the assessment of prejudice is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agency_engaged_in_commercial_activities"
+          },
+          {
+            "var": "disclosure_prejudices_competitiveness"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 247,
+        "sha256": "4808ffd3a38af2fe25878fc090c2ecf934e1d2877ffa2d8562c99127c7edd673",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_commercial_agency_provision_applies (arg_agency_engaged_in_commercial_activities arg_disclosure_prejudices_competitiveness : Bool) : Bool :=\n  (arg_agency_engaged_in_commercial_activities && arg_disclosure_prejudices_competitiveness)\ntheorem candidate_commercial_agency_provision_applies_has_true_case : candidate_commercial_agency_provision_applies true true = true := by decide\ntheorem candidate_commercial_agency_provision_applies_has_false_case : candidate_commercial_agency_provision_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "17": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-17",
+        "clause_sha256": "6e868b7a5e9da75201595d16c5673f336ff9de1f052291c875b438db8bc63d07"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2665.71,
+            "prompt_sha256": "7d9a402f46ad5f9470a8a963e8c0040630ecb3a4a0af419d4d66ea9a68325d21",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 346,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 243,
+            "load_duration_ns": 128093900
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exempt_document",
+        "meaning": "true means the document contains matter the public disclosure of which would, but for any immunity of the crown, constitute contempt of court, contravene any order or direction of a person or body having power to receive evidence on oath, or infringe the privilege of parliament",
+        "inputs": [
+          "public_disclosure_constitutes_contempt",
+          "public_disclosure_contradicts_order",
+          "public_disclosure_infringes_privilege"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "public_disclosure_constitutes_contempt",
+              "value": true
+            },
+            {
+              "input": "public_disclosure_contradicts_order",
+              "value": true
+            },
+            {
+              "input": "public_disclosure_infringes_privilege",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the 'but for any immunity of the crown' condition",
+          "does not model the specific legal definitions of contempt, order, or privilege",
+          "does not model the relationship between the document and the matter contained"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "public_disclosure_constitutes_contempt"
+          },
+          {
+            "var": "public_disclosure_contradicts_order"
+          },
+          {
+            "var": "public_disclosure_infringes_privilege"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 346,
+        "sha256": "6e868b7a5e9da75201595d16c5673f336ff9de1f052291c875b438db8bc63d07",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exempt_document (arg_public_disclosure_constitutes_contempt arg_public_disclosure_contradicts_order arg_public_disclosure_infringes_privilege : Bool) : Bool :=\n  (arg_public_disclosure_constitutes_contempt && arg_public_disclosure_contradicts_order && arg_public_disclosure_infringes_privilege)\ntheorem candidate_exempt_document_has_true_case : candidate_exempt_document true true true = true := by decide\ntheorem candidate_exempt_document_has_false_case : candidate_exempt_document false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "18": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-18",
+        "clause_sha256": "f0e3adfa8b057a90b3b3bd4dbd12ffc787451201895d45cc2094e16b6ef420fe"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3498.9,
+            "prompt_sha256": "2178fa2c52b9dec0b554d2d396d06182da4b152f058dbf28e7600c3e0718f1d2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 489,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 235,
+            "load_duration_ns": 128958109
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qualifies_for_exemption",
+        "meaning": "true means the document contains matter that appears in one of the listed exempt categories",
+        "inputs": [
+          "document_for_ministerial_council",
+          "disclosure_deliberations",
+          "furnished_to_asic",
+          "relates_to_asic_functions"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "document_for_ministerial_council",
+              "value": true
+            },
+            {
+              "input": "disclosure_deliberations",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "furnished_to_asic",
+              "value": true
+            },
+            {
+              "input": "relates_to_asic_functions",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the exclusion of documents referred to in paragraph (c) from paragraph (d)",
+          "does not model the requirement that the document must contain matter that appears in the exempt categories",
+          "does not model the distinction between disclosure of deliberations and official publication of decisions"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "document_for_ministerial_council"
+              },
+              {
+                "var": "disclosure_deliberations"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "furnished_to_asic"
+              },
+              {
+                "var": "relates_to_asic_functions"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 1108,
+        "sha256": "f0e3adfa8b057a90b3b3bd4dbd12ffc787451201895d45cc2094e16b6ef420fe",
+        "truth_table_rows": 16,
+        "true_rows": 7
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qualifies_for_exemption (arg_document_for_ministerial_council arg_disclosure_deliberations arg_furnished_to_asic arg_relates_to_asic_functions : Bool) : Bool :=\n  ((arg_document_for_ministerial_council && arg_disclosure_deliberations) || (arg_furnished_to_asic && arg_relates_to_asic_functions))\ntheorem candidate_qualifies_for_exemption_has_true_case : candidate_qualifies_for_exemption false false true true = true := by decide\ntheorem candidate_qualifies_for_exemption_has_false_case : candidate_qualifies_for_exemption false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "19(1)": {
+      "binding": {
+        "provision_key": "sa-freedom-of-information-act-1991:21.10.2021:schedule-1-clause-19",
+        "clause_sha256": "92407d2d55132da8af4184d8797b609a8142a3b086156921ed81d25ec2ba9352"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3721.97,
+            "prompt_sha256": "b8ca137abc97bb40fbf8ceb25f598f2169ca4880bf80e68f41c38813d728e278",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 380,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 280,
+            "load_duration_ns": 129169342
+          }
+        }
+      ],
+      "candidate": {
+        "name": "private_library_document_exempt",
+        "meaning": "true means the document is exempt under the Freedom of Information Act 1991 section 19(1) for being a private library or archival document",
+        "inputs": [
+          "created_by_non_agency",
+          "held_in_public_library",
+          "condition_imposed_by_non_agency_or_minister",
+          "prohibits_public_disclosure",
+          "restricts_public_disclosure"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "created_by_non_agency",
+              "value": true
+            },
+            {
+              "input": "held_in_public_library",
+              "value": true
+            },
+            {
+              "input": "condition_imposed_by_non_agency_or_minister",
+              "value": true
+            },
+            {
+              "input": "prohibits_public_disclosure",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "created_by_non_agency",
+              "value": true
+            },
+            {
+              "input": "held_in_public_library",
+              "value": true
+            },
+            {
+              "input": "condition_imposed_by_non_agency_or_minister",
+              "value": true
+            },
+            {
+              "input": "restricts_public_disclosure",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the condition imposed must be by a person or body not being an agency or Minister",
+          "the document must be held in a public library or archival collection",
+          "the condition must prohibit or restrict disclosure to the public"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "created_by_non_agency"
+              },
+              {
+                "var": "held_in_public_library"
+              },
+              {
+                "var": "condition_imposed_by_non_agency_or_minister"
+              },
+              {
+                "var": "prohibits_public_disclosure"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "created_by_non_agency"
+              },
+              {
+                "var": "held_in_public_library"
+              },
+              {
+                "var": "condition_imposed_by_non_agency_or_minister"
+              },
+              {
+                "var": "restricts_public_disclosure"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 478,
+        "sha256": "92407d2d55132da8af4184d8797b609a8142a3b086156921ed81d25ec2ba9352",
+        "truth_table_rows": 32,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_private_library_document_exempt (arg_created_by_non_agency arg_held_in_public_library arg_condition_imposed_by_non_agency_or_minister arg_prohibits_public_disclosure arg_restricts_public_disclosure : Bool) : Bool :=\n  ((arg_created_by_non_agency && arg_held_in_public_library && arg_condition_imposed_by_non_agency_or_minister && arg_prohibits_public_disclosure) || (arg_created_by_non_agency && arg_held_in_public_library && arg_condition_imposed_by_non_agency_or_minister && arg_restricts_public_disclosure))\ntheorem candidate_private_library_document_exempt_has_true_case : candidate_private_library_document_exempt true true true false true = true := by decide\ntheorem candidate_private_library_document_exempt_has_false_case : candidate_private_library_document_exempt false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

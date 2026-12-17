@@ -1,0 +1,665 @@
+{
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "model_sha256": "f629ac17893b191fce4e134d0342dca08417175b02cf17f1a49109b01972ea70",
+  "pins_sha256": "cb3986f94d9b2a82d3f37f8df6d299181c125232d2345539db3b5ff2bd9988a4",
+  "drafts_sha256": "8411ec84257acc160be32d4d6352a05189d721cdf4f9cf432be83559f5afeb96",
+  "comparisons": [
+    {
+      "clause": "1(1)",
+      "assignments": 32,
+      "differences": 30,
+      "assumptions": "Copy or part means a copy, part or extract of a qualifying document. The briefing is specifically prepared for the Minister on a submitted or proposed Cabinet matter.",
+      "counterexamples": [
+        {
+          "findings": {
+            "specifically_prepared_for_cabinet": false,
+            "preliminary_draft_of_cabinet_document": false,
+            "copy_or_part_of_cabinet_document": false,
+            "discloses_cabinet_deliberation_or_decision": false,
+            "briefing_paper_for_minister": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "specifically_prepared_for_cabinet": false,
+            "preliminary_draft_of_cabinet_document": false,
+            "copy_or_part_of_cabinet_document": false,
+            "discloses_cabinet_deliberation_or_decision": true,
+            "briefing_paper_for_minister": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "specifically_prepared_for_cabinet": false,
+            "preliminary_draft_of_cabinet_document": false,
+            "copy_or_part_of_cabinet_document": false,
+            "discloses_cabinet_deliberation_or_decision": true,
+            "briefing_paper_for_minister": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "specifically_prepared_for_cabinet": false,
+            "preliminary_draft_of_cabinet_document": false,
+            "copy_or_part_of_cabinet_document": true,
+            "discloses_cabinet_deliberation_or_decision": false,
+            "briefing_paper_for_minister": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "specifically_prepared_for_cabinet": false,
+            "preliminary_draft_of_cabinet_document": false,
+            "copy_or_part_of_cabinet_document": true,
+            "discloses_cabinet_deliberation_or_decision": false,
+            "briefing_paper_for_minister": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "1(2a)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "A clause 1 ground otherwise applies. Certification concerns approval for access under the Act.",
+      "counterexamples": []
+    },
+    {
+      "clause": "2(1)",
+      "assignments": 16,
+      "differences": 14,
+      "assumptions": "Drafts and copies refer to the documents specified in clause 2(1).",
+      "counterexamples": [
+        {
+          "findings": {
+            "specifically_prepared_for_executive_council": false,
+            "preliminary_draft_of_a": false,
+            "copy_or_part_of_a_or_b": false,
+            "contains_deliberation_or_advice": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "specifically_prepared_for_executive_council": false,
+            "preliminary_draft_of_a": false,
+            "copy_or_part_of_a_or_b": true,
+            "contains_deliberation_or_advice": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "specifically_prepared_for_executive_council": false,
+            "preliminary_draft_of_a": false,
+            "copy_or_part_of_a_or_b": true,
+            "contains_deliberation_or_advice": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "specifically_prepared_for_executive_council": false,
+            "preliminary_draft_of_a": true,
+            "copy_or_part_of_a_or_b": false,
+            "contains_deliberation_or_advice": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "specifically_prepared_for_executive_council": false,
+            "preliminary_draft_of_a": true,
+            "copy_or_part_of_a_or_b": false,
+            "contains_deliberation_or_advice": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "2(3)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Submission is by a Minister and approval is for access under the Act.",
+      "counterexamples": []
+    },
+    {
+      "clause": "3",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The information is from the specified intergovernmental communication and the notice states corresponding protection.",
+      "counterexamples": []
+    },
+    {
+      "clause": "4(1)",
+      "assignments": 8,
+      "differences": 6,
+      "assumptions": "Each finding means the statutory reasonable-expectation threshold is met.",
+      "counterexamples": [
+        {
+          "findings": {
+            "life_safety_threat": false,
+            "fair_trial_prejudice": false,
+            "escape_custody_facilitation": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "life_safety_threat": false,
+            "fair_trial_prejudice": true,
+            "escape_custody_facilitation": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "life_safety_threat": false,
+            "fair_trial_prejudice": true,
+            "escape_custody_facilitation": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "life_safety_threat": true,
+            "fair_trial_prejudice": false,
+            "escape_custody_facilitation": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "life_safety_threat": true,
+            "fair_trial_prejudice": false,
+            "escape_custody_facilitation": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "4(2)",
+      "assignments": 128,
+      "differences": 0,
+      "assumptions": "Each harm finding includes the statutory reasonable-expectation threshold. Public interest is assessed on balance.",
+      "counterexamples": []
+    },
+    {
+      "clause": "4(3a)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Provenance means creation by South Australia Police and classification is under another Act.",
+      "counterexamples": []
+    },
+    {
+      "clause": "5(1)",
+      "assignments": 8,
+      "differences": 2,
+      "assumptions": "Damage is reasonably expected, communication would be divulged, and public interest is assessed on balance.",
+      "counterexamples": [
+        {
+          "findings": {
+            "damage_to_intergovernmental_relations": false,
+            "confidential_intergovernmental_communication": false,
+            "public_interest_against_disclosure": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "damage_to_intergovernmental_relations": true,
+            "confidential_intergovernmental_communication": true,
+            "public_interest_against_disclosure": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "6(1)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The disclosure concerns personal affairs; no independent clause 6 ground is considered.",
+      "counterexamples": []
+    },
+    {
+      "clause": "6(2)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The document contains allegations or suggestions of the specified conduct.",
+      "counterexamples": []
+    },
+    {
+      "clause": "6(3a)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The first finding includes the protected persons and information specified in 6(3a)(a).",
+      "counterexamples": []
+    },
+    {
+      "clause": "6A",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "Administration refers to the electoral legislation specified in clause 6A.",
+      "counterexamples": []
+    },
+    {
+      "clause": "7(1)",
+      "assignments": 16,
+      "differences": 2,
+      "assumptions": "Only paragraph 1(c) is considered. The information excludes trade secrets and paragraph 1(b) information; effects meet the reasonable-expectation test.",
+      "counterexamples": [
+        {
+          "findings": {
+            "information_concerning_business_affairs": true,
+            "adverse_effect_on_affairs": false,
+            "prejudice_future_supply": true,
+            "contrary_to_public_interest": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "information_concerning_business_affairs": true,
+            "adverse_effect_on_affairs": true,
+            "prejudice_future_supply": false,
+            "contrary_to_public_interest": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "7(3)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "A clause 7 ground otherwise applies. The document is a contract.",
+      "counterexamples": []
+    },
+    {
+      "clause": "8(1)",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "Research material meets the clause's definition and exclusions. Adverse effect is reasonably expected.",
+      "counterexamples": []
+    },
+    {
+      "clause": "9(1)",
+      "assignments": 8,
+      "differences": 2,
+      "assumptions": "The opinion or deliberation concerns the specified decision-making functions. The material is not merely policy or factual material.",
+      "counterexamples": [
+        {
+          "findings": {
+            "opinion_advice_recorded": false,
+            "consultation_deliberation": true,
+            "public_interest_contra": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "opinion_advice_recorded": true,
+            "consultation_deliberation": false,
+            "public_interest_contra": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "9(2)",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "The document consists only of the specified factual, statistical or policy material. Other grounds are outside this clause.",
+      "counterexamples": [
+        {
+          "findings": {
+            "factual_or_statistical_material": false,
+            "policy_document_matter": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "factual_or_statistical_material": true,
+            "policy_document_matter": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "10(1)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Privilege means legal professional privilege from production in legal proceedings.",
+      "counterexamples": []
+    },
+    {
+      "clause": "11",
+      "assignments": 8,
+      "differences": 6,
+      "assumptions": "Proceedings and court or tribunal preparation satisfy the temporal and purpose qualifications in clause 11.",
+      "counterexamples": [
+        {
+          "findings": {
+            "relating_to_judicial_functions": false,
+            "prepared_for_proceedings": false,
+            "prepared_by_or_on_behalf_of_court": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relating_to_judicial_functions": false,
+            "prepared_for_proceedings": true,
+            "prepared_by_or_on_behalf_of_court": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relating_to_judicial_functions": false,
+            "prepared_for_proceedings": true,
+            "prepared_by_or_on_behalf_of_court": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relating_to_judicial_functions": true,
+            "prepared_for_proceedings": false,
+            "prepared_by_or_on_behalf_of_court": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relating_to_judicial_functions": true,
+            "prepared_for_proceedings": false,
+            "prepared_by_or_on_behalf_of_court": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "12(1)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Disclosure to the applicant also constitutes the offence. The comparison isolates subclause 1.",
+      "counterexamples": []
+    },
+    {
+      "clause": "13(1)",
+      "assignments": 16,
+      "differences": 8,
+      "assumptions": "Future-supply prejudice is reasonably expected and public interest is assessed on balance.",
+      "counterexamples": [
+        {
+          "findings": {
+            "matter_disclosure_found_action": false,
+            "matter_obtained_in_confidence": true,
+            "might_prejudice_future_supply": true,
+            "contrary_to_public_interest": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "matter_disclosure_found_action": true,
+            "matter_obtained_in_confidence": false,
+            "might_prejudice_future_supply": false,
+            "contrary_to_public_interest": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "matter_disclosure_found_action": true,
+            "matter_obtained_in_confidence": false,
+            "might_prejudice_future_supply": false,
+            "contrary_to_public_interest": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "matter_disclosure_found_action": true,
+            "matter_obtained_in_confidence": false,
+            "might_prejudice_future_supply": true,
+            "contrary_to_public_interest": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "matter_disclosure_found_action": true,
+            "matter_obtained_in_confidence": false,
+            "might_prejudice_future_supply": true,
+            "contrary_to_public_interest": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "14",
+      "assignments": 8,
+      "differences": 2,
+      "assumptions": "Effects include the economy-management and premature-disclosure qualifications. Public interest is assessed on balance.",
+      "counterexamples": [
+        {
+          "findings": {
+            "public_interest_violated": true,
+            "substantial_adverse_effect": false,
+            "unfair_advantage_or_disadvantage": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "public_interest_violated": true,
+            "substantial_adverse_effect": true,
+            "unfair_advantage_or_disadvantage": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "15",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The financial or property effect on the State or an agency is reasonably expected and substantial.",
+      "counterexamples": []
+    },
+    {
+      "clause": "16(2)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The document relates to that agency and the prejudice concerns its commercial activities.",
+      "counterexamples": []
+    },
+    {
+      "clause": "17",
+      "assignments": 8,
+      "differences": 6,
+      "assumptions": "The findings include the statutory qualifications and disregard Crown immunity. Privilege means parliamentary privilege.",
+      "counterexamples": [
+        {
+          "findings": {
+            "public_disclosure_constitutes_contempt": false,
+            "public_disclosure_contradicts_order": false,
+            "public_disclosure_infringes_privilege": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "public_disclosure_constitutes_contempt": false,
+            "public_disclosure_contradicts_order": true,
+            "public_disclosure_infringes_privilege": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "public_disclosure_constitutes_contempt": false,
+            "public_disclosure_contradicts_order": true,
+            "public_disclosure_infringes_privilege": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "public_disclosure_constitutes_contempt": true,
+            "public_disclosure_contradicts_order": false,
+            "public_disclosure_infringes_privilege": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "public_disclosure_constitutes_contempt": true,
+            "public_disclosure_contradicts_order": false,
+            "public_disclosure_infringes_privilege": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "18",
+      "assignments": 16,
+      "differences": 6,
+      "assumptions": "Council documents meet paragraph (a), deliberations meet paragraph (b) and exclude official publication, and the ASIC findings meet paragraph (c). Paragraph (d) is absent.",
+      "counterexamples": [
+        {
+          "findings": {
+            "document_for_ministerial_council": false,
+            "disclosure_deliberations": true,
+            "furnished_to_asic": false,
+            "relates_to_asic_functions": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "document_for_ministerial_council": false,
+            "disclosure_deliberations": true,
+            "furnished_to_asic": false,
+            "relates_to_asic_functions": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "document_for_ministerial_council": false,
+            "disclosure_deliberations": true,
+            "furnished_to_asic": true,
+            "relates_to_asic_functions": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "document_for_ministerial_council": true,
+            "disclosure_deliberations": false,
+            "furnished_to_asic": false,
+            "relates_to_asic_functions": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "document_for_ministerial_council": true,
+            "disclosure_deliberations": false,
+            "furnished_to_asic": false,
+            "relates_to_asic_functions": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "19(1)",
+      "assignments": 32,
+      "differences": 0,
+      "assumptions": "The condition is imposed by the depositor, who is neither an agency nor a Minister. The library qualifies under clause 19.",
+      "counterexamples": []
+    }
+  ],
+  "uncompared": {
+    "1(2)": "No sufficiently precise mapping to the model.",
+    "2(2)": "Draft validation failed.",
+    "4(3)": "Draft validation failed.",
+    "7(2)": "Draft validation failed.",
+    "8(2)": "No sufficiently precise mapping to the model.",
+    "10(2)": "No sufficiently precise mapping to the model.",
+    "12(2)": "No sufficiently precise mapping to the model.",
+    "13(2)": "Draft validation failed.",
+    "16(1)": "No sufficiently precise mapping to the model."
+  },
+  "usage": {
+    "attempts": 47,
+    "missing_usage": 0,
+    "prompt_tokens": 19368,
+    "generated_tokens": 9199,
+    "elapsed_ms": 112912.18
+  },
+  "limits": "Differences concern unreviewed drafts under supplied bindings. They do not establish conflicts in the Act."
+}

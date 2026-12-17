@@ -4040,3 +4040,18 @@ The [external-review draft comparison](sa_foi_review_comparisons.json) finds
 differences in two of seven comparable drafts, in sections 40(2) and 40(8).
 Twelve of 13 requested drafts passed structural and Lean checks. The
 [records](sa_foi_review_targeted_drafts.json) retain failures and usage.
+
+## South Australian FOI Schedule 1
+
+The [exemption model](../docs/SA_FREEDOM_OF_INFORMATION.md#schedule-1-exemptions)
+adds 33 finite check groups across clauses 1–19 and 6A. Checks include
+public-interest requirements, exceptions and the edited-copy limit on full
+refusal. An exemption finding also bars an Ombudsman direction to give access
+under section 39(12). Findings are supplied and these checks cannot determine
+whether a real document is exempt.
+
+The [schedule draft comparisons](sa_foi_schedule_comparisons.json) cover
+28 of 37 local drafts. Twelve comparable drafts differ under the recorded
+bindings. Thirty-three drafts passed structural and Lean checks and four
+failed. The report lists uncompared drafts and measured usage. These
+differences do not establish conflicts in the Act.

@@ -1,0 +1,140 @@
+{
+  "model_sha256": "f629ac17893b191fce4e134d0342dca08417175b02cf17f1a49109b01972ea70",
+  "pins_sha256": "cb3986f94d9b2a82d3f37f8df6d299181c125232d2345539db3b5ff2bd9988a4",
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "checks": [
+    {
+      "name": "1 cabinet grounds",
+      "assignments": 32
+    },
+    {
+      "name": "1 cabinet exceptions",
+      "assignments": 128
+    },
+    {
+      "name": "2 executive grounds",
+      "assignments": 16
+    },
+    {
+      "name": "2 executive exceptions",
+      "assignments": 32
+    },
+    {
+      "name": "3 intergovernmental notice",
+      "assignments": 4
+    },
+    {
+      "name": "4(1) safety and trial",
+      "assignments": 8
+    },
+    {
+      "name": "4(2) qualifying harm",
+      "assignments": 64
+    },
+    {
+      "name": "4(2) public interest",
+      "assignments": 4
+    },
+    {
+      "name": "4 combined grounds",
+      "assignments": 8
+    },
+    {
+      "name": "4(3)-(3a) provenance",
+      "assignments": 32
+    },
+    {
+      "name": "5 intergovernmental relations",
+      "assignments": 8
+    },
+    {
+      "name": "6 personal affairs",
+      "assignments": 32
+    },
+    {
+      "name": "6A electoral records",
+      "assignments": 8
+    },
+    {
+      "name": "7 business grounds",
+      "assignments": 64
+    },
+    {
+      "name": "7 contract exception",
+      "assignments": 4
+    },
+    {
+      "name": "8 research",
+      "assignments": 8
+    },
+    {
+      "name": "9 internal working",
+      "assignments": 8
+    },
+    {
+      "name": "10 privilege",
+      "assignments": 2
+    },
+    {
+      "name": "11 judicial",
+      "assignments": 8
+    },
+    {
+      "name": "12 secrecy",
+      "assignments": 4
+    },
+    {
+      "name": "13 confidence grounds",
+      "assignments": 16
+    },
+    {
+      "name": "13 contract exception",
+      "assignments": 16
+    },
+    {
+      "name": "14 economy",
+      "assignments": 8
+    },
+    {
+      "name": "15 financial interests",
+      "assignments": 4
+    },
+    {
+      "name": "16(1) qualifying harm",
+      "assignments": 32
+    },
+    {
+      "name": "16 operations",
+      "assignments": 16
+    },
+    {
+      "name": "17 contempt",
+      "assignments": 8
+    },
+    {
+      "name": "18 corporations",
+      "assignments": 16
+    },
+    {
+      "name": "19 library",
+      "assignments": 8
+    },
+    {
+      "name": "section 20 edited-copy interaction",
+      "assignments": 8
+    },
+    {
+      "name": "schedule grounds and edited-copy limit",
+      "assignments": 124
+    },
+    {
+      "name": "review authority exemption screen",
+      "assignments": 8
+    },
+    {
+      "name": "complete schedule clause coverage",
+      "assignments": 42
+    }
+  ],
+  "limits": "Findings are supplied, including statutory classifications and public-interest balances. Checks establish agreement with encoded conditions, not legal fidelity or a decision to release."
+}

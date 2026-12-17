@@ -10068,6 +10068,282 @@ theorem corp_rem_priority_depends_on_part11ALimitsPriority :
 theorem corp_rem_priority_rejecting_assignment :
     corp_rem_priority false false = false := rfl
 
+/- Reviewed on 2026-12-18. The Division applies after at least 25% against adoption at consecutive AGMs, absent an earlier application of the spill-resolution provision.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250U Application.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 59a83f03d5be0e0c61470a583d4e4e238c8a941acaf5115323806798d8353118. -/
+def corp_spill_applies (listed laterStrike earlierStrike noEarlierSpillResolution : Bool) : Bool :=
+  (listed && laterStrike && earlierStrike && noEarlierSpillResolution)
+theorem corp_spill_applies_satisfying_assignment :
+    corp_spill_applies true true true true = true := rfl
+theorem corp_spill_applies_depends_on_listed :
+    (corp_spill_applies false true true true = false) ∧
+      corp_spill_applies true true true true = true := by constructor <;> rfl
+theorem corp_spill_applies_depends_on_laterStrike :
+    (corp_spill_applies true false true true = false) ∧
+      corp_spill_applies true true true true = true := by constructor <;> rfl
+theorem corp_spill_applies_depends_on_earlierStrike :
+    (corp_spill_applies true true false true = false) ∧
+      corp_spill_applies true true true true = true := by constructor <;> rfl
+theorem corp_spill_applies_depends_on_noEarlierSpillResolution :
+    (corp_spill_applies true true true false = false) ∧
+      corp_spill_applies true true true true = true := by constructor <;> rfl
+theorem corp_spill_applies_rejecting_assignment :
+    corp_spill_applies false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. At the later AGM a spill resolution must be put when the Division applies.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250V Resolution to hold fresh elections for directors at special meeting to be put to vote at AGM / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f. -/
+def corp_spill_put (divisionApplies laterAgm : Bool) : Bool :=
+  (divisionApplies && laterAgm)
+theorem corp_spill_put_satisfying_assignment :
+    corp_spill_put true true = true := rfl
+theorem corp_spill_put_depends_on_divisionApplies :
+    (corp_spill_put false true = false) ∧
+      corp_spill_put true true = true := by constructor <;> rfl
+theorem corp_spill_put_depends_on_laterAgm :
+    (corp_spill_put true false = false) ∧
+      corp_spill_put true true = true := by constructor <;> rfl
+theorem corp_spill_put_rejecting_assignment :
+    corp_spill_put false false = false := rfl
+
+/- Reviewed on 2026-12-18. The relevant directors are those in office at the report resolution, excluding the qualifying managing director.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250V Resolution to hold fresh elections for directors at special meeting to be put to vote at AGM / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f. -/
+def corp_spill_director (directorAtReportResolution exemptManagingDirector : Bool) : Bool :=
+  (directorAtReportResolution && (!exemptManagingDirector))
+theorem corp_spill_director_satisfying_assignment :
+    corp_spill_director true false = true := rfl
+theorem corp_spill_director_depends_on_directorAtReportResolution :
+    (corp_spill_director false false = false) ∧
+      corp_spill_director true false = true := by constructor <;> rfl
+theorem corp_spill_director_depends_on_exemptManagingDirector :
+    (corp_spill_director true false = true) ∧
+      corp_spill_director true true = false := by constructor <;> rfl
+theorem corp_spill_director_rejecting_assignment :
+    corp_spill_director false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed section 250R provisions apply to the spill resolution in the same way as to the adoption resolution.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250V Resolution to hold fresh elections for directors at special meeting to be put to vote at AGM / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f. -/
+def corp_spill_vote_rules (spillResolution : Bool) : Bool :=
+  spillResolution
+theorem corp_spill_vote_rules_satisfying_assignment :
+    corp_spill_vote_rules true = true := rfl
+theorem corp_spill_vote_rules_depends_on_spillResolution :
+    (corp_spill_vote_rules false = false) ∧
+      corp_spill_vote_rules true = true := by constructor <;> rfl
+theorem corp_spill_vote_rules_rejecting_assignment :
+    corp_spill_vote_rules false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 203D does not apply to the spill resolution.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250V Resolution to hold fresh elections for directors at special meeting to be put to vote at AGM / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f. -/
+def corp_spill_no_203d (spillResolution : Bool) : Bool :=
+  spillResolution
+theorem corp_spill_no_203d_satisfying_assignment :
+    corp_spill_no_203d true = true := rfl
+theorem corp_spill_no_203d_depends_on_spillResolution :
+    (corp_spill_no_203d false = false) ∧
+      corp_spill_no_203d true = true := by constructor <;> rfl
+theorem corp_spill_no_203d_rejecting_assignment :
+    corp_spill_no_203d false = false := rfl
+
+/- Reviewed on 2026-12-18. After passage the meeting is required within 90 days unless no relevant directors remain before the deadline.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62. -/
+def corp_spill_deadline (passed relevantDirectorsRemain : Bool) : Bool :=
+  (passed && relevantDirectorsRemain)
+theorem corp_spill_deadline_satisfying_assignment :
+    corp_spill_deadline true true = true := rfl
+theorem corp_spill_deadline_depends_on_passed :
+    (corp_spill_deadline false true = false) ∧
+      corp_spill_deadline true true = true := by constructor <;> rfl
+theorem corp_spill_deadline_depends_on_relevantDirectorsRemain :
+    (corp_spill_deadline true false = false) ∧
+      corp_spill_deadline true true = true := by constructor <;> rfl
+theorem corp_spill_deadline_rejecting_assignment :
+    corp_spill_deadline false false = false := rfl
+
+/- Reviewed on 2026-12-18. The 90-day rule does not displace statutory or applicable constitutional notice requirements.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62. -/
+def corp_spill_notice (notice249HA constitutionalNoticeRequired constitutionalNoticeMet : Bool) : Bool :=
+  (notice249HA && ((!constitutionalNoticeRequired) || constitutionalNoticeMet))
+theorem corp_spill_notice_satisfying_assignment :
+    corp_spill_notice true false false = true := rfl
+theorem corp_spill_notice_depends_on_notice249HA :
+    (corp_spill_notice false false false = false) ∧
+      corp_spill_notice true false false = true := by constructor <;> rfl
+theorem corp_spill_notice_depends_on_constitutionalNoticeRequired :
+    (corp_spill_notice true false false = true) ∧
+      corp_spill_notice true true false = false := by constructor <;> rfl
+theorem corp_spill_notice_depends_on_constitutionalNoticeMet :
+    (corp_spill_notice true true false = false) ∧
+      corp_spill_notice true true true = true := by constructor <;> rfl
+theorem corp_spill_notice_rejecting_assignment :
+    corp_spill_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The company need not hold the meeting if no relevant directors remain before the deadline.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62. -/
+def corp_spill_cessation_exception (noneRelevantBeforeDeadline : Bool) : Bool :=
+  noneRelevantBeforeDeadline
+theorem corp_spill_cessation_exception_satisfying_assignment :
+    corp_spill_cessation_exception true = true := rfl
+theorem corp_spill_cessation_exception_depends_on_noneRelevantBeforeDeadline :
+    (corp_spill_cessation_exception false = false) ∧
+      corp_spill_cessation_exception true = true := by constructor <;> rfl
+theorem corp_spill_cessation_exception_rejecting_assignment :
+    corp_spill_cessation_exception false = false := rfl
+
+/- Reviewed on 2026-12-18. The director offence is subject to the cessation exception and the director-at-any-time notice-window exception in subsection (8).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62. -/
+def corp_spill_offence (passed meetingLateOrAbsent directorAtDeadline cessationException directorInNoticeWindow : Bool) : Bool :=
+  (passed && meetingLateOrAbsent && directorAtDeadline && (!cessationException) && directorInNoticeWindow)
+theorem corp_spill_offence_satisfying_assignment :
+    corp_spill_offence true true true false true = true := rfl
+theorem corp_spill_offence_depends_on_passed :
+    (corp_spill_offence false true true false true = false) ∧
+      corp_spill_offence true true true false true = true := by constructor <;> rfl
+theorem corp_spill_offence_depends_on_meetingLateOrAbsent :
+    (corp_spill_offence true false true false true = false) ∧
+      corp_spill_offence true true true false true = true := by constructor <;> rfl
+theorem corp_spill_offence_depends_on_directorAtDeadline :
+    (corp_spill_offence true true false false true = false) ∧
+      corp_spill_offence true true true false true = true := by constructor <;> rfl
+theorem corp_spill_offence_depends_on_cessationException :
+    (corp_spill_offence true true true false true = true) ∧
+      corp_spill_offence true true true true true = false := by constructor <;> rfl
+theorem corp_spill_offence_depends_on_directorInNoticeWindow :
+    (corp_spill_offence true true true false false = false) ∧
+      corp_spill_offence true true true false true = true := by constructor <;> rfl
+theorem corp_spill_offence_rejecting_assignment :
+    corp_spill_offence false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Relevant directors cease immediately before the end of the spill meeting and appointees start at its end.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62. -/
+def corp_spill_turnover (relevantDirector spillMeetingEnding : Bool) : Bool :=
+  (relevantDirector && spillMeetingEnding)
+theorem corp_spill_turnover_satisfying_assignment :
+    corp_spill_turnover true true = true := rfl
+theorem corp_spill_turnover_depends_on_relevantDirector :
+    (corp_spill_turnover false true = false) ∧
+      corp_spill_turnover true true = true := by constructor <;> rfl
+theorem corp_spill_turnover_depends_on_spillMeetingEnding :
+    (corp_spill_turnover true false = false) ∧
+      corp_spill_turnover true true = true := by constructor <;> rfl
+theorem corp_spill_turnover_rejecting_assignment :
+    corp_spill_turnover false false = false := rfl
+
+/- Reviewed on 2026-12-18. The supplementary appointment rule applies if fewer than three directors would remain after the spill meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250X Ensuring there are at least 3 directors after spill meeting / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759. -/
+def corp_spill_shortfall (directorsBelowThree : Bool) : Bool :=
+  directorsBelowThree
+theorem corp_spill_shortfall_satisfying_assignment :
+    corp_spill_shortfall true = true := rfl
+theorem corp_spill_shortfall_depends_on_directorsBelowThree :
+    (corp_spill_shortfall false = false) ∧
+      corp_spill_shortfall true = true := by constructor <;> rfl
+theorem corp_spill_shortfall_rejecting_assignment :
+    corp_spill_shortfall false = false := rfl
+
+/- Reviewed on 2026-12-18. Only signed-consent candidates not otherwise appointed are eligible for deemed appointment.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250X Ensuring there are at least 3 directors after spill meeting / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759. -/
+def corp_spill_candidate (signedConsent notOtherwiseAppointed : Bool) : Bool :=
+  (signedConsent && notOtherwiseAppointed)
+theorem corp_spill_candidate_satisfying_assignment :
+    corp_spill_candidate true true = true := rfl
+theorem corp_spill_candidate_depends_on_signedConsent :
+    (corp_spill_candidate false true = false) ∧
+      corp_spill_candidate true true = true := by constructor <;> rfl
+theorem corp_spill_candidate_depends_on_notOtherwiseAppointed :
+    (corp_spill_candidate true false = false) ∧
+      corp_spill_candidate true true = true := by constructor <;> rfl
+theorem corp_spill_candidate_rejecting_assignment :
+    corp_spill_candidate false false = false := rfl
+
+/- Reviewed on 2026-12-18. For equal percentages, the person chosen by the directors holding office apart from subsection (4) ranks higher.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250X Ensuring there are at least 3 directors after spill meeting / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759. -/
+def corp_spill_tie (equalPercentage chosenByRemainingDirectors : Bool) : Bool :=
+  (equalPercentage && chosenByRemainingDirectors)
+theorem corp_spill_tie_satisfying_assignment :
+    corp_spill_tie true true = true := rfl
+theorem corp_spill_tie_depends_on_equalPercentage :
+    (corp_spill_tie false true = false) ∧
+      corp_spill_tie true true = true := by constructor <;> rfl
+theorem corp_spill_tie_depends_on_chosenByRemainingDirectors :
+    (corp_spill_tie true false = false) ∧
+      corp_spill_tie true true = true := by constructor <;> rfl
+theorem corp_spill_tie_rejecting_assignment :
+    corp_spill_tie false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person appointed through the tie choice ceases at the end of the next AGM if not confirmed.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250X Ensuring there are at least 3 directors after spill meeting / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759. -/
+def corp_spill_confirm (appointedByTieChoice confirmedNextAgm : Bool) : Bool :=
+  (appointedByTieChoice && (!confirmedNextAgm))
+theorem corp_spill_confirm_satisfying_assignment :
+    corp_spill_confirm true false = true := rfl
+theorem corp_spill_confirm_depends_on_appointedByTieChoice :
+    (corp_spill_confirm false false = false) ∧
+      corp_spill_confirm true false = true := by constructor <;> rfl
+theorem corp_spill_confirm_depends_on_confirmedNextAgm :
+    (corp_spill_confirm true false = true) ∧
+      corp_spill_confirm true true = false := by constructor <;> rfl
+theorem corp_spill_confirm_rejecting_assignment :
+    corp_spill_confirm false false = false := rfl
+
+/- Reviewed on 2026-12-18. A director reappointed by resolution at the spill meeting has a continuous term, subject to subsection 250X(5).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250Y Term of office of director reappointed at spill meeting.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: aea2b771ada436e89f46f6c56751b0cdd1c3cbbde2c8851f5338547ff896efef. -/
+def corp_spill_continuity (ceasedImmediatelyBeforeEnd appointedBySpillResolution : Bool) : Bool :=
+  (ceasedImmediatelyBeforeEnd && appointedBySpillResolution)
+theorem corp_spill_continuity_satisfying_assignment :
+    corp_spill_continuity true true = true := rfl
+theorem corp_spill_continuity_depends_on_ceasedImmediatelyBeforeEnd :
+    (corp_spill_continuity false true = false) ∧
+      corp_spill_continuity true true = true := by constructor <;> rfl
+theorem corp_spill_continuity_depends_on_appointedBySpillResolution :
+    (corp_spill_continuity true false = false) ∧
+      corp_spill_continuity true true = true := by constructor <;> rfl
+theorem corp_spill_continuity_rejecting_assignment :
+    corp_spill_continuity false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -16427,5 +16703,185 @@ theorem corp_rem_priority_input_assignments_are_distinct : (booleanAssignments 2
 theorem corp_rem_priority_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corp_rem_priority_truth_table_true_count : booleanTrueCount corp_rem_priority_truth_table = 1 := by decide
 theorem corp_rem_priority_truth_table_false_count : booleanFalseCount corp_rem_priority_truth_table = 3 := by decide
+
+def corp_spill_applies_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [listed, laterStrike, earlierStrike, noEarlierSpillResolution] =>
+        corp_spill_applies listed laterStrike earlierStrike noEarlierSpillResolution
+    | _ => false)
+theorem corp_spill_applies_truth_table_row_count : corp_spill_applies_truth_table.length = 16 := by simp [corp_spill_applies_truth_table, booleanAssignments_length]
+theorem corp_spill_applies_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_spill_applies_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_spill_applies_truth_table_true_count : booleanTrueCount corp_spill_applies_truth_table = 1 := by decide
+theorem corp_spill_applies_truth_table_false_count : booleanFalseCount corp_spill_applies_truth_table = 15 := by decide
+
+def corp_spill_put_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [divisionApplies, laterAgm] =>
+        corp_spill_put divisionApplies laterAgm
+    | _ => false)
+theorem corp_spill_put_truth_table_row_count : corp_spill_put_truth_table.length = 4 := by simp [corp_spill_put_truth_table, booleanAssignments_length]
+theorem corp_spill_put_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_spill_put_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_spill_put_truth_table_true_count : booleanTrueCount corp_spill_put_truth_table = 1 := by decide
+theorem corp_spill_put_truth_table_false_count : booleanFalseCount corp_spill_put_truth_table = 3 := by decide
+
+def corp_spill_director_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directorAtReportResolution, exemptManagingDirector] =>
+        corp_spill_director directorAtReportResolution exemptManagingDirector
+    | _ => false)
+theorem corp_spill_director_truth_table_row_count : corp_spill_director_truth_table.length = 4 := by simp [corp_spill_director_truth_table, booleanAssignments_length]
+theorem corp_spill_director_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_spill_director_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_spill_director_truth_table_true_count : booleanTrueCount corp_spill_director_truth_table = 1 := by decide
+theorem corp_spill_director_truth_table_false_count : booleanFalseCount corp_spill_director_truth_table = 3 := by decide
+
+def corp_spill_vote_rules_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [spillResolution] =>
+        corp_spill_vote_rules spillResolution
+    | _ => false)
+theorem corp_spill_vote_rules_truth_table_row_count : corp_spill_vote_rules_truth_table.length = 2 := by simp [corp_spill_vote_rules_truth_table, booleanAssignments_length]
+theorem corp_spill_vote_rules_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_spill_vote_rules_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_spill_vote_rules_truth_table_true_count : booleanTrueCount corp_spill_vote_rules_truth_table = 1 := by decide
+theorem corp_spill_vote_rules_truth_table_false_count : booleanFalseCount corp_spill_vote_rules_truth_table = 1 := by decide
+
+def corp_spill_no_203d_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [spillResolution] =>
+        corp_spill_no_203d spillResolution
+    | _ => false)
+theorem corp_spill_no_203d_truth_table_row_count : corp_spill_no_203d_truth_table.length = 2 := by simp [corp_spill_no_203d_truth_table, booleanAssignments_length]
+theorem corp_spill_no_203d_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_spill_no_203d_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_spill_no_203d_truth_table_true_count : booleanTrueCount corp_spill_no_203d_truth_table = 1 := by decide
+theorem corp_spill_no_203d_truth_table_false_count : booleanFalseCount corp_spill_no_203d_truth_table = 1 := by decide
+
+def corp_spill_deadline_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [passed, relevantDirectorsRemain] =>
+        corp_spill_deadline passed relevantDirectorsRemain
+    | _ => false)
+theorem corp_spill_deadline_truth_table_row_count : corp_spill_deadline_truth_table.length = 4 := by simp [corp_spill_deadline_truth_table, booleanAssignments_length]
+theorem corp_spill_deadline_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_spill_deadline_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_spill_deadline_truth_table_true_count : booleanTrueCount corp_spill_deadline_truth_table = 1 := by decide
+theorem corp_spill_deadline_truth_table_false_count : booleanFalseCount corp_spill_deadline_truth_table = 3 := by decide
+
+def corp_spill_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice249HA, constitutionalNoticeRequired, constitutionalNoticeMet] =>
+        corp_spill_notice notice249HA constitutionalNoticeRequired constitutionalNoticeMet
+    | _ => false)
+theorem corp_spill_notice_truth_table_row_count : corp_spill_notice_truth_table.length = 8 := by simp [corp_spill_notice_truth_table, booleanAssignments_length]
+theorem corp_spill_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_spill_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_spill_notice_truth_table_true_count : booleanTrueCount corp_spill_notice_truth_table = 3 := by decide
+theorem corp_spill_notice_truth_table_false_count : booleanFalseCount corp_spill_notice_truth_table = 5 := by decide
+
+def corp_spill_cessation_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noneRelevantBeforeDeadline] =>
+        corp_spill_cessation_exception noneRelevantBeforeDeadline
+    | _ => false)
+theorem corp_spill_cessation_exception_truth_table_row_count : corp_spill_cessation_exception_truth_table.length = 2 := by simp [corp_spill_cessation_exception_truth_table, booleanAssignments_length]
+theorem corp_spill_cessation_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_spill_cessation_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_spill_cessation_exception_truth_table_true_count : booleanTrueCount corp_spill_cessation_exception_truth_table = 1 := by decide
+theorem corp_spill_cessation_exception_truth_table_false_count : booleanFalseCount corp_spill_cessation_exception_truth_table = 1 := by decide
+
+def corp_spill_offence_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [passed, meetingLateOrAbsent, directorAtDeadline, cessationException, directorInNoticeWindow] =>
+        corp_spill_offence passed meetingLateOrAbsent directorAtDeadline cessationException directorInNoticeWindow
+    | _ => false)
+theorem corp_spill_offence_truth_table_row_count : corp_spill_offence_truth_table.length = 32 := by simp [corp_spill_offence_truth_table, booleanAssignments_length]
+theorem corp_spill_offence_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_spill_offence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_spill_offence_truth_table_true_count : booleanTrueCount corp_spill_offence_truth_table = 1 := by decide
+theorem corp_spill_offence_truth_table_false_count : booleanFalseCount corp_spill_offence_truth_table = 31 := by decide
+
+def corp_spill_turnover_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relevantDirector, spillMeetingEnding] =>
+        corp_spill_turnover relevantDirector spillMeetingEnding
+    | _ => false)
+theorem corp_spill_turnover_truth_table_row_count : corp_spill_turnover_truth_table.length = 4 := by simp [corp_spill_turnover_truth_table, booleanAssignments_length]
+theorem corp_spill_turnover_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_spill_turnover_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_spill_turnover_truth_table_true_count : booleanTrueCount corp_spill_turnover_truth_table = 1 := by decide
+theorem corp_spill_turnover_truth_table_false_count : booleanFalseCount corp_spill_turnover_truth_table = 3 := by decide
+
+def corp_spill_shortfall_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [directorsBelowThree] =>
+        corp_spill_shortfall directorsBelowThree
+    | _ => false)
+theorem corp_spill_shortfall_truth_table_row_count : corp_spill_shortfall_truth_table.length = 2 := by simp [corp_spill_shortfall_truth_table, booleanAssignments_length]
+theorem corp_spill_shortfall_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_spill_shortfall_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_spill_shortfall_truth_table_true_count : booleanTrueCount corp_spill_shortfall_truth_table = 1 := by decide
+theorem corp_spill_shortfall_truth_table_false_count : booleanFalseCount corp_spill_shortfall_truth_table = 1 := by decide
+
+def corp_spill_candidate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [signedConsent, notOtherwiseAppointed] =>
+        corp_spill_candidate signedConsent notOtherwiseAppointed
+    | _ => false)
+theorem corp_spill_candidate_truth_table_row_count : corp_spill_candidate_truth_table.length = 4 := by simp [corp_spill_candidate_truth_table, booleanAssignments_length]
+theorem corp_spill_candidate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_spill_candidate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_spill_candidate_truth_table_true_count : booleanTrueCount corp_spill_candidate_truth_table = 1 := by decide
+theorem corp_spill_candidate_truth_table_false_count : booleanFalseCount corp_spill_candidate_truth_table = 3 := by decide
+
+def corp_spill_tie_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [equalPercentage, chosenByRemainingDirectors] =>
+        corp_spill_tie equalPercentage chosenByRemainingDirectors
+    | _ => false)
+theorem corp_spill_tie_truth_table_row_count : corp_spill_tie_truth_table.length = 4 := by simp [corp_spill_tie_truth_table, booleanAssignments_length]
+theorem corp_spill_tie_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_spill_tie_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_spill_tie_truth_table_true_count : booleanTrueCount corp_spill_tie_truth_table = 1 := by decide
+theorem corp_spill_tie_truth_table_false_count : booleanFalseCount corp_spill_tie_truth_table = 3 := by decide
+
+def corp_spill_confirm_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointedByTieChoice, confirmedNextAgm] =>
+        corp_spill_confirm appointedByTieChoice confirmedNextAgm
+    | _ => false)
+theorem corp_spill_confirm_truth_table_row_count : corp_spill_confirm_truth_table.length = 4 := by simp [corp_spill_confirm_truth_table, booleanAssignments_length]
+theorem corp_spill_confirm_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_spill_confirm_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_spill_confirm_truth_table_true_count : booleanTrueCount corp_spill_confirm_truth_table = 1 := by decide
+theorem corp_spill_confirm_truth_table_false_count : booleanFalseCount corp_spill_confirm_truth_table = 3 := by decide
+
+def corp_spill_continuity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ceasedImmediatelyBeforeEnd, appointedBySpillResolution] =>
+        corp_spill_continuity ceasedImmediatelyBeforeEnd appointedBySpillResolution
+    | _ => false)
+theorem corp_spill_continuity_truth_table_row_count : corp_spill_continuity_truth_table.length = 4 := by simp [corp_spill_continuity_truth_table, booleanAssignments_length]
+theorem corp_spill_continuity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_spill_continuity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_spill_continuity_truth_table_true_count : booleanTrueCount corp_spill_continuity_truth_table = 1 := by decide
+theorem corp_spill_continuity_truth_table_false_count : booleanFalseCount corp_spill_continuity_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

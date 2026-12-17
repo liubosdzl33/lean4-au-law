@@ -1,0 +1,190 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250W",
+  "provision_key": "v3:1c8d0973d1b9ce36301ebd32367ec5e3ceedac680924365889980e59b2cb3c82",
+  "provision_sha256": "4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250W(1)": {
+      "start": 51,
+      "end": 145,
+      "sha256": "3685c2c1702422bd35d5d8eabc91ea68b6536a02e9e9d74cdac86c3188946f81"
+    },
+    "250W(2)": {
+      "start": 146,
+      "end": 243,
+      "sha256": "0a1042347b7878cf9630501d53ad7568cead28060103a1099cd3dace96315baf"
+    },
+    "250W(3)": {
+      "start": 244,
+      "end": 809,
+      "sha256": "fae2d18cfd6a689572ca009d4b2aae18e9f9e57b05d7113293b28bb52d608551"
+    },
+    "250W(4)": {
+      "start": 810,
+      "end": 1101,
+      "sha256": "0e3d79eef3995907756c3c08f87eda6363b6bb91369e0a8f7052059c0e5ac238"
+    },
+    "250W(5)": {
+      "start": 1102,
+      "end": 1457,
+      "sha256": "8596bad10da63ed2356c84cf0278dee34295f80149c732633326d9384d27d7b4"
+    },
+    "250W(6)": {
+      "start": 1458,
+      "end": 1597,
+      "sha256": "c728a5a4e029c44f5073132729d0e5a61cddb9d89856bbc8cd0ac6b89bb7acba"
+    },
+    "250W(7)": {
+      "start": 1598,
+      "end": 1841,
+      "sha256": "0cc2ae149e83df2fdc46f75a9bc1480db1cdb8949d04b7bd725274b4875c4c2a"
+    },
+    "250W(8)": {
+      "start": 1842,
+      "end": 2464,
+      "sha256": "16d9f21a7134e206d9e9d81bae3335c4fa9d085921e93c6febc123ff287398b4"
+    },
+    "250W(9)": {
+      "start": 2465,
+      "end": 2787,
+      "sha256": "4423407ae82623a7e60902199e4f184951764af1d6631e8286d229c422128deb"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_spill_deadline",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "passed",
+        "relevantDirectorsRemain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "passed"
+          },
+          {
+            "var": "relevantDirectorsRemain"
+          }
+        ]
+      },
+      "review_note": "After passage the meeting is required within 90 days unless no relevant directors remain before the deadline.",
+      "passage_ids": [
+        "250W(2)"
+      ]
+    },
+    {
+      "id": "corp_spill_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "notice249HA",
+        "constitutionalNoticeRequired",
+        "constitutionalNoticeMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice249HA"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "constitutionalNoticeRequired"
+                }
+              },
+              {
+                "var": "constitutionalNoticeMet"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The 90-day rule does not displace statutory or applicable constitutional notice requirements.",
+      "passage_ids": [
+        "250W(3)"
+      ]
+    },
+    {
+      "id": "corp_spill_cessation_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "noneRelevantBeforeDeadline"
+      ],
+      "formula": {
+        "var": "noneRelevantBeforeDeadline"
+      },
+      "review_note": "The company need not hold the meeting if no relevant directors remain before the deadline.",
+      "passage_ids": [
+        "250W(4)"
+      ]
+    },
+    {
+      "id": "corp_spill_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "passed",
+        "meetingLateOrAbsent",
+        "directorAtDeadline",
+        "cessationException",
+        "directorInNoticeWindow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "passed"
+          },
+          {
+            "var": "meetingLateOrAbsent"
+          },
+          {
+            "var": "directorAtDeadline"
+          },
+          {
+            "not": {
+              "var": "cessationException"
+            }
+          },
+          {
+            "var": "directorInNoticeWindow"
+          }
+        ]
+      },
+      "review_note": "The director offence is subject to the cessation exception and the director-at-any-time notice-window exception in subsection (8).",
+      "passage_ids": [
+        "250W(5)"
+      ]
+    },
+    {
+      "id": "corp_spill_turnover",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "relevantDirector",
+        "spillMeetingEnding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantDirector"
+          },
+          {
+            "var": "spillMeetingEnding"
+          }
+        ]
+      },
+      "review_note": "Relevant directors cease immediately before the end of the spill meeting and appointees start at its end.",
+      "passage_ids": [
+        "250W(9)"
+      ]
+    }
+  ]
+}

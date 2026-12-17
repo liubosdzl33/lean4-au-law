@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OLD = ROOT / "data/manifest_reviewed_rules.json"
 NEW = ROOT / "data/campaign_manifests/corporations-act-2001-C2026C00553.json"
 OUTPUT = ROOT / "data/corporate_meeting_version_comparison.json"
-LABELS = ("249D", "249E", "249F", "249G", "249H", "249HA", "249M", "249Q", "249R", "249S", "249T", "249U", "249V", "249J", "249K", "249L", "249N", "249O", "249P", "249W", "249X", "249Y", "249Z", "250A", "250B", "250C", "250D", "250E", "250F", "250G", "250H", "250J", "250JA", "250K", "250L", "250M", "250N", "250P", "250PAA", "250PAB", "250PA", "250R", "250RA", "250S", "250SA", "250T")
+LABELS = ("249D", "249E", "249F", "249G", "249H", "249HA", "249M", "249Q", "249R", "249S", "249T", "249U", "249V", "249J", "249K", "249L", "249N", "249O", "249P", "249W", "249X", "249Y", "249Z", "250A", "250B", "250C", "250D", "250E", "250F", "250G", "250H", "250J", "250JA", "250K", "250L", "250M", "250N", "250P", "250PAA", "250PAB", "250PA", "250R", "250RA", "250S", "250SA", "250T", "250U", "250V", "250W", "250X", "250Y")
 
 
 def sources():
@@ -51,6 +51,7 @@ def check_metadata(report):
         raise ValueError("unexpected provision set")
     for label, row in report["matching_provisions"].items():
         groups = {
+            "corporations_spill": ("250U", "250V", "250W", "250X", "250Y"),
             "corporations_participation": ("250PA", "250R", "250RA", "250S", "250SA", "250T"),
             "corporations_agm": ("250N", "250P", "250PAA", "250PAB"),
             "corporations_polls": ("250J", "250JA", "250K", "250L", "250M"),

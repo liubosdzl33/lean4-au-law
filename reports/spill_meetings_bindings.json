@@ -1,0 +1,287 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/spill_meetings/250U.json",
+      "candidate_sha256": "b0eae2d11ff016c8201cf5c4dd9eabe8db2c52e7e264dcfb694ca91bcca51309",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:a66bf8d6bbc472fafdbe3599cd28d3a84a4fed34c6665a48832a4aed98f679e0",
+      "reviewed_rule": "corp_spill_applies",
+      "reviewed_formula_sha256": "ed27ab03b32091ba2ff9dc94717463f85adf37d8255d04435269d95dabc27a0e",
+      "assumptions": "Listed status is independently variable. The candidate omitted this condition and combines alternatives incorrectly.",
+      "assignments": 16,
+      "differences": 9,
+      "counterexamples": [
+        {
+          "assignment": {
+            "earlier": false,
+            "later": false,
+            "listed": false,
+            "noPrior": true
+          },
+          "candidate_inputs": {
+            "later_strike": false,
+            "earlier_strike": false,
+            "no_earlier_spill_resolution": true
+          },
+          "reviewed_inputs": {
+            "listed": false,
+            "laterStrike": false,
+            "earlierStrike": false,
+            "noEarlierSpillResolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "earlier": false,
+            "later": false,
+            "listed": true,
+            "noPrior": true
+          },
+          "candidate_inputs": {
+            "later_strike": false,
+            "earlier_strike": false,
+            "no_earlier_spill_resolution": true
+          },
+          "reviewed_inputs": {
+            "listed": true,
+            "laterStrike": false,
+            "earlierStrike": false,
+            "noEarlierSpillResolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "earlier": false,
+            "later": true,
+            "listed": false,
+            "noPrior": true
+          },
+          "candidate_inputs": {
+            "later_strike": true,
+            "earlier_strike": false,
+            "no_earlier_spill_resolution": true
+          },
+          "reviewed_inputs": {
+            "listed": false,
+            "laterStrike": true,
+            "earlierStrike": false,
+            "noEarlierSpillResolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "earlier": false,
+            "later": true,
+            "listed": true,
+            "noPrior": true
+          },
+          "candidate_inputs": {
+            "later_strike": true,
+            "earlier_strike": false,
+            "no_earlier_spill_resolution": true
+          },
+          "reviewed_inputs": {
+            "listed": true,
+            "laterStrike": true,
+            "earlierStrike": false,
+            "noEarlierSpillResolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "earlier": true,
+            "later": false,
+            "listed": false,
+            "noPrior": true
+          },
+          "candidate_inputs": {
+            "later_strike": false,
+            "earlier_strike": true,
+            "no_earlier_spill_resolution": true
+          },
+          "reviewed_inputs": {
+            "listed": false,
+            "laterStrike": false,
+            "earlierStrike": true,
+            "noEarlierSpillResolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "earlier": true,
+            "later": false,
+            "listed": true,
+            "noPrior": true
+          },
+          "candidate_inputs": {
+            "later_strike": false,
+            "earlier_strike": true,
+            "no_earlier_spill_resolution": true
+          },
+          "reviewed_inputs": {
+            "listed": true,
+            "laterStrike": false,
+            "earlierStrike": true,
+            "noEarlierSpillResolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "earlier": true,
+            "later": true,
+            "listed": false,
+            "noPrior": false
+          },
+          "candidate_inputs": {
+            "later_strike": true,
+            "earlier_strike": true,
+            "no_earlier_spill_resolution": false
+          },
+          "reviewed_inputs": {
+            "listed": false,
+            "laterStrike": true,
+            "earlierStrike": true,
+            "noEarlierSpillResolution": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "earlier": true,
+            "later": true,
+            "listed": false,
+            "noPrior": true
+          },
+          "candidate_inputs": {
+            "later_strike": true,
+            "earlier_strike": true,
+            "no_earlier_spill_resolution": true
+          },
+          "reviewed_inputs": {
+            "listed": false,
+            "laterStrike": true,
+            "earlierStrike": true,
+            "noEarlierSpillResolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "earlier": true,
+            "later": true,
+            "listed": true,
+            "noPrior": false
+          },
+          "candidate_inputs": {
+            "later_strike": true,
+            "earlier_strike": true,
+            "no_earlier_spill_resolution": false
+          },
+          "reviewed_inputs": {
+            "listed": true,
+            "laterStrike": true,
+            "earlierStrike": true,
+            "noEarlierSpillResolution": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/spill_meetings/250V.json",
+      "candidate_sha256": "3dba7f2fd8502ab4ec6f21803bfb9db45f602dd4c183bd0ba7397bf05d2957dd",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:bd8985fc82e81b050f3caa00ac43b2be1da37dbbcb959553e6943eff1c752cfd",
+      "reviewed_rule": "corp_spill_director",
+      "reviewed_formula_sha256": "770113004bf22ec7c92fc564849bfa33614cb1d717ef1751a91c5efac8bf0b56",
+      "assumptions": "The exemption is the qualifying managing director under subsection (1).",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/spill_meetings/250W.json",
+      "candidate_sha256": "89871a42d04117ede9914bd62a363e4aa23054ca493a1994900b30910bc76bb7",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:1c8d0973d1b9ce36301ebd32367ec5e3ceedac680924365889980e59b2cb3c82",
+      "reviewed_rule": "corp_spill_notice",
+      "reviewed_formula_sha256": "71d88077c770b07bfaee291bfa9407c7235411ce8eacb6c90b2df889c72f9dda",
+      "assumptions": "The constitutional requirement concerns the proposed director appointment resolution.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/spill_meetings/250X.json",
+      "candidate_sha256": "ecb526770ce6b04c6e4d7c708593dd8c9ed33bd8345a119484a494f445b27447",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:f957af06b11cc0af3615816c8e5e3df2eb9744b902db9449870aa6deb39a5e8f",
+      "reviewed_rule": "corp_spill_candidate",
+      "reviewed_formula_sha256": "42c48b6a6361f07321d61430596dcb1d919b5ad7741d91fdf221ac68e0cc10bc",
+      "assumptions": "Signed consent is for appointment at the spill meeting.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/spill_meetings/250Y.json",
+      "candidate_sha256": "59e0ab387327e26d00f93d1dbedca270d5e6249b1e7861bd4ebadef483589ce8",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:d14ea41556644cfd1a693b9c37c1e94702b12e6a3da716d01a53995e936231ac",
+      "reviewed_rule": "corp_spill_continuity",
+      "reviewed_formula_sha256": "0c20e196e730ea86268c5403736423ad0a321b4d53538076d8d9e7919a47cc06",
+      "assumptions": "Continuity remains subject to section 250X(5).",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/spill_meetings/retry/250U.json",
+      "candidate_sha256": "79157cbcc265af728020def7db37c880feac35bba10c9c1d521dc0ec89b3ddc5",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:a66bf8d6bbc472fafdbe3599cd28d3a84a4fed34c6665a48832a4aed98f679e0",
+      "reviewed_rule": "corp_spill_applies",
+      "reviewed_formula_sha256": "ed27ab03b32091ba2ff9dc94717463f85adf37d8255d04435269d95dabc27a0e",
+      "assumptions": "Two consecutive strikes refers to the later and immediately preceding AGM.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "f7bc320dec2d327ae3d65ce5bd036feac332ecbbcc2edf6e7ef6d4e32d2ccb5e"
+}

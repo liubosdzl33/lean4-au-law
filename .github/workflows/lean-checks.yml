@@ -38,6 +38,12 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check spill meetings
+        run: |
+          python3 tools/check_spill_meetings.py --check --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/spill_meetings --sections 250U 250V 250W 250X 250Y --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/spill_meetings/retry --sections 250U --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/spill_meetings.json --output reports/spill_meetings_bindings.json --check
       - name: Check AGM participation
         run: |
           python3 tools/check_agm_participation.py --check --verify-lean

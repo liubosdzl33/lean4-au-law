@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:53:04.997407+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250U",
+  "provision_key": "v3:a66bf8d6bbc472fafdbe3599cd28d3a84a4fed34c6665a48832a4aed98f679e0",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250U Application",
+  "extractor_version": 5,
+  "provision_sha256": "59a83f03d5be0e0c61470a583d4e4e238c8a941acaf5115323806798d8353118",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 698,
+    "sha256": "59a83f03d5be0e0c61470a583d4e4e238c8a941acaf5115323806798d8353118"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name applies. Inputs listed_company, two_consecutive_strikes, no_prior_spill_resolution. The second means at least 25 percent against at both consecutive AGMs. All three must be true for the Division to apply.",
+  "usage": {
+    "elapsed_ms": 1777.95,
+    "prompt_sha256": "8595dedf5532676aec180e90562b6e4ce1b5156f54c2b6f6bda0cdd4815126f6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 532,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 151,
+    "load_duration_ns": 127637013
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1777.95,
+        "prompt_sha256": "8595dedf5532676aec180e90562b6e4ce1b5156f54c2b6f6bda0cdd4815126f6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 532,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 151,
+        "load_duration_ns": 127637013
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "name_applies",
+    "meaning": "the division applies",
+    "inputs": [
+      "listed_company",
+      "two_consecutive_strikes",
+      "no_prior_spill_resolution"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "listed_company",
+          "value": true
+        },
+        {
+          "input": "two_consecutive_strikes",
+          "value": true
+        },
+        {
+          "input": "no_prior_spill_resolution",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4, L5",
+    "limitations": [
+      "the requirement that a resolution be put to the vote under subsection 250R(2) is not modeled",
+      "the reference to an earlier application of section 250V is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "listed_company"
+      },
+      {
+        "var": "two_consecutive_strikes"
+      },
+      {
+        "var": "no_prior_spill_resolution"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 17,
+    "end": 555,
+    "sha256": "76adf1c8d8f45da17bce2949a09588f7efa5b89ab9fb9343e77415c7829acbe0"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

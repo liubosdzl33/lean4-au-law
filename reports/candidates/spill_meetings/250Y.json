@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:51:26.309527+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250Y",
+  "provision_key": "v3:d14ea41556644cfd1a693b9c37c1e94702b12e6a3da716d01a53995e936231ac",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250Y Term of office of director reappointed at spill meeting",
+  "extractor_version": 5,
+  "provision_sha256": "aea2b771ada436e89f46f6c56751b0cdd1c3cbbde2c8851f5338547ff896efef",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 354,
+    "sha256": "aea2b771ada436e89f46f6c56751b0cdd1c3cbbde2c8851f5338547ff896efef"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name continuity. Model continuity of term under section 250Y, subject to section 250X(5). Inputs ceased_immediately_before_end, appointed_by_spill_resolution. Both required.",
+  "usage": {
+    "elapsed_ms": 2238.82,
+    "prompt_sha256": "f6439ae0ac08f06f5406293f39538c0a85d3225fc64cbedc9aef1ccf4175d400",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 424,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 172,
+    "load_duration_ns": 133511787
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2238.82,
+        "prompt_sha256": "f6439ae0ac08f06f5406293f39538c0a85d3225fc64cbedc9aef1ccf4175d400",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 424,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 133511787
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "name_continuity",
+    "meaning": "true means the director's term of office continues uninterrupted as if the cessation and appointment did not occur",
+    "inputs": [
+      "ceased_immediately_before_end",
+      "appointed_by_spill_resolution"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "ceased_immediately_before_end",
+          "value": true
+        },
+        {
+          "input": "appointed_by_spill_resolution",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "section 250X(5) may override this continuity",
+      "the reappointment must be by resolution passed at the spill meeting",
+      "the director must have ceased to hold office immediately before the end of the spill meeting"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "ceased_immediately_before_end"
+      },
+      {
+        "var": "appointed_by_spill_resolution"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 61,
+    "end": 301,
+    "sha256": "8580af45cf8c6e89159615f1dd5eacd11b6ed1a7fc86a3d418c5445742883fbc"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

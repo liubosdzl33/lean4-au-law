@@ -1,0 +1,130 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250X",
+  "provision_key": "v3:f957af06b11cc0af3615816c8e5e3df2eb9744b902db9449870aa6deb39a5e8f",
+  "provision_sha256": "5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250X(1)": {
+      "start": 65,
+      "end": 282,
+      "sha256": "778189f73426ddfd3421b9f440b1355c5b83f4d9920af42c3ae7b6183fa8d665"
+    },
+    "250X(2)": {
+      "start": 283,
+      "end": 908,
+      "sha256": "0473ab37c91c50b3d9123d9f1c86a7119f9d1353e09c98d3443a59a076d3f84e"
+    },
+    "250X(3)": {
+      "start": 909,
+      "end": 1474,
+      "sha256": "f7ca374698e9e7fa8da581784a76548476639236ba3e613905e6f483ea0b52c0"
+    },
+    "250X(4)": {
+      "start": 1475,
+      "end": 2044,
+      "sha256": "ae5639cf374f0a67aea46319d0990bdeece644e1e97d341c43b5f18077693bc3"
+    },
+    "250X(5)": {
+      "start": 2045,
+      "end": 2326,
+      "sha256": "af6a5a3757a61c3d1d9e1f3088611bbb84a3781e95742db2466031c3efc1fc70"
+    },
+    "250X(6)": {
+      "start": 2327,
+      "end": 2420,
+      "sha256": "84615c26d710b41f338e79143c3261302cc356f29e1638a756e16a01bf223db5"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_spill_shortfall",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorsBelowThree"
+      ],
+      "formula": {
+        "var": "directorsBelowThree"
+      },
+      "review_note": "The supplementary appointment rule applies if fewer than three directors would remain after the spill meeting.",
+      "passage_ids": [
+        "250X(1)"
+      ]
+    },
+    {
+      "id": "corp_spill_candidate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "signedConsent",
+        "notOtherwiseAppointed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "signedConsent"
+          },
+          {
+            "var": "notOtherwiseAppointed"
+          }
+        ]
+      },
+      "review_note": "Only signed-consent candidates not otherwise appointed are eligible for deemed appointment.",
+      "passage_ids": [
+        "250X(2)"
+      ]
+    },
+    {
+      "id": "corp_spill_tie",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "equalPercentage",
+        "chosenByRemainingDirectors"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "equalPercentage"
+          },
+          {
+            "var": "chosenByRemainingDirectors"
+          }
+        ]
+      },
+      "review_note": "For equal percentages, the person chosen by the directors holding office apart from subsection (4) ranks higher.",
+      "passage_ids": [
+        "250X(4)"
+      ]
+    },
+    {
+      "id": "corp_spill_confirm",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "appointedByTieChoice",
+        "confirmedNextAgm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointedByTieChoice"
+          },
+          {
+            "not": {
+              "var": "confirmedNextAgm"
+            }
+          }
+        ]
+      },
+      "review_note": "A person appointed through the tie choice ceases at the end of the next AGM if not confirmed.",
+      "passage_ids": [
+        "250X(5)"
+      ]
+    }
+  ]
+}

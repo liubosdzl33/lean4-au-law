@@ -1,0 +1,20 @@
+{
+  "module": "LeanAuLaw.Commonwealth.SpillMeetings",
+  "finite_comparisons": {
+    "strike": 81,
+    "division": 16,
+    "deadline": 10,
+    "required": 32,
+    "offence": 32,
+    "notice": 8,
+    "contents": 8,
+    "tenures": 81,
+    "spillVoteBreach": 32,
+    "turnover": 8,
+    "gates": 16,
+    "ranking": 2058,
+    "eligibility": 6
+  },
+  "generated_lean_sha256": "d645b83abd0e36af7e008f5735f501e55767eb950d5d1f804a07a2a913080148",
+  "limits": "Supplied legally counted votes, dates and authorized tie choices. Unresolved ties or invalid inputs require review."
+}

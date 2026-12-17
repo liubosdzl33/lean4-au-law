@@ -1,0 +1,127 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:51:08.847700+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250W",
+  "provision_key": "v3:1c8d0973d1b9ce36301ebd32367ec5e3ceedac680924365889980e59b2cb3c82",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed",
+  "extractor_version": 5,
+  "provision_sha256": "4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62",
+  "focus": "3",
+  "focus_span": {
+    "start": 244,
+    "end": 810,
+    "sha256": "7071efad8853f3c3652357da214ddc3888fb6c3e774dbe180b943ff3311c801b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name notice. Model whether spill meeting notice requirements are met. Inputs statutory_notice_met, constitutional_notice_required, constitutional_notice_met. Require statutory and either no constitutional requirement or constitutional compliance.",
+  "usage": {
+    "elapsed_ms": 1849.99,
+    "prompt_sha256": "1f2bb880259c64100e70a2aa64ac2408cf32e95e240274e9fc4af19044431d86",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 468,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 143,
+    "load_duration_ns": 129199567
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1849.99,
+        "prompt_sha256": "1f2bb880259c64100e70a2aa64ac2408cf32e95e240274e9fc4af19044431d86",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 468,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 143,
+        "load_duration_ns": 129199567
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notice_met",
+    "meaning": "true means spill meeting notice requirements are met",
+    "inputs": [
+      "statutory_notice_met",
+      "constitutional_notice_required",
+      "constitutional_notice_met"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "statutory_notice_met",
+          "value": true
+        },
+        {
+          "input": "constitutional_notice_required",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "statutory_notice_met",
+          "value": true
+        },
+        {
+          "input": "constitutional_notice_required",
+          "value": true
+        },
+        {
+          "input": "constitutional_notice_met",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3",
+    "limitations": [
+      "L5: If relevant directors cease to hold office before deadline"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "statutory_notice_met"
+          },
+          {
+            "not": {
+              "var": "constitutional_notice_required"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "statutory_notice_met"
+          },
+          {
+            "var": "constitutional_notice_required"
+          },
+          {
+            "var": "constitutional_notice_met"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 244,
+    "end": 590,
+    "sha256": "6ce6ef249f74c43ede0546d282744b2d5c5d45cad550c1eba838129565dd0bcd"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

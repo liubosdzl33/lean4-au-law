@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:50:33.543443+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250U",
+  "provision_key": "v3:a66bf8d6bbc472fafdbe3599cd28d3a84a4fed34c6665a48832a4aed98f679e0",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250U Application",
+  "extractor_version": 5,
+  "provision_sha256": "59a83f03d5be0e0c61470a583d4e4e238c8a941acaf5115323806798d8353118",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 698,
+    "sha256": "59a83f03d5be0e0c61470a583d4e4e238c8a941acaf5115323806798d8353118"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name applies. Model two-strikes division application. Inputs listed, later_strike, earlier_strike, no_earlier_spill_resolution. All required.",
+  "usage": {
+    "elapsed_ms": 1800.4,
+    "prompt_sha256": "8527e35617f5a873f97da56547319ae86d294a5f5d6af1810817f147aaecc93a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 516,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 126954121
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1800.4,
+        "prompt_sha256": "8527e35617f5a873f97da56547319ae86d294a5f5d6af1810817f147aaecc93a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 516,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 126954121
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "name_applies",
+    "meaning": "the name applies to the company",
+    "inputs": [
+      "later_strike",
+      "earlier_strike",
+      "no_earlier_spill_resolution"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "later_strike",
+          "value": true
+        },
+        {
+          "input": "earlier_strike",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "no_earlier_spill_resolution",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4, L5",
+    "limitations": [
+      "the requirement for a resolution to be put to the vote under subsection 250R(2) is not modeled",
+      "the interaction between subsections 250U and 250V is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "later_strike"
+          },
+          {
+            "var": "earlier_strike"
+          }
+        ]
+      },
+      {
+        "var": "no_earlier_spill_resolution"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 75,
+    "end": 555,
+    "sha256": "b4b94c4457bfee358cc27a3fff3d8b44aa7e6301ebc894c4cfe0e7b03becb06f"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

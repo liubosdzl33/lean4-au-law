@@ -1,0 +1,96 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:51:16.707725+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250X",
+  "provision_key": "v3:f957af06b11cc0af3615816c8e5e3df2eb9744b902db9449870aa6deb39a5e8f",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250X Ensuring there are at least 3 directors after spill meeting",
+  "extractor_version": 5,
+  "provision_sha256": "5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759",
+  "focus": "2",
+  "focus_span": {
+    "start": 283,
+    "end": 909,
+    "sha256": "a31d924e2c747f1b87eed2dfd7b8ff65b1ef4e385325f5ef2d679d9be8546bc5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name candidate. Model eligibility for deemed appointment. Inputs signed_consent, otherwise_appointed. Require signed consent and not otherwise appointed.",
+  "usage": {
+    "elapsed_ms": 1644.99,
+    "prompt_sha256": "7febaf32683f98a50da2b5f870630241d9b43bef801ba47a642b77559bfb6271",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 459,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 149,
+    "load_duration_ns": 130558357
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1644.99,
+        "prompt_sha256": "7febaf32683f98a50da2b5f870630241d9b43bef801ba47a642b77559bfb6271",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 459,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 149,
+        "load_duration_ns": 130558357
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "eligible_for_deemed_appointment",
+    "meaning": "true means the person is eligible to be deemed appointed as a director under subsection 250X(2) of the Corporations Act 2001",
+    "inputs": [
+      "signed_consent",
+      "otherwise_appointed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "signed_consent",
+          "value": true
+        },
+        {
+          "input": "otherwise_appointed",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "the resolution must be passed at the spill meeting",
+      "the calculation of directors is based on the difference between 3 and the number of directors holding office after the spill meeting apart from this section"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "signed_consent"
+      },
+      {
+        "not": {
+          "var": "otherwise_appointed"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 482,
+    "end": 696,
+    "sha256": "d479b307f7d2fd9dbc8d737f3fdcfdabde8912d965d5fc5b649e3feda65bd4aa"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -5276,6 +5276,136 @@
               "sha256": "483fb7f7f8a719cd8588114533a7e9d2db47f7ada67e066fa8b9bc986163ba9f"
             }
           }
+        },
+        "250U": {
+          "provision_key": "v3:a66bf8d6bbc472fafdbe3599cd28d3a84a4fed34c6665a48832a4aed98f679e0",
+          "text_sha256": "59a83f03d5be0e0c61470a583d4e4e238c8a941acaf5115323806798d8353118",
+          "passages": {
+            "250U": {
+              "start": 0,
+              "end": 698,
+              "sha256": "59a83f03d5be0e0c61470a583d4e4e238c8a941acaf5115323806798d8353118"
+            }
+          }
+        },
+        "250V": {
+          "provision_key": "v3:bd8985fc82e81b050f3caa00ac43b2be1da37dbbcb959553e6943eff1c752cfd",
+          "text_sha256": "0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f",
+          "passages": {
+            "250V(1)": {
+              "start": 98,
+              "end": 934,
+              "sha256": "14fbfe9ea39c390d9665792abf1e6a40fb24c25fc4f86d77c0c81e7be49528e4"
+            },
+            "250V(2)": {
+              "start": 935,
+              "end": 1216,
+              "sha256": "efab3bff8d1a3cc179430f0b6dbe773318173e5f733024a258cb4f1f33b20c0b"
+            },
+            "250V(3)": {
+              "start": 1217,
+              "end": 1301,
+              "sha256": "628b01091bac7844d32313865f5aef55f513dbf9568f8090568a9df70a5f1bfd"
+            }
+          }
+        },
+        "250W": {
+          "provision_key": "v3:1c8d0973d1b9ce36301ebd32367ec5e3ceedac680924365889980e59b2cb3c82",
+          "text_sha256": "4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62",
+          "passages": {
+            "250W(1)": {
+              "start": 51,
+              "end": 145,
+              "sha256": "3685c2c1702422bd35d5d8eabc91ea68b6536a02e9e9d74cdac86c3188946f81"
+            },
+            "250W(2)": {
+              "start": 146,
+              "end": 243,
+              "sha256": "0a1042347b7878cf9630501d53ad7568cead28060103a1099cd3dace96315baf"
+            },
+            "250W(3)": {
+              "start": 244,
+              "end": 809,
+              "sha256": "fae2d18cfd6a689572ca009d4b2aae18e9f9e57b05d7113293b28bb52d608551"
+            },
+            "250W(4)": {
+              "start": 810,
+              "end": 1101,
+              "sha256": "0e3d79eef3995907756c3c08f87eda6363b6bb91369e0a8f7052059c0e5ac238"
+            },
+            "250W(5)": {
+              "start": 1102,
+              "end": 1457,
+              "sha256": "8596bad10da63ed2356c84cf0278dee34295f80149c732633326d9384d27d7b4"
+            },
+            "250W(6)": {
+              "start": 1458,
+              "end": 1597,
+              "sha256": "c728a5a4e029c44f5073132729d0e5a61cddb9d89856bbc8cd0ac6b89bb7acba"
+            },
+            "250W(7)": {
+              "start": 1598,
+              "end": 1841,
+              "sha256": "0cc2ae149e83df2fdc46f75a9bc1480db1cdb8949d04b7bd725274b4875c4c2a"
+            },
+            "250W(8)": {
+              "start": 1842,
+              "end": 2464,
+              "sha256": "16d9f21a7134e206d9e9d81bae3335c4fa9d085921e93c6febc123ff287398b4"
+            },
+            "250W(9)": {
+              "start": 2465,
+              "end": 2787,
+              "sha256": "4423407ae82623a7e60902199e4f184951764af1d6631e8286d229c422128deb"
+            }
+          }
+        },
+        "250X": {
+          "provision_key": "v3:f957af06b11cc0af3615816c8e5e3df2eb9744b902db9449870aa6deb39a5e8f",
+          "text_sha256": "5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759",
+          "passages": {
+            "250X(1)": {
+              "start": 65,
+              "end": 282,
+              "sha256": "778189f73426ddfd3421b9f440b1355c5b83f4d9920af42c3ae7b6183fa8d665"
+            },
+            "250X(2)": {
+              "start": 283,
+              "end": 908,
+              "sha256": "0473ab37c91c50b3d9123d9f1c86a7119f9d1353e09c98d3443a59a076d3f84e"
+            },
+            "250X(3)": {
+              "start": 909,
+              "end": 1474,
+              "sha256": "f7ca374698e9e7fa8da581784a76548476639236ba3e613905e6f483ea0b52c0"
+            },
+            "250X(4)": {
+              "start": 1475,
+              "end": 2044,
+              "sha256": "ae5639cf374f0a67aea46319d0990bdeece644e1e97d341c43b5f18077693bc3"
+            },
+            "250X(5)": {
+              "start": 2045,
+              "end": 2326,
+              "sha256": "af6a5a3757a61c3d1d9e1f3088611bbb84a3781e95742db2466031c3efc1fc70"
+            },
+            "250X(6)": {
+              "start": 2327,
+              "end": 2420,
+              "sha256": "84615c26d710b41f338e79143c3261302cc356f29e1638a756e16a01bf223db5"
+            }
+          }
+        },
+        "250Y": {
+          "provision_key": "v3:d14ea41556644cfd1a693b9c37c1e94702b12e6a3da716d01a53995e936231ac",
+          "text_sha256": "aea2b771ada436e89f46f6c56751b0cdd1c3cbbde2c8851f5338547ff896efef",
+          "passages": {
+            "250Y": {
+              "start": 0,
+              "end": 354,
+              "sha256": "aea2b771ada436e89f46f6c56751b0cdd1c3cbbde2c8851f5338547ff896efef"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -6842,6 +6972,51 @@
         ],
         "corp_rem_priority": [
           "250R(10)"
+        ],
+        "corp_spill_applies": [
+          "250U"
+        ],
+        "corp_spill_put": [
+          "250V(1)"
+        ],
+        "corp_spill_director": [
+          "250V(1)"
+        ],
+        "corp_spill_vote_rules": [
+          "250V(2)"
+        ],
+        "corp_spill_no_203d": [
+          "250V(3)"
+        ],
+        "corp_spill_deadline": [
+          "250W(2)"
+        ],
+        "corp_spill_notice": [
+          "250W(3)"
+        ],
+        "corp_spill_cessation_exception": [
+          "250W(4)"
+        ],
+        "corp_spill_offence": [
+          "250W(5)"
+        ],
+        "corp_spill_turnover": [
+          "250W(9)"
+        ],
+        "corp_spill_shortfall": [
+          "250X(1)"
+        ],
+        "corp_spill_candidate": [
+          "250X(2)"
+        ],
+        "corp_spill_tie": [
+          "250X(4)"
+        ],
+        "corp_spill_confirm": [
+          "250X(5)"
+        ],
+        "corp_spill_continuity": [
+          "250Y"
         ]
       }
     },

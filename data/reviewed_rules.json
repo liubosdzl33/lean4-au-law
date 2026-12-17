@@ -139683,6 +139683,400 @@
       "excerpt_sha256": "31ea099caabc8dd8dbc3eec3cde9e221ad12283bb6a90bfaa3f8815ca0380557",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 8 — AGMs of public companies / section 250R Business of AGM / subsection (10)"
+    },
+    {
+      "id": "corp_spill_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division applies after at least 25% against adoption at consecutive AGMs, absent an earlier application of the spill-resolution provision.",
+      "boolean_inputs": [
+        "listed",
+        "laterStrike",
+        "earlierStrike",
+        "noEarlierSpillResolution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "laterStrike"
+          },
+          {
+            "var": "earlierStrike"
+          },
+          {
+            "var": "noEarlierSpillResolution"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250U",
+      "provision_key": "v3:a66bf8d6bbc472fafdbe3599cd28d3a84a4fed34c6665a48832a4aed98f679e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "59a83f03d5be0e0c61470a583d4e4e238c8a941acaf5115323806798d8353118",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250U Application"
+    },
+    {
+      "id": "corp_spill_put",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At the later AGM a spill resolution must be put when the Division applies.",
+      "boolean_inputs": [
+        "divisionApplies",
+        "laterAgm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionApplies"
+          },
+          {
+            "var": "laterAgm"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250V",
+      "provision_key": "v3:bd8985fc82e81b050f3caa00ac43b2be1da37dbbcb959553e6943eff1c752cfd",
+      "extractor_version": 5,
+      "excerpt_sha256": "0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250V Resolution to hold fresh elections for directors at special meeting to be put to vote at AGM / subsection (1)"
+    },
+    {
+      "id": "corp_spill_director",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The relevant directors are those in office at the report resolution, excluding the qualifying managing director.",
+      "boolean_inputs": [
+        "directorAtReportResolution",
+        "exemptManagingDirector"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorAtReportResolution"
+          },
+          {
+            "not": {
+              "var": "exemptManagingDirector"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250V",
+      "provision_key": "v3:bd8985fc82e81b050f3caa00ac43b2be1da37dbbcb959553e6943eff1c752cfd",
+      "extractor_version": 5,
+      "excerpt_sha256": "0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250V Resolution to hold fresh elections for directors at special meeting to be put to vote at AGM / subsection (1)"
+    },
+    {
+      "id": "corp_spill_vote_rules",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed section 250R provisions apply to the spill resolution in the same way as to the adoption resolution.",
+      "boolean_inputs": [
+        "spillResolution"
+      ],
+      "formula": {
+        "var": "spillResolution"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250V",
+      "provision_key": "v3:bd8985fc82e81b050f3caa00ac43b2be1da37dbbcb959553e6943eff1c752cfd",
+      "extractor_version": 5,
+      "excerpt_sha256": "0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250V Resolution to hold fresh elections for directors at special meeting to be put to vote at AGM / subsection (2)"
+    },
+    {
+      "id": "corp_spill_no_203d",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 203D does not apply to the spill resolution.",
+      "boolean_inputs": [
+        "spillResolution"
+      ],
+      "formula": {
+        "var": "spillResolution"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250V",
+      "provision_key": "v3:bd8985fc82e81b050f3caa00ac43b2be1da37dbbcb959553e6943eff1c752cfd",
+      "extractor_version": 5,
+      "excerpt_sha256": "0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250V Resolution to hold fresh elections for directors at special meeting to be put to vote at AGM / subsection (3)"
+    },
+    {
+      "id": "corp_spill_deadline",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After passage the meeting is required within 90 days unless no relevant directors remain before the deadline.",
+      "boolean_inputs": [
+        "passed",
+        "relevantDirectorsRemain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "passed"
+          },
+          {
+            "var": "relevantDirectorsRemain"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250W",
+      "provision_key": "v3:1c8d0973d1b9ce36301ebd32367ec5e3ceedac680924365889980e59b2cb3c82",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed / subsection (2)"
+    },
+    {
+      "id": "corp_spill_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The 90-day rule does not displace statutory or applicable constitutional notice requirements.",
+      "boolean_inputs": [
+        "notice249HA",
+        "constitutionalNoticeRequired",
+        "constitutionalNoticeMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice249HA"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "constitutionalNoticeRequired"
+                }
+              },
+              {
+                "var": "constitutionalNoticeMet"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250W",
+      "provision_key": "v3:1c8d0973d1b9ce36301ebd32367ec5e3ceedac680924365889980e59b2cb3c82",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed / subsection (3)"
+    },
+    {
+      "id": "corp_spill_cessation_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company need not hold the meeting if no relevant directors remain before the deadline.",
+      "boolean_inputs": [
+        "noneRelevantBeforeDeadline"
+      ],
+      "formula": {
+        "var": "noneRelevantBeforeDeadline"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250W",
+      "provision_key": "v3:1c8d0973d1b9ce36301ebd32367ec5e3ceedac680924365889980e59b2cb3c82",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed / subsection (4)"
+    },
+    {
+      "id": "corp_spill_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The director offence is subject to the cessation exception and the director-at-any-time notice-window exception in subsection (8).",
+      "boolean_inputs": [
+        "passed",
+        "meetingLateOrAbsent",
+        "directorAtDeadline",
+        "cessationException",
+        "directorInNoticeWindow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "passed"
+          },
+          {
+            "var": "meetingLateOrAbsent"
+          },
+          {
+            "var": "directorAtDeadline"
+          },
+          {
+            "not": {
+              "var": "cessationException"
+            }
+          },
+          {
+            "var": "directorInNoticeWindow"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250W",
+      "provision_key": "v3:1c8d0973d1b9ce36301ebd32367ec5e3ceedac680924365889980e59b2cb3c82",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed / subsection (5)"
+    },
+    {
+      "id": "corp_spill_turnover",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Relevant directors cease immediately before the end of the spill meeting and appointees start at its end.",
+      "boolean_inputs": [
+        "relevantDirector",
+        "spillMeetingEnding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantDirector"
+          },
+          {
+            "var": "spillMeetingEnding"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250W",
+      "provision_key": "v3:1c8d0973d1b9ce36301ebd32367ec5e3ceedac680924365889980e59b2cb3c82",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed / subsection (9)"
+    },
+    {
+      "id": "corp_spill_shortfall",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplementary appointment rule applies if fewer than three directors would remain after the spill meeting.",
+      "boolean_inputs": [
+        "directorsBelowThree"
+      ],
+      "formula": {
+        "var": "directorsBelowThree"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250X",
+      "provision_key": "v3:f957af06b11cc0af3615816c8e5e3df2eb9744b902db9449870aa6deb39a5e8f",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250X Ensuring there are at least 3 directors after spill meeting / subsection (1)"
+    },
+    {
+      "id": "corp_spill_candidate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only signed-consent candidates not otherwise appointed are eligible for deemed appointment.",
+      "boolean_inputs": [
+        "signedConsent",
+        "notOtherwiseAppointed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "signedConsent"
+          },
+          {
+            "var": "notOtherwiseAppointed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250X",
+      "provision_key": "v3:f957af06b11cc0af3615816c8e5e3df2eb9744b902db9449870aa6deb39a5e8f",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250X Ensuring there are at least 3 directors after spill meeting / subsection (2)"
+    },
+    {
+      "id": "corp_spill_tie",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For equal percentages, the person chosen by the directors holding office apart from subsection (4) ranks higher.",
+      "boolean_inputs": [
+        "equalPercentage",
+        "chosenByRemainingDirectors"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "equalPercentage"
+          },
+          {
+            "var": "chosenByRemainingDirectors"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250X",
+      "provision_key": "v3:f957af06b11cc0af3615816c8e5e3df2eb9744b902db9449870aa6deb39a5e8f",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250X Ensuring there are at least 3 directors after spill meeting / subsection (4)"
+    },
+    {
+      "id": "corp_spill_confirm",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person appointed through the tie choice ceases at the end of the next AGM if not confirmed.",
+      "boolean_inputs": [
+        "appointedByTieChoice",
+        "confirmedNextAgm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointedByTieChoice"
+          },
+          {
+            "not": {
+              "var": "confirmedNextAgm"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250X",
+      "provision_key": "v3:f957af06b11cc0af3615816c8e5e3df2eb9744b902db9449870aa6deb39a5e8f",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2df088996d5551249cb5e0363f8fde7a02011da94cc57ec644c2d6637c4759",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250X Ensuring there are at least 3 directors after spill meeting / subsection (5)"
+    },
+    {
+      "id": "corp_spill_continuity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A director reappointed by resolution at the spill meeting has a continuous term, subject to subsection 250X(5).",
+      "boolean_inputs": [
+        "ceasedImmediatelyBeforeEnd",
+        "appointedBySpillResolution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ceasedImmediatelyBeforeEnd"
+          },
+          {
+            "var": "appointedBySpillResolution"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250Y",
+      "provision_key": "v3:d14ea41556644cfd1a693b9c37c1e94702b12e6a3da716d01a53995e936231ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "aea2b771ada436e89f46f6c56751b0cdd1c3cbbde2c8851f5338547ff896efef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250Y Term of office of director reappointed at spill meeting"
     }
   ]
 }

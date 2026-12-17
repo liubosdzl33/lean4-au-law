@@ -1,0 +1,107 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250V",
+  "provision_key": "v3:bd8985fc82e81b050f3caa00ac43b2be1da37dbbcb959553e6943eff1c752cfd",
+  "provision_sha256": "0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250V(1)": {
+      "start": 98,
+      "end": 934,
+      "sha256": "14fbfe9ea39c390d9665792abf1e6a40fb24c25fc4f86d77c0c81e7be49528e4"
+    },
+    "250V(2)": {
+      "start": 935,
+      "end": 1216,
+      "sha256": "efab3bff8d1a3cc179430f0b6dbe773318173e5f733024a258cb4f1f33b20c0b"
+    },
+    "250V(3)": {
+      "start": 1217,
+      "end": 1301,
+      "sha256": "628b01091bac7844d32313865f5aef55f513dbf9568f8090568a9df70a5f1bfd"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_spill_put",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "divisionApplies",
+        "laterAgm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionApplies"
+          },
+          {
+            "var": "laterAgm"
+          }
+        ]
+      },
+      "review_note": "At the later AGM a spill resolution must be put when the Division applies.",
+      "passage_ids": [
+        "250V(1)"
+      ]
+    },
+    {
+      "id": "corp_spill_director",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorAtReportResolution",
+        "exemptManagingDirector"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorAtReportResolution"
+          },
+          {
+            "not": {
+              "var": "exemptManagingDirector"
+            }
+          }
+        ]
+      },
+      "review_note": "The relevant directors are those in office at the report resolution, excluding the qualifying managing director.",
+      "passage_ids": [
+        "250V(1)"
+      ]
+    },
+    {
+      "id": "corp_spill_vote_rules",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "spillResolution"
+      ],
+      "formula": {
+        "var": "spillResolution"
+      },
+      "review_note": "The listed section 250R provisions apply to the spill resolution in the same way as to the adoption resolution.",
+      "passage_ids": [
+        "250V(2)"
+      ]
+    },
+    {
+      "id": "corp_spill_no_203d",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "spillResolution"
+      ],
+      "formula": {
+        "var": "spillResolution"
+      },
+      "review_note": "Section 203D does not apply to the spill resolution.",
+      "passage_ids": [
+        "250V(3)"
+      ]
+    }
+  ]
+}

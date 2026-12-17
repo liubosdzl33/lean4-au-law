@@ -1,0 +1,192 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/spill_meetings/250U.json",
+      "reviewed_rule": "corp_spill_applies",
+      "variables": [
+        "earlier",
+        "later",
+        "listed",
+        "noPrior"
+      ],
+      "candidate_bindings": {
+        "later_strike": {
+          "var": "later"
+        },
+        "earlier_strike": {
+          "var": "earlier"
+        },
+        "no_earlier_spill_resolution": {
+          "var": "noPrior"
+        }
+      },
+      "reviewed_bindings": {
+        "listed": {
+          "var": "listed"
+        },
+        "laterStrike": {
+          "var": "later"
+        },
+        "earlierStrike": {
+          "var": "earlier"
+        },
+        "noEarlierSpillResolution": {
+          "var": "noPrior"
+        }
+      },
+      "assumptions": "Listed status is independently variable. The candidate omitted this condition and combines alternatives incorrectly."
+    },
+    {
+      "candidate": "reports/candidates/spill_meetings/250V.json",
+      "reviewed_rule": "corp_spill_director",
+      "variables": [
+        "director",
+        "exempt"
+      ],
+      "candidate_bindings": {
+        "director_at_report_resolution": {
+          "var": "director"
+        },
+        "exempt_managing_director": {
+          "var": "exempt"
+        }
+      },
+      "reviewed_bindings": {
+        "directorAtReportResolution": {
+          "var": "director"
+        },
+        "exemptManagingDirector": {
+          "var": "exempt"
+        }
+      },
+      "assumptions": "The exemption is the qualifying managing director under subsection (1)."
+    },
+    {
+      "candidate": "reports/candidates/spill_meetings/250W.json",
+      "reviewed_rule": "corp_spill_notice",
+      "variables": [
+        "met",
+        "required",
+        "statutory"
+      ],
+      "candidate_bindings": {
+        "statutory_notice_met": {
+          "var": "statutory"
+        },
+        "constitutional_notice_required": {
+          "var": "required"
+        },
+        "constitutional_notice_met": {
+          "var": "met"
+        }
+      },
+      "reviewed_bindings": {
+        "notice249HA": {
+          "var": "statutory"
+        },
+        "constitutionalNoticeRequired": {
+          "var": "required"
+        },
+        "constitutionalNoticeMet": {
+          "var": "met"
+        }
+      },
+      "assumptions": "The constitutional requirement concerns the proposed director appointment resolution."
+    },
+    {
+      "candidate": "reports/candidates/spill_meetings/250X.json",
+      "reviewed_rule": "corp_spill_candidate",
+      "variables": [
+        "appointed",
+        "consent"
+      ],
+      "candidate_bindings": {
+        "signed_consent": {
+          "var": "consent"
+        },
+        "otherwise_appointed": {
+          "var": "appointed"
+        }
+      },
+      "reviewed_bindings": {
+        "signedConsent": {
+          "var": "consent"
+        },
+        "notOtherwiseAppointed": {
+          "not": {
+            "var": "appointed"
+          }
+        }
+      },
+      "assumptions": "Signed consent is for appointment at the spill meeting."
+    },
+    {
+      "candidate": "reports/candidates/spill_meetings/250Y.json",
+      "reviewed_rule": "corp_spill_continuity",
+      "variables": [
+        "appointed",
+        "ceased"
+      ],
+      "candidate_bindings": {
+        "ceased_immediately_before_end": {
+          "var": "ceased"
+        },
+        "appointed_by_spill_resolution": {
+          "var": "appointed"
+        }
+      },
+      "reviewed_bindings": {
+        "ceasedImmediatelyBeforeEnd": {
+          "var": "ceased"
+        },
+        "appointedBySpillResolution": {
+          "var": "appointed"
+        }
+      },
+      "assumptions": "Continuity remains subject to section 250X(5)."
+    },
+    {
+      "candidate": "reports/candidates/spill_meetings/retry/250U.json",
+      "reviewed_rule": "corp_spill_applies",
+      "variables": [
+        "listed",
+        "later",
+        "earlier",
+        "noPrior"
+      ],
+      "candidate_bindings": {
+        "listed_company": {
+          "var": "listed"
+        },
+        "two_consecutive_strikes": {
+          "and": [
+            {
+              "var": "later"
+            },
+            {
+              "var": "earlier"
+            }
+          ]
+        },
+        "no_prior_spill_resolution": {
+          "var": "noPrior"
+        }
+      },
+      "reviewed_bindings": {
+        "listed": {
+          "var": "listed"
+        },
+        "laterStrike": {
+          "var": "later"
+        },
+        "earlierStrike": {
+          "var": "earlier"
+        },
+        "noEarlierSpillResolution": {
+          "var": "noPrior"
+        }
+      },
+      "assumptions": "Two consecutive strikes refers to the later and immediately preceding AGM."
+    }
+  ]
+}

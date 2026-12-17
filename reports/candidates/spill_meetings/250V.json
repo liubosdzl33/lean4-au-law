@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T15:50:56.080879+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250V",
+  "provision_key": "v3:bd8985fc82e81b050f3caa00ac43b2be1da37dbbcb959553e6943eff1c752cfd",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250V Resolution to hold fresh elections for directors at special meeting to be put to vote at AGM",
+  "extractor_version": 5,
+  "provision_sha256": "0d16d1567beda0bfca8432b165ce1f688d14fecb63cfbdfcd8e6eff3808f466f",
+  "focus": "1",
+  "focus_span": {
+    "start": 98,
+    "end": 935,
+    "sha256": "f59d9b764d4a655275c5ef64437e682760d16048e9f71198b925b3ebcda4c6ef"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name director. Model a relevant director for a spill resolution. Inputs director_at_report_resolution, exempt_managing_director. Require first and not second.",
+  "usage": {
+    "elapsed_ms": 1990.31,
+    "prompt_sha256": "d487ecad3cd87d8f6274d9a175c2d3593e86674a3bba07230d517263e4fddd8e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 539,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 135243299
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1990.31,
+        "prompt_sha256": "d487ecad3cd87d8f6274d9a175c2d3593e86674a3bba07230d517263e4fddd8e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 539,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 135243299
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "name_director",
+    "meaning": "true means the director is eligible to be named in the spill resolution",
+    "inputs": [
+      "director_at_report_resolution",
+      "exempt_managing_director"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "director_at_report_resolution",
+          "value": true
+        },
+        {
+          "input": "exempt_managing_director",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L4, L5",
+    "limitations": [
+      "does not model the timing of the spill meeting",
+      "does not model the requirement for a majority vote",
+      "does not model the listing rules for financial markets"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "director_at_report_resolution"
+      },
+      {
+        "not": {
+          "var": "exempt_managing_director"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 324,
+    "end": 704,
+    "sha256": "98e80f11f99e079e3d64c9bba4d03690aa2d777f32a0044d38793e549a6fc1db"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

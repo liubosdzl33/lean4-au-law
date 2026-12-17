@@ -4242,3 +4242,12 @@ requires no restricted principal and a written direction or the specified
 chair authorisation. The [local comparisons](agm_participation_bindings.json)
 agree on 184 assignments under supplied bindings. Earlier 250S and 250SA
 drafts failed validation. These results do not establish full legal fidelity.
+
+## Spill meetings
+
+The [spill model](../docs/SPILL_MEETINGS.md) checks 2,388 synthetic cases,
+including exact vote fractions and candidate ties. The
+[local comparison](spill_meetings_bindings.json) finds 9 differences in
+16 assignments for the first section 250U draft. The revised draft agrees
+under the supplied mapping. These are encoding differences and do not
+establish a conflict in the legislation.

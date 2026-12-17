@@ -1,8 +1,9 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 213 pinned sections across two Acts. These are separate from the
-Commonwealth heading totals.
+rules within 234 pinned section boundaries across two Acts. The boundaries
+do not establish complete formalisation of each section. These are separate
+from the Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
 interpretation, repeal, advance rent, receipt timing, increase intervals and
@@ -318,3 +319,16 @@ and 246 failed draft validation despite retries. Seventeen attempts used
 21,028 prompt tokens, 5,272 generated tokens and 63.25 seconds of model-call
 time. Waiting and compilation are excluded. The 246A comparison assumes a
 qualifying protected matter, reasonable belief and a qualifying later action.
+
+## Rooming pets and fixture orders
+
+The [new model](../LeanAuLaw/Queensland/RoomingPetsAndTribunalOrders.lean)
+adds selected rules in sections 256AB and 256A–256G. The
+[comparisons](qld_rooming_pets_comparisons.json) cover seven drafts on
+restricted findings. Section 256B does not supply a factual gate for comparison.
+
+Section 256A differs on 4 of 16 assignments, section 256E on 254 of 256,
+section 256F on 14 of 16 and section 256G on 5 of 14. The comparison for
+section 256E assumes the specified damage threshold and reasonable permitted
+conditions. These differences concern draft encodings. No contradiction in
+the legislation is established by these comparisons.

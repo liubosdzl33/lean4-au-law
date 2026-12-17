@@ -269,7 +269,7 @@ orders. The domestic violence exception is limited to repair or compensation
 for the specified damage. Fixture approval distinguishes body corporate,
 provider and prescribed safety or accessibility pathways. The caller supplies
 legal findings, reasonable-time assessments and prescribed requirements.
-Section 256AB and later tribunal procedures remain to be modelled.
+The fixture-order application in section 256AB is covered in the next model.
 
 The [section fingerprints](../data/qld-residential-tenancies-rooming-accommodation-act-2008_boundaries.json)
 bind the new sections to the pinned reprint. Run
@@ -286,3 +286,29 @@ The [draft record](../reports/qld_tenancies_rooming_obligations_drafts.json)
 remains unreviewed. Run
 `python3 -m tools.compare_queensland_rooming_obligations --check --verify-lean`
 to reproduce the comparisons.
+
+## Rooming pets and tribunal orders
+
+[RoomingPetsAndTribunalOrders.lean](../LeanAuLaw/Queensland/RoomingPetsAndTribunalOrders.lean)
+covers selected rules in sections 256AB and 256A–256G. It separates a
+tribunal application from the discretionary order, classifies pets and working
+dogs, and models approval, response deadlines, refusal grounds, void
+conditions and continued authorisation. The caller supplies findings about
+external laws, reasonableness, prescribed grounds and animal classification.
+
+The [section fingerprints](../data/qld-residential-tenancies-rooming-accommodation-act-2008_boundaries.json)
+bind these sections to the pinned official reprint. Run
+`python3 tools/verify_queensland_sources.py --source qld-residential-tenancies-rooming-accommodation-act-2008`
+with the cached PDF. Generate or validate unreviewed drafts with
+`python3 tools/draft_queensland.py --source tenancies --rooming-pets` and
+`python3 tools/draft_queensland.py --source tenancies --rooming-pets --check`.
+Run `python3 -m tools.compare_queensland_rooming_pets --check --verify-lean`
+to reproduce the restricted comparisons in the
+[comparison report](../reports/qld_rooming_pets_comparisons.json).
+
+The local Qwen3 8B run recorded 15 attempts, 12,945 prompt tokens, 5,047
+generated tokens and 69.25 seconds of model-call time, including failed
+attempts. All eight records have checked candidates. Seven support restricted
+comparisons. Section 256B lacks factual inputs for a comparable gate.
+Sections 256A, 256E, 256F and 256G differ on some tested assignments.
+The retry path constrains citations to supplied source-line spans.

@@ -244,6 +244,22 @@ _rooming["pairs"].extend(zip(
 ))
 
 
+# Rooming accommodation fixture orders and animal approvals.
+_rooming["headings"].update({
+    "256A": "Definitions for part", "256B": "Keeping pets and other animals in resident’s rooms",
+    "256C": "Resident responsible for pets and other animals",
+    "256D": "Request for approval to keep pet in resident’s room",
+    "256E": "Grounds for refusing pets being kept in resident’s room",
+    "256F": "Conditions for approval to keep pet in resident’s room",
+    "256G": "Continuation of authorisation to keep pet or working dog",
+    "257": "Entry with resident’s agreement",
+})
+_rooming["pairs"].extend(zip(
+    ["256AB", "256A", "256B", "256C", "256D", "256E", "256F", "256G"],
+    ["256A", "256B", "256C", "256D", "256E", "256F", "256G", "257"],
+))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])
@@ -297,7 +313,7 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                    "209B": "changes for", "209C": "or making", "218": "made or",
                    "219A": "repairs to be", "220": "payment for"}
         wrapped.update({"254": "structural", "255": "make", "256": "without",
-                        "256AA": "for", "256AB": "making"})
+                        "256AA": "for", "256AB": "making", "256G": "working dog"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

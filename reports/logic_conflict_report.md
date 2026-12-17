@@ -3579,3 +3579,18 @@ damage, that body corporate and provider pathways are separate, and that
 prescribed safety conditions remain necessary. These are properties of the
 encoded findings. The separate provisional NSW model is not included in the
 pinned-source interaction count.
+
+## Queensland rooming pets and fixture orders
+
+The [rooming pet model](../docs/QUEENSLAND_FORMALISATION.md#rooming-pets-and-tribunal-orders)
+checks sections 256AB and 256A–256G. Lean proves that working dogs are
+excluded from the pet definition, external restrictions still apply, late or
+incomplete responses can produce deemed approval, and conditions requiring
+security or increased rent or bond cannot be used. The continuation checks
+distinguish a new agreement for the same room from a provider change or
+working-dog retirement.
+
+The [draft comparisons](qld_rooming_pets_comparisons.json) record
+counterexamples on restricted supplied findings. These are disagreements
+between draft encodings and the reference model. They do not establish
+contradictions in the Act or resolve the merits of a tribunal order.

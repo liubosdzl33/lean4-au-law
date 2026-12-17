@@ -1,0 +1,361 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "022c49228f6af7733955566ebd7f83458e5f0e162681f310d4bfda5ade10c9ff",
+  "lean_sha256": "69127a70d7c09decf178ce8f0df126f53c49f6bb12715d22c34d97a0e1fa1315",
+  "usage": {
+    "attempts": 15,
+    "missing_usage": 0,
+    "prompt_tokens": 12945,
+    "generated_tokens": 5047,
+    "model_elapsed_ms": 69246.67
+  },
+  "comparisons": [
+    {
+      "section": "256AB",
+      "status": "unreviewed",
+      "assumptions": "The request is under subdivision 1 or 2. Compare the application trigger.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "256A",
+      "status": "unreviewed",
+      "assumptions": "The two positive categories are alternatives and both exclusions apply.",
+      "assignments": 16,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_domesticated_animal": false,
+            "is_dependent_on_person_for_food_or_shelter": false,
+            "is_not_working_dog": true,
+            "is_not_prescribed_by_regulation": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_domesticated_animal": true,
+            "is_dependent_on_person_for_food_or_shelter": true,
+            "is_not_working_dog": false,
+            "is_not_prescribed_by_regulation": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_domesticated_animal": true,
+            "is_dependent_on_person_for_food_or_shelter": true,
+            "is_not_working_dog": false,
+            "is_not_prescribed_by_regulation": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_domesticated_animal": true,
+            "is_dependent_on_person_for_food_or_shelter": true,
+            "is_not_working_dog": true,
+            "is_not_prescribed_by_regulation": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "256B",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "256C",
+      "status": "unreviewed",
+      "assumptions": "Assume the damage is to the resident's room or inclusions and would otherwise be fair wear.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "256D",
+      "status": "unreviewed",
+      "assumptions": "A valid request was received. The flags cover lateness and response-form noncompliance.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "256E",
+      "status": "unreviewed",
+      "assumptions": "A false reasonable-number flag means the number exceeds a reasonable number. Damage means likely damage not practicably repairable below the bond; unsuitable means lacking humane accommodation; conditions are reasonable and permitted under section 256F. No additional prescribed ground applies.",
+      "assignments": 256,
+      "differences": 254,
+      "counterexamples": [
+        {
+          "findings": {
+            "reasonable_number_of_animals": false,
+            "room_unsuitable_for_pet": false,
+            "pet_causes_damage": false,
+            "pet_pose_unacceptable_risk": false,
+            "pet_contravene_law": false,
+            "pet_contravene_by_law": false,
+            "resident_has_not_agreed_to_conditions": false,
+            "animal_is_not_pet": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reasonable_number_of_animals": false,
+            "room_unsuitable_for_pet": false,
+            "pet_causes_damage": false,
+            "pet_pose_unacceptable_risk": false,
+            "pet_contravene_law": false,
+            "pet_contravene_by_law": false,
+            "resident_has_not_agreed_to_conditions": false,
+            "animal_is_not_pet": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reasonable_number_of_animals": false,
+            "room_unsuitable_for_pet": false,
+            "pet_causes_damage": false,
+            "pet_pose_unacceptable_risk": false,
+            "pet_contravene_law": false,
+            "pet_contravene_by_law": false,
+            "resident_has_not_agreed_to_conditions": true,
+            "animal_is_not_pet": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reasonable_number_of_animals": false,
+            "room_unsuitable_for_pet": false,
+            "pet_causes_damage": false,
+            "pet_pose_unacceptable_risk": false,
+            "pet_contravene_law": false,
+            "pet_contravene_by_law": false,
+            "resident_has_not_agreed_to_conditions": true,
+            "animal_is_not_pet": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reasonable_number_of_animals": false,
+            "room_unsuitable_for_pet": false,
+            "pet_causes_damage": false,
+            "pet_pose_unacceptable_risk": false,
+            "pet_contravene_law": false,
+            "pet_contravene_by_law": true,
+            "resident_has_not_agreed_to_conditions": false,
+            "animal_is_not_pet": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reasonable_number_of_animals": false,
+            "room_unsuitable_for_pet": false,
+            "pet_causes_damage": false,
+            "pet_pose_unacceptable_risk": false,
+            "pet_contravene_law": false,
+            "pet_contravene_by_law": true,
+            "resident_has_not_agreed_to_conditions": false,
+            "animal_is_not_pet": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reasonable_number_of_animals": false,
+            "room_unsuitable_for_pet": false,
+            "pet_causes_damage": false,
+            "pet_pose_unacceptable_risk": false,
+            "pet_contravene_law": false,
+            "pet_contravene_by_law": true,
+            "resident_has_not_agreed_to_conditions": true,
+            "animal_is_not_pet": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reasonable_number_of_animals": false,
+            "room_unsuitable_for_pet": false,
+            "pet_causes_damage": false,
+            "pet_pose_unacceptable_risk": false,
+            "pet_contravene_law": false,
+            "pet_contravene_by_law": true,
+            "resident_has_not_agreed_to_conditions": true,
+            "animal_is_not_pet": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "256F",
+      "status": "unreviewed",
+      "assumptions": "Each listed circumstance independently makes a condition void.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "would_have_effect_of_provider_contra_se_31bbbaec": false,
+            "would_be_void_under_section_178": false,
+            "would_increase_rent_or_rental_bond": false,
+            "would_require_any_form_of_security": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "would_have_effect_of_provider_contra_se_31bbbaec": false,
+            "would_be_void_under_section_178": false,
+            "would_increase_rent_or_rental_bond": true,
+            "would_require_any_form_of_security": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "would_have_effect_of_provider_contra_se_31bbbaec": false,
+            "would_be_void_under_section_178": false,
+            "would_increase_rent_or_rental_bond": true,
+            "would_require_any_form_of_security": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "would_have_effect_of_provider_contra_se_31bbbaec": false,
+            "would_be_void_under_section_178": true,
+            "would_increase_rent_or_rental_bond": false,
+            "would_require_any_form_of_security": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "would_have_effect_of_provider_contra_se_31bbbaec": false,
+            "would_be_void_under_section_178": true,
+            "would_increase_rent_or_rental_bond": false,
+            "would_require_any_form_of_security": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "would_have_effect_of_provider_contra_se_31bbbaec": false,
+            "would_be_void_under_section_178": true,
+            "would_increase_rent_or_rental_bond": true,
+            "would_require_any_form_of_security": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "would_have_effect_of_provider_contra_se_31bbbaec": false,
+            "would_be_void_under_section_178": true,
+            "would_increase_rent_or_rental_bond": true,
+            "would_require_any_form_of_security": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "would_have_effect_of_provider_contra_se_31bbbaec": true,
+            "would_be_void_under_section_178": false,
+            "would_increase_rent_or_rental_bond": false,
+            "would_require_any_form_of_security": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "256G",
+      "status": "unreviewed",
+      "assumptions": "An authorisation already exists. Retirement concerns a working dog; a new agreement must retain the room.",
+      "assignments": 14,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "findings": {
+            "new_rooming_agreement": false,
+            "resident_continues_occupying_room": false,
+            "provider_change": true,
+            "dog_retirement": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "new_rooming_agreement": false,
+            "resident_continues_occupying_room": true,
+            "provider_change": true,
+            "dog_retirement": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "new_rooming_agreement": true,
+            "resident_continues_occupying_room": false,
+            "provider_change": false,
+            "dog_retirement": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "new_rooming_agreement": true,
+            "resident_continues_occupying_room": false,
+            "provider_change": false,
+            "dog_retirement": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "new_rooming_agreement": true,
+            "resident_continues_occupying_room": false,
+            "provider_change": true,
+            "dog_retirement": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    }
+  ]
+}

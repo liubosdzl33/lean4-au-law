@@ -241,3 +241,5 @@ import LeanAuLaw.Queensland.RoomingObligationsAndFixtures
 import LeanAuLaw.Queensland.RoomingPetsAndTribunalOrders
 
 import LeanAuLaw.Queensland.RoomEntryRules
+
+import LeanAuLaw.Queensland.RoomingHouseRules

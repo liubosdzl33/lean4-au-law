@@ -3608,3 +3608,13 @@ meets the original rules alone. Lean proves that the two screens can differ
 on that scenario. This is a question for legal review, not a finding that the
 Act is inconsistent. Section 264(4) is separately modelled for contravention
 and interference orders.
+
+## Queensland rooming house rules
+
+The [house-rule model](../LeanAuLaw/Queensland/RoomingHouseRules.lean)
+checks selected rules in sections 266–276A. Lean proves the whole-person
+objection threshold, notice boundaries, required remedies for unreasonable
+existing rules and the rent-notice exception to retaliation. The
+[local draft comparisons](qld_house_rules_comparisons.json) record differences
+under stated assumptions. A difference in a draft is not evidence of a
+contradiction in the Act.

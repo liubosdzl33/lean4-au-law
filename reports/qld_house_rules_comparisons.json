@@ -1,0 +1,335 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "e58723c748a11b93c43b78739762755504aa7aa17dcd06da10be8be005eb8130",
+  "lean_sha256": "333f02a64cdc7fda826297bfd0acfc6b19b754c961a13738987fcb6a30dc9932",
+  "usage": {
+    "attempts": 20,
+    "missing_usage": 0,
+    "prompt_tokens": 13970,
+    "generated_tokens": 3701,
+    "model_elapsed_ms": 49654.46
+  },
+  "comparisons": [
+    {
+      "section": "266",
+      "status": "unreviewed",
+      "assumptions": "Provider rules are effective under the Part. Either source of rules suffices.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "prescribed_rules_apply": false,
+            "provider_rules_made": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "prescribed_rules_apply": true,
+            "provider_rules_made": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "267",
+      "status": "unreviewed",
+      "assumptions": "The second flag means the rule applies to these premises after any stated exclusions.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "regulation_exists": true,
+            "rule_applies_unless_excluded": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "regulation_exists": true,
+            "rule_applies_unless_excluded": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "268",
+      "status": "unreviewed",
+      "assumptions": "The topic is permitted and residents are present.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "269",
+      "status": "unreviewed",
+      "assumptions": "Any one of the four changes is within the definition.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "new_house_rule_made": false,
+            "existing_house_rule_amended": false,
+            "existing_house_rule_revoked": false,
+            "existing_house_rule_replaced": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "new_house_rule_made": false,
+            "existing_house_rule_amended": false,
+            "existing_house_rule_revoked": true,
+            "existing_house_rule_replaced": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "new_house_rule_made": false,
+            "existing_house_rule_amended": false,
+            "existing_house_rule_revoked": true,
+            "existing_house_rule_replaced": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "new_house_rule_made": false,
+            "existing_house_rule_amended": true,
+            "existing_house_rule_revoked": false,
+            "existing_house_rule_replaced": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "new_house_rule_made": false,
+            "existing_house_rule_amended": true,
+            "existing_house_rule_revoked": false,
+            "existing_house_rule_replaced": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "new_house_rule_made": false,
+            "existing_house_rule_amended": true,
+            "existing_house_rule_revoked": true,
+            "existing_house_rule_replaced": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "new_house_rule_made": false,
+            "existing_house_rule_amended": true,
+            "existing_house_rule_revoked": true,
+            "existing_house_rule_replaced": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "new_house_rule_made": true,
+            "existing_house_rule_amended": false,
+            "existing_house_rule_revoked": false,
+            "existing_house_rule_replaced": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "270",
+      "status": "unreviewed",
+      "assumptions": "The resident was already resident. This compares timing alone, excluding the new-resident exception.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "271",
+      "status": "unreviewed",
+      "assumptions": "Written notice is given to every resident previously notified under section 270.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "272",
+      "status": "unreviewed",
+      "assumptions": "Objections are valid, distinct and received before commencement; ten residents are assumed.",
+      "assignments": 3,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "273",
+      "status": "unreviewed",
+      "assumptions": "The change was blocked under section 272. The application day is after the proposed day.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "274",
+      "status": "unreviewed",
+      "assumptions": "An amendment is one the tribunal considers appropriate. Compare the unreasonable-decision remedy.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "275",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "276",
+      "status": "unreviewed",
+      "assumptions": "The display is a copy of the rules and is in the rental premises.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "276A",
+      "status": "unreviewed",
+      "assumptions": "Qualifying protected matters precede the action; breach notices are outside the rent exception. Reasonable belief and the one-month deadline are satisfied. Other actions are excluded.",
+      "assignments": 256,
+      "differences": 132,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_to_remedy_breach_given": false,
+            "request_for_repairs_made": false,
+            "application_to_tribunal_made": false,
+            "provider_knows_complaint_made": false,
+            "tribunal_order_in_force": false,
+            "provider_gives_notice_to_remedy_breach": true,
+            "provider_increases_rent": true,
+            "provider_takes_action_to_end_agreement": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach_given": false,
+            "request_for_repairs_made": false,
+            "application_to_tribunal_made": false,
+            "provider_knows_complaint_made": false,
+            "tribunal_order_in_force": true,
+            "provider_gives_notice_to_remedy_breach": false,
+            "provider_increases_rent": false,
+            "provider_takes_action_to_end_agreement": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach_given": false,
+            "request_for_repairs_made": false,
+            "application_to_tribunal_made": false,
+            "provider_knows_complaint_made": false,
+            "tribunal_order_in_force": true,
+            "provider_gives_notice_to_remedy_breach": false,
+            "provider_increases_rent": true,
+            "provider_takes_action_to_end_agreement": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach_given": false,
+            "request_for_repairs_made": false,
+            "application_to_tribunal_made": false,
+            "provider_knows_complaint_made": false,
+            "tribunal_order_in_force": true,
+            "provider_gives_notice_to_remedy_breach": false,
+            "provider_increases_rent": true,
+            "provider_takes_action_to_end_agreement": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach_given": false,
+            "request_for_repairs_made": false,
+            "application_to_tribunal_made": false,
+            "provider_knows_complaint_made": false,
+            "tribunal_order_in_force": true,
+            "provider_gives_notice_to_remedy_breach": true,
+            "provider_increases_rent": false,
+            "provider_takes_action_to_end_agreement": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach_given": false,
+            "request_for_repairs_made": false,
+            "application_to_tribunal_made": false,
+            "provider_knows_complaint_made": false,
+            "tribunal_order_in_force": true,
+            "provider_gives_notice_to_remedy_breach": true,
+            "provider_increases_rent": false,
+            "provider_takes_action_to_end_agreement": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach_given": false,
+            "request_for_repairs_made": false,
+            "application_to_tribunal_made": false,
+            "provider_knows_complaint_made": false,
+            "tribunal_order_in_force": true,
+            "provider_gives_notice_to_remedy_breach": true,
+            "provider_increases_rent": true,
+            "provider_takes_action_to_end_agreement": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach_given": false,
+            "request_for_repairs_made": false,
+            "application_to_tribunal_made": false,
+            "provider_knows_complaint_made": true,
+            "tribunal_order_in_force": false,
+            "provider_gives_notice_to_remedy_breach": false,
+            "provider_increases_rent": false,
+            "provider_takes_action_to_end_agreement": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ]
+}

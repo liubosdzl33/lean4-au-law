@@ -272,6 +272,21 @@ ROOM_ENTRY_JOBS = {
     "265": "When is entry to the resident's room unlawful?",
 }
 
+ROOMING_HOUSE_RULE_JOBS = {
+    "266": "Which house rules are in force for rental premises?",
+    "267": "When does a prescribed rule apply to rental premises?",
+    "268": "When does a provider's house rule have effect?",
+    "269": "What constitutes a rule change?",
+    "270": "When must a provider give notice of a proposed rule change?",
+    "271": "When may a provider withdraw a proposed rule change?",
+    "272": "When does a proposed rule change fail to take effect after objections?",
+    "273": "When may a provider apply for an order declaring a proposed change reasonable?",
+    "274": "When must the tribunal amend or void an unreasonable existing rule?",
+    "275": "When may a provider enter a rooming accommodation agreement?",
+    "276": "When does the display of house rules comply?",
+    "276A": "When may a resident apply to set aside retaliatory action?",
+}
+
 def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict | None, dict]:
     """Repair only an invalid generated identifier and retain its original value."""
     metadata = {}
@@ -321,6 +336,7 @@ def main() -> None:
     batch.add_argument("--relocation", action="store_true", help="use the moveable dwelling relocation batch")
     batch.add_argument("--park-rules", action="store_true", help="use the park-rule proposal batch")
     batch.add_argument("--transfers", action="store_true", help="use the transfer and subletting batch")
+    batch.add_argument("--house-rules", action="store_true", help="use rooming house rules and retaliation")
     batch.add_argument("--room-entry", action="store_true", help="use room-entry rules")
     batch.add_argument("--rooming-pets", action="store_true", help="use fixture orders and rooming pets")
     batch.add_argument("--rooming-obligations", action="store_true", help="use rooming obligations and fixtures")
@@ -337,9 +353,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.room_entry or args.rooming_pets or args.rooming_obligations or args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers or args.replacement) and args.source != "tenancies":
+    if (args.house_rules or args.room_entry or args.rooming_pets or args.rooming_obligations or args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers or args.replacement) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.room_entry, ROOM_ENTRY_JOBS, "_room_entry"), (args.rooming_pets, ROOMING_PET_JOBS, "_rooming_pets"), (args.rooming_obligations, ROOMING_OBLIGATIONS_JOBS, "_rooming_obligations"), (args.replacement, REPLACEMENT_JOBS, "_replacement"), (args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.house_rules, ROOMING_HOUSE_RULE_JOBS, "_house_rules"), (args.room_entry, ROOM_ENTRY_JOBS, "_room_entry"), (args.rooming_pets, ROOMING_PET_JOBS, "_rooming_pets"), (args.rooming_obligations, ROOMING_OBLIGATIONS_JOBS, "_rooming_obligations"), (args.replacement, REPLACEMENT_JOBS, "_replacement"), (args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],
@@ -406,6 +422,9 @@ def main() -> None:
             feedback = (f"Previous validation failed: {last_error}. Use short distinct lowercase "
                         "snake_case inputs that each affect the result. Select supplied "
                         "line IDs for evidence.") if existing else ""
+            if existing and section == "270" and args.source == "tenancies" and args.house_rules:
+                feedback += (" Focus on one narrow condition, such as whether the notice states "
+                             "how to object. Declare only the inputs used by that condition.")
             for _ in range(3):
                 try:
                     candidate, usage = request_candidate(args.model, source,

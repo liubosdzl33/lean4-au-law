@@ -275,6 +275,23 @@ _rooming["pairs"].extend(zip(
 ))
 
 
+# Rooming house rules and retaliation.
+_rooming["headings"].update({
+    "267": "Prescribed rules", "268": "Rules made by the provider",
+    "269": "Meaning of rule change", "270": "Notice of proposed rule change",
+    "271": "Withdrawal of proposed rule change", "272": "Objection to proposed rule change",
+    "273": "Application to tribunal about proposed rule change",
+    "274": "Application to tribunal by resident about existing rule",
+    "275": "Proposed resident to be given a copy of house rules",
+    "276": "Display of house rules", "276A": "Retaliatory action taken against resident",
+    "277": "Ending of residential tenancy agreements",
+})
+_rooming["pairs"].extend(zip(
+    ["266", "267", "268", "269", "270", "271", "272", "273", "274", "275", "276", "276A"],
+    ["267", "268", "269", "270", "271", "272", "273", "274", "275", "276", "276A", "277"],
+))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])

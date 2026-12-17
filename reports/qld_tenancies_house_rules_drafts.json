@@ -1,0 +1,1343 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "266": "Which house rules are in force for rental premises?",
+      "267": "When does a prescribed rule apply to rental premises?",
+      "268": "When does a provider's house rule have effect?",
+      "269": "What constitutes a rule change?",
+      "270": "When must a provider give notice of a proposed rule change?",
+      "271": "When may a provider withdraw a proposed rule change?",
+      "272": "When does a proposed rule change fail to take effect after objections?",
+      "273": "When may a provider apply for an order declaring a proposed change reasonable?",
+      "274": "When must the tribunal amend or void an unreasonable existing rule?",
+      "275": "When may a provider enter a rooming accommodation agreement?",
+      "276": "When does the display of house rules comply?",
+      "276A": "When may a resident apply to set aside retaliatory action?"
+    }
+  },
+  "drafts": {
+    "266": {
+      "binding": {
+        "section": "266",
+        "text_sha256": "476af56d41c0aaa8d25f8b867e710853b4e4e8656e2982178cf4b2c4116e0e24"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1606.41,
+            "prompt_sha256": "e7d0de16e85aeda11b65f75bea0fe9d6269e699e4ee60b3ed55e37f2963d6107",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 363,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 142,
+            "load_duration_ns": 134202491
+          }
+        }
+      ],
+      "candidate": {
+        "name": "rules_in_force",
+        "meaning": "true means the house rules are in effect for the rental premises",
+        "inputs": [
+          "prescribed_rules_apply",
+          "provider_rules_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "prescribed_rules_apply",
+              "value": true
+            },
+            {
+              "input": "provider_rules_made",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "prescribed_rules_apply",
+              "value": true
+            },
+            {
+              "input": "provider_rules_made",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L7",
+        "limitations": [
+          "the specific content of the rules is not modeled",
+          "the conditions under which rules are prescribed or made are not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "prescribed_rules_apply"
+              },
+              {
+                "var": "provider_rules_made"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "prescribed_rules_apply"
+              },
+              {
+                "var": "provider_rules_made"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 205,
+        "end": 381,
+        "sha256": "d6efb236f237ce80c19143b1fa877d352b8e8e1926a1842c8922bd041dd4daae",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_rules_in_force (arg_prescribed_rules_apply arg_provider_rules_made : Bool) : Bool :=\n  ((arg_prescribed_rules_apply && arg_provider_rules_made) || (arg_prescribed_rules_apply && arg_provider_rules_made))\ntheorem candidate_rules_in_force_has_true_case : candidate_rules_in_force true true = true := by decide\ntheorem candidate_rules_in_force_has_false_case : candidate_rules_in_force false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "267": {
+      "binding": {
+        "section": "267",
+        "text_sha256": "02e9f9618fd47b16a7f2c7b6a8b5358b44a7ee6aad1448739914a8594bee5ca6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1976.1,
+            "prompt_sha256": "f1572554010fe76ac8c0a1f1f6dae98e1ac81a860c1b7c80e69dd647f8e5a493",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 556,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 131466160
+          }
+        }
+      ],
+      "candidate": {
+        "name": "rule_applies",
+        "meaning": "true means the prescribed rule is in effect for the rental premises",
+        "inputs": [
+          "regulation_exists",
+          "rule_applies_unless_excluded"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "regulation_exists",
+              "value": true
+            },
+            {
+              "input": "rule_applies_unless_excluded",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L3, L9, L19",
+        "limitations": [
+          "the specific content of the prescribed rule is not modeled",
+          "the nature of the 'particular circumstance' is not modeled",
+          "the interaction with other house rules is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "regulation_exists"
+          },
+          {
+            "not": {
+              "var": "rule_applies_unless_excluded"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 101,
+        "end": 1330,
+        "sha256": "edea539071b968aa14a27bafabff593d5111dc88c01a8fbb25948c90129f771d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L9",
+          "L19"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_rule_applies (arg_regulation_exists arg_rule_applies_unless_excluded : Bool) : Bool :=\n  (arg_regulation_exists && (!arg_rule_applies_unless_excluded))\ntheorem candidate_rule_applies_has_true_case : candidate_rule_applies true false = true := by decide\ntheorem candidate_rule_applies_has_false_case : candidate_rule_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "268": {
+      "binding": {
+        "section": "268",
+        "text_sha256": "5cfafee7c2223d40a66b6a70a36e664796580ff405747cd5f29f854879a6f418"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3583.23,
+            "prompt_sha256": "3f578b8d6fdcedbacda9f48d42cd86ddad25890764b1145a41cc0bcdcdbc97d3",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 693,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 241,
+            "load_duration_ns": 128769246
+          }
+        }
+      ],
+      "candidate": {
+        "name": "rule_has_effect",
+        "meaning": "true means the rule is consistent with prescribed rules and the provider’s obligations and the resident’s rights under this Act, and the rule is made under division 2",
+        "inputs": [
+          "consistent_with_prescribed_rules",
+          "consistent_with_obligations_and_rights",
+          "made_under_division_2"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consistent_with_prescribed_rules",
+              "value": true
+            },
+            {
+              "input": "consistent_with_obligations_and_rights",
+              "value": true
+            },
+            {
+              "input": "made_under_division_2",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L14, L15, L16, L17, L18",
+        "limitations": [
+          "does not model the specific content of prescribed rules",
+          "does not model the specific content of provider’s obligations and resident’s rights",
+          "does not model what constitutes 'division 2'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consistent_with_prescribed_rules"
+          },
+          {
+            "var": "consistent_with_obligations_and_rights"
+          },
+          {
+            "var": "made_under_division_2"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 525,
+        "end": 930,
+        "sha256": "5f83042f18683a73f1a9bde8ef49fe0d3d57edb64368c0cd0b072310bb540ef7",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L14",
+          "L15",
+          "L16",
+          "L17",
+          "L18"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_rule_has_effect (arg_consistent_with_prescribed_rules arg_consistent_with_obligations_and_rights arg_made_under_division_2 : Bool) : Bool :=\n  (arg_consistent_with_prescribed_rules && arg_consistent_with_obligations_and_rights && arg_made_under_division_2)\ntheorem candidate_rule_has_effect_has_true_case : candidate_rule_has_effect true true true = true := by decide\ntheorem candidate_rule_has_effect_has_false_case : candidate_rule_has_effect false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "269": {
+      "binding": {
+        "section": "269",
+        "text_sha256": "275fc1afce51e49cdc13d2b5fc7f2fa21ff70fce33de40af7ac1c8e98b692413"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2726.36,
+            "prompt_sha256": "878c89f9e0925c7912f3899d503a9b66d9a2afcb76d78f1d81d441bc30acbaa7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 340,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 131010090
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_rule_change",
+        "meaning": "A rule change occurs if a new house rule is made or an existing house rule is amended, revoked, or replaced.",
+        "inputs": [
+          "new_house_rule_made",
+          "existing_house_rule_amended",
+          "existing_house_rule_revoked",
+          "existing_house_rule_replaced"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "new_house_rule_made",
+              "value": true
+            },
+            {
+              "input": "existing_house_rule_amended",
+              "value": true
+            },
+            {
+              "input": "existing_house_rule_revoked",
+              "value": true
+            },
+            {
+              "input": "existing_house_rule_replaced",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L4, L5, L6",
+        "limitations": [
+          "Does not model the legal context or intent behind the rule change.",
+          "Does not model the process or authority for making a rule change.",
+          "Does not model the effect or consequences of a rule change."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "new_house_rule_made"
+          },
+          {
+            "var": "existing_house_rule_amended"
+          },
+          {
+            "var": "existing_house_rule_revoked"
+          },
+          {
+            "var": "existing_house_rule_replaced"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 336,
+        "sha256": "275fc1afce51e49cdc13d2b5fc7f2fa21ff70fce33de40af7ac1c8e98b692413",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_rule_change (arg_new_house_rule_made arg_existing_house_rule_amended arg_existing_house_rule_revoked arg_existing_house_rule_replaced : Bool) : Bool :=\n  (arg_new_house_rule_made && arg_existing_house_rule_amended && arg_existing_house_rule_revoked && arg_existing_house_rule_replaced)\ntheorem candidate_is_rule_change_has_true_case : candidate_is_rule_change true true true true = true := by decide\ntheorem candidate_is_rule_change_has_false_case : candidate_is_rule_change false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "270": {
+      "binding": {
+        "section": "270",
+        "text_sha256": "e2da28964e8aa6913f277eb981610bfda676984e8e5348853bf68176478cf893"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3067.71,
+            "prompt_sha256": "ac7350560aa83efa3ba1ad228d274574ba2b8e6577ac852aef5699efbe81190d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 567,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 128667750
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident the required written notice as described in the subsection",
+            "inputs": [
+              "proposed_change_set_out",
+              "proposed_commencement_day_stated",
+              "objection_possible_stated",
+              "objection_method_stated",
+              "notice_given_before_7_days",
+              "notice_given_at_entry_for_new_resident"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given_before_7_days",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_at_entry_for_new_resident",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L12, L14",
+            "limitations": [
+              "the specific content of the notice is not modeled",
+              "the timing of the notice is conditional on the proposed commencement day",
+              "the obligation to give notice is not modeled as a gate but as a procedural requirement"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['objection_method_stated', 'objection_possible_stated', 'proposed_change_set_out', 'proposed_commencement_day_stated']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2028.13,
+            "prompt_sha256": "606dce8637bccc51c9d62cfd9d18dcf20cded19d9c01cbccae12490016eaed56",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 831,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 127487055
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident the required written notice as described in the subsection",
+            "inputs": [
+              "proposed_change_set_out",
+              "proposed_commencement_day_stated",
+              "objection_possible_stated",
+              "objection_method_stated",
+              "notice_given_before_7_days",
+              "notice_given_at_entry_for_new_resident"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given_before_7_days",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_at_entry_for_new_resident",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L12, L14",
+            "limitations": [
+              "the specific content of the notice is not modeled",
+              "the timing of the notice is conditional on the proposed commencement day",
+              "the obligation to give notice is not modeled as a gate but as a procedural requirement"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['objection_method_stated', 'objection_possible_stated', 'proposed_change_set_out', 'proposed_commencement_day_stated']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3259.28,
+            "prompt_sha256": "606dce8637bccc51c9d62cfd9d18dcf20cded19d9c01cbccae12490016eaed56",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 831,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 131671113
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident the required written notice as described in the subsection",
+            "inputs": [
+              "proposed_change_set_out",
+              "proposed_commencement_day_stated",
+              "objection_possible_stated",
+              "objection_method_stated",
+              "notice_given_before_7_days",
+              "notice_given_at_entry_for_new_resident"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given_before_7_days",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_at_entry_for_new_resident",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L12, L14",
+            "limitations": [
+              "the specific content of the notice is not modeled",
+              "the timing of the notice is conditional on the proposed commencement day",
+              "the obligation to give notice is not modeled as a gate but as a procedural requirement"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['objection_method_stated', 'objection_possible_stated', 'proposed_change_set_out', 'proposed_commencement_day_stated']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2222.76,
+            "prompt_sha256": "522ea7c6037f05daa2877d49443058a762c613ba075569ea66c6cac0a509cb89",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 855,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 125764333
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident the required written notice as described in the subsection",
+            "inputs": [
+              "proposed_change_set_out",
+              "proposed_commencement_day_stated",
+              "objection_possible_stated",
+              "objection_method_stated",
+              "notice_given_before_7_days",
+              "notice_given_at_entry_for_new_resident"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given_before_7_days",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_at_entry_for_new_resident",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12",
+            "limitations": [
+              "the specific content of the notice is not modeled",
+              "the timing of the notice is conditional on the proposed commencement day",
+              "the obligation to give notice is not modeled as a gate but as a procedural requirement"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['objection_method_stated', 'objection_possible_stated', 'proposed_change_set_out', 'proposed_commencement_day_stated']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3379.89,
+            "prompt_sha256": "e875e4bae1277b6a67e1e7192a159bb662517e2f766f4c571bd20a72b204a296",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 831,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 128559684
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident the required written notice as described in the subsection",
+            "inputs": [
+              "proposed_change_set_out",
+              "proposed_commencement_day_stated",
+              "objection_possible_stated",
+              "objection_method_stated",
+              "notice_given_before_7_days",
+              "notice_given_at_entry_for_new_resident"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given_before_7_days",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_at_entry_for_new_resident",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12",
+            "limitations": [
+              "the specific content of the notice is not modeled",
+              "the timing of the notice is conditional on the proposed commencement day",
+              "the obligation to give notice is not modeled as a gate but as a procedural requirement"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['objection_method_stated', 'objection_possible_stated', 'proposed_change_set_out', 'proposed_commencement_day_stated']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2703.75,
+            "prompt_sha256": "e875e4bae1277b6a67e1e7192a159bb662517e2f766f4c571bd20a72b204a296",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 831,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 127303227
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the provider has given the resident the required written notice as described in the subsection",
+            "inputs": [
+              "proposed_change_set_out",
+              "proposed_commencement_day_stated",
+              "objection_possible_stated",
+              "objection_method_stated",
+              "notice_given_before_7_days",
+              "notice_given_at_entry_for_new_resident"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given_before_7_days",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_at_entry_for_new_resident",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12",
+            "limitations": [
+              "the specific content of the notice is not modeled",
+              "the timing of the notice is conditional on the proposed commencement day",
+              "the obligation to give notice is not modeled as a gate but as a procedural requirement"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['objection_method_stated', 'objection_possible_stated', 'proposed_change_set_out', 'proposed_commencement_day_stated']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1180.99,
+            "prompt_sha256": "30b4f7d4b63e3d1637e60b19ad466f863f230052965e6ee8d6d908d5a052ef9e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 880,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 97,
+            "load_duration_ns": 129464808
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given_before_7_days",
+        "meaning": "true means the notice was given at least 7 days before the proposed commencement day",
+        "inputs": [
+          "notice_given_before_7_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given_before_7_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "the timing is conditional on the proposed commencement day",
+          "the notice content is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "notice_given_before_7_days"
+      },
+      "evidence": {
+        "start": 568,
+        "end": 642,
+        "sha256": "925c8f2407fb4f3e27395ceb043a2e4ccecb7ef24cbd8acbcf1f840a6409ec1e",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given_before_7_days (arg_notice_given_before_7_days : Bool) : Bool :=\n  arg_notice_given_before_7_days\ntheorem candidate_notice_given_before_7_days_has_true_case : candidate_notice_given_before_7_days true = true := by decide\ntheorem candidate_notice_given_before_7_days_has_false_case : candidate_notice_given_before_7_days false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "271": {
+      "binding": {
+        "section": "271",
+        "text_sha256": "caa1f4f576fa40ceb2acb99bc92c5bd3bde58d8baf5fd0b7dbbd36ebc48b3479"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2585.55,
+            "prompt_sha256": "838b4399795ec1c34a3075055a4caeedbd6896c7bc01bbd24e79d2fc4311eefe",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 332,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 127981365
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_withdraw_proposed_change",
+        "meaning": "true means the provider has decided not to proceed with a proposed rule change and has given written notice to each resident to whom a notice under section 270 has been given.",
+        "inputs": [
+          "decided_not_to_proceed",
+          "given_written_notice_to_residents"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "decided_not_to_proceed",
+              "value": true
+            },
+            {
+              "input": "given_written_notice_to_residents",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "decided_not_to_proceed",
+              "value": true
+            },
+            {
+              "input": "given_written_notice_to_residents",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L5",
+        "limitations": [
+          "the condition of having given written notice is dependent on having been required to give notice under section 270",
+          "the act of deciding not to proceed is not explicitly defined in the subsection"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "decided_not_to_proceed"
+              },
+              {
+                "var": "given_written_notice_to_residents"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "decided_not_to_proceed"
+              },
+              {
+                "var": "given_written_notice_to_residents"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 44,
+        "end": 306,
+        "sha256": "916befa81c98b1962733cd74d7a1d0443de8be25d85fb18b47ed4b070ef97ebf",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_withdraw_proposed_change (arg_decided_not_to_proceed arg_given_written_notice_to_residents : Bool) : Bool :=\n  ((arg_decided_not_to_proceed && arg_given_written_notice_to_residents) || (arg_decided_not_to_proceed && arg_given_written_notice_to_residents))\ntheorem candidate_may_withdraw_proposed_change_has_true_case : candidate_may_withdraw_proposed_change true true = true := by decide\ntheorem candidate_may_withdraw_proposed_change_has_false_case : candidate_may_withdraw_proposed_change false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "272": {
+      "binding": {
+        "section": "272",
+        "text_sha256": "bb7b2dd5db57026f44c931558c434011be00d6204bf3138a41f63844971b1bff"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1901.67,
+            "prompt_sha256": "e48575aebd44f6b5927cf72c81895482ae9ba0347793c5421d62cf09fa91765d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 771,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 132451561
+          }
+        }
+      ],
+      "candidate": {
+        "name": "proposed_rule_change_fails_to_take_effect",
+        "meaning": "true means the proposed rule change does not take effect",
+        "inputs": [
+          "objection_received",
+          "prescribed_number_met"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "objection_received",
+              "value": true
+            },
+            {
+              "input": "prescribed_number_met",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L16, L19",
+        "limitations": [
+          "does not model the exact calculation of prescribed number",
+          "does not model the definition of 'unreasonable' in L3",
+          "does not model the timing of objection submission"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "objection_received"
+          },
+          {
+            "var": "prescribed_number_met"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 872,
+        "end": 1099,
+        "sha256": "1271fb4daf941c5aa48dfbfeb421ac038aedd3c5f1c0c5b0906d20a70c348200",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L16",
+          "L19"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_proposed_rule_change_fails_to_take_effect (arg_objection_received arg_prescribed_number_met : Bool) : Bool :=\n  (arg_objection_received && arg_prescribed_number_met)\ntheorem candidate_proposed_rule_change_fails_to_take_effect_has_true_case : candidate_proposed_rule_change_fails_to_take_effect true true = true := by decide\ntheorem candidate_proposed_rule_change_fails_to_take_effect_has_false_case : candidate_proposed_rule_change_fails_to_take_effect false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "273": {
+      "binding": {
+        "section": "273",
+        "text_sha256": "acfd71cf02e526cbc5d155d631c4c35893d1fdd28b61f2ba50409548f17081be"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2026.09,
+            "prompt_sha256": "5aadc1ad7cb70f611f4129c4e52d7366ace39ca4ce7474a23ba86856dcc660e8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 758,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 128642590
+          },
+          "candidate": {
+            "name": "can_apply_for_order",
+            "meaning": "true means the provider may apply to a tribunal for an order declaring the proposed change to be reasonable",
+            "inputs": [
+              "proposed_change_does_not_take_effect"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "proposed_change_does_not_take_effect",
+                  "value": true
+                },
+                {
+                  "input": "within_7_days",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "proposed_change_does_not_take_effect",
+                  "value": true
+                },
+                {
+                  "input": "within_7_days",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L4",
+            "limitations": [
+              "the application must be accompanied by objections given under section 272",
+              "the application must state particulars of why the change is considered reasonable"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2502.76,
+            "prompt_sha256": "b436ec6e9f0b7a1363a2fd6e3ed5eb453e055c83082ef281b7a081e30c18570d",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 965,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 132903810
+          },
+          "candidate": {
+            "name": "can_apply_for_order",
+            "meaning": "true means the provider may apply to a tribunal for an order declaring the proposed change to be reasonable",
+            "inputs": [
+              "proposed_change_does_not_take_effect",
+              "within_7_days"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "proposed_change_does_not_take_effect",
+                  "value": true
+                },
+                {
+                  "input": "within_7_deas",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L4",
+            "limitations": [
+              "the application must be accompanied by objections given under section 272",
+              "the application must state particulars of why the change is considered reasonable",
+              "the application must be accompanied by a copy of each objection to the proposed change given under section 272",
+              "the application must state particulars of why the provider considers the proposed change to be reasonable"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1557.93,
+            "prompt_sha256": "c36127deca81b8647b56d0d3557c9f4997045fc45a3fb533f00aaa79df0a974e",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 983,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 120,
+            "load_duration_ns": 132073159
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_for_order",
+        "meaning": "true means the provider may apply to a tribunal for an order declaring the proposed change to be reasonable",
+        "inputs": [
+          "proposed_change_does_not_take_effect",
+          "within_7_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "proposed_change_does_not_take_effect",
+              "value": true
+            },
+            {
+              "input": "within_7_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4",
+        "limitations": [
+          "application_must_include_objections",
+          "application_must_state_particulars"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "proposed_change_does_not_take_effect"
+          },
+          {
+            "var": "within_7_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 62,
+        "end": 255,
+        "sha256": "fa94d8eab110b0c79588274448e8f6af1e38b5d3ea3ac9c120b0f8dd3e6799fb",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_for_order (arg_proposed_change_does_not_take_effect arg_within_7_days : Bool) : Bool :=\n  (arg_proposed_change_does_not_take_effect && arg_within_7_days)\ntheorem candidate_can_apply_for_order_has_true_case : candidate_can_apply_for_order true true = true := by decide\ntheorem candidate_can_apply_for_order_has_false_case : candidate_can_apply_for_order false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "274": {
+      "binding": {
+        "section": "274",
+        "text_sha256": "f130a61e8ba489448d389ffb9fdc7db3c11eb4265ead37d8fd5d4a1bdceb1da9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2222.47,
+            "prompt_sha256": "911d1835e1eb2b420565e0d8b684eaf31d92d4357667d2667e75da6bce5434e4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 632,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 189,
+            "load_duration_ns": 142218715
+          }
+        }
+      ],
+      "candidate": {
+        "name": "rule_amended_or_void",
+        "meaning": "true means the tribunal has declared the rule to be unreasonable and has either voided it or amended it in a way it considers appropriate",
+        "inputs": [
+          "rule_declared_unreasonable",
+          "action_taken_amend_or_void"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rule_declared_unreasonable",
+              "value": true
+            },
+            {
+              "input": "action_taken_amend_or_void",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L15",
+        "limitations": [
+          "the views of other residents are considered but not explicitly modeled",
+          "the process of applying and the evidence required are not modeled",
+          "the timing of when the order takes effect is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rule_declared_unreasonable"
+          },
+          {
+            "var": "action_taken_amend_or_void"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 761,
+        "end": 913,
+        "sha256": "90106fd8450b6044014e0fb60cd5e0f00dca94420abfc2677d7c0f3cd5aa853d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_rule_amended_or_void (arg_rule_declared_unreasonable arg_action_taken_amend_or_void : Bool) : Bool :=\n  (arg_rule_declared_unreasonable && arg_action_taken_amend_or_void)\ntheorem candidate_rule_amended_or_void_has_true_case : candidate_rule_amended_or_void true true = true := by decide\ntheorem candidate_rule_amended_or_void_has_false_case : candidate_rule_amended_or_void false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "275": {
+      "binding": {
+        "section": "275",
+        "text_sha256": "e1b36db8a319bd8b8def2342c8b3aa1edf2987b6b1b4b22b500f05e39f35c8ae"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1630.66,
+            "prompt_sha256": "41a5eb7c130cddfc5299ecd473470dea8b8bbad7fa891e46961c514ebd186a10",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 440,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 133,
+            "load_duration_ns": 127568318
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_enter_agreement",
+        "meaning": "true means the provider may enter a rooming accommodation agreement",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6",
+        "limitations": [
+          "the condition does not account for exceptions or alternative compliance methods",
+          "does not model the legal obligation of the provider to give notice",
+          "does not model the penalty provisions or enforcement mechanisms"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 274,
+        "end": 395,
+        "sha256": "9a18bf8cf7f1a6d06895c927c1541d3b81730313ca197426c073904e2cd2f02c",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_enter_agreement (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_can_enter_agreement_has_true_case : candidate_can_enter_agreement true = true := by decide\ntheorem candidate_can_enter_agreement_has_false_case : candidate_can_enter_agreement false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "276": {
+      "binding": {
+        "section": "276",
+        "text_sha256": "e9807cb162d99d1b234330d139f3a39c01411978dd85bb5f7bdfbff3806365bd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1964.38,
+            "prompt_sha256": "ae954f7e1f6a7787f3f8988e6833711b150d5550d20c7022b1ce7efc0a7eeeb0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 354,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 129742912
+          }
+        }
+      ],
+      "candidate": {
+        "name": "display_of_house_rules_complies",
+        "meaning": "true means the house rules are displayed at all times at a place in the rental premises where it is likely to be seen by the residents",
+        "inputs": [
+          "displayed_at_all_times",
+          "displayed_at_likely_seen_place"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "displayed_at_all_times",
+              "value": true
+            },
+            {
+              "input": "displayed_at_likely_seen_place",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4",
+        "limitations": [
+          "does not model the definition of 'rental premises'",
+          "does not model the definition of 'provider'",
+          "does not model the requirement to display a copy",
+          "does not model the penalty provision"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "displayed_at_all_times"
+          },
+          {
+            "var": "displayed_at_likely_seen_place"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 107,
+        "end": 267,
+        "sha256": "b46f6fe1af4845df4aac6a27fa66c3f2cc1bad09016f972e8c2b4f22d7b39253",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_display_of_house_rules_complies (arg_displayed_at_all_times arg_displayed_at_likely_seen_place : Bool) : Bool :=\n  (arg_displayed_at_all_times && arg_displayed_at_likely_seen_place)\ntheorem candidate_display_of_house_rules_complies_has_true_case : candidate_display_of_house_rules_complies true true = true := by decide\ntheorem candidate_display_of_house_rules_complies_has_false_case : candidate_display_of_house_rules_complies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "276A": {
+      "binding": {
+        "section": "276A",
+        "text_sha256": "211149e31cfca634e4c7b8479fae101b7e04b56210afa5e19ae19a3b9a3c1ee6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5528.34,
+            "prompt_sha256": "83dc37208a8d45721807fcb6f61e7f4f67bc811734c4819adb8d45503751caa9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1157,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 382,
+            "load_duration_ns": 133331815
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_to_set_aside_retaliatory_action",
+        "meaning": "true means the resident reasonably believes the provider's action was taken to intimidate or punish the resident for a matter mentioned in subsection (1)(a)",
+        "inputs": [
+          "notice_to_remedy_breach_given",
+          "request_for_repairs_made",
+          "application_to_tribunal_made",
+          "provider_knows_complaint_made",
+          "tribunal_order_in_force",
+          "provider_gives_notice_to_remedy_breach",
+          "provider_increases_rent",
+          "provider_takes_action_to_end_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_remedy_breach_given",
+              "value": true
+            },
+            {
+              "input": "request_for_repairs_made",
+              "value": true
+            },
+            {
+              "input": "application_to_tribunal_made",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "provider_knows_complaint_made",
+              "value": true
+            },
+            {
+              "input": "tribunal_order_in_force",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "provider_gives_notice_to_remedy_breach",
+              "value": true
+            },
+            {
+              "input": "provider_increases_rent",
+              "value": true
+            },
+            {
+              "input": "provider_takes_action_to_end_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L36, L37, L43, L44",
+        "limitations": [
+          "the belief must be reasonable",
+          "the application must be made within 1 month",
+          "the tribunal's satisfaction is required for the order",
+          "the matter must be one mentioned in subsection (1)(a)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_to_remedy_breach_given"
+              },
+              {
+                "var": "request_for_repairs_made"
+              },
+              {
+                "var": "application_to_tribunal_made"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "provider_knows_complaint_made"
+              },
+              {
+                "var": "tribunal_order_in_force"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "provider_gives_notice_to_remedy_breach"
+              },
+              {
+                "var": "provider_increases_rent"
+              },
+              {
+                "var": "provider_takes_action_to_end_agreement"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2377,
+        "end": 2964,
+        "sha256": "81203c278be752910303715ddc18436eb1ccca80f8a491100d6dcba5387079c0",
+        "truth_table_rows": 256,
+        "true_rows": 109,
+        "line_ids": [
+          "L36",
+          "L37",
+          "L43",
+          "L44"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_to_set_aside_retaliatory_action (arg_notice_to_remedy_breach_given arg_request_for_repairs_made arg_application_to_tribunal_made arg_provider_knows_complaint_made arg_tribunal_order_in_force arg_provider_gives_notice_to_remedy_breach arg_provider_increases_rent arg_provider_takes_action_to_end_agreement : Bool) : Bool :=\n  ((arg_notice_to_remedy_breach_given && arg_request_for_repairs_made && arg_application_to_tribunal_made) || (arg_provider_knows_complaint_made && arg_tribunal_order_in_force) || (arg_provider_gives_notice_to_remedy_breach && arg_provider_increases_rent && arg_provider_takes_action_to_end_agreement))\ntheorem candidate_may_apply_to_set_aside_retaliatory_action_has_true_case : candidate_may_apply_to_set_aside_retaliatory_action false false false false false true true true = true := by decide\ntheorem candidate_may_apply_to_set_aside_retaliatory_action_has_false_case : candidate_may_apply_to_set_aside_retaliatory_action false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -340,3 +340,28 @@ uses an ambiguous rent-payer input and is not compared. Qwen3 8B recorded
 of model-call time. The section 259A and 265 drafts differ on some assignments.
 Run `python3 -m tools.compare_queensland_room_entry --check --verify-lean`
 to reproduce the comparisons.
+
+## Rooming house rules and retaliation
+
+[RoomingHouseRules.lean](../LeanAuLaw/Queensland/RoomingHouseRules.lean)
+covers selected rules in sections 266–276A. It models permitted topics,
+consistency requirements, the no-residents exception, notice and withdrawal,
+objection thresholds, tribunal routes, publication and retaliation.
+The caller supplies reasonable-belief findings, valid distinct objections,
+applicable regulations and calendar boundaries.
+
+The objection threshold is the lesser of ten residents and half of all
+residents, counted in whole people. Tribunal discretion and the distinction
+between reasonable belief and likely retaliatory purpose remain explicit.
+
+Run `python3 tools/draft_queensland.py --source tenancies --house-rules`
+to generate missing local drafts. Use `--check` to verify stored drafts and
+source bindings. Run `python3 -m tools.compare_queensland_house_rules --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_house_rules_comparisons.json).
+
+The local run produced 12 checked candidates in 20 attempts, using 13,970
+prompt tokens, 3,701 generated tokens and 49.65 seconds of model-call time.
+Eleven candidates support restricted comparisons. Section 275's notice flag
+does not establish that a copy of the rules was given. Sections 266, 267,
+269 and 276A differ on some tested assignments. The section 276A comparison
+assumes reasonable belief and timely application.

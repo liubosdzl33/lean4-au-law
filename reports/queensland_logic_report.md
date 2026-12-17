@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules within 244 pinned section boundaries across two Acts. The boundaries
+rules within 256 pinned section boundaries across two Acts. The boundaries
 do not establish complete formalisation of each section. These are separate
 from the Commonwealth heading totals.
 
@@ -345,3 +345,13 @@ The separate [conflict report](logic_conflict_report.md#queensland-room-entry)
 records a potential interpretive tension between sections 264(3) and 265.
 The model preserves the denial-order exception and the literal screen for
 review. It does not establish a contradiction in the Act.
+
+## Rooming house rules and retaliation
+
+The [house-rule comparisons](qld_house_rules_comparisons.json) cover eleven
+drafts on restricted findings. Sections 266 and 267 each differ on two of four
+assignments, section 269 on fourteen of sixteen, and section 276A on 132 of 256.
+Section 275's notice flag does not establish that a copy of the rules was
+given. Section 276A assumes reasonable belief, timely application and
+qualifying events in the required order. These discrepancies concern local
+drafts and do not establish conflicts between statutory provisions.

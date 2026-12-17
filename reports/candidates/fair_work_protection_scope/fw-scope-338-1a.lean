@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_action_taken_by_constitutionally_covered_entity (arg_action_taken_by_constitutionally_covered_entity : Bool) : Bool :=
+  arg_action_taken_by_constitutionally_covered_entity
+theorem candidate_action_taken_by_constitutionally_covered_entity_has_true_case : candidate_action_taken_by_constitutionally_covered_entity true = true := by decide
+theorem candidate_action_taken_by_constitutionally_covered_entity_has_false_case : candidate_action_taken_by_constitutionally_covered_entity false = false := by decide
+end LeanAuLawCandidate

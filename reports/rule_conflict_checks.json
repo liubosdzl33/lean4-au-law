@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "6fb32a5bec8e3d3a0b892e57050603838b4987534248a2a1614c4da251030bd0",
+  "scenarios_sha256": "f3a8ecab3fceb9d513d1de4d966e07e324da43b4069b2cd275cf3e00eae71475",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -15268,6 +15268,180 @@
           "source_key": "fair-work-act-2009",
           "provision": "332",
           "sha256": "30adce8a3a427979e18f20486b2e30c5e113b9c8a1bffe557db696c76b388f31"
+        }
+      ]
+    },
+    {
+      "id": "fw-scope-direct-without-referral",
+      "interpretation": "Section 30G is an additional route. Failure of the referral route does not remove section 338 coverage.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 16,
+      "barred": 30,
+      "overlap": 15,
+      "witnesses": [
+        {
+          "covered": true,
+          "state": false,
+          "ref": false,
+          "matters": false,
+          "power": false
+        },
+        {
+          "covered": true,
+          "state": false,
+          "ref": false,
+          "matters": false,
+          "power": true
+        },
+        {
+          "covered": true,
+          "state": false,
+          "ref": false,
+          "matters": true,
+          "power": false
+        },
+        {
+          "covered": true,
+          "state": false,
+          "ref": false,
+          "matters": true,
+          "power": true
+        },
+        {
+          "covered": true,
+          "state": false,
+          "ref": true,
+          "matters": false,
+          "power": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_scope_by_covered",
+          "source_key": "fair-work-act-2009",
+          "provision": "338",
+          "sha256": "678b694e07d23d919ed9b196e06f30fdb1376d2275f1d6bf7fbd7e2c7dc31bbd"
+        },
+        {
+          "id": "fw_scope_limit_h",
+          "source_key": "fair-work-act-2009",
+          "provision": "30H",
+          "sha256": "f83a1c80e28e9095a72702544b457fdd68e3744c1bdf8cfb51843fb203819876"
+        },
+        {
+          "id": "fw_scope_referral_g",
+          "source_key": "fair-work-act-2009",
+          "provision": "30G",
+          "sha256": "60e819bae3d9bfaf56e4e159df86cecb3d7301a81c7d644bb44f9bfe2b2c3738"
+        }
+      ]
+    },
+    {
+      "id": "fw-scope-referral-without-direct",
+      "interpretation": "A referral can supply coverage when the section 338(1)(a) route is absent. Other direct routes are assumed absent.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 2,
+      "barred": 16,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "covered": false,
+          "state": true,
+          "ref": true,
+          "matters": true,
+          "power": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_scope_by_covered",
+          "source_key": "fair-work-act-2009",
+          "provision": "338",
+          "sha256": "678b694e07d23d919ed9b196e06f30fdb1376d2275f1d6bf7fbd7e2c7dc31bbd"
+        },
+        {
+          "id": "fw_scope_limit_h",
+          "source_key": "fair-work-act-2009",
+          "provision": "30H",
+          "sha256": "f83a1c80e28e9095a72702544b457fdd68e3744c1bdf8cfb51843fb203819876"
+        },
+        {
+          "id": "fw_scope_referral_g",
+          "source_key": "fair-work-act-2009",
+          "provision": "30G",
+          "sha256": "60e819bae3d9bfaf56e4e159df86cecb3d7301a81c7d644bb44f9bfe2b2c3738"
+        }
+      ]
+    },
+    {
+      "id": "fw-scope-340-without-scope",
+      "interpretation": "The configured section 340(1)(a) route requires scope, adverse action and causation. Other routes are assumed absent.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 119,
+      "barred": 480,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_reason_other_right",
+          "source_key": "fair-work-act-2009",
+          "provision": "340",
+          "sha256": "557ac191cf03afbaf761ebb85aae19a39396a7af345a0b9d5f3208f863cad1a2"
+        },
+        {
+          "id": "fw_scope_by_covered",
+          "source_key": "fair-work-act-2009",
+          "provision": "338",
+          "sha256": "678b694e07d23d919ed9b196e06f30fdb1376d2275f1d6bf7fbd7e2c7dc31bbd"
+        },
+        {
+          "id": "fw_scope_limit_h",
+          "source_key": "fair-work-act-2009",
+          "provision": "30H",
+          "sha256": "f83a1c80e28e9095a72702544b457fdd68e3744c1bdf8cfb51843fb203819876"
+        },
+        {
+          "id": "fw_scope_referral_g",
+          "source_key": "fair-work-act-2009",
+          "provision": "30G",
+          "sha256": "60e819bae3d9bfaf56e4e159df86cecb3d7301a81c7d644bb44f9bfe2b2c3738"
+        }
+      ]
+    },
+    {
+      "id": "fw-scope-substitution-without-direct",
+      "interpretation": "A supplied effective substitution can add an effect outside the configured direct route. Other direct routes are assumed absent.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "covered": false,
+          "nonempty": true,
+          "effective": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_scope_by_covered",
+          "source_key": "fair-work-act-2009",
+          "provision": "338",
+          "sha256": "678b694e07d23d919ed9b196e06f30fdb1376d2275f1d6bf7fbd7e2c7dc31bbd"
+        },
+        {
+          "id": "fw_scope_substitution",
+          "source_key": "fair-work-act-2009",
+          "provision": "339",
+          "sha256": "5d011b50cb9dfddcce044a0dc1dad5b8a1cbad4d347dcf01e3fa55f78bbb508f"
         }
       ]
     }

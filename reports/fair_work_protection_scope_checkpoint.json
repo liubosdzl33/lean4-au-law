@@ -1,0 +1,79 @@
+{
+  "updated_at_utc": "2026-12-17T20:19:05.106886+00:00",
+  "jobs_sha256": "b13add720398ff3948de4ff77a5dfd44049ad4cb0e36c2fb7921b061a4a21551",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fw-scope-338-1a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "40c845890efa1e21fad56ba6942d7fcd5941a85d4371987780e4051d000c4cb0"
+    },
+    {
+      "name": "fw-scope-338-1b",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "765081dbe06f7a2782a71a1cf425e1374af0f2176910e7ae2a10c23c2965c92b"
+    },
+    {
+      "name": "fw-scope-338-1c",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7e74371ba7234977b5956c2081d6a99b226aa54cd61835bf9d1d0fee6114ede4"
+    },
+    {
+      "name": "fw-scope-338-1d",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ca59916d37f91fde61b01e4e327b8e642cc49dbe44d7bc2797495311f3181582"
+    },
+    {
+      "name": "fw-scope-338-1e",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/fair_work_protection_scope/fw-scope-338-1e.fair_work_protection_scope_checkpoint.b13add720398.failure.json",
+      "failure_report_sha256": "2603f4fb5f021302e7dc81a596ec0742e0a5763de5fef1acac3415032a698132"
+    },
+    {
+      "name": "fw-scope-338-1f",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3c2fc89f1e1a00b97d0eb95af971edb6d3984338334965430581cd7d35f354bc"
+    },
+    {
+      "name": "fw-scope-338-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "06ad4ab934ce2f3fce8d9757f7fccecd1b9c17f643e88611fcd2876f7d8de30b"
+    },
+    {
+      "name": "fw-scope-338-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ac6376aee0e1cdd45af857a30d51b2d1ea96432f33f220601395f7b6129c788d"
+    },
+    {
+      "name": "fw-scope-338-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "14cd27cc86b6e511ffc14498b090ee6a74949185af7ef0ab6ae1623d5dc1a09d"
+    },
+    {
+      "name": "fw-scope-339",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "148786324a9308054cb5912ecb36087ab31da16afbee0665cedb67890306e665"
+    },
+    {
+      "name": "fw-scope-30g",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "af79c36b3105ec2323c95bd4303080fbc7a448678d943c8daf3dbed9f916e246"
+    },
+    {
+      "name": "fw-scope-30h",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1be0643d2e6cf9ca12816116a47a0ea7736c0f5a309fe1e8bc8357abc7a17b50"
+    },
+    {
+      "name": "fw-scope-30r",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "054bfcb6ecbcbd543530ec3946694e5191145a18adc89bd2aeb31631c5521163"
+    },
+    {
+      "name": "fw-scope-30s",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c10e81793ef18e257550734b4b243a307177404f7c351198221eb83c1ac88308"
+    }
+  ]
+}

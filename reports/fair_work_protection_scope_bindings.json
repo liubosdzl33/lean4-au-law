@@ -1,0 +1,2096 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-30g.json",
+      "candidate_sha256": "af79c36b3105ec2323c95bd4303080fbc7a448678d943c8daf3dbed9f916e246",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:2785c3672ed9ebd6bfb72677b5a2fb2fb7ce028cf6554dedd93e03276461dbba",
+      "reviewed_rule": "fw_scope_referral_g",
+      "reviewed_formula_sha256": "6572d923c7ca8c003a4b92fc3a3568049856a461b2095049bc4e42e9d6fbdbcf",
+      "assumptions": "Ref means a State referring because of this Division. The action must also be taken in that State.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "action": false,
+            "ref": true
+          },
+          "candidate_inputs": {
+            "referencing_state": true
+          },
+          "reviewed_inputs": {
+            "actionInState": false,
+            "referringBecauseOfDivision": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-30r.json",
+      "candidate_sha256": "054bfcb6ecbcbd543530ec3946694e5191145a18adc89bd2aeb31631c5521163",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:54532ddf82baef648543bdc2e1bff84d0a9ac515b9f28ba8666dc4e5250293f3",
+      "reviewed_rule": "fw_scope_referral_r",
+      "reviewed_formula_sha256": "6572d923c7ca8c003a4b92fc3a3568049856a461b2095049bc4e42e9d6fbdbcf",
+      "assumptions": "Ref means referral because of this Division. Date predicates alone do not establish the statutory referral or action location.",
+      "assignments": 32,
+      "differences": 10,
+      "counterexamples": [
+        {
+          "assignment": {
+            "action": false,
+            "ref": false,
+            "after": true,
+            "before": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "referral_made_after_1_july_2009": true,
+            "referral_made_before_1_january_2010": true,
+            "state_is_referring_state": true
+          },
+          "reviewed_inputs": {
+            "actionInState": false,
+            "referringBecauseOfDivision": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "action": false,
+            "ref": true,
+            "after": true,
+            "before": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "referral_made_after_1_july_2009": true,
+            "referral_made_before_1_january_2010": true,
+            "state_is_referring_state": true
+          },
+          "reviewed_inputs": {
+            "actionInState": false,
+            "referringBecauseOfDivision": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "action": true,
+            "ref": false,
+            "after": true,
+            "before": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "referral_made_after_1_july_2009": true,
+            "referral_made_before_1_january_2010": true,
+            "state_is_referring_state": true
+          },
+          "reviewed_inputs": {
+            "actionInState": true,
+            "referringBecauseOfDivision": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "action": true,
+            "ref": true,
+            "after": false,
+            "before": false,
+            "state": false
+          },
+          "candidate_inputs": {
+            "referral_made_after_1_july_2009": false,
+            "referral_made_before_1_january_2010": false,
+            "state_is_referring_state": false
+          },
+          "reviewed_inputs": {
+            "actionInState": true,
+            "referringBecauseOfDivision": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "action": true,
+            "ref": true,
+            "after": false,
+            "before": false,
+            "state": true
+          },
+          "candidate_inputs": {
+            "referral_made_after_1_july_2009": false,
+            "referral_made_before_1_january_2010": false,
+            "state_is_referring_state": true
+          },
+          "reviewed_inputs": {
+            "actionInState": true,
+            "referringBecauseOfDivision": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "action": true,
+            "ref": true,
+            "after": false,
+            "before": true,
+            "state": false
+          },
+          "candidate_inputs": {
+            "referral_made_after_1_july_2009": false,
+            "referral_made_before_1_january_2010": true,
+            "state_is_referring_state": false
+          },
+          "reviewed_inputs": {
+            "actionInState": true,
+            "referringBecauseOfDivision": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "action": true,
+            "ref": true,
+            "after": false,
+            "before": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "referral_made_after_1_july_2009": false,
+            "referral_made_before_1_january_2010": true,
+            "state_is_referring_state": true
+          },
+          "reviewed_inputs": {
+            "actionInState": true,
+            "referringBecauseOfDivision": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "action": true,
+            "ref": true,
+            "after": true,
+            "before": false,
+            "state": false
+          },
+          "candidate_inputs": {
+            "referral_made_after_1_july_2009": true,
+            "referral_made_before_1_january_2010": false,
+            "state_is_referring_state": false
+          },
+          "reviewed_inputs": {
+            "actionInState": true,
+            "referringBecauseOfDivision": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "action": true,
+            "ref": true,
+            "after": true,
+            "before": false,
+            "state": true
+          },
+          "candidate_inputs": {
+            "referral_made_after_1_july_2009": true,
+            "referral_made_before_1_january_2010": false,
+            "state_is_referring_state": true
+          },
+          "reviewed_inputs": {
+            "actionInState": true,
+            "referringBecauseOfDivision": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "action": true,
+            "ref": true,
+            "after": true,
+            "before": true,
+            "state": false
+          },
+          "candidate_inputs": {
+            "referral_made_after_1_july_2009": true,
+            "referral_made_before_1_january_2010": true,
+            "state_is_referring_state": false
+          },
+          "reviewed_inputs": {
+            "actionInState": true,
+            "referringBecauseOfDivision": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-1a.json",
+      "candidate_sha256": "40c845890efa1e21fad56ba6942d7fcd5941a85d4371987780e4051d000c4cb0",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "reviewed_rule": "fw_scope_by_covered",
+      "reviewed_formula_sha256": "aa196b52e6185172cf857083c1fc6743e10bb90f73b8e35517becbf24482791c",
+      "assumptions": "Covered means an entity within section 338(2).",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-1b.json",
+      "candidate_sha256": "765081dbe06f7a2782a71a1cf425e1374af0f2176910e7ae2a10c23c2965c92b",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "reviewed_rule": "fw_scope_affects_covered",
+      "reviewed_formula_sha256": "7acb0449ab97e639d408cad9353cd93b1f961aefe9a250f0adda959e2efd0b44",
+      "assumptions": "Each effect concerns the activities, functions, relationships or business of a constitutionally covered entity.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "affects": false,
+            "capable": false,
+            "intent": true
+          },
+          "candidate_inputs": {
+            "action_affects_covered_entity": false,
+            "action_capable_of_affecting_covered_entity": false,
+            "action_intent_to_affect_covered_entity": true
+          },
+          "reviewed_inputs": {
+            "affectsCovered": false,
+            "capableOfAffectingCovered": false,
+            "intentToAffectCovered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "affects": false,
+            "capable": true,
+            "intent": false
+          },
+          "candidate_inputs": {
+            "action_affects_covered_entity": false,
+            "action_capable_of_affecting_covered_entity": true,
+            "action_intent_to_affect_covered_entity": false
+          },
+          "reviewed_inputs": {
+            "affectsCovered": false,
+            "capableOfAffectingCovered": true,
+            "intentToAffectCovered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "affects": false,
+            "capable": true,
+            "intent": true
+          },
+          "candidate_inputs": {
+            "action_affects_covered_entity": false,
+            "action_capable_of_affecting_covered_entity": true,
+            "action_intent_to_affect_covered_entity": true
+          },
+          "reviewed_inputs": {
+            "affectsCovered": false,
+            "capableOfAffectingCovered": true,
+            "intentToAffectCovered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "affects": true,
+            "capable": false,
+            "intent": false
+          },
+          "candidate_inputs": {
+            "action_affects_covered_entity": true,
+            "action_capable_of_affecting_covered_entity": false,
+            "action_intent_to_affect_covered_entity": false
+          },
+          "reviewed_inputs": {
+            "affectsCovered": true,
+            "capableOfAffectingCovered": false,
+            "intentToAffectCovered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "affects": true,
+            "capable": false,
+            "intent": true
+          },
+          "candidate_inputs": {
+            "action_affects_covered_entity": true,
+            "action_capable_of_affecting_covered_entity": false,
+            "action_intent_to_affect_covered_entity": true
+          },
+          "reviewed_inputs": {
+            "affectsCovered": true,
+            "capableOfAffectingCovered": false,
+            "intentToAffectCovered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "affects": true,
+            "capable": true,
+            "intent": false
+          },
+          "candidate_inputs": {
+            "action_affects_covered_entity": true,
+            "action_capable_of_affecting_covered_entity": true,
+            "action_intent_to_affect_covered_entity": false
+          },
+          "reviewed_inputs": {
+            "affectsCovered": true,
+            "capableOfAffectingCovered": true,
+            "intentToAffectCovered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-1c.json",
+      "candidate_sha256": "7e74371ba7234977b5956c2081d6a99b226aa54cd61835bf9d1d0fee6114ede4",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "reviewed_rule": "fw_scope_influence",
+      "reviewed_formula_sha256": "33dea6399736f67d637c1dae90817102fbb3f490ea510b5ab38afe8f20c0358f",
+      "assumptions": "Advice includes encouragement or incitement. Action and threat concern another person. The candidate lacks the non-coercive advice route.",
+      "assignments": 32,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "target": true,
+            "advice": false,
+            "coerce": true,
+            "action": false,
+            "threat": true
+          },
+          "candidate_inputs": {
+            "constitutionally_covered_entity": true,
+            "action_taken_with_intent_to_coerce": true,
+            "action_towards_another_person": false,
+            "threatening_action_towards_another_person": true
+          },
+          "reviewed_inputs": {
+            "targetCovered": true,
+            "advisesEncouragesIncites": false,
+            "intentToCoerce": true,
+            "actionForOther": false,
+            "threatOfActionForOther": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "target": true,
+            "advice": false,
+            "coerce": true,
+            "action": true,
+            "threat": false
+          },
+          "candidate_inputs": {
+            "constitutionally_covered_entity": true,
+            "action_taken_with_intent_to_coerce": true,
+            "action_towards_another_person": true,
+            "threatening_action_towards_another_person": false
+          },
+          "reviewed_inputs": {
+            "targetCovered": true,
+            "advisesEncouragesIncites": false,
+            "intentToCoerce": true,
+            "actionForOther": true,
+            "threatOfActionForOther": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "target": true,
+            "advice": true,
+            "coerce": false,
+            "action": false,
+            "threat": true
+          },
+          "candidate_inputs": {
+            "constitutionally_covered_entity": true,
+            "action_taken_with_intent_to_coerce": false,
+            "action_towards_another_person": false,
+            "threatening_action_towards_another_person": true
+          },
+          "reviewed_inputs": {
+            "targetCovered": true,
+            "advisesEncouragesIncites": true,
+            "intentToCoerce": false,
+            "actionForOther": false,
+            "threatOfActionForOther": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "target": true,
+            "advice": true,
+            "coerce": false,
+            "action": true,
+            "threat": false
+          },
+          "candidate_inputs": {
+            "constitutionally_covered_entity": true,
+            "action_taken_with_intent_to_coerce": false,
+            "action_towards_another_person": true,
+            "threatening_action_towards_another_person": false
+          },
+          "reviewed_inputs": {
+            "targetCovered": true,
+            "advisesEncouragesIncites": true,
+            "intentToCoerce": false,
+            "actionForOther": true,
+            "threatOfActionForOther": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "target": true,
+            "advice": true,
+            "coerce": false,
+            "action": true,
+            "threat": true
+          },
+          "candidate_inputs": {
+            "constitutionally_covered_entity": true,
+            "action_taken_with_intent_to_coerce": false,
+            "action_towards_another_person": true,
+            "threatening_action_towards_another_person": true
+          },
+          "reviewed_inputs": {
+            "targetCovered": true,
+            "advisesEncouragesIncites": true,
+            "intentToCoerce": false,
+            "actionForOther": true,
+            "threatOfActionForOther": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "target": true,
+            "advice": true,
+            "coerce": true,
+            "action": false,
+            "threat": true
+          },
+          "candidate_inputs": {
+            "constitutionally_covered_entity": true,
+            "action_taken_with_intent_to_coerce": true,
+            "action_towards_another_person": false,
+            "threatening_action_towards_another_person": true
+          },
+          "reviewed_inputs": {
+            "targetCovered": true,
+            "advisesEncouragesIncites": true,
+            "intentToCoerce": true,
+            "actionForOther": false,
+            "threatOfActionForOther": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "target": true,
+            "advice": true,
+            "coerce": true,
+            "action": true,
+            "threat": false
+          },
+          "candidate_inputs": {
+            "constitutionally_covered_entity": true,
+            "action_taken_with_intent_to_coerce": true,
+            "action_towards_another_person": true,
+            "threatening_action_towards_another_person": false
+          },
+          "reviewed_inputs": {
+            "targetCovered": true,
+            "advisesEncouragesIncites": true,
+            "intentToCoerce": true,
+            "actionForOther": true,
+            "threatOfActionForOther": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-1d.json",
+      "candidate_sha256": "ca59916d37f91fde61b01e4e327b8e642cc49dbe44d7bc2797495311f3181582",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "reviewed_rule": "fw_scope_place",
+      "reviewed_formula_sha256": "fe1dd41a341fc14429235c6dfda1a1dfcb0787d475d6ca7f48c72fe8e7424b03",
+      "assumptions": "The two locations are alternatives.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "territory": false,
+            "place": true
+          },
+          "candidate_inputs": {
+            "action_taken_in_territory": false,
+            "action_taken_in_commonwealth_place": true
+          },
+          "reviewed_inputs": {
+            "inTerritory": false,
+            "inCommonwealthPlace": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "territory": true,
+            "place": false
+          },
+          "candidate_inputs": {
+            "action_taken_in_territory": true,
+            "action_taken_in_commonwealth_place": false
+          },
+          "reviewed_inputs": {
+            "inTerritory": true,
+            "inCommonwealthPlace": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope_retry/fw-scope-338-1e-retry.json",
+      "candidate_sha256": "e35e114b5469660e24fe3792f894f937e8fa442c78902672278e470e3fe1530f",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "reviewed_rule": "fw_scope_employer",
+      "reviewed_formula_sha256": "f12d14093946a98230e20eafb14e27bfb2c88adaeb2601956022efaa5879635e",
+      "assumptions": "All effects concern an employee of the qualifying employer.",
+      "assignments": 32,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "trade": false,
+            "territory": true,
+            "affects": true,
+            "capable": false,
+            "intent": false
+          },
+          "candidate_inputs": {
+            "trade_and_commerce_employer": false,
+            "territory_employer": true,
+            "action_affects_employee": true,
+            "action_capable_of_affecting_employee": false,
+            "action_taken_with_intent_to_affect_employee": false
+          },
+          "reviewed_inputs": {
+            "tradeEmployer": false,
+            "territoryEmployer": true,
+            "affectsEmployee": true,
+            "capableOfAffectingEmployee": false,
+            "intentToAffectEmployee": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "trade": true,
+            "territory": false,
+            "affects": false,
+            "capable": false,
+            "intent": true
+          },
+          "candidate_inputs": {
+            "trade_and_commerce_employer": true,
+            "territory_employer": false,
+            "action_affects_employee": false,
+            "action_capable_of_affecting_employee": false,
+            "action_taken_with_intent_to_affect_employee": true
+          },
+          "reviewed_inputs": {
+            "tradeEmployer": true,
+            "territoryEmployer": false,
+            "affectsEmployee": false,
+            "capableOfAffectingEmployee": false,
+            "intentToAffectEmployee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "trade": true,
+            "territory": false,
+            "affects": false,
+            "capable": true,
+            "intent": false
+          },
+          "candidate_inputs": {
+            "trade_and_commerce_employer": true,
+            "territory_employer": false,
+            "action_affects_employee": false,
+            "action_capable_of_affecting_employee": true,
+            "action_taken_with_intent_to_affect_employee": false
+          },
+          "reviewed_inputs": {
+            "tradeEmployer": true,
+            "territoryEmployer": false,
+            "affectsEmployee": false,
+            "capableOfAffectingEmployee": true,
+            "intentToAffectEmployee": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "trade": true,
+            "territory": false,
+            "affects": false,
+            "capable": true,
+            "intent": true
+          },
+          "candidate_inputs": {
+            "trade_and_commerce_employer": true,
+            "territory_employer": false,
+            "action_affects_employee": false,
+            "action_capable_of_affecting_employee": true,
+            "action_taken_with_intent_to_affect_employee": true
+          },
+          "reviewed_inputs": {
+            "tradeEmployer": true,
+            "territoryEmployer": false,
+            "affectsEmployee": false,
+            "capableOfAffectingEmployee": true,
+            "intentToAffectEmployee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-1f.json",
+      "candidate_sha256": "3c2fc89f1e1a00b97d0eb95af971edb6d3984338334965430581cd7d35f354bc",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "reviewed_rule": "fw_scope_employee",
+      "reviewed_formula_sha256": "ca28c7b1f3faf371265ca152c3346ac4b8bbd570b877852e6ed7854cdf205e0c",
+      "assumptions": "Qualifying means the employee works for a trade and commerce or Territory employer. Effects concern that employer.",
+      "assignments": 32,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "employee": true,
+            "qualifying": false,
+            "affects": true,
+            "capable": true,
+            "intent": true
+          },
+          "candidate_inputs": {
+            "action_taken_by_employee": true,
+            "affects_employer": true,
+            "capable_of_affecting_employer": true,
+            "intent_to_affect_employer": true
+          },
+          "reviewed_inputs": {
+            "employeeOfQualifyingEmployer": false,
+            "affectsEmployer": true,
+            "capableOfAffectingEmployer": true,
+            "intentToAffectEmployer": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "qualifying": true,
+            "affects": false,
+            "capable": false,
+            "intent": true
+          },
+          "candidate_inputs": {
+            "action_taken_by_employee": true,
+            "affects_employer": false,
+            "capable_of_affecting_employer": false,
+            "intent_to_affect_employer": true
+          },
+          "reviewed_inputs": {
+            "employeeOfQualifyingEmployer": true,
+            "affectsEmployer": false,
+            "capableOfAffectingEmployer": false,
+            "intentToAffectEmployer": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "qualifying": true,
+            "affects": false,
+            "capable": true,
+            "intent": false
+          },
+          "candidate_inputs": {
+            "action_taken_by_employee": true,
+            "affects_employer": false,
+            "capable_of_affecting_employer": true,
+            "intent_to_affect_employer": false
+          },
+          "reviewed_inputs": {
+            "employeeOfQualifyingEmployer": true,
+            "affectsEmployer": false,
+            "capableOfAffectingEmployer": true,
+            "intentToAffectEmployer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "qualifying": true,
+            "affects": false,
+            "capable": true,
+            "intent": true
+          },
+          "candidate_inputs": {
+            "action_taken_by_employee": true,
+            "affects_employer": false,
+            "capable_of_affecting_employer": true,
+            "intent_to_affect_employer": true
+          },
+          "reviewed_inputs": {
+            "employeeOfQualifyingEmployer": true,
+            "affectsEmployer": false,
+            "capableOfAffectingEmployer": true,
+            "intentToAffectEmployer": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "qualifying": true,
+            "affects": true,
+            "capable": false,
+            "intent": false
+          },
+          "candidate_inputs": {
+            "action_taken_by_employee": true,
+            "affects_employer": true,
+            "capable_of_affecting_employer": false,
+            "intent_to_affect_employer": false
+          },
+          "reviewed_inputs": {
+            "employeeOfQualifyingEmployer": true,
+            "affectsEmployer": true,
+            "capableOfAffectingEmployer": false,
+            "intentToAffectEmployer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "qualifying": true,
+            "affects": true,
+            "capable": false,
+            "intent": true
+          },
+          "candidate_inputs": {
+            "action_taken_by_employee": true,
+            "affects_employer": true,
+            "capable_of_affecting_employer": false,
+            "intent_to_affect_employer": true
+          },
+          "reviewed_inputs": {
+            "employeeOfQualifyingEmployer": true,
+            "affectsEmployer": true,
+            "capableOfAffectingEmployer": false,
+            "intentToAffectEmployer": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "qualifying": true,
+            "affects": true,
+            "capable": true,
+            "intent": false
+          },
+          "candidate_inputs": {
+            "action_taken_by_employee": true,
+            "affects_employer": true,
+            "capable_of_affecting_employer": true,
+            "intent_to_affect_employer": false
+          },
+          "reviewed_inputs": {
+            "employeeOfQualifyingEmployer": true,
+            "affectsEmployer": true,
+            "capableOfAffectingEmployer": true,
+            "intentToAffectEmployer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-2.json",
+      "candidate_sha256": "06ad4ab934ce2f3fce8d9757f7fccecd1b9c17f643e88611fcd2876f7d8de30b",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "reviewed_rule": "fw_scope_covered",
+      "reviewed_formula_sha256": "7132fdf55bf18555468e3ad5ba1bf62bda59cce5aff1ad09912c10685ee51aee",
+      "assumptions": "Each variable is a supplied section 338(2) classification.",
+      "assignments": 32,
+      "differences": 30,
+      "counterexamples": [
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": false,
+            "authority": false,
+            "territory": false,
+            "organisation": true
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": false,
+            "is_organisation": true
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": false,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": false,
+            "organisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": false,
+            "authority": false,
+            "territory": true,
+            "organisation": false
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": true,
+            "is_organisation": false
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": false,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": true,
+            "organisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": false,
+            "authority": false,
+            "territory": true,
+            "organisation": true
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": true,
+            "is_organisation": true
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": false,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": true,
+            "organisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": false,
+            "authority": true,
+            "territory": false,
+            "organisation": false
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": true,
+            "is_body_corporate_incorporated_in_territory": false,
+            "is_organisation": false
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": false,
+            "commonwealthAuthority": true,
+            "territoryBodyCorporate": false,
+            "organisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": false,
+            "authority": true,
+            "territory": false,
+            "organisation": true
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": true,
+            "is_body_corporate_incorporated_in_territory": false,
+            "is_organisation": true
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": false,
+            "commonwealthAuthority": true,
+            "territoryBodyCorporate": false,
+            "organisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": false,
+            "authority": true,
+            "territory": true,
+            "organisation": false
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": true,
+            "is_body_corporate_incorporated_in_territory": true,
+            "is_organisation": false
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": false,
+            "commonwealthAuthority": true,
+            "territoryBodyCorporate": true,
+            "organisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": false,
+            "authority": true,
+            "territory": true,
+            "organisation": true
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": true,
+            "is_body_corporate_incorporated_in_territory": true,
+            "is_organisation": true
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": false,
+            "commonwealthAuthority": true,
+            "territoryBodyCorporate": true,
+            "organisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": true,
+            "authority": false,
+            "territory": false,
+            "organisation": false
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": true,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": false,
+            "is_organisation": false
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": true,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": false,
+            "organisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": true,
+            "authority": false,
+            "territory": false,
+            "organisation": true
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": true,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": false,
+            "is_organisation": true
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": true,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": false,
+            "organisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": true,
+            "authority": false,
+            "territory": true,
+            "organisation": false
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": true,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": true,
+            "is_organisation": false
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": true,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": true,
+            "organisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": true,
+            "authority": false,
+            "territory": true,
+            "organisation": true
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": true,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": true,
+            "is_organisation": true
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": true,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": true,
+            "organisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": true,
+            "authority": true,
+            "territory": false,
+            "organisation": false
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": true,
+            "is_commonwealth_authority": true,
+            "is_body_corporate_incorporated_in_territory": false,
+            "is_organisation": false
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": true,
+            "commonwealthAuthority": true,
+            "territoryBodyCorporate": false,
+            "organisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": true,
+            "authority": true,
+            "territory": false,
+            "organisation": true
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": true,
+            "is_commonwealth_authority": true,
+            "is_body_corporate_incorporated_in_territory": false,
+            "is_organisation": true
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": true,
+            "commonwealthAuthority": true,
+            "territoryBodyCorporate": false,
+            "organisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": true,
+            "authority": true,
+            "territory": true,
+            "organisation": false
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": true,
+            "is_commonwealth_authority": true,
+            "is_body_corporate_incorporated_in_territory": true,
+            "is_organisation": false
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": true,
+            "commonwealthAuthority": true,
+            "territoryBodyCorporate": true,
+            "organisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": false,
+            "commonwealth": true,
+            "authority": true,
+            "territory": true,
+            "organisation": true
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": false,
+            "is_commonwealth": true,
+            "is_commonwealth_authority": true,
+            "is_body_corporate_incorporated_in_territory": true,
+            "is_organisation": true
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": false,
+            "commonwealth": true,
+            "commonwealthAuthority": true,
+            "territoryBodyCorporate": true,
+            "organisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": true,
+            "commonwealth": false,
+            "authority": false,
+            "territory": false,
+            "organisation": false
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": true,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": false,
+            "is_organisation": false
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": true,
+            "commonwealth": false,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": false,
+            "organisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": true,
+            "commonwealth": false,
+            "authority": false,
+            "territory": false,
+            "organisation": true
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": true,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": false,
+            "is_organisation": true
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": true,
+            "commonwealth": false,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": false,
+            "organisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": true,
+            "commonwealth": false,
+            "authority": false,
+            "territory": true,
+            "organisation": false
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": true,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": true,
+            "is_organisation": false
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": true,
+            "commonwealth": false,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": true,
+            "organisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": true,
+            "commonwealth": false,
+            "authority": false,
+            "territory": true,
+            "organisation": true
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": true,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": false,
+            "is_body_corporate_incorporated_in_territory": true,
+            "is_organisation": true
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": true,
+            "commonwealth": false,
+            "commonwealthAuthority": false,
+            "territoryBodyCorporate": true,
+            "organisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "corporation": true,
+            "commonwealth": false,
+            "authority": true,
+            "territory": false,
+            "organisation": false
+          },
+          "candidate_inputs": {
+            "is_constitutional_corporation": true,
+            "is_commonwealth": false,
+            "is_commonwealth_authority": true,
+            "is_body_corporate_incorporated_in_territory": false,
+            "is_organisation": false
+          },
+          "reviewed_inputs": {
+            "constitutionalCorporation": true,
+            "commonwealth": false,
+            "commonwealthAuthority": true,
+            "territoryBodyCorporate": false,
+            "organisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-3.json",
+      "candidate_sha256": "ac6376aee0e1cdd45af857a30d51b2d1ea96432f33f220601395f7b6129c788d",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "reviewed_rule": "fw_scope_trade",
+      "reviewed_formula_sha256": "254a77fc09e004a4b5bb638ee7a16b7c4e7232044b6b2cbbe8ba1305f0e280d4",
+      "assumptions": "The paragraph 14 classification implies national system employer status. Other national system employers do not necessarily meet this paragraph.",
+      "assignments": 3,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "national": true,
+            "specific": false
+          },
+          "candidate_inputs": {
+            "national_system_employer": true
+          },
+          "reviewed_inputs": {
+            "nationalEmployer14d": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-4.json",
+      "candidate_sha256": "14cd27cc86b6e511ffc14498b090ee6a74949185af7ef0ab6ae1623d5dc1a09d",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "reviewed_rule": "fw_scope_territory",
+      "reviewed_formula_sha256": "fc87ba43ab0c46cdd05ffc0c88e8e31a39e85940aa78cd0af88989e3aaf2470d",
+      "assumptions": "The paragraph 14 classification implies national system employer status. Other national system employers do not necessarily meet this paragraph.",
+      "assignments": 3,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "national": true,
+            "specific": false
+          },
+          "candidate_inputs": {
+            "national_system_employer": true
+          },
+          "reviewed_inputs": {
+            "nationalEmployer14f": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-339.json",
+      "candidate_sha256": "148786324a9308054cb5912ecb36087ab31da16afbee0665cedb67890306e665",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:02a6e27b7269f81c26413119cdbd19db8826de5afa336e8507a51b99ce8d23fb",
+      "reviewed_rule": "fw_scope_substitution",
+      "reviewed_formula_sha256": "34f7a855c1bb801c14c7e204f0d46ed19e242c7868b5b8b923d63781bf252cf5",
+      "assumptions": "Each flag selects a statutory substitution category. Effective means the particular provision has effect under a selected combination.",
+      "assignments": 512,
+      "differences": 255,
+      "counterexamples": [
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": false,
+            "law": false,
+            "instrument": false,
+            "body": true,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": false,
+            "reference_to_industrial_body_substituted": true
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": false,
+            "law": false,
+            "instrument": true,
+            "body": false,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": true,
+            "reference_to_industrial_body_substituted": false
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": false,
+            "law": false,
+            "instrument": true,
+            "body": true,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": true,
+            "reference_to_industrial_body_substituted": true
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": false,
+            "law": true,
+            "instrument": false,
+            "body": false,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": true,
+            "reference_to_workplace_instrument_substituted": false,
+            "reference_to_industrial_body_substituted": false
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": false,
+            "law": true,
+            "instrument": false,
+            "body": true,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": true,
+            "reference_to_workplace_instrument_substituted": false,
+            "reference_to_industrial_body_substituted": true
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": false,
+            "law": true,
+            "instrument": true,
+            "body": false,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": true,
+            "reference_to_workplace_instrument_substituted": true,
+            "reference_to_industrial_body_substituted": false
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": false,
+            "law": true,
+            "instrument": true,
+            "body": true,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": true,
+            "reference_to_workplace_instrument_substituted": true,
+            "reference_to_industrial_body_substituted": true
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": true,
+            "law": false,
+            "instrument": false,
+            "body": false,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": true,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": false,
+            "reference_to_industrial_body_substituted": false
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": true,
+            "law": false,
+            "instrument": false,
+            "body": true,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": true,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": false,
+            "reference_to_industrial_body_substituted": true
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": true,
+            "law": false,
+            "instrument": true,
+            "body": false,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": true,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": true,
+            "reference_to_industrial_body_substituted": false
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": true,
+            "law": false,
+            "instrument": true,
+            "body": true,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": true,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": true,
+            "reference_to_industrial_body_substituted": true
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": true,
+            "law": true,
+            "instrument": false,
+            "body": false,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": true,
+            "reference_to_workplace_law_substituted": true,
+            "reference_to_workplace_instrument_substituted": false,
+            "reference_to_industrial_body_substituted": false
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": true,
+            "law": true,
+            "instrument": false,
+            "body": true,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": true,
+            "reference_to_workplace_law_substituted": true,
+            "reference_to_workplace_instrument_substituted": false,
+            "reference_to_industrial_body_substituted": true
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": true,
+            "law": true,
+            "instrument": true,
+            "body": false,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": true,
+            "reference_to_workplace_law_substituted": true,
+            "reference_to_workplace_instrument_substituted": true,
+            "reference_to_industrial_body_substituted": false
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": false,
+            "person": true,
+            "law": true,
+            "instrument": true,
+            "body": true,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": false,
+            "reference_to_person_substituted": true,
+            "reference_to_workplace_law_substituted": true,
+            "reference_to_workplace_instrument_substituted": true,
+            "reference_to_industrial_body_substituted": true
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": true,
+            "person": false,
+            "law": false,
+            "instrument": false,
+            "body": false,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": true,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": false,
+            "reference_to_industrial_body_substituted": false
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": true,
+            "person": false,
+            "law": false,
+            "instrument": false,
+            "body": true,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": true,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": false,
+            "reference_to_industrial_body_substituted": true
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": true,
+            "person": false,
+            "law": false,
+            "instrument": true,
+            "body": false,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": true,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": true,
+            "reference_to_industrial_body_substituted": false
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": true,
+            "person": false,
+            "law": false,
+            "instrument": true,
+            "body": true,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": true,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": false,
+            "reference_to_workplace_instrument_substituted": true,
+            "reference_to_industrial_body_substituted": true
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employer": false,
+            "employee": false,
+            "association": false,
+            "officer": true,
+            "person": false,
+            "law": true,
+            "instrument": false,
+            "body": false,
+            "effective": true
+          },
+          "candidate_inputs": {
+            "reference_to_employer_substituted": false,
+            "reference_to_employee_substituted": false,
+            "reference_to_industrial_association_substituted": false,
+            "reference_to_officer_substituted": true,
+            "reference_to_person_substituted": false,
+            "reference_to_workplace_law_substituted": true,
+            "reference_to_workplace_instrument_substituted": false,
+            "reference_to_industrial_body_substituted": false
+          },
+          "reviewed_inputs": {
+            "nonemptySubstitution": true,
+            "provisionEffectiveUnderSubstitution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    }
+  ],
+  "bindings_sha256": "dbc0acede87da14c6c5e6d2c60eea34dc61d31175dc39295c1ea05f7996bb220"
+}

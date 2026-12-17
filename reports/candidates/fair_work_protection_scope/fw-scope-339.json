@@ -1,0 +1,143 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:18:23.251927+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "339",
+  "provision_key": "v3:02a6e27b7269f81c26413119cdbd19db8826de5afa336e8507a51b99ce8d23fb",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 339 Additional effect of this Part",
+  "extractor_version": 5,
+  "provision_sha256": "eb423c3bf438fb2d42ab7de14bed0f34171c1cb26478f21c11ec5d61a910c83f",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1551,
+    "sha256": "eb423c3bf438fb2d42ab7de14bed0f34171c1cb26478f21c11ec5d61a910c83f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the effect of applying one or more of the specified reference substitutions.",
+  "usage": {
+    "elapsed_ms": 4229.14,
+    "prompt_sha256": "264ebed31c10d2b6dc0407b01ab67cb5589c359cc716b3b60cbdd8ab96a7649c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 651,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 336,
+    "load_duration_ns": 141135535
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4229.14,
+        "prompt_sha256": "264ebed31c10d2b6dc0407b01ab67cb5589c359cc716b3b60cbdd8ab96a7649c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 651,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 336,
+        "load_duration_ns": 141135535
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "additional_effect_applies",
+    "meaning": "true means the additional effect of this Part applies due to one or more reference substitutions",
+    "inputs": [
+      "reference_to_employer_substituted",
+      "reference_to_employee_substituted",
+      "reference_to_industrial_association_substituted",
+      "reference_to_officer_substituted",
+      "reference_to_person_substituted",
+      "reference_to_workplace_law_substituted",
+      "reference_to_workplace_instrument_substituted",
+      "reference_to_industrial_body_substituted"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reference_to_employer_substituted",
+          "value": true
+        },
+        {
+          "input": "reference_to_employee_substituted",
+          "value": true
+        },
+        {
+          "input": "reference_to_industrial_association_substituted",
+          "value": true
+        },
+        {
+          "input": "reference_to_officer_substituted",
+          "value": true
+        },
+        {
+          "input": "reference_to_person_substituted",
+          "value": true
+        },
+        {
+          "input": "reference_to_workplace_law_substituted",
+          "value": true
+        },
+        {
+          "input": "reference_to_workplace_instrument_substituted",
+          "value": true
+        },
+        {
+          "input": "reference_to_industrial_body_substituted",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the effect of the substitution is not modeled",
+      "the interaction between substitutions is not modeled",
+      "the effect on other provisions is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reference_to_employer_substituted"
+      },
+      {
+        "var": "reference_to_employee_substituted"
+      },
+      {
+        "var": "reference_to_industrial_association_substituted"
+      },
+      {
+        "var": "reference_to_officer_substituted"
+      },
+      {
+        "var": "reference_to_person_substituted"
+      },
+      {
+        "var": "reference_to_workplace_law_substituted"
+      },
+      {
+        "var": "reference_to_workplace_instrument_substituted"
+      },
+      {
+        "var": "reference_to_industrial_body_substituted"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 35,
+    "end": 174,
+    "sha256": "089dbc76476c10866509f236555c5d8bca57a335987725dc3e495728d56826f2"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

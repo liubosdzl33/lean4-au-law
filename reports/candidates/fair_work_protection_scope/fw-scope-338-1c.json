@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:16:56.868992+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "338",
+  "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies",
+  "extractor_version": 5,
+  "provision_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+  "focus": "1",
+  "focus_span": {
+    "start": 38,
+    "end": 1065,
+    "sha256": "b049ea08016b420ae5431e4ac8639c1ba276387d5f4269714c369749bba72e7a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the advising, encouraging, inciting or coercion route concerning a constitutionally covered entity.",
+  "usage": {
+    "elapsed_ms": 3593.56,
+    "prompt_sha256": "23d01a9c1b09a217260a4ad6d6015f1bc86aeba3903f0f093597138b5d400e79",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 596,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 262,
+    "load_duration_ns": 135123146
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3593.56,
+        "prompt_sha256": "23d01a9c1b09a217260a4ad6d6015f1bc86aeba3903f0f093597138b5d400e79",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 596,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 262,
+        "load_duration_ns": 135123146
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "advising_encouraging_inciting_coercion_route",
+    "meaning": "true means the action consists of advising, encouraging, inciting, or coercion directed at a constitutionally covered entity",
+    "inputs": [
+      "constitutionally_covered_entity",
+      "action_taken_with_intent_to_coerce",
+      "action_towards_another_person",
+      "threatening_action_towards_another_person"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "constitutionally_covered_entity",
+          "value": true
+        },
+        {
+          "input": "action_taken_with_intent_to_coerce",
+          "value": true
+        },
+        {
+          "input": "action_towards_another_person",
+          "value": true
+        },
+        {
+          "input": "threatening_action_towards_another_person",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4, L5, L6",
+    "limitations": [
+      "does not model the legal definition of 'constitutionally covered entity'",
+      "does not model the legal definition of 'action taken with intent to coerce'",
+      "does not model the legal definition of 'action towards another person'",
+      "does not model the legal definition of 'threatening action towards another person'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "constitutionally_covered_entity"
+      },
+      {
+        "var": "action_taken_with_intent_to_coerce"
+      },
+      {
+        "var": "action_towards_another_person"
+      },
+      {
+        "var": "threatening_action_towards_another_person"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 318,
+    "end": 622,
+    "sha256": "139d0417542ddeb2dffd7e3de3f845e4bef256ae892acf1e21b91cf901179d9c"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

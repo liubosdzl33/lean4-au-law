@@ -14804,6 +14804,315 @@ theorem fw_guarantee_changed_matter_depends_on_wouldReduceFromLastUnaffected :
 theorem fw_guarantee_changed_matter_rejecting_assignment :
     fw_guarantee_changed_matter false false = false := rfl
 
+/- Reviewed on 2026-12-18. The general protections Part applies to action in a State referring under this Division, subject to the Division limitation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2A — Application of this Act in States that refer matters before 1 July 2009 / section 30G General protections / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b2dfb530d9cf17f162af65490b5f8aee57491939ac5721f6b1cb8f867815331f. -/
+def fw_scope_referral_g (actionInState referringBecauseOfDivision : Bool) : Bool :=
+  (actionInState && referringBecauseOfDivision)
+theorem fw_scope_referral_g_satisfying_assignment :
+    fw_scope_referral_g true true = true := rfl
+theorem fw_scope_referral_g_depends_on_actionInState :
+    (fw_scope_referral_g false true = false) ∧
+      fw_scope_referral_g true true = true := by constructor <;> rfl
+theorem fw_scope_referral_g_depends_on_referringBecauseOfDivision :
+    (fw_scope_referral_g true false = false) ∧
+      fw_scope_referral_g true true = true := by constructor <;> rfl
+theorem fw_scope_referral_g_rejecting_assignment :
+    fw_scope_referral_g false false = false := rfl
+
+/- Reviewed on 2026-12-18. The referral extension does not limit sections 338 and 339.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2A — Application of this Act in States that refer matters before 1 July 2009 / section 30G General protections / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b2dfb530d9cf17f162af65490b5f8aee57491939ac5721f6b1cb8f867815331f. -/
+def fw_scope_referral_g_preserves (sections338And339Apply : Bool) : Bool :=
+  sections338And339Apply
+theorem fw_scope_referral_g_preserves_satisfying_assignment :
+    fw_scope_referral_g_preserves true = true := rfl
+theorem fw_scope_referral_g_preserves_depends_on_sections338And339Apply :
+    (fw_scope_referral_g_preserves false = false) ∧
+      fw_scope_referral_g_preserves true = true := by constructor <;> rfl
+theorem fw_scope_referral_g_preserves_rejecting_assignment :
+    fw_scope_referral_g_preserves false = false := rfl
+
+/- Reviewed on 2026-12-18. The Division has effect in a referring State only to the extent of referred matters under 30B(1) giving sufficient legislative power.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2A — Application of this Act in States that refer matters before 1 July 2009 / section 30H Division only has effect if supported by reference.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2477c23fc36b49c31aa701616c6d768e4466b655c1828c32c32d89368a6657c9. -/
+def fw_scope_limit_h (mattersReferred sufficientLegislativePower : Bool) : Bool :=
+  (mattersReferred && sufficientLegislativePower)
+theorem fw_scope_limit_h_satisfying_assignment :
+    fw_scope_limit_h true true = true := rfl
+theorem fw_scope_limit_h_depends_on_mattersReferred :
+    (fw_scope_limit_h false true = false) ∧
+      fw_scope_limit_h true true = true := by constructor <;> rfl
+theorem fw_scope_limit_h_depends_on_sufficientLegislativePower :
+    (fw_scope_limit_h true false = false) ∧
+      fw_scope_limit_h true true = true := by constructor <;> rfl
+theorem fw_scope_limit_h_rejecting_assignment :
+    fw_scope_limit_h false false = false := rfl
+
+/- Reviewed on 2026-12-18. The general protections Part applies to action in a State referring under this Division, subject to the Division limitation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2B — Application of this Act in States that refer matters after 1 July 2009 but on or before 1 January 2010 / section 30R General protections / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e3847ab70b1c54651b074419e4a41c17628f8fd1cc96b03c9d634c24c30a413b. -/
+def fw_scope_referral_r (actionInState referringBecauseOfDivision : Bool) : Bool :=
+  (actionInState && referringBecauseOfDivision)
+theorem fw_scope_referral_r_satisfying_assignment :
+    fw_scope_referral_r true true = true := rfl
+theorem fw_scope_referral_r_depends_on_actionInState :
+    (fw_scope_referral_r false true = false) ∧
+      fw_scope_referral_r true true = true := by constructor <;> rfl
+theorem fw_scope_referral_r_depends_on_referringBecauseOfDivision :
+    (fw_scope_referral_r true false = false) ∧
+      fw_scope_referral_r true true = true := by constructor <;> rfl
+theorem fw_scope_referral_r_rejecting_assignment :
+    fw_scope_referral_r false false = false := rfl
+
+/- Reviewed on 2026-12-18. The referral extension does not limit sections 338 and 339.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2B — Application of this Act in States that refer matters after 1 July 2009 but on or before 1 January 2010 / section 30R General protections / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e3847ab70b1c54651b074419e4a41c17628f8fd1cc96b03c9d634c24c30a413b. -/
+def fw_scope_referral_r_preserves (sections338And339Apply : Bool) : Bool :=
+  sections338And339Apply
+theorem fw_scope_referral_r_preserves_satisfying_assignment :
+    fw_scope_referral_r_preserves true = true := rfl
+theorem fw_scope_referral_r_preserves_depends_on_sections338And339Apply :
+    (fw_scope_referral_r_preserves false = false) ∧
+      fw_scope_referral_r_preserves true = true := by constructor <;> rfl
+theorem fw_scope_referral_r_preserves_rejecting_assignment :
+    fw_scope_referral_r_preserves false = false := rfl
+
+/- Reviewed on 2026-12-18. The Division has effect in a referring State only to the extent of referred matters under 30L(1) giving sufficient legislative power.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2B — Application of this Act in States that refer matters after 1 July 2009 but on or before 1 January 2010 / section 30S Division only has effect if supported by reference.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b476bc1ab7b6cb1a7cfb110a1d5ffc5327291df85074f881d4fa4b8606b1b181. -/
+def fw_scope_limit_s (mattersReferred sufficientLegislativePower : Bool) : Bool :=
+  (mattersReferred && sufficientLegislativePower)
+theorem fw_scope_limit_s_satisfying_assignment :
+    fw_scope_limit_s true true = true := rfl
+theorem fw_scope_limit_s_depends_on_mattersReferred :
+    (fw_scope_limit_s false true = false) ∧
+      fw_scope_limit_s true true = true := by constructor <;> rfl
+theorem fw_scope_limit_s_depends_on_sufficientLegislativePower :
+    (fw_scope_limit_s true false = false) ∧
+      fw_scope_limit_s true true = true := by constructor <;> rfl
+theorem fw_scope_limit_s_rejecting_assignment :
+    fw_scope_limit_s false false = false := rfl
+
+/- Reviewed on 2026-12-18. Action taken by a constitutionally covered entity is within paragraph 338(1)(a).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea. -/
+def fw_scope_by_covered (takenByCovered : Bool) : Bool :=
+  takenByCovered
+theorem fw_scope_by_covered_satisfying_assignment :
+    fw_scope_by_covered true = true := rfl
+theorem fw_scope_by_covered_depends_on_takenByCovered :
+    (fw_scope_by_covered false = false) ∧
+      fw_scope_by_covered true = true := by constructor <;> rfl
+theorem fw_scope_by_covered_rejecting_assignment :
+    fw_scope_by_covered false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 338(1)(b) covers actual, capable or intended effects on the activities, functions, relationships or business of a covered entity.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea. -/
+def fw_scope_affects_covered (affectsCovered capableOfAffectingCovered intentToAffectCovered : Bool) : Bool :=
+  (affectsCovered || capableOfAffectingCovered || intentToAffectCovered)
+theorem fw_scope_affects_covered_satisfying_assignment :
+    fw_scope_affects_covered false false true = true := rfl
+theorem fw_scope_affects_covered_depends_on_affectsCovered :
+    (fw_scope_affects_covered false false false = false) ∧
+      fw_scope_affects_covered true false false = true := by constructor <;> rfl
+theorem fw_scope_affects_covered_depends_on_capableOfAffectingCovered :
+    (fw_scope_affects_covered false false false = false) ∧
+      fw_scope_affects_covered false true false = true := by constructor <;> rfl
+theorem fw_scope_affects_covered_depends_on_intentToAffectCovered :
+    (fw_scope_affects_covered false false false = false) ∧
+      fw_scope_affects_covered false false true = true := by constructor <;> rfl
+theorem fw_scope_affects_covered_rejecting_assignment :
+    fw_scope_affects_covered false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 338(1)(c) requires a covered target and the specified action or threat concerning another person, through advice, encouragement, incitement or intended coercion.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea. -/
+def fw_scope_influence (targetCovered advisesEncouragesIncites intentToCoerce actionForOther threatOfActionForOther : Bool) : Bool :=
+  (targetCovered && (advisesEncouragesIncites || intentToCoerce) && (actionForOther || threatOfActionForOther))
+theorem fw_scope_influence_satisfying_assignment :
+    fw_scope_influence true false true false true = true := rfl
+theorem fw_scope_influence_depends_on_targetCovered :
+    (fw_scope_influence false false true false true = false) ∧
+      fw_scope_influence true false true false true = true := by constructor <;> rfl
+theorem fw_scope_influence_depends_on_advisesEncouragesIncites :
+    (fw_scope_influence true false false false true = false) ∧
+      fw_scope_influence true true false false true = true := by constructor <;> rfl
+theorem fw_scope_influence_depends_on_intentToCoerce :
+    (fw_scope_influence true false false false true = false) ∧
+      fw_scope_influence true false true false true = true := by constructor <;> rfl
+theorem fw_scope_influence_depends_on_actionForOther :
+    (fw_scope_influence true false true false false = false) ∧
+      fw_scope_influence true false true true false = true := by constructor <;> rfl
+theorem fw_scope_influence_depends_on_threatOfActionForOther :
+    (fw_scope_influence true false true false false = false) ∧
+      fw_scope_influence true false true false true = true := by constructor <;> rfl
+theorem fw_scope_influence_rejecting_assignment :
+    fw_scope_influence false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 338(1)(d) covers action taken in a Territory or Commonwealth place.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea. -/
+def fw_scope_place (inTerritory inCommonwealthPlace : Bool) : Bool :=
+  (inTerritory || inCommonwealthPlace)
+theorem fw_scope_place_satisfying_assignment :
+    fw_scope_place false true = true := rfl
+theorem fw_scope_place_depends_on_inTerritory :
+    (fw_scope_place false false = false) ∧
+      fw_scope_place true false = true := by constructor <;> rfl
+theorem fw_scope_place_depends_on_inCommonwealthPlace :
+    (fw_scope_place false false = false) ∧
+      fw_scope_place false true = true := by constructor <;> rfl
+theorem fw_scope_place_rejecting_assignment :
+    fw_scope_place false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 338(1)(e) concerns action by the specified employer affecting, capable of affecting or intended to affect its employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea. -/
+def fw_scope_employer (tradeEmployer territoryEmployer affectsEmployee capableOfAffectingEmployee intentToAffectEmployee : Bool) : Bool :=
+  ((tradeEmployer || territoryEmployer) && (affectsEmployee || capableOfAffectingEmployee || intentToAffectEmployee))
+theorem fw_scope_employer_satisfying_assignment :
+    fw_scope_employer false true false false true = true := rfl
+theorem fw_scope_employer_depends_on_tradeEmployer :
+    (fw_scope_employer false false false false true = false) ∧
+      fw_scope_employer true false false false true = true := by constructor <;> rfl
+theorem fw_scope_employer_depends_on_territoryEmployer :
+    (fw_scope_employer false false false false true = false) ∧
+      fw_scope_employer false true false false true = true := by constructor <;> rfl
+theorem fw_scope_employer_depends_on_affectsEmployee :
+    (fw_scope_employer false true false false false = false) ∧
+      fw_scope_employer false true true false false = true := by constructor <;> rfl
+theorem fw_scope_employer_depends_on_capableOfAffectingEmployee :
+    (fw_scope_employer false true false false false = false) ∧
+      fw_scope_employer false true false true false = true := by constructor <;> rfl
+theorem fw_scope_employer_depends_on_intentToAffectEmployee :
+    (fw_scope_employer false true false false false = false) ∧
+      fw_scope_employer false true false false true = true := by constructor <;> rfl
+theorem fw_scope_employer_rejecting_assignment :
+    fw_scope_employer false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 338(1)(f) concerns action by an employee of a qualifying employer affecting, capable of affecting or intended to affect that employer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea. -/
+def fw_scope_employee (employeeOfQualifyingEmployer affectsEmployer capableOfAffectingEmployer intentToAffectEmployer : Bool) : Bool :=
+  (employeeOfQualifyingEmployer && (affectsEmployer || capableOfAffectingEmployer || intentToAffectEmployer))
+theorem fw_scope_employee_satisfying_assignment :
+    fw_scope_employee true false false true = true := rfl
+theorem fw_scope_employee_depends_on_employeeOfQualifyingEmployer :
+    (fw_scope_employee false false false true = false) ∧
+      fw_scope_employee true false false true = true := by constructor <;> rfl
+theorem fw_scope_employee_depends_on_affectsEmployer :
+    (fw_scope_employee true false false false = false) ∧
+      fw_scope_employee true true false false = true := by constructor <;> rfl
+theorem fw_scope_employee_depends_on_capableOfAffectingEmployer :
+    (fw_scope_employee true false false false = false) ∧
+      fw_scope_employee true false true false = true := by constructor <;> rfl
+theorem fw_scope_employee_depends_on_intentToAffectEmployer :
+    (fw_scope_employee true false false false = false) ∧
+      fw_scope_employee true false false true = true := by constructor <;> rfl
+theorem fw_scope_employee_rejecting_assignment :
+    fw_scope_employee false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 338(2) lists the five classes of constitutionally covered entity.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea. -/
+def fw_scope_covered (constitutionalCorporation commonwealth commonwealthAuthority territoryBodyCorporate organisation : Bool) : Bool :=
+  (constitutionalCorporation || commonwealth || commonwealthAuthority || territoryBodyCorporate || organisation)
+theorem fw_scope_covered_satisfying_assignment :
+    fw_scope_covered false false false false true = true := rfl
+theorem fw_scope_covered_depends_on_constitutionalCorporation :
+    (fw_scope_covered false false false false false = false) ∧
+      fw_scope_covered true false false false false = true := by constructor <;> rfl
+theorem fw_scope_covered_depends_on_commonwealth :
+    (fw_scope_covered false false false false false = false) ∧
+      fw_scope_covered false true false false false = true := by constructor <;> rfl
+theorem fw_scope_covered_depends_on_commonwealthAuthority :
+    (fw_scope_covered false false false false false = false) ∧
+      fw_scope_covered false false true false false = true := by constructor <;> rfl
+theorem fw_scope_covered_depends_on_territoryBodyCorporate :
+    (fw_scope_covered false false false false false = false) ∧
+      fw_scope_covered false false false true false = true := by constructor <;> rfl
+theorem fw_scope_covered_depends_on_organisation :
+    (fw_scope_covered false false false false false = false) ∧
+      fw_scope_covered false false false false true = true := by constructor <;> rfl
+theorem fw_scope_covered_rejecting_assignment :
+    fw_scope_covered false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A trade and commerce employer has the meaning in paragraph 14(d).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea. -/
+def fw_scope_trade (nationalEmployer14d : Bool) : Bool :=
+  nationalEmployer14d
+theorem fw_scope_trade_satisfying_assignment :
+    fw_scope_trade true = true := rfl
+theorem fw_scope_trade_depends_on_nationalEmployer14d :
+    (fw_scope_trade false = false) ∧
+      fw_scope_trade true = true := by constructor <;> rfl
+theorem fw_scope_trade_rejecting_assignment :
+    fw_scope_trade false = false := rfl
+
+/- Reviewed on 2026-12-18. A Territory employer has the meaning in paragraph 14(f).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea. -/
+def fw_scope_territory (nationalEmployer14f : Bool) : Bool :=
+  nationalEmployer14f
+theorem fw_scope_territory_satisfying_assignment :
+    fw_scope_territory true = true := rfl
+theorem fw_scope_territory_depends_on_nationalEmployer14f :
+    (fw_scope_territory false = false) ∧
+      fw_scope_territory true = true := by constructor <;> rfl
+theorem fw_scope_territory_rejecting_assignment :
+    fw_scope_territory false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 339 adds the effect of a provision under any one or more of the listed reference substitutions. The provision interpretation is supplied.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 339 Additional effect of this Part.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: eb423c3bf438fb2d42ab7de14bed0f34171c1cb26478f21c11ec5d61a910c83f. -/
+def fw_scope_substitution (nonemptySubstitution provisionEffectiveUnderSubstitution : Bool) : Bool :=
+  (nonemptySubstitution && provisionEffectiveUnderSubstitution)
+theorem fw_scope_substitution_satisfying_assignment :
+    fw_scope_substitution true true = true := rfl
+theorem fw_scope_substitution_depends_on_nonemptySubstitution :
+    (fw_scope_substitution false true = false) ∧
+      fw_scope_substitution true true = true := by constructor <;> rfl
+theorem fw_scope_substitution_depends_on_provisionEffectiveUnderSubstitution :
+    (fw_scope_substitution true false = false) ∧
+      fw_scope_substitution true true = true := by constructor <;> rfl
+theorem fw_scope_substitution_rejecting_assignment :
+    fw_scope_substitution false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -23287,5 +23596,197 @@ theorem fw_guarantee_changed_matter_input_assignments_are_distinct : (booleanAss
 theorem fw_guarantee_changed_matter_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fw_guarantee_changed_matter_truth_table_true_count : booleanTrueCount fw_guarantee_changed_matter_truth_table = 1 := by decide
 theorem fw_guarantee_changed_matter_truth_table_false_count : booleanFalseCount fw_guarantee_changed_matter_truth_table = 3 := by decide
+
+def fw_scope_referral_g_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actionInState, referringBecauseOfDivision] =>
+        fw_scope_referral_g actionInState referringBecauseOfDivision
+    | _ => false)
+theorem fw_scope_referral_g_truth_table_row_count : fw_scope_referral_g_truth_table.length = 4 := by simp [fw_scope_referral_g_truth_table, booleanAssignments_length]
+theorem fw_scope_referral_g_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_scope_referral_g_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_scope_referral_g_truth_table_true_count : booleanTrueCount fw_scope_referral_g_truth_table = 1 := by decide
+theorem fw_scope_referral_g_truth_table_false_count : booleanFalseCount fw_scope_referral_g_truth_table = 3 := by decide
+
+def fw_scope_referral_g_preserves_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sections338And339Apply] =>
+        fw_scope_referral_g_preserves sections338And339Apply
+    | _ => false)
+theorem fw_scope_referral_g_preserves_truth_table_row_count : fw_scope_referral_g_preserves_truth_table.length = 2 := by simp [fw_scope_referral_g_preserves_truth_table, booleanAssignments_length]
+theorem fw_scope_referral_g_preserves_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_scope_referral_g_preserves_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_scope_referral_g_preserves_truth_table_true_count : booleanTrueCount fw_scope_referral_g_preserves_truth_table = 1 := by decide
+theorem fw_scope_referral_g_preserves_truth_table_false_count : booleanFalseCount fw_scope_referral_g_preserves_truth_table = 1 := by decide
+
+def fw_scope_limit_h_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [mattersReferred, sufficientLegislativePower] =>
+        fw_scope_limit_h mattersReferred sufficientLegislativePower
+    | _ => false)
+theorem fw_scope_limit_h_truth_table_row_count : fw_scope_limit_h_truth_table.length = 4 := by simp [fw_scope_limit_h_truth_table, booleanAssignments_length]
+theorem fw_scope_limit_h_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_scope_limit_h_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_scope_limit_h_truth_table_true_count : booleanTrueCount fw_scope_limit_h_truth_table = 1 := by decide
+theorem fw_scope_limit_h_truth_table_false_count : booleanFalseCount fw_scope_limit_h_truth_table = 3 := by decide
+
+def fw_scope_referral_r_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actionInState, referringBecauseOfDivision] =>
+        fw_scope_referral_r actionInState referringBecauseOfDivision
+    | _ => false)
+theorem fw_scope_referral_r_truth_table_row_count : fw_scope_referral_r_truth_table.length = 4 := by simp [fw_scope_referral_r_truth_table, booleanAssignments_length]
+theorem fw_scope_referral_r_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_scope_referral_r_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_scope_referral_r_truth_table_true_count : booleanTrueCount fw_scope_referral_r_truth_table = 1 := by decide
+theorem fw_scope_referral_r_truth_table_false_count : booleanFalseCount fw_scope_referral_r_truth_table = 3 := by decide
+
+def fw_scope_referral_r_preserves_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sections338And339Apply] =>
+        fw_scope_referral_r_preserves sections338And339Apply
+    | _ => false)
+theorem fw_scope_referral_r_preserves_truth_table_row_count : fw_scope_referral_r_preserves_truth_table.length = 2 := by simp [fw_scope_referral_r_preserves_truth_table, booleanAssignments_length]
+theorem fw_scope_referral_r_preserves_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_scope_referral_r_preserves_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_scope_referral_r_preserves_truth_table_true_count : booleanTrueCount fw_scope_referral_r_preserves_truth_table = 1 := by decide
+theorem fw_scope_referral_r_preserves_truth_table_false_count : booleanFalseCount fw_scope_referral_r_preserves_truth_table = 1 := by decide
+
+def fw_scope_limit_s_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [mattersReferred, sufficientLegislativePower] =>
+        fw_scope_limit_s mattersReferred sufficientLegislativePower
+    | _ => false)
+theorem fw_scope_limit_s_truth_table_row_count : fw_scope_limit_s_truth_table.length = 4 := by simp [fw_scope_limit_s_truth_table, booleanAssignments_length]
+theorem fw_scope_limit_s_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_scope_limit_s_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_scope_limit_s_truth_table_true_count : booleanTrueCount fw_scope_limit_s_truth_table = 1 := by decide
+theorem fw_scope_limit_s_truth_table_false_count : booleanFalseCount fw_scope_limit_s_truth_table = 3 := by decide
+
+def fw_scope_by_covered_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [takenByCovered] =>
+        fw_scope_by_covered takenByCovered
+    | _ => false)
+theorem fw_scope_by_covered_truth_table_row_count : fw_scope_by_covered_truth_table.length = 2 := by simp [fw_scope_by_covered_truth_table, booleanAssignments_length]
+theorem fw_scope_by_covered_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_scope_by_covered_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_scope_by_covered_truth_table_true_count : booleanTrueCount fw_scope_by_covered_truth_table = 1 := by decide
+theorem fw_scope_by_covered_truth_table_false_count : booleanFalseCount fw_scope_by_covered_truth_table = 1 := by decide
+
+def fw_scope_affects_covered_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [affectsCovered, capableOfAffectingCovered, intentToAffectCovered] =>
+        fw_scope_affects_covered affectsCovered capableOfAffectingCovered intentToAffectCovered
+    | _ => false)
+theorem fw_scope_affects_covered_truth_table_row_count : fw_scope_affects_covered_truth_table.length = 8 := by simp [fw_scope_affects_covered_truth_table, booleanAssignments_length]
+theorem fw_scope_affects_covered_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_scope_affects_covered_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_scope_affects_covered_truth_table_true_count : booleanTrueCount fw_scope_affects_covered_truth_table = 7 := by decide
+theorem fw_scope_affects_covered_truth_table_false_count : booleanFalseCount fw_scope_affects_covered_truth_table = 1 := by decide
+
+def fw_scope_influence_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [targetCovered, advisesEncouragesIncites, intentToCoerce, actionForOther, threatOfActionForOther] =>
+        fw_scope_influence targetCovered advisesEncouragesIncites intentToCoerce actionForOther threatOfActionForOther
+    | _ => false)
+theorem fw_scope_influence_truth_table_row_count : fw_scope_influence_truth_table.length = 32 := by simp [fw_scope_influence_truth_table, booleanAssignments_length]
+theorem fw_scope_influence_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_scope_influence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_scope_influence_truth_table_true_count : booleanTrueCount fw_scope_influence_truth_table = 9 := by decide
+theorem fw_scope_influence_truth_table_false_count : booleanFalseCount fw_scope_influence_truth_table = 23 := by decide
+
+def fw_scope_place_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inTerritory, inCommonwealthPlace] =>
+        fw_scope_place inTerritory inCommonwealthPlace
+    | _ => false)
+theorem fw_scope_place_truth_table_row_count : fw_scope_place_truth_table.length = 4 := by simp [fw_scope_place_truth_table, booleanAssignments_length]
+theorem fw_scope_place_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_scope_place_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_scope_place_truth_table_true_count : booleanTrueCount fw_scope_place_truth_table = 3 := by decide
+theorem fw_scope_place_truth_table_false_count : booleanFalseCount fw_scope_place_truth_table = 1 := by decide
+
+def fw_scope_employer_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [tradeEmployer, territoryEmployer, affectsEmployee, capableOfAffectingEmployee, intentToAffectEmployee] =>
+        fw_scope_employer tradeEmployer territoryEmployer affectsEmployee capableOfAffectingEmployee intentToAffectEmployee
+    | _ => false)
+theorem fw_scope_employer_truth_table_row_count : fw_scope_employer_truth_table.length = 32 := by simp [fw_scope_employer_truth_table, booleanAssignments_length]
+theorem fw_scope_employer_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_scope_employer_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_scope_employer_truth_table_true_count : booleanTrueCount fw_scope_employer_truth_table = 21 := by decide
+theorem fw_scope_employer_truth_table_false_count : booleanFalseCount fw_scope_employer_truth_table = 11 := by decide
+
+def fw_scope_employee_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [employeeOfQualifyingEmployer, affectsEmployer, capableOfAffectingEmployer, intentToAffectEmployer] =>
+        fw_scope_employee employeeOfQualifyingEmployer affectsEmployer capableOfAffectingEmployer intentToAffectEmployer
+    | _ => false)
+theorem fw_scope_employee_truth_table_row_count : fw_scope_employee_truth_table.length = 16 := by simp [fw_scope_employee_truth_table, booleanAssignments_length]
+theorem fw_scope_employee_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_scope_employee_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_scope_employee_truth_table_true_count : booleanTrueCount fw_scope_employee_truth_table = 7 := by decide
+theorem fw_scope_employee_truth_table_false_count : booleanFalseCount fw_scope_employee_truth_table = 9 := by decide
+
+def fw_scope_covered_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [constitutionalCorporation, commonwealth, commonwealthAuthority, territoryBodyCorporate, organisation] =>
+        fw_scope_covered constitutionalCorporation commonwealth commonwealthAuthority territoryBodyCorporate organisation
+    | _ => false)
+theorem fw_scope_covered_truth_table_row_count : fw_scope_covered_truth_table.length = 32 := by simp [fw_scope_covered_truth_table, booleanAssignments_length]
+theorem fw_scope_covered_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_scope_covered_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_scope_covered_truth_table_true_count : booleanTrueCount fw_scope_covered_truth_table = 31 := by decide
+theorem fw_scope_covered_truth_table_false_count : booleanFalseCount fw_scope_covered_truth_table = 1 := by decide
+
+def fw_scope_trade_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [nationalEmployer14d] =>
+        fw_scope_trade nationalEmployer14d
+    | _ => false)
+theorem fw_scope_trade_truth_table_row_count : fw_scope_trade_truth_table.length = 2 := by simp [fw_scope_trade_truth_table, booleanAssignments_length]
+theorem fw_scope_trade_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_scope_trade_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_scope_trade_truth_table_true_count : booleanTrueCount fw_scope_trade_truth_table = 1 := by decide
+theorem fw_scope_trade_truth_table_false_count : booleanFalseCount fw_scope_trade_truth_table = 1 := by decide
+
+def fw_scope_territory_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [nationalEmployer14f] =>
+        fw_scope_territory nationalEmployer14f
+    | _ => false)
+theorem fw_scope_territory_truth_table_row_count : fw_scope_territory_truth_table.length = 2 := by simp [fw_scope_territory_truth_table, booleanAssignments_length]
+theorem fw_scope_territory_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_scope_territory_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_scope_territory_truth_table_true_count : booleanTrueCount fw_scope_territory_truth_table = 1 := by decide
+theorem fw_scope_territory_truth_table_false_count : booleanFalseCount fw_scope_territory_truth_table = 1 := by decide
+
+def fw_scope_substitution_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [nonemptySubstitution, provisionEffectiveUnderSubstitution] =>
+        fw_scope_substitution nonemptySubstitution provisionEffectiveUnderSubstitution
+    | _ => false)
+theorem fw_scope_substitution_truth_table_row_count : fw_scope_substitution_truth_table.length = 4 := by simp [fw_scope_substitution_truth_table, booleanAssignments_length]
+theorem fw_scope_substitution_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_scope_substitution_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_scope_substitution_truth_table_true_count : booleanTrueCount fw_scope_substitution_truth_table = 1 := by decide
+theorem fw_scope_substitution_truth_table_false_count : booleanFalseCount fw_scope_substitution_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

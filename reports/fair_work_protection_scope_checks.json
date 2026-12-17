@@ -1,0 +1,66 @@
+{
+  "model_sha256": "c7ef19321ea74acadc4770055c78114751b995d38e19a8fff961980f4cd09180",
+  "spec_sha256": {
+    "30G": "b6ab84616808bfed0fdcae16fb1359af97435f3f5adc48dc016428a2196f19af",
+    "30H": "a09f396e5071a977b61f28c39ab70770a00451c593fa40e6b8c94e8275de9d88",
+    "30R": "75cd7efb553fc8410f4f713c55ebea7ffcdac4f90cca1487c20d4838378d1821",
+    "30S": "b1f559aec4d72b149a51eab83c0bd543913ba45f0b118a5cf01efe55f386c214",
+    "338": "22c6e00032cea92269d6e9b5cfc58f653099a2c295dfb2905555b460bc919e3a",
+    "339": "b67246aa338680acb0d6239673c7b6a99c47ba330846261f237014ef74dac54f"
+  },
+  "scope": "Sections 30G–30H, 30R–30S and 338–339. Legal classifications and provision interpretations are supplied.",
+  "checks": [
+    {
+      "scenario": "covered-entity",
+      "assignments": 6
+    },
+    {
+      "scenario": "covered-effects",
+      "assignments": 8
+    },
+    {
+      "scenario": "employer-effects",
+      "assignments": 8
+    },
+    {
+      "scenario": "employee-effects",
+      "assignments": 8
+    },
+    {
+      "scenario": "influence",
+      "assignments": 128
+    },
+    {
+      "scenario": "employer-route",
+      "assignments": 32
+    },
+    {
+      "scenario": "route-composition",
+      "assignments": 64
+    },
+    {
+      "scenario": "referral",
+      "assignments": 32
+    },
+    {
+      "scenario": "independent-referral",
+      "assignments": 8
+    },
+    {
+      "scenario": "section340-interaction",
+      "assignments": 256
+    },
+    {
+      "scenario": "substitution-bits",
+      "assignments": 2048
+    },
+    {
+      "scenario": "substitution-search",
+      "assignments": 4
+    },
+    {
+      "scenario": "original-or-additional",
+      "assignments": 4
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-30g.json",
+      "reviewed_rule": "fw_scope_referral_g",
+      "variables": [
+        "action",
+        "ref"
+      ],
+      "candidate_bindings": {
+        "referencing_state": {
+          "var": "ref"
+        }
+      },
+      "reviewed_bindings": {
+        "actionInState": {
+          "var": "action"
+        },
+        "referringBecauseOfDivision": {
+          "var": "ref"
+        }
+      },
+      "assumptions": "Ref means a State referring because of this Division. The action must also be taken in that State."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-30r.json",
+      "reviewed_rule": "fw_scope_referral_r",
+      "variables": [
+        "action",
+        "ref",
+        "after",
+        "before",
+        "state"
+      ],
+      "candidate_bindings": {
+        "referral_made_after_1_july_2009": {
+          "var": "after"
+        },
+        "referral_made_before_1_january_2010": {
+          "var": "before"
+        },
+        "state_is_referring_state": {
+          "var": "state"
+        }
+      },
+      "reviewed_bindings": {
+        "actionInState": {
+          "var": "action"
+        },
+        "referringBecauseOfDivision": {
+          "var": "ref"
+        }
+      },
+      "assumptions": "Ref means referral because of this Division. Date predicates alone do not establish the statutory referral or action location."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-1a.json",
+      "reviewed_rule": "fw_scope_by_covered",
+      "variables": [
+        "covered"
+      ],
+      "candidate_bindings": {
+        "action_taken_by_constitutionally_covered_entity": {
+          "var": "covered"
+        }
+      },
+      "reviewed_bindings": {
+        "takenByCovered": {
+          "var": "covered"
+        }
+      },
+      "assumptions": "Covered means an entity within section 338(2)."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-1b.json",
+      "reviewed_rule": "fw_scope_affects_covered",
+      "variables": [
+        "affects",
+        "capable",
+        "intent"
+      ],
+      "candidate_bindings": {
+        "action_affects_covered_entity": {
+          "var": "affects"
+        },
+        "action_capable_of_affecting_covered_entity": {
+          "var": "capable"
+        },
+        "action_intent_to_affect_covered_entity": {
+          "var": "intent"
+        }
+      },
+      "reviewed_bindings": {
+        "affectsCovered": {
+          "var": "affects"
+        },
+        "capableOfAffectingCovered": {
+          "var": "capable"
+        },
+        "intentToAffectCovered": {
+          "var": "intent"
+        }
+      },
+      "assumptions": "Each effect concerns the activities, functions, relationships or business of a constitutionally covered entity."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-1c.json",
+      "reviewed_rule": "fw_scope_influence",
+      "variables": [
+        "target",
+        "advice",
+        "coerce",
+        "action",
+        "threat"
+      ],
+      "candidate_bindings": {
+        "constitutionally_covered_entity": {
+          "var": "target"
+        },
+        "action_taken_with_intent_to_coerce": {
+          "var": "coerce"
+        },
+        "action_towards_another_person": {
+          "var": "action"
+        },
+        "threatening_action_towards_another_person": {
+          "var": "threat"
+        }
+      },
+      "reviewed_bindings": {
+        "targetCovered": {
+          "var": "target"
+        },
+        "advisesEncouragesIncites": {
+          "var": "advice"
+        },
+        "intentToCoerce": {
+          "var": "coerce"
+        },
+        "actionForOther": {
+          "var": "action"
+        },
+        "threatOfActionForOther": {
+          "var": "threat"
+        }
+      },
+      "assumptions": "Advice includes encouragement or incitement. Action and threat concern another person. The candidate lacks the non-coercive advice route."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-1d.json",
+      "reviewed_rule": "fw_scope_place",
+      "variables": [
+        "territory",
+        "place"
+      ],
+      "candidate_bindings": {
+        "action_taken_in_territory": {
+          "var": "territory"
+        },
+        "action_taken_in_commonwealth_place": {
+          "var": "place"
+        }
+      },
+      "reviewed_bindings": {
+        "inTerritory": {
+          "var": "territory"
+        },
+        "inCommonwealthPlace": {
+          "var": "place"
+        }
+      },
+      "assumptions": "The two locations are alternatives."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope_retry/fw-scope-338-1e-retry.json",
+      "reviewed_rule": "fw_scope_employer",
+      "variables": [
+        "trade",
+        "territory",
+        "affects",
+        "capable",
+        "intent"
+      ],
+      "candidate_bindings": {
+        "trade_and_commerce_employer": {
+          "var": "trade"
+        },
+        "territory_employer": {
+          "var": "territory"
+        },
+        "action_affects_employee": {
+          "var": "affects"
+        },
+        "action_capable_of_affecting_employee": {
+          "var": "capable"
+        },
+        "action_taken_with_intent_to_affect_employee": {
+          "var": "intent"
+        }
+      },
+      "reviewed_bindings": {
+        "tradeEmployer": {
+          "var": "trade"
+        },
+        "territoryEmployer": {
+          "var": "territory"
+        },
+        "affectsEmployee": {
+          "var": "affects"
+        },
+        "capableOfAffectingEmployee": {
+          "var": "capable"
+        },
+        "intentToAffectEmployee": {
+          "var": "intent"
+        }
+      },
+      "assumptions": "All effects concern an employee of the qualifying employer."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-1f.json",
+      "reviewed_rule": "fw_scope_employee",
+      "variables": [
+        "employee",
+        "qualifying",
+        "affects",
+        "capable",
+        "intent"
+      ],
+      "candidate_bindings": {
+        "action_taken_by_employee": {
+          "var": "employee"
+        },
+        "affects_employer": {
+          "var": "affects"
+        },
+        "capable_of_affecting_employer": {
+          "var": "capable"
+        },
+        "intent_to_affect_employer": {
+          "var": "intent"
+        }
+      },
+      "reviewed_bindings": {
+        "employeeOfQualifyingEmployer": {
+          "and": [
+            {
+              "var": "employee"
+            },
+            {
+              "var": "qualifying"
+            }
+          ]
+        },
+        "affectsEmployer": {
+          "var": "affects"
+        },
+        "capableOfAffectingEmployer": {
+          "var": "capable"
+        },
+        "intentToAffectEmployer": {
+          "var": "intent"
+        }
+      },
+      "assumptions": "Qualifying means the employee works for a trade and commerce or Territory employer. Effects concern that employer."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-2.json",
+      "reviewed_rule": "fw_scope_covered",
+      "variables": [
+        "corporation",
+        "commonwealth",
+        "authority",
+        "territory",
+        "organisation"
+      ],
+      "candidate_bindings": {
+        "is_constitutional_corporation": {
+          "var": "corporation"
+        },
+        "is_commonwealth": {
+          "var": "commonwealth"
+        },
+        "is_commonwealth_authority": {
+          "var": "authority"
+        },
+        "is_body_corporate_incorporated_in_territory": {
+          "var": "territory"
+        },
+        "is_organisation": {
+          "var": "organisation"
+        }
+      },
+      "reviewed_bindings": {
+        "constitutionalCorporation": {
+          "var": "corporation"
+        },
+        "commonwealth": {
+          "var": "commonwealth"
+        },
+        "commonwealthAuthority": {
+          "var": "authority"
+        },
+        "territoryBodyCorporate": {
+          "var": "territory"
+        },
+        "organisation": {
+          "var": "organisation"
+        }
+      },
+      "assumptions": "Each variable is a supplied section 338(2) classification."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-3.json",
+      "reviewed_rule": "fw_scope_trade",
+      "variables": [
+        "national",
+        "specific"
+      ],
+      "candidate_bindings": {
+        "national_system_employer": {
+          "var": "national"
+        }
+      },
+      "reviewed_bindings": {
+        "nationalEmployer14d": {
+          "var": "specific"
+        }
+      },
+      "assumptions": "The paragraph 14 classification implies national system employer status. Other national system employers do not necessarily meet this paragraph.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "specific"
+            }
+          },
+          {
+            "var": "national"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-338-4.json",
+      "reviewed_rule": "fw_scope_territory",
+      "variables": [
+        "national",
+        "specific"
+      ],
+      "candidate_bindings": {
+        "national_system_employer": {
+          "var": "national"
+        }
+      },
+      "reviewed_bindings": {
+        "nationalEmployer14f": {
+          "var": "specific"
+        }
+      },
+      "assumptions": "The paragraph 14 classification implies national system employer status. Other national system employers do not necessarily meet this paragraph.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "specific"
+            }
+          },
+          {
+            "var": "national"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/fair_work_protection_scope/fw-scope-339.json",
+      "reviewed_rule": "fw_scope_substitution",
+      "variables": [
+        "employer",
+        "employee",
+        "association",
+        "officer",
+        "person",
+        "law",
+        "instrument",
+        "body",
+        "effective"
+      ],
+      "candidate_bindings": {
+        "reference_to_employer_substituted": {
+          "var": "employer"
+        },
+        "reference_to_employee_substituted": {
+          "var": "employee"
+        },
+        "reference_to_industrial_association_substituted": {
+          "var": "association"
+        },
+        "reference_to_officer_substituted": {
+          "var": "officer"
+        },
+        "reference_to_person_substituted": {
+          "var": "person"
+        },
+        "reference_to_workplace_law_substituted": {
+          "var": "law"
+        },
+        "reference_to_workplace_instrument_substituted": {
+          "var": "instrument"
+        },
+        "reference_to_industrial_body_substituted": {
+          "var": "body"
+        }
+      },
+      "reviewed_bindings": {
+        "nonemptySubstitution": {
+          "or": [
+            {
+              "var": "employer"
+            },
+            {
+              "var": "employee"
+            },
+            {
+              "var": "association"
+            },
+            {
+              "var": "officer"
+            },
+            {
+              "var": "person"
+            },
+            {
+              "var": "law"
+            },
+            {
+              "var": "instrument"
+            },
+            {
+              "var": "body"
+            }
+          ]
+        },
+        "provisionEffectiveUnderSubstitution": {
+          "var": "effective"
+        }
+      },
+      "assumptions": "Each flag selects a statutory substitution category. Effective means the particular provision has effect under a selected combination."
+    }
+  ]
+}

@@ -150765,6 +150765,450 @@
       "excerpt_sha256": "1a70f7b919f26a002f9ebd82a81a54b0f612d7e7febf03ccd9198b8791e67c9b",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 3 — Guarantee of annual earnings / section 333 High income threshold / subsection (3)"
+    },
+    {
+      "id": "fw_scope_referral_g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The general protections Part applies to action in a State referring under this Division, subject to the Division limitation.",
+      "boolean_inputs": [
+        "actionInState",
+        "referringBecauseOfDivision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actionInState"
+          },
+          {
+            "var": "referringBecauseOfDivision"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "30G",
+      "provision_key": "v3:2785c3672ed9ebd6bfb72677b5a2fb2fb7ce028cf6554dedd93e03276461dbba",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2dfb530d9cf17f162af65490b5f8aee57491939ac5721f6b1cb8f867815331f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2A — Application of this Act in States that refer matters before 1 July 2009 / section 30G General protections / subsection (1)"
+    },
+    {
+      "id": "fw_scope_referral_g_preserves",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The referral extension does not limit sections 338 and 339.",
+      "boolean_inputs": [
+        "sections338And339Apply"
+      ],
+      "formula": {
+        "var": "sections338And339Apply"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "30G",
+      "provision_key": "v3:2785c3672ed9ebd6bfb72677b5a2fb2fb7ce028cf6554dedd93e03276461dbba",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2dfb530d9cf17f162af65490b5f8aee57491939ac5721f6b1cb8f867815331f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2A — Application of this Act in States that refer matters before 1 July 2009 / section 30G General protections / subsection (2)"
+    },
+    {
+      "id": "fw_scope_limit_h",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division has effect in a referring State only to the extent of referred matters under 30B(1) giving sufficient legislative power.",
+      "boolean_inputs": [
+        "mattersReferred",
+        "sufficientLegislativePower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mattersReferred"
+          },
+          {
+            "var": "sufficientLegislativePower"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "30H",
+      "provision_key": "v3:4c3273dd76f99a8e478b9cf360b5c40ca3168603a3714efb440f71c89f3bc7e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2477c23fc36b49c31aa701616c6d768e4466b655c1828c32c32d89368a6657c9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2A — Application of this Act in States that refer matters before 1 July 2009 / section 30H Division only has effect if supported by reference"
+    },
+    {
+      "id": "fw_scope_referral_r",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The general protections Part applies to action in a State referring under this Division, subject to the Division limitation.",
+      "boolean_inputs": [
+        "actionInState",
+        "referringBecauseOfDivision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actionInState"
+          },
+          {
+            "var": "referringBecauseOfDivision"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "30R",
+      "provision_key": "v3:54532ddf82baef648543bdc2e1bff84d0a9ac515b9f28ba8666dc4e5250293f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3847ab70b1c54651b074419e4a41c17628f8fd1cc96b03c9d634c24c30a413b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2B — Application of this Act in States that refer matters after 1 July 2009 but on or before 1 January 2010 / section 30R General protections / subsection (1)"
+    },
+    {
+      "id": "fw_scope_referral_r_preserves",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The referral extension does not limit sections 338 and 339.",
+      "boolean_inputs": [
+        "sections338And339Apply"
+      ],
+      "formula": {
+        "var": "sections338And339Apply"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "30R",
+      "provision_key": "v3:54532ddf82baef648543bdc2e1bff84d0a9ac515b9f28ba8666dc4e5250293f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3847ab70b1c54651b074419e4a41c17628f8fd1cc96b03c9d634c24c30a413b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2B — Application of this Act in States that refer matters after 1 July 2009 but on or before 1 January 2010 / section 30R General protections / subsection (2)"
+    },
+    {
+      "id": "fw_scope_limit_s",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division has effect in a referring State only to the extent of referred matters under 30L(1) giving sufficient legislative power.",
+      "boolean_inputs": [
+        "mattersReferred",
+        "sufficientLegislativePower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mattersReferred"
+          },
+          {
+            "var": "sufficientLegislativePower"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "30S",
+      "provision_key": "v3:9e69f6c7da04cbbf7f77e780a5bbc26e9d1b5ca8e2e9cfa2042b15bf67126667",
+      "extractor_version": 5,
+      "excerpt_sha256": "b476bc1ab7b6cb1a7cfb110a1d5ffc5327291df85074f881d4fa4b8606b1b181",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2B — Application of this Act in States that refer matters after 1 July 2009 but on or before 1 January 2010 / section 30S Division only has effect if supported by reference"
+    },
+    {
+      "id": "fw_scope_by_covered",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Action taken by a constitutionally covered entity is within paragraph 338(1)(a).",
+      "boolean_inputs": [
+        "takenByCovered"
+      ],
+      "formula": {
+        "var": "takenByCovered"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "338",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1)"
+    },
+    {
+      "id": "fw_scope_affects_covered",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 338(1)(b) covers actual, capable or intended effects on the activities, functions, relationships or business of a covered entity.",
+      "boolean_inputs": [
+        "affectsCovered",
+        "capableOfAffectingCovered",
+        "intentToAffectCovered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "affectsCovered"
+          },
+          {
+            "var": "capableOfAffectingCovered"
+          },
+          {
+            "var": "intentToAffectCovered"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "338",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1)"
+    },
+    {
+      "id": "fw_scope_influence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 338(1)(c) requires a covered target and the specified action or threat concerning another person, through advice, encouragement, incitement or intended coercion.",
+      "boolean_inputs": [
+        "targetCovered",
+        "advisesEncouragesIncites",
+        "intentToCoerce",
+        "actionForOther",
+        "threatOfActionForOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "targetCovered"
+          },
+          {
+            "or": [
+              {
+                "var": "advisesEncouragesIncites"
+              },
+              {
+                "var": "intentToCoerce"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "actionForOther"
+              },
+              {
+                "var": "threatOfActionForOther"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "338",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1)"
+    },
+    {
+      "id": "fw_scope_place",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 338(1)(d) covers action taken in a Territory or Commonwealth place.",
+      "boolean_inputs": [
+        "inTerritory",
+        "inCommonwealthPlace"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inTerritory"
+          },
+          {
+            "var": "inCommonwealthPlace"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "338",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1)"
+    },
+    {
+      "id": "fw_scope_employer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 338(1)(e) concerns action by the specified employer affecting, capable of affecting or intended to affect its employee.",
+      "boolean_inputs": [
+        "tradeEmployer",
+        "territoryEmployer",
+        "affectsEmployee",
+        "capableOfAffectingEmployee",
+        "intentToAffectEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "tradeEmployer"
+              },
+              {
+                "var": "territoryEmployer"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "affectsEmployee"
+              },
+              {
+                "var": "capableOfAffectingEmployee"
+              },
+              {
+                "var": "intentToAffectEmployee"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "338",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1)"
+    },
+    {
+      "id": "fw_scope_employee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 338(1)(f) concerns action by an employee of a qualifying employer affecting, capable of affecting or intended to affect that employer.",
+      "boolean_inputs": [
+        "employeeOfQualifyingEmployer",
+        "affectsEmployer",
+        "capableOfAffectingEmployer",
+        "intentToAffectEmployer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employeeOfQualifyingEmployer"
+          },
+          {
+            "or": [
+              {
+                "var": "affectsEmployer"
+              },
+              {
+                "var": "capableOfAffectingEmployer"
+              },
+              {
+                "var": "intentToAffectEmployer"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "338",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (1)"
+    },
+    {
+      "id": "fw_scope_covered",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 338(2) lists the five classes of constitutionally covered entity.",
+      "boolean_inputs": [
+        "constitutionalCorporation",
+        "commonwealth",
+        "commonwealthAuthority",
+        "territoryBodyCorporate",
+        "organisation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constitutionalCorporation"
+          },
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "commonwealthAuthority"
+          },
+          {
+            "var": "territoryBodyCorporate"
+          },
+          {
+            "var": "organisation"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "338",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (2)"
+    },
+    {
+      "id": "fw_scope_trade",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A trade and commerce employer has the meaning in paragraph 14(d).",
+      "boolean_inputs": [
+        "nationalEmployer14d"
+      ],
+      "formula": {
+        "var": "nationalEmployer14d"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "338",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (3)"
+    },
+    {
+      "id": "fw_scope_territory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A Territory employer has the meaning in paragraph 14(f).",
+      "boolean_inputs": [
+        "nationalEmployer14f"
+      ],
+      "formula": {
+        "var": "nationalEmployer14f"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "338",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies / subsection (4)"
+    },
+    {
+      "id": "fw_scope_substitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 339 adds the effect of a provision under any one or more of the listed reference substitutions. The provision interpretation is supplied.",
+      "boolean_inputs": [
+        "nonemptySubstitution",
+        "provisionEffectiveUnderSubstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonemptySubstitution"
+          },
+          {
+            "var": "provisionEffectiveUnderSubstitution"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "339",
+      "provision_key": "v3:02a6e27b7269f81c26413119cdbd19db8826de5afa336e8507a51b99ce8d23fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb423c3bf438fb2d42ab7de14bed0f34171c1cb26478f21c11ec5d61a910c83f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 339 Additional effect of this Part"
     }
   ]
 }

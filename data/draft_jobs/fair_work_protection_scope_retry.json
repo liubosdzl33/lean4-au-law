@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "fw-scope-338-1e-retry",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "focus": "1(e)",
+      "task": "Identify the qualifying employer and effect on that employer\u2019s employee in paragraph 338(1)(e)."
+    }
+  ]
+}

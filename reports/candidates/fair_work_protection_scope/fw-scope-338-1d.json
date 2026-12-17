@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:17:07.302302+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "338",
+  "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies",
+  "extractor_version": 5,
+  "provision_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+  "focus": "1",
+  "focus_span": {
+    "start": 38,
+    "end": 1065,
+    "sha256": "b049ea08016b420ae5431e4ac8639c1ba276387d5f4269714c369749bba72e7a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the Territory or Commonwealth place route.",
+  "usage": {
+    "elapsed_ms": 1696.43,
+    "prompt_sha256": "2cd3824384c0139d91ca6a11f871ba6ad020ec08bde2f38ba97bc9f2dda872e8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 586,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 147,
+    "load_duration_ns": 135550843
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1696.43,
+        "prompt_sha256": "2cd3824384c0139d91ca6a11f871ba6ad020ec08bde2f38ba97bc9f2dda872e8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 586,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 135550843
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "territory_or_commonwealth_place_route",
+    "meaning": "true means the action is taken in a Territory or a Commonwealth place",
+    "inputs": [
+      "action_taken_in_territory",
+      "action_taken_in_commonwealth_place"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "action_taken_in_territory",
+          "value": true
+        },
+        {
+          "input": "action_taken_in_commonwealth_place",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "action_taken_in_territory",
+          "value": true
+        },
+        {
+          "input": "action_taken_in_commonwealth_place",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7",
+    "limitations": [
+      "action_taken_in_territory",
+      "action_taken_in_commonwealth_place"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "action_taken_in_territory"
+          },
+          {
+            "var": "action_taken_in_commonwealth_place"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "action_taken_in_territory"
+          },
+          {
+            "var": "action_taken_in_commonwealth_place"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 623,
+    "end": 679,
+    "sha256": "e56082fa681b0c33816a42b121804f83e96f56c711255f20e57165fc485fc899"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

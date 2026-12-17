@@ -4769,3 +4769,18 @@ in the termination route, notice duty, undertaking conditions, alternative
 short-period and superannuation routes, and threshold-change comparator.
 The full-time and other-employee section 329 drafts agreed under the supplied
 rate interpretations. These are encoding findings.
+
+## Fair Work general protections scope
+
+The [scope model](../docs/FAIR_WORK_PROTECTION_SCOPE.md) connects sections
+338–339 and the two referral routes to the existing section 340 grounds.
+Four additional [rule checks](rule_conflict_checks.json) test independent
+direct and referral coverage, a substitution outside the direct route,
+and the requirement for scope in the configured section 340 route.
+The overlaps are intended possibilities under the supplied classifications.
+
+The [local comparisons](fair_work_protection_scope_bindings.json) found
+differences in alternative effects, qualifying employers and combinations
+of substitutions. The focused paragraph 338(1)(e) retry remains incomplete
+under its supplied mapping. Sections 30H and 30S remain unbound. These
+findings do not establish a statutory contradiction.

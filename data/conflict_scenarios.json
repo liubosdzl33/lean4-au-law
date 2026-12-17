@@ -25750,6 +25750,282 @@
       },
       "expect": "overlap",
       "interpretation": "Section 332(2) overrides inclusion to the relevant extent when an amount cannot be determined in advance."
+    },
+    {
+      "id": "fw-scope-direct-without-referral",
+      "variables": [
+        "covered",
+        "state",
+        "ref",
+        "matters",
+        "power"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_scope_by_covered",
+          "inputs": {
+            "takenByCovered": {
+              "var": "covered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "and": [
+            {
+              "rule": {
+                "id": "fw_scope_referral_g",
+                "inputs": {
+                  "actionInState": {
+                    "var": "state"
+                  },
+                  "referringBecauseOfDivision": {
+                    "var": "ref"
+                  }
+                }
+              }
+            },
+            {
+              "rule": {
+                "id": "fw_scope_limit_h",
+                "inputs": {
+                  "mattersReferred": {
+                    "var": "matters"
+                  },
+                  "sufficientLegislativePower": {
+                    "var": "power"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 30G is an additional route. Failure of the referral route does not remove section 338 coverage."
+    },
+    {
+      "id": "fw-scope-referral-without-direct",
+      "variables": [
+        "covered",
+        "state",
+        "ref",
+        "matters",
+        "power"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_scope_referral_g",
+              "inputs": {
+                "actionInState": {
+                  "var": "state"
+                },
+                "referringBecauseOfDivision": {
+                  "var": "ref"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "fw_scope_limit_h",
+              "inputs": {
+                "mattersReferred": {
+                  "var": "matters"
+                },
+                "sufficientLegislativePower": {
+                  "var": "power"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "fw_scope_by_covered",
+            "inputs": {
+              "takenByCovered": {
+                "var": "covered"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A referral can supply coverage when the section 338(1)(a) route is absent. Other direct routes are assumed absent."
+    },
+    {
+      "id": "fw-scope-340-without-scope",
+      "variables": [
+        "covered",
+        "state",
+        "ref",
+        "matters",
+        "power",
+        "adverse",
+        "because",
+        "right",
+        "exercised",
+        "proposed"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "or": [
+              {
+                "rule": {
+                  "id": "fw_scope_by_covered",
+                  "inputs": {
+                    "takenByCovered": {
+                      "var": "covered"
+                    }
+                  }
+                }
+              },
+              {
+                "and": [
+                  {
+                    "rule": {
+                      "id": "fw_scope_referral_g",
+                      "inputs": {
+                        "actionInState": {
+                          "var": "state"
+                        },
+                        "referringBecauseOfDivision": {
+                          "var": "ref"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "rule": {
+                      "id": "fw_scope_limit_h",
+                      "inputs": {
+                        "mattersReferred": {
+                          "var": "matters"
+                        },
+                        "sufficientLegislativePower": {
+                          "var": "power"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "adverse"
+          },
+          {
+            "var": "because"
+          },
+          {
+            "rule": {
+              "id": "fw_reason_other_right",
+              "inputs": {
+                "has_right": {
+                  "var": "right"
+                },
+                "exercised_or_not": {
+                  "var": "exercised"
+                },
+                "proposed_exercise_or_nonexercise": {
+                  "var": "proposed"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "or": [
+            {
+              "rule": {
+                "id": "fw_scope_by_covered",
+                "inputs": {
+                  "takenByCovered": {
+                    "var": "covered"
+                  }
+                }
+              }
+            },
+            {
+              "and": [
+                {
+                  "rule": {
+                    "id": "fw_scope_referral_g",
+                    "inputs": {
+                      "actionInState": {
+                        "var": "state"
+                      },
+                      "referringBecauseOfDivision": {
+                        "var": "ref"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "fw_scope_limit_h",
+                    "inputs": {
+                      "mattersReferred": {
+                        "var": "matters"
+                      },
+                      "sufficientLegislativePower": {
+                        "var": "power"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The configured section 340(1)(a) route requires scope, adverse action and causation. Other routes are assumed absent."
+    },
+    {
+      "id": "fw-scope-substitution-without-direct",
+      "variables": [
+        "covered",
+        "nonempty",
+        "effective"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_scope_substitution",
+          "inputs": {
+            "nonemptySubstitution": {
+              "var": "nonempty"
+            },
+            "provisionEffectiveUnderSubstitution": {
+              "var": "effective"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "fw_scope_by_covered",
+            "inputs": {
+              "takenByCovered": {
+                "var": "covered"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A supplied effective substitution can add an effect outside the configured direct route. Other direct routes are assumed absent."
     }
   ]
 }

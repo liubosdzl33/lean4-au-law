@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:18:55.276983+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "30R",
+  "provision_key": "v3:54532ddf82baef648543bdc2e1bff84d0a9ac515b9f28ba8666dc4e5250293f3",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2B — Application of this Act in States that refer matters after 1 July 2009 but on or before 1 January 2010 / section 30R General protections",
+  "extractor_version": 5,
+  "provision_sha256": "e3847ab70b1c54651b074419e4a41c17628f8fd1cc96b03c9d634c24c30a413b",
+  "focus": "1",
+  "focus_span": {
+    "start": 24,
+    "end": 165,
+    "sha256": "c3593804ec1e52c92597ff234182f646d5a9ed14017212897c8386f22986fd7d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the second referral extension for general protections.",
+  "usage": {
+    "elapsed_ms": 2731.23,
+    "prompt_sha256": "5683627d8878d4b238aa84f6f0575ef97f7a1e6446d482cfe0625b274257d57c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 353,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 216,
+    "load_duration_ns": 142314865
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2731.23,
+        "prompt_sha256": "5683627d8878d4b238aa84f6f0575ef97f7a1e6446d482cfe0625b274257d57c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 353,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 216,
+        "load_duration_ns": 142314865
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "second_referral_extension_general_protections",
+    "meaning": "true means the second referral extension for general protections is applicable",
+    "inputs": [
+      "referral_made_after_1_july_2009",
+      "referral_made_before_1_january_2010",
+      "state_is_referring_state"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "referral_made_after_1_july_2009",
+          "value": true
+        },
+        {
+          "input": "referral_made_before_1_january_2010",
+          "value": true
+        },
+        {
+          "input": "state_is_referring_state",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does_not_model_specific_case_details",
+      "does_not_model_interpretation_of_referral_terms",
+      "does_not_model_applications_outside_referral_period"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "referral_made_after_1_july_2009"
+      },
+      {
+        "var": "referral_made_before_1_january_2010"
+      },
+      {
+        "var": "state_is_referring_state"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 24,
+    "end": 164,
+    "sha256": "51f86a6941eb5123bfaac8c5c2712b5aa386419da85b308d82bb342c25e4bb85"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

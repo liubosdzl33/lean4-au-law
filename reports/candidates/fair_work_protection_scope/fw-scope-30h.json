@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:18:46.987884+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "30H",
+  "provision_key": "v3:4c3273dd76f99a8e478b9cf360b5c40ca3168603a3714efb440f71c89f3bc7e2",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2A — Application of this Act in States that refer matters before 1 July 2009 / section 30H Division only has effect if supported by reference",
+  "extractor_version": 5,
+  "provision_sha256": "2477c23fc36b49c31aa701616c6d768e4466b655c1828c32c32d89368a6657c9",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 428,
+    "sha256": "2477c23fc36b49c31aa701616c6d768e4466b655c1828c32c32d89368a6657c9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the limit on the referral extension.",
+  "usage": {
+    "elapsed_ms": 2062.75,
+    "prompt_sha256": "4aabaa553f7061580238ded44b7d397c4057b84be3dadb7a1093574397dcf15e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 398,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 167,
+    "load_duration_ns": 133087602
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2062.75,
+        "prompt_sha256": "4aabaa553f7061580238ded44b7d397c4057b84be3dadb7a1093574397dcf15e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 398,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 167,
+        "load_duration_ns": 133087602
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "referral_extension_limit",
+    "meaning": "true means the referral law explicitly limits the extension of referral to matters mentioned in subsection 30B(1)",
+    "inputs": [
+      "referral_law_references_30b1",
+      "referral_law_limits_extension"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "referral_law_references_30b1",
+          "value": true
+        },
+        {
+          "input": "referral_law_limits_extension",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "the specific wording of the referral law is not modeled",
+      "the interpretation of 'sufficient legislative power' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "referral_law_references_30b1"
+      },
+      {
+        "var": "referral_law_limits_extension"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 428,
+    "sha256": "2477c23fc36b49c31aa701616c6d768e4466b655c1828c32c32d89368a6657c9"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

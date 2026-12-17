@@ -1,0 +1,67 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "30R",
+  "provision_key": "v3:54532ddf82baef648543bdc2e1bff84d0a9ac515b9f28ba8666dc4e5250293f3",
+  "provision_sha256": "e3847ab70b1c54651b074419e4a41c17628f8fd1cc96b03c9d634c24c30a413b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "30R": {
+      "start": 0,
+      "end": 458,
+      "sha256": "e3847ab70b1c54651b074419e4a41c17628f8fd1cc96b03c9d634c24c30a413b"
+    },
+    "30R(1)": {
+      "start": 24,
+      "end": 164,
+      "sha256": "51f86a6941eb5123bfaac8c5c2712b5aa386419da85b308d82bb342c25e4bb85"
+    },
+    "30R(2)": {
+      "start": 165,
+      "end": 458,
+      "sha256": "7a6350321802d52098ad382831602dfd0d36d28977ff3aa88473356ac127be4e"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_scope_referral_r",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "actionInState",
+        "referringBecauseOfDivision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actionInState"
+          },
+          {
+            "var": "referringBecauseOfDivision"
+          }
+        ]
+      },
+      "review_note": "The general protections Part applies to action in a State referring under this Division, subject to the Division limitation.",
+      "passage_ids": [
+        "30R(1)"
+      ]
+    },
+    {
+      "id": "fw_scope_referral_r_preserves",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "sections338And339Apply"
+      ],
+      "formula": {
+        "var": "sections338And339Apply"
+      },
+      "review_note": "The referral extension does not limit sections 338 and 339.",
+      "passage_ids": [
+        "30R(2)"
+      ]
+    }
+  ]
+}

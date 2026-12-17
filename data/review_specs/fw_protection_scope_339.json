@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "339",
+  "provision_key": "v3:02a6e27b7269f81c26413119cdbd19db8826de5afa336e8507a51b99ce8d23fb",
+  "provision_sha256": "eb423c3bf438fb2d42ab7de14bed0f34171c1cb26478f21c11ec5d61a910c83f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "339": {
+      "start": 0,
+      "end": 1551,
+      "sha256": "eb423c3bf438fb2d42ab7de14bed0f34171c1cb26478f21c11ec5d61a910c83f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_scope_substitution",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "nonemptySubstitution",
+        "provisionEffectiveUnderSubstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonemptySubstitution"
+          },
+          {
+            "var": "provisionEffectiveUnderSubstitution"
+          }
+        ]
+      },
+      "review_note": "Section 339 adds the effect of a provision under any one or more of the listed reference substitutions. The provision interpretation is supplied.",
+      "passage_ids": [
+        "339"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:16:32.645945+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "338",
+  "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies",
+  "extractor_version": 5,
+  "provision_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+  "focus": "1",
+  "focus_span": {
+    "start": 38,
+    "end": 1065,
+    "sha256": "b049ea08016b420ae5431e4ac8639c1ba276387d5f4269714c369749bba72e7a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the action taken by a constitutionally covered entity route.",
+  "usage": {
+    "elapsed_ms": 2225.49,
+    "prompt_sha256": "0f9217fe5834bf9b147003b4edaf4e1fe17aa88aa44a71e0470367cff5d180f1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 590,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 202,
+    "load_duration_ns": 132997801
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2225.49,
+        "prompt_sha256": "0f9217fe5834bf9b147003b4edaf4e1fe17aa88aa44a71e0470367cff5d180f1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 590,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 132997801
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "action_taken_by_constitutionally_covered_entity",
+    "meaning": "true means the action was taken by a constitutionally covered entity",
+    "inputs": [
+      "action_taken_by_constitutionally_covered_entity"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "action_taken_by_constitutionally_covered_entity",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the definition of 'constitutionally covered entity'",
+      "does not model the definition of 'action'",
+      "does not model the intent or capability to affect",
+      "does not model the scope of 'another person'",
+      "does not model the scope of 'Territory' or 'Commonwealth place'",
+      "does not model the definitions of 'trade and commerce employer' or 'Territory employer'",
+      "does not model the relationship between employee and employer"
+    ]
+  },
+  "formula": {
+    "var": "action_taken_by_constitutionally_covered_entity"
+  },
+  "evidence_span": {
+    "start": 85,
+    "end": 141,
+    "sha256": "1c9c5b0715ace6e20e7dcf6e1ad0dfe6cb860b24d635bb76f774322a01f90b4a"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

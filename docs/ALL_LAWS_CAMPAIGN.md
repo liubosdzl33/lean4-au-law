@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [Fair Work protection scope increment](FAIR_WORK_PROTECTION_SCOPE.md) adds direct, referral and substitution routes.
+
 The [Fair Work guaranteed earnings increment](FAIR_WORK_GUARANTEED_EARNINGS.md) adds source-bound rules for sections 328–333 and checks their interaction.
 
 The [tax offset priority increment](TAX_OFFSET_PRIORITY.md) adds 29 source-bound rules and an executable allocation model.

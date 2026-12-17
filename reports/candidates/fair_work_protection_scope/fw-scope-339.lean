@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_additional_effect_applies (arg_reference_to_employer_substituted arg_reference_to_employee_substituted arg_reference_to_industrial_association_substituted arg_reference_to_officer_substituted arg_reference_to_person_substituted arg_reference_to_workplace_law_substituted arg_reference_to_workplace_instrument_substituted arg_reference_to_industrial_body_substituted : Bool) : Bool :=
+  (arg_reference_to_employer_substituted && arg_reference_to_employee_substituted && arg_reference_to_industrial_association_substituted && arg_reference_to_officer_substituted && arg_reference_to_person_substituted && arg_reference_to_workplace_law_substituted && arg_reference_to_workplace_instrument_substituted && arg_reference_to_industrial_body_substituted)
+theorem candidate_additional_effect_applies_has_true_case : candidate_additional_effect_applies true true true true true true true true = true := by decide
+theorem candidate_additional_effect_applies_has_false_case : candidate_additional_effect_applies false false false false false false false false = false := by decide
+end LeanAuLawCandidate

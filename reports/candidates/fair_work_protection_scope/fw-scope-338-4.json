@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:18:08.983280+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "338",
+  "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies",
+  "extractor_version": 5,
+  "provision_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+  "focus": "4",
+  "focus_span": {
+    "start": 1392,
+    "end": 1485,
+    "sha256": "bc4775d5dcafb6a29d4e7710540730bcceb36383feea1e69664a74960a7f8e17"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the meaning of Territory employer.",
+  "usage": {
+    "elapsed_ms": 1475.94,
+    "prompt_sha256": "a8f160d071d635cea890cb3463b5c209c258bf2dc7fa0fd5a3b8759c5742c690",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 323,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 111,
+    "load_duration_ns": 142294572
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1475.94,
+        "prompt_sha256": "a8f160d071d635cea890cb3463b5c209c258bf2dc7fa0fd5a3b8759c5742c690",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 323,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 111,
+        "load_duration_ns": 142294572
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "territory_employer",
+    "meaning": "true means the entity is a national system employer as defined in paragraph 14(f) of the Fair Work Act 2009",
+    "inputs": [
+      "national_system_employer"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "national_system_employer",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The definition of 'national system employer' is not modeled",
+      "The reference to paragraph 14(f) is not expanded here"
+    ]
+  },
+  "formula": {
+    "var": "national_system_employer"
+  },
+  "evidence_span": {
+    "start": 1392,
+    "end": 1485,
+    "sha256": "bc4775d5dcafb6a29d4e7710540730bcceb36383feea1e69664a74960a7f8e17"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

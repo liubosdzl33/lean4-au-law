@@ -1,0 +1,245 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:17:50.412702+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "338",
+  "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies",
+  "extractor_version": 5,
+  "provision_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+  "focus": "2",
+  "focus_span": {
+    "start": 1065,
+    "end": 1289,
+    "sha256": "15ff65e5f1e022c562b315773e527515bcefdf2845c5f864ecdceeb05b0da448"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the alternative constitutionally covered entities.",
+  "usage": {
+    "elapsed_ms": 6438.9,
+    "prompt_sha256": "e7eb7374fcde30d22d779c9ad3cedd674b1b747d0fa4e717cc9c2481255a9b90",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 371,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 475,
+    "load_duration_ns": 130209983
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 6438.9,
+        "prompt_sha256": "e7eb7374fcde30d22d779c9ad3cedd674b1b747d0fa4e717cc9c2481255a9b90",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 475,
+        "load_duration_ns": 130209983
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_constitutionally_covered_entity",
+    "meaning": "true means the entity is explicitly listed in subsection (2) of section 338 as constitutionally covered.",
+    "inputs": [
+      "is_constitutional_corporation",
+      "is_commonwealth",
+      "is_commonwealth_authority",
+      "is_body_corporate_incorporated_in_territory",
+      "is_organisation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_constitutional_corporation",
+          "value": true
+        },
+        {
+          "input": "is_commonwealth",
+          "value": true
+        },
+        {
+          "input": "is_commonwealth_authority",
+          "value": true
+        },
+        {
+          "input": "is_body_corporate_incorporated_in_territory",
+          "value": true
+        },
+        {
+          "input": "is_organisation",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "is_constitutional_corporation",
+          "value": true
+        },
+        {
+          "input": "is_commonwealth",
+          "value": true
+        },
+        {
+          "input": "is_commonwealth_authority",
+          "value": true
+        },
+        {
+          "input": "is_body_corporate_incorporated_in_territory",
+          "value": true
+        },
+        {
+          "input": "is_organisation",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "is_constitutional_corporation",
+          "value": true
+        },
+        {
+          "input": "is_commonwealth",
+          "value": true
+        },
+        {
+          "input": "is_commonwealth_authority",
+          "value": true
+        },
+        {
+          "input": "is_body_corporate_incorporated_in_territory",
+          "value": true
+        },
+        {
+          "input": "is_organisation",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "is_constitutional_corporation",
+          "value": true
+        },
+        {
+          "input": "is_commonwealth",
+          "value": true
+        },
+        {
+          "input": "is_commonwealth_authority",
+          "value": true
+        },
+        {
+          "input": "is_body_corporate_incorporated_in_territory",
+          "value": true
+        },
+        {
+          "input": "is_organisation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "The term 'organisation' is not defined in the subsection and may be subject to interpretation.",
+      "The term 'constitutional corporation' is not defined in the subsection and may be subject to interpretation."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "is_constitutional_corporation"
+          },
+          {
+            "var": "is_commonwealth"
+          },
+          {
+            "var": "is_commonwealth_authority"
+          },
+          {
+            "var": "is_body_corporate_incorporated_in_territory"
+          },
+          {
+            "var": "is_organisation"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "is_constitutional_corporation"
+          },
+          {
+            "var": "is_commonwealth"
+          },
+          {
+            "var": "is_commonwealth_authority"
+          },
+          {
+            "var": "is_body_corporate_incorporated_in_territory"
+          },
+          {
+            "var": "is_organisation"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "is_constitutional_corporation"
+          },
+          {
+            "var": "is_commonwealth"
+          },
+          {
+            "var": "is_commonwealth_authority"
+          },
+          {
+            "var": "is_body_corporate_incorporated_in_territory"
+          },
+          {
+            "var": "is_organisation"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "is_constitutional_corporation"
+          },
+          {
+            "var": "is_commonwealth"
+          },
+          {
+            "var": "is_commonwealth_authority"
+          },
+          {
+            "var": "is_body_corporate_incorporated_in_territory"
+          },
+          {
+            "var": "is_organisation"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1065,
+    "end": 1288,
+    "sha256": "ab9c616ac500af863f8a7b2d2e762f7de4f7c259678aedeed2ef40e2590c4858"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

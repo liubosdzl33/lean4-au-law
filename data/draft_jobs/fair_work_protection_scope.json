@@ -1,0 +1,102 @@
+{
+  "jobs": [
+    {
+      "name": "fw-scope-338-1a",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "focus": "1",
+      "task": "Identify the action taken by a constitutionally covered entity route."
+    },
+    {
+      "name": "fw-scope-338-1b",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "focus": "1",
+      "task": "Identify the action affecting, capable of affecting or intended to affect a constitutionally covered entity route."
+    },
+    {
+      "name": "fw-scope-338-1c",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "focus": "1",
+      "task": "Identify the advising, encouraging, inciting or coercion route concerning a constitutionally covered entity."
+    },
+    {
+      "name": "fw-scope-338-1d",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "focus": "1",
+      "task": "Identify the Territory or Commonwealth place route."
+    },
+    {
+      "name": "fw-scope-338-1e",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "focus": "1",
+      "task": "Identify the trade and commerce or Territory employer action affecting its employee route."
+    },
+    {
+      "name": "fw-scope-338-1f",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "focus": "1",
+      "task": "Identify the employee action affecting the employer route."
+    },
+    {
+      "name": "fw-scope-338-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "focus": "2",
+      "task": "Identify the alternative constitutionally covered entities."
+    },
+    {
+      "name": "fw-scope-338-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "focus": "3",
+      "task": "Identify the meaning of trade and commerce employer."
+    },
+    {
+      "name": "fw-scope-338-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+      "focus": "4",
+      "task": "Identify the meaning of Territory employer."
+    },
+    {
+      "name": "fw-scope-339",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:02a6e27b7269f81c26413119cdbd19db8826de5afa336e8507a51b99ce8d23fb",
+      "focus": "",
+      "task": "Identify the effect of applying one or more of the specified reference substitutions."
+    },
+    {
+      "name": "fw-scope-30g",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:2785c3672ed9ebd6bfb72677b5a2fb2fb7ce028cf6554dedd93e03276461dbba",
+      "focus": "1",
+      "task": "Identify the referral extension for general protections."
+    },
+    {
+      "name": "fw-scope-30h",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4c3273dd76f99a8e478b9cf360b5c40ca3168603a3714efb440f71c89f3bc7e2",
+      "focus": "",
+      "task": "Identify the limit on the referral extension."
+    },
+    {
+      "name": "fw-scope-30r",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:54532ddf82baef648543bdc2e1bff84d0a9ac515b9f28ba8666dc4e5250293f3",
+      "focus": "1",
+      "task": "Identify the second referral extension for general protections."
+    },
+    {
+      "name": "fw-scope-30s",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:9e69f6c7da04cbbf7f77e780a5bbc26e9d1b5ca8e2e9cfa2042b15bf67126667",
+      "focus": "",
+      "task": "Identify the limit on the second referral extension."
+    }
+  ]
+}

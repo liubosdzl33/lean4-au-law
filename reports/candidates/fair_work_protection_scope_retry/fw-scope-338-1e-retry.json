@@ -1,0 +1,142 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:20:16.537038+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "338",
+  "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 1 — General protections / Division 2 — Application of this Part / section 338 Action to which this Part applies",
+  "extractor_version": 5,
+  "provision_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+  "focus": "1(e)",
+  "focus_span": {
+    "start": 680,
+    "end": 867,
+    "sha256": "00139abd89b80deff28ed0136e5503890882a2fdf0058af1c6f9da064970cf35"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the qualifying employer and effect on that employer’s employee in paragraph 338(1)(e).",
+  "usage": {
+    "elapsed_ms": 3474.06,
+    "prompt_sha256": "e23d1b4f58cdb02878df6bc11bd7ecef8331df22beb9171e8568d1ac98fa9e6a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 372,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 292,
+    "load_duration_ns": 131195998
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3474.06,
+        "prompt_sha256": "e23d1b4f58cdb02878df6bc11bd7ecef8331df22beb9171e8568d1ac98fa9e6a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 372,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 292,
+        "load_duration_ns": 131195998
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "qualifying_employer_action_affects_employee",
+    "meaning": "true means the action taken by the qualifying employer affects, is capable of affecting, or is taken with intent to affect an employee of the employer",
+    "inputs": [
+      "trade_and_commerce_employer",
+      "territory_employer",
+      "action_affects_employee",
+      "action_capable_of_affecting_employee",
+      "action_taken_with_intent_to_affect_employee"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "trade_and_commerce_employer",
+          "value": true
+        },
+        {
+          "input": "action_affects_employee",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "territory_employer",
+          "value": true
+        },
+        {
+          "input": "action_capable_of_affecting_employee",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "territory_employer",
+          "value": true
+        },
+        {
+          "input": "action_taken_with_intent_to_affect_employee",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the definition of 'employee' or 'employer' in the Act",
+      "does not model the legal consequences of the action",
+      "does not model the intent or capability of the employer"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "trade_and_commerce_employer"
+          },
+          {
+            "var": "action_affects_employee"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "territory_employer"
+          },
+          {
+            "var": "action_capable_of_affecting_employee"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "territory_employer"
+          },
+          {
+            "var": "action_taken_with_intent_to_affect_employee"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 680,
+    "end": 866,
+    "sha256": "52e721c3484df74042c0a365ae7ee73ac286879ecbd3ea67b4c8488674cb2eca"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 17,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

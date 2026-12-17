@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:19:05.093337+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "30S",
+  "provision_key": "v3:9e69f6c7da04cbbf7f77e780a5bbc26e9d1b5ca8e2e9cfa2042b15bf67126667",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2B — Application of this Act in States that refer matters after 1 July 2009 but on or before 1 January 2010 / section 30S Division only has effect if supported by reference",
+  "extractor_version": 5,
+  "provision_sha256": "b476bc1ab7b6cb1a7cfb110a1d5ffc5327291df85074f881d4fa4b8606b1b181",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 428,
+    "sha256": "b476bc1ab7b6cb1a7cfb110a1d5ffc5327291df85074f881d4fa4b8606b1b181"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the limit on the second referral extension.",
+  "usage": {
+    "elapsed_ms": 1831.98,
+    "prompt_sha256": "d754c5481844b6f451fc7965ea31431ca023aff21aaca5bcc6e7e144bdf1e711",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 411,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 131903305
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1831.98,
+        "prompt_sha256": "d754c5481844b6f451fc7965ea31431ca023aff21aaca5bcc6e7e144bdf1e711",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 411,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 131903305
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "referral_extension_limit",
+    "meaning": "true means the second referral extension is limited by the referral law of the referring State",
+    "inputs": [
+      "referral_support",
+      "legislative_power_confirmed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "referral_support",
+          "value": true
+        },
+        {
+          "input": "legislative_power_confirmed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "the exact duration of the referral extension is not modeled",
+      "the mechanism for confirming legislative power is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "referral_support"
+      },
+      {
+        "var": "legislative_power_confirmed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 428,
+    "sha256": "b476bc1ab7b6cb1a7cfb110a1d5ffc5327291df85074f881d4fa4b8606b1b181"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

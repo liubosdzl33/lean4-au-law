@@ -1,0 +1,290 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "338",
+  "provision_key": "v3:b877dc426bbb4fb84c06b0816b50cc1795d31e77a6db0f956fddd4774797d28c",
+  "provision_sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "338": {
+      "start": 0,
+      "end": 1485,
+      "sha256": "a0357567a6f0b8dac88cf845fcafe81e6b295c315327998a3f2965c52ebc95ea"
+    },
+    "338(1)": {
+      "start": 38,
+      "end": 1064,
+      "sha256": "e5c943538346fcff336a01008501a7310961e8bd589413cedfa463993835177e"
+    },
+    "338(2)": {
+      "start": 1065,
+      "end": 1288,
+      "sha256": "ab9c616ac500af863f8a7b2d2e762f7de4f7c259678aedeed2ef40e2590c4858"
+    },
+    "338(3)": {
+      "start": 1289,
+      "end": 1391,
+      "sha256": "4b353b4a195551e818408db0f67302fc7ca737ed9e408556b4bd8747f06aa26c"
+    },
+    "338(4)": {
+      "start": 1392,
+      "end": 1485,
+      "sha256": "bc4775d5dcafb6a29d4e7710540730bcceb36383feea1e69664a74960a7f8e17"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_scope_by_covered",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "takenByCovered"
+      ],
+      "formula": {
+        "var": "takenByCovered"
+      },
+      "review_note": "Action taken by a constitutionally covered entity is within paragraph 338(1)(a).",
+      "passage_ids": [
+        "338(1)"
+      ]
+    },
+    {
+      "id": "fw_scope_affects_covered",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "affectsCovered",
+        "capableOfAffectingCovered",
+        "intentToAffectCovered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "affectsCovered"
+          },
+          {
+            "var": "capableOfAffectingCovered"
+          },
+          {
+            "var": "intentToAffectCovered"
+          }
+        ]
+      },
+      "review_note": "Paragraph 338(1)(b) covers actual, capable or intended effects on the activities, functions, relationships or business of a covered entity.",
+      "passage_ids": [
+        "338(1)"
+      ]
+    },
+    {
+      "id": "fw_scope_influence",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "targetCovered",
+        "advisesEncouragesIncites",
+        "intentToCoerce",
+        "actionForOther",
+        "threatOfActionForOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "targetCovered"
+          },
+          {
+            "or": [
+              {
+                "var": "advisesEncouragesIncites"
+              },
+              {
+                "var": "intentToCoerce"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "actionForOther"
+              },
+              {
+                "var": "threatOfActionForOther"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph 338(1)(c) requires a covered target and the specified action or threat concerning another person, through advice, encouragement, incitement or intended coercion.",
+      "passage_ids": [
+        "338(1)"
+      ]
+    },
+    {
+      "id": "fw_scope_place",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "inTerritory",
+        "inCommonwealthPlace"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inTerritory"
+          },
+          {
+            "var": "inCommonwealthPlace"
+          }
+        ]
+      },
+      "review_note": "Paragraph 338(1)(d) covers action taken in a Territory or Commonwealth place.",
+      "passage_ids": [
+        "338(1)"
+      ]
+    },
+    {
+      "id": "fw_scope_employer",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "tradeEmployer",
+        "territoryEmployer",
+        "affectsEmployee",
+        "capableOfAffectingEmployee",
+        "intentToAffectEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "tradeEmployer"
+              },
+              {
+                "var": "territoryEmployer"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "affectsEmployee"
+              },
+              {
+                "var": "capableOfAffectingEmployee"
+              },
+              {
+                "var": "intentToAffectEmployee"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph 338(1)(e) concerns action by the specified employer affecting, capable of affecting or intended to affect its employee.",
+      "passage_ids": [
+        "338(1)"
+      ]
+    },
+    {
+      "id": "fw_scope_employee",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "employeeOfQualifyingEmployer",
+        "affectsEmployer",
+        "capableOfAffectingEmployer",
+        "intentToAffectEmployer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employeeOfQualifyingEmployer"
+          },
+          {
+            "or": [
+              {
+                "var": "affectsEmployer"
+              },
+              {
+                "var": "capableOfAffectingEmployer"
+              },
+              {
+                "var": "intentToAffectEmployer"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph 338(1)(f) concerns action by an employee of a qualifying employer affecting, capable of affecting or intended to affect that employer.",
+      "passage_ids": [
+        "338(1)"
+      ]
+    },
+    {
+      "id": "fw_scope_covered",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "constitutionalCorporation",
+        "commonwealth",
+        "commonwealthAuthority",
+        "territoryBodyCorporate",
+        "organisation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constitutionalCorporation"
+          },
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "commonwealthAuthority"
+          },
+          {
+            "var": "territoryBodyCorporate"
+          },
+          {
+            "var": "organisation"
+          }
+        ]
+      },
+      "review_note": "Subsection 338(2) lists the five classes of constitutionally covered entity.",
+      "passage_ids": [
+        "338(2)"
+      ]
+    },
+    {
+      "id": "fw_scope_trade",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "nationalEmployer14d"
+      ],
+      "formula": {
+        "var": "nationalEmployer14d"
+      },
+      "review_note": "A trade and commerce employer has the meaning in paragraph 14(d).",
+      "passage_ids": [
+        "338(3)"
+      ]
+    },
+    {
+      "id": "fw_scope_territory",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "nationalEmployer14f"
+      ],
+      "formula": {
+        "var": "nationalEmployer14f"
+      },
+      "review_note": "A Territory employer has the meaning in paragraph 14(f).",
+      "passage_ids": [
+        "338(4)"
+      ]
+    }
+  ]
+}

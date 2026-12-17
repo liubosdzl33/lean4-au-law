@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "30S",
+  "provision_key": "v3:9e69f6c7da04cbbf7f77e780a5bbc26e9d1b5ca8e2e9cfa2042b15bf67126667",
+  "provision_sha256": "b476bc1ab7b6cb1a7cfb110a1d5ffc5327291df85074f881d4fa4b8606b1b181",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "30S": {
+      "start": 0,
+      "end": 428,
+      "sha256": "b476bc1ab7b6cb1a7cfb110a1d5ffc5327291df85074f881d4fa4b8606b1b181"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_scope_limit_s",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "mattersReferred",
+        "sufficientLegislativePower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mattersReferred"
+          },
+          {
+            "var": "sufficientLegislativePower"
+          }
+        ]
+      },
+      "review_note": "The Division has effect in a referring State only to the extent of referred matters under 30L(1) giving sufficient legislative power.",
+      "passage_ids": [
+        "30S"
+      ]
+    }
+  ]
+}

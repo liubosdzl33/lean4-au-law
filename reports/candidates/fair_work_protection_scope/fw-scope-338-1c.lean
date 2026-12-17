@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_advising_encouraging_inciting_coercion_route (arg_constitutionally_covered_entity arg_action_taken_with_intent_to_coerce arg_action_towards_another_person arg_threatening_action_towards_another_person : Bool) : Bool :=
+  (arg_constitutionally_covered_entity && arg_action_taken_with_intent_to_coerce && arg_action_towards_another_person && arg_threatening_action_towards_another_person)
+theorem candidate_advising_encouraging_inciting_coercion_route_has_true_case : candidate_advising_encouraging_inciting_coercion_route true true true true = true := by decide
+theorem candidate_advising_encouraging_inciting_coercion_route_has_false_case : candidate_advising_encouraging_inciting_coercion_route false false false false = false := by decide
+end LeanAuLawCandidate
